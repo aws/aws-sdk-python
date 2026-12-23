@@ -114,7 +114,7 @@ _cCo = "coipCidr"
 _CP = "CoipPool"
 _cP = "coipPool"
 _GT = "GatewayType"
-_i_________________________________________________________________________ = "ipsec_1"
+_i_________________________________________________________________________________________ = "ipsec_1"
 _ips = "ipsec.1"
 _BA = "BgpAsn"
 _DNe = "DeviceName"
@@ -404,13 +404,17 @@ _UFD = "UnsuccessfulFleetDeletions"
 _UFDS = "UnsuccessfulFleetDeletionSet"
 _uFDS = "unsuccessfulFleetDeletionSet"
 _DFe = "DeleteFleets"
+_VFLI = "VpcFlowLogId"
+_FLIL = "FlowLogIdList"
 
 GATEWAY_TYPE: StaticSchema = (
     14,
     n0,
     _GT,
     0,
-    (_i_________________________________________________________________________,),
+    (
+        _i_________________________________________________________________________________________,
+    ),
     ((-1, {_sV: _ips}),),
 )
 
@@ -1669,4 +1673,15 @@ DELETE_FLEET_ERROR_SET: StaticSchema = (
     0,
     (_me,),
     ((DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
+)
+
+VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
+
+FLOW_LOG_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _FLIL,
+    0,
+    (_me,),
+    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
 )

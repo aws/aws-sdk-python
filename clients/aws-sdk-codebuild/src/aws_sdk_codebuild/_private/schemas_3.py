@@ -23,6 +23,7 @@ _smith = "smithy.api#default"
 _st = "status"
 _cT = "computeType"
 _n = "name"
+_ALM = "ARM_LAMBDA_MICROVM"
 _cC = "computeConfiguration"
 _f = "fleet"
 _re = "resource"
@@ -294,8 +295,14 @@ PLATFORM_TYPE: StaticSchema = (
     n0,
     _PT,
     0,
-    (_DEBIAN, _AL, _UBUNTU, _WS_),
-    ((-1, {_sV: _DEBIAN}), (-1, {_sV: _AL}), (-1, {_sV: _UBUNTU}), (-1, {_sV: _WS_})),
+    (_DEBIAN, _AL, _UBUNTU, _WS_, _ALM),
+    (
+        (-1, {_sV: _DEBIAN}),
+        (-1, {_sV: _AL}),
+        (-1, {_sV: _UBUNTU}),
+        (-1, {_sV: _WS_}),
+        (-1, {_sV: _ALM}),
+    ),
 )
 
 ENVIRONMENT_PLATFORM: StaticSchema = (

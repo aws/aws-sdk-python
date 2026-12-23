@@ -1086,6 +1086,13 @@ class AudioDescription(_SerdeShape):
     in Microsoft Smooth Streaming outputs to signal accessibility
     information to packagers.
     """
+    arib_dynamic_audio_track: int | None = ...
+    """
+    When set to a non-zero value, input audio channel selection and AAC
+    settings will be dynamically updated based on the encoding of 'audio
+    mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track
+    2, 3 = Forced Stereo.
+    """
 
 class AudioDescriptionDict(TypedDict, total=False):
     """Dictionary form of `AudioDescription`."""
@@ -1162,6 +1169,13 @@ class AudioDescriptionDict(TypedDict, total=False):
     Identifies DVB DASH accessibility signaling in this audio output. Used
     in Microsoft Smooth Streaming outputs to signal accessibility
     information to packagers.
+    """
+    arib_dynamic_audio_track: int | None
+    """
+    When set to a non-zero value, input audio channel selection and AAC
+    settings will be dynamically updated based on the encoding of 'audio
+    mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track
+    2, 3 = Forced Stereo.
     """
 
 class AudioDescriptionAudioTypeControl(UnknownEnumMixin, StrEnum):

@@ -18,7 +18,13 @@ __all__ = [
     "AccessDeniedException",
     "ActivateSubscriptionInput",
     "ActivateSubscriptionOutput",
+    "AllBaseSections",
     "ArtifactDetails",
+    "BaseSectionName",
+    "BaseSectionSelection",
+    "BaseSectionSelectionAllSections",
+    "BaseSectionSelectionSectionNames",
+    "BaseSectionSelectionUnknown",
     "CREATE_DATASET",
     "CREATE_DOMAIN",
     "CREATE_SUBSCRIPTION",
@@ -258,6 +264,14 @@ class ActivateSubscriptionOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class AllBaseSections(_SerdeShape):
+    """
+    An empty structure. Set `allSections` to this structure to keep every
+    standard section of the base template without listing the sections by
+    name.
+    """
+
+@dataclass(kw_only=True)
 class ArtifactDetails(_SerdeShape):
     """Details about a generated artifact including location and status"""
 
@@ -266,6 +280,76 @@ class ArtifactDetails(_SerdeShape):
     """The generation status of the artifact"""
     failure_reason: str | None = ...
     """The reason for failure if the artifact generation failed"""
+
+class BaseSectionName(UnknownEnumMixin, StrEnum):
+    CHIEF_COMPLAINT = "CHIEF_COMPLAINT"
+    HISTORY_OF_PRESENT_ILLNESS = "HISTORY_OF_PRESENT_ILLNESS"
+    REVIEW_OF_SYSTEMS = "REVIEW_OF_SYSTEMS"
+    PAST_MEDICAL_HISTORY = "PAST_MEDICAL_HISTORY"
+    PAST_FAMILY_HISTORY = "PAST_FAMILY_HISTORY"
+    PAST_SOCIAL_HISTORY = "PAST_SOCIAL_HISTORY"
+    PHYSICAL_EXAMINATION = "PHYSICAL_EXAMINATION"
+    DIAGNOSTIC_TESTING = "DIAGNOSTIC_TESTING"
+    ASSESSMENT = "ASSESSMENT"
+    PLAN = "PLAN"
+    DATA = "DATA"
+    GOAL = "GOAL"
+    PROGRESS = "PROGRESS"
+    INTERVENTION = "INTERVENTION"
+    RESPONSE = "RESPONSE"
+    SITUATION = "SITUATION"
+    BEHAVIOR = "BEHAVIOR"
+    SUBJECTIVE = "SUBJECTIVE"
+    OBJECTIVE = "OBJECTIVE"
+
+@dataclass
+class BaseSectionSelectionAllSections(_SerdeShape):
+    """
+    Specifies that the note keeps every standard section of the base
+    template.
+    """
+
+    value: AllBaseSections
+
+@dataclass
+class BaseSectionSelectionSectionNames(_SerdeShape):
+    """
+    The standard sections of the base template to keep in the note. The note
+    leaves out the standard sections that you don't list. Specify 1 to 50
+    names, with no duplicates. Names are case sensitive.
+
+    Each name must be a standard section of `HISTORY_AND_PHYSICAL`:
+    `CHIEF_COMPLAINT`, `HISTORY_OF_PRESENT_ILLNESS`, `REVIEW_OF_SYSTEMS`,
+    `PAST_MEDICAL_HISTORY`, `PAST_FAMILY_HISTORY`, `PAST_SOCIAL_HISTORY`,
+    `PHYSICAL_EXAMINATION`, `DIAGNOSTIC_TESTING`, `ASSESSMENT`, or `PLAN`.
+    """
+
+    value: list[str]
+
+@dataclass
+class BaseSectionSelectionUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+BaseSectionSelection = Union[
+    BaseSectionSelectionAllSections
+    | BaseSectionSelectionSectionNames
+    | BaseSectionSelectionUnknown
+]
+"""
+The standard sections of the base template to keep in the note. Specify
+exactly one of `allSections` or `sectionNames`. Neither member has a
+default. If you omit `baseSectionsToInclude`, the note contains only the
+sections that `templateInstructions` define.
+"""
+
+class _BaseSectionSelectionDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> BaseSectionSelection: ...
 
 @dataclass(kw_only=True)
 class Checklist(_SerdeShape):
@@ -555,8 +639,36 @@ class CustomTemplate(_SerdeShape):
 
     template_type: str
     """The base template type to customize"""
-    template_instructions: list[TemplateSectionInstruction]
-    """Custom instructions for each section of the template"""
+    template_instructions: list[TemplateSectionInstruction] | None = ...
+    """
+    Custom instructions for each section of the template. If you provide
+    instructions, specify 1 to 20. If you omit them, you must set
+    `baseSectionsToInclude`, and the note contains only the standard
+    sections that you keep.
+
+    Without `baseSectionsToInclude`, the note contains exactly the sections
+    that these instructions define.
+
+    With `baseSectionsToInclude`, an instruction whose `sectionHeader` is
+    the name of a standard section that you keep rewrites that section. An
+    instruction with any other header adds a section to the note. The
+    service rejects a header that names a standard section that you don't
+    keep. It also rejects a header that matches a standard section name
+    except for case or underscores, for example `plan` or
+    `HistoryOfPresentIllness`. Section headers must be unique.
+    """
+    base_sections_to_include: BaseSectionSelection | None = ...
+    """
+    Additive template customization is in preview release for Amazon Connect
+    Health and is subject to change. To request access to this feature,
+    contact your AWS account team.
+
+    The standard sections of the base template (`templateType`) to keep in
+    the note. The service generates the sections that you keep as it does
+    for the base template, so you only need to provide instructions for the
+    sections that you add or rewrite. You can use this only when
+    `templateType` is `HISTORY_AND_PHYSICAL`.
+    """
 
 class CustomTemplateBase(UnknownEnumMixin, StrEnum):
     HISTORY_AND_PHYSICAL = "HISTORY_AND_PHYSICAL"

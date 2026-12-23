@@ -22,7 +22,6 @@ _smit = "smithy.api#input"
 _UPI = "UserPoolId"
 _smith = "smithy.api#output"
 _CI = "ClientId"
-_CS = "ClientSecret"
 _CSI = "ClientSecretId"
 _GN = "GroupName"
 _sU = "smithy.api#Unit"
@@ -30,51 +29,22 @@ _UAN = "UserAttributeNames"
 _PN = "ProviderName"
 _ATc = "AccessToken"
 _LMD = "LastModifiedDate"
-_CDr = "CreationDate"
+_MLBI = "ManagedLoginBrandingId"
+_TI = "TermsId"
 _RIe = "RestoreId"
 _Re = "Restoration"
 _CIMDPI = "CIMDPolicyId"
 _CIMDP = "CIMDPolicy"
 _IPd = "IdentityProvider"
-_MLBI = "ManagedLoginBrandingId"
 _MLB = "ManagedLoginBranding"
 _Id = "Identifier"
 _RSe = "ResourceServer"
-_TI = "TermsId"
+_Te = "Terms"
 _Sta = "Status"
 _ACTIVE = "ACTIVE"
 _INACTIVE = "INACTIVE"
 _UPT = "UserPoolTags"
 _Dom = "Domain"
-_CNTl = "ClientNameType"
-_CNl = "ClientName"
-_RTV = "RefreshTokenValidity"
-_ATV = "AccessTokenValidity"
-_ITV = "IdTokenValidity"
-_TVU = "TokenValidityUnits"
-_RAe = "ReadAttributes"
-_WAr = "WriteAttributes"
-_EAF = "ExplicitAuthFlows"
-_SIPu = "SupportedIdentityProviders"
-_CURL = "CallbackURLs"
-_LURL = "LogoutURLs"
-_DRURI = "DefaultRedirectURI"
-_AOAF = "AllowedOAuthFlows"
-_AOAS = "AllowedOAuthScopes"
-_AOAFUPC = "AllowedOAuthFlowsUserPoolClient"
-_ACn = "AnalyticsConfiguration"
-_PUEE = "PreventUserExistenceErrors"
-_ETR = "EnableTokenRevocation"
-_EPAUCD = "EnablePropagateAdditionalUserContextData"
-_ASV = "AuthSessionValidity"
-_RTR = "RefreshTokenRotation"
-_CSAT = "ClientSecretArnType"
-_CTT = "ClientTypeType"
-_REGULAR = "REGULAR"
-_DCR = "DCR"
-_UPCT = "UserPoolClientType"
-_CSA = "ClientSecretArn"
-_CTl = "ClientType"
 _IOAFE = "InvalidOAuthFlowException"
 _SDNEE = "ScopeDoesNotExistException"
 _SPT = "SecurityPolicyType"
@@ -228,90 +198,22 @@ _CCRCT = "CompromisedCredentialsRiskConfigurationType"
 _EFv = "EventFilter"
 _BIPRLT = "BlockedIPRangeListType"
 _SIPRLT = "SkippedIPRangeListType"
+_RECT = "RiskExceptionConfigurationType"
+_BIPRL = "BlockedIPRangeList"
+_SIPRL = "SkippedIPRangeList"
+_RCTi = "RiskConfigurationType"
+_CCRC = "CompromisedCredentialsRiskConfiguration"
+_ATRC = "AccountTakeoverRiskConfiguration"
+_REC = "RiskExceptionConfiguration"
 _DRCO = "DescribeRiskConfigurationOutput"
 _cDRCRo = "com.amazonaws.cognitoidentityprovider#DescribeRiskConfigurationResponse"
 _RCi = "RiskConfiguration"
 _DRC = "DescribeRiskConfiguration"
-
-CLIENT_NAME_TYPE: StaticSchema = (3, n0, _CNTl, 0)
-
-CLIENT_SECRET_ARN_TYPE: StaticSchema = (3, n0, _CSAT, 0)
-
-CLIENT_TYPE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CTT,
-    0,
-    (_REGULAR, _DCR),
-    ((-1, {_sV: _REGULAR}), (-1, {_sV: _DCR})),
-)
-
-USER_POOL_CLIENT_TYPE: StaticSchema = (
-    18,
-    n0,
-    _UPCT,
-    0,
-    (
-        _UPI,
-        _CNl,
-        _CI,
-        _CS,
-        _CSA,
-        _LMD,
-        _CDr,
-        _RTV,
-        _ATV,
-        _ITV,
-        _TVU,
-        _RAe,
-        _WAr,
-        _EAF,
-        _SIPu,
-        _CURL,
-        _LURL,
-        _DRURI,
-        _AOAF,
-        _AOAS,
-        _AOAFUPC,
-        _ACn,
-        _PUEE,
-        _ETR,
-        _EPAUCD,
-        _ASV,
-        _RTR,
-        _CTl,
-    ),
-    (
-        (lambda: schemas.USER_POOL_ID_TYPE, 0),
-        (CLIENT_NAME_TYPE, 0),
-        (lambda: schemas.CLIENT_ID_TYPE, 0),
-        (lambda: schemas.CLIENT_SECRET_TYPE, 0),
-        (CLIENT_SECRET_ARN_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.REFRESH_TOKEN_VALIDITY_TYPE, {_smi: 0}),
-        (lambda: schemas.ACCESS_TOKEN_VALIDITY_TYPE, 0),
-        (lambda: schemas.ID_TOKEN_VALIDITY_TYPE, 0),
-        (lambda: schemas.TOKEN_VALIDITY_UNITS_TYPE, 0),
-        (lambda: schemas.CLIENT_PERMISSION_LIST_TYPE, 0),
-        (lambda: schemas.CLIENT_PERMISSION_LIST_TYPE, 0),
-        (lambda: schemas.EXPLICIT_AUTH_FLOWS_LIST_TYPE, 0),
-        (lambda: schemas.SUPPORTED_IDENTITY_PROVIDERS_LIST_TYPE, 0),
-        (lambda: schemas.CALLBACK_UR_LS_LIST_TYPE, 0),
-        (lambda: schemas.LOGOUT_UR_LS_LIST_TYPE, 0),
-        (lambda: schemas.REDIRECT_URL_TYPE, 0),
-        (lambda: schemas.O_AUTH_FLOWS_TYPE, 0),
-        (lambda: schemas.SCOPE_LIST_TYPE, 0),
-        (lambda: schemas.BOOLEAN_TYPE, {_smi: None}),
-        (lambda: schemas.ANALYTICS_CONFIGURATION_TYPE, 0),
-        (lambda: schemas.PREVENT_USER_EXISTENCE_ERROR_TYPES, 0),
-        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
-        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
-        (lambda: schemas.AUTH_SESSION_VALIDITY_TYPE, 0),
-        (lambda: schemas.REFRESH_TOKEN_ROTATION_TYPE, 0),
-        (CLIENT_TYPE_TYPE, 0),
-    ),
-)
+_DTIe = "DescribeTermsInput"
+_cDTRo = "com.amazonaws.cognitoidentityprovider#DescribeTermsRequest"
+_DTOe = "DescribeTermsOutput"
+_cDTRom = "com.amazonaws.cognitoidentityprovider#DescribeTermsResponse"
+_DTesc = "DescribeTerms"
 
 INVALID_O_AUTH_FLOW_EXCEPTION: StaticSchema = (
     18,
@@ -1191,7 +1093,7 @@ DESCRIBE_RISK_CONFIGURATION_OUTPUT: StaticSchema = (
     _DRCO,
     {_sSI: _cDRCRo, _smith: None},
     (_RCi,),
-    ((lambda: schemas.RISK_CONFIGURATION_TYPE, 1),),
+    ((lambda: RISK_CONFIGURATION_TYPE, 1),),
 )
 
 DESCRIBE_RISK_CONFIGURATION: StaticOperationSchema = (
@@ -1273,4 +1175,64 @@ SKIPPED_IP_RANGE_LIST_TYPE: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.STRING_TYPE, 0),),
+)
+
+RISK_EXCEPTION_CONFIGURATION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _RECT,
+    0,
+    (_BIPRL, _SIPRL),
+    ((BLOCKED_IP_RANGE_LIST_TYPE, 0), (SKIPPED_IP_RANGE_LIST_TYPE, 0)),
+)
+
+RISK_CONFIGURATION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _RCTi,
+    0,
+    (_UPI, _CI, _CCRC, _ATRC, _REC, _LMD),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 0),
+        (lambda: schemas.CLIENT_ID_TYPE, 0),
+        (COMPROMISED_CREDENTIALS_RISK_CONFIGURATION_TYPE, 0),
+        (lambda: schemas.ACCOUNT_TAKEOVER_RISK_CONFIGURATION_TYPE, 0),
+        (RISK_EXCEPTION_CONFIGURATION_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+    ),
+)
+
+DESCRIBE_TERMS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTIe,
+    {_sSI: _cDTRo, _smit: None},
+    (_TI, _UPI),
+    ((lambda: schemas.TERMS_ID_TYPE, 1), (lambda: schemas.USER_POOL_ID_TYPE, 1)),
+)
+
+DESCRIBE_TERMS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTOe,
+    {_sSI: _cDTRom, _smith: None},
+    (_Te,),
+    ((lambda: schemas.TERMS_TYPE, 0),),
+)
+
+DESCRIBE_TERMS: StaticOperationSchema = (
+    23,
+    n0,
+    _DTesc,
+    0,
+    DESCRIBE_TERMS_INPUT,
+    DESCRIBE_TERMS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
 )

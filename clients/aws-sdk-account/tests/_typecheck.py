@@ -9,11 +9,15 @@ from aws_sdk_account.models import (
     AcceptPrimaryEmailUpdateInputDict,
     AcceptPrimaryEmailUpdateOutput,
     AlternateContact,
+    ConfigurationRequestDetails,
     ContactInformation,
     ContactInformationDict,
     DeleteAlternateContactInput,
     DeleteAlternateContactInputDict,
     DeleteAlternateContactOutput,
+    DeleteMpaConfigurationInput,
+    DeleteMpaConfigurationInputDict,
+    DeleteMpaConfigurationOutput,
     DisableRegionInput,
     DisableRegionInputDict,
     DisableRegionOutput,
@@ -32,6 +36,9 @@ from aws_sdk_account.models import (
     GetGovCloudAccountInformationInput,
     GetGovCloudAccountInformationInputDict,
     GetGovCloudAccountInformationOutput,
+    GetMpaConfigurationInput,
+    GetMpaConfigurationInputDict,
+    GetMpaConfigurationOutput,
     GetPrimaryEmailInput,
     GetPrimaryEmailInputDict,
     GetPrimaryEmailOutput,
@@ -44,6 +51,7 @@ from aws_sdk_account.models import (
     ListRegionsInput,
     ListRegionsInputDict,
     ListRegionsOutput,
+    PrimaryEmailMpaStatus,
     PutAccountNameInput,
     PutAccountNameInputDict,
     PutAccountNameOutput,
@@ -53,6 +61,9 @@ from aws_sdk_account.models import (
     PutContactInformationInput,
     PutContactInformationInputDict,
     PutContactInformationOutput,
+    PutMpaConfigurationInput,
+    PutMpaConfigurationInputDict,
+    PutMpaConfigurationOutput,
     Region,
     SendPhoneNumberVerificationInput,
     SendPhoneNumberVerificationInputDict,
@@ -76,11 +87,14 @@ _: Any = ...
 AcceptPrimaryEmailUpdateInput()
 AcceptPrimaryEmailUpdateOutput()
 AlternateContact()
+ConfigurationRequestDetails()
 ContactInformation(
     full_name=_, address_line1=_, city=_, postal_code=_, country_code=_, phone_number=_
 )
 DeleteAlternateContactInput()
 DeleteAlternateContactOutput()
+DeleteMpaConfigurationInput()
+DeleteMpaConfigurationOutput()
 DisableRegionInput()
 DisableRegionOutput()
 EnableRegionInput()
@@ -93,6 +107,8 @@ GetContactInformationInput()
 GetContactInformationOutput()
 GetGovCloudAccountInformationInput()
 GetGovCloudAccountInformationOutput(gov_cloud_account_id=_, account_state=_)
+GetMpaConfigurationInput()
+GetMpaConfigurationOutput()
 GetPrimaryEmailInput()
 GetPrimaryEmailOutput()
 GetPrimaryEmailUpdateStatusInput()
@@ -101,12 +117,15 @@ GetRegionOptStatusInput()
 GetRegionOptStatusOutput()
 ListRegionsInput()
 ListRegionsOutput()
+PrimaryEmailMpaStatus()
 PutAccountNameInput()
 PutAccountNameOutput()
 PutAlternateContactInput()
 PutAlternateContactOutput()
 PutContactInformationInput()
 PutContactInformationOutput()
+PutMpaConfigurationInput()
+PutMpaConfigurationOutput()
 Region()
 SendPhoneNumberVerificationInput()
 SendPhoneNumberVerificationOutput()
@@ -115,11 +134,7 @@ StartPrimaryEmailUpdateOutput()
 ValidationExceptionField(name=_, message=_)
 VerifyPhoneNumberInput()
 VerifyPhoneNumberOutput()
-_params_0: AcceptPrimaryEmailUpdateInputDict = {
-    "account_id": _,
-    "primary_email": _,
-    "otp": _,
-}
+_params_0: AcceptPrimaryEmailUpdateInputDict = {"primary_email": _, "otp": _}
 _params_1: ContactInformationDict = {
     "full_name": _,
     "address_line1": _,
@@ -129,28 +144,34 @@ _params_1: ContactInformationDict = {
     "phone_number": _,
 }
 _params_2: DeleteAlternateContactInputDict = {"alternate_contact_type": _}
-_params_3: DisableRegionInputDict = {"region_name": _}
-_params_4: EnableRegionInputDict = {"region_name": _}
-_params_5: GetAccountInformationInputDict = {}
-_params_6: GetAlternateContactInputDict = {"alternate_contact_type": _}
-_params_7: GetContactInformationInputDict = {}
-_params_8: GetGovCloudAccountInformationInputDict = {}
-_params_9: GetPrimaryEmailInputDict = {"account_id": _}
-_params_10: GetPrimaryEmailUpdateStatusInputDict = {}
-_params_11: GetRegionOptStatusInputDict = {"region_name": _}
-_params_12: ListRegionsInputDict = {}
-_params_13: PutAccountNameInputDict = {"account_name": _}
-_params_14: PutAlternateContactInputDict = {
+_params_3: DeleteMpaConfigurationInputDict = {}
+_params_4: DisableRegionInputDict = {"region_name": _}
+_params_5: EnableRegionInputDict = {"region_name": _}
+_params_6: GetAccountInformationInputDict = {}
+_params_7: GetAlternateContactInputDict = {"alternate_contact_type": _}
+_params_8: GetContactInformationInputDict = {}
+_params_9: GetGovCloudAccountInformationInputDict = {}
+_params_10: GetMpaConfigurationInputDict = {}
+_params_11: GetPrimaryEmailInputDict = {}
+_params_12: GetPrimaryEmailUpdateStatusInputDict = {}
+_params_13: GetRegionOptStatusInputDict = {"region_name": _}
+_params_14: ListRegionsInputDict = {}
+_params_15: PutAccountNameInputDict = {"account_name": _}
+_params_16: PutAlternateContactInputDict = {
     "name": _,
     "title": _,
     "email_address": _,
     "phone_number": _,
     "alternate_contact_type": _,
 }
-_params_15: PutContactInformationInputDict = {"contact_information": _}
-_params_16: SendPhoneNumberVerificationInputDict = {}
-_params_17: StartPrimaryEmailUpdateInputDict = {"account_id": _, "primary_email": _}
-_params_18: VerifyPhoneNumberInputDict = {"otp": _}
+_params_17: PutContactInformationInputDict = {"contact_information": _}
+_params_18: PutMpaConfigurationInputDict = {
+    "mpa_approval_team_arn": _,
+    "protected_actions_version": _,
+}
+_params_19: SendPhoneNumberVerificationInputDict = {}
+_params_20: StartPrimaryEmailUpdateInputDict = {"primary_email": _}
+_params_21: VerifyPhoneNumberInputDict = {"otp": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -159,7 +180,7 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncAccountClient) -> None:
     pass
-    await client.accept_primary_email_update(account_id=_, primary_email=_, otp=_)
+    await client.accept_primary_email_update(primary_email=_, otp=_)
     await client.accept_primary_email_update(
         **_request(AcceptPrimaryEmailUpdateInputDict)
     )
@@ -171,6 +192,10 @@ async def check_async_calls(client: AsyncAccountClient) -> None:
     await client.delete_alternate_contact(**_request(DeleteAlternateContactInputDict))
     await client.delete_alternate_contact(_request(DeleteAlternateContactInput))
     await client.delete_alternate_contact(_request(DeleteAlternateContactInputDict))
+    await client.delete_mpa_configuration()
+    await client.delete_mpa_configuration(**_request(DeleteMpaConfigurationInputDict))
+    await client.delete_mpa_configuration(_request(DeleteMpaConfigurationInput))
+    await client.delete_mpa_configuration(_request(DeleteMpaConfigurationInputDict))
     await client.disable_region(region_name=_)
     await client.disable_region(**_request(DisableRegionInputDict))
     await client.disable_region(_request(DisableRegionInput))
@@ -201,7 +226,11 @@ async def check_async_calls(client: AsyncAccountClient) -> None:
     await client.get_gov_cloud_account_information(
         _request(GetGovCloudAccountInformationInputDict)
     )
-    await client.get_primary_email(account_id=_)
+    await client.get_mpa_configuration()
+    await client.get_mpa_configuration(**_request(GetMpaConfigurationInputDict))
+    await client.get_mpa_configuration(_request(GetMpaConfigurationInput))
+    await client.get_mpa_configuration(_request(GetMpaConfigurationInputDict))
+    await client.get_primary_email()
     await client.get_primary_email(**_request(GetPrimaryEmailInputDict))
     await client.get_primary_email(_request(GetPrimaryEmailInput))
     await client.get_primary_email(_request(GetPrimaryEmailInputDict))
@@ -237,6 +266,12 @@ async def check_async_calls(client: AsyncAccountClient) -> None:
     await client.put_contact_information(**_request(PutContactInformationInputDict))
     await client.put_contact_information(_request(PutContactInformationInput))
     await client.put_contact_information(_request(PutContactInformationInputDict))
+    await client.put_mpa_configuration(
+        mpa_approval_team_arn=_, protected_actions_version=_
+    )
+    await client.put_mpa_configuration(**_request(PutMpaConfigurationInputDict))
+    await client.put_mpa_configuration(_request(PutMpaConfigurationInput))
+    await client.put_mpa_configuration(_request(PutMpaConfigurationInputDict))
     await client.send_phone_number_verification()
     await client.send_phone_number_verification(
         **_request(SendPhoneNumberVerificationInputDict)
@@ -247,7 +282,7 @@ async def check_async_calls(client: AsyncAccountClient) -> None:
     await client.send_phone_number_verification(
         _request(SendPhoneNumberVerificationInputDict)
     )
-    await client.start_primary_email_update(account_id=_, primary_email=_)
+    await client.start_primary_email_update(primary_email=_)
     await client.start_primary_email_update(
         **_request(StartPrimaryEmailUpdateInputDict)
     )
@@ -261,7 +296,7 @@ async def check_async_calls(client: AsyncAccountClient) -> None:
 
 def check_sync_calls(client: AccountClient) -> None:
     pass
-    client.accept_primary_email_update(account_id=_, primary_email=_, otp=_)
+    client.accept_primary_email_update(primary_email=_, otp=_)
     client.accept_primary_email_update(**_request(AcceptPrimaryEmailUpdateInputDict))
     client.accept_primary_email_update(_request(AcceptPrimaryEmailUpdateInput))
     client.accept_primary_email_update(_request(AcceptPrimaryEmailUpdateInputDict))
@@ -269,6 +304,10 @@ def check_sync_calls(client: AccountClient) -> None:
     client.delete_alternate_contact(**_request(DeleteAlternateContactInputDict))
     client.delete_alternate_contact(_request(DeleteAlternateContactInput))
     client.delete_alternate_contact(_request(DeleteAlternateContactInputDict))
+    client.delete_mpa_configuration()
+    client.delete_mpa_configuration(**_request(DeleteMpaConfigurationInputDict))
+    client.delete_mpa_configuration(_request(DeleteMpaConfigurationInput))
+    client.delete_mpa_configuration(_request(DeleteMpaConfigurationInputDict))
     client.disable_region(region_name=_)
     client.disable_region(**_request(DisableRegionInputDict))
     client.disable_region(_request(DisableRegionInput))
@@ -299,7 +338,11 @@ def check_sync_calls(client: AccountClient) -> None:
     client.get_gov_cloud_account_information(
         _request(GetGovCloudAccountInformationInputDict)
     )
-    client.get_primary_email(account_id=_)
+    client.get_mpa_configuration()
+    client.get_mpa_configuration(**_request(GetMpaConfigurationInputDict))
+    client.get_mpa_configuration(_request(GetMpaConfigurationInput))
+    client.get_mpa_configuration(_request(GetMpaConfigurationInputDict))
+    client.get_primary_email()
     client.get_primary_email(**_request(GetPrimaryEmailInputDict))
     client.get_primary_email(_request(GetPrimaryEmailInput))
     client.get_primary_email(_request(GetPrimaryEmailInputDict))
@@ -333,6 +376,10 @@ def check_sync_calls(client: AccountClient) -> None:
     client.put_contact_information(**_request(PutContactInformationInputDict))
     client.put_contact_information(_request(PutContactInformationInput))
     client.put_contact_information(_request(PutContactInformationInputDict))
+    client.put_mpa_configuration(mpa_approval_team_arn=_, protected_actions_version=_)
+    client.put_mpa_configuration(**_request(PutMpaConfigurationInputDict))
+    client.put_mpa_configuration(_request(PutMpaConfigurationInput))
+    client.put_mpa_configuration(_request(PutMpaConfigurationInputDict))
     client.send_phone_number_verification()
     client.send_phone_number_verification(
         **_request(SendPhoneNumberVerificationInputDict)
@@ -341,7 +388,7 @@ def check_sync_calls(client: AccountClient) -> None:
     client.send_phone_number_verification(
         _request(SendPhoneNumberVerificationInputDict)
     )
-    client.start_primary_email_update(account_id=_, primary_email=_)
+    client.start_primary_email_update(primary_email=_)
     client.start_primary_email_update(**_request(StartPrimaryEmailUpdateInputDict))
     client.start_primary_email_update(_request(StartPrimaryEmailUpdateInput))
     client.start_primary_email_update(_request(StartPrimaryEmailUpdateInputDict))

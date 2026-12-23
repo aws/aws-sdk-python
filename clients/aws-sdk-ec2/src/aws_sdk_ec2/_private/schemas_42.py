@@ -77,6 +77,9 @@ _UR = "UnsuccessfulResults"
 _URS = "UnsuccessfulResultSet"
 _uRS = "unsuccessfulResultSet"
 _sU = "smithy.api#Unit"
+_IRDAI = "IpamResourceDiscoveryAssociationId"
+_IRDA = "IpamResourceDiscoveryAssociation"
+_iRDA = "ipamResourceDiscoveryAssociation"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
@@ -162,10 +165,13 @@ _Succ = "Success"
 _OTI = "OrganizationTargetId"
 _RSPou = "RouteServerPropagation"
 _rSPo = "routeServerPropagation"
-_SCAE = "SerialConsoleAccessEnabled"
-_sCAE = "serialConsoleAccessEnabled"
 _bns = "block_new_sharing"
 _bns_ = "block-new-sharing"
+_DIRDIi = "DisassociateIpamResourceDiscoveryInput"
+_cDIRDRomam = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryRequest"
+_DIRDOi = "DisassociateIpamResourceDiscoveryOutput"
+_cDIRDRomama = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryResult"
+_DIRDi = "DisassociateIpamResourceDiscovery"
 _DKKII = "DisassociateKmsKeyIdInput"
 _cDKKIR = "com.amazonaws.ec2#DisassociateKmsKeyIdRequest"
 _DKKIO = "DisassociateKmsKeyIdOutput"
@@ -360,11 +366,6 @@ _cERSPR = "com.amazonaws.ec2#EnableRouteServerPropagationRequest"
 _ERSPO = "EnableRouteServerPropagationOutput"
 _cERSPRo = "com.amazonaws.ec2#EnableRouteServerPropagationResult"
 _ERSP = "EnableRouteServerPropagation"
-_ESCAI = "EnableSerialConsoleAccessInput"
-_cESCAR = "com.amazonaws.ec2#EnableSerialConsoleAccessRequest"
-_ESCAO = "EnableSerialConsoleAccessOutput"
-_cESCARo = "com.amazonaws.ec2#EnableSerialConsoleAccessResult"
-_ESCA = "EnableSerialConsoleAccess"
 
 AWS_ORGANIZATIONS_FEATURE: StaticSchema = (
     14,
@@ -373,6 +374,40 @@ AWS_ORGANIZATIONS_FEATURE: StaticSchema = (
     0,
     (_IOPS,),
     ((-1, {_sV: _iops}),),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDIi,
+    {_sSI: _cDIRDRomam, _sm: None},
+    (_DR, _IRDAI),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+    ),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDOi,
+    {_sSI: _cDIRDRomama, _smit: None},
+    (_IRDA,),
+    ((lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION, {_aQN: _IRDA, _sN: _iRDA}),),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY: StaticOperationSchema = (
+    23,
+    n0,
+    _DIRDi,
+    0,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT,
+    (),
 )
 
 DISASSOCIATE_KMS_KEY_ID_INPUT: StaticSchema = (
@@ -1611,33 +1646,5 @@ ENABLE_ROUTE_SERVER_PROPAGATION: StaticOperationSchema = (
     0,
     ENABLE_ROUTE_SERVER_PROPAGATION_INPUT,
     ENABLE_ROUTE_SERVER_PROPAGATION_OUTPUT,
-    (),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ESCAI,
-    {_sSI: _cESCAR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ESCAO,
-    {_sSI: _cESCARo, _smit: None},
-    (_SCAE,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _SCAE, _sN: _sCAE}),),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS: StaticOperationSchema = (
-    23,
-    n0,
-    _ESCA,
-    0,
-    ENABLE_SERIAL_CONSOLE_ACCESS_INPUT,
-    ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT,
     (),
 )

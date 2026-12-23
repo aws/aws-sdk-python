@@ -115,6 +115,8 @@ _SSI = "SecondarySourceIp"
 _sSI = "secondarySourceIp"
 _SU = "SecondaryUrl"
 _sU = "secondaryUrl"
+_lOIMCR = "__listOfInterfaceMappingCreateRequest"
+_IMUR = "InterfaceMappingUpdateRequest"
 _lOIMUR = "__listOfInterfaceMappingUpdateRequest"
 _IPCR = "IpPoolCreateRequest"
 _lOIPCR = "__listOfIpPoolCreateRequest"
@@ -452,8 +454,28 @@ _hD = "hlsDefault"
 _oU = "outputUsage"
 _MPOS = "MediaPackageOutputSettings"
 _mPVDS = "mediaPackageV2DestinationSettings"
-_MSHPT = "MsSmoothH265PackagingType"
-_MSOS = "MsSmoothOutputSettings"
+_MVBDM = "MaximumVideoBufferDelayMilliseconds"
+_mVBDM = "maximumVideoBufferDelayMilliseconds"
+_TSRB = "TransportStreamReservedBitrate"
+_tSRB = "transportStreamReservedBitrate"
+
+LIST_OF_INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
+    16,
+    n0,
+    _lOIMCR,
+    0,
+    (_m,),
+    ((lambda: schemas.INTERFACE_MAPPING_CREATE_REQUEST, 0),),
+)
+
+INTERFACE_MAPPING_UPDATE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _IMUR,
+    0,
+    (_LINo, _NIe),
+    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
+)
 
 LIST_OF_INTERFACE_MAPPING_UPDATE_REQUEST: StaticSchema = (
     16,
@@ -461,7 +483,7 @@ LIST_OF_INTERFACE_MAPPING_UPDATE_REQUEST: StaticSchema = (
     _lOIMUR,
     0,
     (_m,),
-    ((lambda: schemas.INTERFACE_MAPPING_UPDATE_REQUEST, 0),),
+    ((INTERFACE_MAPPING_UPDATE_REQUEST, 0),),
 )
 
 IP_POOL_CREATE_REQUEST: StaticSchema = (
@@ -1634,23 +1656,19 @@ MEDIA_PACKAGE_OUTPUT_SETTINGS: StaticSchema = (
     ((MEDIA_PACKAGE_V2_DESTINATION_SETTINGS, {_sN: _mPVDS}),),
 )
 
-MS_SMOOTH_H265_PACKAGING_TYPE: StaticSchema = (
-    14,
-    n0,
-    _MSHPT,
-    0,
-    (_HEV, _HVC),
-    ((-1, {_sV: _HEV}), (-1, {_sV: _HVC})),
-)
-
-MS_SMOOTH_OUTPUT_SETTINGS: StaticSchema = (
+MULTIPLEX_SETTINGS: StaticSchema = (
     18,
     n0,
-    _MSOS,
+    _MSu,
     0,
-    (_HPT, _NM),
+    (_MVBDM, _TSB, _TSI, _TSRB),
     (
-        (MS_SMOOTH_H265_PACKAGING_TYPE, {_sN: _hPT}),
-        (lambda: schemas.STRING, {_sN: _nM}),
+        (lambda: schemas.INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
+        (
+            lambda: schemas.INTEGER_MIN1000000_MAX100000000,
+            {_sO: None, _sN: _tSB, _sm: None},
+        ),
+        (lambda: schemas.INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
+        (lambda: schemas.INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
     ),
 )

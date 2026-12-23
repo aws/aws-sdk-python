@@ -2398,6 +2398,15 @@ class CreateSecurityGroupInput(_SerdeShape):
     """The ID of the VPC. Required for a nondefault VPC."""
     tag_specifications: list[TagSpecification] | None = ...
     """The tags to assign to the security group."""
+    max_rules: int | None = ...
+    """
+    The maximum number of inbound or outbound rules for the security group.
+    Use this parameter to set a limit that differs from your quota for
+    inbound or outbound rules per security group. The value applies
+    separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+    outbound rules. The value must be at least 1 and can't exceed your quota
+    for security group rules per network interface.
+    """
     dry_run: bool | None = ...
     """
     Checks whether you have the required permissions for the action, without
@@ -2430,6 +2439,15 @@ class CreateSecurityGroupInputDict(TypedDict, total=False):
     """The ID of the VPC. Required for a nondefault VPC."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the security group."""
+    max_rules: int | None
+    """
+    The maximum number of inbound or outbound rules for the security group.
+    Use this parameter to set a limit that differs from your quota for
+    inbound or outbound rules per security group. The value applies
+    separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+    outbound rules. The value must be at least 1 and can't exceed your quota
+    for security group rules per network interface.
+    """
     dry_run: bool | None
     """
     Checks whether you have the required permissions for the action, without
@@ -2448,6 +2466,8 @@ class CreateSecurityGroupOutput(_SerdeShape):
     """The tags assigned to the security group."""
     security_group_arn: str | None = ...
     """The security group ARN."""
+    max_rules: int | None = ...
+    """The maximum number of inbound or outbound rules for the security group."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

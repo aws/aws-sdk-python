@@ -5405,13 +5405,91 @@ class ManagedInstancesStorageConfiguration(_SerdeShape):
     """
 
     storage_size_gi_b: int | None = ...
-    """The size of the data volume."""
+    """
+    The size of the data volume, in GiB. If you don't specify a size, Amazon
+    ECS uses 80 GiB.
+    """
+    volume_type: str | None = ...
+    """
+    The EBS volume type of the data volume. This parameter maps 1:1 with the
+    `VolumeType` parameter of the CreateVolume API. For more information,
+    see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference* and [Amazon EBS volume
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
+    in the *Amazon EC2 User Guide*.
+
+    If you don't specify a volume type, Amazon ECS uses `gp3`.
+    """
+    iops: int | None = ...
+    """
+    The number of I/O operations per second (IOPS) to provision for the data
+    volume. This parameter maps 1:1 with the `Iops` parameter of the
+    CreateVolume API. The supported range depends on the volume type and
+    size. For more information, see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference*.
+
+    If you don't specify IOPS, Amazon EC2 uses the default for the volume
+    type.
+    """
+    throughput_mi_bps: int | None = ...
+    """
+    The throughput to provision for the data volume, in MiB/s. This
+    parameter maps 1:1 with the `Throughput` parameter of the CreateVolume
+    API. The supported range depends on the volume type. For more
+    information, see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference*.
+
+    If you don't specify throughput, Amazon EC2 uses the default for the
+    volume type.
+    """
 
 class ManagedInstancesStorageConfigurationDict(TypedDict, total=False):
     """Dictionary form of `ManagedInstancesStorageConfiguration`."""
 
     storage_size_gi_b: int | None
-    """The size of the data volume."""
+    """
+    The size of the data volume, in GiB. If you don't specify a size, Amazon
+    ECS uses 80 GiB.
+    """
+    volume_type: str | None
+    """
+    The EBS volume type of the data volume. This parameter maps 1:1 with the
+    `VolumeType` parameter of the CreateVolume API. For more information,
+    see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference* and [Amazon EBS volume
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
+    in the *Amazon EC2 User Guide*.
+
+    If you don't specify a volume type, Amazon ECS uses `gp3`.
+    """
+    iops: int | None
+    """
+    The number of I/O operations per second (IOPS) to provision for the data
+    volume. This parameter maps 1:1 with the `Iops` parameter of the
+    CreateVolume API. The supported range depends on the volume type and
+    size. For more information, see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference*.
+
+    If you don't specify IOPS, Amazon EC2 uses the default for the volume
+    type.
+    """
+    throughput_mi_bps: int | None
+    """
+    The throughput to provision for the data volume, in MiB/s. This
+    parameter maps 1:1 with the `Throughput` parameter of the CreateVolume
+    API. The supported range depends on the volume type. For more
+    information, see
+    [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html)
+    in the *Amazon EC2 API Reference*.
+
+    If you don't specify throughput, Amazon EC2 uses the default for the
+    volume type.
+    """
 
 @dataclass(kw_only=True)
 class ManagedListener(_SerdeShape):

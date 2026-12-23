@@ -57,6 +57,8 @@ _sNt = "streamName"
 _ADR = "AudioDashRoles"
 _aDR = "audioDashRoles"
 _dDA = "dvbDashAccessibility"
+_ADAT = "AribDynamicAudioTrack"
+_aDAT = "aribDynamicAudioTrack"
 _lOADi = "__listOfAudioDescription"
 _AFI = "AudioFeedInput"
 _FIe = "FeedInput"
@@ -406,9 +408,7 @@ _UHD = "UHD"
 _CIS = "CdiInputSpecification"
 _Re = "Resolution"
 _r = "resolution"
-_CCh = "ChannelClass"
-_STANDARD = "STANDARD"
-_SP = "SINGLE_PIPELINE"
+_sMMPAt = "__stringMin1Max2048PatternArn"
 
 STRING_MAX255: StaticSchema = (3, n0, _sMt, 0)
 
@@ -433,7 +433,7 @@ AUDIO_DESCRIPTION: StaticSchema = (
     n0,
     _ADu,
     0,
-    (_ANS, _ASN, _AT, _ATC, _AWSu, _CSo, _LCa, _LCC, _N, _RS, _SN, _ADR, _DDA),
+    (_ANS, _ASN, _AT, _ATC, _AWSu, _CSo, _LCa, _LCC, _N, _RS, _SN, _ADR, _DDA, _ADAT),
     (
         (lambda: schemas.AUDIO_NORMALIZATION_SETTINGS, {_sN: _aNS}),
         (lambda: schemas.STRING, {_sO: None, _sN: _aSN, _sm: None}),
@@ -448,6 +448,7 @@ AUDIO_DESCRIPTION: StaticSchema = (
         (lambda: schemas.STRING, {_sN: _sNt}),
         (lambda: schemas.LIST_OF_DASH_ROLE_AUDIO, {_sN: _aDR}),
         (lambda: schemas.DVB_DASH_ACCESSIBILITY, {_sN: _dDA}),
+        (lambda: schemas.INTEGER_MIN0_MAX3, {_sN: _aDAT}),
     ),
 )
 
@@ -1548,11 +1549,4 @@ CDI_INPUT_SPECIFICATION: StaticSchema = (
     ((CDI_INPUT_RESOLUTION, {_sN: _r}),),
 )
 
-CHANNEL_CLASS: StaticSchema = (
-    14,
-    n0,
-    _CCh,
-    0,
-    (_STANDARD, _SP),
-    ((-1, {_sV: _STANDARD}), (-1, {_sV: _SP})),
-)
+STRING_MIN1_MAX2048_PATTERN_ARN: StaticSchema = (3, n0, _sMMPAt, 0)

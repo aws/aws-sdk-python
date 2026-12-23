@@ -76,7 +76,7 @@ _eSncr = "encryptionSupport"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _UNSUPPORTED = "UNSUPPORTED"
@@ -104,7 +104,6 @@ _MIe = "MemoryInfo"
 _mIe = "memoryInfo"
 _FIpga = "FpgaInfo"
 _GIp = "GpuInfo"
-_IDC = "InferenceDeviceCount"
 _IDMN = "InferenceDeviceManufacturerName"
 _IDMS = "InferenceDeviceMemorySize"
 _IDMI = "InferenceDeviceMemoryInfo"
@@ -388,8 +387,6 @@ _IPpamoo = "IpamPools"
 _iPSpam = "ipamPoolSet"
 _DIPesc = "DescribeIpamPools"
 
-INFERENCE_DEVICE_COUNT: StaticSchema = (7, n0, _IDC, 0)
-
 INFERENCE_DEVICE_MANUFACTURER_NAME: StaticSchema = (3, n0, _IDMN, 0)
 
 INFERENCE_DEVICE_MEMORY_SIZE: StaticSchema = (7, n0, _IDMS, 0)
@@ -412,7 +409,7 @@ INFERENCE_DEVICE_INFO: StaticSchema = (
     0,
     (_Cou, _N, _Manu, _MIe),
     (
-        (INFERENCE_DEVICE_COUNT, {_aQN: _Cou, _sN: _cou}),
+        (lambda: schemas.INFERENCE_DEVICE_COUNT, {_aQN: _Cou, _sN: _cou}),
         (INFERENCE_DEVICE_NAME, {_aQN: _N, _sN: _nam}),
         (INFERENCE_DEVICE_MANUFACTURER_NAME, {_aQN: _Manu, _sN: _manu}),
         (INFERENCE_DEVICE_MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
@@ -1165,7 +1162,7 @@ DESCRIBE_INTERNET_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DIGIe,
     {_sSI: _cDIGRo, _sm: None},
-    (_NTex, _MR, _DR, _IGIn, _Fil),
+    (_NTex, _MRa, _DR, _IGIn, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (DESCRIBE_INTERNET_GATEWAYS_MAX_RESULTS, 0),
@@ -1249,7 +1246,7 @@ DESCRIBE_IPAM_BYOASN_INPUT: StaticSchema = (
     n0,
     _DIBIe,
     {_sSI: _cDIBRom, _sm: None},
-    (_DR, _MR, _NTex),
+    (_DR, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (DESCRIBE_IPAM_BYOASN_MAX_RESULTS, 0),
@@ -1293,7 +1290,7 @@ DESCRIBE_IPAM_EXTERNAL_RESOURCE_VERIFICATION_TOKENS_INPUT: StaticSchema = (
     n0,
     _DIERVTIe,
     {_sSI: _cDIERVTRom, _sm: None},
-    (_DR, _Fil, _NTex, _MR, _IERVTIp),
+    (_DR, _Fil, _NTex, _MRa, _IERVTIp),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1342,7 +1339,7 @@ DESCRIBE_IPAM_INTERNET_REGISTRY_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DIIRAIe,
     {_sSI: _cDIIRARom, _sm: None},
-    (_DR, _IIRAIp, _MR, _NTex, _Fil),
+    (_DR, _IIRAIp, _MRa, _NTex, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VALUE_STRING_LIST, {_sN: _IIRAI}),
@@ -1388,7 +1385,7 @@ DESCRIBE_IPAM_POLICIES_INPUT: StaticSchema = (
     n0,
     _DIPIes,
     {_sSI: _cDIPRomam, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IPIpa),
+    (_DR, _Fil, _MRa, _NTex, _IPIpa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1436,7 +1433,7 @@ DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT: StaticSchema = (
     n0,
     _DIPAI,
     {_sSI: _cDIPAR, _sm: None},
-    (_DR, _IPAIp, _Fil, _MR, _NTex),
+    (_DR, _IPAIp, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VALUE_STRING_LIST, {_sN: _IPAI}),
@@ -1473,7 +1470,7 @@ DESCRIBE_IPAM_POOLS_INPUT: StaticSchema = (
     n0,
     _DIPIesc,
     {_sSI: _cDIPRomamaz, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IPIpam),
+    (_DR, _Fil, _MRa, _NTex, _IPIpam),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),

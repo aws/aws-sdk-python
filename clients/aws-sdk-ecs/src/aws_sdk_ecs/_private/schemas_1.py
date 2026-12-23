@@ -11,7 +11,6 @@ _me = "member"
 _s = "smithy.api#error"
 _c = "client"
 _mes = "message"
-_PENDING = "PENDING"
 _st = "status"
 _sm = "smithy.api#required"
 _smi = "smithy.api#default"
@@ -33,6 +32,12 @@ _mR = "maxResults"
 _nT = "nextToken"
 _re = "reason"
 _fa = "failures"
+_ECLC = "ExecuteCommandLogConfiguration"
+_cWLGN = "cloudWatchLogGroupName"
+_cWEE = "cloudWatchEncryptionEnabled"
+_sBN = "s3BucketName"
+_sEE = "s3EncryptionEnabled"
+_sKP = "s3KeyPrefix"
 _ECL = "ExecuteCommandLogging"
 _DEFAULT = "DEFAULT"
 _OVERRIDE = "OVERRIDE"
@@ -285,16 +290,23 @@ _cUCSR = "com.amazonaws.ecs#UpdateClusterSettingsRequest"
 _UCSO = "UpdateClusterSettingsOutput"
 _cUCSRo = "com.amazonaws.ecs#UpdateClusterSettingsResponse"
 _UCS = "UpdateClusterSettings"
-_STOPPED = "STOPPED"
-_SUCCESSFUL = "SUCCESSFUL"
-_SR = "STOP_REQUESTED"
-_IP = "IN_PROGRESS"
-_RIP = "ROLLBACK_IN_PROGRESS"
-_RS = "ROLLBACK_SUCCESSFUL"
-_RF__ = "ROLLBACK_FAILED"
 _PUE = "PlatformUnknownException"
-_SDS = "ServiceDeploymentStatus"
-_RR_ = "ROLLBACK_REQUESTED"
+_TSNFE = "TaskSetNotFoundException"
+
+EXECUTE_COMMAND_LOG_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _ECLC,
+    0,
+    (_cWLGN, _cWEE, _sBN, _sEE, _sKP),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, {_smi: False}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, {_smi: False}),
+        (lambda: schemas.STRING, 0),
+    ),
+)
 
 EXECUTE_COMMAND_LOGGING: StaticSchema = (
     14,
@@ -314,7 +326,7 @@ EXECUTE_COMMAND_CONFIGURATION: StaticSchema = (
     (
         (lambda: schemas.STRING, 0),
         (EXECUTE_COMMAND_LOGGING, 0),
-        (lambda: schemas.EXECUTE_COMMAND_LOG_CONFIGURATION, 0),
+        (EXECUTE_COMMAND_LOG_CONFIGURATION, 0),
     ),
 )
 
@@ -1408,21 +1420,11 @@ PLATFORM_UNKNOWN_EXCEPTION: StaticSchema = (
     ((lambda: schemas.STRING, 0),),
 )
 
-SERVICE_DEPLOYMENT_STATUS: StaticSchema = (
-    14,
+TASK_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
     n0,
-    _SDS,
-    0,
-    (_PENDING, _SUCCESSFUL, _STOPPED, _SR, _IP, _RR_, _RIP, _RS, _RF__),
-    (
-        (-1, {_sV: _PENDING}),
-        (-1, {_sV: _SUCCESSFUL}),
-        (-1, {_sV: _STOPPED}),
-        (-1, {_sV: _SR}),
-        (-1, {_sV: _IP}),
-        (-1, {_sV: _RR_}),
-        (-1, {_sV: _RIP}),
-        (-1, {_sV: _RS}),
-        (-1, {_sV: _RF__}),
-    ),
+    _TSNFE,
+    {_s: _c},
+    (_mes,),
+    ((lambda: schemas.STRING, 0),),
 )

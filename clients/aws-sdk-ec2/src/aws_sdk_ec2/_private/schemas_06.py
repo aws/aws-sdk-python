@@ -106,8 +106,6 @@ _Tim = "Timeout"
 _FT = "FailureThreshold"
 _STu = "SuccessThreshold"
 _SCM = "StatusCodeMatcher"
-_HCPRLe = "HealthCheckPathResponseList"
-_CTKVRPu = "CustomTagKeyValueResponsePair"
 _CKVPRSu = "CustomKeyValuePairResponseSet"
 _ASCRO = "ApplicationStatusCheckResponseObject"
 _agg = "aggregation"
@@ -435,34 +433,13 @@ AGGREGATION_STATUS_ENUM: StaticSchema = (
     ((-1, {_sV: _inc}), (-1, {_sV: _excl})),
 )
 
-HEALTH_CHECK_PATH_RESPONSE_LIST: StaticSchema = (
-    16,
-    n0,
-    _HCPRLe,
-    0,
-    (_me,),
-    ((lambda: schemas.HEALTH_CHECK_PATH_RESPONSE_OBJECT, {_sN: _i}),),
-)
-
-CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR: StaticSchema = (
-    18,
-    n0,
-    _CTKVRPu,
-    0,
-    (_Ke, _Va),
-    (
-        (lambda: schemas.STRING, {_aQN: _Ke, _sN: _ke}),
-        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
-    ),
-)
-
 CUSTOM_KEY_VALUE_PAIR_RESPONSE_SET: StaticSchema = (
     16,
     n0,
     _CKVPRSu,
     0,
     (_me,),
-    ((CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR, {_sN: _i}),),
+    ((lambda: schemas.CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR, {_sN: _i}),),
 )
 
 APPLICATION_STATUS_CHECK_RESPONSE_OBJECT: StaticSchema = (
@@ -496,7 +473,7 @@ APPLICATION_STATUS_CHECK_RESPONSE_OBJECT: StaticSchema = (
     (
         (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
         (AGGREGATION_STATUS_ENUM, {_aQN: _Ag, _sN: _agg}),
-        (HEALTH_CHECK_PATH_RESPONSE_LIST, {_aQN: _HCPS, _sN: _hCPS}),
+        (lambda: schemas.HEALTH_CHECK_PATH_RESPONSE_LIST, {_aQN: _HCPS, _sN: _hCPS}),
         (lambda: schemas.NETWORK_PROTOCOL_ENUM, {_aQN: _P, _sN: _pro}),
         (lambda: schemas.INTEGER, {_aQN: _Po, _sN: _po}),
         (lambda: schemas.STRING, {_aQN: _Pa, _sN: _pat}),

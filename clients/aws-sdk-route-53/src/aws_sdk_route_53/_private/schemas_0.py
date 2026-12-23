@@ -157,6 +157,8 @@ _uiw__ = "us_isob_west_1"
 _uiw___ = "us-isob-west-1"
 _ede = "eusc_de_east_1"
 _ede_ = "eusc-de-east-1"
+_sw = "sa_west_1"
+_sw_ = "sa-west-1"
 _AI = "AlarmIdentifier"
 _R = "Region"
 _AHE = "AliasHealthEnabled"
@@ -246,7 +248,6 @@ _RRSMVA = "ResourceRecordSetMultiValueAnswer"
 _RRSR = "ResourceRecordSetRegion"
 _RDa = "RData"
 _RR = "ResourceRecord"
-_RRe = "ResourceRecords"
 _TPII = "TrafficPolicyInstanceId"
 _NSHC = "NoSuchHealthCheck"
 _CNo = "CollectionName"
@@ -492,6 +493,7 @@ CLOUD_WATCH_REGION: StaticSchema = (
         _as__________________,
         _uiw__,
         _ede,
+        _sw,
     ),
     (
         (-1, {_sV: _ue_}),
@@ -540,6 +542,7 @@ CLOUD_WATCH_REGION: StaticSchema = (
         (-1, {_sV: _as___________________}),
         (-1, {_sV: _uiw___}),
         (-1, {_sV: _ede_}),
+        (-1, {_sV: _sw_}),
     ),
 )
 
@@ -627,6 +630,7 @@ VPC_REGION: StaticSchema = (
         _as__________________,
         _uiw__,
         _ede,
+        _sw,
     ),
     (
         (-1, {_sV: _ue_}),
@@ -675,6 +679,7 @@ VPC_REGION: StaticSchema = (
         (-1, {_sV: _as___________________}),
         (-1, {_sV: _uiw___}),
         (-1, {_sV: _ede_}),
+        (-1, {_sV: _sw_}),
     ),
 )
 
@@ -1038,6 +1043,7 @@ RESOURCE_RECORD_SET_REGION: StaticSchema = (
         _ae__,
         _as__________________,
         _ede,
+        _sw,
     ),
     (
         (-1, {_sV: _ue_}),
@@ -1079,21 +1085,13 @@ RESOURCE_RECORD_SET_REGION: StaticSchema = (
         (-1, {_sV: _ae___}),
         (-1, {_sV: _as___________________}),
         (-1, {_sV: _ede_}),
+        (-1, {_sV: _sw_}),
     ),
 )
 
 R_DATA: StaticSchema = (3, n0, _RDa, 0)
 
 RESOURCE_RECORD: StaticSchema = (18, n0, _RR, 0, (_V,), ((R_DATA, 1),))
-
-RESOURCE_RECORDS: StaticSchema = (
-    16,
-    n0,
-    _RRe,
-    0,
-    (_me,),
-    ((RESOURCE_RECORD, {_sN: _RR}),),
-)
 
 TRAFFIC_POLICY_INSTANCE_ID: StaticSchema = (3, n0, _TPII, 0)
 

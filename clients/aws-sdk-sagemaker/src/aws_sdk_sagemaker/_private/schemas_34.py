@@ -23,7 +23,6 @@ _Na = "Name"
 _Ar = "Arn"
 _Ur = "Url"
 _MPA = "ModelPackageArn"
-_End = "Endpoint"
 _OT = "OptimizationType"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
@@ -40,15 +39,7 @@ _MPV = "ModelPackageVersion"
 _MPGN = "ModelPackageGroupName"
 _MPD = "ModelPackageDescription"
 _PEA = "PipelineExecutionArn"
-_SPEA = "SourcePipelineExecutionArn"
 _STt = "StartTime"
-_CThe = "CheckType"
-_BUFDCC = "BaselineUsedForDriftCheckConstraints"
-_CBC = "CalculatedBaselineConstraints"
-_VRi = "ViolationReport"
-_CJA = "CheckJobArn"
-_SCk = "SkipCheck"
-_RNB = "RegisterNewBaseline"
 _LMT_ = "LAST_MODIFIED_TIME"
 _MPN = "ModelPackageName"
 _ENn = "EndpointName"
@@ -57,11 +48,13 @@ _Mod = "Models"
 _NCa = "NameContains"
 _MNod = "ModelName"
 _MICa = "MaxInstanceCount"
-_Mode = "Model"
 _MRa = "MaxResults"
 _NTe = "NextToken"
 _MA = "ModelArn"
 _MLC = "ModelLifeCycle"
+_MCan = "ManagedConfiguration"
+_MPGD = "ModelPackageGroupDescription"
+_MPGA = "ModelPackageGroupArn"
 _MTon = "MonitoringType"
 _MSN = "MonitoringScheduleName"
 _MSA = "MonitoringScheduleArn"
@@ -76,6 +69,9 @@ _DITe = "DeploymentInstanceType"
 _OJA = "OptimizationJobArn"
 _PNi = "PipelineName"
 _PVAi = "PipelineVersionAliases"
+_CAFO = "CrossAccountFilterOption"
+_MMCNOA = "ModelMonitorConfigNameOrArn"
+_MPGS = "ModelPackageGroupStatus"
 _STch = "ScheduledTime"
 _MSSo = "MonitoringScheduleStatus"
 _NIS = "NotebookInstanceStatus"
@@ -86,10 +82,13 @@ _PEFR = "PipelineExecutionFailureReason"
 _PED = "PipelineExecutionDescription"
 _PES = "PipelineExecutionStatus"
 _PEDN = "PipelineExecutionDisplayName"
-_String___ = "String3072"
-_TJr = "TrainingJob"
-_Jo = "Job"
-_HCu = "HubContent"
+_BOTH = "BOTH"
+_Bo = "Both"
+_SAc = "ScheduledAt"
+_SAt = "StartedAt"
+_EAnd = "EndedAt"
+_RCea = "ReasonCode"
+_TSra = "TracesSampled"
 _SOo = "SortOrder"
 _CAreated = "CreatedAfter"
 _CBr = "CreatedBefore"
@@ -102,7 +101,28 @@ _LMTB = "LastModifiedTimeBefore"
 _JDS = "JobDefinitionSummaries"
 _MNCo = "ModelNameContains"
 _Sum = "Summaries"
+_LMMEI = "ListModelMonitorExecutionsInput"
+_cLMMER = "com.amazonaws.sagemaker#ListModelMonitorExecutionsRequest"
+_SAch = "ScheduledAfter"
+_SBc = "ScheduledBefore"
+_MMESo = "ModelMonitorExecutionSummary"
+_MMESL = "ModelMonitorExecutionSummaryList"
+_LMMEO = "ListModelMonitorExecutionsOutput"
+_cLMMERo = "com.amazonaws.sagemaker#ListModelMonitorExecutionsResponse"
+_MMESod = "ModelMonitorExecutionSummaries"
+_LMME = "ListModelMonitorExecutions"
+_MPGSB = "ModelPackageGroupSortBy"
+_LMPGI = "ListModelPackageGroupsInput"
+_MPGSo = "ModelPackageGroupSummary"
+_MPGSL = "ModelPackageGroupSummaryList"
+_LMPGO = "ListModelPackageGroupsOutput"
+_LMPG = "ListModelPackageGroups"
 _MPTo = "ModelPackageType"
+_VERSIONED = "VERSIONED"
+_Ver = "Versioned"
+_UNVERSIONED = "UNVERSIONED"
+_Unv = "Unversioned"
+_MPSB = "ModelPackageSortBy"
 _LMPI = "ListModelPackagesInput"
 _MPSod = "ModelPackageSummary"
 _MPSL = "ModelPackageSummaryList"
@@ -220,46 +240,165 @@ _PESip = "PipelineExecutionSummaries"
 _LPE = "ListPipelineExecutions"
 _LPESI = "ListPipelineExecutionStepsInput"
 _cLPESR = "com.amazonaws.sagemaker#ListPipelineExecutionStepsRequest"
-_MSM = "ModelStepMetadata"
-_PJSM = "ProcessingJobStepMetadata"
-_QCSM = "QualityCheckStepMetadata"
-_BUFDCS = "BaselineUsedForDriftCheckStatistics"
-_CBS = "CalculatedBaselineStatistics"
-_RMSM = "RegisterModelStepMetadata"
-_TJSM = "TrainingJobStepMetadata"
-_TJSMr = "TransformJobStepMetadata"
-_TJSMD = "TuningJobStepMetaData"
-_PESM = "PipelineExecutionStepMetadata"
-_PJ = "ProcessingJob"
-_TJra = "TransformJob"
-_TJu = "TuningJob"
-_RMeg = "RegisterModel"
-_Cond = "Condition"
-_Cal = "Callback"
-_Lam = "Lambda"
-_EMR = "EMR"
-_EMRS = "EMRServerless"
-_QC = "QualityCheck"
-_CCla = "ClarifyCheck"
-_Fai = "Fail"
-_AMLJ = "AutoMLJob"
-_ECndpoi = "EndpointConfig"
-_BCM = "BedrockCustomModel"
-_BCMD = "BedrockCustomModelDeployment"
-_BPMT = "BedrockProvisionedModelThroughput"
-_BMI = "BedrockModelImport"
-_ICnfer = "InferenceComponent"
-_Line = "Lineage"
-_At = "Athena"
-_Cle = "Cleanup"
-_FEo = "ForEach"
-_SER = "SelectiveExecutionResult"
 _LPESO = "ListPipelineExecutionStepsOutput"
 _cLPESRo = "com.amazonaws.sagemaker#ListPipelineExecutionStepsResponse"
 _PESipel = "PipelineExecutionSteps"
 _LPES = "ListPipelineExecutionSteps"
 
-STRING3072: StaticSchema = (3, n0, _String___, 0)
+LIST_MODEL_MONITOR_EXECUTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LMMEI,
+    {_sSI: _cLMMER, _sm: None},
+    (_MMCNOA, _SEt, _SAch, _SBc, _NTe, _MRa),
+    (
+        (lambda: schemas.MODEL_MONITOR_CONFIG_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_MONITOR_EXECUTION_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+    ),
+)
+
+LIST_MODEL_MONITOR_EXECUTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LMMEO,
+    {_sSI: _cLMMERo, _smi: None},
+    (_MMESod, _NTe),
+    (
+        (lambda: MODEL_MONITOR_EXECUTION_SUMMARY_LIST, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_MODEL_MONITOR_EXECUTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LMME,
+    0,
+    LIST_MODEL_MONITOR_EXECUTIONS_INPUT,
+    LIST_MODEL_MONITOR_EXECUTIONS_OUTPUT,
+    (),
+)
+
+MODEL_MONITOR_EXECUTION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _MMESo,
+    0,
+    (_SAc, _S, _SAt, _EAnd, _TSra, _RCea),
+    (
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_MONITOR_EXECUTION_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: schemas.MODEL_MONITOR_EXECUTION_REASON_CODE, 0),
+    ),
+)
+
+MODEL_MONITOR_EXECUTION_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _MMESL,
+    0,
+    (_me,),
+    ((MODEL_MONITOR_EXECUTION_SUMMARY, 0),),
+)
+
+MODEL_PACKAGE_GROUP_SORT_BY: StaticSchema = (
+    14,
+    n0,
+    _MPGSB,
+    0,
+    (_NAME, _CT__),
+    ((-1, {_sV: _Na}), (-1, {_sV: _CT})),
+)
+
+LIST_MODEL_PACKAGE_GROUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LMPGI,
+    {_sm: None},
+    (_CTA, _CTB, _MRa, _NCa, _NTe, _SBo, _SOo, _CAFO),
+    (
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (MODEL_PACKAGE_GROUP_SORT_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+        (lambda: schemas.CROSS_ACCOUNT_FILTER_OPTION, 0),
+    ),
+)
+
+LIST_MODEL_PACKAGE_GROUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LMPGO,
+    {_smi: None},
+    (_MPGSL, _NTe),
+    (
+        (lambda: MODEL_PACKAGE_GROUP_SUMMARY_LIST, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_MODEL_PACKAGE_GROUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _LMPG,
+    0,
+    LIST_MODEL_PACKAGE_GROUPS_INPUT,
+    LIST_MODEL_PACKAGE_GROUPS_OUTPUT,
+    (),
+)
+
+MODEL_PACKAGE_GROUP_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _MPGSo,
+    0,
+    (_MPGN, _MPGA, _MPGD, _CT, _MPGS, _MCan),
+    (
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_PACKAGE_GROUP_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_DESCRIPTION, 0),
+        (lambda: schemas.CREATION_TIME, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_PACKAGE_GROUP_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.MANAGED_CONFIGURATION, 0),
+    ),
+)
+
+MODEL_PACKAGE_GROUP_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _MPGSL,
+    0,
+    (_me,),
+    ((MODEL_PACKAGE_GROUP_SUMMARY, 0),),
+)
+
+MODEL_PACKAGE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _MPTo,
+    0,
+    (_VERSIONED, _UNVERSIONED, _BOTH),
+    ((-1, {_sV: _Ver}), (-1, {_sV: _Unv}), (-1, {_sV: _Bo})),
+)
+
+MODEL_PACKAGE_SORT_BY: StaticSchema = (
+    14,
+    n0,
+    _MPSB,
+    0,
+    (_NAME, _CT__),
+    ((-1, {_sV: _Na}), (-1, {_sV: _CT})),
+)
 
 LIST_MODEL_PACKAGES_INPUT: StaticSchema = (
     18,
@@ -274,9 +413,9 @@ LIST_MODEL_PACKAGES_INPUT: StaticSchema = (
         (lambda: schemas.NAME_CONTAINS, 0),
         (lambda: schemas.MODEL_APPROVAL_STATUS, 0),
         (lambda: schemas.ARN_OR_NAME, 0),
-        (lambda: schemas.MODEL_PACKAGE_TYPE, 0),
+        (MODEL_PACKAGE_TYPE, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MODEL_PACKAGE_SORT_BY, 0),
+        (MODEL_PACKAGE_SORT_BY, 0),
         (lambda: schemas.SORT_ORDER, 0),
     ),
 )
@@ -1150,7 +1289,7 @@ PIPELINE_EXECUTION_SUMMARY: StaticSchema = (
         (lambda: schemas.PIPELINE_EXECUTION_STATUS, 0),
         (lambda: schemas.PIPELINE_EXECUTION_DESCRIPTION, 0),
         (lambda: schemas.PIPELINE_EXECUTION_NAME, 0),
-        (STRING3072, 0),
+        (lambda: schemas.STRING3072, 0),
         (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
     ),
 )
@@ -1198,154 +1337,4 @@ LIST_PIPELINE_EXECUTION_STEPS: StaticOperationSchema = (
     LIST_PIPELINE_EXECUTION_STEPS_INPUT,
     LIST_PIPELINE_EXECUTION_STEPS_OUTPUT,
     (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-MODEL_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _MSM,
-    0,
-    (_Ar,),
-    ((lambda: schemas.STRING256, 0),),
-)
-
-PROCESSING_JOB_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _PJSM,
-    0,
-    (_Ar,),
-    ((lambda: schemas.PROCESSING_JOB_ARN, 0),),
-)
-
-QUALITY_CHECK_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _QCSM,
-    0,
-    (_CThe, _BUFDCS, _BUFDCC, _CBS, _CBC, _MPGN, _VRi, _CJA, _SCk, _RNB),
-    (
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.STRING1024, 0),
-        (lambda: schemas.STRING1024, 0),
-        (lambda: schemas.STRING1024, 0),
-        (lambda: schemas.STRING1024, 0),
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.STRING1024, 0),
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-REGISTER_MODEL_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _RMSM,
-    0,
-    (_Ar,),
-    ((lambda: schemas.STRING256, 0),),
-)
-
-TRAINING_JOB_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _TJSM,
-    0,
-    (_Ar,),
-    ((lambda: schemas.TRAINING_JOB_ARN, 0),),
-)
-
-TRANSFORM_JOB_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _TJSMr,
-    0,
-    (_Ar,),
-    ((lambda: schemas.TRANSFORM_JOB_ARN, 0),),
-)
-
-TUNING_JOB_STEP_META_DATA: StaticSchema = (
-    18,
-    n0,
-    _TJSMD,
-    0,
-    (_Ar,),
-    ((lambda: schemas.HYPER_PARAMETER_TUNING_JOB_ARN, 0),),
-)
-
-PIPELINE_EXECUTION_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _PESM,
-    0,
-    (
-        _TJr,
-        _PJ,
-        _TJra,
-        _TJu,
-        _Mode,
-        _RMeg,
-        _Cond,
-        _Cal,
-        _Lam,
-        _EMR,
-        _EMRS,
-        _QC,
-        _CCla,
-        _Fai,
-        _AMLJ,
-        _End,
-        _ECndpoi,
-        _BCM,
-        _BCMD,
-        _BPMT,
-        _BMI,
-        _ICnfer,
-        _Line,
-        _Jo,
-        _At,
-        _Cle,
-        _FEo,
-        _HCu,
-    ),
-    (
-        (TRAINING_JOB_STEP_METADATA, 0),
-        (PROCESSING_JOB_STEP_METADATA, 0),
-        (TRANSFORM_JOB_STEP_METADATA, 0),
-        (TUNING_JOB_STEP_META_DATA, 0),
-        (MODEL_STEP_METADATA, 0),
-        (REGISTER_MODEL_STEP_METADATA, 0),
-        (lambda: schemas.CONDITION_STEP_METADATA, 0),
-        (lambda: schemas.CALLBACK_STEP_METADATA, 0),
-        (lambda: schemas.LAMBDA_STEP_METADATA, 0),
-        (lambda: schemas.EMR_STEP_METADATA, 0),
-        (lambda: schemas.EMR_SERVERLESS_STEP_METADATA, 0),
-        (QUALITY_CHECK_STEP_METADATA, 0),
-        (lambda: schemas.CLARIFY_CHECK_STEP_METADATA, 0),
-        (lambda: schemas.FAIL_STEP_METADATA, 0),
-        (lambda: schemas.AUTO_ML_JOB_STEP_METADATA, 0),
-        (lambda: schemas.ENDPOINT_STEP_METADATA, 0),
-        (lambda: schemas.ENDPOINT_CONFIG_STEP_METADATA, 0),
-        (lambda: schemas.BEDROCK_CUSTOM_MODEL_METADATA, 0),
-        (lambda: schemas.BEDROCK_CUSTOM_MODEL_DEPLOYMENT_METADATA, 0),
-        (lambda: schemas.BEDROCK_PROVISIONED_MODEL_THROUGHPUT_METADATA, 0),
-        (lambda: schemas.BEDROCK_MODEL_IMPORT_METADATA, 0),
-        (lambda: schemas.INFERENCE_COMPONENT_METADATA, 0),
-        (lambda: schemas.LINEAGE_METADATA, 0),
-        (lambda: schemas.JOB_STEP_METADATA, 0),
-        (lambda: schemas.ATHENA_STEP_METADATA, 0),
-        (lambda: schemas.CLEANUP_STEP_METADATA, 0),
-        (lambda: schemas.FOR_EACH_STEP_METADATA, 0),
-        (lambda: schemas.HUB_CONTENT_STEP_METADATA, 0),
-    ),
-)
-
-SELECTIVE_EXECUTION_RESULT: StaticSchema = (
-    18,
-    n0,
-    _SER,
-    0,
-    (_SPEA,),
-    ((lambda: schemas.PIPELINE_EXECUTION_ARN, 0),),
 )

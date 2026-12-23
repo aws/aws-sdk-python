@@ -279,8 +279,7 @@ _DC = "DeleteCertificate"
 _DMCI = "DeleteMemberCertificateInput"
 _DMCO = "DeleteMemberCertificateOutput"
 _DMC = "DeleteMemberCertificate"
-_IB = "InventoryBoolean"
-_Re = "Region"
+_RIPE = "RequestInProgressException"
 _LEE = "LimitExceededException"
 
 ACM_REVOCATION_REASON: StaticSchema = (
@@ -1310,9 +1309,14 @@ DELETE_MEMBER_CERTIFICATE: StaticOperationSchema = (
     ),
 )
 
-INVENTORY_BOOLEAN: StaticSchema = (2, n0, _IB, 0)
-
-REGION: StaticSchema = (3, n0, _Re, 0)
+REQUEST_IN_PROGRESS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _RIPE,
+    {_s: _c},
+    (_me,),
+    ((lambda: schemas.STRING, 0),),
+)
 
 LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     18,

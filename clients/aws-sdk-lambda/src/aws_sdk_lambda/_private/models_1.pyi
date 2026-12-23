@@ -48,6 +48,7 @@ from ..models import (
     DocumentDBEventSourceConfigDict,
     DurableConfig,
     DurableConfigDict,
+    DurableExecutionJob,
     Environment,
     EnvironmentDict,
     EnvironmentResponse,
@@ -82,10 +83,141 @@ from ..models import (
     ImageConfigResponse,
     KafkaSchemaRegistryConfig,
     KafkaSchemaRegistryConfigDict,
-    Layer,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class KMSInvalidStateException(ServiceError, _SerdeShape):
+    """
+    Lambda couldn't decrypt the environment variables because the state of
+    the KMS key used is not valid for Decrypt. Check the function's KMS key
+    settings.
+    """
+
+    type: str | None = ...
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class KMSNotFoundException(ServiceError, _SerdeShape):
+    """
+    Lambda couldn't decrypt the environment variables because the KMS key
+    was not found. Check the function's KMS key settings.
+    """
+
+    type: str | None = ...
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class LambdaManagedInstancesCapacityProviderConfig(_SerdeShape):
+    """
+    Configuration for Lambda-managed instances used by the capacity
+    provider.
+    """
+
+    capacity_provider_arn: str
+    """The Amazon Resource Name (ARN) of the capacity provider."""
+    per_execution_environment_max_concurrency: int | None = ...
+    """
+    The maximum number of concurrent execution environments that can run on
+    each compute instance.
+    """
+    execution_environment_memory_gi_b_per_v_cpu: float | None = ...
+    """
+    The amount of memory in GiB allocated per vCPU for execution
+    environments.
+    """
+
+class LambdaManagedInstancesCapacityProviderConfigDict(TypedDict, total=False):
+    """Dictionary form of `LambdaManagedInstancesCapacityProviderConfig`."""
+
+    capacity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the capacity provider."""
+    per_execution_environment_max_concurrency: int | None
+    """
+    The maximum number of concurrent execution environments that can run on
+    each compute instance.
+    """
+    execution_environment_memory_gi_b_per_v_cpu: float | None
+    """
+    The amount of memory in GiB allocated per vCPU for execution
+    environments.
+    """
+
+class LastUpdateStatus(UnknownEnumMixin, StrEnum):
+    SUCCESSFUL = "Successful"
+    FAILED = "Failed"
+    IN_PROGRESS = "InProgress"
+
+class LastUpdateStatusReasonCode(UnknownEnumMixin, StrEnum):
+    ENI_LIMIT_EXCEEDED = "EniLimitExceeded"
+    INSUFFICIENT_ROLE_PERMISSIONS = "InsufficientRolePermissions"
+    INVALID_CONFIGURATION = "InvalidConfiguration"
+    INTERNAL_ERROR = "InternalError"
+    SUBNET_OUT_OF_IP_ADDRESSES = "SubnetOutOfIPAddresses"
+    INVALID_SUBNET = "InvalidSubnet"
+    INVALID_SECURITY_GROUP = "InvalidSecurityGroup"
+    IMAGE_DELETED = "ImageDeleted"
+    IMAGE_ACCESS_DENIED = "ImageAccessDenied"
+    INVALID_IMAGE = "InvalidImage"
+    KMS_KEY_ACCESS_DENIED = "KMSKeyAccessDenied"
+    KMS_KEY_NOT_FOUND = "KMSKeyNotFound"
+    INVALID_STATE_KMS_KEY = "InvalidStateKMSKey"
+    DISABLED_KMS_KEY = "DisabledKMSKey"
+    EFSIO_ERROR = "EFSIOError"
+    EFS_MOUNT_CONNECTIVITY_ERROR = "EFSMountConnectivityError"
+    EFS_MOUNT_FAILURE = "EFSMountFailure"
+    EFS_MOUNT_TIMEOUT = "EFSMountTimeout"
+    INVALID_RUNTIME = "InvalidRuntime"
+    INVALID_ZIP_FILE_EXCEPTION = "InvalidZipFileException"
+    FUNCTION_ERROR = "FunctionError"
+    SERVICE_QUOTA_EXCEEDED_EXCEPTION = "ServiceQuotaExceededException"
+    VCPU_LIMIT_EXCEEDED = "VcpuLimitExceeded"
+    CAPACITY_PROVIDER_SCALING_LIMIT_EXCEEDED = "CapacityProviderScalingLimitExceeded"
+    INSUFFICIENT_CAPACITY = "InsufficientCapacity"
+    EC2_REQUEST_LIMIT_EXCEEDED = "EC2RequestLimitExceeded"
+    FUNCTION_ERROR_INIT_TIMEOUT = "FunctionError.InitTimeout"
+    FUNCTION_ERROR_RUNTIME_INIT_ERROR = "FunctionError.RuntimeInitError"
+    FUNCTION_ERROR_EXTENSION_INIT_ERROR = "FunctionError.ExtensionInitError"
+    FUNCTION_ERROR_INVALID_ENTRY_POINT = "FunctionError.InvalidEntryPoint"
+    FUNCTION_ERROR_INVALID_WORKING_DIRECTORY = "FunctionError.InvalidWorkingDirectory"
+    FUNCTION_ERROR_PERMISSION_DENIED = "FunctionError.PermissionDenied"
+    FUNCTION_ERROR_TOO_MANY_EXTENSIONS = "FunctionError.TooManyExtensions"
+    FUNCTION_ERROR_INIT_RESOURCE_EXHAUSTED = "FunctionError.InitResourceExhausted"
+    DISALLOWED_BY_VPC_ENCRYPTION_CONTROL = "DisallowedByVpcEncryptionControl"
+    INCOMPATIBLE_ACCELERATOR_INSTANCE_TYPES = "IncompatibleAcceleratorInstanceTypes"
+    DEPENDENCY_ERROR = "DependencyError"
+
+@dataclass(kw_only=True)
+class Layer(_SerdeShape):
+    """
+    An [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    """
+
+    arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the function layer."""
+    code_size: int | None = ...
+    """The size of the layer archive in bytes."""
+    signing_profile_version_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for a signing profile version."""
+    signing_job_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of a signing job."""
+
+class LayerLastUpdateStatusReasonCode(UnknownEnumMixin, StrEnum):
+    INTERNAL_ERROR = "InternalError"
 
 @dataclass(kw_only=True)
 class LayersListItem(_SerdeShape):
@@ -391,6 +523,151 @@ class ListCodeSigningConfigsOutput(_SerdeShape):
     """The pagination token that's included if more results are available."""
     code_signing_configs: list[CodeSigningConfig] | None = ...
     """The code signing configurations"""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListDurableExecutionJobsInput(_SerdeShape):
+    """Dataclass for ListDurableExecutionJobsInput structure."""
+
+    function_name: str | None = ...
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    qualifier: str | None = ...
+    """
+    Return only the jobs that you started for this function version. Specify
+    a version number or `$LATEST`. For a function that uses Lambda Managed
+    Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify
+    an alias. If you also specify a version in `FunctionName`, the two
+    values must match.
+    """
+    job_statuses: list[str] | None = ...
+    """
+    Return only the jobs that have one of these statuses. Each status can
+    appear only once. Specify any of the following values:
+
+    - `IN_PROGRESS` – The job is running. A job is active while its status
+      is `IN_PROGRESS` or `CANCELLING`.
+    - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the
+      job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`,
+      or `TIMED_OUT` if it finishes before Lambda processes the
+      cancellation.
+    - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+    - `COMPLETED` – The job processed every matching execution that it
+      found.
+    - `FAILED` – The job failed. For details, see `FailureReason` in the
+      `GetDurableExecutionJob` response.
+    - `TIMED_OUT` – The job didn't finish within 12 hours.
+    """
+    job_type: str | None = ...
+    """Return only the jobs of this type."""
+    dry_run: bool | None = ...
+    """
+    Specifies whether to return only dry-run jobs (`true`) or only jobs that
+    stop executions (`false`). If you don't specify this parameter, the
+    response includes both.
+    """
+    marker: str | None = ...
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results. Use the same `FunctionName`,
+    `Qualifier`, and filters as the previous request. A pagination token
+    expires after 24 hours.
+    """
+    max_items: int | None = ...
+    """The maximum number of jobs to return (1-1000). The default is 100."""
+
+class ListDurableExecutionJobsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListDurableExecutionJobsInput`."""
+
+    function_name: Required[str]
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    qualifier: str | None
+    """
+    Return only the jobs that you started for this function version. Specify
+    a version number or `$LATEST`. For a function that uses Lambda Managed
+    Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify
+    an alias. If you also specify a version in `FunctionName`, the two
+    values must match.
+    """
+    job_statuses: Sequence[str] | None
+    """
+    Return only the jobs that have one of these statuses. Each status can
+    appear only once. Specify any of the following values:
+
+    - `IN_PROGRESS` – The job is running. A job is active while its status
+      is `IN_PROGRESS` or `CANCELLING`.
+    - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the
+      job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`,
+      or `TIMED_OUT` if it finishes before Lambda processes the
+      cancellation.
+    - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+    - `COMPLETED` – The job processed every matching execution that it
+      found.
+    - `FAILED` – The job failed. For details, see `FailureReason` in the
+      `GetDurableExecutionJob` response.
+    - `TIMED_OUT` – The job didn't finish within 12 hours.
+    """
+    job_type: str | None
+    """Return only the jobs of this type."""
+    dry_run: bool | None
+    """
+    Specifies whether to return only dry-run jobs (`true`) or only jobs that
+    stop executions (`false`). If you don't specify this parameter, the
+    response includes both.
+    """
+    marker: str | None
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results. Use the same `FunctionName`,
+    `Qualifier`, and filters as the previous request. A pagination token
+    expires after 24 hours.
+    """
+    max_items: int | None
+    """The maximum number of jobs to return (1-1000). The default is 100."""
+
+@dataclass(kw_only=True)
+class ListDurableExecutionJobsOutput(_SerdeShape):
+    """Dataclass for ListDurableExecutionJobsOutput structure."""
+
+    jobs: list[DurableExecutionJob]
+    """A list of jobs."""
+    next_marker: str | None = ...
+    """The pagination token that's included if more results are available."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2346,7 +2623,12 @@ class PublishVersionOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -4322,6 +4604,195 @@ class StopDurableExecutionOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionDetails(_SerdeShape):
+    """
+    The filters and progress of a job that `StopDurableExecutionsByFunction`
+    started. For more information, see [Stop job
+    progress](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress).
+    """
+
+    qualifier: str | None = ...
+    """
+    The function version whose executions the job stops. This field isn't
+    present for a job that covers all versions.
+    """
+    execution_statuses: list[str] | None = ...
+    """The statuses of the executions that the job stops."""
+    started_before: datetime | None = ...
+    """
+    The job stops only executions that started before this time. If you
+    didn't specify `StartedBefore` in the request, this is the time when
+    Lambda received the request.
+    """
+    dry_run: bool | None = ...
+    """
+    Specifies whether the job is a dry run, which counts the matching
+    executions without stopping them.
+    """
+    approximate_executions_to_stop_count: int | None = ...
+    """
+    The approximate number of executions that matched the filters when the
+    job counted them, before it started stopping executions. While the job
+    is counting, this value increases. Because executions can start, finish,
+    or change status while the job runs, the number of executions that the
+    job stops can differ from this count.
+    """
+    stopped_execution_count: int | None = ...
+    """
+    The number of executions that the job has stopped. This count also
+    includes executions that had already finished when the job reached them,
+    so it can be higher than the number of executions that the job changed
+    to `STOPPED`. For a dry run, this value is 0.
+    """
+    stop_reason: str | None = ...
+    """The reason that you specified when you started the job."""
+
+@dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionInput(_SerdeShape):
+    """Dataclass for StopDurableExecutionsByFunctionInput structure."""
+
+    function_name: str | None = ...
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    execution_statuses: list[str] | None = ...
+    """
+    The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`, or
+    both. Each status can appear only once. The job doesn't stop executions
+    in other statuses, including `PAUSING`.
+    """
+    qualifier: str | None = ...
+    """
+    The function version whose executions to stop. Specify a version number
+    or `$LATEST`. For a function that uses Lambda Managed Instances, you can
+    also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you
+    also specify a version in `FunctionName`, the two values must match. If
+    you don't specify a version, the job stops the executions of all
+    versions.
+    """
+    started_before: datetime | None = ...
+    """
+    Stop only executions that started before this time. The default is the
+    time when Lambda receives the request, so the job doesn't stop
+    executions that start after you call this operation. Specify the time in
+    Unix timestamp format. To allow for clock differences, the value can be
+    up to 15 minutes later than the current time.
+    """
+    stop_reason: str | None = ...
+    """
+    A description of why you're stopping the executions.
+    `GetDurableExecutionJob` returns this value. Lambda doesn't add it to
+    the stopped executions. Don't include sensitive information.
+    """
+    dry_run: bool | None = ...
+    """
+    Specifies whether to count the executions that match the filters without
+    stopping them. `GetDurableExecutionJob` returns the count in
+    `ApproximateExecutionsToStopCount`. A dry-run job counts toward the same
+    job limits as a job that stops executions. The default value is `false`.
+    For more information, see [Preview a stop job with a dry
+    run](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run).
+    """
+
+class StopDurableExecutionsByFunctionInputDict(TypedDict, total=False):
+    """Dictionary form of `StopDurableExecutionsByFunctionInput`."""
+
+    function_name: Required[str]
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    execution_statuses: Required[Sequence[str]]
+    """
+    The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`, or
+    both. Each status can appear only once. The job doesn't stop executions
+    in other statuses, including `PAUSING`.
+    """
+    qualifier: str | None
+    """
+    The function version whose executions to stop. Specify a version number
+    or `$LATEST`. For a function that uses Lambda Managed Instances, you can
+    also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you
+    also specify a version in `FunctionName`, the two values must match. If
+    you don't specify a version, the job stops the executions of all
+    versions.
+    """
+    started_before: datetime | None
+    """
+    Stop only executions that started before this time. The default is the
+    time when Lambda receives the request, so the job doesn't stop
+    executions that start after you call this operation. Specify the time in
+    Unix timestamp format. To allow for clock differences, the value can be
+    up to 15 minutes later than the current time.
+    """
+    stop_reason: str | None
+    """
+    A description of why you're stopping the executions.
+    `GetDurableExecutionJob` returns this value. Lambda doesn't add it to
+    the stopped executions. Don't include sensitive information.
+    """
+    dry_run: bool | None
+    """
+    Specifies whether to count the executions that match the filters without
+    stopping them. `GetDurableExecutionJob` returns the count in
+    `ApproximateExecutionsToStopCount`. A dry-run job counts toward the same
+    job limits as a job that stops executions. The default value is `false`.
+    For more information, see [Preview a stop job with a dry
+    run](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run).
+    """
+
+@dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionOutput(_SerdeShape):
+    """Dataclass for StopDurableExecutionsByFunctionOutput structure."""
+
+    job_id: str
+    """The ID of the job. Use this ID to get or cancel the job."""
+    job_status: str
+    """The status of the job. A new job has the status `IN_PROGRESS`."""
+    job_type: str
+    """The type of job."""
+    start_timestamp: datetime
+    """The date and time when the job started, in Unix timestamp format."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class StopDurableExecutionsByFunctionStatusFilter(UnknownEnumMixin, StrEnum):
+    """An execution status that `StopDurableExecutionsByFunction` can stop."""
+
+    RUNNING = "RUNNING"
+    PAUSED = "PAUSED"
+
+@dataclass(kw_only=True)
 class SubnetIPAddressLimitReachedException(ServiceError, _SerdeShape):
     """
     Lambda couldn't set up VPC access for the Lambda function because one or
@@ -4399,7 +4870,13 @@ class TargetTrackingScalingPolicy(_SerdeShape):
     """
 
     predefined_metric_type: str
-    """The predefined metric type to track for scaling decisions."""
+    """
+    The predefined metric type to track for scaling decisions. Use
+    `LambdaCapacityProviderAverageCPUUtilization` to scale on the average
+    CPU utilization of compute instances, or
+    `LambdaCapacityProviderAverageGPUUtilization` to scale on the average
+    GPU utilization of GPU instances.
+    """
     target_value: float
     """
     The target value for the metric that the scaling policy attempts to
@@ -4410,7 +4887,13 @@ class TargetTrackingScalingPolicyDict(TypedDict, total=False):
     """Dictionary form of `TargetTrackingScalingPolicy`."""
 
     predefined_metric_type: Required[str]
-    """The predefined metric type to track for scaling decisions."""
+    """
+    The predefined metric type to track for scaling decisions. Use
+    `LambdaCapacityProviderAverageCPUUtilization` to scale on the average
+    CPU utilization of compute instances, or
+    `LambdaCapacityProviderAverageGPUUtilization` to scale on the average
+    GPU utilization of GPU instances.
+    """
     target_value: Required[float]
     """
     The target value for the metric that the scaling policy attempts to
@@ -4455,6 +4938,7 @@ class ThrottleReason(UnknownEnumMixin, StrEnum):
     )
     CALLER_RATE_LIMIT_EXCEEDED = "CallerRateLimitExceeded"
     CONCURRENT_SNAPSHOT_CREATE_LIMIT_EXCEEDED = "ConcurrentSnapshotCreateLimitExceeded"
+    CONCURRENT_JOB_LIMIT_EXCEEDED = "ConcurrentJobLimitExceeded"
 
 @dataclass(kw_only=True)
 class TooManyRequestsException(ServiceError, _SerdeShape):
@@ -4793,7 +5277,8 @@ class UpdateEventSourceMappingInput(_SerdeShape):
     - **Amazon Kinesis** – Default 100. Max 10,000.
     - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     - **Amazon Simple Queue Service** – Default 10. For standard queues the
-      max is 10,000. For FIFO queues the max is 10.
+      max is 10,000. For FIFO queues, the max is 10,000 if the event source
+      mapping uses provisioned mode. Otherwise, the max is 10.
     - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
     - **Self-managed Apache Kafka** – Default 100. Max 10,000.
@@ -4852,6 +5337,9 @@ class UpdateEventSourceMappingInput(_SerdeShape):
     Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     when you set `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
 
     Not supported for Kafka event source mappings when `ConsumptionMode` is
     `Queue`.
@@ -4970,7 +5458,8 @@ class UpdateEventSourceMappingInputDict(TypedDict, total=False):
     - **Amazon Kinesis** – Default 100. Max 10,000.
     - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     - **Amazon Simple Queue Service** – Default 10. For standard queues the
-      max is 10,000. For FIFO queues the max is 10.
+      max is 10,000. For FIFO queues, the max is 10,000 if the event source
+      mapping uses provisioned mode. Otherwise, the max is 10.
     - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
     - **Self-managed Apache Kafka** – Default 100. Max 10,000.
@@ -5033,6 +5522,9 @@ class UpdateEventSourceMappingInputDict(TypedDict, total=False):
     Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     when you set `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
 
     Not supported for Kafka event source mappings when `ConsumptionMode` is
     `Queue`.
@@ -5173,6 +5665,9 @@ class UpdateEventSourceMappingOutput(_SerdeShape):
     Related setting: For streams and Amazon SQS event sources, when you set
     `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
     """
     parallelization_factor: int | None = ...
     """
@@ -5692,7 +6187,12 @@ class UpdateFunctionCodeOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -5880,7 +6380,12 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
 
 class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateFunctionConfigurationInput`."""
@@ -6060,7 +6565,12 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     uses.
     """
     accelerator_config: AcceleratorConfig | AcceleratorConfigDict | None
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
 
 @dataclass(kw_only=True)
 class UpdateFunctionConfigurationOutput(_SerdeShape):
@@ -6246,7 +6756,12 @@ class UpdateFunctionConfigurationOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

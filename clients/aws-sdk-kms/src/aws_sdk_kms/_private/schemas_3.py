@@ -133,6 +133,7 @@ _MTe = "MessageType"
 _RAW = "RAW"
 _DIGEST = "DIGEST"
 _EM_ = "EXTERNAL_MU"
+_PH = "PRE_HASH"
 _PKPI = "PutKeyPolicyInput"
 _cPKPR = "com.amazonaws.kms#PutKeyPolicyRequest"
 _PKPO = "PutKeyPolicyOutput"
@@ -648,8 +649,8 @@ MESSAGE_TYPE: StaticSchema = (
     n0,
     _MTe,
     0,
-    (_RAW, _DIGEST, _EM_),
-    ((-1, {_sV: _RAW}), (-1, {_sV: _DIGEST}), (-1, {_sV: _EM_})),
+    (_RAW, _DIGEST, _EM_, _PH),
+    ((-1, {_sV: _RAW}), (-1, {_sV: _DIGEST}), (-1, {_sV: _EM_}), (-1, {_sV: _PH})),
 )
 
 PUT_KEY_POLICY_INPUT: StaticSchema = (

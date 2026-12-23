@@ -17,6 +17,7 @@ _RI = "RevisionId"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _smith = "smithy.api#error"
+_c = "client"
 _sE = "smithy.api#httpError"
 _T = "Type"
 _Me = "Message"
@@ -31,7 +32,6 @@ _V = "Version"
 _N = "Name"
 _me = "member"
 _APl = "AllowedPublishers"
-_Wa = "Warn"
 _E = "Error"
 _Ta = "Tags"
 _KMSKA = "KMSKeyArn"
@@ -40,10 +40,7 @@ _Mar = "Marker"
 _MI = "MaxItems"
 _NM = "NextMarker"
 _CSCI = "CodeSigningConfigId"
-_CSP = "CodeSigningPolicy"
-_En = "Enforce"
 _CSPo = "CodeSigningPolicies"
-_UAOD = "UntrustedArtifactOnDeployment"
 _CCSCI = "CreateCodeSigningConfigInput"
 _cCCSCR = "com.amazonaws.lambda#CreateCodeSigningConfigRequest"
 _CSCA = "CodeSigningConfigArn"
@@ -112,6 +109,7 @@ _DS = "DurationSeconds"
 _CO = "CallbackOptions"
 _TS = "TimeoutSeconds"
 _HTS = "HeartbeatTimeoutSeconds"
+_CC = "ClientContext"
 _TI = "TenantId"
 _XATI = "XAmznTraceId"
 _CIO = "ChainedInvokeOptions"
@@ -239,31 +237,39 @@ _CFDo = "ContextFailedDetails"
 _CSDo = "ContextStartedDetails"
 _CSDon = "ContextSucceededDetails"
 _EIv = "EventId"
+_ETv = "EventType"
+_ESx = "ExecutionStarted"
+_ESxe = "ExecutionSucceeded"
+_EF = "ExecutionFailed"
+_ETO = "ExecutionTimedOut"
+_ESxec = "ExecutionStopped"
+_CS = "ContextStarted"
+_CSo = "ContextSucceeded"
+_CF = "ContextFailed"
+_WSa = "WaitStarted"
+_WSai = "WaitSucceeded"
+_WC = "WaitCancelled"
+_SS = "StepStarted"
+_SSt = "StepSucceeded"
+_SF = "StepFailed"
+_CIS = "ChainedInvokeStarted"
+_CISh = "ChainedInvokeSucceeded"
+_CIF = "ChainedInvokeFailed"
+_CITO = "ChainedInvokeTimedOut"
+_CISha = "ChainedInvokeStopped"
+_CSa = "CallbackStarted"
+_CSal = "CallbackSucceeded"
+_CFa = "CallbackFailed"
+_CTO = "CallbackTimedOut"
+_ICn = "InvocationCompleted"
+_EP = "ExecutionPaused"
+_ERx = "ExecutionResumed"
 _Eve = "Events"
 _GDEHO = "GetDurableExecutionHistoryOutput"
 _cGDEHRo = "com.amazonaws.lambda#GetDurableExecutionHistoryResponse"
 _GDEH = "GetDurableExecutionHistory"
+_SQEE = "ServiceQuotaExceededException"
 _B = "Blob"
-
-CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)
-
-CODE_SIGNING_POLICY: StaticSchema = (
-    14,
-    n0,
-    _CSP,
-    0,
-    (_Wa, _En),
-    ((-1, {_sV: _Wa}), (-1, {_sV: _En})),
-)
-
-CODE_SIGNING_POLICIES: StaticSchema = (
-    18,
-    n0,
-    _CSPo,
-    0,
-    (_UAOD,),
-    ((CODE_SIGNING_POLICY, 0),),
-)
 
 CREATE_CODE_SIGNING_CONFIG_INPUT: StaticSchema = (
     18,
@@ -274,7 +280,7 @@ CREATE_CODE_SIGNING_CONFIG_INPUT: StaticSchema = (
     (
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ALLOWED_PUBLISHERS, 1),
-        (CODE_SIGNING_POLICIES, 0),
+        (lambda: schemas.CODE_SIGNING_POLICIES, 0),
         (lambda: schemas.TAGS, 0),
     ),
 )
@@ -314,11 +320,11 @@ CODE_SIGNING_CONFIG: StaticSchema = (
     0,
     (_CSCI, _CSCA, _D, _APl, _CSPo, _LM),
     (
-        (CODE_SIGNING_CONFIG_ID, 1),
+        (lambda: schemas.CODE_SIGNING_CONFIG_ID, 1),
         (CODE_SIGNING_CONFIG_ARN, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ALLOWED_PUBLISHERS, 1),
-        (CODE_SIGNING_POLICIES, 1),
+        (lambda: schemas.CODE_SIGNING_POLICIES, 1),
         (lambda: schemas.TIMESTAMP, 1),
     ),
 )
@@ -511,7 +517,7 @@ UPDATE_CODE_SIGNING_CONFIG_INPUT: StaticSchema = (
         (CODE_SIGNING_CONFIG_ARN, 9),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ALLOWED_PUBLISHERS, 0),
-        (CODE_SIGNING_POLICIES, 0),
+        (lambda: schemas.CODE_SIGNING_POLICIES, 0),
     ),
 )
 
@@ -702,6 +708,8 @@ CALLBACK_OPTIONS: StaticSchema = (
     ((DURATION_SECONDS, {_sm: 0}), (DURATION_SECONDS, {_sm: 0})),
 )
 
+CLIENT_CONTEXT: StaticSchema = (3, n0, _CC, 0)
+
 TENANT_ID: StaticSchema = (3, n0, _TI, 0)
 
 X_AMZN_TRACE_ID: StaticSchema = (3, n0, _XATI, 0)
@@ -711,10 +719,11 @@ CHAINED_INVOKE_OPTIONS: StaticSchema = (
     n0,
     _CIO,
     0,
-    (_FN, _TI, _XATI),
+    (_FN, _TI, _CC, _XATI),
     (
         (lambda: schemas.NAMESPACED_FUNCTION_NAME, 1),
         (TENANT_ID, 0),
+        (CLIENT_CONTEXT, 0),
         (X_AMZN_TRACE_ID, 0),
     ),
 )
@@ -1332,5 +1341,77 @@ CONTEXT_SUCCEEDED_DETAILS: StaticSchema = (
 )
 
 EVENT_ID: StaticSchema = (7, n0, _EIv, {_sm: 1})
+
+EVENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ETv,
+    0,
+    (
+        _ESx,
+        _ESxe,
+        _EF,
+        _ETO,
+        _ESxec,
+        _CS,
+        _CSo,
+        _CF,
+        _WSa,
+        _WSai,
+        _WC,
+        _SS,
+        _SSt,
+        _SF,
+        _CIS,
+        _CISh,
+        _CIF,
+        _CITO,
+        _CISha,
+        _CSa,
+        _CSal,
+        _CFa,
+        _CTO,
+        _ICn,
+        _EP,
+        _ERx,
+    ),
+    (
+        (-1, {_sV: _ESx}),
+        (-1, {_sV: _ESxe}),
+        (-1, {_sV: _EF}),
+        (-1, {_sV: _ETO}),
+        (-1, {_sV: _ESxec}),
+        (-1, {_sV: _CS}),
+        (-1, {_sV: _CSo}),
+        (-1, {_sV: _CF}),
+        (-1, {_sV: _WSa}),
+        (-1, {_sV: _WSai}),
+        (-1, {_sV: _WC}),
+        (-1, {_sV: _SS}),
+        (-1, {_sV: _SSt}),
+        (-1, {_sV: _SF}),
+        (-1, {_sV: _CIS}),
+        (-1, {_sV: _CISh}),
+        (-1, {_sV: _CIF}),
+        (-1, {_sV: _CITO}),
+        (-1, {_sV: _CISha}),
+        (-1, {_sV: _CSa}),
+        (-1, {_sV: _CSal}),
+        (-1, {_sV: _CFa}),
+        (-1, {_sV: _CTO}),
+        (-1, {_sV: _ICn}),
+        (-1, {_sV: _EP}),
+        (-1, {_sV: _ERx}),
+    ),
+)
+
+SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _SQEE,
+    {_smith: _c, _sE: 402},
+    (_T, _Me),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
+)
 
 BLOB: StaticSchema = (1, n0, _B, 4)

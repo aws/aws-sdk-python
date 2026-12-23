@@ -25,20 +25,11 @@ _GN = "GroupName"
 _sU = "smithy.api#Unit"
 _CM = "ClientMetadata"
 _UA = "UserAttributes"
-_DM = "DeliveryMedium"
-_AN = "AttributeName"
 _UCD = "UserCreateDate"
 _ULMD = "UserLastModifiedDate"
 _E = "Enabled"
 _US = "UserStatus"
 _MFAO = "MFAOptions"
-_Us = "User"
-_ADPFUI = "AdminDisableProviderForUserInput"
-_cADPFUR = "com.amazonaws.cognitoidentityprovider#AdminDisableProviderForUserRequest"
-_ADPFUO = "AdminDisableProviderForUserOutput"
-_cADPFURo = "com.amazonaws.cognitoidentityprovider#AdminDisableProviderForUserResponse"
-_AEE = "AliasExistsException"
-_ADPFU = "AdminDisableProviderForUser"
 _ADUId = "AdminDisableUserInput"
 _cADURo = "com.amazonaws.cognitoidentityprovider#AdminDisableUserRequest"
 _ADUOd = "AdminDisableUserOutput"
@@ -77,10 +68,12 @@ _UMFASL = "UserMFASettingList"
 _AGU = "AdminGetUser"
 _AGUAFI = "AdminGetUserAuthFactorsInput"
 _cAGUAFR = "com.amazonaws.cognitoidentityprovider#AdminGetUserAuthFactorsRequest"
+_AFT = "AuthFactorType"
 _PASSWORD = "PASSWORD"
 _EO = "EMAIL_OTP"
 _SO = "SMS_OTP"
 _WA = "WEB_AUTHN"
+_ST_ = "SOFTWARE_TOKEN"
 _CUAFLT = "ConfiguredUserAuthFactorsListType"
 _AGUAFO = "AdminGetUserAuthFactorsOutput"
 _cAGUAFRo = "com.amazonaws.cognitoidentityprovider#AdminGetUserAuthFactorsResponse"
@@ -246,59 +239,25 @@ _ALUSI = "AdminListUserSessionsInput"
 _cALUSR = "com.amazonaws.cognitoidentityprovider#AdminListUserSessionsRequest"
 _SDT = "SessionDeviceType"
 _SIAT = "SessionIpAddressType"
+_SLCT = "SessionLocationCityType"
+_SLCTe = "SessionLocationCountryType"
+_SLT = "SessionLocationType"
+_STT = "SessionTypeType"
+_TOKEN = "TOKEN"
+_SSO = "SSO"
+_SDTe = "SessionDescriptionType"
+_SIe = "SessionId"
+_CDre = "CreateDate"
+_LAD = "LastActiveDate"
+_LIPA = "LastIPAddress"
+_LL = "LastLocation"
+_OSI = "OriginSessionId"
+_ICS = "IsCurrentSession"
+_SLTe = "SessionsListType"
 _ALUSO = "AdminListUserSessionsOutput"
 _cALUSRo = "com.amazonaws.cognitoidentityprovider#AdminListUserSessionsResponse"
 _Ses = "Sessions"
 _ALUS = "AdminListUserSessions"
-_CDDT = "CodeDeliveryDetailsType"
-_Dest = "Destination"
-
-ADMIN_DISABLE_PROVIDER_FOR_USER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ADPFUI,
-    {_sSI: _cADPFUR, _smit: None},
-    (_UPI, _Us),
-    (
-        (lambda: schemas.STRING_TYPE, 1),
-        (lambda: schemas.PROVIDER_USER_IDENTIFIER_TYPE, 1),
-    ),
-)
-
-ADMIN_DISABLE_PROVIDER_FOR_USER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ADPFUO,
-    {_sSI: _cADPFURo, _smith: None},
-)
-
-ADMIN_DISABLE_PROVIDER_FOR_USER: StaticOperationSchema = (
-    23,
-    n0,
-    _ADPFU,
-    0,
-    ADMIN_DISABLE_PROVIDER_FOR_USER_INPUT,
-    ADMIN_DISABLE_PROVIDER_FOR_USER_OUTPUT,
-    (
-        lambda: ALIAS_EXISTS_EXCEPTION,
-        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
-        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-        lambda: schemas.USER_NOT_FOUND_EXCEPTION,
-    ),
-)
-
-ALIAS_EXISTS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _AEE,
-    {_s: _c, _sE: 400},
-    (_m,),
-    ((lambda: schemas.MESSAGE_TYPE, 0),),
-)
 
 ADMIN_DISABLE_USER_INPUT: StaticSchema = (
     18,
@@ -559,13 +518,28 @@ ADMIN_GET_USER_AUTH_FACTORS: StaticOperationSchema = (
     ),
 )
 
+AUTH_FACTOR_TYPE: StaticSchema = (
+    14,
+    n0,
+    _AFT,
+    0,
+    (_PASSWORD, _EO, _SO, _WA, _ST_),
+    (
+        (-1, {_sV: _PASSWORD}),
+        (-1, {_sV: _EO}),
+        (-1, {_sV: _SO}),
+        (-1, {_sV: _WA}),
+        (-1, {_sV: _ST_}),
+    ),
+)
+
 CONFIGURED_USER_AUTH_FACTORS_LIST_TYPE: StaticSchema = (
     16,
     n0,
     _CUAFLT,
     0,
     (_me,),
-    ((lambda: schemas.AUTH_FACTOR_TYPE, 0),),
+    ((AUTH_FACTOR_TYPE, 0),),
 )
 
 AUTH_FLOW_TYPE: StaticSchema = (
@@ -621,8 +595,6 @@ CONTEXT_DATA_TYPE: StaticSchema = (
     ),
 )
 
-SESSION_TYPE: StaticSchema = (3, n0, _STe, 4)
-
 ADMIN_INITIATE_AUTH_INPUT: StaticSchema = (
     18,
     n0,
@@ -637,7 +609,7 @@ ADMIN_INITIATE_AUTH_INPUT: StaticSchema = (
         (lambda: schemas.CLIENT_METADATA_TYPE, 0),
         (lambda: schemas.ANALYTICS_METADATA_TYPE, 0),
         (CONTEXT_DATA_TYPE, 0),
-        (SESSION_TYPE, 0),
+        (lambda: schemas.SESSION_TYPE, 0),
     ),
 )
 
@@ -649,7 +621,7 @@ ADMIN_INITIATE_AUTH_OUTPUT: StaticSchema = (
     (_CN, _Se, _CP, _AR, _AC),
     (
         (lambda: CHALLENGE_NAME_TYPE, 0),
-        (SESSION_TYPE, 0),
+        (lambda: schemas.SESSION_TYPE, 0),
         (lambda: CHALLENGE_PARAMETERS_TYPE, 0),
         (lambda: AUTHENTICATION_RESULT_TYPE, 0),
         (lambda: AVAILABLE_CHALLENGE_LIST_TYPE, 0),
@@ -847,7 +819,7 @@ ADMIN_LINK_PROVIDER_FOR_USER: StaticOperationSchema = (
     ADMIN_LINK_PROVIDER_FOR_USER_INPUT,
     ADMIN_LINK_PROVIDER_FOR_USER_OUTPUT,
     (
-        ALIAS_EXISTS_EXCEPTION,
+        lambda: schemas.ALIAS_EXISTS_EXCEPTION,
         lambda: schemas.INTERNAL_ERROR_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
@@ -1179,7 +1151,7 @@ ADMIN_LIST_USER_SESSIONS_OUTPUT: StaticSchema = (
     _ALUSO,
     {_sSI: _cALUSRo, _smith: None},
     (_Ses, _NT),
-    ((lambda: schemas.SESSIONS_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY, 0)),
+    ((lambda: SESSIONS_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY, 0)),
 )
 
 ADMIN_LIST_USER_SESSIONS: StaticOperationSchema = (
@@ -1204,15 +1176,53 @@ SESSION_DEVICE_TYPE: StaticSchema = (3, n0, _SDT, 0)
 
 SESSION_IP_ADDRESS_TYPE: StaticSchema = (3, n0, _SIAT, 4)
 
-CODE_DELIVERY_DETAILS_TYPE: StaticSchema = (
+SESSION_LOCATION_CITY_TYPE: StaticSchema = (3, n0, _SLCT, 0)
+
+SESSION_LOCATION_COUNTRY_TYPE: StaticSchema = (3, n0, _SLCTe, 0)
+
+SESSION_LOCATION_TYPE: StaticSchema = (
     18,
     n0,
-    _CDDT,
+    _SLT,
     0,
-    (_Dest, _DM, _AN),
+    (_C, _Co),
+    ((SESSION_LOCATION_CITY_TYPE, 0), (SESSION_LOCATION_COUNTRY_TYPE, 0)),
+)
+
+SESSION_TYPE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _STT,
+    0,
+    (_TOKEN, _SSO),
+    ((-1, {_sV: _TOKEN}), (-1, {_sV: _SSO})),
+)
+
+SESSION_DESCRIPTION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _SDTe,
+    0,
+    (_SIe, _STe, _CI, _CDre, _LAD, _DTe, _LIPA, _LL, _OSI, _ICS),
     (
-        (lambda: schemas.STRING_TYPE, 0),
-        (lambda: schemas.DELIVERY_MEDIUM_TYPE, 0),
-        (lambda: schemas.ATTRIBUTE_NAME_TYPE, 0),
+        (lambda: schemas.SESSION_ID_TYPE, 0),
+        (SESSION_TYPE_TYPE, 0),
+        (lambda: schemas.CLIENT_ID_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (SESSION_DEVICE_TYPE, 0),
+        (SESSION_IP_ADDRESS_TYPE, 0),
+        (SESSION_LOCATION_TYPE, 0),
+        (lambda: schemas.SESSION_ID_TYPE, 0),
+        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
     ),
+)
+
+SESSIONS_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _SLTe,
+    0,
+    (_me,),
+    ((SESSION_DESCRIPTION_TYPE, 0),),
 )

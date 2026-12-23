@@ -151,7 +151,7 @@ _PLO = "PutLexiconOutput"
 _UPAE = "UnsupportedPlsAlphabetException"
 _UPLE = "UnsupportedPlsLanguageException"
 _PL = "PutLexicon"
-_Te = "Text"
+_Tex = "Text"
 _TEe = "TextEvent"
 _SSSSAS = "StartSpeechSynthesisStreamActionStream"
 _SSSSI = "StartSpeechSynthesisStreamInput"
@@ -866,14 +866,14 @@ UNSUPPORTED_PLS_LANGUAGE_EXCEPTION: StaticSchema = (
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
-TEXT: StaticSchema = (3, n0, _Te, 0)
+TEXT: StaticSchema = (3, n0, _Tex, 0)
 
 TEXT_EVENT: StaticSchema = (
     18,
     n0,
     _TEe,
     0,
-    (_Te, _TT, _FSC),
+    (_Tex, _TT, _FSC),
     ((TEXT, 1), (TEXT_TYPE, 0), (FLUSH_STREAM_CONFIGURATION, 0)),
 )
 
@@ -972,7 +972,7 @@ START_SPEECH_SYNTHESIS_TASK_INPUT: StaticSchema = (
     n0,
     _SSSTI,
     {_smithy: None},
-    (_Eng, _LC, _LNex, _OF, _OSBN, _OSKP, _SRa, _STA, _SMTp, _Te, _TT, _VI),
+    (_Eng, _LC, _LNex, _OF, _OSBN, _OSKP, _SRa, _STA, _SMTp, _Tex, _TT, _VI),
     (
         (lambda: schemas.ENGINE, 0),
         (lambda: schemas.LANGUAGE_CODE, 0),
@@ -1041,7 +1041,7 @@ SYNTHESIZE_SPEECH_INPUT: StaticSchema = (
     n0,
     _SSI,
     {_smithy: None},
-    (_Eng, _LC, _LNex, _OF, _SRa, _SMTp, _Te, _TT, _VI),
+    (_Eng, _LC, _LNex, _OF, _SRa, _SMTp, _Tex, _TT, _VI),
     (
         (lambda: schemas.ENGINE, 0),
         (lambda: schemas.LANGUAGE_CODE, 0),

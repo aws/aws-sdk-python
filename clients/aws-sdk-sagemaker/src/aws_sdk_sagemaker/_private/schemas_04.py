@@ -18,6 +18,8 @@ _MP__ = "ML_P5_48XLARGE"
 _mlpx = "ml.p5.48xlarge"
 _MP___ = "ML_P5_4XLARGE"
 _mlpxl = "ml.p5.4xlarge"
+_MPG = "ML_P6E_GB200_36XLARGE"
+_mg = "ml.p6e-gb200.36xlarge"
 _MT = "ML_TRN1_32XLARGE"
 _mlt = "ml.trn1.32xlarge"
 _MT_ = "ML_TRN1N_32XLARGE"
@@ -38,8 +40,6 @@ _MG_____ = "ML_G5_24XLARGE"
 _mlgxlarge = "ml.g5.24xlarge"
 _MG______ = "ML_G5_48XLARGE"
 _mlgxlarge_ = "ml.g5.48xlarge"
-_MCL = "ML_C5_LARGE"
-_mlc = "ml.c5.large"
 _MCX = "ML_C5_XLARGE"
 _mlcx = "ml.c5.xlarge"
 _MC = "ML_C5_2XLARGE"
@@ -48,12 +48,16 @@ _MC_ = "ML_C5_4XLARGE"
 _mlcxla = "ml.c5.4xlarge"
 _MC__ = "ML_C5_9XLARGE"
 _mlcxlar = "ml.c5.9xlarge"
-_MC___ = "ML_C5_12XLARGE"
-_mlcxlarg = "ml.c5.12xlarge"
 _MC____ = "ML_C5_18XLARGE"
 _mlcxlarge = "ml.c5.18xlarge"
-_MC_____ = "ML_C5_24XLARGE"
-_mlcxlarge_ = "ml.c5.24xlarge"
+_MC______ = "ML_C5N_2XLARGE"
+_mlcnx = "ml.c5n.2xlarge"
+_MC_______ = "ML_C5N_4XLARGE"
+_mlcnxl = "ml.c5n.4xlarge"
+_MC________ = "ML_C5N_9XLARGE"
+_mlcnxla = "ml.c5n.9xlarge"
+_MC_________ = "ML_C5N_18XLARGE"
+_mlcnxlar = "ml.c5n.18xlarge"
 _MML = "ML_M5_LARGE"
 _mlm = "ml.m5.large"
 _MMX = "ML_M5_XLARGE"
@@ -62,12 +66,8 @@ _MM = "ML_M5_2XLARGE"
 _mlmxl = "ml.m5.2xlarge"
 _MM_ = "ML_M5_4XLARGE"
 _mlmxla = "ml.m5.4xlarge"
-_MM__ = "ML_M5_8XLARGE"
-_mlmxlar = "ml.m5.8xlarge"
 _MM___ = "ML_M5_12XLARGE"
 _mlmxlarg = "ml.m5.12xlarge"
-_MM____ = "ML_M5_16XLARGE"
-_mlmxlarge = "ml.m5.16xlarge"
 _MM_____ = "ML_M5_24XLARGE"
 _mlmxlarge_ = "ml.m5.24xlarge"
 _MTM = "ML_T3_MEDIUM"
@@ -110,12 +110,14 @@ _MG_____________________ = "ML_G6E_24XLARGE"
 _mlgexlarge = "ml.g6e.24xlarge"
 _MG______________________ = "ML_G6E_48XLARGE"
 _mlgexlarge_ = "ml.g6e.48xlarge"
+_MP____ = "ML_P5E_48XLARGE"
+_mlpe = "ml.p5e.48xlarge"
 _MP_____ = "ML_P5EN_48XLARGE"
 _mlpen = "ml.p5en.48xlarge"
 _MPB = "ML_P6_B200_48XLARGE"
 _mb = "ml.p6-b200.48xlarge"
-_MCL__ = "ML_C6I_LARGE"
-_mlci = "ml.c6i.large"
+_MT____ = "ML_TRN2_48XLARGE"
+_mltrnx = "ml.trn2.48xlarge"
 _MCX_ = "ML_C6I_XLARGE"
 _mlcix = "ml.c6i.xlarge"
 _MC__________ = "ML_C6I_2XLARGE"
@@ -204,6 +206,8 @@ _MR____________ = "ML_R7I_24XLARGE"
 _mlrixlarge________ = "ml.r7i.24xlarge"
 _MR_____________ = "ML_R7I_48XLARGE"
 _mlrixlarge_________ = "ml.r7i.48xlarge"
+_MR______________ = "ML_R5D_16XLARGE"
+_mlrd = "ml.r5d.16xlarge"
 _MG_______________________ = "ML_G7E_2XLARGE"
 _mlgexlarge__ = "ml.g7e.2xlarge"
 _MG________________________ = "ML_G7E_4XLARGE"
@@ -216,6 +220,8 @@ _MG___________________________ = "ML_G7E_24XLARGE"
 _mlgexlarge______ = "ml.g7e.24xlarge"
 _MG____________________________ = "ML_G7E_48XLARGE"
 _mlgexlarge_______ = "ml.g7e.48xlarge"
+_MPB_ = "ML_P6_B300_48XLARGE"
+_mb_ = "ml.p6-b300.48xlarge"
 _MGX___ = "ML_G4DN_XLARGE"
 _mlgd = "ml.g4dn.xlarge"
 _MG_____________________________ = "ML_G4DN_2XLARGE"
@@ -243,13 +249,6 @@ _mlgxlarge_______________ = "ml.g7.48xlarge"
 _IT = "InstanceType"
 _me = "member"
 _Ac = "Accept"
-_ENABLED = "ENABLED"
-_DISABLED = "DISABLED"
-_S = "Status"
-_F = "Failed"
-_CT = "CreationTime"
-_E = "Enabled"
-_D = "Disabled"
 _k = "key"
 _v = "value"
 _IGN = "InstanceGroupName"
@@ -261,18 +260,30 @@ _SDS = "S3DataSource"
 _NONE = "NONE"
 _En = "Environment"
 _CTon = "ContentType"
-_MML_______ = "ML_M5D_LARGE"
-_mlmd = "ml.m5d.large"
-_MMX________ = "ML_M5D_XLARGE"
-_mlmdx = "ml.m5d.xlarge"
-_MM__________________________________________________ = "ML_M5D_2XLARGE"
-_mlmdxl = "ml.m5d.2xlarge"
-_MM___________________________________________________ = "ML_M5D_4XLARGE"
-_mlmdxla = "ml.m5d.4xlarge"
-_MM____________________________________________________ = "ML_M5D_12XLARGE"
-_mlmdxlar = "ml.m5d.12xlarge"
-_MM_____________________________________________________ = "ML_M5D_24XLARGE"
-_mlmdxlarg = "ml.m5d.24xlarge"
+_MMX_______ = "ML_M4_XLARGE"
+_mlmxlarge__ = "ml.m4.xlarge"
+_MM______________________________________________ = "ML_M4_2XLARGE"
+_mlmxlarge___ = "ml.m4.2xlarge"
+_MM_______________________________________________ = "ML_M4_4XLARGE"
+_mlmxlarge____ = "ml.m4.4xlarge"
+_MM________________________________________________ = "ML_M4_10XLARGE"
+_mlmxlarge_____ = "ml.m4.10xlarge"
+_MM_________________________________________________ = "ML_M4_16XLARGE"
+_mlmxlarge______ = "ml.m4.16xlarge"
+_MCX______ = "ML_C4_XLARGE"
+_mlcxlarge__ = "ml.c4.xlarge"
+_MC___________________________________________ = "ML_C4_2XLARGE"
+_mlcxlarge___ = "ml.c4.2xlarge"
+_MC____________________________________________ = "ML_C4_4XLARGE"
+_mlcxlarge____ = "ml.c4.4xlarge"
+_MC_____________________________________________ = "ML_C4_8XLARGE"
+_mlcxlarge_____ = "ml.c4.8xlarge"
+_MPX = "ML_P2_XLARGE"
+_mlpxla = "ml.p2.xlarge"
+_MP______ = "ML_P2_8XLARGE"
+_mlpxlar = "ml.p2.8xlarge"
+_MP_______ = "ML_P2_16XLARGE"
+_mlpxlarg = "ml.p2.16xlarge"
 _MP________ = "ML_P3_2XLARGE"
 _mlpxlarge = "ml.p3.2xlarge"
 _MP_________ = "ML_P3_8XLARGE"
@@ -291,6 +302,18 @@ _MR_________________ = "ML_R5_12XLARGE"
 _mlrxlar = "ml.r5.12xlarge"
 _MR__________________ = "ML_R5_24XLARGE"
 _mlrxlarg = "ml.r5.24xlarge"
+_MRL___ = "ML_R5D_LARGE"
+_mlrdl = "ml.r5d.large"
+_MRX___ = "ML_R5D_XLARGE"
+_mlrdx = "ml.r5d.xlarge"
+_MR___________________ = "ML_R5D_2XLARGE"
+_mlrdxl = "ml.r5d.2xlarge"
+_MR____________________ = "ML_R5D_4XLARGE"
+_mlrdxla = "ml.r5d.4xlarge"
+_MR_____________________ = "ML_R5D_12XLARGE"
+_mlrdxlar = "ml.r5d.12xlarge"
+_MR______________________ = "ML_R5D_24XLARGE"
+_mlrdxlarg = "ml.r5d.24xlarge"
 _MT______ = "ML_TRN1_2XLARGE"
 _mltrnxl = "ml.trn1.2xlarge"
 _MCL___________ = "ML_C7I_LARGE"
@@ -316,27 +339,178 @@ _mlcixlarge__________ = "ml.c7i.48xlarge"
 _DS = "DataSource"
 _IDC = "InputDataConfig"
 _TIM = "TrainingInputMode"
-_CEo = "ContainerEntrypoint"
-_CAo = "ContainerArguments"
-_Pe = "Pending"
-_Del = "Deleting"
-_HP = "HyperParameters"
+_HPy = "HyperParameters"
 _RECORDIO = "RECORDIO"
 _RIO = "RecordIO"
 _KKI = "KmsKeyId"
 _ODC = "OutputDataConfig"
 _SOP = "S3OutputPath"
+_TITra = "TrainingInstanceType"
 _MP___________ = "ML_P3DN_24XLARGE"
 _mlpd = "ml.p3dn.24xlarge"
+_MCX____________ = "ML_C5N_XLARGE"
+_mlcnxlarg = "ml.c5n.xlarge"
+_MR_____________________________________________ = "ML_R5D_8XLARGE"
+_mlrdxlarge = "ml.r5d.8xlarge"
 _MR______________________________________________ = "ML_R5_8XLARGE"
 _mlrxlarge = "ml.r5.8xlarge"
 _MR_______________________________________________ = "ML_R5_16XLARGE"
 _mlrxlarge_ = "ml.r5.16xlarge"
+_MML_________ = "ML_M8I_LARGE"
+_mlmila = "ml.m8i.large"
+_MMX__________ = "ML_M8I_XLARGE"
+_mlmixlarge___________ = "ml.m8i.xlarge"
+_MM___________________________________________________________ = "ML_M8I_2XLARGE"
+_mlmixlarge____________ = "ml.m8i.2xlarge"
+_MM____________________________________________________________ = "ML_M8I_4XLARGE"
+_mlmixlarge_____________ = "ml.m8i.4xlarge"
+_MM_____________________________________________________________ = "ML_M8I_8XLARGE"
+_mlmixlarge______________ = "ml.m8i.8xlarge"
+_MM______________________________________________________________ = "ML_M8I_12XLARGE"
+_mlmixlarge_______________ = "ml.m8i.12xlarge"
+_MM_______________________________________________________________ = "ML_M8I_16XLARGE"
+_mlmixlarge________________ = "ml.m8i.16xlarge"
+_MM________________________________________________________________ = "ML_M8I_24XLARGE"
+_mlmixlarge_________________ = "ml.m8i.24xlarge"
+_MM_________________________________________________________________ = "ML_M8I_32XLARGE"
+_mlmixlarge__________________ = "ml.m8i.32xlarge"
+_MM__________________________________________________________________ = (
+    "ML_M8I_48XLARGE"
+)
+_mlmixlarge___________________ = "ml.m8i.48xlarge"
+_MM___________________________________________________________________ = (
+    "ML_M8I_96XLARGE"
+)
+_mlmixlarge____________________ = "ml.m8i.96xlarge"
+_MCX_____________ = "ML_C8I_XLARGE"
+_mlcixlarge___________ = "ml.c8i.xlarge"
+_MC__________________________________________________________________________ = (
+    "ML_C8I_2XLARGE"
+)
+_mlcixlarge____________ = "ml.c8i.2xlarge"
+_MC___________________________________________________________________________ = (
+    "ML_C8I_4XLARGE"
+)
+_mlcixlarge_____________ = "ml.c8i.4xlarge"
+_MC____________________________________________________________________________ = (
+    "ML_C8I_8XLARGE"
+)
+_mlcixlarge______________ = "ml.c8i.8xlarge"
+_MC_____________________________________________________________________________ = (
+    "ML_C8I_12XLARGE"
+)
+_mlcixlarge_______________ = "ml.c8i.12xlarge"
+_MC______________________________________________________________________________ = (
+    "ML_C8I_16XLARGE"
+)
+_mlcixlarge________________ = "ml.c8i.16xlarge"
+_MC_______________________________________________________________________________ = (
+    "ML_C8I_24XLARGE"
+)
+_mlcixlarge_________________ = "ml.c8i.24xlarge"
+_MC________________________________________________________________________________ = (
+    "ML_C8I_32XLARGE"
+)
+_mlcixlarge__________________ = "ml.c8i.32xlarge"
+_MC_________________________________________________________________________________ = (
+    "ML_C8I_48XLARGE"
+)
+_mlcixlarge___________________ = "ml.c8i.48xlarge"
+_MC__________________________________________________________________________________ = "ML_C8I_96XLARGE"
+_mlcixlarge____________________ = "ml.c8i.96xlarge"
+_MRL________ = "ML_R8I_LARGE"
+_mlrila = "ml.r8i.large"
+_MRX________ = "ML_R8I_XLARGE"
+_mlrixlarge__________ = "ml.r8i.xlarge"
+_MR________________________________________________ = "ML_R8I_2XLARGE"
+_mlrixlarge___________ = "ml.r8i.2xlarge"
+_MR_________________________________________________ = "ML_R8I_4XLARGE"
+_mlrixlarge____________ = "ml.r8i.4xlarge"
+_MR__________________________________________________ = "ML_R8I_8XLARGE"
+_mlrixlarge_____________ = "ml.r8i.8xlarge"
+_MR___________________________________________________ = "ML_R8I_12XLARGE"
+_mlrixlarge______________ = "ml.r8i.12xlarge"
+_MR____________________________________________________ = "ML_R8I_16XLARGE"
+_mlrixlarge_______________ = "ml.r8i.16xlarge"
+_MR_____________________________________________________ = "ML_R8I_24XLARGE"
+_mlrixlarge________________ = "ml.r8i.24xlarge"
+_MR______________________________________________________ = "ML_R8I_32XLARGE"
+_mlrixlarge_________________ = "ml.r8i.32xlarge"
+_MR_______________________________________________________ = "ML_R8I_48XLARGE"
+_mlrixlarge__________________ = "ml.r8i.48xlarge"
+_MR________________________________________________________ = "ML_R8I_96XLARGE"
+_mlrixlarge___________________ = "ml.r8i.96xlarge"
+_MMFL = "ML_M7I_FLEX_LARGE"
+_mf = "ml.m7i-flex.large"
+_MMFX = "ML_M7I_FLEX_XLARGE"
+_mf_ = "ml.m7i-flex.xlarge"
+_MMF = "ML_M7I_FLEX_2XLARGE"
+_mf__ = "ml.m7i-flex.2xlarge"
+_MMF_ = "ML_M7I_FLEX_4XLARGE"
+_mf___ = "ml.m7i-flex.4xlarge"
+_MMF__ = "ML_M7I_FLEX_8XLARGE"
+_mf____ = "ml.m7i-flex.8xlarge"
+_MMF___ = "ML_M7I_FLEX_12XLARGE"
+_mf_____ = "ml.m7i-flex.12xlarge"
+_MMF____ = "ML_M7I_FLEX_16XLARGE"
+_mf______ = "ml.m7i-flex.16xlarge"
+_MCFX = "ML_C7I_FLEX_XLARGE"
+_mf_______ = "ml.c7i-flex.xlarge"
+_MCF = "ML_C7I_FLEX_2XLARGE"
+_mf________ = "ml.c7i-flex.2xlarge"
+_MCF_ = "ML_C7I_FLEX_4XLARGE"
+_mf_________ = "ml.c7i-flex.4xlarge"
+_MCF__ = "ML_C7I_FLEX_8XLARGE"
+_mf__________ = "ml.c7i-flex.8xlarge"
+_MCF___ = "ML_C7I_FLEX_12XLARGE"
+_mf___________ = "ml.c7i-flex.12xlarge"
+_MCF____ = "ML_C7I_FLEX_16XLARGE"
+_mf____________ = "ml.c7i-flex.16xlarge"
+_MMFL_ = "ML_M8I_FLEX_LARGE"
+_mf_____________ = "ml.m8i-flex.large"
+_MMFX_ = "ML_M8I_FLEX_XLARGE"
+_mf______________ = "ml.m8i-flex.xlarge"
+_MMF_____ = "ML_M8I_FLEX_2XLARGE"
+_mf_______________ = "ml.m8i-flex.2xlarge"
+_MMF______ = "ML_M8I_FLEX_4XLARGE"
+_mf________________ = "ml.m8i-flex.4xlarge"
+_MMF_______ = "ML_M8I_FLEX_8XLARGE"
+_mf_________________ = "ml.m8i-flex.8xlarge"
+_MMF________ = "ML_M8I_FLEX_12XLARGE"
+_mf__________________ = "ml.m8i-flex.12xlarge"
+_MMF_________ = "ML_M8I_FLEX_16XLARGE"
+_mf___________________ = "ml.m8i-flex.16xlarge"
+_MCFX_ = "ML_C8I_FLEX_XLARGE"
+_mf____________________ = "ml.c8i-flex.xlarge"
+_MCF_____ = "ML_C8I_FLEX_2XLARGE"
+_mf_____________________ = "ml.c8i-flex.2xlarge"
+_MCF______ = "ML_C8I_FLEX_4XLARGE"
+_mf______________________ = "ml.c8i-flex.4xlarge"
+_MCF_______ = "ML_C8I_FLEX_8XLARGE"
+_mf_______________________ = "ml.c8i-flex.8xlarge"
+_MCF________ = "ML_C8I_FLEX_12XLARGE"
+_mf________________________ = "ml.c8i-flex.12xlarge"
+_MCF_________ = "ML_C8I_FLEX_16XLARGE"
+_mf_________________________ = "ml.c8i-flex.16xlarge"
+_MRFL = "ML_R8I_FLEX_LARGE"
+_mf__________________________ = "ml.r8i-flex.large"
+_MRFX = "ML_R8I_FLEX_XLARGE"
+_mf___________________________ = "ml.r8i-flex.xlarge"
+_MRF = "ML_R8I_FLEX_2XLARGE"
+_mf____________________________ = "ml.r8i-flex.2xlarge"
+_MRF_ = "ML_R8I_FLEX_4XLARGE"
+_mf_____________________________ = "ml.r8i-flex.4xlarge"
+_MRF__ = "ML_R8I_FLEX_8XLARGE"
+_mf______________________________ = "ml.r8i-flex.8xlarge"
+_MRF___ = "ML_R8I_FLEX_12XLARGE"
+_mf_______________________________ = "ml.r8i-flex.12xlarge"
+_MRF____ = "ML_R8I_FLEX_16XLARGE"
+_mf________________________________ = "ml.r8i-flex.16xlarge"
 _IG = "InstanceGroup"
 _IGn = "InstanceGroups"
-_PS = "PlacementSpecification"
+_PSl = "PlacementSpecification"
 _USI = "UltraServerId"
-_PSl = "PlacementSpecifications"
+_PSla = "PlacementSpecifications"
 _IPC = "InstancePlacementConfig"
 _EMJ = "EnableMultipleJobs"
 _TPA = "TrainingPlanArn"
@@ -346,7 +520,7 @@ _TPAr = "TrainingPlanArns"
 _IPL = "InstancePreferenceList"
 _KAPIS = "KeepAlivePeriodInSeconds"
 _OVSIGB = "OptionalVolumeSizeInGB"
-_RC = "ResourceConfig"
+_RCe = "ResourceConfig"
 _VSIGB = "VolumeSizeInGB"
 _VKKI = "VolumeKmsKeyId"
 _IPnst = "InstancePreferences"
@@ -391,133 +565,473 @@ _VP = "ValidationProfiles"
 _AOl = "AliasOperations"
 _Ad = "Add"
 _Rem = "Remove"
-_QPA = "QProfileArn"
-_FS = "FeatureStatus"
-_AQS = "AmazonQSettings"
-_AAp = "AppArn"
-_ANp = "AppName"
-_ATp = "AppType"
-_JS = "JupyterServer"
-_KG = "KernelGateway"
-_DPe = "DetailedProfiler"
-_TB = "TensorBoard"
-_CEod = "CodeEditor"
-_JL = "JupyterLab"
-_RSSP = "RStudioServerPro"
-_RSG = "RSessionGateway"
-_Ca = "Canvas"
-_DI = "DomainId"
-_AIT = "AppInstanceType"
-_SYSTEM = "SYSTEM"
-_sy = "system"
-_MTM__ = "ML_T3_MICRO"
-_mltmi = "ml.t3.micro"
-_MTS = "ML_T3_SMALL"
-_mlts = "ml.t3.small"
-_MM____________________________________________________________________ = (
-    "ML_M5D_8XLARGE"
+_DSU = "DestinationS3Uri"
+_LP = "LocalPath"
+_BDCC = "BatchDataCaptureConfig"
+_GII = "GenerateInferenceId"
+_CCh = "CheckpointConfig"
+_COo = "CompilerOptions"
+
+TRAINING_INSTANCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TITra,
+    0,
+    (
+        _MMX_______,
+        _MM______________________________________________,
+        _MM_______________________________________________,
+        _MM________________________________________________,
+        _MM_________________________________________________,
+        _MGX___,
+        _MG_____________________________,
+        _MG______________________________,
+        _MG_______________________________,
+        _MG________________________________,
+        _MG_________________________________,
+        _MML,
+        _MMX,
+        _MM,
+        _MM_,
+        _MM___,
+        _MM_____,
+        _MCX______,
+        _MC___________________________________________,
+        _MC____________________________________________,
+        _MC_____________________________________________,
+        _MPX,
+        _MP______,
+        _MP_______,
+        _MP________,
+        _MP_________,
+        _MP__________,
+        _MP___________,
+        _MP,
+        _MP_,
+        _MP__,
+        _MP____,
+        _MP_____,
+        _MCX,
+        _MC,
+        _MC_,
+        _MC__,
+        _MC____,
+        _MCX____________,
+        _MC______,
+        _MC_______,
+        _MC________,
+        _MC_________,
+        _MGX,
+        _MG,
+        _MG_,
+        _MG__,
+        _MG____,
+        _MG___,
+        _MG_____,
+        _MG______,
+        _MGX_,
+        _MG_______,
+        _MG________,
+        _MG_________,
+        _MG__________,
+        _MG___________,
+        _MG____________,
+        _MG_____________,
+        _MGX__,
+        _MG________________,
+        _MG_________________,
+        _MG__________________,
+        _MG___________________,
+        _MG____________________,
+        _MG_____________________,
+        _MG______________________,
+        _MT______,
+        _MT,
+        _MT_,
+        _MT____,
+        _MML_,
+        _MMX_,
+        _MM______,
+        _MM_______,
+        _MM________,
+        _MM_________,
+        _MM__________,
+        _MM___________,
+        _MM____________,
+        _MCX_,
+        _MC__________,
+        _MC____________,
+        _MC___________,
+        _MC_____________,
+        _MC______________,
+        _MC_______________,
+        _MC________________,
+        _MRL___,
+        _MRX___,
+        _MR___________________,
+        _MR____________________,
+        _MR_____________________________________________,
+        _MR_____________________,
+        _MR______________,
+        _MR______________________,
+        _MTM,
+        _MTL,
+        _MTX,
+        _MT__,
+        _MRL__,
+        _MRX__,
+        _MR_______________,
+        _MR________________,
+        _MR______________________________________________,
+        _MR_________________,
+        _MR_______________________________________________,
+        _MR__________________,
+        _MPB,
+        _MML__,
+        _MMX__,
+        _MM_____________,
+        _MM______________,
+        _MM_______________,
+        _MM________________,
+        _MM_________________,
+        _MM__________________,
+        _MM___________________,
+        _MCL___________,
+        _MCX__________,
+        _MC____________________________________________________________,
+        _MC_____________________________________________________________,
+        _MC______________________________________________________________,
+        _MC_______________________________________________________________,
+        _MC________________________________________________________________,
+        _MC_________________________________________________________________,
+        _MC__________________________________________________________________,
+        _MRL_,
+        _MRX_,
+        _MR_______,
+        _MR________,
+        _MR_________,
+        _MR__________,
+        _MR___________,
+        _MR____________,
+        _MR_____________,
+        _MPG,
+        _MP___,
+        _MPB_,
+        _MG_______________________,
+        _MG________________________,
+        _MG_________________________,
+        _MG__________________________,
+        _MG___________________________,
+        _MG____________________________,
+        _MG__________________________________,
+        _MG___________________________________,
+        _MG____________________________________,
+        _MG_____________________________________,
+        _MG______________________________________,
+        _MG_______________________________________,
+        _MRL,
+        _MRX,
+        _MR,
+        _MR_,
+        _MR__,
+        _MR___,
+        _MR____,
+        _MR_____,
+        _MR______,
+        _MML_________,
+        _MMX__________,
+        _MM___________________________________________________________,
+        _MM____________________________________________________________,
+        _MM_____________________________________________________________,
+        _MM______________________________________________________________,
+        _MM_______________________________________________________________,
+        _MM________________________________________________________________,
+        _MM_________________________________________________________________,
+        _MM__________________________________________________________________,
+        _MM___________________________________________________________________,
+        _MCX_____________,
+        _MC__________________________________________________________________________,
+        _MC___________________________________________________________________________,
+        _MC____________________________________________________________________________,
+        _MC_____________________________________________________________________________,
+        _MC______________________________________________________________________________,
+        _MC_______________________________________________________________________________,
+        _MC________________________________________________________________________________,
+        _MC_________________________________________________________________________________,
+        _MC__________________________________________________________________________________,
+        _MRL________,
+        _MRX________,
+        _MR________________________________________________,
+        _MR_________________________________________________,
+        _MR__________________________________________________,
+        _MR___________________________________________________,
+        _MR____________________________________________________,
+        _MR_____________________________________________________,
+        _MR______________________________________________________,
+        _MR_______________________________________________________,
+        _MR________________________________________________________,
+        _MMFL,
+        _MMFX,
+        _MMF,
+        _MMF_,
+        _MMF__,
+        _MMF___,
+        _MMF____,
+        _MCFX,
+        _MCF,
+        _MCF_,
+        _MCF__,
+        _MCF___,
+        _MCF____,
+        _MMFL_,
+        _MMFX_,
+        _MMF_____,
+        _MMF______,
+        _MMF_______,
+        _MMF________,
+        _MMF_________,
+        _MCFX_,
+        _MCF_____,
+        _MCF______,
+        _MCF_______,
+        _MCF________,
+        _MCF_________,
+        _MRFL,
+        _MRFX,
+        _MRF,
+        _MRF_,
+        _MRF__,
+        _MRF___,
+        _MRF____,
+    ),
+    (
+        (-1, {_sV: _mlmxlarge__}),
+        (-1, {_sV: _mlmxlarge___}),
+        (-1, {_sV: _mlmxlarge____}),
+        (-1, {_sV: _mlmxlarge_____}),
+        (-1, {_sV: _mlmxlarge______}),
+        (-1, {_sV: _mlgd}),
+        (-1, {_sV: _mlgdn}),
+        (-1, {_sV: _mlgdnx}),
+        (-1, {_sV: _mlgdnxl}),
+        (-1, {_sV: _mlgdnxla}),
+        (-1, {_sV: _mlgdnxlar}),
+        (-1, {_sV: _mlm}),
+        (-1, {_sV: _mlmx}),
+        (-1, {_sV: _mlmxl}),
+        (-1, {_sV: _mlmxla}),
+        (-1, {_sV: _mlmxlarg}),
+        (-1, {_sV: _mlmxlarge_}),
+        (-1, {_sV: _mlcxlarge__}),
+        (-1, {_sV: _mlcxlarge___}),
+        (-1, {_sV: _mlcxlarge____}),
+        (-1, {_sV: _mlcxlarge_____}),
+        (-1, {_sV: _mlpxla}),
+        (-1, {_sV: _mlpxlar}),
+        (-1, {_sV: _mlpxlarg}),
+        (-1, {_sV: _mlpxlarge}),
+        (-1, {_sV: _mlpxlarge_}),
+        (-1, {_sV: _mlpxlarge__}),
+        (-1, {_sV: _mlpd}),
+        (-1, {_sV: _ml}),
+        (-1, {_sV: _mlp}),
+        (-1, {_sV: _mlpx}),
+        (-1, {_sV: _mlpe}),
+        (-1, {_sV: _mlpen}),
+        (-1, {_sV: _mlcx}),
+        (-1, {_sV: _mlcxl}),
+        (-1, {_sV: _mlcxla}),
+        (-1, {_sV: _mlcxlar}),
+        (-1, {_sV: _mlcxlarge}),
+        (-1, {_sV: _mlcnxlarg}),
+        (-1, {_sV: _mlcnx}),
+        (-1, {_sV: _mlcnxl}),
+        (-1, {_sV: _mlcnxla}),
+        (-1, {_sV: _mlcnxlar}),
+        (-1, {_sV: _mlg}),
+        (-1, {_sV: _mlgx}),
+        (-1, {_sV: _mlgxl}),
+        (-1, {_sV: _mlgxla}),
+        (-1, {_sV: _mlgxlarg}),
+        (-1, {_sV: _mlgxlar}),
+        (-1, {_sV: _mlgxlarge}),
+        (-1, {_sV: _mlgxlarge_}),
+        (-1, {_sV: _mlgxlarge__}),
+        (-1, {_sV: _mlgxlarge___}),
+        (-1, {_sV: _mlgxlarge____}),
+        (-1, {_sV: _mlgxlarge_____}),
+        (-1, {_sV: _mlgxlarge______}),
+        (-1, {_sV: _mlgxlarge_______}),
+        (-1, {_sV: _mlgxlarge________}),
+        (-1, {_sV: _mlgxlarge_________}),
+        (-1, {_sV: _mlge}),
+        (-1, {_sV: _mlgex}),
+        (-1, {_sV: _mlgexl}),
+        (-1, {_sV: _mlgexla}),
+        (-1, {_sV: _mlgexlar}),
+        (-1, {_sV: _mlgexlarg}),
+        (-1, {_sV: _mlgexlarge}),
+        (-1, {_sV: _mlgexlarge_}),
+        (-1, {_sV: _mltrnxl}),
+        (-1, {_sV: _mlt}),
+        (-1, {_sV: _mltr}),
+        (-1, {_sV: _mltrnx}),
+        (-1, {_sV: _mlmi}),
+        (-1, {_sV: _mlmix}),
+        (-1, {_sV: _mlmixl}),
+        (-1, {_sV: _mlmixla}),
+        (-1, {_sV: _mlmixlar}),
+        (-1, {_sV: _mlmixlarg}),
+        (-1, {_sV: _mlmixlarge}),
+        (-1, {_sV: _mlmixlarge_}),
+        (-1, {_sV: _mlmixlarge__}),
+        (-1, {_sV: _mlcix}),
+        (-1, {_sV: _mlcixl}),
+        (-1, {_sV: _mlcixlar}),
+        (-1, {_sV: _mlcixla}),
+        (-1, {_sV: _mlcixlarg}),
+        (-1, {_sV: _mlcixlarge}),
+        (-1, {_sV: _mlcixlarge_}),
+        (-1, {_sV: _mlcixlarge__}),
+        (-1, {_sV: _mlrdl}),
+        (-1, {_sV: _mlrdx}),
+        (-1, {_sV: _mlrdxl}),
+        (-1, {_sV: _mlrdxla}),
+        (-1, {_sV: _mlrdxlarge}),
+        (-1, {_sV: _mlrdxlar}),
+        (-1, {_sV: _mlrd}),
+        (-1, {_sV: _mlrdxlarg}),
+        (-1, {_sV: _mltm}),
+        (-1, {_sV: _mltl}),
+        (-1, {_sV: _mltx}),
+        (-1, {_sV: _mltxl}),
+        (-1, {_sV: _mlrl}),
+        (-1, {_sV: _mlrx}),
+        (-1, {_sV: _mlrxl}),
+        (-1, {_sV: _mlrxla}),
+        (-1, {_sV: _mlrxlarge}),
+        (-1, {_sV: _mlrxlar}),
+        (-1, {_sV: _mlrxlarge_}),
+        (-1, {_sV: _mlrxlarg}),
+        (-1, {_sV: _mb}),
+        (-1, {_sV: _mlmil}),
+        (-1, {_sV: _mlmixlarge___}),
+        (-1, {_sV: _mlmixlarge____}),
+        (-1, {_sV: _mlmixlarge_____}),
+        (-1, {_sV: _mlmixlarge______}),
+        (-1, {_sV: _mlmixlarge_______}),
+        (-1, {_sV: _mlmixlarge________}),
+        (-1, {_sV: _mlmixlarge_________}),
+        (-1, {_sV: _mlmixlarge__________}),
+        (-1, {_sV: _mlcil}),
+        (-1, {_sV: _mlcixlarge___}),
+        (-1, {_sV: _mlcixlarge____}),
+        (-1, {_sV: _mlcixlarge_____}),
+        (-1, {_sV: _mlcixlarge______}),
+        (-1, {_sV: _mlcixlarge_______}),
+        (-1, {_sV: _mlcixlarge________}),
+        (-1, {_sV: _mlcixlarge_________}),
+        (-1, {_sV: _mlcixlarge__________}),
+        (-1, {_sV: _mlril}),
+        (-1, {_sV: _mlrixlarge__}),
+        (-1, {_sV: _mlrixlarge___}),
+        (-1, {_sV: _mlrixlarge____}),
+        (-1, {_sV: _mlrixlarge_____}),
+        (-1, {_sV: _mlrixlarge______}),
+        (-1, {_sV: _mlrixlarge_______}),
+        (-1, {_sV: _mlrixlarge________}),
+        (-1, {_sV: _mlrixlarge_________}),
+        (-1, {_sV: _mg}),
+        (-1, {_sV: _mlpxl}),
+        (-1, {_sV: _mb_}),
+        (-1, {_sV: _mlgexlarge__}),
+        (-1, {_sV: _mlgexlarge___}),
+        (-1, {_sV: _mlgexlarge____}),
+        (-1, {_sV: _mlgexlarge_____}),
+        (-1, {_sV: _mlgexlarge______}),
+        (-1, {_sV: _mlgexlarge_______}),
+        (-1, {_sV: _mlgxlarge__________}),
+        (-1, {_sV: _mlgxlarge___________}),
+        (-1, {_sV: _mlgxlarge____________}),
+        (-1, {_sV: _mlgxlarge_____________}),
+        (-1, {_sV: _mlgxlarge______________}),
+        (-1, {_sV: _mlgxlarge_______________}),
+        (-1, {_sV: _mlr}),
+        (-1, {_sV: _mlri}),
+        (-1, {_sV: _mlrix}),
+        (-1, {_sV: _mlrixl}),
+        (-1, {_sV: _mlrixla}),
+        (-1, {_sV: _mlrixlar}),
+        (-1, {_sV: _mlrixlarg}),
+        (-1, {_sV: _mlrixlarge}),
+        (-1, {_sV: _mlrixlarge_}),
+        (-1, {_sV: _mlmila}),
+        (-1, {_sV: _mlmixlarge___________}),
+        (-1, {_sV: _mlmixlarge____________}),
+        (-1, {_sV: _mlmixlarge_____________}),
+        (-1, {_sV: _mlmixlarge______________}),
+        (-1, {_sV: _mlmixlarge_______________}),
+        (-1, {_sV: _mlmixlarge________________}),
+        (-1, {_sV: _mlmixlarge_________________}),
+        (-1, {_sV: _mlmixlarge__________________}),
+        (-1, {_sV: _mlmixlarge___________________}),
+        (-1, {_sV: _mlmixlarge____________________}),
+        (-1, {_sV: _mlcixlarge___________}),
+        (-1, {_sV: _mlcixlarge____________}),
+        (-1, {_sV: _mlcixlarge_____________}),
+        (-1, {_sV: _mlcixlarge______________}),
+        (-1, {_sV: _mlcixlarge_______________}),
+        (-1, {_sV: _mlcixlarge________________}),
+        (-1, {_sV: _mlcixlarge_________________}),
+        (-1, {_sV: _mlcixlarge__________________}),
+        (-1, {_sV: _mlcixlarge___________________}),
+        (-1, {_sV: _mlcixlarge____________________}),
+        (-1, {_sV: _mlrila}),
+        (-1, {_sV: _mlrixlarge__________}),
+        (-1, {_sV: _mlrixlarge___________}),
+        (-1, {_sV: _mlrixlarge____________}),
+        (-1, {_sV: _mlrixlarge_____________}),
+        (-1, {_sV: _mlrixlarge______________}),
+        (-1, {_sV: _mlrixlarge_______________}),
+        (-1, {_sV: _mlrixlarge________________}),
+        (-1, {_sV: _mlrixlarge_________________}),
+        (-1, {_sV: _mlrixlarge__________________}),
+        (-1, {_sV: _mlrixlarge___________________}),
+        (-1, {_sV: _mf}),
+        (-1, {_sV: _mf_}),
+        (-1, {_sV: _mf__}),
+        (-1, {_sV: _mf___}),
+        (-1, {_sV: _mf____}),
+        (-1, {_sV: _mf_____}),
+        (-1, {_sV: _mf______}),
+        (-1, {_sV: _mf_______}),
+        (-1, {_sV: _mf________}),
+        (-1, {_sV: _mf_________}),
+        (-1, {_sV: _mf__________}),
+        (-1, {_sV: _mf___________}),
+        (-1, {_sV: _mf____________}),
+        (-1, {_sV: _mf_____________}),
+        (-1, {_sV: _mf______________}),
+        (-1, {_sV: _mf_______________}),
+        (-1, {_sV: _mf________________}),
+        (-1, {_sV: _mf_________________}),
+        (-1, {_sV: _mf__________________}),
+        (-1, {_sV: _mf___________________}),
+        (-1, {_sV: _mf____________________}),
+        (-1, {_sV: _mf_____________________}),
+        (-1, {_sV: _mf______________________}),
+        (-1, {_sV: _mf_______________________}),
+        (-1, {_sV: _mf________________________}),
+        (-1, {_sV: _mf_________________________}),
+        (-1, {_sV: _mf__________________________}),
+        (-1, {_sV: _mf___________________________}),
+        (-1, {_sV: _mf____________________________}),
+        (-1, {_sV: _mf_____________________________}),
+        (-1, {_sV: _mf______________________________}),
+        (-1, {_sV: _mf_______________________________}),
+        (-1, {_sV: _mf________________________________}),
+    ),
 )
-_mlmdxlarge = "ml.m5d.8xlarge"
-_MM_____________________________________________________________________ = (
-    "ML_M5D_16XLARGE"
-)
-_mlmdxlarge_ = "ml.m5d.16xlarge"
-_MGI = "ML_GEOSPATIAL_INTERACTIVE"
-_mlgeo = "ml.geospatial.interactive"
-_MML__________ = "ML_M6ID_LARGE"
-_mlmid = "ml.m6id.large"
-_MMX___________ = "ML_M6ID_XLARGE"
-_mlmidx = "ml.m6id.xlarge"
-_MM______________________________________________________________________ = (
-    "ML_M6ID_2XLARGE"
-)
-_mlmidxl = "ml.m6id.2xlarge"
-_MM_______________________________________________________________________ = (
-    "ML_M6ID_4XLARGE"
-)
-_mlmidxla = "ml.m6id.4xlarge"
-_MM________________________________________________________________________ = (
-    "ML_M6ID_8XLARGE"
-)
-_mlmidxlar = "ml.m6id.8xlarge"
-_MM_________________________________________________________________________ = (
-    "ML_M6ID_12XLARGE"
-)
-_mlmidxlarg = "ml.m6id.12xlarge"
-_MM__________________________________________________________________________ = (
-    "ML_M6ID_16XLARGE"
-)
-_mlmidxlarge = "ml.m6id.16xlarge"
-_MM___________________________________________________________________________ = (
-    "ML_M6ID_24XLARGE"
-)
-_mlmidxlarge_ = "ml.m6id.24xlarge"
-_MM____________________________________________________________________________ = (
-    "ML_M6ID_32XLARGE"
-)
-_mlmidxlarge__ = "ml.m6id.32xlarge"
-_MCL_____________ = "ML_C6ID_LARGE"
-_mlcid = "ml.c6id.large"
-_MCX______________ = "ML_C6ID_XLARGE"
-_mlcidx = "ml.c6id.xlarge"
-_MC___________________________________________________________________________________ = "ML_C6ID_2XLARGE"
-_mlcidxl = "ml.c6id.2xlarge"
-_MC____________________________________________________________________________________ = "ML_C6ID_4XLARGE"
-_mlcidxla = "ml.c6id.4xlarge"
-_MC_____________________________________________________________________________________ = "ML_C6ID_8XLARGE"
-_mlcidxlar = "ml.c6id.8xlarge"
-_MC______________________________________________________________________________________ = "ML_C6ID_12XLARGE"
-_mlcidxlarg = "ml.c6id.12xlarge"
-_MC_______________________________________________________________________________________ = "ML_C6ID_16XLARGE"
-_mlcidxlarge = "ml.c6id.16xlarge"
-_MC________________________________________________________________________________________ = "ML_C6ID_24XLARGE"
-_mlcidxlarge_ = "ml.c6id.24xlarge"
-_MC_________________________________________________________________________________________ = "ML_C6ID_32XLARGE"
-_mlcidxlarge__ = "ml.c6id.32xlarge"
-_MRL_________ = "ML_R6ID_LARGE"
-_mlrid = "ml.r6id.large"
-_MRX_________ = "ML_R6ID_XLARGE"
-_mlridx = "ml.r6id.xlarge"
-_MR__________________________________________________________ = "ML_R6ID_2XLARGE"
-_mlridxl = "ml.r6id.2xlarge"
-_MR___________________________________________________________ = "ML_R6ID_4XLARGE"
-_mlridxla = "ml.r6id.4xlarge"
-_MR____________________________________________________________ = "ML_R6ID_8XLARGE"
-_mlridxlar = "ml.r6id.8xlarge"
-_MR_____________________________________________________________ = "ML_R6ID_12XLARGE"
-_mlridxlarg = "ml.r6id.12xlarge"
-_MR______________________________________________________________ = "ML_R6ID_16XLARGE"
-_mlridxlarge = "ml.r6id.16xlarge"
-_MR_______________________________________________________________ = "ML_R6ID_24XLARGE"
-_mlridxlarge_ = "ml.r6id.24xlarge"
-_MR________________________________________________________________ = "ML_R6ID_32XLARGE"
-_mlridxlarge__ = "ml.r6id.32xlarge"
-_IVA = "ImageVersionAlias"
-_SRSTPA = "StudioResourceSpecTrainingPlanArn"
-_RS = "ResourceSpec"
-_SMIA = "SageMakerImageArn"
-_SMIVA = "SageMakerImageVersionArn"
-_SMIVAa = "SageMakerImageVersionAlias"
-_LCA = "LifecycleConfigArn"
-_SN = "SpaceName"
-_ASp = "AppStatus"
-_Dele = "Deleted"
-_IS = "InService"
-_UPN = "UserProfileName"
-_ADp = "AppDetails"
-_AICA = "AppImageConfigArn"
-_NES = "NonEmptyString64"
-_CICA = "CustomImageContainerArguments"
-_CICE = "CustomImageContainerEntrypoint"
-_CICEV = "CustomImageContainerEnvironmentVariables"
-_CCo = "ContainerConfig"
-_CEV = "ContainerEnvironmentVariables"
-_Up = "Updating"
-_SEVSIG = "SpaceEbsVolumeSizeInGb"
-_LU = "LandingUri"
-_UF_ = "Update_Failed"
-_DF___ = "Delete_Failed"
-_UPSs = "UserProfileStatus"
 
 INSTANCE_GROUP: StaticSchema = (
     18,
@@ -526,7 +1040,7 @@ INSTANCE_GROUP: StaticSchema = (
     0,
     (_IT, _IC, _IGN),
     (
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
         (lambda: schemas.TRAINING_INSTANCE_COUNT, {_sO: None, _s: None}),
         (lambda: schemas.INSTANCE_GROUP_NAME, {_sO: None, _s: None}),
     ),
@@ -537,7 +1051,7 @@ INSTANCE_GROUPS: StaticSchema = (16, n0, _IGn, 0, (_me,), ((INSTANCE_GROUP, 0),)
 PLACEMENT_SPECIFICATION: StaticSchema = (
     18,
     n0,
-    _PS,
+    _PSl,
     0,
     (_USI, _IC),
     (
@@ -549,7 +1063,7 @@ PLACEMENT_SPECIFICATION: StaticSchema = (
 PLACEMENT_SPECIFICATIONS: StaticSchema = (
     16,
     n0,
-    _PSl,
+    _PSla,
     0,
     (_me,),
     ((PLACEMENT_SPECIFICATION, 0),),
@@ -560,7 +1074,7 @@ INSTANCE_PLACEMENT_CONFIG: StaticSchema = (
     n0,
     _IPC,
     0,
-    (_EMJ, _PSl),
+    (_EMJ, _PSla),
     ((lambda: schemas.BOOLEAN, 0), (PLACEMENT_SPECIFICATIONS, 0)),
 )
 
@@ -580,7 +1094,7 @@ INSTANCE_PREFERENCE: StaticSchema = (
     0,
     (_IT, _IC, _TPAr),
     (
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
         (lambda: schemas.TRAINING_INSTANCE_COUNT, 0),
         (TRAINING_PLAN_ARN_LIST, 0),
     ),
@@ -602,11 +1116,11 @@ OPTIONAL_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _OVSIGB, 0)
 RESOURCE_CONFIG: StaticSchema = (
     18,
     n0,
-    _RC,
+    _RCe,
     0,
     (_IT, _IC, _VSIGB, _VKKI, _KAPIS, _IGn, _TPA, _IPC, _IPnst, _SIT, _SIC),
     (
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, 0),
+        (TRAINING_INSTANCE_TYPE, 0),
         (lambda: schemas.TRAINING_INSTANCE_COUNT, 0),
         (OPTIONAL_VOLUME_SIZE_IN_GB, {_sO: None}),
         (lambda: schemas.KMS_KEY_ID, 0),
@@ -615,7 +1129,7 @@ RESOURCE_CONFIG: StaticSchema = (
         (lambda: schemas.TRAINING_PLAN_ARN, 0),
         (INSTANCE_PLACEMENT_CONFIG, 0),
         (INSTANCE_PREFERENCE_LIST, 0),
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, 0),
+        (TRAINING_INSTANCE_TYPE, 0),
         (lambda: schemas.TRAINING_INSTANCE_COUNT, 0),
     ),
 )
@@ -644,7 +1158,7 @@ TRAINING_JOB_DEFINITION: StaticSchema = (
     n0,
     _TJD,
     0,
-    (_TIM, _HP, _IDC, _ODC, _RC, _SCt),
+    (_TIM, _HPy, _IDC, _ODC, _RCe, _SCt),
     (
         (lambda: schemas.TRAINING_INPUT_MODE, {_sO: None, _s: None}),
         (lambda: schemas.HYPER_PARAMETERS, 0),
@@ -829,532 +1343,29 @@ ALIAS_OPERATIONS: StaticSchema = (
     ),
 )
 
-Q_PROFILE_ARN: StaticSchema = (3, n0, _QPA, 0)
-
-FEATURE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _FS,
-    0,
-    (_E, _D),
-    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
-)
-
-AMAZON_Q_SETTINGS: StaticSchema = (
+BATCH_DATA_CAPTURE_CONFIG: StaticSchema = (
     18,
     n0,
-    _AQS,
+    _BDCC,
     0,
-    (_S, _QPA),
-    ((FEATURE_STATUS, 0), (Q_PROFILE_ARN, 0)),
-)
-
-APP_ARN: StaticSchema = (3, n0, _AAp, 0)
-
-APP_NAME: StaticSchema = (3, n0, _ANp, 0)
-
-APP_TYPE: StaticSchema = (
-    14,
-    n0,
-    _ATp,
-    0,
-    (_JS, _KG, _DPe, _TB, _CEod, _JL, _RSSP, _RSG, _Ca),
+    (_DSU, _KKI, _GII),
     (
-        (-1, {_sV: _JS}),
-        (-1, {_sV: _KG}),
-        (-1, {_sV: _DPe}),
-        (-1, {_sV: _TB}),
-        (-1, {_sV: _CEod}),
-        (-1, {_sV: _JL}),
-        (-1, {_sV: _RSSP}),
-        (-1, {_sV: _RSG}),
-        (-1, {_sV: _Ca}),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.BOOLEAN, 0),
     ),
 )
 
-DOMAIN_ID: StaticSchema = (3, n0, _DI, 0)
-
-APP_INSTANCE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _AIT,
-    0,
-    (
-        _SYSTEM,
-        _MTM__,
-        _MTS,
-        _MTM,
-        _MTL,
-        _MTX,
-        _MT__,
-        _MML,
-        _MMX,
-        _MM,
-        _MM_,
-        _MM__,
-        _MM___,
-        _MM____,
-        _MM_____,
-        _MML_______,
-        _MMX________,
-        _MM__________________________________________________,
-        _MM___________________________________________________,
-        _MM____________________________________________________________________,
-        _MM____________________________________________________,
-        _MM_____________________________________________________________________,
-        _MM_____________________________________________________,
-        _MCL,
-        _MCX,
-        _MC,
-        _MC_,
-        _MC__,
-        _MC___,
-        _MC____,
-        _MC_____,
-        _MP________,
-        _MP_________,
-        _MP__________,
-        _MP___________,
-        _MGX___,
-        _MG_____________________________,
-        _MG______________________________,
-        _MG_______________________________,
-        _MG________________________________,
-        _MG_________________________________,
-        _MRL__,
-        _MRX__,
-        _MR_______________,
-        _MR________________,
-        _MR______________________________________________,
-        _MR_________________,
-        _MR_______________________________________________,
-        _MR__________________,
-        _MGX,
-        _MG,
-        _MG_,
-        _MG__,
-        _MG____,
-        _MG___,
-        _MG_____,
-        _MG______,
-        _MGX_,
-        _MG_______,
-        _MG________,
-        _MG_________,
-        _MG___________,
-        _MG__________,
-        _MG____________,
-        _MG_____________,
-        _MGX__,
-        _MG________________,
-        _MG_________________,
-        _MG__________________,
-        _MG____________________,
-        _MG___________________,
-        _MG_____________________,
-        _MG______________________,
-        _MGI,
-        _MP,
-        _MP_,
-        _MT______,
-        _MT,
-        _MT_,
-        _MP__,
-        _MP_____,
-        _MPB,
-        _MML_,
-        _MMX_,
-        _MM______,
-        _MM_______,
-        _MM________,
-        _MM_________,
-        _MM__________,
-        _MM___________,
-        _MM____________,
-        _MML__,
-        _MMX__,
-        _MM_____________,
-        _MM______________,
-        _MM_______________,
-        _MM________________,
-        _MM_________________,
-        _MM__________________,
-        _MM___________________,
-        _MCL__,
-        _MCX_,
-        _MC__________,
-        _MC___________,
-        _MC____________,
-        _MC_____________,
-        _MC______________,
-        _MC_______________,
-        _MC________________,
-        _MCL___________,
-        _MCX__________,
-        _MC____________________________________________________________,
-        _MC_____________________________________________________________,
-        _MC______________________________________________________________,
-        _MC_______________________________________________________________,
-        _MC________________________________________________________________,
-        _MC_________________________________________________________________,
-        _MC__________________________________________________________________,
-        _MRL,
-        _MRX,
-        _MR,
-        _MR_,
-        _MR__,
-        _MR___,
-        _MR____,
-        _MR_____,
-        _MR______,
-        _MRL_,
-        _MRX_,
-        _MR_______,
-        _MR________,
-        _MR_________,
-        _MR__________,
-        _MR___________,
-        _MR____________,
-        _MR_____________,
-        _MML__________,
-        _MMX___________,
-        _MM______________________________________________________________________,
-        _MM_______________________________________________________________________,
-        _MM________________________________________________________________________,
-        _MM_________________________________________________________________________,
-        _MM__________________________________________________________________________,
-        _MM___________________________________________________________________________,
-        _MM____________________________________________________________________________,
-        _MCL_____________,
-        _MCX______________,
-        _MC___________________________________________________________________________________,
-        _MC____________________________________________________________________________________,
-        _MC_____________________________________________________________________________________,
-        _MC______________________________________________________________________________________,
-        _MC_______________________________________________________________________________________,
-        _MC________________________________________________________________________________________,
-        _MC_________________________________________________________________________________________,
-        _MRL_________,
-        _MRX_________,
-        _MR__________________________________________________________,
-        _MR___________________________________________________________,
-        _MR____________________________________________________________,
-        _MR_____________________________________________________________,
-        _MR______________________________________________________________,
-        _MR_______________________________________________________________,
-        _MR________________________________________________________________,
-        _MP___,
-        _MG__________________________________,
-        _MG___________________________________,
-        _MG____________________________________,
-        _MG_____________________________________,
-        _MG______________________________________,
-        _MG_______________________________________,
-        _MG_______________________,
-        _MG________________________,
-        _MG_________________________,
-        _MG__________________________,
-        _MG___________________________,
-        _MG____________________________,
-    ),
-    (
-        (-1, {_sV: _sy}),
-        (-1, {_sV: _mltmi}),
-        (-1, {_sV: _mlts}),
-        (-1, {_sV: _mltm}),
-        (-1, {_sV: _mltl}),
-        (-1, {_sV: _mltx}),
-        (-1, {_sV: _mltxl}),
-        (-1, {_sV: _mlm}),
-        (-1, {_sV: _mlmx}),
-        (-1, {_sV: _mlmxl}),
-        (-1, {_sV: _mlmxla}),
-        (-1, {_sV: _mlmxlar}),
-        (-1, {_sV: _mlmxlarg}),
-        (-1, {_sV: _mlmxlarge}),
-        (-1, {_sV: _mlmxlarge_}),
-        (-1, {_sV: _mlmd}),
-        (-1, {_sV: _mlmdx}),
-        (-1, {_sV: _mlmdxl}),
-        (-1, {_sV: _mlmdxla}),
-        (-1, {_sV: _mlmdxlarge}),
-        (-1, {_sV: _mlmdxlar}),
-        (-1, {_sV: _mlmdxlarge_}),
-        (-1, {_sV: _mlmdxlarg}),
-        (-1, {_sV: _mlc}),
-        (-1, {_sV: _mlcx}),
-        (-1, {_sV: _mlcxl}),
-        (-1, {_sV: _mlcxla}),
-        (-1, {_sV: _mlcxlar}),
-        (-1, {_sV: _mlcxlarg}),
-        (-1, {_sV: _mlcxlarge}),
-        (-1, {_sV: _mlcxlarge_}),
-        (-1, {_sV: _mlpxlarge}),
-        (-1, {_sV: _mlpxlarge_}),
-        (-1, {_sV: _mlpxlarge__}),
-        (-1, {_sV: _mlpd}),
-        (-1, {_sV: _mlgd}),
-        (-1, {_sV: _mlgdn}),
-        (-1, {_sV: _mlgdnx}),
-        (-1, {_sV: _mlgdnxl}),
-        (-1, {_sV: _mlgdnxla}),
-        (-1, {_sV: _mlgdnxlar}),
-        (-1, {_sV: _mlrl}),
-        (-1, {_sV: _mlrx}),
-        (-1, {_sV: _mlrxl}),
-        (-1, {_sV: _mlrxla}),
-        (-1, {_sV: _mlrxlarge}),
-        (-1, {_sV: _mlrxlar}),
-        (-1, {_sV: _mlrxlarge_}),
-        (-1, {_sV: _mlrxlarg}),
-        (-1, {_sV: _mlg}),
-        (-1, {_sV: _mlgx}),
-        (-1, {_sV: _mlgxl}),
-        (-1, {_sV: _mlgxla}),
-        (-1, {_sV: _mlgxlarg}),
-        (-1, {_sV: _mlgxlar}),
-        (-1, {_sV: _mlgxlarge}),
-        (-1, {_sV: _mlgxlarge_}),
-        (-1, {_sV: _mlgxlarge__}),
-        (-1, {_sV: _mlgxlarge___}),
-        (-1, {_sV: _mlgxlarge____}),
-        (-1, {_sV: _mlgxlarge_____}),
-        (-1, {_sV: _mlgxlarge_______}),
-        (-1, {_sV: _mlgxlarge______}),
-        (-1, {_sV: _mlgxlarge________}),
-        (-1, {_sV: _mlgxlarge_________}),
-        (-1, {_sV: _mlge}),
-        (-1, {_sV: _mlgex}),
-        (-1, {_sV: _mlgexl}),
-        (-1, {_sV: _mlgexla}),
-        (-1, {_sV: _mlgexlarg}),
-        (-1, {_sV: _mlgexlar}),
-        (-1, {_sV: _mlgexlarge}),
-        (-1, {_sV: _mlgexlarge_}),
-        (-1, {_sV: _mlgeo}),
-        (-1, {_sV: _ml}),
-        (-1, {_sV: _mlp}),
-        (-1, {_sV: _mltrnxl}),
-        (-1, {_sV: _mlt}),
-        (-1, {_sV: _mltr}),
-        (-1, {_sV: _mlpx}),
-        (-1, {_sV: _mlpen}),
-        (-1, {_sV: _mb}),
-        (-1, {_sV: _mlmi}),
-        (-1, {_sV: _mlmix}),
-        (-1, {_sV: _mlmixl}),
-        (-1, {_sV: _mlmixla}),
-        (-1, {_sV: _mlmixlar}),
-        (-1, {_sV: _mlmixlarg}),
-        (-1, {_sV: _mlmixlarge}),
-        (-1, {_sV: _mlmixlarge_}),
-        (-1, {_sV: _mlmixlarge__}),
-        (-1, {_sV: _mlmil}),
-        (-1, {_sV: _mlmixlarge___}),
-        (-1, {_sV: _mlmixlarge____}),
-        (-1, {_sV: _mlmixlarge_____}),
-        (-1, {_sV: _mlmixlarge______}),
-        (-1, {_sV: _mlmixlarge_______}),
-        (-1, {_sV: _mlmixlarge________}),
-        (-1, {_sV: _mlmixlarge_________}),
-        (-1, {_sV: _mlmixlarge__________}),
-        (-1, {_sV: _mlci}),
-        (-1, {_sV: _mlcix}),
-        (-1, {_sV: _mlcixl}),
-        (-1, {_sV: _mlcixla}),
-        (-1, {_sV: _mlcixlar}),
-        (-1, {_sV: _mlcixlarg}),
-        (-1, {_sV: _mlcixlarge}),
-        (-1, {_sV: _mlcixlarge_}),
-        (-1, {_sV: _mlcixlarge__}),
-        (-1, {_sV: _mlcil}),
-        (-1, {_sV: _mlcixlarge___}),
-        (-1, {_sV: _mlcixlarge____}),
-        (-1, {_sV: _mlcixlarge_____}),
-        (-1, {_sV: _mlcixlarge______}),
-        (-1, {_sV: _mlcixlarge_______}),
-        (-1, {_sV: _mlcixlarge________}),
-        (-1, {_sV: _mlcixlarge_________}),
-        (-1, {_sV: _mlcixlarge__________}),
-        (-1, {_sV: _mlr}),
-        (-1, {_sV: _mlri}),
-        (-1, {_sV: _mlrix}),
-        (-1, {_sV: _mlrixl}),
-        (-1, {_sV: _mlrixla}),
-        (-1, {_sV: _mlrixlar}),
-        (-1, {_sV: _mlrixlarg}),
-        (-1, {_sV: _mlrixlarge}),
-        (-1, {_sV: _mlrixlarge_}),
-        (-1, {_sV: _mlril}),
-        (-1, {_sV: _mlrixlarge__}),
-        (-1, {_sV: _mlrixlarge___}),
-        (-1, {_sV: _mlrixlarge____}),
-        (-1, {_sV: _mlrixlarge_____}),
-        (-1, {_sV: _mlrixlarge______}),
-        (-1, {_sV: _mlrixlarge_______}),
-        (-1, {_sV: _mlrixlarge________}),
-        (-1, {_sV: _mlrixlarge_________}),
-        (-1, {_sV: _mlmid}),
-        (-1, {_sV: _mlmidx}),
-        (-1, {_sV: _mlmidxl}),
-        (-1, {_sV: _mlmidxla}),
-        (-1, {_sV: _mlmidxlar}),
-        (-1, {_sV: _mlmidxlarg}),
-        (-1, {_sV: _mlmidxlarge}),
-        (-1, {_sV: _mlmidxlarge_}),
-        (-1, {_sV: _mlmidxlarge__}),
-        (-1, {_sV: _mlcid}),
-        (-1, {_sV: _mlcidx}),
-        (-1, {_sV: _mlcidxl}),
-        (-1, {_sV: _mlcidxla}),
-        (-1, {_sV: _mlcidxlar}),
-        (-1, {_sV: _mlcidxlarg}),
-        (-1, {_sV: _mlcidxlarge}),
-        (-1, {_sV: _mlcidxlarge_}),
-        (-1, {_sV: _mlcidxlarge__}),
-        (-1, {_sV: _mlrid}),
-        (-1, {_sV: _mlridx}),
-        (-1, {_sV: _mlridxl}),
-        (-1, {_sV: _mlridxla}),
-        (-1, {_sV: _mlridxlar}),
-        (-1, {_sV: _mlridxlarg}),
-        (-1, {_sV: _mlridxlarge}),
-        (-1, {_sV: _mlridxlarge_}),
-        (-1, {_sV: _mlridxlarge__}),
-        (-1, {_sV: _mlpxl}),
-        (-1, {_sV: _mlgxlarge__________}),
-        (-1, {_sV: _mlgxlarge___________}),
-        (-1, {_sV: _mlgxlarge____________}),
-        (-1, {_sV: _mlgxlarge_____________}),
-        (-1, {_sV: _mlgxlarge______________}),
-        (-1, {_sV: _mlgxlarge_______________}),
-        (-1, {_sV: _mlgexlarge__}),
-        (-1, {_sV: _mlgexlarge___}),
-        (-1, {_sV: _mlgexlarge____}),
-        (-1, {_sV: _mlgexlarge_____}),
-        (-1, {_sV: _mlgexlarge______}),
-        (-1, {_sV: _mlgexlarge_______}),
-    ),
-)
-
-IMAGE_VERSION_ALIAS: StaticSchema = (3, n0, _IVA, 0)
-
-STUDIO_RESOURCE_SPEC_TRAINING_PLAN_ARN: StaticSchema = (3, n0, _SRSTPA, 0)
-
-RESOURCE_SPEC: StaticSchema = (
+CHECKPOINT_CONFIG: StaticSchema = (
     18,
     n0,
-    _RS,
+    _CCh,
     0,
-    (_SMIA, _SMIVA, _SMIVAa, _IT, _LCA, _TPA),
+    (_SUr, _LP),
     (
-        (lambda: schemas.IMAGE_ARN, 0),
-        (lambda: schemas.IMAGE_VERSION_ARN, 0),
-        (IMAGE_VERSION_ALIAS, 0),
-        (APP_INSTANCE_TYPE, 0),
-        (lambda: schemas.STUDIO_LIFECYCLE_CONFIG_ARN, 0),
-        (STUDIO_RESOURCE_SPEC_TRAINING_PLAN_ARN, 0),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.DIRECTORY_PATH, 0),
     ),
 )
 
-SPACE_NAME: StaticSchema = (3, n0, _SN, 0)
-
-APP_STATUS: StaticSchema = (
-    14,
-    n0,
-    _ASp,
-    0,
-    (_Dele, _Del, _F, _IS, _Pe),
-    (
-        (-1, {_sV: _Dele}),
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _IS}),
-        (-1, {_sV: _Pe}),
-    ),
-)
-
-USER_PROFILE_NAME: StaticSchema = (3, n0, _UPN, 0)
-
-APP_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _ADp,
-    0,
-    (_DI, _UPN, _SN, _ATp, _ANp, _S, _CT, _RS),
-    (
-        (DOMAIN_ID, 0),
-        (USER_PROFILE_NAME, 0),
-        (SPACE_NAME, 0),
-        (APP_TYPE, 0),
-        (APP_NAME, 0),
-        (APP_STATUS, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (RESOURCE_SPEC, 0),
-    ),
-)
-
-APP_IMAGE_CONFIG_ARN: StaticSchema = (3, n0, _AICA, 0)
-
-NON_EMPTY_STRING64: StaticSchema = (3, n0, _NES, 0)
-
-CUSTOM_IMAGE_CONTAINER_ARGUMENTS: StaticSchema = (
-    16,
-    n0,
-    _CICA,
-    0,
-    (_me,),
-    ((NON_EMPTY_STRING64, 0),),
-)
-
-CUSTOM_IMAGE_CONTAINER_ENTRYPOINT: StaticSchema = (
-    16,
-    n0,
-    _CICE,
-    0,
-    (_me,),
-    ((lambda: schemas.NON_EMPTY_STRING256, 0),),
-)
-
-CUSTOM_IMAGE_CONTAINER_ENVIRONMENT_VARIABLES: StaticSchema = (
-    17,
-    n0,
-    _CICEV,
-    0,
-    (_k, _v),
-    ((lambda: schemas.NON_EMPTY_STRING256, 0), (lambda: schemas.STRING256, 0)),
-)
-
-CONTAINER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CCo,
-    0,
-    (_CAo, _CEo, _CEV),
-    (
-        (CUSTOM_IMAGE_CONTAINER_ARGUMENTS, 0),
-        (CUSTOM_IMAGE_CONTAINER_ENTRYPOINT, 0),
-        (CUSTOM_IMAGE_CONTAINER_ENVIRONMENT_VARIABLES, 0),
-    ),
-)
-
-SPACE_EBS_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _SEVSIG, 0)
-
-LANDING_URI: StaticSchema = (3, n0, _LU, 0)
-
-USER_PROFILE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _UPSs,
-    0,
-    (_Del, _F, _IS, _Pe, _Up, _UF_, _DF___),
-    (
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _IS}),
-        (-1, {_sV: _Pe}),
-        (-1, {_sV: _Up}),
-        (-1, {_sV: _UF_}),
-        (-1, {_sV: _DF___}),
-    ),
-)
+COMPILER_OPTIONS: StaticSchema = (3, n0, _COo, 0)

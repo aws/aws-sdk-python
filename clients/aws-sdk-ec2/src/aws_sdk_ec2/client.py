@@ -764,6 +764,7 @@ if TYPE_CHECKING:
         ModifyPublicIpDnsNameOptionsOutput,
         ModifyReservedInstancesOutput,
         ModifyRouteServerOutput,
+        ModifySecurityGroupAttributeOutput,
         ModifySecurityGroupRulesOutput,
         ModifySnapshotAttributeOutput,
         ModifySnapshotTierOutput,
@@ -852,6 +853,7 @@ if TYPE_CHECKING:
         ResetImageAttributeOutput,
         ResetInstanceAttributeOutput,
         ResetNetworkInterfaceAttributeOutput,
+        ResetSecurityGroupAttributeOutput,
         ResetSnapshotAttributeOutput,
         RestoreAddressToClassicOutput,
         RestoreImageFromRecycleBinOutput,
@@ -54324,6 +54326,67 @@ class EC2Client(AwsClient[EC2Config]):
         )
 
     @_overload
+    def modify_security_group_attribute(
+        self,
+        request: _models.ModifySecurityGroupAttributeInput
+        | _models.ModifySecurityGroupAttributeInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ModifySecurityGroupAttributeOutput: ...
+
+    @_overload
+    def modify_security_group_attribute(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ModifySecurityGroupAttributeInputDict],
+    ) -> ModifySecurityGroupAttributeOutput:
+        """
+        Modifies an attribute of the specified security group. To modify the
+        maximum number of inbound or outbound rules, specify `MaxRules`. If you
+        don't specify an attribute, the request fails. Use `MaxRules` to set a
+        limit for one security group that differs from your quota for inbound or
+        outbound rules per security group. The value applies separately to IPv4
+        inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.
+
+        The update is asynchronous. The operation returns `maxRulesUpdate` with
+        a status of `modify-in-progress`. To check the result, use
+        DescribeSecurityGroups. The update fails if the security group has more
+        rules than the new value, or if a network interface that uses the
+        security group would exceed its quota for security group rules per
+        network interface. If another update is in progress, the request fails
+        with an `IncorrectState` error. To remove `MaxRules`, use
+        ResetSecurityGroupAttribute.
+
+        For more information about `MaxRules` and security group quotas, see
+        [Amazon VPC
+        quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups)
+        in the *Amazon VPC User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ModifySecurityGroupAttributeOutput`.
+        """
+
+    def modify_security_group_attribute(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ModifySecurityGroupAttributeOutput:
+        return self._invoke(
+            self._select_input(_models.MODIFY_SECURITY_GROUP_ATTRIBUTE, args, kwargs),
+            _models.MODIFY_SECURITY_GROUP_ATTRIBUTE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def modify_security_group_rules(
         self,
         request: _models.ModifySecurityGroupRulesInput
@@ -58797,6 +58860,62 @@ class EC2Client(AwsClient[EC2Config]):
         )
 
     @_overload
+    def reset_security_group_attribute(
+        self,
+        request: _models.ResetSecurityGroupAttributeInput
+        | _models.ResetSecurityGroupAttributeInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ResetSecurityGroupAttributeOutput: ...
+
+    @_overload
+    def reset_security_group_attribute(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ResetSecurityGroupAttributeInputDict],
+    ) -> ResetSecurityGroupAttributeOutput:
+        """
+        Resets an attribute of the specified security group to its default
+        value. To reset `MaxRules` and use your account-level quota for inbound
+        or outbound rules per security group, specify `maxRules` for
+        `Attribute`.
+
+        The reset is asynchronous. To check the result, use
+        DescribeSecurityGroups. The reset fails if the security group has more
+        rules than that quota, or if a network interface that uses the security
+        group would exceed one of its security group quotas. If another update
+        is in progress, the request fails with an `IncorrectState` error.
+
+        For more information about `MaxRules` and security group quotas, see
+        [Amazon VPC
+        quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups)
+        in the *Amazon VPC User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ResetSecurityGroupAttributeOutput`.
+        """
+
+    def reset_security_group_attribute(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ResetSecurityGroupAttributeOutput:
+        return self._invoke(
+            self._select_input(_models.RESET_SECURITY_GROUP_ATTRIBUTE, args, kwargs),
+            _models.RESET_SECURITY_GROUP_ATTRIBUTE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def reset_snapshot_attribute(
         self,
         request: _models.ResetSnapshotAttributeInput
@@ -59330,6 +59449,14 @@ class EC2Client(AwsClient[EC2Config]):
         groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).
         - If any of the AMIs have a product code attached for which the user has
           not subscribed, the request fails.
+        - You can no longer launch an instance from an Amazon S3-backed AMI. The
+          request fails with the `UnsupportedOperation` error and the following
+          message:
+          `Amazon S3-backed AMI ami-id can no longer be used to launch
+        instances. Use an Amazon EBS-backed AMI instead.`
+          Amazon EC2 returns the same error when you specify `DryRun`. This
+          restriction applies whether you specify the AMI directly on the
+          request or through a launch template.
 
         You can create a [launch
         template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html),

@@ -401,10 +401,6 @@ _HL_____________________________ = "H265_LEVEL_6_2"
 _HLA_ = "H265_LEVEL_AUTO"
 _HLARCo = "H265LookAheadRateControl"
 _HMOPB = "H265MvOverPictureBoundaries"
-_HMTP = "H265MvTemporalPredictor"
-_HPr = "H265Profile"
-_M__ = "MAIN_10BIT"
-_HRCMa = "H265RateControlMode"
 
 SIGNAL_MAP_SUMMARY: StaticSchema = (
     18,
@@ -1553,31 +1549,4 @@ H265_MV_OVER_PICTURE_BOUNDARIES: StaticSchema = (
     0,
     (_DISABLED, _ENABLED),
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-H265_MV_TEMPORAL_PREDICTOR: StaticSchema = (
-    14,
-    n0,
-    _HMTP,
-    0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-H265_PROFILE: StaticSchema = (
-    14,
-    n0,
-    _HPr,
-    0,
-    (_MAIN, _M__),
-    ((-1, {_sV: _MAIN}), (-1, {_sV: _M__})),
-)
-
-H265_RATE_CONTROL_MODE: StaticSchema = (
-    14,
-    n0,
-    _HRCMa,
-    0,
-    (_CBR, _MULTIPLEX, _QVBR),
-    ((-1, {_sV: _CBR}), (-1, {_sV: _MULTIPLEX}), (-1, {_sV: _QVBR})),
 )

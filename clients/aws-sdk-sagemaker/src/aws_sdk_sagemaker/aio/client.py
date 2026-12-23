@@ -1098,13 +1098,10 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
     ) -> BatchReplaceClusterNodesOutput:
         """
         Replaces specific nodes within a SageMaker HyperPod cluster with new
-        hardware. `BatchReplaceClusterNodes` terminates the specified instances
+        instances. `BatchReplaceClusterNodes` terminates the specified instances
         and provisions new replacement instances with the same configuration but
-        fresh hardware. The Amazon Machine Image (AMI) and instance
+        freshly booted. The Amazon Machine Image (AMI) and instance
         configuration remain the same.
-
-        This operation is useful for recovering from hardware failures or
-        persistent issues that cannot be resolved through a reboot.
 
         Warning:
             - **Data Loss Warning:** Replacing nodes destroys all instance
@@ -3955,11 +3952,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         The operation runs synchronously and is idempotent. If you retry the
         request with the same `ClientToken`, you get the result of the original
         request.
-
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
 
         Args:
             plugins:
@@ -7584,11 +7576,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         status of the configuration changes to `Deleting`, and SageMaker AI
         removes the configuration when deletion completes. The response is
         empty.
-
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
 
         Args:
             plugins:
@@ -13934,11 +13921,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         Returns information about a model monitor configuration. You identify
         the configuration by its name or Amazon Resource Name (ARN).
 
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
-
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -13983,11 +13965,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         configuration. You identify the execution by the name or Amazon Resource
         Name (ARN) of the configuration and the time that the execution was
         scheduled to run.
-
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
 
         Args:
             plugins:
@@ -21033,11 +21010,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         than one configuration, so the response includes every configuration
         that is attached to the target that you specify.
 
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
-
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -21148,11 +21120,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         """
         Lists the executions of a model monitor configuration, newest first.
         Results are paginated. To get the next page, use `NextToken`.
-
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
 
         Args:
             plugins:
@@ -28624,11 +28591,6 @@ class AsyncSageMakerClient(AsyncAwsClient[AsyncSageMakerConfig]):
         The operation runs synchronously and is idempotent. If you retry the
         request with the same `ClientToken`, you get the result of the original
         request.
-
-        Note:
-            This operation is in public preview release for Amazon SageMaker AI
-            and is subject to change. This feature is not recommended for
-            production environments.
 
         Args:
             plugins:

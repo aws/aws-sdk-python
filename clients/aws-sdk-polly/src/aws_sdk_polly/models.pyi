@@ -2517,6 +2517,14 @@ class VoiceId(UnknownEnumMixin, StrEnum):
     LEO = "Leo"
     NATE = "Nate"
     TINA = "Tina"
+    GERGELY = "Gergely"
+    KIERAN = "Kieran"
+    LUBOMIR = "Lubomir"
+    MAITANE = "Maitane"
+    NICK = "Nick"
+    SADIE = "Sadie"
+    SPENCER = "Spencer"
+    TEREIXA = "Tereixa"
 
 class VoiceOrigin(UnknownEnumMixin, StrEnum):
     AWS = "aws"

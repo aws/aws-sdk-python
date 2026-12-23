@@ -24,6 +24,7 @@ _RESOURCE = "RESOURCE"
 _TN = "TypeName"
 _T = "Type"
 _Ar = "Arn"
+_AN = "AliasName"
 _AD = "AutoDeployment"
 _TA = "TypeArn"
 _LU = "LastUpdated"
@@ -95,10 +96,6 @@ _TCi = "TimeCreated"
 _LPV = "LatestPublicVersion"
 _Su = "Summaries"
 _STACK = "STACK"
-_SIFN = "StackInstanceFilterName"
-_DS___ = "DETAILED_STATUS"
-_LOI_ = "LAST_OPERATION_ID"
-_DS____ = "DRIFT_STATUS"
 _SIFV = "StackInstanceFilterValues"
 _SIF = "StackInstanceFilter"
 _Va = "Values"
@@ -194,15 +191,6 @@ _TVSy = "TypeVersionSummaries"
 _LTVO = "ListTypeVersionsOutput"
 _LTV = "ListTypeVersions"
 
-STACK_INSTANCE_FILTER_NAME: StaticSchema = (
-    14,
-    n0,
-    _SIFN,
-    0,
-    (_DS___, _LOI_, _DS____),
-    ((-1, {_sV: _DS___}), (-1, {_sV: _LOI_}), (-1, {_sV: _DS____})),
-)
-
 STACK_INSTANCE_FILTER_VALUES: StaticSchema = (3, n0, _SIFV, 0)
 
 STACK_INSTANCE_FILTER: StaticSchema = (
@@ -211,7 +199,10 @@ STACK_INSTANCE_FILTER: StaticSchema = (
     _SIF,
     0,
     (_N, _Va),
-    ((STACK_INSTANCE_FILTER_NAME, 0), (STACK_INSTANCE_FILTER_VALUES, 0)),
+    (
+        (lambda: schemas.STACK_INSTANCE_FILTER_NAME, 0),
+        (STACK_INSTANCE_FILTER_VALUES, 0),
+    ),
 )
 
 STACK_INSTANCE_FILTERS: StaticSchema = (
@@ -597,7 +588,7 @@ STACK_SUMMARY: StaticSchema = (
     n0,
     _SStac,
     0,
-    (_SI, _SN, _TDe, _CTr, _LUT, _DTel, _SS, _SSR, _PIa, _RIo, _DI, _LO),
+    (_SI, _SN, _TDe, _CTr, _LUT, _DTel, _SS, _SSR, _PIa, _RIo, _DI, _LO, _AN),
     (
         (lambda: schemas.STACK_ID, 0),
         (lambda: schemas.STACK_NAME, {_sO: None, _smit: None}),
@@ -611,6 +602,7 @@ STACK_SUMMARY: StaticSchema = (
         (lambda: schemas.STACK_ID, 0),
         (STACK_DRIFT_INFORMATION_SUMMARY, 0),
         (lambda: schemas.LAST_OPERATIONS, 0),
+        (lambda: schemas.ALIAS_NAME, 0),
     ),
 )
 

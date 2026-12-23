@@ -2839,6 +2839,7 @@ from aws_sdk_ec2.models import (
     MaintenanceDetails,
     ManagedPrefixList,
     ManagedResourceVisibilitySettings,
+    MaxRulesUpdate,
     MediaAcceleratorInfo,
     MediaDeviceInfo,
     MediaDeviceMemoryInfo,
@@ -3005,6 +3006,9 @@ from aws_sdk_ec2.models import (
     ModifyRouteServerInput,
     ModifyRouteServerInputDict,
     ModifyRouteServerOutput,
+    ModifySecurityGroupAttributeInput,
+    ModifySecurityGroupAttributeInputDict,
+    ModifySecurityGroupAttributeOutput,
     ModifySecurityGroupRulesInput,
     ModifySecurityGroupRulesInputDict,
     ModifySecurityGroupRulesOutput,
@@ -3475,6 +3479,9 @@ from aws_sdk_ec2.models import (
     ResetNetworkInterfaceAttributeInput,
     ResetNetworkInterfaceAttributeInputDict,
     ResetNetworkInterfaceAttributeOutput,
+    ResetSecurityGroupAttributeInput,
+    ResetSecurityGroupAttributeInputDict,
+    ResetSecurityGroupAttributeOutput,
     ResetSnapshotAttributeInput,
     ResetSnapshotAttributeInputDict,
     ResetSnapshotAttributeOutput,
@@ -5950,6 +5957,7 @@ MacSystemIntegrityProtectionConfigurationRequest()
 MaintenanceDetails()
 ManagedPrefixList()
 ManagedResourceVisibilitySettings()
+MaxRulesUpdate()
 MediaAcceleratorInfo()
 MediaDeviceInfo()
 MediaDeviceMemoryInfo()
@@ -6063,6 +6071,8 @@ ModifyReservedInstancesInput()
 ModifyReservedInstancesOutput()
 ModifyRouteServerInput()
 ModifyRouteServerOutput()
+ModifySecurityGroupAttributeInput()
+ModifySecurityGroupAttributeOutput()
 ModifySecurityGroupRulesInput()
 ModifySecurityGroupRulesOutput()
 ModifySnapshotAttributeInput()
@@ -6388,6 +6398,8 @@ ResetInstanceAttributeInput()
 ResetInstanceAttributeOutput()
 ResetNetworkInterfaceAttributeInput()
 ResetNetworkInterfaceAttributeOutput()
+ResetSecurityGroupAttributeInput()
+ResetSecurityGroupAttributeOutput()
 ResetSnapshotAttributeInput()
 ResetSnapshotAttributeOutput()
 ResourceStatement()
@@ -7697,271 +7709,273 @@ _params_921: ModifyPrivateDnsNameOptionsInputDict = {}
 _params_922: ModifyPublicIpDnsNameOptionsInputDict = {}
 _params_923: ModifyReservedInstancesInputDict = {}
 _params_924: ModifyRouteServerInputDict = {}
-_params_925: ModifySecurityGroupRulesInputDict = {}
-_params_926: ModifySnapshotAttributeInputDict = {}
-_params_927: ModifySnapshotTierInputDict = {}
-_params_928: ModifySpotFleetRequestInputDict = {}
-_params_929: ModifySubnetAttributeInputDict = {}
-_params_930: ModifyTrafficMirrorFilterNetworkServicesInputDict = {}
-_params_931: ModifyTrafficMirrorFilterRuleInputDict = {}
-_params_932: ModifyTrafficMirrorSessionInputDict = {}
-_params_933: ModifyTransitGatewayAttachmentNatConfigurationInputDict = {}
-_params_934: ModifyTransitGatewayInputDict = {}
-_params_935: ModifyTransitGatewayMeteringPolicyInputDict = {}
-_params_936: ModifyTransitGatewayNetworkFunctionAttachmentInputDict = {}
-_params_937: ModifyTransitGatewayOptionsDict = {}
-_params_938: ModifyTransitGatewayPeeringAttachmentInputDict = {}
-_params_939: ModifyTransitGatewayPeeringAttachmentRequestOptionsDict = {}
-_params_940: ModifyTransitGatewayPolicyTableEntryInputDict = {}
-_params_941: ModifyTransitGatewayPrefixListReferenceInputDict = {}
-_params_942: ModifyTransitGatewayVpcAttachmentInputDict = {}
-_params_943: ModifyTransitGatewayVpcAttachmentRequestOptionsDict = {}
-_params_944: ModifyVerifiedAccessEndpointCidrOptionsDict = {}
-_params_945: ModifyVerifiedAccessEndpointEniOptionsDict = {}
-_params_946: ModifyVerifiedAccessEndpointInputDict = {}
-_params_947: ModifyVerifiedAccessEndpointLoadBalancerOptionsDict = {}
-_params_948: ModifyVerifiedAccessEndpointPolicyInputDict = {}
-_params_949: ModifyVerifiedAccessEndpointPortRangeDict = {}
-_params_950: ModifyVerifiedAccessEndpointRdsOptionsDict = {}
-_params_951: ModifyVerifiedAccessGroupInputDict = {}
-_params_952: ModifyVerifiedAccessGroupPolicyInputDict = {}
-_params_953: ModifyVerifiedAccessInstanceInputDict = {}
-_params_954: ModifyVerifiedAccessInstanceLoggingConfigurationInputDict = {}
-_params_955: ModifyVerifiedAccessNativeApplicationOidcOptionsDict = {}
-_params_956: ModifyVerifiedAccessTrustProviderDeviceOptionsDict = {}
-_params_957: ModifyVerifiedAccessTrustProviderInputDict = {}
-_params_958: ModifyVerifiedAccessTrustProviderOidcOptionsDict = {}
-_params_959: ModifyVolumeAttributeInputDict = {}
-_params_960: ModifyVolumeInputDict = {}
-_params_961: ModifyVpcAttributeInputDict = {}
-_params_962: ModifyVpcBlockPublicAccessExclusionInputDict = {}
-_params_963: ModifyVpcBlockPublicAccessOptionsInputDict = {}
-_params_964: ModifyVpcEncryptionControlInputDict = {}
-_params_965: ModifyVpcEndpointConnectionNotificationInputDict = {}
-_params_966: ModifyVpcEndpointInputDict = {}
-_params_967: ModifyVpcEndpointPayerResponsibilityInputDict = {}
-_params_968: ModifyVpcEndpointServiceConfigurationInputDict = {}
-_params_969: ModifyVpcEndpointServicePayerResponsibilityInputDict = {}
-_params_970: ModifyVpcEndpointServicePermissionsInputDict = {}
-_params_971: ModifyVpcPeeringConnectionOptionsInputDict = {}
-_params_972: ModifyVpcTenancyInputDict = {}
-_params_973: ModifyVpnConnectionInputDict = {}
-_params_974: ModifyVpnConnectionOptionsInputDict = {}
-_params_975: ModifyVpnTunnelCertificateInputDict = {}
-_params_976: ModifyVpnTunnelOptionsInputDict = {}
-_params_977: ModifyVpnTunnelOptionsSpecificationDict = {}
-_params_978: MonitorInstancesInputDict = {}
-_params_979: MoveAddressToVpcInputDict = {}
-_params_980: MoveByoipCidrToIpamInputDict = {}
-_params_981: MoveCapacityReservationInstancesInputDict = {}
-_params_982: MultiAvailabilityZoneVolumeConfigurationDict = {}
-_params_983: MultiAvailabilityZoneVolumeConfigurationModifyRequestDict = {}
-_params_984: MultiAvailabilityZoneVolumeConfigurationRequestDict = {}
-_params_985: NatFlexCostAllocationPolicyDocumentDict = {}
-_params_986: NetworkBandwidthGbpsDict = {}
-_params_987: NetworkBandwidthGbpsRequestDict = {}
-_params_988: NetworkInterfaceAttachmentChangesDict = {}
-_params_989: NetworkInterfaceCountDict = {}
-_params_990: NetworkInterfaceCountRequestDict = {}
-_params_991: NewDhcpConfigurationDict = {}
-_params_992: OnDemandOptionsRequestDict = {}
-_params_993: OperatorRequestDict = {}
-_params_994: PacketHeaderStatementRequestDict = {}
-_params_995: PathRequestFilterDict = {}
-_params_996: PathStatementRequestDict = {}
-_params_997: PcxFlexCostAllocationPolicyDocumentDict = {}
-_params_998: PeeringConnectionOptionsRequestDict = {}
-_params_999: PerformanceFactorReferenceDict = {}
-_params_1000: PerformanceFactorReferenceRequestDict = {}
-_params_1001: Phase1DHGroupNumbersRequestListValueDict = {}
-_params_1002: Phase1EncryptionAlgorithmsRequestListValueDict = {}
-_params_1003: Phase1IntegrityAlgorithmsRequestListValueDict = {}
-_params_1004: Phase2DHGroupNumbersRequestListValueDict = {}
-_params_1005: Phase2EncryptionAlgorithmsRequestListValueDict = {}
-_params_1006: Phase2IntegrityAlgorithmsRequestListValueDict = {}
-_params_1007: PlacementDict = {}
-_params_1008: PortRangeDict = {}
-_params_1009: PrefixListIdDict = {}
-_params_1010: PriceScheduleSpecificationDict = {}
-_params_1011: PrivateDnsNameOptionsRequestDict = {}
-_params_1012: PrivateIpAddressSpecificationDict = {}
-_params_1013: ProvisionByoipCidrInputDict = {}
-_params_1014: ProvisionIpamByoasnInputDict = {}
-_params_1015: ProvisionIpamPoolCidrInputDict = {}
-_params_1016: ProvisionPublicIpv4PoolCidrInputDict = {}
-_params_1017: PurchaseCapacityBlockExtensionInputDict = {}
-_params_1018: PurchaseCapacityBlockInputDict = {}
-_params_1019: PurchaseHostReservationInputDict = {}
-_params_1020: PurchaseRequestDict = {}
-_params_1021: PurchaseReservedInstancesOfferingInputDict = {}
-_params_1022: PurchaseScheduledInstancesInputDict = {}
-_params_1023: RebootInstancesInputDict = {}
-_params_1024: RegisterImageInputDict = {}
-_params_1025: RegisterInstanceEventNotificationAttributesInputDict = {}
-_params_1026: RegisterInstanceTagAttributeRequestDict = {}
-_params_1027: RegisterTransitGatewayMulticastGroupMembersInputDict = {}
-_params_1028: RegisterTransitGatewayMulticastGroupSourcesInputDict = {}
-_params_1029: RejectCapacityReservationBillingOwnershipInputDict = {}
-_params_1030: RejectTransitGatewayClientVpnAttachmentInputDict = {}
-_params_1031: RejectTransitGatewayMulticastDomainAssociationsInputDict = {}
-_params_1032: RejectTransitGatewayPeeringAttachmentInputDict = {}
-_params_1033: RejectTransitGatewaySseConnectAttachmentInputDict = {}
-_params_1034: RejectTransitGatewayVpcAttachmentInputDict = {}
-_params_1035: RejectVpcEndpointConnectionsInputDict = {}
-_params_1036: RejectVpcPeeringConnectionInputDict = {}
-_params_1037: ReleaseAddressInputDict = {}
-_params_1038: ReleaseHostsInputDict = {}
-_params_1039: ReleaseIpamPoolAllocationInputDict = {}
-_params_1040: RemoveIpamOperatingRegionDict = {}
-_params_1041: RemoveIpamOrganizationalUnitExclusionDict = {}
-_params_1042: RemovePrefixListEntryDict = {}
-_params_1043: ReplaceIamInstanceProfileAssociationInputDict = {}
-_params_1044: ReplaceImageCriteriaInAllowedImagesSettingsInputDict = {}
-_params_1045: ReplaceImageInstanceTypeSpecificationInputDict = {}
-_params_1046: ReplaceNetworkAclAssociationInputDict = {}
-_params_1047: ReplaceNetworkAclEntryInputDict = {}
-_params_1048: ReplaceRouteInputDict = {}
-_params_1049: ReplaceRouteTableAssociationInputDict = {}
-_params_1050: ReplaceTransitGatewayRouteInputDict = {}
-_params_1051: ReplaceVpnTunnelInputDict = {}
-_params_1052: ReportInstanceStatusInputDict = {}
-_params_1053: RequestFilterPortRangeDict = {}
-_params_1054: RequestIpamResourceTagDict = {}
-_params_1055: RequestLaunchTemplateDataDict = {}
-_params_1056: RequestSpotFleetInputDict = {}
-_params_1057: RequestSpotInstancesInputDict = {}
-_params_1058: RequestSpotLaunchSpecificationDict = {}
-_params_1059: ReservationFleetInstanceSpecificationDict = {}
-_params_1060: ReservedCapacityFallbackOptionsRequestDict = {}
-_params_1061: ReservedCapacityOptionsRequestDict = {}
-_params_1062: ReservedInstanceLimitPriceDict = {}
-_params_1063: ReservedInstancesConfigurationDict = {}
-_params_1064: ResetAddressAttributeInputDict = {}
-_params_1065: ResetEbsDefaultKmsKeyIdInputDict = {}
-_params_1066: ResetFpgaImageAttributeInputDict = {}
-_params_1067: ResetImageAttributeInputDict = {}
-_params_1068: ResetInstanceAttributeInputDict = {}
-_params_1069: ResetNetworkInterfaceAttributeInputDict = {}
-_params_1070: ResetSnapshotAttributeInputDict = {}
-_params_1071: ResourceStatementRequestDict = {}
-_params_1072: ResourceTypeOptionDict = {}
-_params_1073: ResourceTypeRequestDict = {}
-_params_1074: RestoreAddressToClassicInputDict = {}
-_params_1075: RestoreImageFromRecycleBinInputDict = {}
-_params_1076: RestoreManagedPrefixListVersionInputDict = {}
-_params_1077: RestoreSnapshotFromRecycleBinInputDict = {}
-_params_1078: RestoreSnapshotTierInputDict = {}
-_params_1079: RestoreVolumeFromRecycleBinInputDict = {}
-_params_1080: RevokeClientVpnIngressInputDict = {}
-_params_1081: RevokeSecurityGroupEgressInputDict = {}
-_params_1082: RevokeSecurityGroupIngressInputDict = {}
-_params_1083: RouteServerBgpOptionsRequestDict = {}
-_params_1084: RunInstancesInputDict = {}
-_params_1085: RunInstancesMonitoringEnabledDict = {}
-_params_1086: RunScheduledInstancesInputDict = {}
-_params_1087: S3ObjectTagDict = {}
-_params_1088: S3StorageDict = {}
-_params_1089: ScanResultConditionRequestDict = {}
-_params_1090: ScheduledInstanceRecurrenceRequestDict = {}
-_params_1091: ScheduledInstancesBlockDeviceMappingDict = {}
-_params_1092: ScheduledInstancesEbsDict = {}
-_params_1093: ScheduledInstancesIamInstanceProfileDict = {}
-_params_1094: ScheduledInstancesIpv6AddressDict = {}
-_params_1095: ScheduledInstancesLaunchSpecificationDict = {}
-_params_1096: ScheduledInstancesMonitoringDict = {}
-_params_1097: ScheduledInstancesNetworkInterfaceDict = {}
-_params_1098: ScheduledInstancesPlacementDict = {}
-_params_1099: ScheduledInstancesPrivateIpAddressConfigDict = {}
-_params_1100: SearchLocalGatewayRoutesInputDict = {}
-_params_1101: SearchTransitGatewayMulticastGroupsInputDict = {}
-_params_1102: SearchTransitGatewayRoutesInputDict = {}
-_params_1103: SecondaryInterfacePrivateIpAddressSpecificationRequestDict = {}
-_params_1104: SecondaryNetworkAclEntryIcmpTypeCodeRequestDict = {}
-_params_1105: SecondaryNetworkAclEntryKeyRequestDict = {}
-_params_1106: SecondaryNetworkAclEntryPortRangeRequestDict = {}
-_params_1107: SecondaryNetworkAclEntryRequestDict = {}
-_params_1108: SecureBlobAttributeValueDict = {}
-_params_1109: SecurityGroupRuleDescriptionDict = {}
-_params_1110: SecurityGroupRuleRequestDict = {}
-_params_1111: SecurityGroupRuleUpdateDict = {}
-_params_1112: SendDiagnosticInterruptInputDict = {}
-_params_1113: SlotDateTimeRangeRequestDict = {}
-_params_1114: SlotStartTimeRangeRequestDict = {}
-_params_1115: SnapshotDiskContainerDict = {}
-_params_1116: SpotCapacityRebalanceDict = {}
-_params_1117: SpotFleetLaunchSpecificationDict = {}
-_params_1118: SpotFleetMonitoringDict = {}
-_params_1119: SpotFleetRequestConfigDataDict = {}
-_params_1120: SpotFleetTagSpecificationDict = {}
-_params_1121: SpotMaintenanceStrategiesDict = {}
-_params_1122: SpotMarketOptionsDict = {}
-_params_1123: SpotOptionsRequestDict = {}
-_params_1124: SpotPlacementDict = {}
-_params_1125: StandbyVolumeAvailabilityZoneDict = {}
-_params_1126: StandbyVolumeAvailabilityZoneRequestDict = {}
-_params_1127: StartDeclarativePoliciesReportInputDict = {}
-_params_1128: StartInstancesInputDict = {}
-_params_1129: StartNetworkInsightsAccessScopeAnalysisInputDict = {}
-_params_1130: StartNetworkInsightsAnalysisInputDict = {}
-_params_1131: StartVpcEndpointServicePrivateDnsVerificationInputDict = {}
-_params_1132: StopInstancesInputDict = {}
-_params_1133: StorageDict = {}
-_params_1134: StorageLocationDict = {}
-_params_1135: SubnetConfigurationDict = {}
-_params_1136: TagDict = {}
-_params_1137: TagFieldSpecificationRequestDict = {}
-_params_1138: TagSpecificationDict = {}
-_params_1139: TargetCapacitySpecificationRequestDict = {}
-_params_1140: TargetConfigurationRequestDict = {}
-_params_1141: TargetGroupDict = {}
-_params_1142: TargetGroupsConfigDict = {}
-_params_1143: TerminateClientVpnConnectionsInputDict = {}
-_params_1144: TerminateInstancesInputDict = {}
-_params_1145: ThroughResourcesStatementRequestDict = {}
-_params_1146: TotalLocalStorageGBDict = {}
-_params_1147: TotalLocalStorageGBRequestDict = {}
-_params_1148: TrafficMirrorPortRangeRequestDict = {}
-_params_1149: TransitGatewayConfigurationInputStructureDict = {}
-_params_1150: TransitGatewayConnectRequestBgpOptionsDict = {}
-_params_1151: TransitGatewayNatRuleRequestDict = {}
-_params_1152: TransitGatewayRequestOptionsDict = {}
-_params_1153: TransitGatewayRequestPolicyRuleDict = {}
-_params_1154: TransitGatewayRequestPolicyRuleMetaDataDict = {}
-_params_1155: UnassignIpv6AddressesInputDict = {}
-_params_1156: UnassignPrivateIpAddressesInputDict = {}
-_params_1157: UnassignPrivateNatGatewayAddressInputDict = {}
-_params_1158: UnlockSnapshotInputDict = {}
-_params_1159: UnmonitorInstancesInputDict = {}
-_params_1160: UpdateCapacityManagerMonitoredTagKeysInputDict = {}
-_params_1161: UpdateCapacityManagerOrganizationsAccessInputDict = {}
-_params_1162: UpdateInterruptibleCapacityReservationAllocationInputDict = {}
-_params_1163: UpdateSecurityGroupRuleDescriptionsEgressInputDict = {}
-_params_1164: UpdateSecurityGroupRuleDescriptionsIngressInputDict = {}
-_params_1165: UserBucketDict = {}
-_params_1166: UserDataDict = {}
-_params_1167: UserIdGroupPairDict = {}
-_params_1168: ValidateSecurityGroupQuotasForInterfaceInputDict = {}
-_params_1169: VCpuCountRangeDict = {}
-_params_1170: VCpuCountRangeRequestDict = {}
-_params_1171: VerifiedAccessLogCloudWatchLogsDestinationOptionsDict = {}
-_params_1172: VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict = {}
-_params_1173: VerifiedAccessLogOptionsDict = {}
-_params_1174: VerifiedAccessLogS3DestinationOptionsDict = {}
-_params_1175: VerifiedAccessSseSpecificationRequestDict = {}
-_params_1176: VirtualEdgeNetworkGatewayRouteRequestDict = {}
-_params_1177: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict = {}
-_params_1178: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict = {}
-_params_1179: VirtualEdgeNetworkGatewayRouteTargetRequestDict = {}
-_params_1180: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict = {}
-_params_1181: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict = {}
-_params_1182: VolumeDetailDict = {}
-_params_1183: VolumePlacementDict = {}
-_params_1184: VpcEncryptionControlConfigurationDict = {}
-_params_1185: VpnAdditionalKeyExchangeRequestDict = {}
-_params_1186: VpnConnectionOptionsSpecificationDict = {}
-_params_1187: VpnTunnelLogOptionsSpecificationDict = {}
-_params_1188: VpnTunnelOptionsSpecificationDict = {}
-_params_1189: WithdrawByoipCidrInputDict = {}
+_params_925: ModifySecurityGroupAttributeInputDict = {}
+_params_926: ModifySecurityGroupRulesInputDict = {}
+_params_927: ModifySnapshotAttributeInputDict = {}
+_params_928: ModifySnapshotTierInputDict = {}
+_params_929: ModifySpotFleetRequestInputDict = {}
+_params_930: ModifySubnetAttributeInputDict = {}
+_params_931: ModifyTrafficMirrorFilterNetworkServicesInputDict = {}
+_params_932: ModifyTrafficMirrorFilterRuleInputDict = {}
+_params_933: ModifyTrafficMirrorSessionInputDict = {}
+_params_934: ModifyTransitGatewayAttachmentNatConfigurationInputDict = {}
+_params_935: ModifyTransitGatewayInputDict = {}
+_params_936: ModifyTransitGatewayMeteringPolicyInputDict = {}
+_params_937: ModifyTransitGatewayNetworkFunctionAttachmentInputDict = {}
+_params_938: ModifyTransitGatewayOptionsDict = {}
+_params_939: ModifyTransitGatewayPeeringAttachmentInputDict = {}
+_params_940: ModifyTransitGatewayPeeringAttachmentRequestOptionsDict = {}
+_params_941: ModifyTransitGatewayPolicyTableEntryInputDict = {}
+_params_942: ModifyTransitGatewayPrefixListReferenceInputDict = {}
+_params_943: ModifyTransitGatewayVpcAttachmentInputDict = {}
+_params_944: ModifyTransitGatewayVpcAttachmentRequestOptionsDict = {}
+_params_945: ModifyVerifiedAccessEndpointCidrOptionsDict = {}
+_params_946: ModifyVerifiedAccessEndpointEniOptionsDict = {}
+_params_947: ModifyVerifiedAccessEndpointInputDict = {}
+_params_948: ModifyVerifiedAccessEndpointLoadBalancerOptionsDict = {}
+_params_949: ModifyVerifiedAccessEndpointPolicyInputDict = {}
+_params_950: ModifyVerifiedAccessEndpointPortRangeDict = {}
+_params_951: ModifyVerifiedAccessEndpointRdsOptionsDict = {}
+_params_952: ModifyVerifiedAccessGroupInputDict = {}
+_params_953: ModifyVerifiedAccessGroupPolicyInputDict = {}
+_params_954: ModifyVerifiedAccessInstanceInputDict = {}
+_params_955: ModifyVerifiedAccessInstanceLoggingConfigurationInputDict = {}
+_params_956: ModifyVerifiedAccessNativeApplicationOidcOptionsDict = {}
+_params_957: ModifyVerifiedAccessTrustProviderDeviceOptionsDict = {}
+_params_958: ModifyVerifiedAccessTrustProviderInputDict = {}
+_params_959: ModifyVerifiedAccessTrustProviderOidcOptionsDict = {}
+_params_960: ModifyVolumeAttributeInputDict = {}
+_params_961: ModifyVolumeInputDict = {}
+_params_962: ModifyVpcAttributeInputDict = {}
+_params_963: ModifyVpcBlockPublicAccessExclusionInputDict = {}
+_params_964: ModifyVpcBlockPublicAccessOptionsInputDict = {}
+_params_965: ModifyVpcEncryptionControlInputDict = {}
+_params_966: ModifyVpcEndpointConnectionNotificationInputDict = {}
+_params_967: ModifyVpcEndpointInputDict = {}
+_params_968: ModifyVpcEndpointPayerResponsibilityInputDict = {}
+_params_969: ModifyVpcEndpointServiceConfigurationInputDict = {}
+_params_970: ModifyVpcEndpointServicePayerResponsibilityInputDict = {}
+_params_971: ModifyVpcEndpointServicePermissionsInputDict = {}
+_params_972: ModifyVpcPeeringConnectionOptionsInputDict = {}
+_params_973: ModifyVpcTenancyInputDict = {}
+_params_974: ModifyVpnConnectionInputDict = {}
+_params_975: ModifyVpnConnectionOptionsInputDict = {}
+_params_976: ModifyVpnTunnelCertificateInputDict = {}
+_params_977: ModifyVpnTunnelOptionsInputDict = {}
+_params_978: ModifyVpnTunnelOptionsSpecificationDict = {}
+_params_979: MonitorInstancesInputDict = {}
+_params_980: MoveAddressToVpcInputDict = {}
+_params_981: MoveByoipCidrToIpamInputDict = {}
+_params_982: MoveCapacityReservationInstancesInputDict = {}
+_params_983: MultiAvailabilityZoneVolumeConfigurationDict = {}
+_params_984: MultiAvailabilityZoneVolumeConfigurationModifyRequestDict = {}
+_params_985: MultiAvailabilityZoneVolumeConfigurationRequestDict = {}
+_params_986: NatFlexCostAllocationPolicyDocumentDict = {}
+_params_987: NetworkBandwidthGbpsDict = {}
+_params_988: NetworkBandwidthGbpsRequestDict = {}
+_params_989: NetworkInterfaceAttachmentChangesDict = {}
+_params_990: NetworkInterfaceCountDict = {}
+_params_991: NetworkInterfaceCountRequestDict = {}
+_params_992: NewDhcpConfigurationDict = {}
+_params_993: OnDemandOptionsRequestDict = {}
+_params_994: OperatorRequestDict = {}
+_params_995: PacketHeaderStatementRequestDict = {}
+_params_996: PathRequestFilterDict = {}
+_params_997: PathStatementRequestDict = {}
+_params_998: PcxFlexCostAllocationPolicyDocumentDict = {}
+_params_999: PeeringConnectionOptionsRequestDict = {}
+_params_1000: PerformanceFactorReferenceDict = {}
+_params_1001: PerformanceFactorReferenceRequestDict = {}
+_params_1002: Phase1DHGroupNumbersRequestListValueDict = {}
+_params_1003: Phase1EncryptionAlgorithmsRequestListValueDict = {}
+_params_1004: Phase1IntegrityAlgorithmsRequestListValueDict = {}
+_params_1005: Phase2DHGroupNumbersRequestListValueDict = {}
+_params_1006: Phase2EncryptionAlgorithmsRequestListValueDict = {}
+_params_1007: Phase2IntegrityAlgorithmsRequestListValueDict = {}
+_params_1008: PlacementDict = {}
+_params_1009: PortRangeDict = {}
+_params_1010: PrefixListIdDict = {}
+_params_1011: PriceScheduleSpecificationDict = {}
+_params_1012: PrivateDnsNameOptionsRequestDict = {}
+_params_1013: PrivateIpAddressSpecificationDict = {}
+_params_1014: ProvisionByoipCidrInputDict = {}
+_params_1015: ProvisionIpamByoasnInputDict = {}
+_params_1016: ProvisionIpamPoolCidrInputDict = {}
+_params_1017: ProvisionPublicIpv4PoolCidrInputDict = {}
+_params_1018: PurchaseCapacityBlockExtensionInputDict = {}
+_params_1019: PurchaseCapacityBlockInputDict = {}
+_params_1020: PurchaseHostReservationInputDict = {}
+_params_1021: PurchaseRequestDict = {}
+_params_1022: PurchaseReservedInstancesOfferingInputDict = {}
+_params_1023: PurchaseScheduledInstancesInputDict = {}
+_params_1024: RebootInstancesInputDict = {}
+_params_1025: RegisterImageInputDict = {}
+_params_1026: RegisterInstanceEventNotificationAttributesInputDict = {}
+_params_1027: RegisterInstanceTagAttributeRequestDict = {}
+_params_1028: RegisterTransitGatewayMulticastGroupMembersInputDict = {}
+_params_1029: RegisterTransitGatewayMulticastGroupSourcesInputDict = {}
+_params_1030: RejectCapacityReservationBillingOwnershipInputDict = {}
+_params_1031: RejectTransitGatewayClientVpnAttachmentInputDict = {}
+_params_1032: RejectTransitGatewayMulticastDomainAssociationsInputDict = {}
+_params_1033: RejectTransitGatewayPeeringAttachmentInputDict = {}
+_params_1034: RejectTransitGatewaySseConnectAttachmentInputDict = {}
+_params_1035: RejectTransitGatewayVpcAttachmentInputDict = {}
+_params_1036: RejectVpcEndpointConnectionsInputDict = {}
+_params_1037: RejectVpcPeeringConnectionInputDict = {}
+_params_1038: ReleaseAddressInputDict = {}
+_params_1039: ReleaseHostsInputDict = {}
+_params_1040: ReleaseIpamPoolAllocationInputDict = {}
+_params_1041: RemoveIpamOperatingRegionDict = {}
+_params_1042: RemoveIpamOrganizationalUnitExclusionDict = {}
+_params_1043: RemovePrefixListEntryDict = {}
+_params_1044: ReplaceIamInstanceProfileAssociationInputDict = {}
+_params_1045: ReplaceImageCriteriaInAllowedImagesSettingsInputDict = {}
+_params_1046: ReplaceImageInstanceTypeSpecificationInputDict = {}
+_params_1047: ReplaceNetworkAclAssociationInputDict = {}
+_params_1048: ReplaceNetworkAclEntryInputDict = {}
+_params_1049: ReplaceRouteInputDict = {}
+_params_1050: ReplaceRouteTableAssociationInputDict = {}
+_params_1051: ReplaceTransitGatewayRouteInputDict = {}
+_params_1052: ReplaceVpnTunnelInputDict = {}
+_params_1053: ReportInstanceStatusInputDict = {}
+_params_1054: RequestFilterPortRangeDict = {}
+_params_1055: RequestIpamResourceTagDict = {}
+_params_1056: RequestLaunchTemplateDataDict = {}
+_params_1057: RequestSpotFleetInputDict = {}
+_params_1058: RequestSpotInstancesInputDict = {}
+_params_1059: RequestSpotLaunchSpecificationDict = {}
+_params_1060: ReservationFleetInstanceSpecificationDict = {}
+_params_1061: ReservedCapacityFallbackOptionsRequestDict = {}
+_params_1062: ReservedCapacityOptionsRequestDict = {}
+_params_1063: ReservedInstanceLimitPriceDict = {}
+_params_1064: ReservedInstancesConfigurationDict = {}
+_params_1065: ResetAddressAttributeInputDict = {}
+_params_1066: ResetEbsDefaultKmsKeyIdInputDict = {}
+_params_1067: ResetFpgaImageAttributeInputDict = {}
+_params_1068: ResetImageAttributeInputDict = {}
+_params_1069: ResetInstanceAttributeInputDict = {}
+_params_1070: ResetNetworkInterfaceAttributeInputDict = {}
+_params_1071: ResetSecurityGroupAttributeInputDict = {}
+_params_1072: ResetSnapshotAttributeInputDict = {}
+_params_1073: ResourceStatementRequestDict = {}
+_params_1074: ResourceTypeOptionDict = {}
+_params_1075: ResourceTypeRequestDict = {}
+_params_1076: RestoreAddressToClassicInputDict = {}
+_params_1077: RestoreImageFromRecycleBinInputDict = {}
+_params_1078: RestoreManagedPrefixListVersionInputDict = {}
+_params_1079: RestoreSnapshotFromRecycleBinInputDict = {}
+_params_1080: RestoreSnapshotTierInputDict = {}
+_params_1081: RestoreVolumeFromRecycleBinInputDict = {}
+_params_1082: RevokeClientVpnIngressInputDict = {}
+_params_1083: RevokeSecurityGroupEgressInputDict = {}
+_params_1084: RevokeSecurityGroupIngressInputDict = {}
+_params_1085: RouteServerBgpOptionsRequestDict = {}
+_params_1086: RunInstancesInputDict = {}
+_params_1087: RunInstancesMonitoringEnabledDict = {}
+_params_1088: RunScheduledInstancesInputDict = {}
+_params_1089: S3ObjectTagDict = {}
+_params_1090: S3StorageDict = {}
+_params_1091: ScanResultConditionRequestDict = {}
+_params_1092: ScheduledInstanceRecurrenceRequestDict = {}
+_params_1093: ScheduledInstancesBlockDeviceMappingDict = {}
+_params_1094: ScheduledInstancesEbsDict = {}
+_params_1095: ScheduledInstancesIamInstanceProfileDict = {}
+_params_1096: ScheduledInstancesIpv6AddressDict = {}
+_params_1097: ScheduledInstancesLaunchSpecificationDict = {}
+_params_1098: ScheduledInstancesMonitoringDict = {}
+_params_1099: ScheduledInstancesNetworkInterfaceDict = {}
+_params_1100: ScheduledInstancesPlacementDict = {}
+_params_1101: ScheduledInstancesPrivateIpAddressConfigDict = {}
+_params_1102: SearchLocalGatewayRoutesInputDict = {}
+_params_1103: SearchTransitGatewayMulticastGroupsInputDict = {}
+_params_1104: SearchTransitGatewayRoutesInputDict = {}
+_params_1105: SecondaryInterfacePrivateIpAddressSpecificationRequestDict = {}
+_params_1106: SecondaryNetworkAclEntryIcmpTypeCodeRequestDict = {}
+_params_1107: SecondaryNetworkAclEntryKeyRequestDict = {}
+_params_1108: SecondaryNetworkAclEntryPortRangeRequestDict = {}
+_params_1109: SecondaryNetworkAclEntryRequestDict = {}
+_params_1110: SecureBlobAttributeValueDict = {}
+_params_1111: SecurityGroupRuleDescriptionDict = {}
+_params_1112: SecurityGroupRuleRequestDict = {}
+_params_1113: SecurityGroupRuleUpdateDict = {}
+_params_1114: SendDiagnosticInterruptInputDict = {}
+_params_1115: SlotDateTimeRangeRequestDict = {}
+_params_1116: SlotStartTimeRangeRequestDict = {}
+_params_1117: SnapshotDiskContainerDict = {}
+_params_1118: SpotCapacityRebalanceDict = {}
+_params_1119: SpotFleetLaunchSpecificationDict = {}
+_params_1120: SpotFleetMonitoringDict = {}
+_params_1121: SpotFleetRequestConfigDataDict = {}
+_params_1122: SpotFleetTagSpecificationDict = {}
+_params_1123: SpotMaintenanceStrategiesDict = {}
+_params_1124: SpotMarketOptionsDict = {}
+_params_1125: SpotOptionsRequestDict = {}
+_params_1126: SpotPlacementDict = {}
+_params_1127: StandbyVolumeAvailabilityZoneDict = {}
+_params_1128: StandbyVolumeAvailabilityZoneRequestDict = {}
+_params_1129: StartDeclarativePoliciesReportInputDict = {}
+_params_1130: StartInstancesInputDict = {}
+_params_1131: StartNetworkInsightsAccessScopeAnalysisInputDict = {}
+_params_1132: StartNetworkInsightsAnalysisInputDict = {}
+_params_1133: StartVpcEndpointServicePrivateDnsVerificationInputDict = {}
+_params_1134: StopInstancesInputDict = {}
+_params_1135: StorageDict = {}
+_params_1136: StorageLocationDict = {}
+_params_1137: SubnetConfigurationDict = {}
+_params_1138: TagDict = {}
+_params_1139: TagFieldSpecificationRequestDict = {}
+_params_1140: TagSpecificationDict = {}
+_params_1141: TargetCapacitySpecificationRequestDict = {}
+_params_1142: TargetConfigurationRequestDict = {}
+_params_1143: TargetGroupDict = {}
+_params_1144: TargetGroupsConfigDict = {}
+_params_1145: TerminateClientVpnConnectionsInputDict = {}
+_params_1146: TerminateInstancesInputDict = {}
+_params_1147: ThroughResourcesStatementRequestDict = {}
+_params_1148: TotalLocalStorageGBDict = {}
+_params_1149: TotalLocalStorageGBRequestDict = {}
+_params_1150: TrafficMirrorPortRangeRequestDict = {}
+_params_1151: TransitGatewayConfigurationInputStructureDict = {}
+_params_1152: TransitGatewayConnectRequestBgpOptionsDict = {}
+_params_1153: TransitGatewayNatRuleRequestDict = {}
+_params_1154: TransitGatewayRequestOptionsDict = {}
+_params_1155: TransitGatewayRequestPolicyRuleDict = {}
+_params_1156: TransitGatewayRequestPolicyRuleMetaDataDict = {}
+_params_1157: UnassignIpv6AddressesInputDict = {}
+_params_1158: UnassignPrivateIpAddressesInputDict = {}
+_params_1159: UnassignPrivateNatGatewayAddressInputDict = {}
+_params_1160: UnlockSnapshotInputDict = {}
+_params_1161: UnmonitorInstancesInputDict = {}
+_params_1162: UpdateCapacityManagerMonitoredTagKeysInputDict = {}
+_params_1163: UpdateCapacityManagerOrganizationsAccessInputDict = {}
+_params_1164: UpdateInterruptibleCapacityReservationAllocationInputDict = {}
+_params_1165: UpdateSecurityGroupRuleDescriptionsEgressInputDict = {}
+_params_1166: UpdateSecurityGroupRuleDescriptionsIngressInputDict = {}
+_params_1167: UserBucketDict = {}
+_params_1168: UserDataDict = {}
+_params_1169: UserIdGroupPairDict = {}
+_params_1170: ValidateSecurityGroupQuotasForInterfaceInputDict = {}
+_params_1171: VCpuCountRangeDict = {}
+_params_1172: VCpuCountRangeRequestDict = {}
+_params_1173: VerifiedAccessLogCloudWatchLogsDestinationOptionsDict = {}
+_params_1174: VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict = {}
+_params_1175: VerifiedAccessLogOptionsDict = {}
+_params_1176: VerifiedAccessLogS3DestinationOptionsDict = {}
+_params_1177: VerifiedAccessSseSpecificationRequestDict = {}
+_params_1178: VirtualEdgeNetworkGatewayRouteRequestDict = {}
+_params_1179: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict = {}
+_params_1180: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict = {}
+_params_1181: VirtualEdgeNetworkGatewayRouteTargetRequestDict = {}
+_params_1182: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict = {}
+_params_1183: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict = {}
+_params_1184: VolumeDetailDict = {}
+_params_1185: VolumePlacementDict = {}
+_params_1186: VpcEncryptionControlConfigurationDict = {}
+_params_1187: VpnAdditionalKeyExchangeRequestDict = {}
+_params_1188: VpnConnectionOptionsSpecificationDict = {}
+_params_1189: VpnTunnelLogOptionsSpecificationDict = {}
+_params_1190: VpnTunnelOptionsSpecificationDict = {}
+_params_1191: WithdrawByoipCidrInputDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -13726,6 +13740,16 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_route_server(**_request(ModifyRouteServerInputDict))
     await client.modify_route_server(_request(ModifyRouteServerInput))
     await client.modify_route_server(_request(ModifyRouteServerInputDict))
+    await client.modify_security_group_attribute()
+    await client.modify_security_group_attribute(
+        **_request(ModifySecurityGroupAttributeInputDict)
+    )
+    await client.modify_security_group_attribute(
+        _request(ModifySecurityGroupAttributeInput)
+    )
+    await client.modify_security_group_attribute(
+        _request(ModifySecurityGroupAttributeInputDict)
+    )
     await client.modify_security_group_rules()
     await client.modify_security_group_rules(
         **_request(ModifySecurityGroupRulesInputDict)
@@ -14393,6 +14417,16 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     )
     await client.reset_network_interface_attribute(
         _request(ResetNetworkInterfaceAttributeInputDict)
+    )
+    await client.reset_security_group_attribute()
+    await client.reset_security_group_attribute(
+        **_request(ResetSecurityGroupAttributeInputDict)
+    )
+    await client.reset_security_group_attribute(
+        _request(ResetSecurityGroupAttributeInput)
+    )
+    await client.reset_security_group_attribute(
+        _request(ResetSecurityGroupAttributeInputDict)
     )
     await client.reset_snapshot_attribute()
     await client.reset_snapshot_attribute(**_request(ResetSnapshotAttributeInputDict))
@@ -19894,6 +19928,14 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_route_server(**_request(ModifyRouteServerInputDict))
     client.modify_route_server(_request(ModifyRouteServerInput))
     client.modify_route_server(_request(ModifyRouteServerInputDict))
+    client.modify_security_group_attribute()
+    client.modify_security_group_attribute(
+        **_request(ModifySecurityGroupAttributeInputDict)
+    )
+    client.modify_security_group_attribute(_request(ModifySecurityGroupAttributeInput))
+    client.modify_security_group_attribute(
+        _request(ModifySecurityGroupAttributeInputDict)
+    )
     client.modify_security_group_rules()
     client.modify_security_group_rules(**_request(ModifySecurityGroupRulesInputDict))
     client.modify_security_group_rules(_request(ModifySecurityGroupRulesInput))
@@ -20503,6 +20545,14 @@ def check_sync_calls(client: EC2Client) -> None:
     )
     client.reset_network_interface_attribute(
         _request(ResetNetworkInterfaceAttributeInputDict)
+    )
+    client.reset_security_group_attribute()
+    client.reset_security_group_attribute(
+        **_request(ResetSecurityGroupAttributeInputDict)
+    )
+    client.reset_security_group_attribute(_request(ResetSecurityGroupAttributeInput))
+    client.reset_security_group_attribute(
+        _request(ResetSecurityGroupAttributeInputDict)
     )
     client.reset_snapshot_attribute()
     client.reset_snapshot_attribute(**_request(ResetSnapshotAttributeInputDict))

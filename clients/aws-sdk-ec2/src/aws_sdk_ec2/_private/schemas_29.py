@@ -133,7 +133,7 @@ _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _reso = "resource"
 _Statu = "Statuses"
@@ -156,7 +156,6 @@ _HRI = "HostReservationId"
 _hRI = "hostReservationId"
 _ACv = "AvailableCapacity"
 _aCv = "availableCapacity"
-_AICL = "AvailableInstanceCapacityList"
 _AICv = "AvailableInstanceCapacity"
 _aICv = "availableInstanceCapacity"
 _AVC = "AvailableVCpus"
@@ -280,10 +279,10 @@ _cDIRomam = "com.amazonaws.ec2#DescribeImagesRequest"
 _EU = "ExecutableUsers"
 _IDn = "IncludeDeprecated"
 _IDnc = "IncludeDisabled"
-_i__________________________________________________________________________ = "i386"
-_x______________________________________________________ = "x86_64"
+_i__________________________________________________________________________________________ = "i386"
+_x__________________________________________________________________ = "x86_64"
 _arm = "arm64"
-_xm____________ = "x86_64_mac"
+_xm________________ = "x86_64_mac"
 _am______ = "arm64_mac"
 _BMV = "BootModeValues"
 _lb__ = "legacy_bios"
@@ -465,15 +464,6 @@ _DIIT = "DescribeImportImageTasks"
 _STDn = "SnapshotTaskDetail"
 _ATr = "ArchitectureType"
 
-AVAILABLE_INSTANCE_CAPACITY_LIST: StaticSchema = (
-    16,
-    n0,
-    _AICL,
-    0,
-    (_me,),
-    ((lambda: schemas.INSTANCE_CAPACITY, {_sN: _i}),),
-)
-
 AVAILABLE_CAPACITY: StaticSchema = (
     18,
     n0,
@@ -481,7 +471,7 @@ AVAILABLE_CAPACITY: StaticSchema = (
     0,
     (_AICv, _AVC),
     (
-        (AVAILABLE_INSTANCE_CAPACITY_LIST, {_aQN: _AICv, _sN: _aICv}),
+        (lambda: schemas.AVAILABLE_INSTANCE_CAPACITY_LIST, {_aQN: _AICv, _sN: _aICv}),
         (lambda: schemas.INTEGER, {_aQN: _AVC, _sN: _aVC}),
     ),
 )
@@ -608,7 +598,7 @@ DESCRIBE_IAM_INSTANCE_PROFILE_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DIIPAI,
     {_sSI: _cDIIPAR, _sm: None},
-    (_AIsso, _Fil, _MR, _NTex),
+    (_AIsso, _Fil, _MRa, _NTex),
     (
         (ASSOCIATION_ID_LIST, {_sN: _AIs}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -902,7 +892,7 @@ DESCRIBE_IMAGE_REFERENCES_INPUT: StaticSchema = (
     n0,
     _DIRI,
     {_sSI: _cDIRR, _sm: None},
-    (_IIma, _IART, _RTe, _NTex, _DR, _MR),
+    (_IIma, _IART, _RTe, _NTex, _DR, _MRa),
     (
         (
             DESCRIBE_IMAGE_REFERENCES_IMAGE_ID_STRING_LIST,
@@ -974,7 +964,7 @@ DESCRIBE_IMAGES_INPUT: StaticSchema = (
     n0,
     _DIIes,
     {_sSI: _cDIRomam, _sm: None},
-    (_EU, _IIma, _Own, _IDn, _IDnc, _MR, _NTex, _DR, _Fil),
+    (_EU, _IIma, _Own, _IDn, _IDnc, _MRa, _NTex, _DR, _Fil),
     (
         (EXECUTABLE_BY_STRING_LIST, {_sN: _EBx}),
         (lambda: schemas.IMAGE_ID_STRING_LIST, {_sN: _IIm}),
@@ -1386,7 +1376,7 @@ DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_INPUT: StaticSchema = (
     n0,
     _DIUREI,
     {_sSI: _cDIURER, _sm: None},
-    (_IIma, _RIepo, _NTex, _Fil, _DR, _MR),
+    (_IIma, _RIepo, _NTex, _Fil, _DR, _MRa),
     (
         (DESCRIBE_IMAGE_USAGE_REPORTS_IMAGE_ID_STRING_LIST, {_sN: _IIm}),
         (IMAGE_USAGE_REPORT_ID_STRING_LIST, {_sN: _RIep}),
@@ -1451,7 +1441,7 @@ DESCRIBE_IMAGE_USAGE_REPORTS_INPUT: StaticSchema = (
     n0,
     _DIURIe,
     {_sSI: _cDIURRom, _sm: None},
-    (_IIma, _RIepo, _NTex, _Fil, _DR, _MR),
+    (_IIma, _RIepo, _NTex, _Fil, _DR, _MRa),
     (
         (DESCRIBE_IMAGE_USAGE_REPORTS_IMAGE_ID_STRING_LIST, {_sN: _IIm}),
         (IMAGE_USAGE_REPORT_ID_STRING_LIST, {_sN: _RIep}),
@@ -1630,7 +1620,7 @@ DESCRIBE_IMPORT_IMAGE_TASKS_INPUT: StaticSchema = (
     n0,
     _DIITI,
     {_sSI: _cDIITR, _sm: None},
-    (_DR, _Fil, _ITIm, _MR, _NTex),
+    (_DR, _Fil, _ITIm, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fil}),
@@ -1750,22 +1740,25 @@ ARCHITECTURE_TYPE: StaticSchema = (
     _ATr,
     0,
     (
-        _i__________________________________________________________________________,
-        _x______________________________________________________,
+        _i__________________________________________________________________________________________,
+        _x__________________________________________________________________,
         _arm,
-        _xm____________,
+        _xm________________,
         _am______,
     ),
     (
         (
             -1,
             {
-                _sV: _i__________________________________________________________________________
+                _sV: _i__________________________________________________________________________________________
             },
         ),
-        (-1, {_sV: _x______________________________________________________}),
+        (
+            -1,
+            {_sV: _x__________________________________________________________________},
+        ),
         (-1, {_sV: _arm}),
-        (-1, {_sV: _xm____________}),
+        (-1, {_sV: _xm________________}),
         (-1, {_sV: _am______}),
     ),
 )

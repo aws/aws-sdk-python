@@ -85,6 +85,8 @@ _cIS = "cdiInputSpecification"
 _cCh = "channelClass"
 _De = "Destinations"
 _des = "destinations"
+_EE = "EgressEndpoints"
+_eE = "egressEndpoints"
 _IAn = "InputAttachments"
 _iA = "inputAttachments"
 _iSn = "inputSpecification"
@@ -153,18 +155,6 @@ _IPpo = "IpPools"
 _iPp = "ipPools"
 _Rou = "Routes"
 _ro = "routes"
-_SSMd = "SdiSourceMappings"
-_CPG = "ChannelPlacementGroups"
-_cPG = "channelPlacementGroups"
-_CSon = "ConnectionState"
-_cSon = "connectionState"
-_IAns = "InstanceArn"
-_iAn = "instanceArn"
-_NIMod = "NodeInterfaceMappings"
-_nIMo = "nodeInterfaceMappings"
-_Rol = "Role"
-_rol = "role"
-_sSM = "sdiSourceMappings"
 _ETv = "EventType"
 _eTv = "eventType"
 _INL = "InputNetworkLocation"
@@ -228,6 +218,8 @@ _TMP = "TimedMetadataPid"
 _tMP = "timedMetadataPid"
 _VPi = "VideoPid"
 _vP = "videoPid"
+_ZEROBASED = "ZEROBASED"
+_EMBEDDED = "EMBEDDED"
 _CTo = "ContentType"
 _ij = "image_jpeg"
 _ima = "image/jpeg"
@@ -235,7 +227,41 @@ _sSIm = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
+_AB = "AvailBlanking"
+_ACv = "AvailConfiguration"
+_BSl = "BlackoutSlate"
+_CCS = "ColorCorrectionSettings"
+_FAe = "FeatureActivations"
+_GC = "GlobalConfiguration"
+_MGC = "MotionGraphicsConfiguration"
+_NCi = "NielsenConfiguration"
+_TCh = "ThumbnailConfiguration"
+_TCS = "TimecodeConfigSource"
+_SYSTEMCLOCK = "SYSTEMCLOCK"
+_TCi = "TimecodeConfig"
+_Sou = "Source"
+_sou = "source"
+_STy = "SyncThreshold"
+_sTy = "syncThreshold"
 _ESn = "EncoderSettings"
+_ADud = "AudioDescriptions"
+_aDu = "audioDescriptions"
+_aB = "availBlanking"
+_aCv = "availConfiguration"
+_bSl = "blackoutSlate"
+_CDap = "CaptionDescriptions"
+_cDap = "captionDescriptions"
+_fAe = "featureActivations"
+_gC = "globalConfiguration"
+_mGC = "motionGraphicsConfiguration"
+_nC = "nielsenConfiguration"
+_OGu = "OutputGroups"
+_oG = "outputGroups"
+_tCi = "timecodeConfig"
+_VDi = "VideoDescriptions"
+_vD = "videoDescriptions"
+_tCh = "thumbnailConfiguration"
+_cCS = "colorCorrectionSettings"
 _Cha = "Channel"
 _eSn = "encoderSettings"
 _PDi = "PipelineDetails"
@@ -371,11 +397,125 @@ _cCNR = "com.amazonaws.medialive#CreateNetworkRequest"
 _CNO = "CreateNetworkOutput"
 _cCNRo = "com.amazonaws.medialive#CreateNetworkResponse"
 _CNr = "CreateNetwork"
-_CNIr = "CreateNodeInput"
-_cCNRom = "com.amazonaws.medialive#CreateNodeRequest"
-_CNOr = "CreateNodeOutput"
-_cCNRoma = "com.amazonaws.medialive#CreateNodeResponse"
-_CNre = "CreateNode"
+
+TIMECODE_CONFIG_SOURCE: StaticSchema = (
+    14,
+    n0,
+    _TCS,
+    0,
+    (_EMBEDDED, _SYSTEMCLOCK, _ZEROBASED),
+    ((-1, {_sV: _EMBEDDED}), (-1, {_sV: _SYSTEMCLOCK}), (-1, {_sV: _ZEROBASED})),
+)
+
+TIMECODE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TCi,
+    0,
+    (_Sou, _STy),
+    (
+        (TIMECODE_CONFIG_SOURCE, {_sO: None, _sN: _sou, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1_MAX1000000, {_sN: _sTy}),
+    ),
+)
+
+ENCODER_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ESn,
+    0,
+    (
+        _ADud,
+        _AB,
+        _ACv,
+        _BSl,
+        _CDap,
+        _FAe,
+        _GC,
+        _MGC,
+        _NCi,
+        _OGu,
+        _TCi,
+        _VDi,
+        _TCh,
+        _CCS,
+    ),
+    (
+        (lambda: schemas.LIST_OF_AUDIO_DESCRIPTION, {_sO: None, _sN: _aDu, _sm: None}),
+        (lambda: schemas.AVAIL_BLANKING, {_sN: _aB}),
+        (lambda: schemas.AVAIL_CONFIGURATION, {_sN: _aCv}),
+        (lambda: schemas.BLACKOUT_SLATE, {_sN: _bSl}),
+        (lambda: schemas.LIST_OF_CAPTION_DESCRIPTION, {_sN: _cDap}),
+        (lambda: schemas.FEATURE_ACTIVATIONS, {_sN: _fAe}),
+        (lambda: schemas.GLOBAL_CONFIGURATION, {_sN: _gC}),
+        (lambda: schemas.MOTION_GRAPHICS_CONFIGURATION, {_sN: _mGC}),
+        (lambda: schemas.NIELSEN_CONFIGURATION, {_sN: _nC}),
+        (lambda: schemas.LIST_OF_OUTPUT_GROUP, {_sO: None, _sN: _oG, _sm: None}),
+        (TIMECODE_CONFIG, {_sO: None, _sN: _tCi, _sm: None}),
+        (lambda: schemas.LIST_OF_VIDEO_DESCRIPTION, {_sO: None, _sN: _vD, _sm: None}),
+        (lambda: schemas.THUMBNAIL_CONFIGURATION, {_sN: _tCh}),
+        (lambda: schemas.COLOR_CORRECTION_SETTINGS, {_sN: _cCS}),
+    ),
+)
+
+CHANNEL: StaticSchema = (
+    18,
+    n0,
+    _Cha,
+    0,
+    (
+        _Ar,
+        _CIS,
+        _CCh,
+        _De,
+        _EE,
+        _ESn,
+        _Id,
+        _IAn,
+        _ISn,
+        _LLo,
+        _Ma,
+        _N,
+        _PDi,
+        _PRC,
+        _RA,
+        _St,
+        _Ta,
+        _Vp,
+        _ASn,
+        _CEV,
+        _LCS,
+        _CSG,
+        _ISnf,
+        _JXIS,
+    ),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
+        (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
+        (lambda: schemas.LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
+        (lambda: schemas.LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
+        (ENCODER_SETTINGS, {_sN: _eSn}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
+        (lambda: schemas.INPUT_SPECIFICATION, {_sN: _iSn}),
+        (lambda: schemas.LOG_LEVEL, {_sN: _lL}),
+        (lambda: schemas.MAINTENANCE_STATUS, {_sN: _ma}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_PIPELINE_DETAIL, {_sN: _pDi}),
+        (lambda: schemas.INTEGER, {_sN: _pRC}),
+        (lambda: schemas.STRING, {_sN: _rA}),
+        (lambda: schemas.CHANNEL_STATE, {_sN: _st}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+        (lambda: schemas.VPC_OUTPUT_SETTINGS_DESCRIPTION, {_sN: _vp}),
+        (lambda: schemas.DESCRIBE_ANYWHERE_SETTINGS, {_sN: _aSn}),
+        (lambda: schemas.CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _cEV}),
+        (lambda: schemas.DESCRIBE_LINKED_CHANNEL_SETTINGS, {_sN: _lCS}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cSG}),
+        (lambda: schemas.DESCRIBE_INFERENCE_SETTINGS, {_sN: _iSnf}),
+        (lambda: schemas.JPEG_XS_INPUT_SPECIFICATION, {_sN: _jXIS}),
+    ),
+)
 
 CHANNEL_ENGINE_VERSION_REQUEST: StaticSchema = (
     18,
@@ -549,7 +689,7 @@ CREATE_CHANNEL_INPUT: StaticSchema = (
         (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
         (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
         (lambda: schemas.LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
-        (lambda: schemas.ENCODER_SETTINGS, {_sN: _eSn}),
+        (ENCODER_SETTINGS, {_sN: _eSn}),
         (lambda: schemas.LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
         (lambda: schemas.INPUT_SPECIFICATION, {_sN: _iSn}),
         (lambda: schemas.LOG_LEVEL, {_sN: _lL}),
@@ -576,7 +716,7 @@ CREATE_CHANNEL_OUTPUT: StaticSchema = (
     _CCOr,
     {_sSIm: _cCCRo, _smit: None},
     (_Cha,),
-    ((lambda: schemas.CHANNEL, {_sN: _cha}),),
+    ((CHANNEL, {_sN: _cha}),),
 )
 
 CREATE_CHANNEL: StaticOperationSchema = (
@@ -1479,64 +1619,5 @@ CREATE_NETWORK: StaticOperationSchema = (
         lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-CREATE_NODE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CNIr,
-    {_sSIm: _cCNRom, _smi: None},
-    (_CIl, _N, _NIMod, _RIeq, _Rol, _Ta),
-    (
-        (lambda: schemas.STRING, 9),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.LIST_OF_NODE_INTERFACE_MAPPING_CREATE_REQUEST, {_sN: _nIMo}),
-        (lambda: schemas.STRING, {_sN: _rIeq, _sTm: None}),
-        (lambda: schemas.NODE_ROLE, {_sN: _rol}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-    ),
-)
-
-CREATE_NODE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CNOr,
-    {_sSIm: _cCNRoma, _smit: None},
-    (_Ar, _CPG, _CIl, _CSon, _Id, _IAns, _N, _NIMod, _Rol, _St, _SSMd),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _cPG}),
-        (lambda: schemas.STRING, {_sN: _cIl}),
-        (lambda: schemas.NODE_CONNECTION_STATE, {_sN: _cSon}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.STRING, {_sN: _iAn}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.LIST_OF_NODE_INTERFACE_MAPPING, {_sN: _nIMo}),
-        (lambda: schemas.NODE_ROLE, {_sN: _rol}),
-        (lambda: schemas.NODE_STATE, {_sN: _st}),
-        (lambda: schemas.SDI_SOURCE_MAPPINGS, {_sN: _sSM}),
-    ),
-)
-
-CREATE_NODE: StaticOperationSchema = (
-    23,
-    n0,
-    _CNre,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/prod/clusters/{ClusterId}/nodes", "code": 201}
-        )
-    },
-    CREATE_NODE_INPUT,
-    CREATE_NODE_OUTPUT,
-    (
-        lambda: schemas.BAD_GATEWAY_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-        lambda: schemas.UNPROCESSABLE_ENTITY_EXCEPTION,
     ),
 )

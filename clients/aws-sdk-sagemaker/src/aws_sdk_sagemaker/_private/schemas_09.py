@@ -7,7 +7,6 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
-_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _IC = "InstanceCount"
@@ -18,50 +17,329 @@ _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _FAILED = "FAILED"
 _F = "Failed"
-_CT = "CreationTime"
-_LMT = "LastModifiedTime"
-_SCALING = "SCALING"
-_Sc = "Scaling"
 _AO = "ActiveOperations"
 _k = "key"
 _v = "value"
-_Me = "Message"
 _K = "Key"
 _V = "Value"
-_L = "Labels"
 _IGN = "InstanceGroupName"
-_ITn = "InstanceTypes"
 _CA = "ClusterArn"
 _Na = "Name"
-_Id_ = "Id"
-_No = "None"
-_NONE = "NONE"
-_NAME = "NAME"
-_CT__ = "CREATION_TIME"
+_AEd = "AdditionalEnis"
+_De = "Description"
+_SIu = "SubnetId"
+_SGIe = "SecurityGroupIds"
+_End = "Endpoint"
+_DC = "DeploymentConfiguration"
 _PENDING = "PENDING"
 _Pe = "Pending"
 _DELETING = "DELETING"
 _Del = "Deleting"
-_SOP = "S3OutputPath"
+_ro = "ro"
+_See = "Seed"
+_IG = "InstanceGroup"
 _TPA = "TrainingPlanArn"
-_TPAr = "TrainingPlanArns"
+_VSIGB = "VolumeSizeInGB"
+_VKKI = "VolumeKmsKeyId"
 _IS = "InService"
 _MPo = "MountPath"
 _CNl = "ClusterName"
 _Suc = "Succeeded"
+_Mo = "Mode"
 _ARAu = "AutoRollbackAlarms"
-_AZv = "AvailabilityZone"
 _AZI = "AvailabilityZoneId"
+_ECr = "ErrorCode"
 _SUy = "SystemUpdating"
 _NLI = "NodeLogicalId"
+_WIIS = "WaitIntervalInSeconds"
+_SAe = "SecretArn"
+_CR = "CapacityReservation"
+_RT = "ResourceType"
+_CTL = "ClarifyTextLanguage"
+_AFRIKAANS = "AFRIKAANS"
+_af = "af"
+_ALBANIAN = "ALBANIAN"
+_sq = "sq"
+_ARABIC = "ARABIC"
+_ar_ = "ar"
+_ARMENIAN = "ARMENIAN"
+_h = "hy"
+_BASQUE = "BASQUE"
+_eu = "eu"
+_BENGALI = "BENGALI"
+_bn = "bn"
+_BULGARIAN = "BULGARIAN"
+_bg = "bg"
+_CATALAN = "CATALAN"
+_ca_ = "ca"
+_CHINESE = "CHINESE"
+_z = "zh"
+_CROATIAN = "CROATIAN"
+_hr = "hr"
+_CZECH = "CZECH"
+_cs = "cs"
+_DANISH = "DANISH"
+_da = "da"
+_DUTCH = "DUTCH"
+_nl = "nl"
+_ENGLISH = "ENGLISH"
+_en = "en"
+_ESTONIAN = "ESTONIAN"
+_et_ = "et"
+_FINNISH = "FINNISH"
+_fi = "fi"
+_FRENCH = "FRENCH"
+_fr_ = "fr"
+_GERMAN = "GERMAN"
+_de_ = "de"
+_GREEK = "GREEK"
+_el = "el"
+_GUJARATI = "GUJARATI"
+_g = "gu"
+_HEBREW = "HEBREW"
+_he = "he"
+_HINDI = "HINDI"
+_hi = "hi"
+_HUNGARIAN = "HUNGARIAN"
+_hu = "hu"
+_ICELANDIC = "ICELANDIC"
+_i = "is"
+_INDONESIAN = "INDONESIAN"
+_id = "id"
+_IRISH = "IRISH"
+_ga = "ga"
+_ITALIAN = "ITALIAN"
+_it = "it"
+_KANNADA = "KANNADA"
+_kn = "kn"
+_KYRGYZ = "KYRGYZ"
+_ky = "ky"
+_LATVIAN = "LATVIAN"
+_lv = "lv"
+_LITHUANIAN = "LITHUANIAN"
+_lt = "lt"
+_LUXEMBOURGISH = "LUXEMBOURGISH"
+_lb = "lb"
+_MACEDONIAN = "MACEDONIAN"
+_mk = "mk"
+_MALAYALAM = "MALAYALAM"
+_ml_ = "ml"
+_MARATHI = "MARATHI"
+_mr = "mr"
+_NEPALI = "NEPALI"
+_ne = "ne"
+_NB = "NORWEGIAN_BOKMAL"
+_nb = "nb"
+_PERSIAN = "PERSIAN"
+_fa_ = "fa"
+_POLISH = "POLISH"
+_pl = "pl"
+_PORTUGUESE = "PORTUGUESE"
+_pt = "pt"
+_ROMANIAN = "ROMANIAN"
+_RUSSIAN = "RUSSIAN"
+_ru = "ru"
+_SANSKRIT = "SANSKRIT"
+_sa = "sa"
+_SERBIAN = "SERBIAN"
+_sr = "sr"
+_SETSWANA = "SETSWANA"
+_tn = "tn"
+_SINHALA = "SINHALA"
+_si = "si"
+_SLOVAK = "SLOVAK"
+_sk = "sk"
+_SLOVENIAN = "SLOVENIAN"
+_sl = "sl"
+_SPANISH = "SPANISH"
+_es = "es"
+_SWEDISH = "SWEDISH"
+_sv = "sv"
+_TAGALOG = "TAGALOG"
+_tl = "tl"
+_TAMIL = "TAMIL"
+_ta = "ta"
+_TATAR = "TATAR"
+_tt = "tt"
+_TELUGU = "TELUGU"
+_te_ = "te"
+_TURKISH = "TURKISH"
+_tr_ = "tr"
+_UKRAINIAN = "UKRAINIAN"
+_u = "uk"
+_URDU = "URDU"
+_ur = "ur"
+_YORUBA = "YORUBA"
+_y = "yo"
+_LIGURIAN = "LIGURIAN"
+_li = "lij"
+_ML = "MULTI_LANGUAGE"
+_xx = "xx"
+_CTC = "ClarifyTextConfig"
+_La = "Language"
+_Gr = "Granularity"
+_CSUL = "ClarifyShapUseLogit"
+_CSCl = "ClarifyShapConfig"
+_SBC = "ShapBaselineConfig"
+_NOS = "NumberOfSamples"
+_UL = "UseLogit"
+_TCex = "TextConfig"
+_CEC = "ClarifyExplainerConfig"
+_EEn = "EnableExplanations"
+_ICnfe = "InferenceConfig"
+_SCha = "ShapConfig"
+_CFEC = "CleanupFailureErrorCode"
+_CE_ = "CLIENT_ERROR"
+_CEl = "ClientError"
+_IF = "INTERNAL_FAILURE"
+_IFn = "InternalFailure"
+_CF = "CleanupFailure"
+_SNt = "StepName"
+_EMr = "ErrorMessage"
+_CFL = "CleanupFailureList"
+_CSNL = "CleanupStepNameList"
+_CSMl = "CleanupStepMetadata"
+_CSl = "CleanedSteps"
+_FSa = "FailedSteps"
+_SS = "SkippedSteps"
+_CADE = "ClusterAccountingDatabaseEndpoint"
+_CADN = "ClusterAccountingDatabaseName"
+_CADP = "ClusterAccountingDatabasePort"
+_CADSA = "ClusterAccountingDatabaseSecretArn"
+_CAD = "ClusterAccountingDatabase"
+_Po = "Port"
+_RDP = "RollingDeploymentPolicy"
+_MBS = "MaximumBatchSize"
+_RMBS = "RollbackMaximumBatchSize"
+_WTIIS = "WaitTimeIntervalInSeconds"
+_RUP = "RollingUpdatePolicy"
+_ARCu = "AutoRollbackConfiguration"
+_DTISV = "DrainTimeoutInSecondsValue"
+_CODT = "ClusterOnDrainTimeout"
+_FORCE = "FORCE"
+_Fo = "Force"
+_SKIP = "SKIP"
+_Sk = "Skip"
+_CDP = "ClusterDrainPolicy"
+_DTIS = "DrainTimeoutInSeconds"
+_ODT = "OnDrainTimeout"
+_IWWISV = "IdleWaitWindowInSecondsValue"
+_CPS = "ClusterPatchingStrategy"
+_WI = "WHEN_IDLE"
+_WIh = "WhenIdle"
+_WAI = "WHEN_ALL_IDLE"
+_WAIh = "WhenAllIdle"
+_DF_ = "DRAIN_FIRST"
+_DFr = "DrainFirst"
+_CPSl = "ClusterPatchSchedule"
+_NPD = "NextPatchDate"
+_CAPC = "ClusterAutoPatchConfig"
+_PSa = "PatchingStrategy"
+_PSat = "PatchSchedule"
 _DCe = "DeploymentConfig"
+_IWWIS = "IdleWaitWindowInSeconds"
+_DPr = "DrainPolicy"
+_CPSD = "ClusterPatchScheduleDetails"
+_CAPCD = "ClusterAutoPatchConfigDetails"
+_CPSu = "CurrentPatchSchedule"
+_DPS = "DesiredPatchSchedule"
+_CAST = "ClusterAutoScalerType"
+_KARPENTER = "KARPENTER"
+_Ka = "Karpenter"
+_CASM = "ClusterAutoScalingMode"
+_ENABLE = "ENABLE"
+_Ena = "Enable"
+_DISABLE = "DISABLE"
+_Dis = "Disable"
+_CASC = "ClusterAutoScalingConfig"
+_ASTu = "AutoScalerType"
+_CASS = "ClusterAutoScalingStatus"
 _INSERVICE = "INSERVICE"
 _CREATING = "CREATING"
 _Cr = "Creating"
+_CASCO = "ClusterAutoScalingConfigOutput"
+_FMa = "FailureMessage"
+_CAZI = "ClusterAvailabilityZoneId"
+_CODO = "ClusterOnDemandOptions"
+_CSO = "ClusterSpotOptions"
+_CCR = "ClusterCapacityRequirements"
+_Sp = "Spot"
+_ODn = "OnDemand"
+_CCTlu = "ClusterCapacityType"
+_SPOT = "SPOT"
+_OD_ = "ON_DEMAND"
+_CCM = "ClusterConfigMode"
+_CDN = "ClusterDnsName"
+_CEVSIGB = "ClusterEbsVolumeSizeInGB"
+_CEVC = "ClusterEbsVolumeConfig"
+_RV = "RootVolume"
+_ERAE = "EksRoleAccessEntries"
+_CMl = "ClusterMetadata"
+_SAE = "SlrAccessEntry"
+_DCRS = "DatabaseConfigurationRollbackStatus"
+_NA = "NOT_APPLICABLE"
+_NAo = "NotApplicable"
+_REVERTED = "REVERTED"
+_Rev = "Reverted"
+_RF = "REVERT_FAILED"
+_RFe = "RevertFailed"
+_DCM = "DatabaseConfigurationMetadata"
+_RSo = "RollbackStatus"
+_Adv = "Advisory"
+_IREC = "InstanceRequirementsEniConfiguration"
+_CEu = "CustomerEni"
+_IRECn = "InstanceRequirementsEniConfigurations"
+_IMns = "InstanceMetadata"
+_LES = "LcsExecutionState"
+_IGM = "InstanceGroupMetadata"
+_AOm = "AmiOverride"
 _TCa = "TargetCount"
+_IGSM = "InstanceGroupScalingMetadata"
 _MCi = "MinCount"
+_SHC = "SlurmHealthComponent"
+_SLURMDBD = "SLURMDBD"
+_Sl = "Slurmdbd"
+_SHR = "SlurmHealthReason"
+_DD = "DAEMON_DOWN"
+_DDa = "DaemonDown"
+_DD_ = "DAEMON_DISABLED"
+_DDae = "DaemonDisabled"
+_DU_ = "DB_UNREACHABLE"
+_DUb = "DbUnreachable"
+_SHS = "SlurmHealthStatus"
+_HEALTHY = "HEALTHY"
+_He = "Healthy"
+_UNHEALTHY = "UNHEALTHY"
+_Unh = "Unhealthy"
+_SHM = "SlurmHealthMetadata"
+_Com = "Component"
+_Rea = "Reason"
+_EMv = "EventMetadata"
+_Cl = "Cluster"
+_IGS = "InstanceGroupScaling"
+_Ins = "Instance"
+_DCa = "DatabaseConfiguration"
+_SH = "SlurmHealth"
+_EDv = "EventDetails"
+_EI = "EventId"
+_CEL = "ClusterEventLevel"
+_INFO = "INFO"
+_Inf = "Info"
+_WARN = "WARN"
+_W = "Warn"
+_ERROR = "ERROR"
+_Er = "Error"
+_CERT = "ClusterEventResourceType"
+_CLUSTER = "CLUSTER"
+_IG_ = "INSTANCE_GROUP"
+_INSTANCE = "INSTANCE"
+_CED = "ClusterEventDetail"
 _IIn = "InstanceId"
+_ETv = "EventTime"
+_ELv = "EventLevel"
 _OI = "OperationId"
+_CEMR = "ClusterEventMaxResults"
+_CESl = "ClusterEventSummary"
 _CESlu = "ClusterEventSummaries"
 _CMN = "ClusterMountName"
 _CFMP = "ClusterFsxMountPath"
@@ -183,106 +461,6 @@ _TSCa = "TargetStateCount"
 _ASUC = "ActiveSoftwareUpdateConfig"
 _SCl = "SlurmConfig"
 _NIe = "NetworkInterface"
-_CIGDL = "ClusterInstanceGroupDetailsList"
-_CIR = "ClusterInstanceRequirements"
-_CKC = "ClusterKubernetesConfig"
-_Tai = "Taints"
-_CNIlu = "ClusterNetworkInterface"
-_CSClu = "ClusterSlurmConfig"
-_CIGS = "ClusterInstanceGroupSpecification"
-_MIC = "MinInstanceCount"
-_CIGSl = "ClusterInstanceGroupSpecifications"
-_CIGTD = "ClusterInstanceGroupsToDelete"
-_CIMAP = "ClusterInstanceMemoryAllocationPercentage"
-_CIP = "ClusterInstancePlacement"
-_CISD = "ClusterInstanceStatusDetails"
-_CKCND = "ClusterKubernetesConfigNodeDetails"
-_CPDH = "ClusterPrivateDnsHostname"
-_CPPI = "ClusterPrivatePrimaryIp"
-_CPPIl = "ClusterPrivatePrimaryIpv6"
-_USIl = "UltraServerInfo"
-_CND = "ClusterNodeDetails"
-_ISnst = "InstanceStatus"
-_LT = "LaunchTime"
-_LSUT = "LastSoftwareUpdateTime"
-_PPI = "PrivatePrimaryIp"
-_PPIr = "PrivatePrimaryIpv6"
-_PDH = "PrivateDnsHostname"
-_Pla = "Placement"
-_CTap = "CapacityType"
-_CNPM = "ClusterNodeProvisioningMode"
-_CONTINUOUS = "CONTINUOUS"
-_Conti = "Continuous"
-_CNR = "ClusterNodeRecovery"
-_AUTOMATIC = "AUTOMATIC"
-_Aut = "Automatic"
-_CNS = "ClusterNodeSummary"
-_CNSl = "ClusterNodeSummaries"
-_COC = "ClusterOperationCount"
-_COMR = "ClusterOperationMaxResults"
-_COSC = "ClusterOperationScalingConfiguration"
-_COS = "ClusterOperationStatus"
-_SUPERSEDED = "SUPERSEDED"
-_Sup = "Superseded"
-_DONE = "DONE"
-_Do = "Done"
-_COSD = "ClusterOperationScalingDetails"
-_Or = "Original"
-_Desi = "Desired"
-_COSDL = "ClusterOperationScalingDetailsList"
-_COSB = "ClusterOperationSortBy"
-_COT = "ClusterOperationType"
-_DHC = "DHC"
-_DHCe = "DeepHealthCheck"
-_COSl = "ClusterOperationSummary"
-_COSlu = "ClusterOperationSummaries"
-_ECAk = "EksClusterArn"
-_COEC = "ClusterOrchestratorEksConfig"
-_CSCS = "ClusterSlurmConfigStrategy"
-_OVERWRITE = "OVERWRITE"
-_Ov = "Overwrite"
-_MANAGED = "MANAGED"
-_Man = "Managed"
-_MERGE = "MERGE"
-_Mer = "Merge"
-_COSCl = "ClusterOrchestratorSlurmConfig"
-_SCS = "SlurmConfigStrategy"
-_ADc = "AccountingDatabase"
-_COl = "ClusterOrchestrator"
-_Ek = "Eks"
-_Slu = "Slurm"
-_FSLPUST = "FSxLustrePerUnitStorageThroughput"
-_FSLSIGB = "FSxLustreSizeInGiB"
-_FSLC = "FSxLustreConfig"
-_SIGB = "SizeInGiB"
-_PUST = "PerUnitStorageThroughput"
-_ECD = "EnvironmentConfigDetails"
-_CRIGD = "ClusterRestrictedInstanceGroupDetails"
-_ECn = "EnvironmentConfig"
-_CRIGDL = "ClusterRestrictedInstanceGroupDetailsList"
-_CSEC = "ClusterSharedEnvironmentConfig"
-_FSLDP = "FSxLustreDeletionPolicy"
-_CRIGC = "ClusterRestrictedInstanceGroupsConfig"
-_SEC = "SharedEnvironmentConfig"
-_CSECD = "ClusterSharedEnvironmentConfigDetails"
-_CFSLC = "CurrentFSxLustreConfig"
-_DFSLC = "DesiredFSxLustreConfig"
-_CFSLDPu = "CurrentFSxLustreDeletionPolicy"
-_DFSLDP = "DesiredFSxLustreDeletionPolicy"
-_CRIGCO = "ClusterRestrictedInstanceGroupsConfigOutput"
-_CRIGS = "ClusterRestrictedInstanceGroupSpecification"
-_CRIGSl = "ClusterRestrictedInstanceGroupSpecifications"
-_CSCA = "ClusterSchedulerConfigArn"
-_CSCI = "ClusterSchedulerConfigId"
-_CSCSl = "ClusterSchedulerConfigSummary"
-_CSCV = "ClusterSchedulerConfigVersion"
-_CSCSL = "ClusterSchedulerConfigSummaryList"
-_CSPCN = "ClusterSchedulerPriorityClassName"
-_CSBlu = "ClusterSortBy"
-_CSlu = "ClusterStatus"
-_ROLLINGBACK = "ROLLINGBACK"
-_RB = "RollingBack"
-_CSlus = "ClusterSummary"
 
 AUTO_ROLLBACK_ALARMS: StaticSchema = (
     16,
@@ -293,13 +471,680 @@ AUTO_ROLLBACK_ALARMS: StaticSchema = (
     ((lambda: schemas.ALARM_DETAILS, 0),),
 )
 
+CLARIFY_TEXT_LANGUAGE: StaticSchema = (
+    14,
+    n0,
+    _CTL,
+    0,
+    (
+        _AFRIKAANS,
+        _ALBANIAN,
+        _ARABIC,
+        _ARMENIAN,
+        _BASQUE,
+        _BENGALI,
+        _BULGARIAN,
+        _CATALAN,
+        _CHINESE,
+        _CROATIAN,
+        _CZECH,
+        _DANISH,
+        _DUTCH,
+        _ENGLISH,
+        _ESTONIAN,
+        _FINNISH,
+        _FRENCH,
+        _GERMAN,
+        _GREEK,
+        _GUJARATI,
+        _HEBREW,
+        _HINDI,
+        _HUNGARIAN,
+        _ICELANDIC,
+        _INDONESIAN,
+        _IRISH,
+        _ITALIAN,
+        _KANNADA,
+        _KYRGYZ,
+        _LATVIAN,
+        _LITHUANIAN,
+        _LUXEMBOURGISH,
+        _MACEDONIAN,
+        _MALAYALAM,
+        _MARATHI,
+        _NEPALI,
+        _NB,
+        _PERSIAN,
+        _POLISH,
+        _PORTUGUESE,
+        _ROMANIAN,
+        _RUSSIAN,
+        _SANSKRIT,
+        _SERBIAN,
+        _SETSWANA,
+        _SINHALA,
+        _SLOVAK,
+        _SLOVENIAN,
+        _SPANISH,
+        _SWEDISH,
+        _TAGALOG,
+        _TAMIL,
+        _TATAR,
+        _TELUGU,
+        _TURKISH,
+        _UKRAINIAN,
+        _URDU,
+        _YORUBA,
+        _LIGURIAN,
+        _ML,
+    ),
+    (
+        (-1, {_sV: _af}),
+        (-1, {_sV: _sq}),
+        (-1, {_sV: _ar_}),
+        (-1, {_sV: _h}),
+        (-1, {_sV: _eu}),
+        (-1, {_sV: _bn}),
+        (-1, {_sV: _bg}),
+        (-1, {_sV: _ca_}),
+        (-1, {_sV: _z}),
+        (-1, {_sV: _hr}),
+        (-1, {_sV: _cs}),
+        (-1, {_sV: _da}),
+        (-1, {_sV: _nl}),
+        (-1, {_sV: _en}),
+        (-1, {_sV: _et_}),
+        (-1, {_sV: _fi}),
+        (-1, {_sV: _fr_}),
+        (-1, {_sV: _de_}),
+        (-1, {_sV: _el}),
+        (-1, {_sV: _g}),
+        (-1, {_sV: _he}),
+        (-1, {_sV: _hi}),
+        (-1, {_sV: _hu}),
+        (-1, {_sV: _i}),
+        (-1, {_sV: _id}),
+        (-1, {_sV: _ga}),
+        (-1, {_sV: _it}),
+        (-1, {_sV: _kn}),
+        (-1, {_sV: _ky}),
+        (-1, {_sV: _lv}),
+        (-1, {_sV: _lt}),
+        (-1, {_sV: _lb}),
+        (-1, {_sV: _mk}),
+        (-1, {_sV: _ml_}),
+        (-1, {_sV: _mr}),
+        (-1, {_sV: _ne}),
+        (-1, {_sV: _nb}),
+        (-1, {_sV: _fa_}),
+        (-1, {_sV: _pl}),
+        (-1, {_sV: _pt}),
+        (-1, {_sV: _ro}),
+        (-1, {_sV: _ru}),
+        (-1, {_sV: _sa}),
+        (-1, {_sV: _sr}),
+        (-1, {_sV: _tn}),
+        (-1, {_sV: _si}),
+        (-1, {_sV: _sk}),
+        (-1, {_sV: _sl}),
+        (-1, {_sV: _es}),
+        (-1, {_sV: _sv}),
+        (-1, {_sV: _tl}),
+        (-1, {_sV: _ta}),
+        (-1, {_sV: _tt}),
+        (-1, {_sV: _te_}),
+        (-1, {_sV: _tr_}),
+        (-1, {_sV: _u}),
+        (-1, {_sV: _ur}),
+        (-1, {_sV: _y}),
+        (-1, {_sV: _li}),
+        (-1, {_sV: _xx}),
+    ),
+)
+
+CLARIFY_TEXT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CTC,
+    0,
+    (_La, _Gr),
+    (
+        (CLARIFY_TEXT_LANGUAGE, {_sO: None, _s: None}),
+        (lambda: schemas.CLARIFY_TEXT_GRANULARITY, {_sO: None, _s: None}),
+    ),
+)
+
+CLARIFY_SHAP_USE_LOGIT: StaticSchema = (2, n0, _CSUL, 0)
+
+CLARIFY_SHAP_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CSCl,
+    0,
+    (_SBC, _NOS, _UL, _See, _TCex),
+    (
+        (lambda: schemas.CLARIFY_SHAP_BASELINE_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.CLARIFY_SHAP_NUMBER_OF_SAMPLES, 0),
+        (CLARIFY_SHAP_USE_LOGIT, 0),
+        (lambda: schemas.CLARIFY_SHAP_SEED, 0),
+        (CLARIFY_TEXT_CONFIG, 0),
+    ),
+)
+
+CLARIFY_EXPLAINER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CEC,
+    0,
+    (_EEn, _ICnfe, _SCha),
+    (
+        (lambda: schemas.CLARIFY_ENABLE_EXPLANATIONS, 0),
+        (lambda: schemas.CLARIFY_INFERENCE_CONFIG, 0),
+        (CLARIFY_SHAP_CONFIG, {_sO: None, _s: None}),
+    ),
+)
+
+CLEANUP_FAILURE_ERROR_CODE: StaticSchema = (
+    14,
+    n0,
+    _CFEC,
+    0,
+    (_CE_, _IF),
+    ((-1, {_sV: _CEl}), (-1, {_sV: _IFn})),
+)
+
+CLEANUP_FAILURE: StaticSchema = (
+    18,
+    n0,
+    _CF,
+    0,
+    (_SNt, _ECr, _EMr),
+    (
+        (lambda: schemas.STRING256, 0),
+        (CLEANUP_FAILURE_ERROR_CODE, 0),
+        (lambda: schemas.STRING2048, 0),
+    ),
+)
+
+CLEANUP_FAILURE_LIST: StaticSchema = (16, n0, _CFL, 0, (_me,), ((CLEANUP_FAILURE, 0),))
+
+CLEANUP_STEP_NAME_LIST: StaticSchema = (
+    16,
+    n0,
+    _CSNL,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING256, 0),),
+)
+
+CLEANUP_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _CSMl,
+    0,
+    (_CSl, _FSa, _SS),
+    (
+        (CLEANUP_STEP_NAME_LIST, 0),
+        (CLEANUP_FAILURE_LIST, 0),
+        (CLEANUP_STEP_NAME_LIST, 0),
+    ),
+)
+
+CLUSTER_ACCOUNTING_DATABASE_ENDPOINT: StaticSchema = (3, n0, _CADE, 0)
+
+CLUSTER_ACCOUNTING_DATABASE_NAME: StaticSchema = (3, n0, _CADN, 0)
+
+CLUSTER_ACCOUNTING_DATABASE_PORT: StaticSchema = (7, n0, _CADP, 0)
+
+CLUSTER_ACCOUNTING_DATABASE_SECRET_ARN: StaticSchema = (3, n0, _CADSA, 0)
+
+CLUSTER_ACCOUNTING_DATABASE: StaticSchema = (
+    18,
+    n0,
+    _CAD,
+    0,
+    (_End, _Po, _Na, _SAe),
+    (
+        (CLUSTER_ACCOUNTING_DATABASE_ENDPOINT, 1),
+        (CLUSTER_ACCOUNTING_DATABASE_PORT, 0),
+        (CLUSTER_ACCOUNTING_DATABASE_NAME, 0),
+        (CLUSTER_ACCOUNTING_DATABASE_SECRET_ARN, 1),
+    ),
+)
+
+ROLLING_DEPLOYMENT_POLICY: StaticSchema = (
+    18,
+    n0,
+    _RDP,
+    0,
+    (_MBS, _RMBS),
+    (
+        (lambda: schemas.CAPACITY_SIZE_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.CAPACITY_SIZE_CONFIG, 0),
+    ),
+)
+
+WAIT_TIME_INTERVAL_IN_SECONDS: StaticSchema = (7, n0, _WTIIS, 0)
+
+DEPLOYMENT_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _DC,
+    0,
+    (_RUP, _WIIS, _ARCu),
+    (
+        (ROLLING_DEPLOYMENT_POLICY, 0),
+        (WAIT_TIME_INTERVAL_IN_SECONDS, 0),
+        (AUTO_ROLLBACK_ALARMS, 0),
+    ),
+)
+
+DRAIN_TIMEOUT_IN_SECONDS_VALUE: StaticSchema = (7, n0, _DTISV, 0)
+
+CLUSTER_ON_DRAIN_TIMEOUT: StaticSchema = (
+    14,
+    n0,
+    _CODT,
+    0,
+    (_FORCE, _SKIP),
+    ((-1, {_sV: _Fo}), (-1, {_sV: _Sk})),
+)
+
+CLUSTER_DRAIN_POLICY: StaticSchema = (
+    18,
+    n0,
+    _CDP,
+    0,
+    (_DTIS, _ODT),
+    ((DRAIN_TIMEOUT_IN_SECONDS_VALUE, 0), (CLUSTER_ON_DRAIN_TIMEOUT, 0)),
+)
+
+IDLE_WAIT_WINDOW_IN_SECONDS_VALUE: StaticSchema = (7, n0, _IWWISV, 0)
+
+CLUSTER_PATCHING_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _CPS,
+    0,
+    (_WI, _WAI, _DF_),
+    ((-1, {_sV: _WIh}), (-1, {_sV: _WAIh}), (-1, {_sV: _DFr})),
+)
+
+CLUSTER_PATCH_SCHEDULE: StaticSchema = (
+    18,
+    n0,
+    _CPSl,
+    0,
+    (_NPD,),
+    ((lambda: schemas.TIMESTAMP, 0),),
+)
+
+CLUSTER_AUTO_PATCH_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CAPC,
+    0,
+    (_PSa, _PSat, _DCe, _IWWIS, _DPr),
+    (
+        (CLUSTER_PATCHING_STRATEGY, 1),
+        (CLUSTER_PATCH_SCHEDULE, 0),
+        (DEPLOYMENT_CONFIGURATION, 0),
+        (IDLE_WAIT_WINDOW_IN_SECONDS_VALUE, 0),
+        (CLUSTER_DRAIN_POLICY, 0),
+    ),
+)
+
+CLUSTER_PATCH_SCHEDULE_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CPSD,
+    0,
+    (_NPD,),
+    ((lambda: schemas.TIMESTAMP, 0),),
+)
+
+CLUSTER_AUTO_PATCH_CONFIG_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CAPCD,
+    0,
+    (_PSa, _CPSu, _DPS, _DCe, _IWWIS, _DPr),
+    (
+        (CLUSTER_PATCHING_STRATEGY, 0),
+        (CLUSTER_PATCH_SCHEDULE_DETAILS, 0),
+        (CLUSTER_PATCH_SCHEDULE_DETAILS, 0),
+        (DEPLOYMENT_CONFIGURATION, 0),
+        (IDLE_WAIT_WINDOW_IN_SECONDS_VALUE, 0),
+        (CLUSTER_DRAIN_POLICY, 0),
+    ),
+)
+
+CLUSTER_AUTO_SCALER_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CAST,
+    0,
+    (_KARPENTER,),
+    ((-1, {_sV: _Ka}),),
+)
+
+CLUSTER_AUTO_SCALING_MODE: StaticSchema = (
+    14,
+    n0,
+    _CASM,
+    0,
+    (_ENABLE, _DISABLE),
+    ((-1, {_sV: _Ena}), (-1, {_sV: _Dis})),
+)
+
+CLUSTER_AUTO_SCALING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CASC,
+    0,
+    (_Mo, _ASTu),
+    ((CLUSTER_AUTO_SCALING_MODE, 1), (CLUSTER_AUTO_SCALER_TYPE, 0)),
+)
+
+CLUSTER_AUTO_SCALING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _CASS,
+    0,
+    (_INSERVICE, _FAILED, _CREATING, _DELETING),
+    ((-1, {_sV: _IS}), (-1, {_sV: _F}), (-1, {_sV: _Cr}), (-1, {_sV: _Del})),
+)
+
+CLUSTER_AUTO_SCALING_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CASCO,
+    0,
+    (_Mo, _ASTu, _S, _FMa),
+    (
+        (CLUSTER_AUTO_SCALING_MODE, 1),
+        (CLUSTER_AUTO_SCALER_TYPE, 0),
+        (CLUSTER_AUTO_SCALING_STATUS, 1),
+        (3, {_sO: None}),
+    ),
+)
+
+CLUSTER_AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _CAZI, 0)
+
+CLUSTER_ON_DEMAND_OPTIONS: StaticSchema = (18, n0, _CODO, 0)
+
+CLUSTER_SPOT_OPTIONS: StaticSchema = (18, n0, _CSO, 0)
+
+CLUSTER_CAPACITY_REQUIREMENTS: StaticSchema = (
+    18,
+    n0,
+    _CCR,
+    0,
+    (_Sp, _ODn),
+    ((CLUSTER_SPOT_OPTIONS, 0), (CLUSTER_ON_DEMAND_OPTIONS, 0)),
+)
+
+CLUSTER_CAPACITY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CCTlu,
+    0,
+    (_SPOT, _OD_),
+    ((-1, {_sV: _Sp}), (-1, {_sV: _ODn})),
+)
+
+CLUSTER_CONFIG_MODE: StaticSchema = (
+    14,
+    n0,
+    _CCM,
+    0,
+    (_ENABLE, _DISABLE),
+    ((-1, {_sV: _Ena}), (-1, {_sV: _Dis})),
+)
+
+CLUSTER_DNS_NAME: StaticSchema = (3, n0, _CDN, 0)
+
+CLUSTER_EBS_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _CEVSIGB, 0)
+
+CLUSTER_EBS_VOLUME_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CEVC,
+    0,
+    (_VSIGB, _VKKI, _RV),
+    (
+        (CLUSTER_EBS_VOLUME_SIZE_IN_GB, {_sO: None}),
+        (lambda: schemas.KMS_KEY_ID, {_sO: None}),
+        (lambda: schemas.BOOLEAN, {_sO: None}),
+    ),
+)
+
+CLUSTER_NAME: StaticSchema = (3, n0, _CNl, 0)
+
+EKS_ROLE_ACCESS_ENTRIES: StaticSchema = (16, n0, _ERAE, 0, (_me,), ((3, 0),))
+
+CLUSTER_METADATA: StaticSchema = (
+    18,
+    n0,
+    _CMl,
+    0,
+    (_FMa, _ERAE, _SAE),
+    ((3, 0), (EKS_ROLE_ACCESS_ENTRIES, 0), (3, 0)),
+)
+
+DATABASE_CONFIGURATION_ROLLBACK_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DCRS,
+    0,
+    (_NA, _REVERTED, _RF),
+    ((-1, {_sV: _NAo}), (-1, {_sV: _Rev}), (-1, {_sV: _RFe})),
+)
+
+DATABASE_CONFIGURATION_METADATA: StaticSchema = (
+    18,
+    n0,
+    _DCM,
+    0,
+    (_RSo, _Adv, _FMa),
+    ((DATABASE_CONFIGURATION_ROLLBACK_STATUS, 0), (3, 0), (3, 0)),
+)
+
+INSTANCE_REQUIREMENTS_ENI_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _IREC,
+    0,
+    (_CEu, _AEd),
+    ((3, 0), (lambda: schemas.ADDITIONAL_ENIS, 0)),
+)
+
+INSTANCE_REQUIREMENTS_ENI_CONFIGURATIONS: StaticSchema = (
+    16,
+    n0,
+    _IRECn,
+    0,
+    (_me,),
+    ((INSTANCE_REQUIREMENTS_ENI_CONFIGURATION, 0),),
+)
+
+INSTANCE_METADATA: StaticSchema = (
+    18,
+    n0,
+    _IMns,
+    0,
+    (_CEu, _AEd, _IRECn, _CR, _FMa, _LES, _NLI),
+    (
+        (3, 0),
+        (lambda: schemas.ADDITIONAL_ENIS, 0),
+        (INSTANCE_REQUIREMENTS_ENI_CONFIGURATIONS, 0),
+        (lambda: schemas.CAPACITY_RESERVATION, 0),
+        (3, 0),
+        (3, 0),
+        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, 0),
+    ),
+)
+
+INSTANCE_GROUP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _IGM,
+    0,
+    (_FMa, _AZI, _CR, _SIu, _SGIe, _AOm),
+    (
+        (3, 0),
+        (3, 0),
+        (lambda: schemas.CAPACITY_RESERVATION, 0),
+        (3, 0),
+        (lambda: schemas.SECURITY_GROUP_IDS, 0),
+        (3, 0),
+    ),
+)
+
+TARGET_COUNT: StaticSchema = (7, n0, _TCa, 0)
+
+INSTANCE_GROUP_SCALING_METADATA: StaticSchema = (
+    18,
+    n0,
+    _IGSM,
+    0,
+    (_IC, _TCa, _MCi, _FMa),
+    (
+        (lambda: schemas.INSTANCE_COUNT, 0),
+        (TARGET_COUNT, 0),
+        (lambda: schemas.INSTANCE_COUNT, 0),
+        (3, 0),
+    ),
+)
+
+SLURM_HEALTH_COMPONENT: StaticSchema = (
+    14,
+    n0,
+    _SHC,
+    0,
+    (_SLURMDBD,),
+    ((-1, {_sV: _Sl}),),
+)
+
+SLURM_HEALTH_REASON: StaticSchema = (
+    14,
+    n0,
+    _SHR,
+    0,
+    (_DD, _DD_, _DU_),
+    ((-1, {_sV: _DDa}), (-1, {_sV: _DDae}), (-1, {_sV: _DUb})),
+)
+
+SLURM_HEALTH_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SHS,
+    0,
+    (_HEALTHY, _UNHEALTHY),
+    ((-1, {_sV: _He}), (-1, {_sV: _Unh})),
+)
+
+SLURM_HEALTH_METADATA: StaticSchema = (
+    18,
+    n0,
+    _SHM,
+    0,
+    (_Com, _S, _Rea),
+    (
+        (SLURM_HEALTH_COMPONENT, {_sO: None, _s: None}),
+        (SLURM_HEALTH_STATUS, {_sO: None, _s: None}),
+        (SLURM_HEALTH_REASON, 0),
+    ),
+)
+
+EVENT_METADATA: StaticSchema = (
+    19,
+    n0,
+    _EMv,
+    0,
+    (_Cl, _IG, _IGS, _Ins, _DCa, _SH),
+    (
+        (CLUSTER_METADATA, 0),
+        (INSTANCE_GROUP_METADATA, 0),
+        (INSTANCE_GROUP_SCALING_METADATA, 0),
+        (INSTANCE_METADATA, 0),
+        (DATABASE_CONFIGURATION_METADATA, 0),
+        (SLURM_HEALTH_METADATA, 0),
+    ),
+)
+
+EVENT_DETAILS: StaticSchema = (18, n0, _EDv, 0, (_EMv,), ((EVENT_METADATA, 0),))
+
+EVENT_ID: StaticSchema = (3, n0, _EI, 0)
+
+CLUSTER_EVENT_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _CEL,
+    0,
+    (_INFO, _WARN, _ERROR),
+    ((-1, {_sV: _Inf}), (-1, {_sV: _W}), (-1, {_sV: _Er})),
+)
+
+CLUSTER_EVENT_RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CERT,
+    0,
+    (_CLUSTER, _IG_, _INSTANCE),
+    ((-1, {_sV: _Cl}), (-1, {_sV: _IG}), (-1, {_sV: _Ins})),
+)
+
+CLUSTER_EVENT_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _CED,
+    0,
+    (_EI, _CA, _CNl, _IGN, _IIn, _RT, _ETv, _EDv, _De, _ELv, _OI),
+    (
+        (EVENT_ID, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
+        (3, 0),
+        (CLUSTER_EVENT_RESOURCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (EVENT_DETAILS, 0),
+        (3, 0),
+        (CLUSTER_EVENT_LEVEL, 0),
+        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
+    ),
+)
+
+CLUSTER_EVENT_MAX_RESULTS: StaticSchema = (7, n0, _CEMR, 0)
+
+CLUSTER_EVENT_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _CESl,
+    0,
+    (_EI, _CA, _CNl, _IGN, _IIn, _RT, _ETv, _De, _ELv, _OI),
+    (
+        (EVENT_ID, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
+        (3, 0),
+        (CLUSTER_EVENT_RESOURCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (3, 0),
+        (CLUSTER_EVENT_LEVEL, 0),
+        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
+    ),
+)
+
 CLUSTER_EVENT_SUMMARIES: StaticSchema = (
     16,
     n0,
     _CESlu,
     0,
     (_me,),
-    ((lambda: schemas.CLUSTER_EVENT_SUMMARY, 0),),
+    ((CLUSTER_EVENT_SUMMARY, 0),),
 )
 
 CLUSTER_MOUNT_NAME: StaticSchema = (3, n0, _CMN, 0)
@@ -312,11 +1157,7 @@ CLUSTER_FSX_LUSTRE_CONFIG: StaticSchema = (
     _CFLC,
     0,
     (_DNn, _MNo, _MPo),
-    (
-        (lambda: schemas.CLUSTER_DNS_NAME, 1),
-        (CLUSTER_MOUNT_NAME, 1),
-        (CLUSTER_FSX_MOUNT_PATH, 0),
-    ),
+    ((CLUSTER_DNS_NAME, 1), (CLUSTER_MOUNT_NAME, 1), (CLUSTER_FSX_MOUNT_PATH, 0)),
 )
 
 CLUSTER_F_SX_LUSTRE_DELETION_POLICY: StaticSchema = (
@@ -334,7 +1175,7 @@ CLUSTER_FSX_OPEN_ZFS_CONFIG: StaticSchema = (
     _CFOZC,
     0,
     (_DNn, _MPo),
-    ((lambda: schemas.CLUSTER_DNS_NAME, 1), (CLUSTER_FSX_MOUNT_PATH, 0)),
+    ((CLUSTER_DNS_NAME, 1), (CLUSTER_FSX_MOUNT_PATH, 0)),
 )
 
 CLUSTER_IMAGE_VERSION_STATUS: StaticSchema = (
@@ -373,7 +1214,7 @@ CLUSTER_INSTANCE_STORAGE_CONFIG: StaticSchema = (
     0,
     (_EVC, _FLC, _FOZC),
     (
-        (lambda: schemas.CLUSTER_EBS_VOLUME_CONFIG, 0),
+        (CLUSTER_EBS_VOLUME_CONFIG, 0),
         (CLUSTER_FSX_LUSTRE_CONFIG, 0),
         (CLUSTER_FSX_OPEN_ZFS_CONFIG, 0),
     ),
@@ -524,10 +1365,7 @@ SCHEDULED_UPDATE_CONFIG: StaticSchema = (
     _SUC,
     0,
     (_SEc, _DCe),
-    (
-        (CRON_SCHEDULE_EXPRESSION, {_sO: None, _s: None}),
-        (lambda: schemas.DEPLOYMENT_CONFIGURATION, 0),
-    ),
+    ((CRON_SCHEDULE_EXPRESSION, {_sO: None, _s: None}), (DEPLOYMENT_CONFIGURATION, 0)),
 )
 
 CLUSTER_SLURM_NODE_TYPE: StaticSchema = (
@@ -651,7 +1489,7 @@ CLUSTER_INSTANCE_GROUP_DETAILS: StaticSchema = (
         (INSTANCE_GROUP_TRAINING_PLAN_STATUS, 0),
         (lambda: schemas.VPC_CONFIG, 0),
         (SCHEDULED_UPDATE_CONFIG, 0),
-        (lambda: schemas.CLUSTER_AUTO_PATCH_CONFIG_DETAILS, 0),
+        (CLUSTER_AUTO_PATCH_CONFIG_DETAILS, 0),
         (IMAGE_ID, 0),
         (IMAGE_ID, 0),
         (IMAGE_RELEASE_VERSION, 0),
@@ -659,643 +1497,11 @@ CLUSTER_INSTANCE_GROUP_DETAILS: StaticSchema = (
         (CLUSTER_IMAGE_VERSION_STATUS, 0),
         (lambda: schemas.ACTIVE_OPERATIONS, 0),
         (CLUSTER_KUBERNETES_CONFIG_DETAILS, 0),
-        (lambda: schemas.CLUSTER_CAPACITY_REQUIREMENTS, 0),
+        (CLUSTER_CAPACITY_REQUIREMENTS, 0),
         (CLUSTER_INSTANCE_COUNT, 0),
         (SOFTWARE_UPDATE_STATUS, 0),
-        (lambda: schemas.DEPLOYMENT_CONFIGURATION, 0),
+        (DEPLOYMENT_CONFIGURATION, 0),
         (CLUSTER_SLURM_CONFIG_DETAILS, 0),
         (CLUSTER_NETWORK_INTERFACE_DETAILS, 0),
-    ),
-)
-
-CLUSTER_INSTANCE_GROUP_DETAILS_LIST: StaticSchema = (
-    16,
-    n0,
-    _CIGDL,
-    0,
-    (_me,),
-    ((CLUSTER_INSTANCE_GROUP_DETAILS, 0),),
-)
-
-CLUSTER_INSTANCE_REQUIREMENTS: StaticSchema = (
-    18,
-    n0,
-    _CIR,
-    0,
-    (_ITn,),
-    ((lambda: schemas.CLUSTER_INSTANCE_TYPES, {_sO: None, _s: None}),),
-)
-
-CLUSTER_KUBERNETES_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CKC,
-    0,
-    (_L, _Tai),
-    ((CLUSTER_KUBERNETES_LABELS, 0), (CLUSTER_KUBERNETES_TAINTS, 0)),
-)
-
-CLUSTER_NETWORK_INTERFACE: StaticSchema = (
-    18,
-    n0,
-    _CNIlu,
-    0,
-    (_ITnt,),
-    ((CLUSTER_INTERFACE_TYPE, 0),),
-)
-
-CLUSTER_SLURM_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CSClu,
-    0,
-    (_NTo, _PNa),
-    ((CLUSTER_SLURM_NODE_TYPE, 1), (CLUSTER_PARTITION_NAMES, 0)),
-)
-
-CLUSTER_INSTANCE_GROUP_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _CIGS,
-    0,
-    (
-        _IC,
-        _MIC,
-        _IGN,
-        _IT,
-        _IRn,
-        _LCCi,
-        _ERx,
-        _TPC,
-        _ISC,
-        _OSDHC,
-        _TPA,
-        _OVC,
-        _SUC,
-        _IIm,
-        _APCu,
-        _IRV,
-        _KC,
-        _SCl,
-        _CRa,
-        _NIe,
-    ),
-    (
-        (CLUSTER_INSTANCE_COUNT, {_sO: None, _s: None}),
-        (CLUSTER_INSTANCE_COUNT, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPE, 0),
-        (CLUSTER_INSTANCE_REQUIREMENTS, 0),
-        (CLUSTER_LIFE_CYCLE_CONFIG, 0),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (CLUSTER_THREADS_PER_CORE, 0),
-        (CLUSTER_INSTANCE_STORAGE_CONFIGS, 0),
-        (ON_START_DEEP_HEALTH_CHECKS, 0),
-        (lambda: schemas.TRAINING_PLAN_ARN, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (SCHEDULED_UPDATE_CONFIG, 0),
-        (IMAGE_ID, 0),
-        (lambda: schemas.CLUSTER_AUTO_PATCH_CONFIG, 0),
-        (IMAGE_RELEASE_VERSION, 0),
-        (CLUSTER_KUBERNETES_CONFIG, 0),
-        (CLUSTER_SLURM_CONFIG, 0),
-        (lambda: schemas.CLUSTER_CAPACITY_REQUIREMENTS, 0),
-        (CLUSTER_NETWORK_INTERFACE, 0),
-    ),
-)
-
-CLUSTER_INSTANCE_GROUP_SPECIFICATIONS: StaticSchema = (
-    16,
-    n0,
-    _CIGSl,
-    0,
-    (_me,),
-    ((CLUSTER_INSTANCE_GROUP_SPECIFICATION, 0),),
-)
-
-CLUSTER_INSTANCE_GROUPS_TO_DELETE: StaticSchema = (
-    16,
-    n0,
-    _CIGTD,
-    0,
-    (_me,),
-    ((lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),),
-)
-
-CLUSTER_INSTANCE_MEMORY_ALLOCATION_PERCENTAGE: StaticSchema = (7, n0, _CIMAP, 0)
-
-CLUSTER_INSTANCE_PLACEMENT: StaticSchema = (
-    18,
-    n0,
-    _CIP,
-    0,
-    (_AZv, _AZI),
-    (
-        (lambda: schemas.CLUSTER_AVAILABILITY_ZONE, 0),
-        (lambda: schemas.CLUSTER_AVAILABILITY_ZONE_ID, 0),
-    ),
-)
-
-CLUSTER_INSTANCE_STATUS_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CISD,
-    0,
-    (_S, _Me),
-    ((lambda: schemas.CLUSTER_INSTANCE_STATUS, {_sO: None, _s: None}), (3, 0)),
-)
-
-CLUSTER_KUBERNETES_CONFIG_NODE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CKCND,
-    0,
-    (_CL, _DL, _CTu, _DTe),
-    (
-        (CLUSTER_KUBERNETES_LABELS, 0),
-        (CLUSTER_KUBERNETES_LABELS, 0),
-        (CLUSTER_KUBERNETES_TAINTS, 0),
-        (CLUSTER_KUBERNETES_TAINTS, 0),
-    ),
-)
-
-CLUSTER_PRIVATE_DNS_HOSTNAME: StaticSchema = (3, n0, _CPDH, 0)
-
-CLUSTER_PRIVATE_PRIMARY_IP: StaticSchema = (3, n0, _CPPI, 0)
-
-CLUSTER_PRIVATE_PRIMARY_IPV6: StaticSchema = (3, n0, _CPPIl, 0)
-
-ULTRA_SERVER_INFO: StaticSchema = (18, n0, _USIl, 0, (_Id_, _T), ((3, 0), (3, 0)))
-
-CLUSTER_NODE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CND,
-    0,
-    (
-        _IGN,
-        _IIn,
-        _NLI,
-        _ISnst,
-        _IT,
-        _LT,
-        _LSUT,
-        _LCCi,
-        _OVC,
-        _TPC,
-        _ISC,
-        _PPI,
-        _PPIr,
-        _PDH,
-        _Pla,
-        _CII,
-        _DII,
-        _CIRV,
-        _DIRV,
-        _IVS,
-        _USIl,
-        _KC,
-        _CTap,
-        _NIe,
-    ),
-    (
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
-        (3, 0),
-        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, 0),
-        (CLUSTER_INSTANCE_STATUS_DETAILS, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (CLUSTER_LIFE_CYCLE_CONFIG, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (CLUSTER_THREADS_PER_CORE, 0),
-        (CLUSTER_INSTANCE_STORAGE_CONFIGS, 0),
-        (CLUSTER_PRIVATE_PRIMARY_IP, 0),
-        (CLUSTER_PRIVATE_PRIMARY_IPV6, 0),
-        (CLUSTER_PRIVATE_DNS_HOSTNAME, 0),
-        (CLUSTER_INSTANCE_PLACEMENT, 0),
-        (IMAGE_ID, 0),
-        (IMAGE_ID, 0),
-        (IMAGE_RELEASE_VERSION, 0),
-        (IMAGE_RELEASE_VERSION, 0),
-        (CLUSTER_IMAGE_VERSION_STATUS, 0),
-        (ULTRA_SERVER_INFO, {_sO: None}),
-        (CLUSTER_KUBERNETES_CONFIG_NODE_DETAILS, 0),
-        (lambda: schemas.CLUSTER_CAPACITY_TYPE, 0),
-        (CLUSTER_NETWORK_INTERFACE_DETAILS, 0),
-    ),
-)
-
-CLUSTER_NODE_PROVISIONING_MODE: StaticSchema = (
-    14,
-    n0,
-    _CNPM,
-    0,
-    (_CONTINUOUS,),
-    ((-1, {_sV: _Conti}),),
-)
-
-CLUSTER_NODE_RECOVERY: StaticSchema = (
-    14,
-    n0,
-    _CNR,
-    0,
-    (_AUTOMATIC, _NONE),
-    ((-1, {_sV: _Aut}), (-1, {_sV: _No})),
-)
-
-CLUSTER_NODE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CNS,
-    0,
-    (_IGN, _IIn, _NLI, _IT, _LT, _LSUT, _ISnst, _USIl, _PDH, _CIRV, _IVS),
-    (
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, {_sO: None, _s: None}),
-        (3, {_sO: None, _s: None}),
-        (3, {_sO: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (CLUSTER_INSTANCE_STATUS_DETAILS, {_sO: None, _s: None}),
-        (ULTRA_SERVER_INFO, {_sO: None}),
-        (CLUSTER_PRIVATE_DNS_HOSTNAME, {_sO: None}),
-        (IMAGE_RELEASE_VERSION, 0),
-        (CLUSTER_IMAGE_VERSION_STATUS, 0),
-    ),
-)
-
-CLUSTER_NODE_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _CNSl,
-    0,
-    (_me,),
-    ((CLUSTER_NODE_SUMMARY, 0),),
-)
-
-CLUSTER_OPERATION_COUNT: StaticSchema = (7, n0, _COC, 0)
-
-CLUSTER_OPERATION_MAX_RESULTS: StaticSchema = (7, n0, _COMR, 0)
-
-CLUSTER_OPERATION_SCALING_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _COSC,
-    0,
-    (_CCu, _TCa, _MCi),
-    (
-        (CLUSTER_OPERATION_COUNT, 0),
-        (CLUSTER_OPERATION_COUNT, 0),
-        (CLUSTER_OPERATION_COUNT, 0),
-    ),
-)
-
-CLUSTER_OPERATION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _COS,
-    0,
-    (_IP, _SUPERSEDED, _DONE),
-    ((-1, {_sV: _IPn}), (-1, {_sV: _Sup}), (-1, {_sV: _Do})),
-)
-
-CLUSTER_OPERATION_SCALING_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _COSD,
-    0,
-    (_IGN, _S, _Or, _Desi),
-    (
-        (3, 0),
-        (CLUSTER_OPERATION_STATUS, 0),
-        (CLUSTER_OPERATION_SCALING_CONFIGURATION, 0),
-        (CLUSTER_OPERATION_SCALING_CONFIGURATION, 0),
-    ),
-)
-
-CLUSTER_OPERATION_SCALING_DETAILS_LIST: StaticSchema = (
-    16,
-    n0,
-    _COSDL,
-    0,
-    (_me,),
-    ((CLUSTER_OPERATION_SCALING_DETAILS, 0),),
-)
-
-CLUSTER_OPERATION_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _COSB,
-    0,
-    (_CT__,),
-    ((-1, {_sV: _CT}),),
-)
-
-CLUSTER_OPERATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _COT,
-    0,
-    (_SCALING, _DHC),
-    ((-1, {_sV: _Sc}), (-1, {_sV: _DHCe})),
-)
-
-CLUSTER_OPERATION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _COSl,
-    0,
-    (_OI, _CA, _T, _S, _CT),
-    (
-        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
-        (lambda: schemas.CLUSTER_ARN, 0),
-        (CLUSTER_OPERATION_TYPE, 0),
-        (CLUSTER_OPERATION_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-CLUSTER_OPERATION_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _COSlu,
-    0,
-    (_me,),
-    ((CLUSTER_OPERATION_SUMMARY, 0),),
-)
-
-EKS_CLUSTER_ARN: StaticSchema = (3, n0, _ECAk, 0)
-
-CLUSTER_ORCHESTRATOR_EKS_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _COEC,
-    0,
-    (_CA,),
-    ((EKS_CLUSTER_ARN, {_sO: None, _s: None}),),
-)
-
-CLUSTER_SLURM_CONFIG_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _CSCS,
-    0,
-    (_OVERWRITE, _MANAGED, _MERGE),
-    ((-1, {_sV: _Ov}), (-1, {_sV: _Man}), (-1, {_sV: _Mer})),
-)
-
-CLUSTER_ORCHESTRATOR_SLURM_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _COSCl,
-    0,
-    (_SCS, _ADc),
-    (
-        (CLUSTER_SLURM_CONFIG_STRATEGY, 0),
-        (lambda: schemas.CLUSTER_ACCOUNTING_DATABASE, 0),
-    ),
-)
-
-CLUSTER_ORCHESTRATOR: StaticSchema = (
-    18,
-    n0,
-    _COl,
-    0,
-    (_Ek, _Slu),
-    (
-        (CLUSTER_ORCHESTRATOR_EKS_CONFIG, {_sO: None}),
-        (CLUSTER_ORCHESTRATOR_SLURM_CONFIG, 0),
-    ),
-)
-
-F_SX_LUSTRE_PER_UNIT_STORAGE_THROUGHPUT: StaticSchema = (7, n0, _FSLPUST, 0)
-
-F_SX_LUSTRE_SIZE_IN_GI_B: StaticSchema = (7, n0, _FSLSIGB, 0)
-
-F_SX_LUSTRE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _FSLC,
-    0,
-    (_SIGB, _PUST),
-    (
-        (F_SX_LUSTRE_SIZE_IN_GI_B, {_sO: None, _s: None}),
-        (F_SX_LUSTRE_PER_UNIT_STORAGE_THROUGHPUT, {_sO: None, _s: None}),
-    ),
-)
-
-ENVIRONMENT_CONFIG_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _ECD,
-    0,
-    (_FSLC, _SOP),
-    ((F_SX_LUSTRE_CONFIG, 0), (lambda: schemas.S3_URI, 0)),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUP_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CRIGD,
-    0,
-    (_CCu, _TCa, _IGN, _IT, _ERx, _TPC, _ISC, _OSDHC, _S, _TPA, _TPS, _OVC, _SUC, _ECn),
-    (
-        (CLUSTER_NON_NEGATIVE_INSTANCE_COUNT, 0),
-        (CLUSTER_INSTANCE_COUNT, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPE, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (CLUSTER_THREADS_PER_CORE, 0),
-        (CLUSTER_INSTANCE_STORAGE_CONFIGS, 0),
-        (ON_START_DEEP_HEALTH_CHECKS, 0),
-        (INSTANCE_GROUP_STATUS, 0),
-        (lambda: schemas.TRAINING_PLAN_ARN, 0),
-        (INSTANCE_GROUP_TRAINING_PLAN_STATUS, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (SCHEDULED_UPDATE_CONFIG, 0),
-        (ENVIRONMENT_CONFIG_DETAILS, 0),
-    ),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUP_DETAILS_LIST: StaticSchema = (
-    16,
-    n0,
-    _CRIGDL,
-    0,
-    (_me,),
-    ((CLUSTER_RESTRICTED_INSTANCE_GROUP_DETAILS, 0),),
-)
-
-CLUSTER_SHARED_ENVIRONMENT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CSEC,
-    0,
-    (_FSLDP, _FSLC),
-    (
-        (CLUSTER_F_SX_LUSTRE_DELETION_POLICY, {_sO: None, _s: None}),
-        (F_SX_LUSTRE_CONFIG, {_sO: None, _s: None}),
-    ),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUPS_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CRIGC,
-    0,
-    (_SEC,),
-    ((CLUSTER_SHARED_ENVIRONMENT_CONFIG, {_sO: None, _s: None}),),
-)
-
-CLUSTER_SHARED_ENVIRONMENT_CONFIG_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CSECD,
-    0,
-    (_CFSLC, _DFSLC, _CFSLDPu, _DFSLDP),
-    (
-        (F_SX_LUSTRE_CONFIG, 0),
-        (F_SX_LUSTRE_CONFIG, 0),
-        (CLUSTER_F_SX_LUSTRE_DELETION_POLICY, 0),
-        (CLUSTER_F_SX_LUSTRE_DELETION_POLICY, 0),
-    ),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUPS_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CRIGCO,
-    0,
-    (_SEC,),
-    ((CLUSTER_SHARED_ENVIRONMENT_CONFIG_DETAILS, {_sO: None, _s: None}),),
-)
-
-ENVIRONMENT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _ECn,
-    0,
-    (_FSLC,),
-    ((F_SX_LUSTRE_CONFIG, 0),),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUP_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _CRIGS,
-    0,
-    (_IC, _IGN, _IT, _ERx, _TPC, _ISC, _OSDHC, _TPA, _OVC, _SUC, _ECn),
-    (
-        (CLUSTER_INSTANCE_COUNT, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (CLUSTER_THREADS_PER_CORE, 0),
-        (CLUSTER_INSTANCE_STORAGE_CONFIGS, 0),
-        (ON_START_DEEP_HEALTH_CHECKS, 0),
-        (lambda: schemas.TRAINING_PLAN_ARN, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (SCHEDULED_UPDATE_CONFIG, 0),
-        (ENVIRONMENT_CONFIG, 0),
-    ),
-)
-
-CLUSTER_RESTRICTED_INSTANCE_GROUP_SPECIFICATIONS: StaticSchema = (
-    16,
-    n0,
-    _CRIGSl,
-    0,
-    (_me,),
-    ((CLUSTER_RESTRICTED_INSTANCE_GROUP_SPECIFICATION, 0),),
-)
-
-CLUSTER_SCHEDULER_CONFIG_ARN: StaticSchema = (3, n0, _CSCA, 0)
-
-CLUSTER_SCHEDULER_CONFIG_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CSCSl,
-    0,
-    (_CSCA, _CSCI, _CSCV, _Na, _CT, _LMT, _S, _CA),
-    (
-        (CLUSTER_SCHEDULER_CONFIG_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_SCHEDULER_CONFIG_ID, {_sO: None, _s: None}),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_ARN, 0),
-    ),
-)
-
-CLUSTER_SCHEDULER_CONFIG_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSCSL,
-    0,
-    (_me,),
-    ((CLUSTER_SCHEDULER_CONFIG_SUMMARY, 0),),
-)
-
-CLUSTER_SCHEDULER_PRIORITY_CLASS_NAME: StaticSchema = (3, n0, _CSPCN, 0)
-
-CLUSTER_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _CSBlu,
-    0,
-    (_CT__, _NAME),
-    ((-1, {_sV: _CT__}), (-1, {_sV: _NAME})),
-)
-
-CLUSTER_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CSlu,
-    0,
-    (
-        _CREATING,
-        _DELETING,
-        _FAILED,
-        _INSERVICE,
-        _ROLLINGBACK,
-        _SYSTEMUPDATING,
-        _UPDATING,
-    ),
-    (
-        (-1, {_sV: _Cr}),
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _IS}),
-        (-1, {_sV: _RB}),
-        (-1, {_sV: _SUy}),
-        (-1, {_sV: _Up}),
-    ),
-)
-
-TRAINING_PLAN_ARNS: StaticSchema = (
-    16,
-    n0,
-    _TPAr,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAINING_PLAN_ARN, 0),),
-)
-
-CLUSTER_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CSlus,
-    0,
-    (_CA, _CNl, _CT, _CSlu, _TPAr, _IVS),
-    (
-        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (CLUSTER_STATUS, {_sO: None, _s: None}),
-        (TRAINING_PLAN_ARNS, 0),
-        (CLUSTER_IMAGE_VERSION_STATUS, 0),
     ),
 )

@@ -10,6 +10,7 @@ from . import schemas
 n0 = "com.amazonaws.lambda"
 _sV = "smithy.api#enumValue"
 _AC = "AcceleratorConfig"
+_s = "smithy.api#required"
 _sm = "smithy.api#default"
 _k = "key"
 _v = "value"
@@ -34,6 +35,7 @@ _me = "member"
 _JSON = "JSON"
 _AMKESC = "AmazonManagedKafkaEventSourceConfig"
 _ALL = "ApplicationLogLevel"
+_E = "Error"
 _Arch = "Architectures"
 _Ta = "Tags"
 _No = "None"
@@ -47,6 +49,7 @@ _VC = "VpcConfig"
 _CPA = "CapacityProviderArn"
 _KMSKA = "KMSKeyArn"
 _Ac = "Active"
+_Fa = "Failed"
 _Sta = "State"
 _LM = "LastModified"
 _Mar = "Marker"
@@ -54,6 +57,9 @@ _MI = "MaxItems"
 _NM = "NextMarker"
 _CSCA = "CodeSigningConfigArn"
 _RAe = "ResourceArn"
+_FAILED = "FAILED"
+_CANCELLED = "CANCELLED"
+_TO = "TIMED_OUT"
 _DC = "DurableConfig"
 _Tim = "Timeout"
 _BS = "BatchSize"
@@ -81,14 +87,11 @@ _MRA = "MaximumRetryAttempts"
 _FRTu = "FunctionResponseTypes"
 _ESMA = "EventSourceMappingArn"
 _FCE = "FilterCriteriaError"
+_ECrr = "ErrorCode"
 _cESMC = "com.amazonaws.lambda#EventSourceMappingConfiguration"
 _UUID = "UUID"
 _LPR = "LastProcessingResult"
 _STR = "StateTransitionReason"
-_GESMI = "GetEventSourceMappingInput"
-_cGESMR = "com.amazonaws.lambda#GetEventSourceMappingRequest"
-_GESMO = "GetEventSourceMappingOutput"
-_GESM = "GetEventSourceMapping"
 _LESMI = "ListEventSourceMappingsInput"
 _cLESMR = "com.amazonaws.lambda#ListEventSourceMappingsRequest"
 _ESMC = "EventSourceMappingConfiguration"
@@ -101,6 +104,22 @@ _UESMI = "UpdateEventSourceMappingInput"
 _cUESMR = "com.amazonaws.lambda#UpdateEventSourceMappingRequest"
 _UESMO = "UpdateEventSourceMappingOutput"
 _UESM = "UpdateEventSourceMapping"
+_DEJI = "DurableExecutionJobId"
+_CDEJI = "CancelDurableExecutionJobInput"
+_cCDEJR = "com.amazonaws.lambda#CancelDurableExecutionJobRequest"
+_JI = "JobId"
+_DEJS = "DurableExecutionJobStatus"
+_IP_ = "IN_PROGRESS"
+_CANCELLING = "CANCELLING"
+_COMPLETED = "COMPLETED"
+_DEJT = "DurableExecutionJobType"
+_SDEBF = "STOP_DURABLE_EXECUTIONS_BY_FUNCTION"
+_SDEBFt = "StopDurableExecutionsByFunction"
+_CDEJO = "CancelDurableExecutionJobOutput"
+_cCDEJRo = "com.amazonaws.lambda#CancelDurableExecutionJobResponse"
+_JS = "JobStatus"
+_JT = "JobType"
+_CDEJ = "CancelDurableExecutionJob"
 _CSCNFE = "CodeSigningConfigNotFoundException"
 _CSEE = "CodeStorageExceededException"
 _CVFE = "CodeVerificationFailedException"
@@ -277,8 +296,14 @@ _PTu = "PublishTo"
 _La = "Layers"
 _FSCi = "FileSystemConfigs"
 _RCu = "RuntimeConfig"
+_SSe = "SensitiveString"
+_EEn = "EnvironmentError"
+_ERn = "EnvironmentResponse"
+_ICE = "ImageConfigError"
 _ICR = "ImageConfigResponse"
 _LUS = "LastUpdateStatus"
+_Su = "Successful"
+_IPn = "InProgress"
 _LUSR = "LastUpdateStatusReason"
 _LUSRC = "LastUpdateStatusReasonCode"
 _CSod = "CodeSize"
@@ -293,116 +318,9 @@ _CSode = "CodeSha256"
 _MA = "MasterArn"
 _CSon = "ConfigSha256"
 _CFr = "CreateFunction"
+_JTo = "JobTimestamp"
 _RCEe = "ReservedConcurrentExecutions"
-
-GET_EVENT_SOURCE_MAPPING_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GESMI,
-    {_sSI: _cGESMR, _smi: None},
-    (_UUID,),
-    ((lambda: schemas.UUID_STRING, 9),),
-)
-
-GET_EVENT_SOURCE_MAPPING_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GESMO,
-    {_sSI: _cESMC, _smit: None},
-    (
-        _UUID,
-        _SPt,
-        _SPT,
-        _BS,
-        _MBWIS,
-        _PF,
-        _ESA,
-        _FCi,
-        _FCE,
-        _KMSKA,
-        _MCe,
-        _LC,
-        _SCc,
-        _FA,
-        _LM,
-        _LPR,
-        _Sta,
-        _STR,
-        _DCe,
-        _Top,
-        _Que,
-        _SACo,
-        _SMES,
-        _MRAIS,
-        _BBOFE,
-        _MRA,
-        _TWIS,
-        _FRTu,
-        _AMKESC,
-        _SMKESC,
-        _DDBESC,
-        _ESMA,
-        _PPC,
-    ),
-    (
-        (lambda: schemas.UUID_STRING, 0),
-        (lambda: schemas.EVENT_SOURCE_POSITION, 0),
-        (lambda: schemas.DATE, 0),
-        (lambda: schemas.BATCH_SIZE, 0),
-        (lambda: schemas.MAXIMUM_BATCHING_WINDOW_IN_SECONDS, 0),
-        (lambda: schemas.PARALLELIZATION_FACTOR, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.FILTER_CRITERIA, 0),
-        (lambda: schemas.FILTER_CRITERIA_ERROR, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.EVENT_SOURCE_MAPPING_METRICS_CONFIG, 0),
-        (lambda: schemas.EVENT_SOURCE_MAPPING_LOGGING_CONFIG, 0),
-        (lambda: schemas.SCALING_CONFIG, 0),
-        (lambda: schemas.FUNCTION_ARN, 0),
-        (lambda: schemas.DATE, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DESTINATION_CONFIG, 0),
-        (lambda: schemas.TOPICS, 0),
-        (lambda: schemas.QUEUES, 0),
-        (lambda: schemas.SOURCE_ACCESS_CONFIGURATIONS, 0),
-        (lambda: schemas.SELF_MANAGED_EVENT_SOURCE, 0),
-        (lambda: schemas.MAXIMUM_RECORD_AGE_IN_SECONDS, 0),
-        (lambda: schemas.BISECT_BATCH_ON_FUNCTION_ERROR, 0),
-        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS_EVENT_SOURCE_MAPPING, 0),
-        (lambda: schemas.TUMBLING_WINDOW_IN_SECONDS, 0),
-        (lambda: schemas.FUNCTION_RESPONSE_TYPE_LIST, 0),
-        (lambda: schemas.AMAZON_MANAGED_KAFKA_EVENT_SOURCE_CONFIG, 0),
-        (lambda: schemas.SELF_MANAGED_KAFKA_EVENT_SOURCE_CONFIG, 0),
-        (lambda: schemas.DOCUMENT_DB_EVENT_SOURCE_CONFIG, 0),
-        (lambda: schemas.EVENT_SOURCE_MAPPING_ARN, 0),
-        (lambda: schemas.PROVISIONED_POLLER_CONFIG, 0),
-    ),
-)
-
-GET_EVENT_SOURCE_MAPPING: StaticOperationSchema = (
-    23,
-    n0,
-    _GESM,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2015-03-31/event-source-mappings/{UUID}",
-                "code": 200,
-            }
-        )
-    },
-    GET_EVENT_SOURCE_MAPPING_INPUT,
-    GET_EVENT_SOURCE_MAPPING_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
+_LAa = "LayerArn"
 
 LIST_EVENT_SOURCE_MAPPINGS_INPUT: StaticSchema = (
     18,
@@ -687,6 +605,82 @@ UPDATE_EVENT_SOURCE_MAPPING: StaticOperationSchema = (
         lambda: schemas.SERVICE_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
+)
+
+DURABLE_EXECUTION_JOB_ID: StaticSchema = (3, n0, _DEJI, 0)
+
+CANCEL_DURABLE_EXECUTION_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDEJI,
+    {_sSI: _cCDEJR, _smi: None},
+    (_FN, _JI),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
+        (DURABLE_EXECUTION_JOB_ID, {_sQ: _JI, _s: None}),
+    ),
+)
+
+CANCEL_DURABLE_EXECUTION_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDEJO,
+    {_sSI: _cCDEJRo, _smit: None},
+    (_JI, _JS, _JT),
+    (
+        (DURABLE_EXECUTION_JOB_ID, 1),
+        (lambda: DURABLE_EXECUTION_JOB_STATUS, 1),
+        (lambda: DURABLE_EXECUTION_JOB_TYPE, 1),
+    ),
+)
+
+CANCEL_DURABLE_EXECUTION_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CDEJ,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel",
+                "code": 200,
+            }
+        )
+    },
+    CANCEL_DURABLE_EXECUTION_JOB_INPUT,
+    CANCEL_DURABLE_EXECUTION_JOB_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+DURABLE_EXECUTION_JOB_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DEJS,
+    0,
+    (_IP_, _CANCELLING, _CANCELLED, _COMPLETED, _FAILED, _TO),
+    (
+        (-1, {_sV: _IP_}),
+        (-1, {_sV: _CANCELLING}),
+        (-1, {_sV: _CANCELLED}),
+        (-1, {_sV: _COMPLETED}),
+        (-1, {_sV: _FAILED}),
+        (-1, {_sV: _TO}),
+    ),
+)
+
+DURABLE_EXECUTION_JOB_TYPE: StaticSchema = (
+    14,
+    n0,
+    _DEJT,
+    0,
+    (_SDEBF,),
+    ((-1, {_sV: _SDEBFt}),),
 )
 
 CODE_SIGNING_CONFIG_NOT_FOUND_EXCEPTION: StaticSchema = (
@@ -1216,23 +1210,23 @@ CREATE_FUNCTION_OUTPUT: StaticSchema = (
         (lambda: schemas.VERSION, 0),
         (lambda: schemas.VPC_CONFIG_RESPONSE, 0),
         (DEAD_LETTER_CONFIG, 0),
-        (lambda: schemas.ENVIRONMENT_RESPONSE, 0),
+        (lambda: ENVIRONMENT_RESPONSE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (lambda: schemas.TRACING_CONFIG_RESPONSE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.LAYERS_REFERENCE_LIST, 0),
         (lambda: schemas.STATE, 0),
-        (lambda: schemas.STATE_REASON, 0),
+        (lambda: STATE_REASON, 0),
         (lambda: schemas.STATE_REASON_CODE, 0),
-        (lambda: schemas.LAST_UPDATE_STATUS, 0),
-        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
+        (lambda: LAST_UPDATE_STATUS, 0),
+        (lambda: LAST_UPDATE_STATUS_REASON, 0),
         (lambda: schemas.LAST_UPDATE_STATUS_REASON_CODE, 0),
         (FILE_SYSTEM_CONFIG_LIST, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
         (PACKAGE_TYPE, 0),
-        (lambda: schemas.IMAGE_CONFIG_RESPONSE, 0),
+        (lambda: IMAGE_CONFIG_RESPONSE, 0),
         (lambda: schemas.ARCHITECTURES_LIST, 0),
         (EPHEMERAL_STORAGE, 0),
         (lambda: schemas.SNAP_START_RESPONSE, 0),
@@ -1274,4 +1268,59 @@ CREATE_FUNCTION: StaticOperationSchema = (
     ),
 )
 
+SENSITIVE_STRING: StaticSchema = (3, n0, _SSe, 4)
+
+ENVIRONMENT_ERROR: StaticSchema = (
+    18,
+    n0,
+    _EEn,
+    0,
+    (_ECrr, _Me),
+    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
+)
+
+ENVIRONMENT_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _ERn,
+    0,
+    (_Va, _E),
+    ((ENVIRONMENT_VARIABLES, 0), (ENVIRONMENT_ERROR, 0)),
+)
+
+IMAGE_CONFIG_ERROR: StaticSchema = (
+    18,
+    n0,
+    _ICE,
+    0,
+    (_ECrr, _Me),
+    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
+)
+
+IMAGE_CONFIG_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _ICR,
+    0,
+    (_ICm, _E),
+    ((IMAGE_CONFIG, 0), (IMAGE_CONFIG_ERROR, 0)),
+)
+
+LAST_UPDATE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _LUS,
+    0,
+    (_Su, _Fa, _IPn),
+    ((-1, {_sV: _Su}), (-1, {_sV: _Fa}), (-1, {_sV: _IPn})),
+)
+
+LAST_UPDATE_STATUS_REASON: StaticSchema = (3, n0, _LUSR, 0)
+
+STATE_REASON: StaticSchema = (3, n0, _SR, 0)
+
+JOB_TIMESTAMP: StaticSchema = (4, n0, _JTo, 0)
+
 RESERVED_CONCURRENT_EXECUTIONS: StaticSchema = (7, n0, _RCEe, 0)
+
+LAYER_ARN: StaticSchema = (3, n0, _LAa, 0)

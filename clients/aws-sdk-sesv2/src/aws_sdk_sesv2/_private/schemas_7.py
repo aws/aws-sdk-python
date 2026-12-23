@@ -8,202 +8,1200 @@ from . import schemas
 
 
 n0 = "com.amazonaws.sesv2"
+_ACEAd = "AdditionalContactEmailAddresses"
 _m = "member"
+_CL = "ContactLanguage"
+_sV = "smithy.api#enumValue"
+_MT = "MailType"
+_UCD = "UseCaseDescription"
+_WURL = "WebsiteURL"
+_AA = "ArchiveArn"
 _EA = "EmailAddress"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_EI = "EmailIdentity"
 _smit = "smithy.api#required"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
-_ADt = "AttributesData"
+_EI_ = "EMAIL_IDENTITY"
+_CS = "CONFIGURATION_SET"
+_k = "key"
+_v = "value"
+_SD = "StartDate"
+_ED = "EndDate"
 _smithya = "smithy.api#default"
-_BOMF = "BehaviorOnMxFailure"
-_De = "Description"
-_Con = "Content"
-_TNe = "TemplateName"
-_TC = "TemplateContent"
-_TD = "TemplateData"
-_Des = "Destination"
-_MI = "MessageId"
-_CO = "ConfigurationOverrides"
 _CSN = "ConfigurationSetName"
-_UA = "UnsubscribeAll"
-_TPo = "TopicPreferences"
-_CLN = "ContactListName"
-_MSO = "MessageSecurityOptions"
+_MDS = "MaxDeliverySeconds"
+_PN = "PoolName"
+_SPDM = "SharedPoolDeliveryMode"
+_TPl = "TlsPolicy"
+_SPN = "SendingPoolName"
+_RME = "ReputationMetricsEnabled"
+_SEe = "SendingEnabled"
 _SR = "SuppressedReasons"
 _SSu = "SuppressionScope"
-_TO = "TrackingOptions"
+_VO = "ValidationOptions"
+_CRD = "CustomRedirectDomain"
+_HP = "HttpsPolicy"
+_VOd = "VdmOptions"
 _Tag = "Tags"
-_EDN = "EventDestinationName"
-_EDv = "EventDestination"
-_Top = "Topics"
-_FRURL = "FailureRedirectionURL"
-_SRURL = "SuccessRedirectionURL"
-_FEA = "FromEmailAddress"
-_TS = "TemplateSubject"
-_DSk = "DkimStatus"
-_SEi = "SigningEnabled"
-_SHZ = "SigningHostedZone"
-_SAO = "SigningAttributesOrigin"
-_P = "Policy"
-_PNo = "PolicyName"
+_SMc = "ScalingMode"
+_Re = "Reason"
 _TNen = "TenantName"
-_EIn = "EndpointId"
 _SSe = "SendingStatus"
+_TI = "TenantId"
+_TAe = "TenantArn"
+_CTr = "CreatedTimestamp"
 _RA = "ResourceArn"
 _Ip = "Ip"
 _WP = "WarmupPercentage"
 _sQ = "smithy.api#httpQuery"
-_DE = "DashboardEnabled"
-_MFD = "MailFromDomain"
-_ETm = "EmailTags"
-_RER = "ReputationEntityReference"
-_RET = "ReputationEntityType"
-_Rea = "Reason"
-_LMO = "ListManagementOptions"
+_VA = "ValidationAttributes"
+_VAd = "VdmAttributes"
+_PAE = "ProductionAccessEnabled"
+_NT = "NextToken"
+_PSa = "PageSize"
+_LUTa = "LastUpdateTime"
+_Fi = "Filter"
+_SS_ = "SENDING_STATUS"
+_REF = "ReputationEntityFilter"
+_LREIi = "ListReputationEntitiesInput"
+_cLRERom = "com.amazonaws.sesv2#ListReputationEntitiesRequest"
+_RELe = "ReputationEntitiesList"
+_LREOi = "ListReputationEntitiesOutput"
+_cLRERoma = "com.amazonaws.sesv2#ListReputationEntitiesResponse"
+_REep = "ReputationEntities"
+_LREi = "ListReputationEntities"
+_LRTI = "ListResourceTenantsInput"
+_cLRTR = "com.amazonaws.sesv2#ListResourceTenantsRequest"
+_RTM = "ResourceTenantMetadata"
+_ATs = "AssociatedTimestamp"
+_RTML = "ResourceTenantMetadataList"
+_LRTO = "ListResourceTenantsOutput"
+_cLRTRo = "com.amazonaws.sesv2#ListResourceTenantsResponse"
+_RTes = "ResourceTenants"
+_LRT = "ListResourceTenants"
+_LSDI = "ListSuppressedDestinationsInput"
+_cLSDR = "com.amazonaws.sesv2#ListSuppressedDestinationsRequest"
+_Rea = "Reasons"
+_SDS = "SuppressedDestinationSummary"
+_SDSu = "SuppressedDestinationSummaries"
+_LSDO = "ListSuppressedDestinationsOutput"
+_cLSDRo = "com.amazonaws.sesv2#ListSuppressedDestinationsResponse"
+_LSD = "ListSuppressedDestinations"
+_LTFRI = "ListTagsForResourceInput"
+_cLTFRR = "com.amazonaws.sesv2#ListTagsForResourceRequest"
+_LTFRO = "ListTagsForResourceOutput"
+_cLTFRRo = "com.amazonaws.sesv2#ListTagsForResourceResponse"
+_LTFR = "ListTagsForResource"
+_LTRFK = "ListTenantResourcesFilterKey"
+_RT_ = "RESOURCE_TYPE"
+_LTRFV = "ListTenantResourcesFilterValue"
+_LTRF = "ListTenantResourcesFilter"
+_LTRI = "ListTenantResourcesInput"
+_cLTRR = "com.amazonaws.sesv2#ListTenantResourcesRequest"
+_RTeso = "ResourceType"
+_ET__ = "EMAIL_TEMPLATE"
+_TR = "TenantResource"
+_TRL = "TenantResourceList"
+_LTRO = "ListTenantResourcesOutput"
+_cLTRRo = "com.amazonaws.sesv2#ListTenantResourcesResponse"
+_TRe = "TenantResources"
+_LTR = "ListTenantResources"
+_LTFK = "ListTenantsFilterKey"
+_TNC = "TENANT_NAME_CONTAINS"
+_LTFV = "ListTenantsFilterValue"
+_LTF = "ListTenantsFilter"
+_LTI = "ListTenantsInput"
+_cLTR = "com.amazonaws.sesv2#ListTenantsRequest"
+_TIe = "TenantInfo"
+_TIL = "TenantInfoList"
+_LTO = "ListTenantsOutput"
+_cLTRo = "com.amazonaws.sesv2#ListTenantsResponse"
+_Tena = "Tenants"
+_LTi = "ListTenants"
+_PADIWAI = "PutAccountDedicatedIpWarmupAttributesInput"
+_cPADIWAR = "com.amazonaws.sesv2#PutAccountDedicatedIpWarmupAttributesRequest"
+_AWE = "AutoWarmupEnabled"
+_PADIWAO = "PutAccountDedicatedIpWarmupAttributesOutput"
+_cPADIWARo = "com.amazonaws.sesv2#PutAccountDedicatedIpWarmupAttributesResponse"
+_PADIWA = "PutAccountDedicatedIpWarmupAttributes"
+_PADAI = "PutAccountDeliveryAttributesInput"
+_cPADAR = "com.amazonaws.sesv2#PutAccountDeliveryAttributesRequest"
+_PADAO = "PutAccountDeliveryAttributesOutput"
+_cPADARo = "com.amazonaws.sesv2#PutAccountDeliveryAttributesResponse"
+_PADA = "PutAccountDeliveryAttributes"
+_PADI = "PutAccountDetailsInput"
+_cPADR = "com.amazonaws.sesv2#PutAccountDetailsRequest"
+_PADO = "PutAccountDetailsOutput"
+_cPADRo = "com.amazonaws.sesv2#PutAccountDetailsResponse"
+_PAD = "PutAccountDetails"
+_PAPAI = "PutAccountPricingAttributesInput"
+_cPAPAR = "com.amazonaws.sesv2#PutAccountPricingAttributesRequest"
+_Pl = "Plan"
+_PAPAO = "PutAccountPricingAttributesOutput"
+_cPAPARo = "com.amazonaws.sesv2#PutAccountPricingAttributesResponse"
+_PAPA = "PutAccountPricingAttributes"
+_PASAI = "PutAccountSendingAttributesInput"
+_cPASAR = "com.amazonaws.sesv2#PutAccountSendingAttributesRequest"
+_PASAO = "PutAccountSendingAttributesOutput"
+_cPASARo = "com.amazonaws.sesv2#PutAccountSendingAttributesResponse"
+_PASA = "PutAccountSendingAttributes"
+_PASAIu = "PutAccountSuppressionAttributesInput"
+_cPASARom = "com.amazonaws.sesv2#PutAccountSuppressionAttributesRequest"
+_PASAOu = "PutAccountSuppressionAttributesOutput"
+_cPASARoma = "com.amazonaws.sesv2#PutAccountSuppressionAttributesResponse"
+_PASAu = "PutAccountSuppressionAttributes"
+_PAVAI = "PutAccountVdmAttributesInput"
+_cPAVAR = "com.amazonaws.sesv2#PutAccountVdmAttributesRequest"
+_PAVAO = "PutAccountVdmAttributesOutput"
+_cPAVARo = "com.amazonaws.sesv2#PutAccountVdmAttributesResponse"
+_PAVA = "PutAccountVdmAttributes"
+_PCSAOI = "PutConfigurationSetArchivingOptionsInput"
+_cPCSAOR = "com.amazonaws.sesv2#PutConfigurationSetArchivingOptionsRequest"
+_PCSAOO = "PutConfigurationSetArchivingOptionsOutput"
+_cPCSAORo = "com.amazonaws.sesv2#PutConfigurationSetArchivingOptionsResponse"
+_PCSAO = "PutConfigurationSetArchivingOptions"
+_PCSDOI = "PutConfigurationSetDeliveryOptionsInput"
+_cPCSDOR = "com.amazonaws.sesv2#PutConfigurationSetDeliveryOptionsRequest"
+_PCSDOO = "PutConfigurationSetDeliveryOptionsOutput"
+_cPCSDORo = "com.amazonaws.sesv2#PutConfigurationSetDeliveryOptionsResponse"
+_PCSDO = "PutConfigurationSetDeliveryOptions"
+_PCSROI = "PutConfigurationSetReputationOptionsInput"
+_cPCSROR = "com.amazonaws.sesv2#PutConfigurationSetReputationOptionsRequest"
+_PCSROO = "PutConfigurationSetReputationOptionsOutput"
+_cPCSRORo = "com.amazonaws.sesv2#PutConfigurationSetReputationOptionsResponse"
+_PCSRO = "PutConfigurationSetReputationOptions"
+_PCSSOI = "PutConfigurationSetSendingOptionsInput"
+_cPCSSOR = "com.amazonaws.sesv2#PutConfigurationSetSendingOptionsRequest"
+_PCSSOO = "PutConfigurationSetSendingOptionsOutput"
+_cPCSSORo = "com.amazonaws.sesv2#PutConfigurationSetSendingOptionsResponse"
+_PCSSO = "PutConfigurationSetSendingOptions"
+_PCSSOIu = "PutConfigurationSetSuppressionOptionsInput"
+_cPCSSORom = "com.amazonaws.sesv2#PutConfigurationSetSuppressionOptionsRequest"
+_PCSSOOu = "PutConfigurationSetSuppressionOptionsOutput"
+_cPCSSORoma = "com.amazonaws.sesv2#PutConfigurationSetSuppressionOptionsResponse"
+_PCSSOu = "PutConfigurationSetSuppressionOptions"
+_PCSTOI = "PutConfigurationSetTrackingOptionsInput"
+_cPCSTOR = "com.amazonaws.sesv2#PutConfigurationSetTrackingOptionsRequest"
+_PCSTOO = "PutConfigurationSetTrackingOptionsOutput"
+_cPCSTORo = "com.amazonaws.sesv2#PutConfigurationSetTrackingOptionsResponse"
+_PCSTO = "PutConfigurationSetTrackingOptions"
+_PCSVOI = "PutConfigurationSetVdmOptionsInput"
+_cPCSVOR = "com.amazonaws.sesv2#PutConfigurationSetVdmOptionsRequest"
+_PCSVOO = "PutConfigurationSetVdmOptionsOutput"
+_cPCSVORo = "com.amazonaws.sesv2#PutConfigurationSetVdmOptionsResponse"
+_PCSVO = "PutConfigurationSetVdmOptions"
+_PDIIPI = "PutDedicatedIpInPoolInput"
+_cPDIIPR = "com.amazonaws.sesv2#PutDedicatedIpInPoolRequest"
+_DPN = "DestinationPoolName"
+_PDIIPO = "PutDedicatedIpInPoolOutput"
+_cPDIIPRo = "com.amazonaws.sesv2#PutDedicatedIpInPoolResponse"
+_PDIIP = "PutDedicatedIpInPool"
+_PDIPSAI = "PutDedicatedIpPoolScalingAttributesInput"
+_cPDIPSAR = "com.amazonaws.sesv2#PutDedicatedIpPoolScalingAttributesRequest"
+_PDIPSAO = "PutDedicatedIpPoolScalingAttributesOutput"
+_cPDIPSARo = "com.amazonaws.sesv2#PutDedicatedIpPoolScalingAttributesResponse"
+_PDIPSA = "PutDedicatedIpPoolScalingAttributes"
 _PDIWAI = "PutDedicatedIpWarmupAttributesInput"
 _cPDIWAR = "com.amazonaws.sesv2#PutDedicatedIpWarmupAttributesRequest"
 _PDIWAO = "PutDedicatedIpWarmupAttributesOutput"
 _cPDIWARo = "com.amazonaws.sesv2#PutDedicatedIpWarmupAttributesResponse"
 _PDIWA = "PutDedicatedIpWarmupAttributes"
-_PDDOI = "PutDeliverabilityDashboardOptionInput"
-_cPDDOR = "com.amazonaws.sesv2#PutDeliverabilityDashboardOptionRequest"
-_SDubs = "SubscribedDomains"
-_PDDOO = "PutDeliverabilityDashboardOptionOutput"
-_cPDDORo = "com.amazonaws.sesv2#PutDeliverabilityDashboardOptionResponse"
-_PDDO = "PutDeliverabilityDashboardOption"
-_PEICSAI = "PutEmailIdentityConfigurationSetAttributesInput"
-_cPEICSAR = "com.amazonaws.sesv2#PutEmailIdentityConfigurationSetAttributesRequest"
-_PEICSAO = "PutEmailIdentityConfigurationSetAttributesOutput"
-_cPEICSARo = "com.amazonaws.sesv2#PutEmailIdentityConfigurationSetAttributesResponse"
-_PEICSA = "PutEmailIdentityConfigurationSetAttributes"
-_PEIDAI = "PutEmailIdentityDkimAttributesInput"
-_cPEIDAR = "com.amazonaws.sesv2#PutEmailIdentityDkimAttributesRequest"
-_PEIDAO = "PutEmailIdentityDkimAttributesOutput"
-_cPEIDARo = "com.amazonaws.sesv2#PutEmailIdentityDkimAttributesResponse"
-_PEIDA = "PutEmailIdentityDkimAttributes"
-_PEIDSAI = "PutEmailIdentityDkimSigningAttributesInput"
-_cPEIDSAR = "com.amazonaws.sesv2#PutEmailIdentityDkimSigningAttributesRequest"
-_SAi = "SigningAttributes"
-_PEIDSAO = "PutEmailIdentityDkimSigningAttributesOutput"
-_cPEIDSARo = "com.amazonaws.sesv2#PutEmailIdentityDkimSigningAttributesResponse"
-_DTk = "DkimTokens"
-_PEIDSA = "PutEmailIdentityDkimSigningAttributes"
-_PEIFAI = "PutEmailIdentityFeedbackAttributesInput"
-_cPEIFAR = "com.amazonaws.sesv2#PutEmailIdentityFeedbackAttributesRequest"
-_EFE = "EmailForwardingEnabled"
-_PEIFAO = "PutEmailIdentityFeedbackAttributesOutput"
-_cPEIFARo = "com.amazonaws.sesv2#PutEmailIdentityFeedbackAttributesResponse"
-_PEIFA = "PutEmailIdentityFeedbackAttributes"
-_PEIMFAI = "PutEmailIdentityMailFromAttributesInput"
-_cPEIMFAR = "com.amazonaws.sesv2#PutEmailIdentityMailFromAttributesRequest"
-_PEIMFAO = "PutEmailIdentityMailFromAttributesOutput"
-_cPEIMFARo = "com.amazonaws.sesv2#PutEmailIdentityMailFromAttributesResponse"
-_PEIMFA = "PutEmailIdentityMailFromAttributes"
-_PSDI = "PutSuppressedDestinationInput"
-_cPSDR = "com.amazonaws.sesv2#PutSuppressedDestinationRequest"
-_PSDO = "PutSuppressedDestinationOutput"
-_cPSDRo = "com.amazonaws.sesv2#PutSuppressedDestinationResponse"
-_PSD = "PutSuppressedDestination"
-_PTSAI = "PutTenantSuppressionAttributesInput"
-_cPTSAR = "com.amazonaws.sesv2#PutTenantSuppressionAttributesRequest"
-_PTSAO = "PutTenantSuppressionAttributesOutput"
-_cPTSARo = "com.amazonaws.sesv2#PutTenantSuppressionAttributesResponse"
-_PTSA = "PutTenantSuppressionAttributes"
-_RETe = "RenderedEmailTemplate"
-_SBEI = "SendBulkEmailInput"
-_cSBER = "com.amazonaws.sesv2#SendBulkEmailRequest"
-_FEAIA = "FromEmailAddressIdentityArn"
-_RTA = "ReplyToAddresses"
-_FFEA = "FeedbackForwardingEmailAddress"
-_FFEAIA = "FeedbackForwardingEmailAddressIdentityArn"
-_DETef = "DefaultEmailTags"
-_DCef = "DefaultContent"
-_BEEu = "BulkEmailEntries"
-_sP = "smithy.rules#contextParam"
-_SBEO = "SendBulkEmailOutput"
-_cSBERo = "com.amazonaws.sesv2#SendBulkEmailResponse"
-_BEERu = "BulkEmailEntryResults"
-_SBE = "SendBulkEmail"
-_SCVEI = "SendCustomVerificationEmailInput"
-_cSCVER = "com.amazonaws.sesv2#SendCustomVerificationEmailRequest"
-_SCVEO = "SendCustomVerificationEmailOutput"
-_cSCVERo = "com.amazonaws.sesv2#SendCustomVerificationEmailResponse"
-_SCVE = "SendCustomVerificationEmail"
-_SEI = "SendEmailInput"
-_cSER = "com.amazonaws.sesv2#SendEmailRequest"
-_SEO = "SendEmailOutput"
-_cSERo = "com.amazonaws.sesv2#SendEmailResponse"
-_SEe = "SendEmail"
-_TRI = "TagResourceInput"
-_cTRR = "com.amazonaws.sesv2#TagResourceRequest"
-_TRO = "TagResourceOutput"
-_cTRRo = "com.amazonaws.sesv2#TagResourceResponse"
-_TRa = "TagResource"
-_TRETI = "TestRenderEmailTemplateInput"
-_cTRETR = "com.amazonaws.sesv2#TestRenderEmailTemplateRequest"
-_TRETO = "TestRenderEmailTemplateOutput"
-_cTRETRo = "com.amazonaws.sesv2#TestRenderEmailTemplateResponse"
-_RTen = "RenderedTemplate"
-_TRET = "TestRenderEmailTemplate"
-_TKL = "TagKeyList"
-_URI = "UntagResourceInput"
-_cURR = "com.amazonaws.sesv2#UntagResourceRequest"
-_TKa = "TagKeys"
-_URO = "UntagResourceOutput"
-_cURRo = "com.amazonaws.sesv2#UntagResourceResponse"
-_UR = "UntagResource"
-_UCSI = "UpdateConfigurationSetInput"
-_cUCSR = "com.amazonaws.sesv2#UpdateConfigurationSetRequest"
-_UCSO = "UpdateConfigurationSetOutput"
-_cUCSRo = "com.amazonaws.sesv2#UpdateConfigurationSetResponse"
-_UCS = "UpdateConfigurationSet"
-_UCSEDI = "UpdateConfigurationSetEventDestinationInput"
-_cUCSEDR = "com.amazonaws.sesv2#UpdateConfigurationSetEventDestinationRequest"
-_UCSEDO = "UpdateConfigurationSetEventDestinationOutput"
-_cUCSEDRo = "com.amazonaws.sesv2#UpdateConfigurationSetEventDestinationResponse"
-_UCSED = "UpdateConfigurationSetEventDestination"
-_UCI = "UpdateContactInput"
-_cUCR = "com.amazonaws.sesv2#UpdateContactRequest"
-_UCO = "UpdateContactOutput"
-_cUCRo = "com.amazonaws.sesv2#UpdateContactResponse"
-_UC = "UpdateContact"
-_UCLI = "UpdateContactListInput"
-_cUCLR = "com.amazonaws.sesv2#UpdateContactListRequest"
-_UCLO = "UpdateContactListOutput"
-_cUCLRo = "com.amazonaws.sesv2#UpdateContactListResponse"
-_UCL = "UpdateContactList"
-_UCVETI = "UpdateCustomVerificationEmailTemplateInput"
-_cUCVETR = "com.amazonaws.sesv2#UpdateCustomVerificationEmailTemplateRequest"
-_UCVETO = "UpdateCustomVerificationEmailTemplateOutput"
-_cUCVETRo = "com.amazonaws.sesv2#UpdateCustomVerificationEmailTemplateResponse"
-_UCVET = "UpdateCustomVerificationEmailTemplate"
-_UEIPI = "UpdateEmailIdentityPolicyInput"
-_cUEIPR = "com.amazonaws.sesv2#UpdateEmailIdentityPolicyRequest"
-_UEIPO = "UpdateEmailIdentityPolicyOutput"
-_cUEIPRo = "com.amazonaws.sesv2#UpdateEmailIdentityPolicyResponse"
-_UEIP = "UpdateEmailIdentityPolicy"
-_UETI = "UpdateEmailTemplateInput"
-_cUETR = "com.amazonaws.sesv2#UpdateEmailTemplateRequest"
-_UETO = "UpdateEmailTemplateOutput"
-_cUETRo = "com.amazonaws.sesv2#UpdateEmailTemplateResponse"
-_UET = "UpdateEmailTemplate"
-_URECMSI = "UpdateReputationEntityCustomerManagedStatusInput"
-_cURECMSR = "com.amazonaws.sesv2#UpdateReputationEntityCustomerManagedStatusRequest"
-_URECMSO = "UpdateReputationEntityCustomerManagedStatusOutput"
-_cURECMSRo = "com.amazonaws.sesv2#UpdateReputationEntityCustomerManagedStatusResponse"
-_URECMS = "UpdateReputationEntityCustomerManagedStatus"
-_UREPI = "UpdateReputationEntityPolicyInput"
-_cUREPR = "com.amazonaws.sesv2#UpdateReputationEntityPolicyRequest"
-_REP = "ReputationEntityPolicy"
-_UREPO = "UpdateReputationEntityPolicyOutput"
-_cUREPRo = "com.amazonaws.sesv2#UpdateReputationEntityPolicyResponse"
-_UREP = "UpdateReputationEntityPolicy"
-_Sv = "SimpleEmailService_v2"
-_a = "aws.api#service"
-_aJ = "aws.protocols#restJson1"
+
+REPUTATION_ENTITY_FILTER: StaticSchema = (
+    17,
+    n0,
+    _REF,
+    0,
+    (_k, _v),
+    (
+        (lambda: schemas.REPUTATION_ENTITY_FILTER_KEY, 0),
+        (lambda: schemas.REPUTATION_ENTITY_FILTER_VALUE, 0),
+    ),
+)
+
+LIST_REPUTATION_ENTITIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LREIi,
+    {_sSI: _cLRERom, _smi: None},
+    (_Fi, _NT, _PSa),
+    (
+        (REPUTATION_ENTITY_FILTER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_ITEMS, 0),
+    ),
+)
+
+LIST_REPUTATION_ENTITIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LREOi,
+    {_sSI: _cLRERoma, _smith: None},
+    (_REep, _NT),
+    ((lambda: REPUTATION_ENTITIES_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_REPUTATION_ENTITIES: StaticOperationSchema = (
+    23,
+    n0,
+    _LREi,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/reputation/entities", "code": 200}
+        )
+    },
+    LIST_REPUTATION_ENTITIES_INPUT,
+    LIST_REPUTATION_ENTITIES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+REPUTATION_ENTITIES_LIST: StaticSchema = (
+    16,
+    n0,
+    _RELe,
+    0,
+    (_m,),
+    ((lambda: schemas.REPUTATION_ENTITY, 0),),
+)
+
+LIST_RESOURCE_TENANTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LRTI,
+    {_sSI: _cLRTR, _smi: None},
+    (_RA, _PSa, _NT),
+    (
+        (lambda: schemas.AMAZON_RESOURCE_NAME, 1),
+        (lambda: schemas.MAX_ITEMS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_RESOURCE_TENANTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LRTO,
+    {_sSI: _cLRTRo, _smith: None},
+    (_RTes, _NT),
+    ((lambda: RESOURCE_TENANT_METADATA_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_RESOURCE_TENANTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LRT,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/resources/tenants/list", "code": 200}
+        )
+    },
+    LIST_RESOURCE_TENANTS_INPUT,
+    LIST_RESOURCE_TENANTS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+RESOURCE_TENANT_METADATA: StaticSchema = (
+    18,
+    n0,
+    _RTM,
+    0,
+    (_TNen, _TI, _RA, _ATs),
+    (
+        (lambda: schemas.TENANT_NAME, 0),
+        (lambda: schemas.TENANT_ID, 0),
+        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+RESOURCE_TENANT_METADATA_LIST: StaticSchema = (
+    16,
+    n0,
+    _RTML,
+    0,
+    (_m,),
+    ((RESOURCE_TENANT_METADATA, 0),),
+)
+
+LIST_SUPPRESSED_DESTINATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LSDI,
+    {_sSI: _cLSDR, _smi: None},
+    (_TNen, _Rea, _SD, _ED, _NT, _PSa),
+    (
+        (lambda: schemas.TENANT_NAME, {_sQ: _TNen}),
+        (lambda: schemas.SUPPRESSION_LIST_REASONS, {_sQ: _Re}),
+        (lambda: schemas.TIMESTAMP, {_sQ: _SD}),
+        (lambda: schemas.TIMESTAMP, {_sQ: _ED}),
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _NT}),
+        (lambda: schemas.MAX_ITEMS, {_sQ: _PSa}),
+    ),
+)
+
+LIST_SUPPRESSED_DESTINATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LSDO,
+    {_sSI: _cLSDRo, _smith: None},
+    (_SDSu, _NT),
+    ((lambda: SUPPRESSED_DESTINATION_SUMMARIES, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_SUPPRESSED_DESTINATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LSD,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/v2/email/suppression/addresses", "code": 200}
+        )
+    },
+    LIST_SUPPRESSED_DESTINATIONS_INPUT,
+    LIST_SUPPRESSED_DESTINATIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.INVALID_NEXT_TOKEN_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+SUPPRESSED_DESTINATION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _SDS,
+    0,
+    (_EA, _Re, _LUTa),
+    (
+        (lambda: schemas.EMAIL_ADDRESS, 1),
+        (lambda: schemas.SUPPRESSION_LIST_REASON, 1),
+        (lambda: schemas.TIMESTAMP, 1),
+    ),
+)
+
+SUPPRESSED_DESTINATION_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _SDSu,
+    0,
+    (_m,),
+    ((SUPPRESSED_DESTINATION_SUMMARY, 0),),
+)
+
+LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTFRI,
+    {_sSI: _cLTFRR, _smi: None},
+    (_RA,),
+    ((lambda: schemas.AMAZON_RESOURCE_NAME, {_sQ: _RA, _smit: None}),),
+)
+
+LIST_TAGS_FOR_RESOURCE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTFRO,
+    {_sSI: _cLTFRRo, _smith: None},
+    (_Tag,),
+    ((lambda: schemas.TAG_LIST, 1),),
+)
+
+LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
+    23,
+    n0,
+    _LTFR,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/v2/email/tags", "code": 200}
+        )
+    },
+    LIST_TAGS_FOR_RESOURCE_INPUT,
+    LIST_TAGS_FOR_RESOURCE_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+LIST_TENANT_RESOURCES_FILTER_KEY: StaticSchema = (
+    14,
+    n0,
+    _LTRFK,
+    0,
+    (_RT_,),
+    ((-1, {_sV: _RT_}),),
+)
+
+LIST_TENANT_RESOURCES_FILTER_VALUE: StaticSchema = (3, n0, _LTRFV, 0)
+
+LIST_TENANT_RESOURCES_FILTER: StaticSchema = (
+    17,
+    n0,
+    _LTRF,
+    0,
+    (_k, _v),
+    ((LIST_TENANT_RESOURCES_FILTER_KEY, 0), (LIST_TENANT_RESOURCES_FILTER_VALUE, 0)),
+)
+
+LIST_TENANT_RESOURCES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTRI,
+    {_sSI: _cLTRR, _smi: None},
+    (_TNen, _Fi, _PSa, _NT),
+    (
+        (lambda: schemas.TENANT_NAME, 1),
+        (LIST_TENANT_RESOURCES_FILTER, 0),
+        (lambda: schemas.MAX_ITEMS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_TENANT_RESOURCES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTRO,
+    {_sSI: _cLTRRo, _smith: None},
+    (_TRe, _NT),
+    ((lambda: TENANT_RESOURCE_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_TENANT_RESOURCES: StaticOperationSchema = (
+    23,
+    n0,
+    _LTR,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/tenants/resources/list", "code": 200}
+        )
+    },
+    LIST_TENANT_RESOURCES_INPUT,
+    LIST_TENANT_RESOURCES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RTeso,
+    0,
+    (_EI_, _CS, _ET__),
+    ((-1, {_sV: _EI_}), (-1, {_sV: _CS}), (-1, {_sV: _ET__})),
+)
+
+TENANT_RESOURCE: StaticSchema = (
+    18,
+    n0,
+    _TR,
+    0,
+    (_RTeso, _RA),
+    ((RESOURCE_TYPE, 0), (lambda: schemas.AMAZON_RESOURCE_NAME, 0)),
+)
+
+TENANT_RESOURCE_LIST: StaticSchema = (16, n0, _TRL, 0, (_m,), ((TENANT_RESOURCE, 0),))
+
+LIST_TENANTS_FILTER_KEY: StaticSchema = (
+    14,
+    n0,
+    _LTFK,
+    0,
+    (_TNC, _SS_),
+    ((-1, {_sV: _TNC}), (-1, {_sV: _SS_})),
+)
+
+LIST_TENANTS_FILTER_VALUE: StaticSchema = (3, n0, _LTFV, 0)
+
+LIST_TENANTS_FILTER: StaticSchema = (
+    17,
+    n0,
+    _LTF,
+    0,
+    (_k, _v),
+    ((LIST_TENANTS_FILTER_KEY, 0), (LIST_TENANTS_FILTER_VALUE, 0)),
+)
+
+LIST_TENANTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTI,
+    {_sSI: _cLTR, _smi: None},
+    (_Fi, _NT, _PSa),
+    (
+        (LIST_TENANTS_FILTER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_ITEMS, 0),
+    ),
+)
+
+LIST_TENANTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTO,
+    {_sSI: _cLTRo, _smith: None},
+    (_Tena, _NT),
+    ((lambda: TENANT_INFO_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_TENANTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LTi,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/tenants/list", "code": 200}
+        )
+    },
+    LIST_TENANTS_INPUT,
+    LIST_TENANTS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+TENANT_INFO: StaticSchema = (
+    18,
+    n0,
+    _TIe,
+    0,
+    (_TNen, _TI, _TAe, _CTr, _SSe),
+    (
+        (lambda: schemas.TENANT_NAME, 0),
+        (lambda: schemas.TENANT_ID, 0),
+        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.SENDING_STATUS, 0),
+    ),
+)
+
+TENANT_INFO_LIST: StaticSchema = (16, n0, _TIL, 0, (_m,), ((TENANT_INFO, 0),))
+
+PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PADIWAI,
+    {_sSI: _cPADIWAR, _smi: None},
+    (_AWE,),
+    ((lambda: schemas.ENABLED, {_smithya: False}),),
+)
+
+PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PADIWAO,
+    {_sSI: _cPADIWARo, _smith: None},
+)
+
+PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PADIWA,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/account/dedicated-ips/warmup",
+                "code": 200,
+            }
+        )
+    },
+    PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_DELIVERY_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PADAI,
+    {_sSI: _cPADAR, _smi: None},
+    (_SPDM,),
+    ((lambda: schemas.ACCOUNT_SHARED_POOL_DELIVERY_MODE, 1),),
+)
+
+PUT_ACCOUNT_DELIVERY_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PADAO,
+    {_sSI: _cPADARo, _smith: None},
+)
+
+PUT_ACCOUNT_DELIVERY_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PADA,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/account/delivery", "code": 200}
+        )
+    },
+    PUT_ACCOUNT_DELIVERY_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_DELIVERY_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_DETAILS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PADI,
+    {_sSI: _cPADR, _smi: None},
+    (_MT, _WURL, _CL, _UCD, _ACEAd, _PAE),
+    (
+        (lambda: schemas.MAIL_TYPE, 1),
+        (lambda: schemas.WEBSITE_URL, 1),
+        (lambda: schemas.CONTACT_LANGUAGE, 0),
+        (lambda: schemas.USE_CASE_DESCRIPTION, 0),
+        (lambda: schemas.ADDITIONAL_CONTACT_EMAIL_ADDRESSES, 0),
+        (lambda: schemas.ENABLED_WRAPPER, 0),
+    ),
+)
+
+PUT_ACCOUNT_DETAILS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PADO,
+    {_sSI: _cPADRo, _smith: None},
+)
+
+PUT_ACCOUNT_DETAILS: StaticOperationSchema = (
+    23,
+    n0,
+    _PAD,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/account/details", "code": 200}
+        )
+    },
+    PUT_ACCOUNT_DETAILS_INPUT,
+    PUT_ACCOUNT_DETAILS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_PRICING_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PAPAI,
+    {_sSI: _cPAPAR, _smi: None},
+    (_Pl,),
+    ((lambda: schemas.PRICING_PLAN, 1),),
+)
+
+PUT_ACCOUNT_PRICING_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PAPAO,
+    {_sSI: _cPAPARo, _smith: None},
+)
+
+PUT_ACCOUNT_PRICING_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PAPA,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/account/pricing-attributes",
+                "code": 200,
+            }
+        )
+    },
+    PUT_ACCOUNT_PRICING_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_PRICING_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_SENDING_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PASAI,
+    {_sSI: _cPASAR, _smi: None},
+    (_SEe,),
+    ((lambda: schemas.ENABLED, {_smithya: False}),),
+)
+
+PUT_ACCOUNT_SENDING_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PASAO,
+    {_sSI: _cPASARo, _smith: None},
+)
+
+PUT_ACCOUNT_SENDING_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PASA,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/v2/email/account/sending", "code": 200}
+        )
+    },
+    PUT_ACCOUNT_SENDING_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_SENDING_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PASAIu,
+    {_sSI: _cPASARom, _smi: None},
+    (_SR, _VA),
+    (
+        (lambda: schemas.SUPPRESSION_LIST_REASONS, 0),
+        (lambda: schemas.SUPPRESSION_VALIDATION_ATTRIBUTES, 0),
+    ),
+)
+
+PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PASAOu,
+    {_sSI: _cPASARoma, _smith: None},
+)
+
+PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PASAu,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/v2/email/account/suppression", "code": 200}
+        )
+    },
+    PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_ACCOUNT_VDM_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PAVAI,
+    {_sSI: _cPAVAR, _smi: None},
+    (_VAd,),
+    ((lambda: schemas.VDM_ATTRIBUTES, 1),),
+)
+
+PUT_ACCOUNT_VDM_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PAVAO,
+    {_sSI: _cPAVARo, _smith: None},
+)
+
+PUT_ACCOUNT_VDM_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PAVA,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/v2/email/account/vdm", "code": 200}
+        )
+    },
+    PUT_ACCOUNT_VDM_ATTRIBUTES_INPUT,
+    PUT_ACCOUNT_VDM_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSAOI,
+    {_sSI: _cPCSAOR, _smi: None},
+    (_CSN, _AA),
+    ((lambda: schemas.CONFIGURATION_SET_NAME, 9), (lambda: schemas.ARCHIVE_ARN, 0)),
+)
+
+PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSAOO,
+    {_sSI: _cPCSAORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSAO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+SENDING_POOL_NAME: StaticSchema = (3, n0, _SPN, 0)
+
+PUT_CONFIGURATION_SET_DELIVERY_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSDOI,
+    {_sSI: _cPCSDOR, _smi: None},
+    (_CSN, _TPl, _SPN, _MDS, _SPDM),
+    (
+        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (lambda: schemas.TLS_POLICY, 0),
+        (SENDING_POOL_NAME, 0),
+        (lambda: schemas.MAX_DELIVERY_SECONDS, 0),
+        (lambda: schemas.SHARED_POOL_DELIVERY_MODE, 0),
+    ),
+)
+
+PUT_CONFIGURATION_SET_DELIVERY_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSDOO,
+    {_sSI: _cPCSDORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_DELIVERY_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSDO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_DELIVERY_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_DELIVERY_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_REPUTATION_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSROI,
+    {_sSI: _cPCSROR, _smi: None},
+    (_CSN, _RME),
+    (
+        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (lambda: schemas.ENABLED, {_smithya: False}),
+    ),
+)
+
+PUT_CONFIGURATION_SET_REPUTATION_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSROO,
+    {_sSI: _cPCSRORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_REPUTATION_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSRO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_REPUTATION_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_REPUTATION_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_SENDING_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSSOI,
+    {_sSI: _cPCSSOR, _smi: None},
+    (_CSN, _SEe),
+    (
+        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (lambda: schemas.ENABLED, {_smithya: False}),
+    ),
+)
+
+PUT_CONFIGURATION_SET_SENDING_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSSOO,
+    {_sSI: _cPCSSORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_SENDING_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSSO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/sending",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_SENDING_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_SENDING_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSSOIu,
+    {_sSI: _cPCSSORom, _smi: None},
+    (_CSN, _SSu, _SR, _VO),
+    (
+        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (lambda: schemas.SUPPRESSION_LIST_SCOPE, 0),
+        (lambda: schemas.SUPPRESSION_LIST_REASONS, 0),
+        (lambda: schemas.SUPPRESSION_VALIDATION_OPTIONS, 0),
+    ),
+)
+
+PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSSOOu,
+    {_sSI: _cPCSSORoma, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSSOu,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_TRACKING_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSTOI,
+    {_sSI: _cPCSTOR, _smi: None},
+    (_CSN, _CRD, _HP),
+    (
+        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (lambda: schemas.CUSTOM_REDIRECT_DOMAIN, 0),
+        (lambda: schemas.HTTPS_POLICY, 0),
+    ),
+)
+
+PUT_CONFIGURATION_SET_TRACKING_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSTOO,
+    {_sSI: _cPCSTORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_TRACKING_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSTO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_TRACKING_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_TRACKING_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_CONFIGURATION_SET_VDM_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSVOI,
+    {_sSI: _cPCSVOR, _smi: None},
+    (_CSN, _VOd),
+    ((lambda: schemas.CONFIGURATION_SET_NAME, 9), (lambda: schemas.VDM_OPTIONS, 0)),
+)
+
+PUT_CONFIGURATION_SET_VDM_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PCSVOO,
+    {_sSI: _cPCSVORo, _smith: None},
+)
+
+PUT_CONFIGURATION_SET_VDM_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _PCSVO,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options",
+                "code": 200,
+            }
+        )
+    },
+    PUT_CONFIGURATION_SET_VDM_OPTIONS_INPUT,
+    PUT_CONFIGURATION_SET_VDM_OPTIONS_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_DEDICATED_IP_IN_POOL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PDIIPI,
+    {_sSI: _cPDIIPR, _smi: None},
+    (_Ip, _DPN),
+    ((lambda: schemas.IP, 9), (lambda: schemas.POOL_NAME, 1)),
+)
+
+PUT_DEDICATED_IP_IN_POOL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PDIIPO,
+    {_sSI: _cPDIIPRo, _smith: None},
+)
+
+PUT_DEDICATED_IP_IN_POOL: StaticOperationSchema = (
+    23,
+    n0,
+    _PDIIP,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/v2/email/dedicated-ips/{Ip}/pool", "code": 200}
+        )
+    },
+    PUT_DEDICATED_IP_IN_POOL_INPUT,
+    PUT_DEDICATED_IP_IN_POOL_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PDIPSAI,
+    {_sSI: _cPDIPSAR, _smi: None},
+    (_PN, _SMc),
+    ((lambda: schemas.POOL_NAME, 9), (lambda: schemas.SCALING_MODE, 1)),
+)
+
+PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PDIPSAO,
+    {_sSI: _cPDIPSARo, _smith: None},
+)
+
+PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _PDIPSA,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/v2/email/dedicated-ip-pools/{PoolName}/scaling",
+                "code": 200,
+            }
+        )
+    },
+    PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES_INPUT,
+    PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 PUT_DEDICATED_IP_WARMUP_ATTRIBUTES_INPUT: StaticSchema = (
     18,
@@ -237,997 +1235,4 @@ PUT_DEDICATED_IP_WARMUP_ATTRIBUTES: StaticOperationSchema = (
         lambda: schemas.NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
-)
-
-PUT_DELIVERABILITY_DASHBOARD_OPTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PDDOI,
-    {_sSI: _cPDDOR, _smi: None},
-    (_DE, _SDubs),
-    (
-        (lambda: schemas.ENABLED, {_smithya: False, _smit: None}),
-        (lambda: schemas.DOMAIN_DELIVERABILITY_TRACKING_OPTIONS, 0),
-    ),
-)
-
-PUT_DELIVERABILITY_DASHBOARD_OPTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PDDOO,
-    {_sSI: _cPDDORo, _smith: None},
-)
-
-PUT_DELIVERABILITY_DASHBOARD_OPTION: StaticOperationSchema = (
-    23,
-    n0,
-    _PDDO,
-    {
-        _smithy: MappingProxyType(
-            {"method": "PUT", "uri": "/v2/email/deliverability-dashboard", "code": 200}
-        )
-    },
-    PUT_DELIVERABILITY_DASHBOARD_OPTION_INPUT,
-    PUT_DELIVERABILITY_DASHBOARD_OPTION_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEICSAI,
-    {_sSI: _cPEICSAR, _smi: None},
-    (_EI, _CSN),
-    ((lambda: schemas.IDENTITY, 9), (lambda: schemas.CONFIGURATION_SET_NAME, 0)),
-)
-
-PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEICSAO,
-    {_sSI: _cPEICSARo, _smith: None},
-)
-
-PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PEICSA,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/configuration-set",
-                "code": 200,
-            }
-        )
-    },
-    PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES_INPUT,
-    PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIDAI,
-    {_sSI: _cPEIDAR, _smi: None},
-    (_EI, _SEi),
-    ((lambda: schemas.IDENTITY, 9), (lambda: schemas.ENABLED, {_smithya: False})),
-)
-
-PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIDAO,
-    {_sSI: _cPEIDARo, _smith: None},
-)
-
-PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PEIDA,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/dkim",
-                "code": 200,
-            }
-        )
-    },
-    PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES_INPUT,
-    PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIDSAI,
-    {_sSI: _cPEIDSAR, _smi: None},
-    (_EI, _SAO, _SAi),
-    (
-        (lambda: schemas.IDENTITY, 9),
-        (lambda: schemas.DKIM_SIGNING_ATTRIBUTES_ORIGIN, 1),
-        (lambda: schemas.DKIM_SIGNING_ATTRIBUTES, 0),
-    ),
-)
-
-PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIDSAO,
-    {_sSI: _cPEIDSARo, _smith: None},
-    (_DSk, _DTk, _SHZ),
-    (
-        (lambda: schemas.DKIM_STATUS, 0),
-        (lambda: schemas.DNS_TOKEN_LIST, 0),
-        (lambda: schemas.HOSTED_ZONE, 0),
-    ),
-)
-
-PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PEIDSA,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/dkim/signing",
-                "code": 200,
-            }
-        )
-    },
-    PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES_INPUT,
-    PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIFAI,
-    {_sSI: _cPEIFAR, _smi: None},
-    (_EI, _EFE),
-    ((lambda: schemas.IDENTITY, 9), (lambda: schemas.ENABLED, {_smithya: False})),
-)
-
-PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIFAO,
-    {_sSI: _cPEIFARo, _smith: None},
-)
-
-PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PEIFA,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/feedback",
-                "code": 200,
-            }
-        )
-    },
-    PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES_INPUT,
-    PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIMFAI,
-    {_sSI: _cPEIMFAR, _smi: None},
-    (_EI, _MFD, _BOMF),
-    (
-        (lambda: schemas.IDENTITY, 9),
-        (lambda: schemas.MAIL_FROM_DOMAIN_NAME, 0),
-        (lambda: schemas.BEHAVIOR_ON_MX_FAILURE, 0),
-    ),
-)
-
-PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEIMFAO,
-    {_sSI: _cPEIMFARo, _smith: None},
-)
-
-PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PEIMFA,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/mail-from",
-                "code": 200,
-            }
-        )
-    },
-    PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES_INPUT,
-    PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_SUPPRESSED_DESTINATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PSDI,
-    {_sSI: _cPSDR, _smi: None},
-    (_EA, _Rea, _TNen),
-    (
-        (lambda: schemas.EMAIL_ADDRESS, 1),
-        (lambda: schemas.SUPPRESSION_LIST_REASON, 1),
-        (lambda: schemas.TENANT_NAME, 0),
-    ),
-)
-
-PUT_SUPPRESSED_DESTINATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PSDO,
-    {_sSI: _cPSDRo, _smith: None},
-)
-
-PUT_SUPPRESSED_DESTINATION: StaticOperationSchema = (
-    23,
-    n0,
-    _PSD,
-    {
-        _smithy: MappingProxyType(
-            {"method": "PUT", "uri": "/v2/email/suppression/addresses", "code": 200}
-        )
-    },
-    PUT_SUPPRESSED_DESTINATION_INPUT,
-    PUT_SUPPRESSED_DESTINATION_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_TENANT_SUPPRESSION_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PTSAI,
-    {_sSI: _cPTSAR, _smi: None},
-    (_TNen, _SR, _SSu),
-    (
-        (lambda: schemas.TENANT_NAME, 1),
-        (lambda: schemas.SUPPRESSION_LIST_REASONS, 0),
-        (lambda: schemas.SUPPRESSION_LIST_SCOPE, 0),
-    ),
-)
-
-PUT_TENANT_SUPPRESSION_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PTSAO,
-    {_sSI: _cPTSARo, _smith: None},
-)
-
-PUT_TENANT_SUPPRESSION_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _PTSA,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/tenant/suppression", "code": 200}
-        )
-    },
-    PUT_TENANT_SUPPRESSION_ATTRIBUTES_INPUT,
-    PUT_TENANT_SUPPRESSION_ATTRIBUTES_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-RENDERED_EMAIL_TEMPLATE: StaticSchema = (3, n0, _RETe, 0)
-
-SEND_BULK_EMAIL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SBEI,
-    {_sSI: _cSBER, _smi: None},
-    (_FEA, _FEAIA, _RTA, _FFEA, _FFEAIA, _DETef, _DCef, _BEEu, _CSN, _EIn, _TNen, _CO),
-    (
-        (lambda: schemas.EMAIL_ADDRESS, 0),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (lambda: schemas.EMAIL_ADDRESS_LIST, 0),
-        (lambda: schemas.EMAIL_ADDRESS, 0),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (lambda: schemas.MESSAGE_TAG_LIST, 0),
-        (lambda: schemas.BULK_EMAIL_CONTENT, 1),
-        (lambda: schemas.BULK_EMAIL_ENTRY_LIST, 1),
-        (lambda: schemas.CONFIGURATION_SET_NAME, 0),
-        (lambda: schemas.ENDPOINT_ID, {_sP: MappingProxyType({"name": "EndpointId"})}),
-        (lambda: schemas.TENANT_NAME, 0),
-        (lambda: schemas.CONFIGURATION_OVERRIDES, 0),
-    ),
-)
-
-SEND_BULK_EMAIL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SBEO,
-    {_sSI: _cSBERo, _smith: None},
-    (_BEERu,),
-    ((lambda: schemas.BULK_EMAIL_ENTRY_RESULT_LIST, 1),),
-)
-
-SEND_BULK_EMAIL: StaticOperationSchema = (
-    23,
-    n0,
-    _SBE,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/outbound-bulk-emails", "code": 200}
-        )
-    },
-    SEND_BULK_EMAIL_INPUT,
-    SEND_BULK_EMAIL_OUTPUT,
-    (
-        lambda: schemas.ACCOUNT_SUSPENDED_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION,
-        lambda: schemas.MESSAGE_REJECTED,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.SENDING_PAUSED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-SEND_CUSTOM_VERIFICATION_EMAIL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SCVEI,
-    {_sSI: _cSCVER, _smi: None},
-    (_EA, _TNe, _CSN),
-    (
-        (lambda: schemas.EMAIL_ADDRESS, 1),
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 1),
-        (lambda: schemas.CONFIGURATION_SET_NAME, 0),
-    ),
-)
-
-SEND_CUSTOM_VERIFICATION_EMAIL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SCVEO,
-    {_sSI: _cSCVERo, _smith: None},
-    (_MI,),
-    ((lambda: schemas.OUTBOUND_MESSAGE_ID, 0),),
-)
-
-SEND_CUSTOM_VERIFICATION_EMAIL: StaticOperationSchema = (
-    23,
-    n0,
-    _SCVE,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/v2/email/outbound-custom-verification-emails",
-                "code": 200,
-            }
-        )
-    },
-    SEND_CUSTOM_VERIFICATION_EMAIL_INPUT,
-    SEND_CUSTOM_VERIFICATION_EMAIL_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION,
-        lambda: schemas.MESSAGE_REJECTED,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.SENDING_PAUSED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-SEND_EMAIL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SEI,
-    {_sSI: _cSER, _smi: None},
-    (
-        _FEA,
-        _FEAIA,
-        _Des,
-        _RTA,
-        _FFEA,
-        _FFEAIA,
-        _Con,
-        _ETm,
-        _CSN,
-        _EIn,
-        _TNen,
-        _LMO,
-        _CO,
-    ),
-    (
-        (lambda: schemas.EMAIL_ADDRESS, 0),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (lambda: schemas.DESTINATION, 0),
-        (lambda: schemas.EMAIL_ADDRESS_LIST, 0),
-        (lambda: schemas.EMAIL_ADDRESS, 0),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (lambda: schemas.EMAIL_CONTENT, 1),
-        (lambda: schemas.MESSAGE_TAG_LIST, 0),
-        (lambda: schemas.CONFIGURATION_SET_NAME, 0),
-        (lambda: schemas.ENDPOINT_ID, {_sP: MappingProxyType({"name": "EndpointId"})}),
-        (lambda: schemas.TENANT_NAME, 0),
-        (lambda: schemas.LIST_MANAGEMENT_OPTIONS, 0),
-        (lambda: schemas.CONFIGURATION_OVERRIDES, 0),
-    ),
-)
-
-SEND_EMAIL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SEO,
-    {_sSI: _cSERo, _smith: None},
-    (_MI,),
-    ((lambda: schemas.OUTBOUND_MESSAGE_ID, 0),),
-)
-
-SEND_EMAIL: StaticOperationSchema = (
-    23,
-    n0,
-    _SEe,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/outbound-emails", "code": 200}
-        )
-    },
-    SEND_EMAIL_INPUT,
-    SEND_EMAIL_OUTPUT,
-    (
-        lambda: schemas.ACCOUNT_SUSPENDED_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION,
-        lambda: schemas.MESSAGE_REJECTED,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.SENDING_PAUSED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-TAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TRI,
-    {_sSI: _cTRR, _smi: None},
-    (_RA, _Tag),
-    ((lambda: schemas.AMAZON_RESOURCE_NAME, 1), (lambda: schemas.TAG_LIST, 1)),
-)
-
-TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_sSI: _cTRRo, _smith: None})
-
-TAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _TRa,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/tags", "code": 200}
-        )
-    },
-    TAG_RESOURCE_INPUT,
-    TAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-TEST_RENDER_EMAIL_TEMPLATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TRETI,
-    {_sSI: _cTRETR, _smi: None},
-    (_TNe, _TD),
-    (
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 9),
-        (lambda: schemas.EMAIL_TEMPLATE_DATA, 1),
-    ),
-)
-
-TEST_RENDER_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _TRETO,
-    {_sSI: _cTRETRo, _smith: None},
-    (_RTen,),
-    ((RENDERED_EMAIL_TEMPLATE, 1),),
-)
-
-TEST_RENDER_EMAIL_TEMPLATE: StaticOperationSchema = (
-    23,
-    n0,
-    _TRET,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/v2/email/templates/{TemplateName}/render",
-                "code": 200,
-            }
-        )
-    },
-    TEST_RENDER_EMAIL_TEMPLATE_INPUT,
-    TEST_RENDER_EMAIL_TEMPLATE_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-TAG_KEY_LIST: StaticSchema = (16, n0, _TKL, 0, (_m,), ((lambda: schemas.TAG_KEY, 0),))
-
-UNTAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _URI,
-    {_sSI: _cURR, _smi: None},
-    (_RA, _TKa),
-    (
-        (lambda: schemas.AMAZON_RESOURCE_NAME, {_sQ: _RA, _smit: None}),
-        (TAG_KEY_LIST, {_sQ: _TKa, _smit: None}),
-    ),
-)
-
-UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_sSI: _cURRo, _smith: None})
-
-UNTAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _UR,
-    {
-        _smithy: MappingProxyType(
-            {"method": "DELETE", "uri": "/v2/email/tags", "code": 200}
-        )
-    },
-    UNTAG_RESOURCE_INPUT,
-    UNTAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_CONFIGURATION_SET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCSI,
-    {_sSI: _cUCSR, _smi: None},
-    (_CSN, _MSO, _TO),
-    (
-        (lambda: schemas.CONFIGURATION_SET_NAME, 1),
-        (lambda: schemas.MESSAGE_SECURITY_OPTIONS, 0),
-        (lambda: schemas.TRACKING_OPTIONS, 0),
-    ),
-)
-
-UPDATE_CONFIGURATION_SET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCSO,
-    {_sSI: _cUCSRo, _smith: None},
-)
-
-UPDATE_CONFIGURATION_SET: StaticOperationSchema = (
-    23,
-    n0,
-    _UCS,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/v2/email/update-configuration-sets",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_CONFIGURATION_SET_INPUT,
-    UPDATE_CONFIGURATION_SET_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_CONFIGURATION_SET_EVENT_DESTINATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCSEDI,
-    {_sSI: _cUCSEDR, _smi: None},
-    (_CSN, _EDN, _EDv),
-    (
-        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
-        (lambda: schemas.EVENT_DESTINATION_NAME, 9),
-        (lambda: schemas.EVENT_DESTINATION_DEFINITION, 1),
-    ),
-)
-
-UPDATE_CONFIGURATION_SET_EVENT_DESTINATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCSEDO,
-    {_sSI: _cUCSEDRo, _smith: None},
-)
-
-UPDATE_CONFIGURATION_SET_EVENT_DESTINATION: StaticOperationSchema = (
-    23,
-    n0,
-    _UCSED,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_CONFIGURATION_SET_EVENT_DESTINATION_INPUT,
-    UPDATE_CONFIGURATION_SET_EVENT_DESTINATION_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_CONTACT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCI,
-    {_sSI: _cUCR, _smi: None},
-    (_CLN, _EA, _TPo, _UA, _ADt),
-    (
-        (lambda: schemas.CONTACT_LIST_NAME, 9),
-        (lambda: schemas.EMAIL_ADDRESS, 9),
-        (lambda: schemas.TOPIC_PREFERENCE_LIST, 0),
-        (lambda: schemas.UNSUBSCRIBE_ALL, {_smithya: False}),
-        (lambda: schemas.ATTRIBUTES_DATA, 0),
-    ),
-)
-
-UPDATE_CONTACT_OUTPUT: StaticSchema = (18, n0, _UCO, {_sSI: _cUCRo, _smith: None})
-
-UPDATE_CONTACT: StaticOperationSchema = (
-    23,
-    n0,
-    _UC,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_CONTACT_INPUT,
-    UPDATE_CONTACT_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_CONTACT_LIST_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCLI,
-    {_sSI: _cUCLR, _smi: None},
-    (_CLN, _Top, _De),
-    (
-        (lambda: schemas.CONTACT_LIST_NAME, 9),
-        (lambda: schemas.TOPICS, 0),
-        (lambda: schemas.DESCRIPTION, 0),
-    ),
-)
-
-UPDATE_CONTACT_LIST_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCLO,
-    {_sSI: _cUCLRo, _smith: None},
-)
-
-UPDATE_CONTACT_LIST: StaticOperationSchema = (
-    23,
-    n0,
-    _UCL,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/contact-lists/{ContactListName}",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_CONTACT_LIST_INPUT,
-    UPDATE_CONTACT_LIST_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCVETI,
-    {_sSI: _cUCVETR, _smi: None},
-    (_TNe, _FEA, _TS, _TC, _SRURL, _FRURL),
-    (
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 9),
-        (lambda: schemas.EMAIL_ADDRESS, 1),
-        (lambda: schemas.EMAIL_TEMPLATE_SUBJECT, 1),
-        (lambda: schemas.TEMPLATE_CONTENT, 1),
-        (lambda: schemas.SUCCESS_REDIRECTION_URL, 1),
-        (lambda: schemas.FAILURE_REDIRECTION_URL, 1),
-    ),
-)
-
-UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCVETO,
-    {_sSI: _cUCVETRo, _smith: None},
-)
-
-UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE: StaticOperationSchema = (
-    23,
-    n0,
-    _UCVET,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/custom-verification-email-templates/{TemplateName}",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT,
-    UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_EMAIL_IDENTITY_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UEIPI,
-    {_sSI: _cUEIPR, _smi: None},
-    (_EI, _PNo, _P),
-    (
-        (lambda: schemas.IDENTITY, 9),
-        (lambda: schemas.POLICY_NAME, 9),
-        (lambda: schemas.POLICY, 1),
-    ),
-)
-
-UPDATE_EMAIL_IDENTITY_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UEIPO,
-    {_sSI: _cUEIPRo, _smith: None},
-)
-
-UPDATE_EMAIL_IDENTITY_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _UEIP,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_EMAIL_IDENTITY_POLICY_INPUT,
-    UPDATE_EMAIL_IDENTITY_POLICY_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_EMAIL_TEMPLATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UETI,
-    {_sSI: _cUETR, _smi: None},
-    (_TNe, _TC),
-    (
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 9),
-        (lambda: schemas.EMAIL_TEMPLATE_CONTENT, 1),
-    ),
-)
-
-UPDATE_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UETO,
-    {_sSI: _cUETRo, _smith: None},
-)
-
-UPDATE_EMAIL_TEMPLATE: StaticOperationSchema = (
-    23,
-    n0,
-    _UET,
-    {
-        _smithy: MappingProxyType(
-            {"method": "PUT", "uri": "/v2/email/templates/{TemplateName}", "code": 200}
-        )
-    },
-    UPDATE_EMAIL_TEMPLATE_INPUT,
-    UPDATE_EMAIL_TEMPLATE_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _URECMSI,
-    {_sSI: _cURECMSR, _smi: None},
-    (_RET, _RER, _SSe),
-    (
-        (lambda: schemas.REPUTATION_ENTITY_TYPE, 9),
-        (lambda: schemas.REPUTATION_ENTITY_REFERENCE, 9),
-        (lambda: schemas.SENDING_STATUS, 1),
-    ),
-)
-
-UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _URECMSO,
-    {_sSI: _cURECMSRo, _smith: None},
-)
-
-UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS: StaticOperationSchema = (
-    23,
-    n0,
-    _URECMS,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS_INPUT,
-    UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-UPDATE_REPUTATION_ENTITY_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UREPI,
-    {_sSI: _cUREPR, _smi: None},
-    (_RET, _RER, _REP),
-    (
-        (lambda: schemas.REPUTATION_ENTITY_TYPE, 9),
-        (lambda: schemas.REPUTATION_ENTITY_REFERENCE, 9),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 1),
-    ),
-)
-
-UPDATE_REPUTATION_ENTITY_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UREPO,
-    {_sSI: _cUREPRo, _smith: None},
-)
-
-UPDATE_REPUTATION_ENTITY_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _UREP,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy",
-                "code": 200,
-            }
-        )
-    },
-    UPDATE_REPUTATION_ENTITY_POLICY_INPUT,
-    UPDATE_REPUTATION_ENTITY_POLICY_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-SIMPLE_EMAIL_SERVICE_V2: StaticSchema = (
-    21,
-    n0,
-    _Sv,
-    {
-        _a: MappingProxyType(
-            {
-                "sdkId": "SESv2",
-                "arnNamespace": "ses",
-                "cloudFormationName": "SESv2",
-                "cloudTrailEventSource": "sesv2.amazonaws.com",
-                "endpointPrefix": "email",
-            }
-        ),
-        _aJ: None,
-    },
 )

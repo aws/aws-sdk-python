@@ -43,14 +43,21 @@ _SIub = "SubnetIds"
 _SGIe = "SecurityGroupIds"
 _VC = "VpcConfig"
 _KMSKA = "KMSKeyArn"
-_Fa = "Failed"
 _Sta = "State"
 _LM = "LastModified"
 _CSCA = "CodeSigningConfigArn"
 _sU = "smithy.api#Unit"
+_STt = "StartTimestamp"
+_ETn = "EndTimestamp"
 _DC = "DurableConfig"
+_RUNNING = "RUNNING"
+_PAUSED = "PAUSED"
 _Tim = "Timeout"
+_SQEE = "ServiceQuotaExceededException"
 _ECrr = "ErrorCode"
+_JI = "JobId"
+_JS = "JobStatus"
+_JT = "JobType"
 _CPC = "CapacityProviderConfig"
 _SB = "S3Bucket"
 _SK = "S3Key"
@@ -59,10 +66,8 @@ _IU = "ImageUri"
 _SKMSKA = "SourceKMSKeyArn"
 _DLC = "DeadLetterConfig"
 _Env = "Environment"
-_Va = "Variables"
 _ESp = "EphemeralStorage"
 _H = "Handler"
-_ICm = "ImageConfig"
 _MS = "MemorySize"
 _PTa = "PackageType"
 _Ru = "Runtime"
@@ -76,14 +81,8 @@ _Cod = "Code"
 _La = "Layers"
 _FSCi = "FileSystemConfigs"
 _RCu = "RuntimeConfig"
-_SSe = "SensitiveString"
-_EEn = "EnvironmentError"
-_ERn = "EnvironmentResponse"
-_ICE = "ImageConfigError"
 _ICR = "ImageConfigResponse"
 _LUS = "LastUpdateStatus"
-_Su = "Successful"
-_IPn = "InProgress"
 _LUSR = "LastUpdateStatusReason"
 _LUSRC = "LastUpdateStatusReasonCode"
 _ELE = "EniLimitExceeded"
@@ -107,7 +106,6 @@ _EFSMT = "EFSMountTimeout"
 _IRn = "InvalidRuntime"
 _IZFE = "InvalidZipFileException"
 _FE = "FunctionError"
-_SQEE = "ServiceQuotaExceededException"
 _VLE = "VcpuLimitExceeded"
 _CPSLE = "CapacityProviderScalingLimitExceeded"
 _ICns = "InsufficientCapacity"
@@ -192,6 +190,21 @@ _DFUCI = "DeleteFunctionUrlConfigInput"
 _cDFUCR = "com.amazonaws.lambda#DeleteFunctionUrlConfigRequest"
 _DFUCO = "DeleteFunctionUrlConfigOutput"
 _DFUC = "DeleteFunctionUrlConfig"
+_GDEJI = "GetDurableExecutionJobInput"
+_cGDEJR = "com.amazonaws.lambda#GetDurableExecutionJobRequest"
+_FR = "FailureReason"
+_SDEBFSF = "StopDurableExecutionsByFunctionStatusFilter"
+_SDEBFSFL = "StopDurableExecutionsByFunctionStatusFilterList"
+_SRt = "StopReason"
+_SDEBFD = "StopDurableExecutionsByFunctionDetails"
+_ESxecu = "ExecutionStatuses"
+_SBt = "StartedBefore"
+_DR = "DryRun"
+_AETSC = "ApproximateExecutionsToStopCount"
+_SEC = "StoppedExecutionCount"
+_GDEJO = "GetDurableExecutionJobOutput"
+_cGDEJRo = "com.amazonaws.lambda#GetDurableExecutionJobResponse"
+_GDEJ = "GetDurableExecutionJob"
 _GFI = "GetFunctionInput"
 _cGFR = "com.amazonaws.lambda#GetFunctionRequest"
 _FCLE = "FunctionCodeLocationError"
@@ -250,56 +263,6 @@ _GFSC = "GetFunctionScalingConfig"
 _URO = "UpdateRuntimeOn"
 _FUu = "FunctionUpdate"
 _FLu = "FunctionList"
-_LAa = "LayerArn"
-
-SENSITIVE_STRING: StaticSchema = (3, n0, _SSe, 4)
-
-ENVIRONMENT_ERROR: StaticSchema = (
-    18,
-    n0,
-    _EEn,
-    0,
-    (_ECrr, _Me),
-    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
-)
-
-ENVIRONMENT_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _ERn,
-    0,
-    (_Va, _E),
-    ((lambda: schemas.ENVIRONMENT_VARIABLES, 0), (ENVIRONMENT_ERROR, 0)),
-)
-
-IMAGE_CONFIG_ERROR: StaticSchema = (
-    18,
-    n0,
-    _ICE,
-    0,
-    (_ECrr, _Me),
-    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
-)
-
-IMAGE_CONFIG_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _ICR,
-    0,
-    (_ICm, _E),
-    ((lambda: schemas.IMAGE_CONFIG, 0), (IMAGE_CONFIG_ERROR, 0)),
-)
-
-LAST_UPDATE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _LUS,
-    0,
-    (_Su, _Fa, _IPn),
-    ((-1, {_sV: _Su}), (-1, {_sV: _Fa}), (-1, {_sV: _IPn})),
-)
-
-LAST_UPDATE_STATUS_REASON: StaticSchema = (3, n0, _LUSR, 0)
 
 LAST_UPDATE_STATUS_REASON_CODE: StaticSchema = (
     14,
@@ -408,7 +371,7 @@ RUNTIME_VERSION_ERROR: StaticSchema = (
     _RVE,
     0,
     (_ECrr, _Me),
-    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.SENSITIVE_STRING, 0)),
 )
 
 RUNTIME_VERSION_ARN: StaticSchema = (3, n0, _RVA, 0)
@@ -439,8 +402,6 @@ SNAP_START_RESPONSE: StaticSchema = (
     (_AO, _OSp),
     ((lambda: schemas.SNAP_START_APPLY_ON, 0), (SNAP_START_OPTIMIZATION_STATUS, 0)),
 )
-
-STATE_REASON: StaticSchema = (3, n0, _SR, 0)
 
 STATE_REASON_CODE: StaticSchema = (
     14,
@@ -791,6 +752,97 @@ DELETE_FUNCTION_URL_CONFIG: StaticOperationSchema = (
     ),
 )
 
+GET_DURABLE_EXECUTION_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GDEJI,
+    {_sSI: _cGDEJR, _smi: None},
+    (_FN, _JI),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_ID, {_sQ: _JI, _s: None}),
+    ),
+)
+
+GET_DURABLE_EXECUTION_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GDEJO,
+    {_sSI: _cGDEJRo, _smit: None},
+    (_JI, _JS, _JT, _STt, _ETn, _FR, _SDEBFD),
+    (
+        (lambda: schemas.DURABLE_EXECUTION_JOB_ID, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_STATUS, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_TYPE, 1),
+        (lambda: schemas.JOB_TIMESTAMP, 1),
+        (lambda: schemas.JOB_TIMESTAMP, 0),
+        (lambda: FAILURE_REASON, 0),
+        (lambda: STOP_DURABLE_EXECUTIONS_BY_FUNCTION_DETAILS, 0),
+    ),
+)
+
+GET_DURABLE_EXECUTION_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _GDEJ,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job",
+                "code": 200,
+            }
+        )
+    },
+    GET_DURABLE_EXECUTION_JOB_INPUT,
+    GET_DURABLE_EXECUTION_JOB_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+FAILURE_REASON: StaticSchema = (3, n0, _FR, 0)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER: StaticSchema = (
+    14,
+    n0,
+    _SDEBFSF,
+    0,
+    (_RUNNING, _PAUSED),
+    ((-1, {_sV: _RUNNING}), (-1, {_sV: _PAUSED})),
+)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER_LIST: StaticSchema = (
+    16,
+    n0,
+    _SDEBFSFL,
+    0,
+    (_me,),
+    ((STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER, 0),),
+)
+
+STOP_REASON: StaticSchema = (3, n0, _SRt, 0)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _SDEBFD,
+    0,
+    (_Q, _ESxecu, _SBt, _DR, _AETSC, _SEC, _SRt),
+    (
+        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, 0),
+        (STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER_LIST, 0),
+        (lambda: schemas.EXECUTION_TIMESTAMP, 0),
+        (lambda: schemas.BOOLEAN, {_sm: False}),
+        (lambda: schemas.LONG, {_sm: 0}),
+        (lambda: schemas.LONG, {_sm: 0}),
+        (STOP_REASON, 0),
+    ),
+)
+
 GET_FUNCTION_INPUT: StaticSchema = (
     18,
     n0,
@@ -987,7 +1039,7 @@ FUNCTION_CODE_LOCATION_ERROR: StaticSchema = (
     _FCLE,
     0,
     (_ECrr, _Me),
-    ((lambda: schemas.STRING, 0), (SENSITIVE_STRING, 0)),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.SENSITIVE_STRING, 0)),
 )
 
 SENSITIVE_STRING_ON_SERVER_ONLY: StaticSchema = (3, n0, _SSOSO, 0)
@@ -1095,23 +1147,23 @@ FUNCTION_CONFIGURATION: StaticSchema = (
         (lambda: schemas.VERSION, 0),
         (VPC_CONFIG_RESPONSE, 0),
         (lambda: schemas.DEAD_LETTER_CONFIG, 0),
-        (ENVIRONMENT_RESPONSE, 0),
+        (lambda: schemas.ENVIRONMENT_RESPONSE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (TRACING_CONFIG_RESPONSE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
         (lambda: schemas.STRING, 0),
         (LAYERS_REFERENCE_LIST, 0),
         (lambda: schemas.STATE, 0),
-        (STATE_REASON, 0),
+        (lambda: schemas.STATE_REASON, 0),
         (STATE_REASON_CODE, 0),
-        (LAST_UPDATE_STATUS, 0),
-        (LAST_UPDATE_STATUS_REASON, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
         (LAST_UPDATE_STATUS_REASON_CODE, 0),
         (lambda: schemas.FILE_SYSTEM_CONFIG_LIST, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.PACKAGE_TYPE, 0),
-        (IMAGE_CONFIG_RESPONSE, 0),
+        (lambda: schemas.IMAGE_CONFIG_RESPONSE, 0),
         (lambda: schemas.ARCHITECTURES_LIST, 0),
         (lambda: schemas.EPHEMERAL_STORAGE, 0),
         (SNAP_START_RESPONSE, 0),
@@ -1298,23 +1350,23 @@ GET_FUNCTION_CONFIGURATION_OUTPUT: StaticSchema = (
         (lambda: schemas.VERSION, 0),
         (VPC_CONFIG_RESPONSE, 0),
         (lambda: schemas.DEAD_LETTER_CONFIG, 0),
-        (ENVIRONMENT_RESPONSE, 0),
+        (lambda: schemas.ENVIRONMENT_RESPONSE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (TRACING_CONFIG_RESPONSE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
         (lambda: schemas.STRING, 0),
         (LAYERS_REFERENCE_LIST, 0),
         (lambda: schemas.STATE, 0),
-        (STATE_REASON, 0),
+        (lambda: schemas.STATE_REASON, 0),
         (STATE_REASON_CODE, 0),
-        (LAST_UPDATE_STATUS, 0),
-        (LAST_UPDATE_STATUS_REASON, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
         (LAST_UPDATE_STATUS_REASON_CODE, 0),
         (lambda: schemas.FILE_SYSTEM_CONFIG_LIST, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.PACKAGE_TYPE, 0),
-        (IMAGE_CONFIG_RESPONSE, 0),
+        (lambda: schemas.IMAGE_CONFIG_RESPONSE, 0),
         (lambda: schemas.ARCHITECTURES_LIST, 0),
         (lambda: schemas.EPHEMERAL_STORAGE, 0),
         (SNAP_START_RESPONSE, 0),
@@ -1653,5 +1705,3 @@ UPDATE_RUNTIME_ON: StaticSchema = (
 )
 
 FUNCTION_LIST: StaticSchema = (16, n0, _FLu, 0, (_me,), ((FUNCTION_CONFIGURATION, 0),))
-
-LAYER_ARN: StaticSchema = (3, n0, _LAa, 0)

@@ -75,6 +75,7 @@ _rIe = "revisionId"
 _dA = "destinationArn"
 _dis = "distribution"
 _eSF = "emitSystemFields"
+_oD = "otlpDestination"
 _lSNo = "logStreamNames"
 _sTt = "startTime"
 _eTn = "endTime"
@@ -386,17 +387,18 @@ PUT_SUBSCRIPTION_FILTER_INPUT: StaticSchema = (
     n0,
     _PSFI,
     {_sSI: _cPSFR, _smit: None},
-    (_lGN, _fN, _fP, _dA, _rA, _dis, _aOTL, _fSC, _eSF),
+    (_lGN, _fN, _fP, _dA, _rA, _dis, _aOTL, _fSC, _eSF, _oD),
     (
         (lambda: schemas.LOG_GROUP_NAME, 1),
         (lambda: schemas.FILTER_NAME, 1),
         (lambda: schemas.FILTER_PATTERN, 1),
-        (lambda: schemas.DESTINATION_ARN, 1),
+        (lambda: schemas.DESTINATION_ARN, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (lambda: schemas.DISTRIBUTION, 0),
         (lambda: schemas.APPLY_ON_TRANSFORMED_LOGS, {_sm: False}),
         (lambda: schemas.FIELD_SELECTION_CRITERIA, 0),
         (lambda: schemas.EMIT_SYSTEM_FIELDS, 0),
+        (lambda: schemas.OTLP_DESTINATION_CONFIGURATION, 0),
     ),
 )
 
@@ -415,12 +417,14 @@ PUT_SUBSCRIPTION_FILTER: StaticOperationSchema = (
     PUT_SUBSCRIPTION_FILTER_INPUT,
     PUT_SUBSCRIPTION_FILTER_OUTPUT,
     (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.OPERATION_ABORTED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
     ),
 )
 

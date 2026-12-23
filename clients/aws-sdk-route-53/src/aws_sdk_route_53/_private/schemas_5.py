@@ -76,6 +76,8 @@ _NM = "NextMarker"
 _host = "hostedzoneid"
 _r = "recordname"
 _re = "recordtype"
+_RRSCe = "ResourceRecordSetChange"
+_RRSCes = "ResourceRecordSetChanges"
 _LRRSPI = "ListResourceRecordSetProtectionsInput"
 _cLRRSPR = "com.amazonaws.route53#ListResourceRecordSetProtectionsRequest"
 _SRN = "StartRecordName"
@@ -226,6 +228,15 @@ _AWSDV = "AWSDnsV20130401"
 _a = "aws.api#service"
 _aX = "aws.protocols#restXml"
 _sNm = "smithy.api#xmlNamespace"
+
+RESOURCE_RECORD_SET_CHANGES: StaticSchema = (
+    16,
+    n0,
+    _RRSCes,
+    0,
+    (_me,),
+    ((lambda: schemas.RESOURCE_RECORD_SET_CHANGE, {_sN: _RRSCe}),),
+)
 
 LIST_RESOURCE_RECORD_SET_PROTECTIONS_INPUT: StaticSchema = (
     18,

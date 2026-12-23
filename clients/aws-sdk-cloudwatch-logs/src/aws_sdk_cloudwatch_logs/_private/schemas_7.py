@@ -82,6 +82,7 @@ _iSn = "integrationStatus"
 _sTc = "scheduleType"
 _lTT = "lastTriggeredTime"
 _lES = "lastExecutionStatus"
+_LSQMR = "ListScheduledQueriesMaxResults"
 _LSQI = "ListScheduledQueriesInput"
 _cLSQR = "com.amazonaws.cloudwatchlogs#ListScheduledQueriesRequest"
 _SQSc = "ScheduledQuerySummary"
@@ -204,7 +205,7 @@ _cPIRo = "com.amazonaws.cloudwatchlogs#PutIntegrationResponse"
 _PIu = "PutIntegration"
 _PLEI = "PutLogEventsInput"
 _cPLER = "com.amazonaws.cloudwatchlogs#PutLogEventsRequest"
-_lE = "logEvents"
+_lEo = "logEvents"
 _sTe = "sequenceToken"
 _ent = "entity"
 _REI = "RejectedEntityInfo"
@@ -229,6 +230,8 @@ _cPMFR = "com.amazonaws.cloudwatchlogs#PutMetricFilterRequest"
 _PMFO = "PutMetricFilterOutput"
 _PMF = "PutMetricFilter"
 
+LIST_SCHEDULED_QUERIES_MAX_RESULTS: StaticSchema = (7, n0, _LSQMR, 0)
+
 LIST_SCHEDULED_QUERIES_INPUT: StaticSchema = (
     18,
     n0,
@@ -236,7 +239,7 @@ LIST_SCHEDULED_QUERIES_INPUT: StaticSchema = (
     {_sSI: _cLSQR, _smit: None},
     (_mR, _nT, _st, _sTc),
     (
-        (lambda: schemas.LIST_SCHEDULED_QUERIES_MAX_RESULTS, 0),
+        (LIST_SCHEDULED_QUERIES_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.SCHEDULED_QUERY_STATE, 0),
         (lambda: schemas.SCHEDULE_TYPE, 0),
@@ -614,10 +617,12 @@ PUT_ACCOUNT_POLICY: StaticOperationSchema = (
     PUT_ACCOUNT_POLICY_INPUT,
     PUT_ACCOUNT_POLICY_OUTPUT,
     (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.OPERATION_ABORTED_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
     ),
 )
 
@@ -988,7 +993,7 @@ PUT_LOG_EVENTS_INPUT: StaticSchema = (
     n0,
     _PLEI,
     {_sSI: _cPLER, _smit: None},
-    (_lGN, _lSN, _lE, _sTe, _ent),
+    (_lGN, _lSN, _lEo, _sTe, _ent),
     (
         (lambda: schemas.LOG_GROUP_NAME, 1),
         (lambda: schemas.LOG_STREAM_NAME, 1),

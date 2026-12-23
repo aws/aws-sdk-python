@@ -10,6 +10,8 @@ from . import schemas
 n0 = "com.amazonaws.sesv2"
 _m = "member"
 _sV = "smithy.api#enumValue"
+_PENDING = "PENDING"
+_FAILED = "FAILED"
 _S = "Status"
 _GLOBAL = "GLOBAL"
 _REGIONAL = "REGIONAL"
@@ -24,31 +26,28 @@ _smi = "smithy.api#input"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _ADt = "AttributesData"
+_k = "key"
+_v = "value"
 _SEND = "SEND"
 _COMPLAINT = "COMPLAINT"
 _OPEN = "OPEN"
 _CLICK = "CLICK"
 _DELIVERY = "DELIVERY"
-_Me = "Message"
 _smithya = "smithy.api#default"
-_De = "Description"
-_Con = "Content"
-_Da = "Data"
-_B = "Body"
+_V = "Values"
 _Va = "Value"
-_Su = "Subject"
-_Tem = "Template"
-_TNe = "TemplateName"
-_TC = "TemplateContent"
-_He = "Headers"
-_At = "Attachments"
+_SUCCESS = "SUCCESS"
 _CWD = "CloudWatchDestination"
+_CLN = "ContactListName"
+_TNo = "TopicName"
+_CSLMO = "ConfigurationSetListManagementOptions"
 _CSN = "ConfigurationSetName"
 _CSNL = "ConfigurationSetNameList"
+_DCSS = "DefaultContactSubscriptionStatus"
+_INHERIT = "INHERIT"
+_OO = "OPT_OUT"
 _SS = "SubscriptionStatus"
 _OI = "OPT_IN"
-_OO = "OPT_OUT"
-_TNo = "TopicName"
 _TP = "TopicPreference"
 _TPL = "TopicPreferenceList"
 _UA = "UnsubscribeAll"
@@ -56,14 +55,83 @@ _Cont = "Contact"
 _TPo = "TopicPreferences"
 _TDP = "TopicDefaultPreferences"
 _LUT = "LastUpdatedTimestamp"
-_CLN = "ContactListName"
+_CET = "ContactExpiryTime"
+_DSS = "DefaultSubscriptionStatus"
+_CAN = "ContactAttributeName"
+_CABO = "ContactAttributeBooleanOperator"
+_IT = "IS_TRUE"
+_IF_ = "IS_FALSE"
+_CABE = "ContactAttributeBooleanExpression"
+_AN = "AttributeName"
+_O = "Operator"
+_CADO = "ContactAttributeDateOperator"
+_BEFORE = "BEFORE"
+_AFTER = "AFTER"
+_CADV = "ContactAttributeDateValue"
+_CADE = "ContactAttributeDateExpression"
+_CAEO = "ContactAttributeExistenceOperator"
+_EXISTS = "EXISTS"
+_NE = "NOT_EXISTS"
+_CAEE = "ContactAttributeExistenceExpression"
+_CANO = "ContactAttributeNumberOperator"
+_EQUALS = "EQUALS"
+_NE_ = "NOT_EQUALS"
+_GT = "GREATER_THAN"
+_GTOE = "GREATER_THAN_OR_EQUAL"
+_LT__ = "LESS_THAN"
+_LTOE = "LESS_THAN_OR_EQUAL"
+_CANV = "ContactAttributeNumberValue"
+_CANVo = "ContactAttributeNumberValues"
+_CANE = "ContactAttributeNumberExpression"
+_CASO = "ContactAttributeStringOperator"
+_CONTAINS = "CONTAINS"
+_NC = "NOT_CONTAINS"
+_CASV = "ContactAttributeStringValue"
+_CASVo = "ContactAttributeStringValues"
+_CASE = "ContactAttributeStringExpression"
+_CAE = "ContactAttributeExpression"
+_SE = "StringExpression"
+_NEu = "NumberExpression"
+_BEo = "BooleanExpression"
+_DE = "DateExpression"
+_EE = "ExistenceExpression"
+_CAEo = "ContactAttributeExpressions"
+_CALO = "ContactAttributeLogicalOperator"
+_AND = "AND"
+_OR = "OR"
+_CAFG = "ContactAttributeFilterGroup"
+_LO = "LogicalOperator"
+_Ex = "Expressions"
+_CAFGo = "ContactAttributeFilterGroups"
+_CAF = "ContactAttributeFilter"
+_FG = "FilterGroups"
+_CAT = "ContactAttributeType"
+_STRING = "STRING"
+_NUMBER = "NUMBER"
+_BOOLEAN = "BOOLEAN"
+_DATE = "DATE"
+_CAS = "ContactAttributesSchema"
+_CASS = "ContactAttributesSchemaStatus"
+_ACTIVE = "ACTIVE"
+_CASD = "ContactAttributesSchemaDetail"
+_Ty = "Type"
+_CASDM = "ContactAttributesSchemaDetailsMap"
+_CATG = "ContactAttributesToGet"
 _CLo = "ContactList"
 _CLIA = "ContactListImportAction"
 _DELETE = "DELETE"
 _PUT = "PUT"
+_EAVCVT = "EmailAddressValidationConfidenceVerdictThreshold"
+_MEDIUM = "MEDIUM"
+_HIGH = "HIGH"
+_MANAGED = "MANAGED"
+_EAV = "EmailAddressValidation"
+_CVT = "ConfidenceVerdictThreshold"
 _CLD = "ContactListDestination"
+_NCLO = "NoContactListOptions"
+_CLO = "ContactListOptions"
+_LMO = "ListManagementOptions"
 _MDS = "MaxDeliverySeconds"
-_PN = "PoolName"
 _SPDM = "SharedPoolDeliveryMode"
 _ACCOUNT = "ACCOUNT"
 _TPl = "TlsPolicy"
@@ -71,7 +139,7 @@ _REQUIRE = "REQUIRE"
 _OPTIONAL = "OPTIONAL"
 _DOe = "DeliveryOptions"
 _SPN = "SendingPoolName"
-_DSS = "DefaultSigningScheme"
+_DSSe = "DefaultSigningScheme"
 _SF = "SignatureFormat"
 _DETACHED = "DETACHED"
 _SSS = "SmimeSigningScheme"
@@ -84,18 +152,14 @@ _En = "Enabled"
 _RO = "ReputationOptions"
 _RME = "ReputationMetricsEnabled"
 _SO = "SendingOptions"
-_SE = "SendingEnabled"
+_SEe = "SendingEnabled"
 _SLR = "SuppressionListReason"
 _BOUNCE = "BOUNCE"
 _SLRu = "SuppressionListReasons"
 _SLS = "SuppressionListScope"
 _TENANT = "TENANT"
 _SCVT = "SuppressionConfidenceVerdictThreshold"
-_MEDIUM = "MEDIUM"
-_HIGH = "HIGH"
-_MANAGED = "MANAGED"
 _SCT = "SuppressionConfidenceThreshold"
-_CVT = "ConfidenceVerdictThreshold"
 _SCTu = "SuppressionConditionThreshold"
 _CTEo = "ConditionThresholdEnabled"
 _OCT = "OverallConfidenceThreshold"
@@ -161,54 +225,25 @@ _cCCR = "com.amazonaws.sesv2#CreateContactRequest"
 _CCO = "CreateContactOutput"
 _cCCRo = "com.amazonaws.sesv2#CreateContactResponse"
 _CC = "CreateContact"
-_DNi = "DisplayName"
-_To = "Topic"
-_DSSe = "DefaultSubscriptionStatus"
-_Top = "Topics"
-_CCLI = "CreateContactListInput"
-_cCCLR = "com.amazonaws.sesv2#CreateContactListRequest"
-_CCLO = "CreateContactListOutput"
-_cCCLRo = "com.amazonaws.sesv2#CreateContactListResponse"
-_CCL = "CreateContactList"
-_FRURL = "FailureRedirectionURL"
-_SRURL = "SuccessRedirectionURL"
-_CCVETI = "CreateCustomVerificationEmailTemplateInput"
-_cCCVETR = "com.amazonaws.sesv2#CreateCustomVerificationEmailTemplateRequest"
-_FEA = "FromEmailAddress"
-_TS = "TemplateSubject"
-_CCVETO = "CreateCustomVerificationEmailTemplateOutput"
-_cCCVETRo = "com.amazonaws.sesv2#CreateCustomVerificationEmailTemplateResponse"
-_CCVET = "CreateCustomVerificationEmailTemplate"
-_SM = "ScalingMode"
-_STANDARD = "STANDARD"
-_CDIPI = "CreateDedicatedIpPoolInput"
-_cCDIPR = "com.amazonaws.sesv2#CreateDedicatedIpPoolRequest"
-_CDIPO = "CreateDedicatedIpPoolOutput"
-_cCDIPRo = "com.amazonaws.sesv2#CreateDedicatedIpPoolResponse"
-_CDIP = "CreateDedicatedIpPool"
-_RMD = "RawMessageData"
-_RMa = "RawMessage"
-_EC = "EmailContent"
-_Si = "Simple"
-_Ra = "Raw"
-_RNe = "ReportName"
-_CDTRI = "CreateDeliverabilityTestReportInput"
-_cCDTRR = "com.amazonaws.sesv2#CreateDeliverabilityTestReportRequest"
-_DTS = "DeliverabilityTestStatus"
-_IP_ = "IN_PROGRESS"
-_COMPLETED = "COMPLETED"
-_RI = "ReportId"
-_CDTRO = "CreateDeliverabilityTestReportOutput"
-_cCDTRRo = "com.amazonaws.sesv2#CreateDeliverabilityTestReportResponse"
-_MFDNVE = "MailFromDomainNotVerifiedException"
-_MRe = "MessageRejected"
-_SPE = "SendingPausedException"
-_CDTR = "CreateDeliverabilityTestReport"
-_IT = "IdentityType"
+_TF_ = "TEMPORARY_FAILURE"
+_NS = "NOT_STARTED"
+_ITd = "IdentityType"
 _EA_ = "EMAIL_ADDRESS"
 _DOMAIN = "DOMAIN"
 _MD_ = "MANAGED_DOMAIN"
 _SVA = "SuppressionValidationAttributes"
+_VSe = "VerificationStatus"
+
+CONFIGURATION_SET_LIST_MANAGEMENT_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _CSLMO,
+    0,
+    (_CLN, _TNo),
+    ((lambda: schemas.CONTACT_LIST_NAME, 1), (lambda: schemas.TOPIC_NAME, 0)),
+)
+
+CONFIGURATION_SET_NAME: StaticSchema = (3, n0, _CSN, 0)
 
 CONFIGURATION_SET_NAME_LIST: StaticSchema = (
     16,
@@ -216,7 +251,16 @@ CONFIGURATION_SET_NAME_LIST: StaticSchema = (
     _CSNL,
     0,
     (_m,),
-    ((lambda: schemas.CONFIGURATION_SET_NAME, 0),),
+    ((CONFIGURATION_SET_NAME, 0),),
+)
+
+DEFAULT_CONTACT_SUBSCRIPTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DCSS,
+    0,
+    (_INHERIT, _OO),
+    ((-1, {_sV: _INHERIT}), (-1, {_sV: _OO})),
 )
 
 SUBSCRIPTION_STATUS: StaticSchema = (
@@ -228,15 +272,13 @@ SUBSCRIPTION_STATUS: StaticSchema = (
     ((-1, {_sV: _OI}), (-1, {_sV: _OO})),
 )
 
-TOPIC_NAME: StaticSchema = (3, n0, _TNo, 0)
-
 TOPIC_PREFERENCE: StaticSchema = (
     18,
     n0,
     _TP,
     0,
     (_TNo, _SS),
-    ((TOPIC_NAME, 1), (SUBSCRIPTION_STATUS, 1)),
+    ((lambda: schemas.TOPIC_NAME, 1), (SUBSCRIPTION_STATUS, 1)),
 )
 
 TOPIC_PREFERENCE_LIST: StaticSchema = (16, n0, _TPL, 0, (_m,), ((TOPIC_PREFERENCE, 0),))
@@ -248,17 +290,273 @@ CONTACT: StaticSchema = (
     n0,
     _Cont,
     0,
-    (_EA, _TPo, _TDP, _UA, _LUT),
+    (_EA, _TPo, _TDP, _UA, _ADt, _LUT, _CET, _DSS),
     (
         (lambda: schemas.EMAIL_ADDRESS, 0),
         (TOPIC_PREFERENCE_LIST, 0),
         (TOPIC_PREFERENCE_LIST, 0),
         (UNSUBSCRIBE_ALL, {_smithya: False}),
+        (lambda: schemas.ATTRIBUTES_DATA, 0),
         (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (DEFAULT_CONTACT_SUBSCRIPTION_STATUS, 0),
     ),
 )
 
-CONTACT_LIST_NAME: StaticSchema = (3, n0, _CLN, 0)
+CONTACT_ATTRIBUTE_NAME: StaticSchema = (3, n0, _CAN, 0)
+
+CONTACT_ATTRIBUTE_BOOLEAN_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CABO,
+    0,
+    (_IT, _IF_),
+    ((-1, {_sV: _IT}), (-1, {_sV: _IF_})),
+)
+
+CONTACT_ATTRIBUTE_BOOLEAN_EXPRESSION: StaticSchema = (
+    18,
+    n0,
+    _CABE,
+    0,
+    (_AN, _O),
+    ((CONTACT_ATTRIBUTE_NAME, 1), (CONTACT_ATTRIBUTE_BOOLEAN_OPERATOR, 1)),
+)
+
+CONTACT_ATTRIBUTE_DATE_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CADO,
+    0,
+    (_BEFORE, _AFTER),
+    ((-1, {_sV: _BEFORE}), (-1, {_sV: _AFTER})),
+)
+
+CONTACT_ATTRIBUTE_DATE_VALUE: StaticSchema = (4, n0, _CADV, 4)
+
+CONTACT_ATTRIBUTE_DATE_EXPRESSION: StaticSchema = (
+    18,
+    n0,
+    _CADE,
+    0,
+    (_AN, _O, _Va),
+    (
+        (CONTACT_ATTRIBUTE_NAME, 1),
+        (CONTACT_ATTRIBUTE_DATE_OPERATOR, 1),
+        (CONTACT_ATTRIBUTE_DATE_VALUE, 1),
+    ),
+)
+
+CONTACT_ATTRIBUTE_EXISTENCE_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CAEO,
+    0,
+    (_EXISTS, _NE),
+    ((-1, {_sV: _EXISTS}), (-1, {_sV: _NE})),
+)
+
+CONTACT_ATTRIBUTE_EXISTENCE_EXPRESSION: StaticSchema = (
+    18,
+    n0,
+    _CAEE,
+    0,
+    (_AN, _O),
+    ((CONTACT_ATTRIBUTE_NAME, 1), (CONTACT_ATTRIBUTE_EXISTENCE_OPERATOR, 1)),
+)
+
+CONTACT_ATTRIBUTE_NUMBER_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CANO,
+    0,
+    (_EQUALS, _NE_, _GT, _GTOE, _LT__, _LTOE),
+    (
+        (-1, {_sV: _EQUALS}),
+        (-1, {_sV: _NE_}),
+        (-1, {_sV: _GT}),
+        (-1, {_sV: _GTOE}),
+        (-1, {_sV: _LT__}),
+        (-1, {_sV: _LTOE}),
+    ),
+)
+
+CONTACT_ATTRIBUTE_NUMBER_VALUE: StaticSchema = (10, n0, _CANV, 4)
+
+CONTACT_ATTRIBUTE_NUMBER_VALUES: StaticSchema = (
+    16,
+    n0,
+    _CANVo,
+    0,
+    (_m,),
+    ((CONTACT_ATTRIBUTE_NUMBER_VALUE, 0),),
+)
+
+CONTACT_ATTRIBUTE_NUMBER_EXPRESSION: StaticSchema = (
+    18,
+    n0,
+    _CANE,
+    0,
+    (_AN, _O, _V, _Va),
+    (
+        (CONTACT_ATTRIBUTE_NAME, 1),
+        (CONTACT_ATTRIBUTE_NUMBER_OPERATOR, 1),
+        (CONTACT_ATTRIBUTE_NUMBER_VALUES, 0),
+        (CONTACT_ATTRIBUTE_NUMBER_VALUE, 0),
+    ),
+)
+
+CONTACT_ATTRIBUTE_STRING_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CASO,
+    0,
+    (_EQUALS, _NE_, _CONTAINS, _NC),
+    ((-1, {_sV: _EQUALS}), (-1, {_sV: _NE_}), (-1, {_sV: _CONTAINS}), (-1, {_sV: _NC})),
+)
+
+CONTACT_ATTRIBUTE_STRING_VALUE: StaticSchema = (3, n0, _CASV, 4)
+
+CONTACT_ATTRIBUTE_STRING_VALUES: StaticSchema = (
+    16,
+    n0,
+    _CASVo,
+    0,
+    (_m,),
+    ((CONTACT_ATTRIBUTE_STRING_VALUE, 0),),
+)
+
+CONTACT_ATTRIBUTE_STRING_EXPRESSION: StaticSchema = (
+    18,
+    n0,
+    _CASE,
+    0,
+    (_AN, _O, _V),
+    (
+        (CONTACT_ATTRIBUTE_NAME, 1),
+        (CONTACT_ATTRIBUTE_STRING_OPERATOR, 1),
+        (CONTACT_ATTRIBUTE_STRING_VALUES, 1),
+    ),
+)
+
+CONTACT_ATTRIBUTE_EXPRESSION: StaticSchema = (
+    19,
+    n0,
+    _CAE,
+    0,
+    (_SE, _NEu, _BEo, _DE, _EE),
+    (
+        (CONTACT_ATTRIBUTE_STRING_EXPRESSION, 0),
+        (CONTACT_ATTRIBUTE_NUMBER_EXPRESSION, 0),
+        (CONTACT_ATTRIBUTE_BOOLEAN_EXPRESSION, 0),
+        (CONTACT_ATTRIBUTE_DATE_EXPRESSION, 0),
+        (CONTACT_ATTRIBUTE_EXISTENCE_EXPRESSION, 0),
+    ),
+)
+
+CONTACT_ATTRIBUTE_EXPRESSIONS: StaticSchema = (
+    16,
+    n0,
+    _CAEo,
+    0,
+    (_m,),
+    ((CONTACT_ATTRIBUTE_EXPRESSION, 0),),
+)
+
+CONTACT_ATTRIBUTE_LOGICAL_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _CALO,
+    0,
+    (_AND, _OR),
+    ((-1, {_sV: _AND}), (-1, {_sV: _OR})),
+)
+
+CONTACT_ATTRIBUTE_FILTER_GROUP: StaticSchema = (
+    18,
+    n0,
+    _CAFG,
+    0,
+    (_LO, _Ex),
+    ((CONTACT_ATTRIBUTE_LOGICAL_OPERATOR, 1), (CONTACT_ATTRIBUTE_EXPRESSIONS, 1)),
+)
+
+CONTACT_ATTRIBUTE_FILTER_GROUPS: StaticSchema = (
+    16,
+    n0,
+    _CAFGo,
+    0,
+    (_m,),
+    ((CONTACT_ATTRIBUTE_FILTER_GROUP, 0),),
+)
+
+CONTACT_ATTRIBUTE_FILTER: StaticSchema = (
+    18,
+    n0,
+    _CAF,
+    0,
+    (_LO, _FG),
+    ((CONTACT_ATTRIBUTE_LOGICAL_OPERATOR, 1), (CONTACT_ATTRIBUTE_FILTER_GROUPS, 1)),
+)
+
+CONTACT_ATTRIBUTE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CAT,
+    0,
+    (_STRING, _NUMBER, _BOOLEAN, _DATE),
+    (
+        (-1, {_sV: _STRING}),
+        (-1, {_sV: _NUMBER}),
+        (-1, {_sV: _BOOLEAN}),
+        (-1, {_sV: _DATE}),
+    ),
+)
+
+CONTACT_ATTRIBUTES_SCHEMA: StaticSchema = (
+    17,
+    n0,
+    _CAS,
+    0,
+    (_k, _v),
+    ((CONTACT_ATTRIBUTE_NAME, 0), (CONTACT_ATTRIBUTE_TYPE, 0)),
+)
+
+CONTACT_ATTRIBUTES_SCHEMA_STATUS: StaticSchema = (
+    14,
+    n0,
+    _CASS,
+    0,
+    (_PENDING, _ACTIVE),
+    ((-1, {_sV: _PENDING}), (-1, {_sV: _ACTIVE})),
+)
+
+CONTACT_ATTRIBUTES_SCHEMA_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _CASD,
+    0,
+    (_Ty, _S),
+    ((CONTACT_ATTRIBUTE_TYPE, 1), (CONTACT_ATTRIBUTES_SCHEMA_STATUS, 1)),
+)
+
+CONTACT_ATTRIBUTES_SCHEMA_DETAILS_MAP: StaticSchema = (
+    17,
+    n0,
+    _CASDM,
+    0,
+    (_k, _v),
+    ((CONTACT_ATTRIBUTE_NAME, 0), (CONTACT_ATTRIBUTES_SCHEMA_DETAIL, 0)),
+)
+
+CONTACT_ATTRIBUTES_TO_GET: StaticSchema = (
+    16,
+    n0,
+    _CATG,
+    0,
+    (_m,),
+    ((CONTACT_ATTRIBUTE_NAME, 0),),
+)
 
 CONTACT_LIST: StaticSchema = (
     18,
@@ -266,7 +564,7 @@ CONTACT_LIST: StaticSchema = (
     _CLo,
     0,
     (_CLN, _LUT),
-    ((CONTACT_LIST_NAME, 0), (lambda: schemas.TIMESTAMP, 0)),
+    ((lambda: schemas.CONTACT_LIST_NAME, 0), (lambda: schemas.TIMESTAMP, 0)),
 )
 
 CONTACT_LIST_IMPORT_ACTION: StaticSchema = (
@@ -278,13 +576,49 @@ CONTACT_LIST_IMPORT_ACTION: StaticSchema = (
     ((-1, {_sV: _DELETE}), (-1, {_sV: _PUT})),
 )
 
+EMAIL_ADDRESS_VALIDATION_CONFIDENCE_VERDICT_THRESHOLD: StaticSchema = (
+    14,
+    n0,
+    _EAVCVT,
+    0,
+    (_MEDIUM, _HIGH, _MANAGED),
+    ((-1, {_sV: _MEDIUM}), (-1, {_sV: _HIGH}), (-1, {_sV: _MANAGED})),
+)
+
+EMAIL_ADDRESS_VALIDATION: StaticSchema = (
+    18,
+    n0,
+    _EAV,
+    0,
+    (_S, _CVT),
+    (
+        (lambda: schemas.FEATURE_STATUS, 1),
+        (EMAIL_ADDRESS_VALIDATION_CONFIDENCE_VERDICT_THRESHOLD, 0),
+    ),
+)
+
 CONTACT_LIST_DESTINATION: StaticSchema = (
     18,
     n0,
     _CLD,
     0,
-    (_CLN, _CLIA),
-    ((CONTACT_LIST_NAME, 1), (CONTACT_LIST_IMPORT_ACTION, 1)),
+    (_CLN, _CLIA, _EAV),
+    (
+        (lambda: schemas.CONTACT_LIST_NAME, 1),
+        (CONTACT_LIST_IMPORT_ACTION, 1),
+        (EMAIL_ADDRESS_VALIDATION, 0),
+    ),
+)
+
+NO_CONTACT_LIST_OPTIONS: StaticSchema = (18, n0, _NCLO, 0)
+
+CONTACT_LIST_OPTIONS: StaticSchema = (
+    19,
+    n0,
+    _CLO,
+    0,
+    (_NCLO, _LMO),
+    ((NO_CONTACT_LIST_OPTIONS, 0), (CONFIGURATION_SET_LIST_MANAGEMENT_OPTIONS, 0)),
 )
 
 MAX_DELIVERY_SECONDS: StaticSchema = (8, n0, _MDS, 0)
@@ -321,7 +655,7 @@ DELIVERY_OPTIONS: StaticSchema = (
     ),
 )
 
-DEFAULT_SIGNING_SCHEME: StaticSchema = (18, n0, _DSS, 0)
+DEFAULT_SIGNING_SCHEME: StaticSchema = (18, n0, _DSSe, 0)
 
 SIGNATURE_FORMAT: StaticSchema = (
     14,
@@ -370,7 +704,7 @@ SENDING_OPTIONS: StaticSchema = (
     n0,
     _SO,
     0,
-    (_SE,),
+    (_SEe,),
     ((ENABLED, {_smithya: False}),),
 )
 
@@ -534,9 +868,9 @@ CREATE_CONFIGURATION_SET_INPUT: StaticSchema = (
     n0,
     _CCSI,
     {_sSI: _cCCSR, _smi: None},
-    (_CSN, _TO, _DOe, _RO, _SO, _Tag, _SOu, _VOd, _AO, _MSO),
+    (_CSN, _TO, _DOe, _RO, _SO, _Tag, _SOu, _VOd, _AO, _MSO, _CLO),
     (
-        (lambda: schemas.CONFIGURATION_SET_NAME, 1),
+        (CONFIGURATION_SET_NAME, 1),
         (TRACKING_OPTIONS, 0),
         (DELIVERY_OPTIONS, 0),
         (REPUTATION_OPTIONS, 0),
@@ -546,6 +880,7 @@ CREATE_CONFIGURATION_SET_INPUT: StaticSchema = (
         (VDM_OPTIONS, 0),
         (lambda: schemas.ARCHIVING_OPTIONS, 0),
         (MESSAGE_SECURITY_OPTIONS, 0),
+        (CONTACT_LIST_OPTIONS, 0),
     ),
 )
 
@@ -684,7 +1019,7 @@ CREATE_CONFIGURATION_SET_EVENT_DESTINATION_INPUT: StaticSchema = (
     {_sSI: _cCCSEDR, _smi: None},
     (_CSN, _EDN, _EDv),
     (
-        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
+        (CONFIGURATION_SET_NAME, 9),
         (EVENT_DESTINATION_NAME, 1),
         (EVENT_DESTINATION_DEFINITION, 1),
     ),
@@ -726,13 +1061,14 @@ CREATE_CONTACT_INPUT: StaticSchema = (
     n0,
     _CCI,
     {_sSI: _cCCR, _smi: None},
-    (_CLN, _EA, _TPo, _UA, _ADt),
+    (_CLN, _EA, _TPo, _UA, _ADt, _DSS),
     (
-        (CONTACT_LIST_NAME, 9),
+        (lambda: schemas.CONTACT_LIST_NAME, 9),
         (lambda: schemas.EMAIL_ADDRESS, 1),
         (TOPIC_PREFERENCE_LIST, 0),
         (UNSUBSCRIBE_ALL, {_smithya: False}),
         (lambda: schemas.ATTRIBUTES_DATA, 0),
+        (DEFAULT_CONTACT_SUBSCRIPTION_STATUS, 0),
     ),
 )
 
@@ -761,277 +1097,10 @@ CREATE_CONTACT: StaticOperationSchema = (
     ),
 )
 
-DESCRIPTION: StaticSchema = (3, n0, _De, 0)
-
-DISPLAY_NAME: StaticSchema = (3, n0, _DNi, 0)
-
-TOPIC: StaticSchema = (
-    18,
-    n0,
-    _To,
-    0,
-    (_TNo, _DNi, _De, _DSSe),
-    ((TOPIC_NAME, 1), (DISPLAY_NAME, 1), (DESCRIPTION, 0), (SUBSCRIPTION_STATUS, 1)),
-)
-
-TOPICS: StaticSchema = (16, n0, _Top, 0, (_m,), ((TOPIC, 0),))
-
-CREATE_CONTACT_LIST_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCLI,
-    {_sSI: _cCCLR, _smi: None},
-    (_CLN, _Top, _De, _Tag),
-    ((CONTACT_LIST_NAME, 1), (TOPICS, 0), (DESCRIPTION, 0), (TAG_LIST, 0)),
-)
-
-CREATE_CONTACT_LIST_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCLO,
-    {_sSI: _cCCLRo, _smith: None},
-)
-
-CREATE_CONTACT_LIST: StaticOperationSchema = (
-    23,
-    n0,
-    _CCL,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/contact-lists", "code": 200}
-        )
-    },
-    CREATE_CONTACT_LIST_INPUT,
-    CREATE_CONTACT_LIST_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-FAILURE_REDIRECTION_URL: StaticSchema = (3, n0, _FRURL, 0)
-
-SUCCESS_REDIRECTION_URL: StaticSchema = (3, n0, _SRURL, 0)
-
-TEMPLATE_CONTENT: StaticSchema = (3, n0, _TC, 0)
-
-CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCVETI,
-    {_sSI: _cCCVETR, _smi: None},
-    (_TNe, _FEA, _TS, _TC, _Tag, _SRURL, _FRURL),
-    (
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 1),
-        (lambda: schemas.EMAIL_ADDRESS, 1),
-        (lambda: schemas.EMAIL_TEMPLATE_SUBJECT, 1),
-        (TEMPLATE_CONTENT, 1),
-        (TAG_LIST, 0),
-        (SUCCESS_REDIRECTION_URL, 1),
-        (FAILURE_REDIRECTION_URL, 1),
-    ),
-)
-
-CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCVETO,
-    {_sSI: _cCCVETRo, _smith: None},
-)
-
-CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE: StaticOperationSchema = (
-    23,
-    n0,
-    _CCVET,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/v2/email/custom-verification-email-templates",
-                "code": 200,
-            }
-        )
-    },
-    CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT,
-    CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-SCALING_MODE: StaticSchema = (
-    14,
-    n0,
-    _SM,
-    0,
-    (_STANDARD, _MANAGED),
-    ((-1, {_sV: _STANDARD}), (-1, {_sV: _MANAGED})),
-)
-
-CREATE_DEDICATED_IP_POOL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CDIPI,
-    {_sSI: _cCDIPR, _smi: None},
-    (_PN, _Tag, _SM),
-    ((lambda: schemas.POOL_NAME, 1), (TAG_LIST, 0), (SCALING_MODE, 0)),
-)
-
-CREATE_DEDICATED_IP_POOL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CDIPO,
-    {_sSI: _cCDIPRo, _smith: None},
-)
-
-CREATE_DEDICATED_IP_POOL: StaticOperationSchema = (
-    23,
-    n0,
-    _CDIP,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/dedicated-ip-pools", "code": 200}
-        )
-    },
-    CREATE_DEDICATED_IP_POOL_INPUT,
-    CREATE_DEDICATED_IP_POOL_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-RAW_MESSAGE_DATA: StaticSchema = (1, n0, _RMD, 0)
-
-RAW_MESSAGE: StaticSchema = (18, n0, _RMa, 0, (_Da,), ((RAW_MESSAGE_DATA, 1),))
-
-MESSAGE: StaticSchema = (
-    18,
-    n0,
-    _Me,
-    0,
-    (_Su, _B, _He, _At),
-    (
-        (lambda: schemas.CONTENT, 1),
-        (lambda: schemas.BODY, 1),
-        (lambda: schemas.MESSAGE_HEADER_LIST, 0),
-        (lambda: schemas.ATTACHMENT_LIST, 0),
-    ),
-)
-
-EMAIL_CONTENT: StaticSchema = (
-    18,
-    n0,
-    _EC,
-    0,
-    (_Si, _Ra, _Tem),
-    ((MESSAGE, 0), (RAW_MESSAGE, 0), (lambda: schemas.TEMPLATE, 0)),
-)
-
-REPORT_NAME: StaticSchema = (3, n0, _RNe, 0)
-
-CREATE_DELIVERABILITY_TEST_REPORT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CDTRI,
-    {_sSI: _cCDTRR, _smi: None},
-    (_RNe, _FEA, _Con, _Tag),
-    (
-        (REPORT_NAME, 0),
-        (lambda: schemas.EMAIL_ADDRESS, 1),
-        (EMAIL_CONTENT, 1),
-        (TAG_LIST, 0),
-    ),
-)
-
-CREATE_DELIVERABILITY_TEST_REPORT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CDTRO,
-    {_sSI: _cCDTRRo, _smith: None},
-    (_RI, _DTS),
-    ((lambda: REPORT_ID, 1), (lambda: DELIVERABILITY_TEST_STATUS, 1)),
-)
-
-CREATE_DELIVERABILITY_TEST_REPORT: StaticOperationSchema = (
-    23,
-    n0,
-    _CDTR,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/v2/email/deliverability-dashboard/test",
-                "code": 200,
-            }
-        )
-    },
-    CREATE_DELIVERABILITY_TEST_REPORT_INPUT,
-    CREATE_DELIVERABILITY_TEST_REPORT_OUTPUT,
-    (
-        lambda: schemas.ACCOUNT_SUSPENDED_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
-        lambda: MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION,
-        lambda: MESSAGE_REJECTED,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: SENDING_PAUSED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-DELIVERABILITY_TEST_STATUS: StaticSchema = (
-    14,
-    n0,
-    _DTS,
-    0,
-    (_IP_, _COMPLETED),
-    ((-1, {_sV: _IP_}), (-1, {_sV: _COMPLETED})),
-)
-
-REPORT_ID: StaticSchema = (3, n0, _RI, 0)
-
-MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _MFDNVE,
-    {_sm: _c, _sE: 400},
-    (_me,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-MESSAGE_REJECTED: StaticSchema = (
-    18,
-    n0,
-    _MRe,
-    {_sm: _c, _sE: 400},
-    (_me,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-SENDING_PAUSED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SPE,
-    {_sm: _c, _sE: 400},
-    (_me,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
 IDENTITY_TYPE: StaticSchema = (
     14,
     n0,
-    _IT,
+    _ITd,
     0,
     (_EA_, _DOMAIN, _MD_),
     ((-1, {_sV: _EA_}), (-1, {_sV: _DOMAIN}), (-1, {_sV: _MD_})),
@@ -1044,4 +1113,19 @@ SUPPRESSION_VALIDATION_ATTRIBUTES: StaticSchema = (
     0,
     (_CTo,),
     ((SUPPRESSION_CONDITION_THRESHOLD, 1),),
+)
+
+VERIFICATION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _VSe,
+    0,
+    (_PENDING, _SUCCESS, _FAILED, _TF_, _NS),
+    (
+        (-1, {_sV: _PENDING}),
+        (-1, {_sV: _SUCCESS}),
+        (-1, {_sV: _FAILED}),
+        (-1, {_sV: _TF_}),
+        (-1, {_sV: _NS}),
+    ),
 )

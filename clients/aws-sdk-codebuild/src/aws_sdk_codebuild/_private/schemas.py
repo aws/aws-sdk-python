@@ -101,7 +101,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "EXPORTED_ENVIRONMENT_VARIABLES",
         "LOGS_LOCATION",
         "NETWORK_INTERFACE",
-        "BUILD_PHASE_TYPE",
         "SENSITIVE_NON_EMPTY_STRING",
         "PROJECT_NAMES",
         "PROJECT_NAME",
@@ -110,6 +109,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "SERVER_TYPE",
     ),
     (
+        "BUILD_PHASE_TYPE",
         "BUILD_PHASE",
         "BUILD_PHASES",
         "BUILD",
@@ -194,10 +194,10 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "NON_NEGATIVE_INT",
         "CODE_COVERAGE_REPORT_SUMMARY",
         "REPORT_STATUS_TYPE",
-        "REPORT_STATUS_COUNTS",
-        "TEST_REPORT_SUMMARY",
     ),
     (
+        "REPORT_STATUS_COUNTS",
+        "TEST_REPORT_SUMMARY",
         "REPORT",
         "REPORTS",
         "SANDBOX_IDS",

@@ -239,33 +239,26 @@ _PUIT = "ProviderUserIdentifierType"
 _PN = "ProviderName"
 _PAN = "ProviderAttributeName"
 _PAV = "ProviderAttributeValue"
-_AFT = "AuthFactorType"
-_PASSWORD = "PASSWORD"
-_EO = "EMAIL_OTP"
-_SO = "SMS_OTP"
-_WA = "WEB_AUTHN"
-_ST_ = "SOFTWARE_TOKEN"
+_ADPFUI = "AdminDisableProviderForUserInput"
+_cADPFUR = "com.amazonaws.cognitoidentityprovider#AdminDisableProviderForUserRequest"
+_ADPFUO = "AdminDisableProviderForUserOutput"
+_cADPFURo = "com.amazonaws.cognitoidentityprovider#AdminDisableProviderForUserResponse"
+_AEE = "AliasExistsException"
+_ADPFU = "AdminDisableProviderForUser"
 _AMTn = "AnalyticsMetadataType"
 _AEI = "AnalyticsEndpointId"
+_STe = "SessionType"
 _IT = "IntegerType"
 _PK = "PaginationKey"
+_CDr = "CreationDate"
 _WBT = "WrappedBooleanType"
 _UPAONEE = "UserPoolAddOnNotEnabledException"
+_SIT = "SessionIdType"
 _EIT = "EventIdType"
-_LT = "LongType"
-_CIMDPIT = "CIMDPolicyIdType"
-_IPTT = "IdentityProviderTypeType"
-_SAML = "SAML"
-_Fac = "Facebook"
-_Go = "Google"
-_LWA = "LoginWithAmazon"
-_SIWA = "SignInWithApple"
-_OIDC = "OIDC"
-_RSIT = "ResourceServerIdentifierType"
+_MLBIT = "ManagedLoginBrandingIdType"
+_MLBI = "ManagedLoginBrandingId"
+_MLBAT = "ManagedLoginBrandingAssociationType"
 _TIT = "TermsIdType"
-_TKT = "TagKeysType"
-_PKT = "PaginationKeyType"
-_MURLT = "MetadataURLType"
 
 MESSAGE_TYPE: StaticSchema = (3, n0, _MT, 0)
 
@@ -1169,22 +1162,53 @@ PROVIDER_USER_IDENTIFIER_TYPE: StaticSchema = (
     ((PROVIDER_NAME_TYPE, 0), (STRING_TYPE, 0), (STRING_TYPE, 0)),
 )
 
-AUTH_FACTOR_TYPE: StaticSchema = (
-    14,
+ADMIN_DISABLE_PROVIDER_FOR_USER_INPUT: StaticSchema = (
+    18,
     n0,
-    _AFT,
+    _ADPFUI,
+    {_sSI: _cADPFUR, _smit: None},
+    (_UPI, _Us),
+    ((STRING_TYPE, 1), (PROVIDER_USER_IDENTIFIER_TYPE, 1)),
+)
+
+ADMIN_DISABLE_PROVIDER_FOR_USER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ADPFUO,
+    {_sSI: _cADPFURo, _smith: None},
+)
+
+ADMIN_DISABLE_PROVIDER_FOR_USER: StaticOperationSchema = (
+    23,
+    n0,
+    _ADPFU,
     0,
-    (_PASSWORD, _EO, _SO, _WA, _ST_),
+    ADMIN_DISABLE_PROVIDER_FOR_USER_INPUT,
+    ADMIN_DISABLE_PROVIDER_FOR_USER_OUTPUT,
     (
-        (-1, {_sV: _PASSWORD}),
-        (-1, {_sV: _EO}),
-        (-1, {_sV: _SO}),
-        (-1, {_sV: _WA}),
-        (-1, {_sV: _ST_}),
+        lambda: ALIAS_EXISTS_EXCEPTION,
+        INTERNAL_ERROR_EXCEPTION,
+        INVALID_PARAMETER_EXCEPTION,
+        NOT_AUTHORIZED_EXCEPTION,
+        OPERATION_NOT_ENABLED_EXCEPTION,
+        RESOURCE_NOT_FOUND_EXCEPTION,
+        TOO_MANY_REQUESTS_EXCEPTION,
+        USER_NOT_FOUND_EXCEPTION,
     ),
 )
 
+ALIAS_EXISTS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _AEE,
+    {_s: _c, _sE: 400},
+    (_m,),
+    ((MESSAGE_TYPE, 0),),
+)
+
 ANALYTICS_METADATA_TYPE: StaticSchema = (18, n0, _AMTn, 0, (_AEI,), ((STRING_TYPE, 0),))
+
+SESSION_TYPE: StaticSchema = (3, n0, _STe, 4)
 
 INTEGER_TYPE: StaticSchema = (7, n0, _IT, {_smi: 0})
 
@@ -1201,34 +1225,24 @@ USER_POOL_ADD_ON_NOT_ENABLED_EXCEPTION: StaticSchema = (
     ((MESSAGE_TYPE, 0),),
 )
 
+SESSION_ID_TYPE: StaticSchema = (3, n0, _SIT, 0)
+
 EVENT_ID_TYPE: StaticSchema = (3, n0, _EIT, 0)
 
-LONG_TYPE: StaticSchema = (8, n0, _LT, {_smi: 0})
+MANAGED_LOGIN_BRANDING_ID_TYPE: StaticSchema = (3, n0, _MLBIT, 0)
 
-CIMD_POLICY_ID_TYPE: StaticSchema = (3, n0, _CIMDPIT, 0)
-
-IDENTITY_PROVIDER_TYPE_TYPE: StaticSchema = (
-    14,
+MANAGED_LOGIN_BRANDING_ASSOCIATION_TYPE: StaticSchema = (
+    18,
     n0,
-    _IPTT,
+    _MLBAT,
     0,
-    (_SAML, _Fac, _Go, _LWA, _SIWA, _OIDC),
+    (_UPI, _MLBI, _CI, _CDr),
     (
-        (-1, {_sV: _SAML}),
-        (-1, {_sV: _Fac}),
-        (-1, {_sV: _Go}),
-        (-1, {_sV: _LWA}),
-        (-1, {_sV: _SIWA}),
-        (-1, {_sV: _OIDC}),
+        (USER_POOL_ID_TYPE, 1),
+        (MANAGED_LOGIN_BRANDING_ID_TYPE, 1),
+        (CLIENT_ID_TYPE, 1),
+        (DATE_TYPE, 1),
     ),
 )
 
-RESOURCE_SERVER_IDENTIFIER_TYPE: StaticSchema = (3, n0, _RSIT, 0)
-
 TERMS_ID_TYPE: StaticSchema = (3, n0, _TIT, 0)
-
-TAG_KEYS_TYPE: StaticSchema = (3, n0, _TKT, 0)
-
-PAGINATION_KEY_TYPE: StaticSchema = (3, n0, _PKT, 0)
-
-METADATA_URL_TYPE: StaticSchema = (3, n0, _MURLT, 0)

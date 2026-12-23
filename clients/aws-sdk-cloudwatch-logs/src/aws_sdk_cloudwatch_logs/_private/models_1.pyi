@@ -34,6 +34,8 @@ from ..models import (
     EntityDict,
     Grok,
     GrokDict,
+    HttpAuthentication,
+    HttpAuthenticationDict,
     IndexPolicy,
     InputLogEvent,
     InputLogEventDict,
@@ -44,6 +46,151 @@ from ..models import (
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class LogFieldsListItem(_SerdeShape):
+    """
+    Represents a log field with its name and data type information for a
+    specific data source.
+    """
+
+    log_field_name: str | None = ...
+    """The name of the log field."""
+    log_field_type: LogFieldType | None = ...
+    """The data type information for the log field."""
+
+@dataclass(kw_only=True)
+class LogFieldType(_SerdeShape):
+    """
+    Defines the data type structure for a log field, including the type,
+    element information, and nested fields for complex types.
+    """
+
+    type: str | None = ...
+    """The data type of the log field."""
+    element: LogFieldType | None = ...
+    """For array or collection types, specifies the element type information."""
+    fields: list[LogFieldsListItem] | None = ...
+    """For complex types, contains the nested field definitions."""
+
+@dataclass(kw_only=True)
+class LogGroup(_SerdeShape):
+    """Represents a log group."""
+
+    log_group_name: str | None = ...
+    """The name of the log group."""
+    creation_time: int | None = ...
+    """
+    The creation time of the log group, expressed as the number of
+    milliseconds after Jan 1, 1970 00:00:00 UTC.
+    """
+    retention_in_days: int | None = ...
+    """
+    The number of days to retain the log events in the specified log group.
+    Possible values are: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365,
+    400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653.
+
+    To set a log group so that its log events do not expire, use
+    [DeleteRetentionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteRetentionPolicy.html).
+    """
+    metric_filter_count: int | None = ...
+    """The number of metric filters."""
+    arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the log group. This version of the ARN
+    includes a trailing `:*` after the log group name.
+
+    Use this version to refer to the ARN in IAM policies when specifying
+    permissions for most API actions. The exception is when specifying
+    permissions for
+    [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
+    [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
+    and
+    [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
+    The permissions for those three actions require the ARN version that
+    doesn't include a trailing `:*`.
+    """
+    stored_bytes: int | None = ...
+    """The number of bytes stored."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the KMS key to use when encrypting log
+    data.
+    """
+    data_protection_status: str | None = ...
+    """
+    Displays whether this log group has a protection policy, or whether it
+    had one in the past. For more information, see
+    [PutDataProtectionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html).
+    """
+    inherited_properties: list[str] | None = ...
+    """
+    Displays all the properties that this log group has inherited from
+    account-level settings.
+    """
+    log_group_class: str | None = ...
+    """
+    This specifies the log group class for this log group. There are four
+    classes:
+
+    - The `Standard` log class supports all CloudWatch Logs features.
+    - The `Infrequent Access` log class supports a subset of CloudWatch Logs
+      features and incurs lower costs.
+    - The `Essentials` log class supports a subset of CloudWatch Logs
+      features and incurs lower costs.
+    - Use the `Delivery` log class only for delivering Lambda logs to store
+      in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
+      Delivery class are kept in CloudWatch Logs for only one day. This log
+      class doesn't offer rich CloudWatch Logs capabilities such as
+      CloudWatch Logs Insights queries.
+
+    For details about the features supported by the Standard, Infrequent
+    Access, and Essentials classes, see [Log
+    classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
+    """
+    log_group_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the log group. This version of the ARN
+    doesn't include a trailing `:*` after the log group name.
+
+    Use this version to refer to the ARN in the following situations:
+
+    - In the `logGroupIdentifier` input field in many CloudWatch Logs APIs.
+    - In the `resourceArn` field in tagging APIs
+    - In IAM policies, when specifying permissions for
+    [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
+    [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
+      and
+    [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
+    """
+    deletion_protection_enabled: bool | None = ...
+    """
+    Indicates whether deletion protection is enabled for this log group.
+    When enabled, deletion protection blocks all deletion operations until
+    it is explicitly disabled.
+    """
+    bearer_token_authentication_enabled: bool | None = ...
+    """
+    Indicates whether bearer token authentication is enabled for this log
+    group. When enabled, bearer token authentication is allowed on
+    operations until it is explicitly disabled.
+    """
+    retention_policy_name: str | None = ...
+    """
+    The name of the account-level retention policy that determines the
+    retention period of this log group. This field is returned only when an
+    account-level retention policy applies to the log group. When it is
+    returned, `retentionInDays` shows the retention period from that policy
+    instead of the retention period set on the log group. If the policy
+    specifies that log events never expire, `retentionInDays` is not
+    returned.
+    """
+
+class LogGroupClass(UnknownEnumMixin, StrEnum):
+    STANDARD = "STANDARD"
+    INFREQUENT_ACCESS = "INFREQUENT_ACCESS"
+    DELIVERY = "DELIVERY"
+    ESSENTIALS = "ESSENTIALS"
 
 @dataclass(kw_only=True)
 class LogGroupField(_SerdeShape):
@@ -249,7 +396,7 @@ class LowerCaseString(_SerdeShape):
     This processor converts a string to lowercase.
 
     For more information about this processor including examples, see
-    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString)
+    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -450,7 +597,7 @@ class MetricTransformationDict(TypedDict, total=False):
 class MoveKeyEntry(_SerdeShape):
     """
     This object defines one key that will be moved with the
-    [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKey)
+    [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
     processor.
     """
 
@@ -484,7 +631,7 @@ class MoveKeys(_SerdeShape):
     is deleted.
 
     For more information about this processor including examples, see
-    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys)
+    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -890,6 +1037,111 @@ class OrderBy(UnknownEnumMixin, StrEnum):
     LOG_STREAM_NAME = "LogStreamName"
     LAST_EVENT_TIME = "LastEventTime"
 
+@dataclass(kw_only=True)
+class OtlpDestinationConfiguration(_SerdeShape):
+    """
+    The configuration for delivering log events to an HTTPS endpoint that
+    accepts OpenTelemetry Protocol (OTLP) data over HTTP. CloudWatch Logs
+    sends gzip-compressed protobuf payloads.
+
+    Each signal that the subscription filter delivers needs a URL. Spans,
+    which are log events whose `@data_format` is `AWS-OTEL-TRACE-V1`, go to
+    `tracesEndpoint`, or to `endpoint` with `/v1/traces` appended. All other
+    log events go to `logsEndpoint`, or to `endpoint` with `/v1/logs`
+    appended. Unless `fieldSelectionCriteria` limits `@data_format`, the
+    filter delivers both signals, so specify `endpoint` or both
+    `logsEndpoint` and `tracesEndpoint`.
+
+    Each URL must use HTTPS on port 443 or 4318, and must name a DNS host
+    that resolves only to public IP addresses. A URL can't be an IP address,
+    and can't contain user information, a query string, or a fragment. URLs
+    can't point to CloudWatch Logs or X-Ray endpoints. CloudWatch Logs
+    doesn't follow HTTP redirects.
+    """
+
+    endpoint: str | None = ...
+    """
+    The base HTTPS URL of the OTLP endpoint. CloudWatch Logs appends
+    `/v1/logs` for logs and `/v1/traces` for traces. If you also specify
+    `logsEndpoint` or `tracesEndpoint`, that URL is used for its signal
+    instead.
+    """
+    logs_endpoint: str | None = ...
+    """
+    The full HTTPS URL to send logs to. CloudWatch Logs uses this URL
+    exactly as given. If you specify both `endpoint` and `logsEndpoint`,
+    logs are sent to `logsEndpoint`.
+    """
+    traces_endpoint: str | None = ...
+    """
+    The full HTTPS URL to send traces to. CloudWatch Logs uses this URL
+    exactly as given. If you specify both `endpoint` and `tracesEndpoint`,
+    traces are sent to `tracesEndpoint`.
+    """
+    max_payload_size_in_bytes: int | None = ...
+    """
+    The maximum uncompressed size, in bytes, of the body of one request to
+    the endpoint. Valid values are from 65,536 to 4,194,304. The default is
+    1,048,576.
+    """
+    headers: dict[str, str] | None = ...
+    """
+    Up to 20 additional HTTP headers to send with every request, for example
+    vendor-specific settings. Header names can't be standard HTTP header
+    names, can't start with `x-amz-` or `proxy-`, and can't be the header
+    that `authentication` sets. Don't use headers for credentials. Use
+    `authentication` instead.
+    """
+    authentication: HttpAuthentication
+    """
+    How CloudWatch Logs authenticates to the endpoint. The credential is
+    stored in Secrets Manager, and the subscription filter stores only the
+    ARN of the secret.
+    """
+
+class OtlpDestinationConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `OtlpDestinationConfiguration`."""
+
+    endpoint: str | None
+    """
+    The base HTTPS URL of the OTLP endpoint. CloudWatch Logs appends
+    `/v1/logs` for logs and `/v1/traces` for traces. If you also specify
+    `logsEndpoint` or `tracesEndpoint`, that URL is used for its signal
+    instead.
+    """
+    logs_endpoint: str | None
+    """
+    The full HTTPS URL to send logs to. CloudWatch Logs uses this URL
+    exactly as given. If you specify both `endpoint` and `logsEndpoint`,
+    logs are sent to `logsEndpoint`.
+    """
+    traces_endpoint: str | None
+    """
+    The full HTTPS URL to send traces to. CloudWatch Logs uses this URL
+    exactly as given. If you specify both `endpoint` and `tracesEndpoint`,
+    traces are sent to `tracesEndpoint`.
+    """
+    max_payload_size_in_bytes: int | None
+    """
+    The maximum uncompressed size, in bytes, of the body of one request to
+    the endpoint. Valid values are from 65,536 to 4,194,304. The default is
+    1,048,576.
+    """
+    headers: Mapping[str, str] | None
+    """
+    Up to 20 additional HTTP headers to send with every request, for example
+    vendor-specific settings. Header names can't be standard HTTP header
+    names, can't start with `x-amz-` or `proxy-`, and can't be the header
+    that `authentication` sets. Don't use headers for credentials. Use
+    `authentication` instead.
+    """
+    authentication: Required[HttpAuthentication | HttpAuthenticationDict]
+    """
+    How CloudWatch Logs authenticates to the endpoint. The credential is
+    stored in Secrets Manager, and the subscription filter stores only the
+    ARN of the secret.
+    """
+
 class OutputFormat(UnknownEnumMixin, StrEnum):
     JSON = "json"
     PLAIN = "plain"
@@ -921,7 +1173,7 @@ class ParseCloudfront(_SerdeShape):
     convert them into JSON format. Encoded field values are decoded. Values
     that are integers and doubles are treated as such. For more information
     about this processor including examples, see
-    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)
+    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)
 
     For more information about CloudFront log format, see [Configure and use
     standard logs (access
@@ -959,7 +1211,7 @@ class ParseJSON(_SerdeShape):
     processors, to these logs.
 
     For more information about this processor including examples, see
-    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON)
+    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -995,7 +1247,7 @@ class ParseKeyValue(_SerdeShape):
     key-value pairs.
 
     For more information about this processor including examples, see
-    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue)
+    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -1075,7 +1327,7 @@ class ParsePostgres(_SerdeShape):
     fields, and and convert them into a JSON format. This processor always
     processes the entire log event message. For more information about this
     processor including examples, see
-    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).
+    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres).
 
     For more information about RDS for PostgreSQL log format, see [RDS for
     PostgreSQL database log filesTCP flag
@@ -1108,7 +1360,7 @@ class ParseRoute53(_SerdeShape):
     and convert them into a JSON format. This processor always processes the
     entire log event message. For more information about this processor
     including examples, see
-    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53).
+    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53).
 
     Warning:
         If you use this processor, it must be the first processor in your
@@ -1137,7 +1389,7 @@ class ParseToOCSF(_SerdeShape):
     (OCSF)](https://ocsf.io) events.
 
     For more information about this processor including examples, see
-    [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseToOCSF)
+    [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-parseToOCSF.html)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -1191,7 +1443,7 @@ class ParseVPC(_SerdeShape):
     logs. For more information about custom log formats in Amazon VPC, see
     [parseVPC](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag)
     For more information about this processor including examples, see
-    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC).
+    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC).
 
     Warning:
         If you use this processor, it must be the first processor in your
@@ -1220,7 +1472,7 @@ class ParseWAF(_SerdeShape):
     convert them into a JSON format. This processor always processes the
     entire log event message. For more information about this processor
     including examples, see
-    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).
+    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF).
 
     For more information about WAF log format, see [Log examples for web ACL
     traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html).
@@ -1320,61 +1572,61 @@ class Processor(_SerdeShape):
     add_keys: AddKeys | None = ...
     """
     Use this parameter to include the
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     processor in your transformer.
     """
     copy_value: CopyValue | None = ...
     """
     Use this parameter to include the
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     processor in your transformer.
     """
     csv: CSV | None = ...
     """
     Use this parameter to include the
-    [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV)
+    [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
     processor in your transformer.
     """
     date_time_converter: DateTimeConverter | None = ...
     """
     Use this parameter to include the
-    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
     processor in your transformer.
     """
     delete_keys: DeleteKeys | None = ...
     """
     Use this parameter to include the
-    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
     processor in your transformer.
     """
     grok: Grok | None = ...
     """
     Use this parameter to include the
-    [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok)
+    [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok)
     processor in your transformer.
     """
     list_to_map: ListToMap | None = ...
     """
     Use this parameter to include the
-    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap)
+    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
     processor in your transformer.
     """
     lower_case_string: LowerCaseString | None = ...
     """
     Use this parameter to include the
-    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString)
+    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString)
     processor in your transformer.
     """
     move_keys: MoveKeys | None = ...
     """
     Use this parameter to include the
-    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys)
+    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
     processor in your transformer.
     """
     parse_cloudfront: ParseCloudfront | None = ...
     """
     Use this parameter to include the
-    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)
+    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1383,19 +1635,19 @@ class Processor(_SerdeShape):
     parse_json: ParseJSON | None = ...
     """
     Use this parameter to include the
-    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON)
+    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON)
     processor in your transformer.
     """
     parse_key_value: ParseKeyValue | None = ...
     """
     Use this parameter to include the
-    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue)
+    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue)
     processor in your transformer.
     """
     parse_route53: ParseRoute53 | None = ...
     """
     Use this parameter to include the
-    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53)
+    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1409,7 +1661,7 @@ class Processor(_SerdeShape):
     parse_postgres: ParsePostgres | None = ...
     """
     Use this parameter to include the
-    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres)
+    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1418,7 +1670,7 @@ class Processor(_SerdeShape):
     parse_vpc: ParseVPC | None = ...
     """
     Use this parameter to include the
-    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC)
+    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1427,7 +1679,7 @@ class Processor(_SerdeShape):
     parse_waf: ParseWAF | None = ...
     """
     Use this parameter to include the
-    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF)
+    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1436,37 +1688,37 @@ class Processor(_SerdeShape):
     rename_keys: RenameKeys | None = ...
     """
     Use this parameter to include the
-    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys)
+    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
     processor in your transformer.
     """
     split_string: SplitString | None = ...
     """
     Use this parameter to include the
-    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
     processor in your transformer.
     """
     substitute_string: SubstituteString | None = ...
     """
     Use this parameter to include the
-    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
     processor in your transformer.
     """
     trim_string: TrimString | None = ...
     """
     Use this parameter to include the
-    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString)
     processor in your transformer.
     """
     type_converter: TypeConverter | None = ...
     """
     Use this parameter to include the
-    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter)
+    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
     processor in your transformer.
     """
     upper_case_string: UpperCaseString | None = ...
     """
     Use this parameter to include the
-    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString)
+    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString)
     processor in your transformer.
     """
 
@@ -1476,61 +1728,61 @@ class ProcessorDict(TypedDict, total=False):
     add_keys: AddKeys | AddKeysDict | None
     """
     Use this parameter to include the
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     processor in your transformer.
     """
     copy_value: CopyValue | CopyValueDict | None
     """
     Use this parameter to include the
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     processor in your transformer.
     """
     csv: CSV | CSVDict | None
     """
     Use this parameter to include the
-    [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV)
+    [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
     processor in your transformer.
     """
     date_time_converter: DateTimeConverter | DateTimeConverterDict | None
     """
     Use this parameter to include the
-    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
     processor in your transformer.
     """
     delete_keys: DeleteKeys | DeleteKeysDict | None
     """
     Use this parameter to include the
-    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
     processor in your transformer.
     """
     grok: Grok | GrokDict | None
     """
     Use this parameter to include the
-    [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok)
+    [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok)
     processor in your transformer.
     """
     list_to_map: ListToMap | ListToMapDict | None
     """
     Use this parameter to include the
-    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap)
+    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
     processor in your transformer.
     """
     lower_case_string: LowerCaseString | LowerCaseStringDict | None
     """
     Use this parameter to include the
-    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString)
+    [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString)
     processor in your transformer.
     """
     move_keys: MoveKeys | MoveKeysDict | None
     """
     Use this parameter to include the
-    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys)
+    [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
     processor in your transformer.
     """
     parse_cloudfront: ParseCloudfront | ParseCloudfrontDict | None
     """
     Use this parameter to include the
-    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)
+    [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1539,19 +1791,19 @@ class ProcessorDict(TypedDict, total=False):
     parse_json: ParseJSON | ParseJSONDict | None
     """
     Use this parameter to include the
-    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON)
+    [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON)
     processor in your transformer.
     """
     parse_key_value: ParseKeyValue | ParseKeyValueDict | None
     """
     Use this parameter to include the
-    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue)
+    [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue)
     processor in your transformer.
     """
     parse_route53: ParseRoute53 | ParseRoute53Dict | None
     """
     Use this parameter to include the
-    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53)
+    [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1565,7 +1817,7 @@ class ProcessorDict(TypedDict, total=False):
     parse_postgres: ParsePostgres | ParsePostgresDict | None
     """
     Use this parameter to include the
-    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres)
+    [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1574,7 +1826,7 @@ class ProcessorDict(TypedDict, total=False):
     parse_vpc: ParseVPC | ParseVPCDict | None
     """
     Use this parameter to include the
-    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC)
+    [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1583,7 +1835,7 @@ class ProcessorDict(TypedDict, total=False):
     parse_waf: ParseWAF | ParseWAFDict | None
     """
     Use this parameter to include the
-    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF)
+    [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF)
     processor in your transformer.
 
     If you use this processor, it must be the first processor in your
@@ -1592,37 +1844,37 @@ class ProcessorDict(TypedDict, total=False):
     rename_keys: RenameKeys | RenameKeysDict | None
     """
     Use this parameter to include the
-    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys)
+    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
     processor in your transformer.
     """
     split_string: SplitString | SplitStringDict | None
     """
     Use this parameter to include the
-    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
     processor in your transformer.
     """
     substitute_string: SubstituteString | SubstituteStringDict | None
     """
     Use this parameter to include the
-    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
     processor in your transformer.
     """
     trim_string: TrimString | TrimStringDict | None
     """
     Use this parameter to include the
-    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString)
     processor in your transformer.
     """
     type_converter: TypeConverter | TypeConverterDict | None
     """
     Use this parameter to include the
-    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter)
+    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
     processor in your transformer.
     """
     upper_case_string: UpperCaseString | UpperCaseStringDict | None
     """
     Use this parameter to include the
-    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString)
+    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString)
     processor in your transformer.
     """
 
@@ -1687,7 +1939,8 @@ class PutAccountPolicyInput(_SerdeShape):
     JSON block:
 
     - **DestinationArn** The ARN of the destination to deliver log events
-      to. Supported destinations are:
+      to. Specify either `DestinationArn` or `OtlpDestination`, not both.
+      Supported destinations are:
 
       - An Kinesis Data Streams data stream in the same account as the
         subscription policy, for same-account delivery.
@@ -1703,7 +1956,31 @@ class PutAccountPolicyInput(_SerdeShape):
     - **RoleArn** The ARN of an IAM role that grants CloudWatch Logs
       permissions to deliver ingested log events to the destination stream.
       You don't need to provide the ARN when you are working with a logical
-      destination for cross-account delivery.
+      destination for cross-account delivery. Don't specify `RoleArn` with
+      `OtlpDestination`.
+
+    - **OtlpDestination** The OTLP endpoint to deliver log events to,
+      instead of `DestinationArn`. It takes the same fields as
+    [OtlpDestinationConfiguration](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html),
+      with names that start with an uppercase letter:
+
+      - `Endpoint`, `LogsEndpoint`, and `TracesEndpoint`.
+      - `MaxPayloadSizeInBytes`.
+      - `Headers`. The keys are header names, which you specify as you want
+        them sent.
+      - `Authentication`, with exactly one of `ApiKey` (with `HeaderName`
+        and `SecretArn`), `BearerToken` (with `SecretArn`), or `HttpBasic`
+        (with `Username` and `SecretArn`).
+
+      The same rules apply as for `otlpDestination` in
+    [PutSubscriptionFilter](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html).
+      The secret and its key must allow CloudWatch Logs to read them, as
+      described in
+    [HttpAuthentication](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html).
+      Before it creates the policy, CloudWatch Logs validates the
+      configuration, checks that both you and CloudWatch Logs can read the
+      secret, and sends a test request to each endpoint. The policy is
+      created only if all checks succeed.
 
     - **FilterPattern** A filter pattern for subscribing to a filtered
       stream of log events.
@@ -1714,12 +1991,19 @@ class PutAccountPolicyInput(_SerdeShape):
       property is only applicable when the destination is an Kinesis Data
       Streams data stream.
 
+    - **FieldSelectionCriteria** To send only some signals to an OTLP
+      endpoint, test `@data_format` in this field. For example,
+      `@data_format = "AWS-OTEL-TRACE-V1"` sends only spans. If you specify
+      only a `LogsEndpoint` or only a `TracesEndpoint`, this field is
+      required and must exclude the signal that has no endpoint.
+      `EmitSystemFields` can't be used with `OtlpDestination`.
+
     **Transformer policy**
 
     A transformer policy must include one JSON block with the array of
     processors and their configurations. For more information about
     available processors, see [Processors that you can
-    use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+    use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
     **Field index policy**
 
@@ -1891,7 +2175,8 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
     JSON block:
 
     - **DestinationArn** The ARN of the destination to deliver log events
-      to. Supported destinations are:
+      to. Specify either `DestinationArn` or `OtlpDestination`, not both.
+      Supported destinations are:
 
       - An Kinesis Data Streams data stream in the same account as the
         subscription policy, for same-account delivery.
@@ -1907,7 +2192,31 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
     - **RoleArn** The ARN of an IAM role that grants CloudWatch Logs
       permissions to deliver ingested log events to the destination stream.
       You don't need to provide the ARN when you are working with a logical
-      destination for cross-account delivery.
+      destination for cross-account delivery. Don't specify `RoleArn` with
+      `OtlpDestination`.
+
+    - **OtlpDestination** The OTLP endpoint to deliver log events to,
+      instead of `DestinationArn`. It takes the same fields as
+    [OtlpDestinationConfiguration](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html),
+      with names that start with an uppercase letter:
+
+      - `Endpoint`, `LogsEndpoint`, and `TracesEndpoint`.
+      - `MaxPayloadSizeInBytes`.
+      - `Headers`. The keys are header names, which you specify as you want
+        them sent.
+      - `Authentication`, with exactly one of `ApiKey` (with `HeaderName`
+        and `SecretArn`), `BearerToken` (with `SecretArn`), or `HttpBasic`
+        (with `Username` and `SecretArn`).
+
+      The same rules apply as for `otlpDestination` in
+    [PutSubscriptionFilter](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html).
+      The secret and its key must allow CloudWatch Logs to read them, as
+      described in
+    [HttpAuthentication](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html).
+      Before it creates the policy, CloudWatch Logs validates the
+      configuration, checks that both you and CloudWatch Logs can read the
+      secret, and sends a test request to each endpoint. The policy is
+      created only if all checks succeed.
 
     - **FilterPattern** A filter pattern for subscribing to a filtered
       stream of log events.
@@ -1918,12 +2227,19 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
       property is only applicable when the destination is an Kinesis Data
       Streams data stream.
 
+    - **FieldSelectionCriteria** To send only some signals to an OTLP
+      endpoint, test `@data_format` in this field. For example,
+      `@data_format = "AWS-OTEL-TRACE-V1"` sends only spans. If you specify
+      only a `LogsEndpoint` or only a `TracesEndpoint`, this field is
+      required and must exclude the signal that has no endpoint.
+      `EmitSystemFields` can't be used with `OtlpDestination`.
+
     **Transformer policy**
 
     A transformer policy must include one JSON block with the array of
     processors and their configurations. For more information about
     available processors, see [Processors that you can
-    use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+    use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
     **Field index policy**
 
@@ -2432,10 +2748,13 @@ class PutDeliverySourceInput(_SerdeShape):
       `EVENT_LOGS`.
     - For Amazon Bedrock Knowledge Bases, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
+    - For Claude Managed Agents for Amazon Bedrock, the valid value is
+      `TRACES`.
     - For CloudFront, the valid value is `ACCESS_LOGS`.
     - For query execution logs from CloudWatch Logs Insights, the valid
       value is `INSIGHTS_QUERY_LOGS`.
     - For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
+    - For Config, the valid value is `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
     - For DevOps Agent, the valid value is `APPLICATION_LOGS`.
     - For Amazon EKS Auto Mode, the valid values are
       `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`,
@@ -2457,6 +2776,8 @@ class PutDeliverySourceInput(_SerdeShape):
     - For Entity Resolution, the valid value is `WORKFLOW_LOGS`.
     - For Amazon EventBridge Event Bus (Custom), the valid values are
       `INFO_LOGS` and `ERROR_LOGS`.
+    - For Amazon GameLift Servers, the valid value is
+      `QUEUE_PLACEMENT_LOGS`.
     - For IAM Identity Center, the valid value is `ERROR_LOGS`.
     - For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
       `ALLOW_LOGS`, and `DENY_LOGS`.
@@ -2467,8 +2788,8 @@ class PutDeliverySourceInput(_SerdeShape):
     - For Amazon Q, the valid values are `EVENT_LOGS` and `SYNC_JOB_LOGS`.
     - For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
     - For Quick, the valid values are `AGENT_HOURS_LOGS`,
-      `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
-      `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
+      `AGENT_METADATA_LOGS`, `APPS_LOGS`, `CHAT_LOGS`, `DLP_LOGS`,
+      `FEEDBACK_LOGS`, `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
     - For Route 53 Global Resolver, the valid value is
       `GLOBAL_RESOLVER_LOGS`.
     - For Amazon Web Services RTB Fabric, the valid value is
@@ -2487,6 +2808,7 @@ class PutDeliverySourceInput(_SerdeShape):
       `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
       `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
       `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
+    - For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
     """
     tags: dict[str, str] | None = ...
     """
@@ -2550,10 +2872,13 @@ class PutDeliverySourceInputDict(TypedDict, total=False):
       `EVENT_LOGS`.
     - For Amazon Bedrock Knowledge Bases, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
+    - For Claude Managed Agents for Amazon Bedrock, the valid value is
+      `TRACES`.
     - For CloudFront, the valid value is `ACCESS_LOGS`.
     - For query execution logs from CloudWatch Logs Insights, the valid
       value is `INSIGHTS_QUERY_LOGS`.
     - For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
+    - For Config, the valid value is `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
     - For DevOps Agent, the valid value is `APPLICATION_LOGS`.
     - For Amazon EKS Auto Mode, the valid values are
       `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`,
@@ -2575,6 +2900,8 @@ class PutDeliverySourceInputDict(TypedDict, total=False):
     - For Entity Resolution, the valid value is `WORKFLOW_LOGS`.
     - For Amazon EventBridge Event Bus (Custom), the valid values are
       `INFO_LOGS` and `ERROR_LOGS`.
+    - For Amazon GameLift Servers, the valid value is
+      `QUEUE_PLACEMENT_LOGS`.
     - For IAM Identity Center, the valid value is `ERROR_LOGS`.
     - For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
       `ALLOW_LOGS`, and `DENY_LOGS`.
@@ -2585,8 +2912,8 @@ class PutDeliverySourceInputDict(TypedDict, total=False):
     - For Amazon Q, the valid values are `EVENT_LOGS` and `SYNC_JOB_LOGS`.
     - For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
     - For Quick, the valid values are `AGENT_HOURS_LOGS`,
-      `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
-      `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
+      `AGENT_METADATA_LOGS`, `APPS_LOGS`, `CHAT_LOGS`, `DLP_LOGS`,
+      `FEEDBACK_LOGS`, `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
     - For Route 53 Global Resolver, the valid value is
       `GLOBAL_RESOLVER_LOGS`.
     - For Amazon Web Services RTB Fabric, the valid value is
@@ -2605,6 +2932,7 @@ class PutDeliverySourceInputDict(TypedDict, total=False):
       `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
       `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
       `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
+    - For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
     """
     tags: Mapping[str, str] | None
     """
@@ -3484,8 +3812,9 @@ class PutSubscriptionFilterInput(_SerdeShape):
     """A filter pattern for subscribing to a filtered stream of log events."""
     destination_arn: str | None = ...
     """
-    The ARN of the destination to deliver matching log events to. Currently,
-    the supported destinations are:
+    The ARN of the destination to deliver matching log events to. You must
+    specify exactly one of `destinationArn` and `otlpDestination`. The
+    supported destinations for `destinationArn` are:
 
     - An Amazon Kinesis stream belonging to the same account as the
       subscription filter, for same-account delivery.
@@ -3509,14 +3838,15 @@ class PutSubscriptionFilterInput(_SerdeShape):
     The ARN of an IAM role that grants CloudWatch Logs permissions to
     deliver ingested log events to the destination stream. You don't need to
     provide the ARN when you are working with a logical destination for
-    cross-account delivery.
+    cross-account delivery. Don't specify `roleArn` with `otlpDestination`.
     """
     distribution: str | None = ...
     """
     The method used to distribute log data to the destination. By default,
     log data is grouped by log stream, but the grouping can be set to random
     for a more even distribution. This property is only applicable when the
-    destination is an Amazon Kinesis data stream.
+    destination is an Amazon Kinesis data stream. It is ignored with
+    `otlpDestination`.
     """
     apply_on_transformed_logs: bool | None = ...
     """
@@ -3538,13 +3868,38 @@ class PutSubscriptionFilterInput(_SerdeShape):
     `@aws.region NOT IN ["cn-north-1"]` or
     `@aws.account = "123456789012" AND @aws.region = "us-east-1"`. Maximum
     length: 2000 characters.
+
+    With `otlpDestination`, you can also select on `@data_format`. For
+    example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans, and
+    `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events. You
+    can't use `@data_format` with `destinationArn`.
     """
     emit_system_fields: list[str] | None = ...
     """
     A list of system fields to include in the log events sent to the
     subscription destination. Valid values are `@aws.account`,
     `@aws.region`, and `@source.log`. These fields provide source
-    information for centralized log data in the forwarded payload.
+    information for centralized log data in the forwarded payload. Don't
+    specify `emitSystemFields` with `otlpDestination`.
+    """
+    otlp_destination: OtlpDestinationConfiguration | None = ...
+    """
+    The configuration for delivering matching log events to an HTTPS
+    endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+    third-party observability platform. You must specify exactly one of
+    `destinationArn` and `otlpDestination`.
+
+    When you specify `otlpDestination`, don't specify `roleArn` or
+    `emitSystemFields`. The request fails if you do. `distribution` doesn't
+    apply.
+
+    Each time you create or update the subscription filter, CloudWatch Logs
+    validates the configuration. It checks that both you and CloudWatch Logs
+    can read the secret referenced in `authentication`. It then sends a
+    small test record to the URL of each signal that the filter delivers.
+    Each URL must respond with a 2xx status. The request succeeds only if
+    all of these checks succeed. The test record might appear in your
+    observability platform.
     """
 
 class PutSubscriptionFilterInputDict(TypedDict, total=False):
@@ -3561,10 +3916,11 @@ class PutSubscriptionFilterInputDict(TypedDict, total=False):
     """
     filter_pattern: Required[str]
     """A filter pattern for subscribing to a filtered stream of log events."""
-    destination_arn: Required[str]
+    destination_arn: str | None
     """
-    The ARN of the destination to deliver matching log events to. Currently,
-    the supported destinations are:
+    The ARN of the destination to deliver matching log events to. You must
+    specify exactly one of `destinationArn` and `otlpDestination`. The
+    supported destinations for `destinationArn` are:
 
     - An Amazon Kinesis stream belonging to the same account as the
       subscription filter, for same-account delivery.
@@ -3588,14 +3944,15 @@ class PutSubscriptionFilterInputDict(TypedDict, total=False):
     The ARN of an IAM role that grants CloudWatch Logs permissions to
     deliver ingested log events to the destination stream. You don't need to
     provide the ARN when you are working with a logical destination for
-    cross-account delivery.
+    cross-account delivery. Don't specify `roleArn` with `otlpDestination`.
     """
     distribution: str | None
     """
     The method used to distribute log data to the destination. By default,
     log data is grouped by log stream, but the grouping can be set to random
     for a more even distribution. This property is only applicable when the
-    destination is an Amazon Kinesis data stream.
+    destination is an Amazon Kinesis data stream. It is ignored with
+    `otlpDestination`.
     """
     apply_on_transformed_logs: bool | None
     """
@@ -3617,13 +3974,40 @@ class PutSubscriptionFilterInputDict(TypedDict, total=False):
     `@aws.region NOT IN ["cn-north-1"]` or
     `@aws.account = "123456789012" AND @aws.region = "us-east-1"`. Maximum
     length: 2000 characters.
+
+    With `otlpDestination`, you can also select on `@data_format`. For
+    example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans, and
+    `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events. You
+    can't use `@data_format` with `destinationArn`.
     """
     emit_system_fields: Sequence[str] | None
     """
     A list of system fields to include in the log events sent to the
     subscription destination. Valid values are `@aws.account`,
     `@aws.region`, and `@source.log`. These fields provide source
-    information for centralized log data in the forwarded payload.
+    information for centralized log data in the forwarded payload. Don't
+    specify `emitSystemFields` with `otlpDestination`.
+    """
+    otlp_destination: (
+        OtlpDestinationConfiguration | OtlpDestinationConfigurationDict | None
+    )
+    """
+    The configuration for delivering matching log events to an HTTPS
+    endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+    third-party observability platform. You must specify exactly one of
+    `destinationArn` and `otlpDestination`.
+
+    When you specify `otlpDestination`, don't specify `roleArn` or
+    `emitSystemFields`. The request fails if you do. `distribution` doesn't
+    apply.
+
+    Each time you create or update the subscription filter, CloudWatch Logs
+    validates the configuration. It checks that both you and CloudWatch Logs
+    can read the secret referenced in `authentication`. It then sends a
+    small test record to the URL of each signal that the filter delivers.
+    Each URL must respond with a 2xx status. The request succeeds only if
+    all of these checks succeed. The test record might appear in your
+    observability platform.
     """
 
 @dataclass(kw_only=True)
@@ -3976,7 +4360,7 @@ class RejectedLogEventsInfo(_SerdeShape):
 class RenameKeyEntry(_SerdeShape):
     """
     This object defines one key that will be renamed with the
-    [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKey)
+    [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
     processor.
     """
 
@@ -4009,7 +4393,7 @@ class RenameKeys(_SerdeShape):
     Use this processor to rename keys in a log event.
 
     For more information about this processor including examples, see
-    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys)
+    [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -4406,7 +4790,7 @@ class SplitString(_SerdeShape):
     delimiting character.
 
     For more information about this processor including examples, see
-    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -4429,7 +4813,7 @@ class SplitStringDict(TypedDict, total=False):
 class SplitStringEntry(_SerdeShape):
     """
     This object defines one log field that will be split with the
-    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+    [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
     processor.
     """
 
@@ -4889,7 +5273,11 @@ class SubscriptionFilter(_SerdeShape):
     what to look for in the log event message.
     """
     destination_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the destination."""
+    """
+    The Amazon Resource Name (ARN) of the destination. This is absent for
+    subscription filters that deliver to an OTLP endpoint. For those, see
+    `otlpDestination`.
+    """
     role_arn: str | None = ...
     distribution: str | None = ...
     """
@@ -4924,6 +5312,14 @@ class SubscriptionFilter(_SerdeShape):
     the subscription destination. Returns the `emitSystemFields` value if it
     was specified when the subscription filter was created.
     """
+    otlp_destination: OtlpDestinationConfiguration | None = ...
+    """
+    The configuration of the OTLP endpoint that this subscription filter
+    delivers log events to. This is present only for subscription filters
+    created with `otlpDestination`. For these filters, `destinationArn`,
+    `roleArn`, and `distribution` are absent. Secret values are never
+    returned, only the ARNs of the secrets.
+    """
 
 @dataclass(kw_only=True)
 class SubstituteString(_SerdeShape):
@@ -4932,7 +5328,7 @@ class SubstituteString(_SerdeShape):
     replaces all matches with a replacement string.
 
     For more information about this processor including examples, see
-    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -4955,7 +5351,7 @@ class SubstituteStringDict(TypedDict, total=False):
 class SubstituteStringEntry(_SerdeShape):
     """
     This object defines one log field key that will be replaced using the
-    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+    [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
     processor.
     """
 
@@ -5335,7 +5731,7 @@ class TrimString(_SerdeShape):
     Use this processor to remove leading and trailing whitespace.
 
     For more information about this processor including examples, see
-    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -5363,7 +5759,7 @@ class TypeConverter(_SerdeShape):
     following datatypes: `integer`, `double`, `string` and `boolean`.
 
     For more information about this processor including examples, see
-    [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -5386,7 +5782,7 @@ class TypeConverterDict(TypedDict, total=False):
 class TypeConverterEntry(_SerdeShape):
     """
     This object defines one value type that will be converted using the
-    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter)
+    [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
     processor.
     """
 
@@ -5960,7 +6356,7 @@ class UpperCaseString(_SerdeShape):
     This processor converts a string field to uppercase.
 
     For more information about this processor including examples, see
-    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString)
+    [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString)
     in the *CloudWatch Logs User Guide*.
     """
 

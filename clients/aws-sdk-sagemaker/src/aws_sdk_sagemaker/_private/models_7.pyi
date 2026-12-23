@@ -12,15 +12,11 @@ from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
     AutoMLJobCompletionCriteria,
-    AutoMLJobCompletionCriteriaDict,
     AutoMLJobObjective,
-    CandidateGenerationConfig,
-    CandidateGenerationConfigDict,
     CapacitySize,
     CapacitySizeConfig,
     CapacitySizeConfigDict,
     CapacitySizeDict,
-    CfnTemplateProviderDetail,
     CodeCommitConfig,
     CodeCommitConfigDict,
     CodeRepository,
@@ -39,6 +35,7 @@ from ..models import (
     DeviceDict,
     EbsStorageSettings,
     EbsStorageSettingsDict,
+    Edge,
     Endpoint,
     EndpointInfo,
     EndpointInfoDict,
@@ -75,7 +72,6 @@ from ..models import (
     JupyterServerAppSettingsDict,
     KernelGatewayAppSettings,
     KernelGatewayAppSettingsDict,
-    MetricSpecification,
     ModelAccessConfig,
     ModelAccessConfigDict,
     ModelCard,
@@ -104,13 +100,10 @@ from ..models import (
     PriorityClass,
     PriorityClassDict,
     Project,
-    PropertyNameQuery,
-    PropertyNameQueryDict,
-    ProvisioningParameter,
-    ProvisioningParameterDict,
-    RecommendationJobCompiledOutputConfig,
-    RecommendationJobCompiledOutputConfigDict,
     ServiceError,
+    Tag,
+    TagDict,
+    TargetTrackingScalingPolicyConfiguration,
     TotalHits,
     TrafficPattern,
     TrafficPatternDict,
@@ -119,12 +112,623 @@ from ..models import (
     TrainingPlanOffering,
     Trial,
     TrialComponent,
+    USD,
+    USDDict,
     UiTemplate,
     UiTemplateDict,
+    Vertex,
     VisibilityConditions,
     VisibilityConditionsDict,
     _SerdeShape,
 )
+
+class ProjectType(UnknownEnumMixin, StrEnum):
+    """The type of a project, `STANDARD` or `CLASSIC`."""
+
+    CLASSIC = "CLASSIC"
+    """
+    A project that provisions resources from an Amazon Web Services Service
+    Catalog product or from template providers.
+    """
+    STANDARD = "STANDARD"
+    """
+    A project that SageMaker sets up with an Amazon Web Services CodeCommit
+    repository and a leaderboard.
+    """
+
+@dataclass(kw_only=True)
+class PropertyNameQuery(_SerdeShape):
+    """
+    Part of the `SuggestionQuery` type. Specifies a hint for retrieving
+    property names that begin with the specified text.
+    """
+
+    property_name_hint: str | None = ...
+    """Text that begins a property's name."""
+
+class PropertyNameQueryDict(TypedDict, total=False):
+    """Dictionary form of `PropertyNameQuery`."""
+
+    property_name_hint: str | None
+    """Text that begins a property's name."""
+
+@dataclass(kw_only=True)
+class PropertyNameSuggestion(_SerdeShape):
+    """
+    A property name returned from a `GetSearchSuggestions` call that
+    specifies a value in the `PropertyNameQuery` field.
+    """
+
+    property_name: str | None = ...
+    """
+    A suggested property name based on what you entered in the search
+    textbox in the SageMaker console.
+    """
+
+@dataclass(kw_only=True)
+class ProvisioningParameter(_SerdeShape):
+    """
+    A key value pair used when you provision a project as a service catalog
+    product. For information, see [What is Amazon Web Services Service
+    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
+    """
+
+    key: str | None = ...
+    """The key that identifies a provisioning parameter."""
+    value: str | None = ...
+    """The value of the provisioning parameter."""
+
+class ProvisioningParameterDict(TypedDict, total=False):
+    """Dictionary form of `ProvisioningParameter`."""
+
+    key: str | None
+    """The key that identifies a provisioning parameter."""
+    value: str | None
+    """The value of the provisioning parameter."""
+
+@dataclass(kw_only=True)
+class PublicWorkforceTaskPrice(_SerdeShape):
+    """
+    Defines the amount of money paid to an Amazon Mechanical Turk worker for
+    each task performed.
+
+    Use one of the following prices for bounding box tasks. Prices are in US
+    dollars and should be based on the complexity of the task; the longer it
+    takes in your initial testing, the more you should offer.
+
+    - 0.036
+    - 0.048
+    - 0.060
+    - 0.072
+    - 0.120
+    - 0.240
+    - 0.360
+    - 0.480
+    - 0.600
+    - 0.720
+    - 0.840
+    - 0.960
+    - 1.080
+    - 1.200
+
+    Use one of the following prices for image classification, text
+    classification, and custom tasks. Prices are in US dollars.
+
+    - 0.012
+    - 0.024
+    - 0.036
+    - 0.048
+    - 0.060
+    - 0.072
+    - 0.120
+    - 0.240
+    - 0.360
+    - 0.480
+    - 0.600
+    - 0.720
+    - 0.840
+    - 0.960
+    - 1.080
+    - 1.200
+
+    Use one of the following prices for semantic segmentation tasks. Prices
+    are in US dollars.
+
+    - 0.840
+    - 0.960
+    - 1.080
+    - 1.200
+
+    Use one of the following prices for Textract AnalyzeDocument Important
+    Form Key Amazon Augmented AI review tasks. Prices are in US dollars.
+
+    - 2.400
+    - 2.280
+    - 2.160
+    - 2.040
+    - 1.920
+    - 1.800
+    - 1.680
+    - 1.560
+    - 1.440
+    - 1.320
+    - 1.200
+    - 1.080
+    - 0.960
+    - 0.840
+    - 0.720
+    - 0.600
+    - 0.480
+    - 0.360
+    - 0.240
+    - 0.120
+    - 0.072
+    - 0.060
+    - 0.048
+    - 0.036
+    - 0.024
+    - 0.012
+
+    Use one of the following prices for Rekognition DetectModerationLabels
+    Amazon Augmented AI review tasks. Prices are in US dollars.
+
+    - 1.200
+    - 1.080
+    - 0.960
+    - 0.840
+    - 0.720
+    - 0.600
+    - 0.480
+    - 0.360
+    - 0.240
+    - 0.120
+    - 0.072
+    - 0.060
+    - 0.048
+    - 0.036
+    - 0.024
+    - 0.012
+
+    Use one of the following prices for Amazon Augmented AI custom human
+    review tasks. Prices are in US dollars.
+
+    - 1.200
+    - 1.080
+    - 0.960
+    - 0.840
+    - 0.720
+    - 0.600
+    - 0.480
+    - 0.360
+    - 0.240
+    - 0.120
+    - 0.072
+    - 0.060
+    - 0.048
+    - 0.036
+    - 0.024
+    - 0.012
+    """
+
+    amount_in_usd: USD | None = ...
+    """
+    Defines the amount of money paid to an Amazon Mechanical Turk worker in
+    United States dollars.
+    """
+
+class PublicWorkforceTaskPriceDict(TypedDict, total=False):
+    """Dictionary form of `PublicWorkforceTaskPrice`."""
+
+    amount_in_usd: USD | USDDict | None
+    """
+    Defines the amount of money paid to an Amazon Mechanical Turk worker in
+    United States dollars.
+    """
+
+@dataclass(kw_only=True)
+class PutEndpointPolicyInput(_SerdeShape):
+    """Dataclass for PutEndpointPolicyInput structure."""
+
+    endpoint_name: str | None = ...
+    """
+    The name of the endpoint. The endpoint must be in your account and in
+    the current Amazon Web Services Region.
+    """
+    resource_policy: str | None = ...
+    """
+    The endpoint policy, as a JSON policy document. The policy can contain
+    only ASCII characters. For information about the policy rules, see [Use
+    destinations in other
+    accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
+    """
+
+class PutEndpointPolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `PutEndpointPolicyInput`."""
+
+    endpoint_name: str | None
+    """
+    The name of the endpoint. The endpoint must be in your account and in
+    the current Amazon Web Services Region.
+    """
+    resource_policy: str | None
+    """
+    The endpoint policy, as a JSON policy document. The policy can contain
+    only ASCII characters. For information about the policy rules, see [Use
+    destinations in other
+    accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
+    """
+
+@dataclass(kw_only=True)
+class PutEndpointPolicyOutput(_SerdeShape):
+    """Dataclass for PutEndpointPolicyOutput structure."""
+
+    endpoint_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the endpoint."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class PutModelPackageGroupPolicyInput(_SerdeShape):
+    """Dataclass for PutModelPackageGroupPolicyInput structure."""
+
+    model_package_group_name: str | None = ...
+    """The name of the model group to add a resource policy to."""
+    resource_policy: str | None = ...
+    """The resource policy for the model group."""
+
+class PutModelPackageGroupPolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `PutModelPackageGroupPolicyInput`."""
+
+    model_package_group_name: str | None
+    """The name of the model group to add a resource policy to."""
+    resource_policy: str | None
+    """The resource policy for the model group."""
+
+@dataclass(kw_only=True)
+class PutModelPackageGroupPolicyOutput(_SerdeShape):
+    """Dataclass for PutModelPackageGroupPolicyOutput structure."""
+
+    model_package_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the model package group."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class QualityCheckStepMetadata(_SerdeShape):
+    """
+    Container for the metadata for a Quality check step. For more
+    information, see the topic on [QualityCheck
+    step](https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-quality-check)
+    in the *Amazon SageMaker Developer Guide*.
+    """
+
+    check_type: str | None = ...
+    """The type of the Quality check step."""
+    baseline_used_for_drift_check_statistics: str | None = ...
+    """
+    The Amazon S3 URI of the baseline statistics file used for the drift
+    check.
+    """
+    baseline_used_for_drift_check_constraints: str | None = ...
+    """
+    The Amazon S3 URI of the baseline constraints file used for the drift
+    check.
+    """
+    calculated_baseline_statistics: str | None = ...
+    """The Amazon S3 URI of the newly calculated baseline statistics file."""
+    calculated_baseline_constraints: str | None = ...
+    """The Amazon S3 URI of the newly calculated baseline constraints file."""
+    model_package_group_name: str | None = ...
+    """The model package group name."""
+    violation_report: str | None = ...
+    """The Amazon S3 URI of violation report if violations are detected."""
+    check_job_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the Quality check processing job that
+    was run by this step execution.
+    """
+    skip_check: bool | None = ...
+    """
+    This flag indicates if the drift check against the previous baseline
+    will be skipped or not. If it is set to `False`, the previous baseline
+    of the configured check type must be available.
+    """
+    register_new_baseline: bool | None = ...
+    """
+    This flag indicates if a newly calculated baseline can be accessed
+    through step properties `BaselineUsedForDriftCheckConstraints` and
+    `BaselineUsedForDriftCheckStatistics`. If it is set to `False`, the
+    previous baseline of the configured check type must also be available.
+    These can be accessed through the `BaselineUsedForDriftCheckConstraints`
+    and ` BaselineUsedForDriftCheckStatistics` properties.
+    """
+
+@dataclass(kw_only=True)
+class QueryFilters(_SerdeShape):
+    """
+    A set of filters to narrow the set of lineage entities connected to the
+    `StartArn`(s) returned by the `QueryLineage` API action.
+    """
+
+    types: list[str] | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn` by type. For
+    example: `DataSet`, `Model`, `Endpoint`, or `ModelDeployment`.
+    """
+    lineage_types: list[str] | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by the type
+    of the lineage entity.
+    """
+    created_before: datetime | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by created
+    date.
+    """
+    created_after: datetime | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) after the
+    create date.
+    """
+    modified_before: datetime | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) before the
+    last modified date.
+    """
+    modified_after: datetime | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) after the
+    last modified date.
+    """
+    properties: dict[str, str] | None = ...
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by a set if
+    property key value pairs. If multiple pairs are provided, an entity is
+    included in the results if it matches any of the provided pairs.
+    """
+
+class QueryFiltersDict(TypedDict, total=False):
+    """Dictionary form of `QueryFilters`."""
+
+    types: Sequence[str] | None
+    """
+    Filter the lineage entities connected to the `StartArn` by type. For
+    example: `DataSet`, `Model`, `Endpoint`, or `ModelDeployment`.
+    """
+    lineage_types: Sequence[str] | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by the type
+    of the lineage entity.
+    """
+    created_before: datetime | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by created
+    date.
+    """
+    created_after: datetime | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) after the
+    create date.
+    """
+    modified_before: datetime | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) before the
+    last modified date.
+    """
+    modified_after: datetime | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) after the
+    last modified date.
+    """
+    properties: Mapping[str, str] | None
+    """
+    Filter the lineage entities connected to the `StartArn`(s) by a set if
+    property key value pairs. If multiple pairs are provided, an entity is
+    included in the results if it matches any of the provided pairs.
+    """
+
+@dataclass(kw_only=True)
+class QueryLineageInput(_SerdeShape):
+    """Dataclass for QueryLineageInput structure."""
+
+    start_arns: list[str] | None = ...
+    """
+    A list of resource Amazon Resource Name (ARN) that represent the
+    starting point for your lineage query.
+    """
+    direction: str | None = ...
+    """
+    Associations between lineage entities have a direction. This parameter
+    determines the direction from the StartArn(s) that the query traverses.
+    """
+    include_edges: bool | None = ...
+    """
+    Setting this value to `True` retrieves not only the entities of interest
+    but also the
+    [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html)
+    and lineage entities on the path. Set to `False` to only return lineage
+    entities that match your query.
+    """
+    include_source: bool | None = ...
+    """
+    Set to `True` to include the `Source` of each lineage entity in the
+    response. The default is `False`.
+    """
+    filters: QueryFilters | None = ...
+    """
+    A set of filtering parameters that allow you to specify which entities
+    should be returned.
+
+    - Properties - Key-value pairs to match on the lineage entities'
+      properties.
+    - LineageTypes - A set of lineage entity types to match on. For example:
+      `TrialComponent`, `Artifact`, or `Context`.
+    - CreatedBefore - Filter entities created before this date.
+    - ModifiedBefore - Filter entities modified before this date.
+    - ModifiedAfter - Filter entities modified after this date.
+    """
+    max_depth: int | None = ...
+    """
+    The maximum depth in lineage relationships from the `StartArns` that are
+    traversed. Depth is a measure of the number of `Associations` from the
+    `StartArn` entity to the matched results.
+    """
+    max_results: int | None = ...
+    """
+    Limits the number of vertices in the results. Use the `NextToken` in a
+    response to to retrieve the next page of results.
+    """
+    next_token: str | None = ...
+    """
+    Limits the number of vertices in the request. Use the `NextToken` in a
+    response to to retrieve the next page of results.
+    """
+
+class QueryLineageInputDict(TypedDict, total=False):
+    """Dictionary form of `QueryLineageInput`."""
+
+    start_arns: Sequence[str] | None
+    """
+    A list of resource Amazon Resource Name (ARN) that represent the
+    starting point for your lineage query.
+    """
+    direction: str | None
+    """
+    Associations between lineage entities have a direction. This parameter
+    determines the direction from the StartArn(s) that the query traverses.
+    """
+    include_edges: bool | None
+    """
+    Setting this value to `True` retrieves not only the entities of interest
+    but also the
+    [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html)
+    and lineage entities on the path. Set to `False` to only return lineage
+    entities that match your query.
+    """
+    include_source: bool | None
+    """
+    Set to `True` to include the `Source` of each lineage entity in the
+    response. The default is `False`.
+    """
+    filters: QueryFilters | QueryFiltersDict | None
+    """
+    A set of filtering parameters that allow you to specify which entities
+    should be returned.
+
+    - Properties - Key-value pairs to match on the lineage entities'
+      properties.
+    - LineageTypes - A set of lineage entity types to match on. For example:
+      `TrialComponent`, `Artifact`, or `Context`.
+    - CreatedBefore - Filter entities created before this date.
+    - ModifiedBefore - Filter entities modified before this date.
+    - ModifiedAfter - Filter entities modified after this date.
+    """
+    max_depth: int | None
+    """
+    The maximum depth in lineage relationships from the `StartArns` that are
+    traversed. Depth is a measure of the number of `Associations` from the
+    `StartArn` entity to the matched results.
+    """
+    max_results: int | None
+    """
+    Limits the number of vertices in the results. Use the `NextToken` in a
+    response to to retrieve the next page of results.
+    """
+    next_token: str | None
+    """
+    Limits the number of vertices in the request. Use the `NextToken` in a
+    response to to retrieve the next page of results.
+    """
+
+@dataclass(kw_only=True)
+class QueryLineageOutput(_SerdeShape):
+    """Dataclass for QueryLineageOutput structure."""
+
+    vertices: list[Vertex] | None = ...
+    """
+    A list of vertices connected to the start entity(ies) in the lineage
+    graph.
+    """
+    edges: list[Edge] | None = ...
+    """A list of edges that connect vertices in the response."""
+    next_token: str | None = ...
+    """
+    Limits the number of vertices in the response. Use the `NextToken` in a
+    response to to retrieve the next page of results.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class RealTimeInferenceConfig(_SerdeShape):
+    """
+    The infrastructure configuration for deploying the model to a real-time
+    inference endpoint.
+    """
+
+    instance_type: str | None = ...
+    """The instance type the model is deployed to."""
+    instance_count: int | None = ...
+    """The number of instances of the type specified by `InstanceType`."""
+
+class RealTimeInferenceConfigDict(TypedDict, total=False):
+    """Dictionary form of `RealTimeInferenceConfig`."""
+
+    instance_type: str | None
+    """The instance type the model is deployed to."""
+    instance_count: int | None
+    """The number of instances of the type specified by `InstanceType`."""
+
+@dataclass(kw_only=True)
+class RealTimeInferenceRecommendation(_SerdeShape):
+    """The recommended configuration to use for Real-Time Inference."""
+
+    recommendation_id: str | None = ...
+    """The recommendation ID which uniquely identifies each recommendation."""
+    instance_type: str | None = ...
+    """The recommended instance type for Real-Time Inference."""
+    environment: dict[str, str] | None = ...
+    """
+    The recommended environment variables to set in the model container for
+    Real-Time Inference.
+    """
+
+@dataclass(kw_only=True)
+class RecommendationJobCompiledOutputConfig(_SerdeShape):
+    """
+    Provides information about the output configuration for the compiled
+    model.
+    """
+
+    s3_output_uri: str | None = ...
+    """
+    Identifies the Amazon S3 bucket where you want SageMaker to store the
+    compiled model artifacts.
+    """
+
+class RecommendationJobCompiledOutputConfigDict(TypedDict, total=False):
+    """Dictionary form of `RecommendationJobCompiledOutputConfig`."""
+
+    s3_output_uri: str | None
+    """
+    Identifies the Amazon S3 bucket where you want SageMaker to store the
+    compiled model artifacts.
+    """
 
 @dataclass(kw_only=True)
 class RecommendationJobContainerConfig(_SerdeShape):
@@ -6440,537 +7044,3 @@ class StudioWebPortalSettingsDict(TypedDict, total=False):
     Hiding a feature changes only what Studio displays. It does not restrict
     the corresponding API operations.
     """
-
-@dataclass(kw_only=True)
-class SubscribedWorkteam(_SerdeShape):
-    """Describes a work team of a vendor that does the labelling job."""
-
-    workteam_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the vendor that you have subscribed."""
-    marketplace_title: str | None = ...
-    """
-    The title of the service provided by the vendor in the Amazon
-    Marketplace.
-    """
-    seller_name: str | None = ...
-    """The name of the vendor in the Amazon Marketplace."""
-    marketplace_description: str | None = ...
-    """The description of the vendor from the Amazon Marketplace."""
-    listing_id: str | None = ...
-    """Marketplace product listing ID."""
-
-@dataclass(kw_only=True)
-class SuggestionQuery(_SerdeShape):
-    """
-    Specified in the
-    [GetSearchSuggestions](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetSearchSuggestions.html)
-    request. Limits the property names that are included in the response.
-    """
-
-    property_name_query: PropertyNameQuery | None = ...
-    """
-    Defines a property name hint. Only property names that begin with the
-    specified hint are included in the response.
-    """
-
-class SuggestionQueryDict(TypedDict, total=False):
-    """Dictionary form of `SuggestionQuery`."""
-
-    property_name_query: PropertyNameQuery | PropertyNameQueryDict | None
-    """
-    Defines a property name hint. Only property names that begin with the
-    specified hint are included in the response.
-    """
-
-class TableFormat(UnknownEnumMixin, StrEnum):
-    DEFAULT = "Default"
-    GLUE = "Glue"
-    ICEBERG = "Iceberg"
-
-@dataclass(kw_only=True)
-class TabularJobConfig(_SerdeShape):
-    """
-    The collection of settings used by an AutoML job V2 for the tabular
-    problem type.
-    """
-
-    candidate_generation_config: CandidateGenerationConfig | None = ...
-    """The configuration information of how model candidates are generated."""
-    completion_criteria: AutoMLJobCompletionCriteria | None = ...
-    """
-    How long a job is allowed to run, or how many candidates a job is
-    allowed to generate.
-    """
-    feature_specification_s3_uri: str | None = ...
-    """
-    A URL to the Amazon S3 data source containing selected features from the
-    input data source to run an Autopilot job V2. You can input
-    `FeatureAttributeNames` (optional) in JSON format as shown below:
-
-    `{ "FeatureAttributeNames":["col1", "col2", ...] }`.
-
-    You can also specify the data type of the feature (optional) in the
-    format shown below:
-
-    `{ "FeatureDataTypes":{"col1":"numeric", "col2":"categorical" ... } }`
-
-    Note:
-        These column keys may not include the target column.
-
-    In ensembling mode, Autopilot only supports the following data types:
-    `numeric`, `categorical`, `text`, and `datetime`. In HPO mode, Autopilot
-    can support `numeric`, `categorical`, `text`, `datetime`, and
-    `sequence`.
-
-    If only `FeatureDataTypes` is provided, the column keys (`col1`,
-    `col2`,..) should be a subset of the column names in the input data.
-
-    If both `FeatureDataTypes` and `FeatureAttributeNames` are provided,
-    then the column keys should be a subset of the column names provided in
-    `FeatureAttributeNames`.
-
-    The key name `FeatureAttributeNames` is fixed. The values listed in
-    `["col1", "col2", ...]` are case sensitive and should be a list of
-    strings containing unique values that are a subset of the column names
-    in the input data. The list of columns provided must not include the
-    target column.
-    """
-    mode: str | None = ...
-    """
-    The method that Autopilot uses to train the data. You can either specify
-    the mode manually or let Autopilot choose for you based on the dataset
-    size by selecting `AUTO`. In `AUTO` mode, Autopilot chooses `ENSEMBLING`
-    for datasets smaller than 100 MB, and `HYPERPARAMETER_TUNING` for larger
-    ones.
-
-    The `ENSEMBLING` mode uses a multi-stack ensemble model to predict
-    classification and regression tasks directly from your dataset. This
-    machine learning mode combines several base models to produce an optimal
-    predictive model. It then uses a stacking ensemble method to combine
-    predictions from contributing members. A multi-stack ensemble model can
-    provide better performance over a single model by combining the
-    predictive capabilities of multiple models. See [Autopilot algorithm
-    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
-    for a list of algorithms supported by `ENSEMBLING` mode.
-
-    The `HYPERPARAMETER_TUNING` (HPO) mode uses the best hyperparameters to
-    train the best version of a model. HPO automatically selects an
-    algorithm for the type of problem you want to solve. Then HPO finds the
-    best hyperparameters according to your objective metric. See [Autopilot
-    algorithm
-    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
-    for a list of algorithms supported by `HYPERPARAMETER_TUNING` mode.
-    """
-    generate_candidate_definitions_only: bool | None = ...
-    """
-    Generates possible candidates without training the models. A model
-    candidate is a combination of data preprocessors, algorithms, and
-    algorithm parameter settings.
-    """
-    problem_type: str | None = ...
-    """
-    The type of supervised learning problem available for the model
-    candidates of the AutoML job V2. For more information, see [SageMaker
-    Autopilot problem
-    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
-
-    Note:
-        You must either specify the type of supervised learning problem in
-        `ProblemType` and provide the
-    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
-        metric, or none at all.
-    """
-    target_attribute_name: str | None = ...
-    """
-    The name of the target variable in supervised learning, usually
-    represented by 'y'.
-    """
-    sample_weight_attribute_name: str | None = ...
-    """
-    If specified, this column name indicates which column of the dataset
-    should be treated as sample weights for use by the objective metric
-    during the training, evaluation, and the selection of the best model.
-    This column is not considered as a predictive feature. For more
-    information on Autopilot metrics, see [Metrics and
-    validation](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html).
-
-    Sample weights should be numeric, non-negative, with larger values
-    indicating which rows are more important than others. Data points that
-    have invalid or no weight value are excluded.
-
-    Support for sample weights is available in
-    [Ensembling](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLAlgorithmConfig.html)
-    mode only.
-    """
-
-class TabularJobConfigDict(TypedDict, total=False):
-    """Dictionary form of `TabularJobConfig`."""
-
-    candidate_generation_config: (
-        CandidateGenerationConfig | CandidateGenerationConfigDict | None
-    )
-    """The configuration information of how model candidates are generated."""
-    completion_criteria: (
-        AutoMLJobCompletionCriteria | AutoMLJobCompletionCriteriaDict | None
-    )
-    """
-    How long a job is allowed to run, or how many candidates a job is
-    allowed to generate.
-    """
-    feature_specification_s3_uri: str | None
-    """
-    A URL to the Amazon S3 data source containing selected features from the
-    input data source to run an Autopilot job V2. You can input
-    `FeatureAttributeNames` (optional) in JSON format as shown below:
-
-    `{ "FeatureAttributeNames":["col1", "col2", ...] }`.
-
-    You can also specify the data type of the feature (optional) in the
-    format shown below:
-
-    `{ "FeatureDataTypes":{"col1":"numeric", "col2":"categorical" ... } }`
-
-    Note:
-        These column keys may not include the target column.
-
-    In ensembling mode, Autopilot only supports the following data types:
-    `numeric`, `categorical`, `text`, and `datetime`. In HPO mode, Autopilot
-    can support `numeric`, `categorical`, `text`, `datetime`, and
-    `sequence`.
-
-    If only `FeatureDataTypes` is provided, the column keys (`col1`,
-    `col2`,..) should be a subset of the column names in the input data.
-
-    If both `FeatureDataTypes` and `FeatureAttributeNames` are provided,
-    then the column keys should be a subset of the column names provided in
-    `FeatureAttributeNames`.
-
-    The key name `FeatureAttributeNames` is fixed. The values listed in
-    `["col1", "col2", ...]` are case sensitive and should be a list of
-    strings containing unique values that are a subset of the column names
-    in the input data. The list of columns provided must not include the
-    target column.
-    """
-    mode: str | None
-    """
-    The method that Autopilot uses to train the data. You can either specify
-    the mode manually or let Autopilot choose for you based on the dataset
-    size by selecting `AUTO`. In `AUTO` mode, Autopilot chooses `ENSEMBLING`
-    for datasets smaller than 100 MB, and `HYPERPARAMETER_TUNING` for larger
-    ones.
-
-    The `ENSEMBLING` mode uses a multi-stack ensemble model to predict
-    classification and regression tasks directly from your dataset. This
-    machine learning mode combines several base models to produce an optimal
-    predictive model. It then uses a stacking ensemble method to combine
-    predictions from contributing members. A multi-stack ensemble model can
-    provide better performance over a single model by combining the
-    predictive capabilities of multiple models. See [Autopilot algorithm
-    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
-    for a list of algorithms supported by `ENSEMBLING` mode.
-
-    The `HYPERPARAMETER_TUNING` (HPO) mode uses the best hyperparameters to
-    train the best version of a model. HPO automatically selects an
-    algorithm for the type of problem you want to solve. Then HPO finds the
-    best hyperparameters according to your objective metric. See [Autopilot
-    algorithm
-    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
-    for a list of algorithms supported by `HYPERPARAMETER_TUNING` mode.
-    """
-    generate_candidate_definitions_only: bool | None
-    """
-    Generates possible candidates without training the models. A model
-    candidate is a combination of data preprocessors, algorithms, and
-    algorithm parameter settings.
-    """
-    problem_type: str | None
-    """
-    The type of supervised learning problem available for the model
-    candidates of the AutoML job V2. For more information, see [SageMaker
-    Autopilot problem
-    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
-
-    Note:
-        You must either specify the type of supervised learning problem in
-        `ProblemType` and provide the
-    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
-        metric, or none at all.
-    """
-    target_attribute_name: str | None
-    """
-    The name of the target variable in supervised learning, usually
-    represented by 'y'.
-    """
-    sample_weight_attribute_name: str | None
-    """
-    If specified, this column name indicates which column of the dataset
-    should be treated as sample weights for use by the objective metric
-    during the training, evaluation, and the selection of the best model.
-    This column is not considered as a predictive feature. For more
-    information on Autopilot metrics, see [Metrics and
-    validation](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html).
-
-    Sample weights should be numeric, non-negative, with larger values
-    indicating which rows are more important than others. Data points that
-    have invalid or no weight value are excluded.
-
-    Support for sample weights is available in
-    [Ensembling](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLAlgorithmConfig.html)
-    mode only.
-    """
-
-@dataclass(kw_only=True)
-class TabularResolvedAttributes(_SerdeShape):
-    """The resolved attributes specific to the tabular problem type."""
-
-    problem_type: str | None = ...
-    """
-    The type of supervised learning problem available for the model
-    candidates of the AutoML job V2 (Binary Classification, Multiclass
-    Classification, Regression). For more information, see [SageMaker
-    Autopilot problem
-    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
-    """
-
-@dataclass(kw_only=True)
-class Tag(_SerdeShape):
-    """
-    A tag object that consists of a key and an optional value, used to
-    manage metadata for SageMaker Amazon Web Services resources.
-
-    You can add tags to notebook instances, training jobs, hyperparameter
-    tuning jobs, batch transform jobs, models, labeling jobs, work teams,
-    endpoint configurations, and endpoints. For more information on adding
-    tags to SageMaker resources, see
-    [AddTags](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddTags.html).
-
-    For more information on adding metadata to your Amazon Web Services
-    resources with tagging, see [Tagging Amazon Web Services
-    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html).
-    For advice on best practices for managing Amazon Web Services resources
-    with tagging, see [Tagging Best Practices: Implement an Effective Amazon
-    Web Services Resource Tagging
-    Strategy](https://d1.awsstatic.com/whitepapers/aws-tagging-best-practices.pdf).
-    """
-
-    key: str | None = ...
-    """The tag key. Tag keys must be unique per resource."""
-    value: str | None = ...
-    """The tag value."""
-
-class TagDict(TypedDict, total=False):
-    """Dictionary form of `Tag`."""
-
-    key: str | None
-    """The tag key. Tag keys must be unique per resource."""
-    value: str | None
-    """The tag value."""
-
-class TagPropagation(UnknownEnumMixin, StrEnum):
-    ENABLED = "ENABLED"
-    DISABLED = "DISABLED"
-
-class TargetDevice(UnknownEnumMixin, StrEnum):
-    LAMBDA_ = "lambda"
-    ML_M4 = "ml_m4"
-    ML_M5 = "ml_m5"
-    ML_M6_G = "ml_m6g"
-    ML_C4 = "ml_c4"
-    ML_C5 = "ml_c5"
-    ML_C6_G = "ml_c6g"
-    ML_P2 = "ml_p2"
-    ML_P3 = "ml_p3"
-    ML_G4_DN = "ml_g4dn"
-    ML_INF1 = "ml_inf1"
-    ML_INF2 = "ml_inf2"
-    ML_TRN1 = "ml_trn1"
-    ML_EIA2 = "ml_eia2"
-    JETSON_TX1 = "jetson_tx1"
-    JETSON_TX2 = "jetson_tx2"
-    JETSON_NANO = "jetson_nano"
-    JETSON_XAVIER = "jetson_xavier"
-    RASP3_B = "rasp3b"
-    RASP4_B = "rasp4b"
-    IMX8_QM = "imx8qm"
-    DEEPLENS = "deeplens"
-    RK3399 = "rk3399"
-    RK3288 = "rk3288"
-    AISAGE = "aisage"
-    SBE_C = "sbe_c"
-    QCS605 = "qcs605"
-    QCS603 = "qcs603"
-    SITARA_AM57_X = "sitara_am57x"
-    AMBA_CV2 = "amba_cv2"
-    AMBA_CV22 = "amba_cv22"
-    AMBA_CV25 = "amba_cv25"
-    X86_WIN32 = "x86_win32"
-    X86_WIN64 = "x86_win64"
-    COREML = "coreml"
-    JACINTO_TDA4_VM = "jacinto_tda4vm"
-    IMX8_MPLUS = "imx8mplus"
-
-@dataclass(kw_only=True)
-class TargetPlatform(_SerdeShape):
-    """
-    Contains information about a target platform that you want your model to
-    run on, such as OS, architecture, and accelerators. It is an alternative
-    of `TargetDevice`.
-    """
-
-    os: str | None = ...
-    """
-    Specifies a target platform OS.
-
-    - `LINUX`: Linux-based operating systems.
-    - `ANDROID`: Android operating systems. Android API level can be
-      specified using the `ANDROID_PLATFORM` compiler option. For example,
-      `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
-    """
-    arch: str | None = ...
-    """
-    Specifies a target platform architecture.
-
-    - `X86_64`: 64-bit version of the x86 instruction set.
-    - `X86`: 32-bit version of the x86 instruction set.
-    - `ARM64`: ARMv8 64-bit CPU.
-    - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
-    - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
-      platform.
-    """
-    accelerator: str | None = ...
-    """
-    Specifies a target platform accelerator (optional).
-
-    - `NVIDIA`: Nvidia graphics processing unit. It also requires
-      `gpu-code`, `trt-ver`, `cuda-ver` compiler options
-    - `MALI`: ARM Mali graphics processor
-    - `INTEL_GRAPHICS`: Integrated Intel graphics
-    """
-
-class TargetPlatformDict(TypedDict, total=False):
-    """Dictionary form of `TargetPlatform`."""
-
-    os: str | None
-    """
-    Specifies a target platform OS.
-
-    - `LINUX`: Linux-based operating systems.
-    - `ANDROID`: Android operating systems. Android API level can be
-      specified using the `ANDROID_PLATFORM` compiler option. For example,
-      `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
-    """
-    arch: str | None
-    """
-    Specifies a target platform architecture.
-
-    - `X86_64`: 64-bit version of the x86 instruction set.
-    - `X86`: 32-bit version of the x86 instruction set.
-    - `ARM64`: ARMv8 64-bit CPU.
-    - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
-    - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
-      platform.
-    """
-    accelerator: str | None
-    """
-    Specifies a target platform accelerator (optional).
-
-    - `NVIDIA`: Nvidia graphics processing unit. It also requires
-      `gpu-code`, `trt-ver`, `cuda-ver` compiler options
-    - `MALI`: ARM Mali graphics processor
-    - `INTEL_GRAPHICS`: Integrated Intel graphics
-    """
-
-class TargetPlatformAccelerator(UnknownEnumMixin, StrEnum):
-    INTEL_GRAPHICS = "INTEL_GRAPHICS"
-    MALI = "MALI"
-    NVIDIA = "NVIDIA"
-    NNA = "NNA"
-
-class TargetPlatformArch(UnknownEnumMixin, StrEnum):
-    X86_64 = "X86_64"
-    X86 = "X86"
-    ARM64 = "ARM64"
-    ARM_EABI = "ARM_EABI"
-    ARM_EABIHF = "ARM_EABIHF"
-
-class TargetPlatformOs(UnknownEnumMixin, StrEnum):
-    ANDROID = "ANDROID"
-    LINUX = "LINUX"
-
-@dataclass(kw_only=True)
-class TargetTrackingScalingPolicyConfiguration(_SerdeShape):
-    """
-    A target tracking scaling policy. Includes support for predefined or
-    customized metrics.
-
-    When using the
-    [PutScalingPolicy](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_PutScalingPolicy.html)
-    API, this parameter is required when you are creating a policy with the
-    policy type `TargetTrackingScaling`.
-    """
-
-    metric_specification: MetricSpecification | None = ...
-    """An object containing information about a metric."""
-    target_value: float | None = ...
-    """
-    The recommended target value to specify for the metric when creating a
-    scaling policy.
-    """
-
-@dataclass(kw_only=True)
-class TemplateProviderDetail(_SerdeShape):
-    """
-    Details about a template provider configuration and associated
-    provisioning information.
-    """
-
-    cfn_template_provider_detail: CfnTemplateProviderDetail | None = ...
-    """
-    Details about a CloudFormation template provider configuration and
-    associated provisioning information.
-    """
-
-@dataclass(kw_only=True)
-class TensorBoardAppSettings(_SerdeShape):
-    """The TensorBoard app settings."""
-
-    default_resource_spec: ResourceSpec | None = ...
-    """
-    The default instance type and the Amazon Resource Name (ARN) of the
-    SageMaker AI image created on the instance.
-    """
-
-class TensorBoardAppSettingsDict(TypedDict, total=False):
-    """Dictionary form of `TensorBoardAppSettings`."""
-
-    default_resource_spec: ResourceSpec | ResourceSpecDict | None
-    """
-    The default instance type and the Amazon Resource Name (ARN) of the
-    SageMaker AI image created on the instance.
-    """
-
-@dataclass(kw_only=True)
-class TensorBoardOutputConfig(_SerdeShape):
-    """
-    Configuration of storage locations for the Amazon SageMaker Debugger
-    TensorBoard output data.
-    """
-
-    local_path: str | None = ...
-    """
-    Path to local storage location for tensorBoard output. Defaults to
-    `/opt/ml/output/tensorboard`.
-    """
-    s3_output_path: str | None = ...
-    """Path to Amazon S3 storage location for TensorBoard output."""
-
-class TensorBoardOutputConfigDict(TypedDict, total=False):
-    """Dictionary form of `TensorBoardOutputConfig`."""
-
-    local_path: str | None
-    """
-    Path to local storage location for tensorBoard output. Defaults to
-    `/opt/ml/output/tensorboard`.
-    """
-    s3_output_path: str | None
-    """Path to Amazon S3 storage location for TensorBoard output."""

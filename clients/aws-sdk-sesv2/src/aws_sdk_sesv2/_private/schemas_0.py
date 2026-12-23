@@ -251,9 +251,9 @@ _CSFK = "ConfigurationSetFilterKey"
 _CSNC = "CONFIGURATION_SET_NAME_CONTAINS"
 _CSFV = "ConfigurationSetFilterValue"
 _CSF = "ConfigurationSetFilter"
-_CSN = "ConfigurationSetName"
+_CLN = "ContactListName"
+_TNo = "TopicName"
 _CE = "ConflictException"
-_PN = "PoolName"
 
 ADDITIONAL_CONTACT_EMAIL_ADDRESS: StaticSchema = (3, n0, _ACEA, 4)
 
@@ -481,7 +481,7 @@ ATTACHMENT: StaticSchema = (
 
 ATTACHMENT_LIST: StaticSchema = (16, n0, _AL, 0, (_m,), ((ATTACHMENT, 0),))
 
-ATTRIBUTES_DATA: StaticSchema = (3, n0, _ADt, 0)
+ATTRIBUTES_DATA: StaticSchema = (3, n0, _ADt, 4)
 
 METRIC_DIMENSION_NAME: StaticSchema = (
     14,
@@ -1047,7 +1047,9 @@ CONFIGURATION_SET_FILTER: StaticSchema = (
     ((CONFIGURATION_SET_FILTER_KEY, 0), (CONFIGURATION_SET_FILTER_VALUE, 0)),
 )
 
-CONFIGURATION_SET_NAME: StaticSchema = (3, n0, _CSN, 0)
+CONTACT_LIST_NAME: StaticSchema = (3, n0, _CLN, 0)
+
+TOPIC_NAME: StaticSchema = (3, n0, _TNo, 0)
 
 CONFLICT_EXCEPTION: StaticSchema = (
     18,
@@ -1057,5 +1059,3 @@ CONFLICT_EXCEPTION: StaticSchema = (
     (_me,),
     ((ERROR_MESSAGE, 0),),
 )
-
-POOL_NAME: StaticSchema = (3, n0, _PN, 0)

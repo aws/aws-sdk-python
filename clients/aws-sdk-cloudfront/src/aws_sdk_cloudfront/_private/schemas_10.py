@@ -70,7 +70,7 @@ _ORP = "OriginRequestPolicy"
 _PKC = "PublicKeyConfig"
 _EPn = "EndPoints"
 _Fie = "Fields"
-_SR = "SamplingRate"
+_SRa = "SamplingRate"
 _RLC = "RealtimeLogConfig"
 _RHPC = "ResponseHeadersPolicyConfig"
 _RHP = "ResponseHeadersPolicy"
@@ -1147,7 +1147,7 @@ UPDATE_REALTIME_LOG_CONFIG_INPUT: StaticSchema = (
     n0,
     _URLCI,
     {_sSI: _cURLCR, _smit: None},
-    (_EPn, _Fie, _N, _ARN, _SR),
+    (_EPn, _Fie, _N, _ARN, _SRa),
     (
         (lambda: schemas.END_POINT_LIST, 0),
         (lambda: schemas.FIELD_LIST, 0),

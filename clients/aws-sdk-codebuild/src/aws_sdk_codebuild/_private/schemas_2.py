@@ -27,6 +27,7 @@ _smith = "smithy.api#default"
 _st = "status"
 _cT = "computeType"
 _n = "name"
+_v = "value"
 _cC = "computeConfiguration"
 _f = "fleet"
 _pT = "phaseType"
@@ -60,6 +61,7 @@ _cE = "commandExecutions"
 _sTc = "scalingType"
 _tTSC = "targetTrackingScalingConfigs"
 _mC = "maxCapacity"
+_k = "key"
 _cre = "created"
 _bCa = "baseCapacity"
 _eTn = "environmentType"
@@ -88,6 +90,10 @@ _lMi = "linesMissed"
 _bCP = "branchCoveragePercentage"
 _bCr = "branchesCovered"
 _bM = "branchesMissed"
+_RSC = "ReportStatusCounts"
+_TRS = "TestReportSummary"
+_to = "total"
+_sCt = "statusCounts"
 _dINS = "durationInNanoSeconds"
 _R = "Report"
 _rGAe = "reportGroupArn"
@@ -252,6 +258,28 @@ _LCEIO = "ListCuratedEnvironmentImagesOutput"
 _pla = "platforms"
 _LCEI = "ListCuratedEnvironmentImages"
 
+REPORT_STATUS_COUNTS: StaticSchema = (
+    17,
+    n0,
+    _RSC,
+    0,
+    (_k, _v),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.WRAPPER_INT, 0)),
+)
+
+TEST_REPORT_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _TRS,
+    0,
+    (_to, _sCt, _dINS),
+    (
+        (lambda: schemas.WRAPPER_INT, 1),
+        (REPORT_STATUS_COUNTS, 1),
+        (lambda: schemas.WRAPPER_LONG, 1),
+    ),
+)
+
 REPORT: StaticSchema = (
     18,
     n0,
@@ -269,7 +297,7 @@ REPORT: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.REPORT_EXPORT_CONFIG, 0),
         (lambda: schemas.WRAPPER_BOOLEAN, 0),
-        (lambda: schemas.TEST_REPORT_SUMMARY, 0),
+        (TEST_REPORT_SUMMARY, 0),
         (lambda: schemas.CODE_COVERAGE_REPORT_SUMMARY, 0),
     ),
 )

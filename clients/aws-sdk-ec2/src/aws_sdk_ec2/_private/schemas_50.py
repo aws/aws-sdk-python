@@ -63,6 +63,7 @@ _FPI = "FcaPolicyId"
 _fPI = "fcaPolicyId"
 _RSI = "RouteServerId"
 _GIr = "GroupId"
+_gIr = "groupId"
 _G = "Groups"
 _ESS = "EnaSrdSpecification"
 _EQC = "EnaQueueCount"
@@ -170,6 +171,7 @@ _PRD = "PersistRoutesDuration"
 _SNE = "SnsNotificationsEnabled"
 _RSo = "RouteServer"
 _rSo = "routeServer"
+_MR = "MaxRules"
 _UA = "UpdatedAt"
 _uA = "updatedAt"
 _Suc = "Successful"
@@ -180,6 +182,8 @@ _VEEA = "VersionExpectedEffectiveAt"
 _vEEA = "versionExpectedEffectiveAt"
 _RIMI = "ReservedInstancesModificationId"
 _rIMI = "reservedInstancesModificationId"
+_MRUa = "MaxRulesUpdate"
+_mRU = "maxRulesUpdate"
 _HTE = "HttpTokensEnforced"
 _RCes = "ResourceCidr"
 _IPD = "IpamPolicyDocument"
@@ -188,8 +192,6 @@ _IRC = "IpamResourceCidr"
 _DVefa = "DefaultVisibility"
 _Vi = "Visibility"
 _vis = "visibility"
-_Add_ = "Add"
-_Remo = "Remove"
 _MIMOI = "ModifyInstanceMaintenanceOptionsInput"
 _cMIMOR = "com.amazonaws.ec2#ModifyInstanceMaintenanceOptionsRequest"
 _MIMOO = "ModifyInstanceMaintenanceOptionsOutput"
@@ -377,6 +379,11 @@ _cMRSR = "com.amazonaws.ec2#ModifyRouteServerRequest"
 _MRSO = "ModifyRouteServerOutput"
 _cMRSRo = "com.amazonaws.ec2#ModifyRouteServerResult"
 _MRSod = "ModifyRouteServer"
+_MSGAI = "ModifySecurityGroupAttributeInput"
+_cMSGAR = "com.amazonaws.ec2#ModifySecurityGroupAttributeRequest"
+_MSGAO = "ModifySecurityGroupAttributeOutput"
+_cMSGARo = "com.amazonaws.ec2#ModifySecurityGroupAttributeResult"
+_MSGA = "ModifySecurityGroupAttribute"
 _SGRR = "SecurityGroupRuleRequest"
 _RGIef = "ReferencedGroupId"
 _SGRU = "SecurityGroupRuleUpdate"
@@ -386,7 +393,6 @@ _cMSGRR = "com.amazonaws.ec2#ModifySecurityGroupRulesRequest"
 _MSGRO = "ModifySecurityGroupRulesOutput"
 _cMSGRRo = "com.amazonaws.ec2#ModifySecurityGroupRulesResult"
 _MSGR = "ModifySecurityGroupRules"
-_CVPM = "CreateVolumePermissionModifications"
 
 MODIFY_INSTANCE_MAINTENANCE_OPTIONS_INPUT: StaticSchema = (
     18,
@@ -1486,6 +1492,41 @@ MODIFY_ROUTE_SERVER: StaticOperationSchema = (
     (),
 )
 
+MODIFY_SECURITY_GROUP_ATTRIBUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _MSGAI,
+    {_sSI: _cMSGAR, _sm: None},
+    (_GIr, _MR, _DR),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+MODIFY_SECURITY_GROUP_ATTRIBUTE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _MSGAO,
+    {_sSI: _cMSGARo, _smit: None},
+    (_GIr, _MRUa),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.MAX_RULES_UPDATE, {_aQN: _MRUa, _sN: _mRU}),
+    ),
+)
+
+MODIFY_SECURITY_GROUP_ATTRIBUTE: StaticOperationSchema = (
+    23,
+    n0,
+    _MSGA,
+    0,
+    MODIFY_SECURITY_GROUP_ATTRIBUTE_INPUT,
+    MODIFY_SECURITY_GROUP_ATTRIBUTE_OUTPUT,
+    (),
+)
+
 SECURITY_GROUP_RULE_REQUEST: StaticSchema = (
     18,
     n0,
@@ -1555,16 +1596,4 @@ MODIFY_SECURITY_GROUP_RULES: StaticOperationSchema = (
     MODIFY_SECURITY_GROUP_RULES_INPUT,
     MODIFY_SECURITY_GROUP_RULES_OUTPUT,
     (),
-)
-
-CREATE_VOLUME_PERMISSION_MODIFICATIONS: StaticSchema = (
-    18,
-    n0,
-    _CVPM,
-    0,
-    (_Add_, _Remo),
-    (
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
-    ),
 )

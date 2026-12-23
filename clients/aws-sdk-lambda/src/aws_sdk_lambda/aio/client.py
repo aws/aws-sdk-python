@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from ..models import (
         AddLayerVersionPermissionOutput,
         AddPermissionOutput,
+        CancelDurableExecutionJobOutput,
         CheckpointDurableExecutionOutput,
         CreateAliasOutput,
         CreateCapacityProviderOutput,
@@ -56,6 +57,7 @@ if TYPE_CHECKING:
         GetCapacityProviderOutput,
         GetCodeSigningConfigOutput,
         GetDurableExecutionHistoryOutput,
+        GetDurableExecutionJobOutput,
         GetDurableExecutionOutput,
         GetDurableExecutionStateOutput,
         GetEventSourceMappingOutput,
@@ -80,6 +82,7 @@ if TYPE_CHECKING:
         ListAliasesOutput,
         ListCapacityProvidersOutput,
         ListCodeSigningConfigsOutput,
+        ListDurableExecutionJobsOutput,
         ListDurableExecutionsByFunctionOutput,
         ListEventSourceMappingsOutput,
         ListFunctionEventInvokeConfigsOutput,
@@ -110,6 +113,7 @@ if TYPE_CHECKING:
         SendDurableExecutionCallbackHeartbeatOutput,
         SendDurableExecutionCallbackSuccessOutput,
         StopDurableExecutionOutput,
+        StopDurableExecutionsByFunctionOutput,
         TagResourceOutput,
         UntagResourceOutput,
         UpdateAliasOutput,
@@ -324,6 +328,60 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         return await self._invoke(
             self._select_input(_models.ADD_PERMISSION, args, kwargs),
             _models.ADD_PERMISSION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def cancel_durable_execution_job(
+        self,
+        request: _models.CancelDurableExecutionJobInput
+        | _models.CancelDurableExecutionJobInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CancelDurableExecutionJobOutput: ...
+
+    @_overload
+    async def cancel_durable_execution_job(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CancelDurableExecutionJobInputDict],
+    ) -> CancelDurableExecutionJobOutput:
+        """
+        Cancels a job. The job status changes to `CANCELLING`, and then to
+        `CANCELLED`. If the job finishes before Lambda processes the
+        cancellation, its status changes to `COMPLETED`, `FAILED`, or
+        `TIMED_OUT` instead. Executions that the job already stopped stay
+        stopped.
+
+        If the job status is already `CANCELLING` or `CANCELLED`, this operation
+        returns a successful response with the current status. If the job
+        already finished with the status `COMPLETED`, `FAILED`, or `TIMED_OUT`,
+        this operation returns a `ResourceConflictException`.
+
+        For more information, see [Cancelling a
+        job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CancelDurableExecutionJobOutput`.
+        """
+
+    async def cancel_durable_execution_job(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CancelDurableExecutionJobOutput:
+        return await self._invoke(
+            self._select_input(_models.CANCEL_DURABLE_EXECUTION_JOB, args, kwargs),
+            _models.CANCEL_DURABLE_EXECUTION_JOB,
             [],
             plugins,
         )
@@ -796,6 +854,12 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         based on attributes with ABAC
         authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html).
         To add a version to the layer, use PublishLayerVersion.
+
+        If the layer name has versions but no layer resource, those versions
+        become versions of the new layer. Lambda uses the layer's tags for ABAC
+        on requests for those versions. The versions and their permissions don't
+        change. If a layer with this name already exists, `CreateLayer` returns
+        `ResourceConflictException`.
 
         The layer's `State` is `Pending` until the layer is ready. Use GetLayer
         to check when the `State` is `Active`.
@@ -1302,9 +1366,10 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         each version and the tags of the layer.
 
         The layer enters the `Deleting` state and might not be deleted
-        immediately. You can't recover a deleted layer. If the layer name has
-        versions but no layer resource, `DeleteLayer` returns
-        `ResourceNotFoundException`.
+        immediately. You can't recover a deleted layer. After you delete a
+        layer, it can take several minutes before you can create a layer with
+        the same name. If the layer name has versions but no layer resource,
+        `DeleteLayer` returns `ResourceNotFoundException`.
 
         Args:
             plugins:
@@ -1789,6 +1854,54 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
             output_token=("next_marker",),
             items=("events",),
             stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def get_durable_execution_job(
+        self,
+        request: _models.GetDurableExecutionJobInput
+        | _models.GetDurableExecutionJobInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetDurableExecutionJobOutput: ...
+
+    @_overload
+    async def get_durable_execution_job(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetDurableExecutionJobInputDict],
+    ) -> GetDurableExecutionJobOutput:
+        """
+        Returns details about a job, including its status. For a
+        `StopDurableExecutionsByFunction` job, the response also includes the
+        filters that you specified and how many executions the job has stopped.
+        Lambda keeps a job for at least 90 days after it finishes.
+
+        For more information, see [Tracking
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetDurableExecutionJobOutput`.
+        """
+
+    async def get_durable_execution_job(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetDurableExecutionJobOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_DURABLE_EXECUTION_JOB, args, kwargs),
+            _models.GET_DURABLE_EXECUTION_JOB,
+            [],
+            plugins,
         )
 
     @_overload
@@ -3799,6 +3912,128 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
             input_token="marker",
             output_token=("next_marker",),
             items=("code_signing_configs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_durable_execution_jobs(
+        self,
+        request: _models.ListDurableExecutionJobsInput
+        | _models.ListDurableExecutionJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListDurableExecutionJobsOutput: ...
+
+    @_overload
+    async def list_durable_execution_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListDurableExecutionJobsInputDict],
+    ) -> ListDurableExecutionJobsOutput:
+        """
+        Returns the jobs for a Lambda durable function, newest first. You can
+        filter the results by job status, job type, and whether the job is a dry
+        run.
+
+        If you specify a version in `FunctionName` or `Qualifier`, this
+        operation returns only the jobs that you started for that version, not
+        jobs that cover all versions. If you don't specify a version, this
+        operation returns every job for the function. A job that you just
+        started might not appear right away. To get a job by ID, call
+        `GetDurableExecutionJob`.
+
+        For more information, see [Tracking
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListDurableExecutionJobsOutput`.
+        """
+
+    async def list_durable_execution_jobs(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListDurableExecutionJobsOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_DURABLE_EXECUTION_JOBS, args, kwargs),
+            _models.LIST_DURABLE_EXECUTION_JOBS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_durable_execution_jobs(
+        self,
+        request: _models.ListDurableExecutionJobsInput
+        | _models.ListDurableExecutionJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]: ...
+
+    @_overload
+    def paginate_list_durable_execution_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDurableExecutionJobsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]:
+        """
+        Iterates the pages of the ListDurableExecutionJobs operation.
+
+        Takes the same request as `list_durable_execution_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDurableExecutionJobsOutput` pages.
+        """
+
+    def paginate_list_durable_execution_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DURABLE_EXECUTION_JOBS, args, kwargs),
+                _models.LIST_DURABLE_EXECUTION_JOBS,
+            ),
+            self.list_durable_execution_jobs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("jobs",),
             stop_on_same_token=stop_on_same_token,
         )
 
@@ -5990,6 +6225,82 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         return await self._invoke(
             self._select_input(_models.STOP_DURABLE_EXECUTION, args, kwargs),
             _models.STOP_DURABLE_EXECUTION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def stop_durable_executions_by_function(
+        self,
+        request: _models.StopDurableExecutionsByFunctionInput
+        | _models.StopDurableExecutionsByFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StopDurableExecutionsByFunctionOutput: ...
+
+    @_overload
+    async def stop_durable_executions_by_function(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StopDurableExecutionsByFunctionInputDict],
+    ) -> StopDurableExecutionsByFunctionOutput:
+        """
+        Starts a [durable execution
+        job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html)
+        that stops the durable executions of a Lambda durable function that
+        match the filters. Stopped executions change to `STOPPED` and can't be
+        resumed. You get a job ID back right away. To track the job, call
+        `GetDurableExecutionJob`, and to stop it, call
+        `CancelDurableExecutionJob`.
+
+        To use this operation, you must also have permission for
+        `lambda:StopDurableExecution` on the function's durable executions,
+        because the job stops each execution by calling `StopDurableExecution`
+        as you. If a stop request is denied or fails with an error that can't be
+        retried, the job fails, and `FailureReason` says why. Executions that
+        the job already stopped stay stopped. For more information, see
+        [Permissions for durable execution
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions).
+
+        The job can miss an execution that changes status while the job runs, or
+        one that started shortly before the job and isn't listed yet. If
+        matching executions remain after the job finishes, start another job.
+
+        A function version can have one active job (status `IN_PROGRESS` or
+        `CANCELLING`), and a job that covers all versions blocks every other job
+        for the function. A conflicting request returns a
+        `ResourceConflictException`. An account can have up to 5 active jobs in
+        each Amazon Web Services Region. Beyond that, this operation returns a
+        `TooManyRequestsException` with the reason `ConcurrentJobLimitExceeded`.
+        Wait for a job to finish, or cancel one, before you start another. For
+        more information, see [Stop job
+        limits](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits).
+
+        For more information, see [Stopping executions in
+        bulk](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StopDurableExecutionsByFunctionOutput`.
+        """
+
+    async def stop_durable_executions_by_function(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StopDurableExecutionsByFunctionOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.STOP_DURABLE_EXECUTIONS_BY_FUNCTION, args, kwargs
+            ),
+            _models.STOP_DURABLE_EXECUTIONS_BY_FUNCTION,
             [],
             plugins,
         )

@@ -38,6 +38,8 @@ _Pr = "Precedence"
 _FV = "FeedbackValue"
 _EIv = "EventId"
 _DRS = "DeviceRememberedStatus"
+_MLBI = "ManagedLoginBrandingId"
+_TI = "TermsId"
 _PNo = "PolicyName"
 _CDa = "CacheDuration"
 _URLP = "URLPatterns"
@@ -49,10 +51,10 @@ _AMt = "AttributeMapping"
 _II = "IdpIdentifiers"
 _AMc = "AcrMapping"
 _IPd = "IdentityProvider"
+_MLBN = "ManagedLoginBrandingName"
 _UCPV = "UseCognitoProvidedValues"
 _Set = "Settings"
 _As = "Assets"
-_MLBI = "ManagedLoginBrandingId"
 _MLB = "ManagedLoginBranding"
 _Id = "Identifier"
 _Sc = "Scopes"
@@ -61,7 +63,6 @@ _TN = "TermsName"
 _TS = "TermsSource"
 _Enf = "Enforcement"
 _Li = "Links"
-_TI = "TermsId"
 _Te = "Terms"
 _JI = "JobId"
 _Sta = "Status"
@@ -127,6 +128,11 @@ _LD = "LimitDefinition"
 _URL = "URL"
 _RAes = "ResourceArn"
 _Ta = "Tags"
+_SUIJI = "StartUserImportJobInput"
+_cSUIJR = "com.amazonaws.cognitoidentityprovider#StartUserImportJobRequest"
+_SUIJO = "StartUserImportJobOutput"
+_cSUIJRo = "com.amazonaws.cognitoidentityprovider#StartUserImportJobResponse"
+_SUIJ = "StartUserImportJob"
 _SWARI = "StartWebAuthnRegistrationInput"
 _cSWARR = "com.amazonaws.cognitoidentityprovider#StartWebAuthnRegistrationRequest"
 _SWARO = "StartWebAuthnRegistrationOutput"
@@ -260,6 +266,45 @@ _AWSCIPS = "AWSCognitoIdentityProviderService"
 _a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
 _sN = "smithy.api#xmlNamespace"
+
+START_USER_IMPORT_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SUIJI,
+    {_sSI: _cSUIJR, _smit: None},
+    (_UPI, _JI),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.USER_IMPORT_JOB_ID_TYPE, 1),
+    ),
+)
+
+START_USER_IMPORT_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SUIJO,
+    {_sSI: _cSUIJRo, _smith: None},
+    (_UIJ,),
+    ((lambda: schemas.USER_IMPORT_JOB_TYPE, 0),),
+)
+
+START_USER_IMPORT_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _SUIJ,
+    0,
+    START_USER_IMPORT_JOB_INPUT,
+    START_USER_IMPORT_JOB_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.PRECONDITION_NOT_MET_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 START_WEB_AUTHN_REGISTRATION_INPUT: StaticSchema = (
     18,
@@ -688,10 +733,11 @@ UPDATE_MANAGED_LOGIN_BRANDING_INPUT: StaticSchema = (
     n0,
     _UMLBI,
     {_sSI: _cUMLBR, _smit: None},
-    (_UPI, _MLBI, _UCPV, _Set, _As),
+    (_UPI, _MLBI, _MLBN, _UCPV, _Set, _As),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 0),
         (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 0),
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_NAME_TYPE, 0),
         (lambda: schemas.BOOLEAN_TYPE, {_smi: False}),
         (lambda: schemas.DOCUMENT, 0),
         (lambda: schemas.ASSET_LIST_TYPE, 0),

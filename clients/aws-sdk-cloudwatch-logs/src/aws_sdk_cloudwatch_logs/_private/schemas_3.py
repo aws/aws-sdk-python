@@ -14,6 +14,8 @@ _pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _FAILED = "FAILED"
 _sm = "smithy.api#default"
+_k = "key"
+_v = "value"
 _d = "description"
 _kKI = "kmsKeyId"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -56,13 +58,6 @@ _sta = "status"
 _aIc = "accountIdentifiers"
 _nT = "nextToken"
 _li = "limit"
-_DDDIe = "DescribeDeliveryDestinationsInput"
-_cDDDRo = "com.amazonaws.cloudwatchlogs#DescribeDeliveryDestinationsRequest"
-_na = "names"
-_DDDOe = "DescribeDeliveryDestinationsOutput"
-_cDDDRom = "com.amazonaws.cloudwatchlogs#DescribeDeliveryDestinationsResponse"
-_dD = "deliveryDestinations"
-_DDDe = "DescribeDeliveryDestinations"
 _FRA = "FilterResourceArns"
 _DDSIe = "DescribeDeliverySourcesInput"
 _cDDSRo = "com.amazonaws.cloudwatchlogs#DescribeDeliverySourcesRequest"
@@ -226,47 +221,12 @@ _ESF = "EmitSystemFields"
 _FSC = "FieldSelectionCriteria"
 _DKi = "DimensionsKey"
 _DVi = "DimensionsValue"
+_Di = "Dimensions"
+_MV = "MetricValue"
 _DMFOe = "DescribeMetricFiltersOutput"
 _cDMFRom = "com.amazonaws.cloudwatchlogs#DescribeMetricFiltersResponse"
 _mF = "metricFilters"
 _DMFe = "DescribeMetricFilters"
-
-DESCRIBE_DELIVERY_DESTINATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDDIe,
-    {_sSI: _cDDDRo, _smit: None},
-    (_nT, _li, _na),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.DESCRIBE_LIMIT, 0),
-        (lambda: schemas.DELIVERY_DESTINATION_NAMES, 0),
-    ),
-)
-
-DESCRIBE_DELIVERY_DESTINATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDDOe,
-    {_sSI: _cDDDRom, _smith: None},
-    (_dD, _nT),
-    ((lambda: schemas.DELIVERY_DESTINATIONS, 0), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-DESCRIBE_DELIVERY_DESTINATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDDe,
-    0,
-    DESCRIBE_DELIVERY_DESTINATIONS_INPUT,
-    DESCRIBE_DELIVERY_DESTINATIONS_OUTPUT,
-    (
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
 
 FILTER_RESOURCE_ARNS: StaticSchema = (
     16,
@@ -1030,3 +990,14 @@ FIELD_SELECTION_CRITERIA: StaticSchema = (3, n0, _FSC, 0)
 DIMENSIONS_KEY: StaticSchema = (3, n0, _DKi, 0)
 
 DIMENSIONS_VALUE: StaticSchema = (3, n0, _DVi, 0)
+
+DIMENSIONS: StaticSchema = (
+    17,
+    n0,
+    _Di,
+    0,
+    (_k, _v),
+    ((DIMENSIONS_KEY, 0), (DIMENSIONS_VALUE, 0)),
+)
+
+METRIC_VALUE: StaticSchema = (3, n0, _MV, 0)

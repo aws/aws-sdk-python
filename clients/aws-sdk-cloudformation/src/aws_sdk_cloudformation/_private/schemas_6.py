@@ -196,6 +196,10 @@ _SIRDSt = "StackInstanceResourceDriftsSummary"
 _SIRDSta = "StackInstanceResourceDriftsSummaries"
 _LSIRDO = "ListStackInstanceResourceDriftsOutput"
 _LSIRD = "ListStackInstanceResourceDrifts"
+_SIFN = "StackInstanceFilterName"
+_DS___ = "DETAILED_STATUS"
+_LOI_ = "LAST_OPERATION_ID"
+_DS____ = "DRIFT_STATUS"
 
 GET_STACK_POLICY_INPUT: StaticSchema = (
     18,
@@ -1060,4 +1064,13 @@ STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARIES: StaticSchema = (
     0,
     (_m,),
     ((STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARY, 0),),
+)
+
+STACK_INSTANCE_FILTER_NAME: StaticSchema = (
+    14,
+    n0,
+    _SIFN,
+    0,
+    (_DS___, _LOI_, _DS____),
+    ((-1, {_sV: _DS___}), (-1, {_sV: _LOI_}), (-1, {_sV: _DS____})),
 )

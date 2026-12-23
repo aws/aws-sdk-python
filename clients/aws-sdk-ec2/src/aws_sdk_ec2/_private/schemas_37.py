@@ -133,6 +133,7 @@ _uT = "updateTime"
 _can = "cancelled"
 _cl = "closed"
 _SFRI = "SpotFleetRequestId"
+_SFRIp = "SpotFleetRequestIds"
 _sFRI = "spotFleetRequestId"
 _SIRIp = "SpotInstanceRequestIds"
 _ope = "open"
@@ -226,10 +227,10 @@ _tag = "tag"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
-_mR = "maxResults"
+_mRa = "maxResults"
 _ETnd = "EndTime"
 _eTnd = "endTime"
 _IIma = "ImageIds"
@@ -250,6 +251,8 @@ _ITnsta = "InstanceTypes"
 _rIa = "ramdiskId"
 _PDr = "ProductDescription"
 _pDr = "productDescription"
+_DSFRI = "DescribeSpotFleetRequestsInput"
+_cDSFRR = "com.amazonaws.ec2#DescribeSpotFleetRequestsRequest"
 _nTo = "noTermination"
 _SFM = "SpotFleetMonitoring"
 _INISL = "InstanceNetworkInterfaceSpecificationList"
@@ -301,6 +304,11 @@ _sFRC = "spotFleetRequestConfig"
 _SFRSp = "SpotFleetRequestState"
 _sFRSp = "spotFleetRequestState"
 _SFRCS = "SpotFleetRequestConfigSet"
+_DSFRO = "DescribeSpotFleetRequestsOutput"
+_cDSFRRo = "com.amazonaws.ec2#DescribeSpotFleetRequestsResponse"
+_SFRCp = "SpotFleetRequestConfigs"
+_sFRCS = "spotFleetRequestConfigSet"
+_DSFR = "DescribeSpotFleetRequests"
 _DSIRI = "DescribeSpotInstanceRequestsInput"
 _cDSIRR = "com.amazonaws.ec2#DescribeSpotInstanceRequestsRequest"
 _RIME = "RunInstancesMonitoringEnabled"
@@ -394,7 +402,6 @@ _TDL = "TagDescriptionList"
 _DTOe = "DescribeTagsOutput"
 _cDTRom = "com.amazonaws.ec2#DescribeTagsResult"
 _DTes = "DescribeTags"
-_TMMR = "TrafficMirroringMaxResults"
 _TMFRIL = "TrafficMirrorFilterRuleIdList"
 _DTMFRIe = "DescribeTrafficMirrorFilterRulesInput"
 _cDTMFRRom = "com.amazonaws.ec2#DescribeTrafficMirrorFilterRulesRequest"
@@ -425,7 +432,42 @@ _cDTMSRoma = "com.amazonaws.ec2#DescribeTrafficMirrorSessionsResult"
 _TMSr = "TrafficMirrorSessions"
 _tMSS = "trafficMirrorSessionSet"
 _DTMSe = "DescribeTrafficMirrorSessions"
-_TMTIL = "TrafficMirrorTargetIdList"
+
+DESCRIBE_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSFRI,
+    {_sSI: _cDSFRR, _sm: None},
+    (_DR, _SFRIp, _NTex, _MRa),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (lambda: schemas.SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sN: _sFRI}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
+    ),
+)
+
+DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSFRO,
+    {_sSI: _cDSFRRo, _smit: None},
+    (_NTex, _SFRCp),
+    (
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: SPOT_FLEET_REQUEST_CONFIG_SET, {_aQN: _SFRCS, _sN: _sFRCS}),
+    ),
+)
+
+DESCRIBE_SPOT_FLEET_REQUESTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DSFR,
+    0,
+    DESCRIBE_SPOT_FLEET_REQUESTS_INPUT,
+    DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT,
+    (),
+)
 
 EXCESS_CAPACITY_TERMINATION_POLICY: StaticSchema = (
     14,
@@ -846,7 +888,7 @@ DESCRIBE_SPOT_INSTANCE_REQUESTS_INPUT: StaticSchema = (
     n0,
     _DSIRI,
     {_sSI: _cDSIRR, _sm: None},
-    (_NTex, _MR, _DR, _SIRIp, _Fil),
+    (_NTex, _MRa, _DR, _SIRIp, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.INTEGER, 0),
@@ -1161,7 +1203,7 @@ DESCRIBE_SPOT_PRICE_HISTORY_INPUT: StaticSchema = (
     n0,
     _DSPHI,
     {_sSI: _cDSPHR, _sm: None},
-    (_AZI, _DR, _ST, _ETnd, _ITnsta, _PDro, _Fil, _AZ, _MR, _NTex),
+    (_AZI, _DR, _ST, _ETnd, _ITnsta, _PDro, _Fil, _AZ, _MRa, _NTex),
     (
         (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
@@ -1171,7 +1213,7 @@ DESCRIBE_SPOT_PRICE_HISTORY_INPUT: StaticSchema = (
         (PRODUCT_DESCRIPTION_LIST, {_sN: _PDr}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1232,7 +1274,7 @@ DESCRIBE_STALE_SECURITY_GROUPS_INPUT: StaticSchema = (
     n0,
     _DSSGI,
     {_sSI: _cDSSGR, _sm: None},
-    (_DR, _MR, _NTex, _VI),
+    (_DR, _MRa, _NTex, _VI),
     (
         (lambda: schemas.BOOLEAN, 0),
         (DESCRIBE_STALE_SECURITY_GROUPS_MAX_RESULTS, 0),
@@ -1356,7 +1398,7 @@ DESCRIBE_STORE_IMAGE_TASKS_INPUT: StaticSchema = (
     n0,
     _DSITI,
     {_sSI: _cDSITR, _sm: None},
-    (_IIma, _DR, _Fil, _NTex, _MR),
+    (_IIma, _DR, _Fil, _NTex, _MRa),
     (
         (IMAGE_ID_LIST, {_sN: _IIm}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1490,7 +1532,7 @@ DESCRIBE_SUBNETS_INPUT: StaticSchema = (
     n0,
     _DSIescri,
     {_sSI: _cDSRomam, _sm: None},
-    (_Fil, _SI, _NTex, _MR, _DR),
+    (_Fil, _SI, _NTex, _MRa, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (SUBNET_ID_STRING_LIST, {_sN: _SIu}),
@@ -1564,11 +1606,11 @@ DESCRIBE_TAGS_INPUT: StaticSchema = (
     n0,
     _DTIes,
     {_sSI: _cDTRo, _sm: None},
-    (_DR, _Fil, _MR, _NTex),
+    (_DR, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1618,8 +1660,6 @@ TAG_DESCRIPTION_LIST: StaticSchema = (
     ((TAG_DESCRIPTION, {_sN: _i}),),
 )
 
-TRAFFIC_MIRRORING_MAX_RESULTS: StaticSchema = (7, n0, _TMMR, 0)
-
 TRAFFIC_MIRROR_FILTER_RULE_ID_LIST: StaticSchema = (
     16,
     n0,
@@ -1634,13 +1674,13 @@ DESCRIBE_TRAFFIC_MIRROR_FILTER_RULES_INPUT: StaticSchema = (
     n0,
     _DTMFRIe,
     {_sSI: _cDTMFRRom, _sm: None},
-    (_TMFRIr, _TMFI, _DR, _Fil, _MR, _NTex),
+    (_TMFRIr, _TMFI, _DR, _Fil, _MRa, _NTex),
     (
         (TRAFFIC_MIRROR_FILTER_RULE_ID_LIST, {_sN: _TMFRI}),
         (lambda: schemas.TRAFFIC_MIRROR_FILTER_ID, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRAFFIC_MIRRORING_MAX_RESULTS, 0),
+        (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1690,12 +1730,12 @@ DESCRIBE_TRAFFIC_MIRROR_FILTERS_INPUT: StaticSchema = (
     n0,
     _DTMFIe,
     {_sSI: _cDTMFRom, _sm: None},
-    (_TMFIr, _DR, _Fil, _MR, _NTex),
+    (_TMFIr, _DR, _Fil, _MRa, _NTex),
     (
         (TRAFFIC_MIRROR_FILTER_ID_LIST, {_sN: _TMFI}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRAFFIC_MIRRORING_MAX_RESULTS, 0),
+        (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1745,12 +1785,12 @@ DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT: StaticSchema = (
     n0,
     _DTMSIe,
     {_sSI: _cDTMSRom, _sm: None},
-    (_TMSIr, _DR, _Fil, _MR, _NTex),
+    (_TMSIr, _DR, _Fil, _MRa, _NTex),
     (
         (TRAFFIC_MIRROR_SESSION_ID_LIST, {_sN: _TMSI}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRAFFIC_MIRRORING_MAX_RESULTS, 0),
+        (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1762,7 +1802,7 @@ DESCRIBE_TRAFFIC_MIRROR_SESSIONS_OUTPUT: StaticSchema = (
     {_sSI: _cDTMSRoma, _smit: None},
     (_TMSr, _NTex),
     (
-        (lambda: TRAFFIC_MIRROR_SESSION_SET, {_aQN: _TMSS, _sN: _tMSS}),
+        (lambda: schemas.TRAFFIC_MIRROR_SESSION_SET, {_aQN: _TMSS, _sN: _tMSS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1775,22 +1815,4 @@ DESCRIBE_TRAFFIC_MIRROR_SESSIONS: StaticOperationSchema = (
     DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT,
     DESCRIBE_TRAFFIC_MIRROR_SESSIONS_OUTPUT,
     (),
-)
-
-TRAFFIC_MIRROR_SESSION_SET: StaticSchema = (
-    16,
-    n0,
-    _TMSS,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_SESSION, {_sN: _i}),),
-)
-
-TRAFFIC_MIRROR_TARGET_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _TMTIL,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_TARGET_ID, {_sN: _i}),),
 )

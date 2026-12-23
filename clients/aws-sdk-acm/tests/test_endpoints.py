@@ -550,9 +550,11 @@ RULES_CASES = [
             "ServiceType": "ACM-ACME",
         },
         {
-            "error": "ACME operations are only available in the aws and aws-us-gov partitions"
+            "endpoint": {
+                "url": "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"
+            }
         },
-        id="ACM-ACME in cn-north-1 returns partition error",
+        id="ACM-ACME standard endpoint for cn-north-1",
     ),
     param(
         {
@@ -562,9 +564,11 @@ RULES_CASES = [
             "ServiceType": "ACM-ACME",
         },
         {
-            "error": "ACME operations are only available in the aws and aws-us-gov partitions"
+            "endpoint": {
+                "url": "https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn"
+            }
         },
-        id="ACM-ACME in cn-northwest-1 returns partition error",
+        id="ACM-ACME standard endpoint for cn-northwest-1",
     ),
     param(
         {
@@ -673,6 +677,30 @@ RULES_CASES = [
     ),
     param(
         {
+            "Region": "cn-north-1",
+            "UseFIPS": True,
+            "UseDualStack": False,
+            "ServiceType": "ACM-ACME",
+        },
+        {"error": "FIPS endpoints are not available for ACME operations"},
+        id="ACM-ACME FIPS in cn-north-1 returns error",
+    ),
+    param(
+        {
+            "Region": "cn-north-1",
+            "UseFIPS": False,
+            "UseDualStack": True,
+            "ServiceType": "ACM-ACME",
+        },
+        {
+            "endpoint": {
+                "url": "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"
+            }
+        },
+        id="ACM-ACME with DualStack enabled for cn-north-1",
+    ),
+    param(
+        {
             "Region": "us-gov-west-1",
             "UseFIPS": True,
             "UseDualStack": False,
@@ -690,6 +718,30 @@ RULES_CASES = [
         },
         {"endpoint": {"url": "https://acm-inventory.us-iso-east-1.api.aws.ic.gov"}},
         id="ACM-INVENTORY standard endpoint for us-iso-east-1",
+    ),
+    param(
+        {
+            "Region": "eusc-de-east-1",
+            "UseFIPS": False,
+            "UseDualStack": False,
+            "ServiceType": "ACM-ACME",
+        },
+        {
+            "endpoint": {
+                "url": "https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu"
+            }
+        },
+        id="ACM-ACME standard endpoint for eusc-de-east-1",
+    ),
+    param(
+        {
+            "Region": "us-iso-east-1",
+            "UseFIPS": False,
+            "UseDualStack": False,
+            "ServiceType": "ACM-ACME",
+        },
+        {"endpoint": {"url": "https://acm-acme.us-iso-east-1.api.aws.ic.gov"}},
+        id="ACM-ACME standard endpoint for us-iso-east-1",
     ),
 ]
 

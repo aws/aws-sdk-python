@@ -7,6 +7,7 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
+_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _me = "member"
@@ -18,11 +19,15 @@ _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _V = "Value"
+_Id = "Identifier"
 _Na = "Name"
 _Ar = "Arn"
 _Fr = "Framework"
 _FV = "FrameworkVersion"
 _Ve = "Version"
+_ICn = "InferenceComponents"
+_Fil = "Filters"
+_Tar = "Target"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
 _STATUS = "STATUS"
@@ -30,7 +35,6 @@ _ASCENDING = "ASCENDING"
 _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
-_MPGN = "ModelPackageGroupName"
 _ENn = "EndpointName"
 _NCa = "NameContains"
 _WA = "WorkteamArn"
@@ -54,24 +58,12 @@ _MMCN = "ModelMonitorConfigName"
 _SME = "SageMakerEndpoint"
 _BMe = "BedrockModel"
 _MMCA = "ModelMonitorConfigArn"
-_MCan = "ManagedConfiguration"
-_MPGD = "ModelPackageGroupDescription"
-_MPGA = "ModelPackageGroupArn"
-_CAFO = "CrossAccountFilterOption"
-_MMCNOA = "ModelMonitorConfigNameOrArn"
 _TSSr = "TrackingServerStatus"
 _IAs = "IsActive"
 _CAreate = "CreatedAt"
 _LMA = "LastModifiedAt"
-_MPGS = "ModelPackageGroupStatus"
-_BOTH = "BOTH"
-_Bo = "Both"
-_SAc = "ScheduledAt"
-_SAt = "StartedAt"
-_EAnd = "EndedAt"
-_RCea = "ReasonCode"
-_TSra = "TracesSampled"
 _VERSION = "VERSION"
+_IRJn = "InferenceRecommendationsJobs"
 _STte = "StepType"
 _JCSo = "JobConfigSchemas"
 _JRCC = "JobReferenceCodeContains"
@@ -87,9 +79,34 @@ _CTA = "CreationTimeAfter"
 _CTB = "CreationTimeBefore"
 _LMTA = "LastModifiedTimeAfter"
 _LMTB = "LastModifiedTimeBefore"
-_Filte = "Filters"
 _Ite = "Items"
 _JDS = "JobDefinitionSummaries"
+_LICI = "ListInferenceComponentsInput"
+_ENE = "EndpointNameEquals"
+_VNE = "VariantNameEquals"
+_LICO = "ListInferenceComponentsOutput"
+_LIC = "ListInferenceComponents"
+_SIEB = "SortInferenceExperimentsBy"
+_LIEI = "ListInferenceExperimentsInput"
+_cLIER = "com.amazonaws.sagemaker#ListInferenceExperimentsRequest"
+_LIEO = "ListInferenceExperimentsOutput"
+_cLIERo = "com.amazonaws.sagemaker#ListInferenceExperimentsResponse"
+_IE = "InferenceExperiments"
+_LIE = "ListInferenceExperiments"
+_LIGI = "ListInferenceGatewaysInput"
+_cLIGR = "com.amazonaws.sagemaker#ListInferenceGatewaysRequest"
+_LIGO = "ListInferenceGatewaysOutput"
+_cLIGRo = "com.amazonaws.sagemaker#ListInferenceGatewaysResponse"
+_IGSnf = "InferenceGatewaySummaries"
+_LIG = "ListInferenceGateways"
+_LIRJSB = "ListInferenceRecommendationsJobsSortBy"
+_LIRJI = "ListInferenceRecommendationsJobsInput"
+_cLIRJR = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobsRequest"
+_MNE = "ModelNameEquals"
+_MPVAE = "ModelPackageVersionArnEquals"
+_LIRJO = "ListInferenceRecommendationsJobsOutput"
+_cLIRJRo = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobsResponse"
+_LIRJ = "ListInferenceRecommendationsJobs"
 _LIRJSI = "ListInferenceRecommendationsJobStepsInput"
 _cLIRJSR = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobStepsRequest"
 _LIRJSO = "ListInferenceRecommendationsJobStepsOutput"
@@ -216,34 +233,196 @@ _TTar = "TargetType"
 _TNar = "TargetName"
 _MMT = "ModelMonitorTarget"
 _MMCSo = "ModelMonitorConfigSummary"
-_Targ = "Target"
 _MMCSL = "ModelMonitorConfigSummaryList"
 _LMMCO = "ListModelMonitorConfigsOutput"
 _cLMMCRo = "com.amazonaws.sagemaker#ListModelMonitorConfigsResponse"
 _MMCSod = "ModelMonitorConfigSummaries"
 _LMMC = "ListModelMonitorConfigs"
-_LMMEI = "ListModelMonitorExecutionsInput"
-_cLMMER = "com.amazonaws.sagemaker#ListModelMonitorExecutionsRequest"
-_SAch = "ScheduledAfter"
-_SBc = "ScheduledBefore"
-_MMESo = "ModelMonitorExecutionSummary"
-_MMESL = "ModelMonitorExecutionSummaryList"
-_LMMEO = "ListModelMonitorExecutionsOutput"
-_cLMMERo = "com.amazonaws.sagemaker#ListModelMonitorExecutionsResponse"
-_MMESod = "ModelMonitorExecutionSummaries"
-_LMME = "ListModelMonitorExecutions"
-_MPGSB = "ModelPackageGroupSortBy"
-_LMPGI = "ListModelPackageGroupsInput"
-_MPGSo = "ModelPackageGroupSummary"
-_MPGSL = "ModelPackageGroupSummaryList"
-_LMPGO = "ListModelPackageGroupsOutput"
-_LMPG = "ListModelPackageGroups"
-_MPTo = "ModelPackageType"
-_VERSIONED = "VERSIONED"
-_Ver = "Versioned"
-_UNVERSIONED = "UNVERSIONED"
-_Unv = "Unversioned"
-_MPSB = "ModelPackageSortBy"
+
+LIST_INFERENCE_COMPONENTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LICI,
+    {_sm: None},
+    (_SBo, _SOo, _NTe, _MRa, _NCa, _CTB, _CTA, _LMTB, _LMTA, _SEt, _ENE, _VNE),
+    (
+        (lambda: schemas.INFERENCE_COMPONENT_SORT_KEY, 0),
+        (lambda: schemas.ORDER_KEY, 0),
+        (lambda: schemas.PAGINATION_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.INFERENCE_COMPONENT_NAME_CONTAINS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.INFERENCE_COMPONENT_STATUS, 0),
+        (lambda: schemas.ENDPOINT_NAME, 0),
+        (lambda: schemas.VARIANT_NAME, 0),
+    ),
+)
+
+LIST_INFERENCE_COMPONENTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LICO,
+    {_smi: None},
+    (_ICn, _NTe),
+    (
+        (lambda: schemas.INFERENCE_COMPONENT_SUMMARY_LIST, {_sO: None, _s: None}),
+        (lambda: schemas.PAGINATION_TOKEN, 0),
+    ),
+)
+
+LIST_INFERENCE_COMPONENTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LIC,
+    0,
+    LIST_INFERENCE_COMPONENTS_INPUT,
+    LIST_INFERENCE_COMPONENTS_OUTPUT,
+    (),
+)
+
+SORT_INFERENCE_EXPERIMENTS_BY: StaticSchema = (
+    14,
+    n0,
+    _SIEB,
+    0,
+    (_NAME, _CT__, _STATUS),
+    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S})),
+)
+
+LIST_INFERENCE_EXPERIMENTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LIEI,
+    {_sSI: _cLIER, _sm: None},
+    (_NCa, _T, _SEt, _CTA, _CTB, _LMTA, _LMTB, _SBo, _SOo, _NTe, _MRa),
+    (
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.INFERENCE_EXPERIMENT_TYPE, 0),
+        (lambda: schemas.INFERENCE_EXPERIMENT_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (SORT_INFERENCE_EXPERIMENTS_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+    ),
+)
+
+LIST_INFERENCE_EXPERIMENTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LIEO,
+    {_sSI: _cLIERo, _smi: None},
+    (_IE, _NTe),
+    ((lambda: schemas.INFERENCE_EXPERIMENT_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_INFERENCE_EXPERIMENTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LIE,
+    0,
+    LIST_INFERENCE_EXPERIMENTS_INPUT,
+    LIST_INFERENCE_EXPERIMENTS_OUTPUT,
+    (),
+)
+
+LIST_INFERENCE_GATEWAYS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LIGI,
+    {_sSI: _cLIGR, _sm: None},
+    (_Id, _Fil, _NTe, _MRa),
+    (
+        (lambda: schemas.GLOBAL_INFERENCE_GATEWAY_IDENTIFIER, {_sO: None, _s: None}),
+        (lambda: schemas.GLOBAL_INFERENCE_GATEWAY_MEMBER_FILTERS, 0),
+        (lambda: schemas.GLOBAL_INFERENCE_GATEWAY_NEXT_TOKEN, 0),
+        (lambda: schemas.GLOBAL_INFERENCE_GATEWAY_MAX_RESULTS, 0),
+    ),
+)
+
+LIST_INFERENCE_GATEWAYS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LIGO,
+    {_sSI: _cLIGRo, _smi: None},
+    (_IGSnf, _NTe),
+    (
+        (
+            lambda: schemas.GLOBAL_INFERENCE_GATEWAY_MEMBER_SUMMARIES,
+            {_sO: None, _s: None},
+        ),
+        (lambda: schemas.GLOBAL_INFERENCE_GATEWAY_NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_INFERENCE_GATEWAYS: StaticOperationSchema = (
+    23,
+    n0,
+    _LIG,
+    0,
+    LIST_INFERENCE_GATEWAYS_INPUT,
+    LIST_INFERENCE_GATEWAYS_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOBS_SORT_BY: StaticSchema = (
+    14,
+    n0,
+    _LIRJSB,
+    0,
+    (_NAME, _CT__, _STATUS),
+    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S})),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOBS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LIRJI,
+    {_sSI: _cLIRJR, _sm: None},
+    (_CTA, _CTB, _LMTA, _LMTB, _NCa, _SEt, _SBo, _SOo, _NTe, _MRa, _MNE, _MPVAE),
+    (
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.LAST_MODIFIED_TIME, 0),
+        (lambda: schemas.LAST_MODIFIED_TIME, 0),
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.RECOMMENDATION_JOB_STATUS, 0),
+        (LIST_INFERENCE_RECOMMENDATIONS_JOBS_SORT_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.MODEL_NAME, 0),
+        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
+    ),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOBS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LIRJO,
+    {_sSI: _cLIRJRo, _smi: None},
+    (_IRJn, _NTe),
+    (
+        (lambda: schemas.INFERENCE_RECOMMENDATIONS_JOBS, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOBS: StaticOperationSchema = (
+    23,
+    n0,
+    _LIRJ,
+    0,
+    LIST_INFERENCE_RECOMMENDATIONS_JOBS_INPUT,
+    LIST_INFERENCE_RECOMMENDATIONS_JOBS_OUTPUT,
+    (),
+)
 
 LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_INPUT: StaticSchema = (
     18,
@@ -1053,7 +1232,7 @@ MODEL_METADATA_SEARCH_EXPRESSION: StaticSchema = (
     n0,
     _MMSE,
     0,
-    (_Filte,),
+    (_Fil,),
     ((MODEL_METADATA_FILTERS, 0),),
 )
 
@@ -1180,7 +1359,7 @@ MODEL_MONITOR_CONFIG_SUMMARY: StaticSchema = (
     n0,
     _MMCSo,
     0,
-    (_MMCA, _MMCN, _S, _Targ, _CAreate),
+    (_MMCA, _MMCN, _S, _Tar, _CAreate),
     (
         (lambda: schemas.MODEL_MONITOR_CONFIG_ARN, {_sO: None, _s: None}),
         (lambda: schemas.MODEL_MONITOR_CONFIG_NAME, {_sO: None, _s: None}),
@@ -1197,159 +1376,4 @@ MODEL_MONITOR_CONFIG_SUMMARY_LIST: StaticSchema = (
     0,
     (_me,),
     ((MODEL_MONITOR_CONFIG_SUMMARY, 0),),
-)
-
-LIST_MODEL_MONITOR_EXECUTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LMMEI,
-    {_sSI: _cLMMER, _sm: None},
-    (_MMCNOA, _SEt, _SAch, _SBc, _NTe, _MRa),
-    (
-        (lambda: schemas.MODEL_MONITOR_CONFIG_NAME_OR_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_MONITOR_EXECUTION_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-    ),
-)
-
-LIST_MODEL_MONITOR_EXECUTIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LMMEO,
-    {_sSI: _cLMMERo, _smi: None},
-    (_MMESod, _NTe),
-    (
-        (lambda: MODEL_MONITOR_EXECUTION_SUMMARY_LIST, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_MODEL_MONITOR_EXECUTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _LMME,
-    0,
-    LIST_MODEL_MONITOR_EXECUTIONS_INPUT,
-    LIST_MODEL_MONITOR_EXECUTIONS_OUTPUT,
-    (),
-)
-
-MODEL_MONITOR_EXECUTION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _MMESo,
-    0,
-    (_SAc, _S, _SAt, _EAnd, _TSra, _RCea),
-    (
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_MONITOR_EXECUTION_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.MODEL_MONITOR_EXECUTION_COUNT, 0),
-        (lambda: schemas.MODEL_MONITOR_EXECUTION_REASON_CODE, 0),
-    ),
-)
-
-MODEL_MONITOR_EXECUTION_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _MMESL,
-    0,
-    (_me,),
-    ((MODEL_MONITOR_EXECUTION_SUMMARY, 0),),
-)
-
-MODEL_PACKAGE_GROUP_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _MPGSB,
-    0,
-    (_NAME, _CT__),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT})),
-)
-
-LIST_MODEL_PACKAGE_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LMPGI,
-    {_sm: None},
-    (_CTA, _CTB, _MRa, _NCa, _NTe, _SBo, _SOo, _CAFO),
-    (
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.NAME_CONTAINS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (MODEL_PACKAGE_GROUP_SORT_BY, 0),
-        (lambda: schemas.SORT_ORDER, 0),
-        (lambda: schemas.CROSS_ACCOUNT_FILTER_OPTION, 0),
-    ),
-)
-
-LIST_MODEL_PACKAGE_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LMPGO,
-    {_smi: None},
-    (_MPGSL, _NTe),
-    (
-        (lambda: MODEL_PACKAGE_GROUP_SUMMARY_LIST, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_MODEL_PACKAGE_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _LMPG,
-    0,
-    LIST_MODEL_PACKAGE_GROUPS_INPUT,
-    LIST_MODEL_PACKAGE_GROUPS_OUTPUT,
-    (),
-)
-
-MODEL_PACKAGE_GROUP_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _MPGSo,
-    0,
-    (_MPGN, _MPGA, _MPGD, _CT, _MPGS, _MCan),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_PACKAGE_GROUP_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_DESCRIPTION, 0),
-        (lambda: schemas.CREATION_TIME, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_PACKAGE_GROUP_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.MANAGED_CONFIGURATION, 0),
-    ),
-)
-
-MODEL_PACKAGE_GROUP_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _MPGSL,
-    0,
-    (_me,),
-    ((MODEL_PACKAGE_GROUP_SUMMARY, 0),),
-)
-
-MODEL_PACKAGE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _MPTo,
-    0,
-    (_VERSIONED, _UNVERSIONED, _BOTH),
-    ((-1, {_sV: _Ver}), (-1, {_sV: _Unv}), (-1, {_sV: _Bo})),
-)
-
-MODEL_PACKAGE_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _MPSB,
-    0,
-    (_NAME, _CT__),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT})),
 )

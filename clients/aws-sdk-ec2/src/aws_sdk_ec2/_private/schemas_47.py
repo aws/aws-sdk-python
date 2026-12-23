@@ -119,11 +119,13 @@ _rSPI = "routeServerPeerId"
 _Rout = "Routes"
 _RSout = "RouteSet"
 _rSou = "routeSet"
+_MR = "MaxRules"
+_mR = "maxRules"
 _TGMPI = "TransitGatewayMeteringPolicyId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _ITnsta = "InstanceTypes"
@@ -147,7 +149,6 @@ _activa = "activated"
 _IRWM = "InstanceRequirementsWithMetadata"
 _Scor = "Score"
 _scor = "score"
-_PLAS = "PrefixListAssociationSet"
 _GMPLEI = "GetManagedPrefixListEntriesInput"
 _cGMPLER = "com.amazonaws.ec2#GetManagedPrefixListEntriesRequest"
 _TVa = "TargetVersion"
@@ -387,21 +388,12 @@ _GTGPTAO = "GetTransitGatewayPolicyTableAssociationsOutput"
 _cGTGPTARo = "com.amazonaws.ec2#GetTransitGatewayPolicyTableAssociationsResult"
 _GTGPTA = "GetTransitGatewayPolicyTableAssociations"
 
-PREFIX_LIST_ASSOCIATION_SET: StaticSchema = (
-    16,
-    n0,
-    _PLAS,
-    0,
-    (_me,),
-    ((lambda: schemas.PREFIX_LIST_ASSOCIATION, {_sN: _i}),),
-)
-
 GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT: StaticSchema = (
     18,
     n0,
     _GMPLEI,
     {_sSI: _cGMPLER, _sm: None},
-    (_DR, _PLI, _TVa, _MR, _NTex),
+    (_DR, _PLI, _TVa, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
@@ -597,7 +589,7 @@ GET_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS_FINDINGS_INPUT: StaticSchema = (
     n0,
     _GNIASAFI,
     {_sSI: _cGNIASAFR, _sm: None},
-    (_NIASAI, _MR, _NTex, _DR),
+    (_NIASAI, _MRa, _NTex, _DR),
     (
         (
             lambda: schemas.NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS_ID,
@@ -932,7 +924,7 @@ GET_ROUTE_SERVER_ROUTING_DATABASE_INPUT: StaticSchema = (
     n0,
     _GRSRDI,
     {_sSI: _cGRSRDR, _sm: None},
-    (_RSI, _NTex, _MR, _DR, _Fil),
+    (_RSI, _NTex, _MRa, _DR, _Fil),
     (
         (lambda: schemas.ROUTE_SERVER_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
@@ -1048,7 +1040,7 @@ GET_SECURITY_GROUPS_FOR_VPC_INPUT: StaticSchema = (
     n0,
     _GSGFVI,
     {_sSI: _cGSGFVR, _sm: None},
-    (_VI, _NTex, _MR, _Fil, _DR),
+    (_VI, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
@@ -1085,7 +1077,7 @@ SECURITY_GROUP_FOR_VPC: StaticSchema = (
     n0,
     _SGFV,
     0,
-    (_Des, _GN, _OIw, _GIr, _Tag, _PVIr),
+    (_Des, _GN, _OIw, _GIr, _Tag, _PVIr, _MR),
     (
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.STRING, {_aQN: _GN, _sN: _gN}),
@@ -1093,6 +1085,7 @@ SECURITY_GROUP_FOR_VPC: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _GIr, _sN: _gIr}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (lambda: schemas.STRING, {_aQN: _PVIr, _sN: _pVIr}),
+        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
     ),
 )
 
@@ -1187,7 +1180,7 @@ GET_SPOT_PLACEMENT_SCORES_INPUT: StaticSchema = (
     n0,
     _GSPSI,
     {_sSI: _cGSPSR, _sm: None},
-    (_ITnsta, _TCar, _TCUT, _SAZi, _RNeg, _IRWM, _DR, _MR, _NTex, _ILZ),
+    (_ITnsta, _TCar, _TCUT, _SAZi, _RNeg, _IRWM, _DR, _MRa, _NTex, _ILZ),
     (
         (INSTANCE_TYPES, {_sN: _IT}),
         (SPOT_PLACEMENT_SCORES_TARGET_CAPACITY, {_sO: None, _smi: None}),
@@ -1253,7 +1246,7 @@ GET_SUBNET_CIDR_RESERVATIONS_INPUT: StaticSchema = (
     n0,
     _GSCRI,
     {_sSI: _cGSCRR, _sm: None},
-    (_Fil, _SIu, _DR, _NTex, _MR),
+    (_Fil, _SIu, _DR, _NTex, _MRa),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
@@ -1383,7 +1376,7 @@ GET_TRANSIT_GATEWAY_ATTACHMENT_PROPAGATIONS_INPUT: StaticSchema = (
     n0,
     _GTGAPI,
     {_sSI: _cGTGAPR, _sm: None},
-    (_TGAI, _Fil, _MR, _NTex, _DR),
+    (_TGAI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1444,7 +1437,7 @@ GET_TRANSIT_GATEWAY_METERING_POLICY_ENTRIES_INPUT: StaticSchema = (
     n0,
     _GTGMPEI,
     {_sSI: _cGTGMPER, _sm: None},
-    (_TGMPI, _Fil, _MR, _NTex, _DR),
+    (_TGMPI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_METERING_POLICY_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1493,7 +1486,7 @@ GET_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _GTGMDAI,
     {_sSI: _cGTGMDAR, _sm: None},
-    (_TGMDI, _Fil, _MR, _NTex, _DR),
+    (_TGMDI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1560,7 +1553,7 @@ GET_TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _GTGPTAI,
     {_sSI: _cGTGPTAR, _sm: None},
-    (_TGPTI, _Fil, _MR, _NTex, _DR),
+    (_TGPTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),

@@ -5721,7 +5721,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           policy is masked.
         - *Subscription filters* — Account-level and log-group-level
           subscription filters are additive. A log group can have up to 1
-          account-level and up to 2 log-group-level subscription filters.
+          account-level and up to 5 log-group-level subscription filters.
         - *Transformers* — A log-group-level transformer overrides the
           account-level transformer. If a log group has its own transformer, it
           ignores the account-level transformer policy.
@@ -5752,6 +5752,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           permissions.
         - To create a subscription filter policy, you must have the
           `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions.
+          For a policy that delivers to an OpenTelemetry Protocol (OTLP)
+          endpoint, you must also have `secretsmanager:GetSecretValue`
+          permission on the secret that the policy references. You must also
+          have `kms:Decrypt` permission on its key. If you can't read the
+          secret, the request fails with `AccessDeniedException`.
         - To create a transformer policy, you must have the
           `logs:PutTransformer` and `logs:PutAccountPolicy` permissions.
         - To create a field index policy, you must have the
@@ -5815,12 +5820,13 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         **Subscription filter policy**
 
         A subscription filter policy sets up a real-time feed of log events from
-        CloudWatch Logs to other Amazon Web Services services. Account-level
-        subscription filter policies apply to both existing log groups and log
-        groups that are created later in this account. Supported destinations
-        are Kinesis Data Streams, Firehose, and Lambda. When log events are sent
-        to the receiving service, they are Base64 encoded and compressed with
-        the GZIP format.
+        CloudWatch Logs to other Amazon Web Services services or to an OTLP
+        endpoint. Account-level subscription filter policies apply to both
+        existing log groups and log groups that are created later in this
+        account. CloudWatch Logs Base64 encodes log events and compresses them
+        with the GZIP format before it sends them to an Amazon Web Services
+        destination. For an OTLP endpoint, CloudWatch Logs sends OTLP protobuf
+        payloads compressed with the GZIP format.
 
         The following destinations are supported for subscription filters:
 
@@ -5834,12 +5840,16 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
           for cross-account delivery. Kinesis Data Streams and Firehose are
           supported as logical destinations.
+        - An HTTPS endpoint that accepts OTLP data, such as a third-party
+          observability platform. Specify it with `OtlpDestination` instead of
+          `DestinationArn`.
 
         Each account can have one account-level subscription filter policy per
         Region. If you are updating an existing filter, you must specify the
         correct name in `PolicyName`. To perform a `PutAccountPolicy`
         subscription filter operation for any destination except a Lambda
-        function, you must also have the `iam:PassRole` permission.
+        function or an OTLP endpoint, you must also have the `iam:PassRole`
+        permission.
 
         **Transformer policy**
 
@@ -5861,7 +5871,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         processor applies one type of transformation to the log events ingested
         into this log group. For more information about the available processors
         to use in a transformer, see [Processors that you can
-        use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+        use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
         Having log events in standardized format enables visibility across your
         applications for your log analysis, reporting, and alarming needs.
@@ -7221,9 +7231,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         specified log group. With subscription filters, you can subscribe to a
         real-time stream of log events ingested through
         [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html)
-        and have them delivered to a specific destination. When log events are
-        sent to the receiving service, they are Base64 encoded and compressed
-        with the GZIP format.
+        and have them delivered to a specific destination. CloudWatch Logs
+        Base64 encodes log events and compresses them with the GZIP format
+        before it sends them to an Amazon Web Services destination. For an
+        OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP
+        protobuf payloads compressed with the GZIP format.
 
         The following destinations are supported for subscription filters:
 
@@ -7238,22 +7250,29 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           same account as the subscription filter, for same-account delivery.
         - An Lambda function that belongs to the same account as the
           subscription filter, for same-account delivery.
+        - An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data,
+          such as a third-party observability platform. Specify it with
+          `otlpDestination` instead of `destinationArn`.
 
-        Each log group can have up to two subscription filters associated with
+        Each log group can have up to five subscription filters associated with
         it. If you are updating an existing filter, you must specify the correct
         name in `filterName`.
 
         Using regular expressions in filter patterns is supported. For these
-        filters, there is a quotas of quota of two regular expression patterns
-        within a single filter pattern. There is also a quota of five regular
-        expression patterns per log group. For more information about using
-        regular expressions in filter patterns, see [Filter pattern syntax for
-        metric filters, subscription filters, filter log events, and Live
+        filters, there is a quota of two regular expression patterns within a
+        single filter pattern. There is also a quota of five regular expression
+        patterns per log group. For more information about using regular
+        expressions in filter patterns, see [Filter pattern syntax for metric
+        filters, subscription filters, filter log events, and Live
         Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
 
         To perform a `PutSubscriptionFilter` operation for any destination
-        except a Lambda function, you must also have the `iam:PassRole`
-        permission.
+        except a Lambda function or an OTLP endpoint, you must also have the
+        `iam:PassRole` permission. For an OTLP endpoint, you don't need
+        `iam:PassRole`. Instead, you must also have permission to read the
+        secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue`
+        on the secret and `kms:Decrypt` on its key. If you can't read the
+        secret, the request fails with `AccessDeniedException`.
 
         Args:
             plugins:
@@ -7360,7 +7379,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         that you list them, like a pipeline. For more information about the
         available processors to use in a transformer, see [Processors that you
         can
-        use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+        use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
         Having log events in standardized format enables visibility across your
         applications for your log analysis, reporting, and alarming needs.

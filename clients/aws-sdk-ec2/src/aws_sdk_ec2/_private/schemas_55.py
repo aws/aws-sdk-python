@@ -147,7 +147,7 @@ _gIA = "groupIpAddress"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _ISnst = "InstancesSet"
 _iSns = "instancesSet"
@@ -588,7 +588,7 @@ SEARCH_LOCAL_GATEWAY_ROUTES_INPUT: StaticSchema = (
     n0,
     _SLGRI,
     {_sSI: _cSLGRR, _sm: None},
-    (_LGRTI, _Fil, _MR, _NTex, _DR),
+    (_LGRTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.LOCAL_GATEWAY_ROUTETABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -634,7 +634,7 @@ SEARCH_TRANSIT_GATEWAY_MULTICAST_GROUPS_INPUT: StaticSchema = (
     n0,
     _STGMGI,
     {_sSI: _cSTGMGR, _sm: None},
-    (_TGMDI, _Fil, _MR, _NTex, _DR),
+    (_TGMDI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -713,7 +713,7 @@ SEARCH_TRANSIT_GATEWAY_ROUTES_INPUT: StaticSchema = (
     n0,
     _STGRI,
     {_sSI: _cSTGRR, _sm: None},
-    (_TGRTI, _Fil, _MR, _DR, _NTex),
+    (_TGRTI, _Fil, _MRa, _DR, _NTex),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sO: None, _sN: _Fi, _smi: None}),

@@ -30,6 +30,7 @@ if TYPE_CHECKING:
         CreateCustomVerificationEmailTemplateOutput,
         CreateDedicatedIpPoolOutput,
         CreateDeliverabilityTestReportOutput,
+        CreateDnsSetupUrlOutput,
         CreateEmailIdentityOutput,
         CreateEmailIdentityPolicyOutput,
         CreateEmailTemplateOutput,
@@ -71,9 +72,11 @@ if TYPE_CHECKING:
         GetEmailIdentityPoliciesOutput,
         GetEmailTemplateOutput,
         GetExportJobOutput,
+        GetHealthOutput,
         GetImportJobOutput,
         GetMessageInsightsOutput,
         GetMultiRegionEndpointOutput,
+        GetRecommendationOutput,
         GetReputationEntityOutput,
         GetSuppressedDestinationOutput,
         GetTenantOutput,
@@ -90,6 +93,7 @@ if TYPE_CHECKING:
         ListExportJobsOutput,
         ListImportJobsOutput,
         ListMultiRegionEndpointsOutput,
+        ListRecommendationEventsOutput,
         ListRecommendationsOutput,
         ListReputationEntitiesOutput,
         ListResourceTenantsOutput,
@@ -135,6 +139,7 @@ if TYPE_CHECKING:
         UpdateCustomVerificationEmailTemplateOutput,
         UpdateEmailIdentityPolicyOutput,
         UpdateEmailTemplateOutput,
+        UpdateRecommendationOutput,
         UpdateReputationEntityCustomerManagedStatusOutput,
         UpdateReputationEntityPolicyOutput,
     )
@@ -635,6 +640,88 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         return await self._invoke(
             self._select_input(_models.CREATE_DELIVERABILITY_TEST_REPORT, args, kwargs),
             _models.CREATE_DELIVERABILITY_TEST_REPORT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_dns_setup_url(
+        self,
+        request: _models.CreateDnsSetupUrlInput | _models.CreateDnsSetupUrlInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateDnsSetupUrlOutput: ...
+
+    @_overload
+    async def create_dns_setup_url(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateDnsSetupUrlInputDict],
+    ) -> CreateDnsSetupUrlOutput:
+        """
+        Returns a DNS setup URL that you open at the DNS provider of a domain
+        identity to review and approve the DNS records that Amazon SES
+        recommends. Amazon SES doesn't write any DNS records itself. Your DNS
+        provider publishes them only after you approve them there.
+
+        To choose which record sets to request, supply the matching block in the
+        request. You can request the following record sets:
+
+        - `Dkim` – Easy DKIM.
+        - `MailFrom` – A custom MAIL FROM domain.
+        - `Dmarc` – Domain-based Message Authentication, Reporting, and
+          Conformance (DMARC).
+        - `Tracking` – Open and click tracking.
+        - `Bimi` – Brand Indicators for Message Identification (BIMI).
+
+        You must supply at least one of these blocks. If you don't, the request
+        returns a `BadRequestException`.
+
+        For each record set that you request, the `SetupRecords` field in the
+        response reports whether that set was `INCLUDED` in the URL or
+        `SKIPPED`. When a set is skipped, the field also reports the reason.
+
+        Amazon SES skips a record set for one of the following reasons:
+
+        - The records already exist, and Amazon SES keeps them.
+        - The records would conflict with records that Amazon SES manages, or
+          Amazon SES can't resolve the DNS name.
+        - The identity has nothing to publish for the set.
+        - The identity doesn't use Easy DKIM for signing.
+
+        The response includes `SetupUrl` only when at least one requested record
+        set is `INCLUDED`. When no record set is included, the response omits
+        `SetupUrl` and reports the outcome for each requested set. For manual
+        setup, get the DKIM tokens and MAIL FROM domain from `GetEmailIdentity`.
+
+        The `EmailIdentity` that you specify must be a domain identity in your
+        account. If you specify an email address identity, the request returns a
+        `BadRequestException`. If the domain identity doesn't exist in your
+        account, the request returns a `NotFoundException`.
+
+        If the domain's DNS provider doesn't support automatic setup, the
+        request returns a `DnsSetupNotSupportedException`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateDnsSetupUrlOutput`.
+        """
+
+    async def create_dns_setup_url(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateDnsSetupUrlOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_DNS_SETUP_URL, args, kwargs),
+            _models.CREATE_DNS_SETUP_URL,
             [],
             plugins,
         )
@@ -1221,6 +1308,9 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
     ) -> DeleteContactListOutput:
         """
         Deletes a contact list and all of the contacts on that list.
+
+        While a configuration set uses the contact list in its
+        `ContactListOptions`, the request fails.
 
         Args:
             plugins:
@@ -2642,6 +2732,50 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         )
 
     @_overload
+    async def get_health(
+        self,
+        request: _models.GetHealthInput | _models.GetHealthInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetHealthOutput: ...
+
+    @_overload
+    async def get_health(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetHealthInputDict],
+    ) -> GetHealthOutput:
+        """
+        Retrieves the health of your Amazon SES account in the current Amazon
+        Web Services Region: a score out of 100, its status, and the state of
+        each vital. For each vital, the response lists the issues that lower its
+        score and the recommendations that fix them.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetHealthOutput`.
+        """
+
+    async def get_health(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetHealthOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_HEALTH, args, kwargs),
+            _models.GET_HEALTH,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_import_job(
         self,
         request: _models.GetImportJobInput | _models.GetImportJobInputDict,
@@ -2768,6 +2902,48 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         return await self._invoke(
             self._select_input(_models.GET_MULTI_REGION_ENDPOINT, args, kwargs),
             _models.GET_MULTI_REGION_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_recommendation(
+        self,
+        request: _models.GetRecommendationInput | _models.GetRecommendationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetRecommendationOutput: ...
+
+    @_overload
+    async def get_recommendation(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetRecommendationInputDict],
+    ) -> GetRecommendationOutput:
+        """
+        Retrieves details about a recommendation for your Amazon SES account in
+        the current Amazon Web Services Region.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetRecommendationOutput`.
+        """
+
+    async def get_recommendation(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetRecommendationOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_RECOMMENDATION, args, kwargs),
+            _models.GET_RECOMMENDATION,
             [],
             plugins,
         )
@@ -4313,6 +4489,118 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         )
 
     @_overload
+    async def list_recommendation_events(
+        self,
+        request: _models.ListRecommendationEventsInput
+        | _models.ListRecommendationEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListRecommendationEventsOutput: ...
+
+    @_overload
+    async def list_recommendation_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListRecommendationEventsInputDict],
+    ) -> ListRecommendationEventsOutput:
+        """
+        Lists the history of a recommendation in your Amazon SES account in the
+        current Amazon Web Services Region: what Amazon SES observed, each
+        decision and change, and what Amazon SES observed after a change.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListRecommendationEventsOutput`.
+        """
+
+    async def list_recommendation_events(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListRecommendationEventsOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_RECOMMENDATION_EVENTS, args, kwargs),
+            _models.LIST_RECOMMENDATION_EVENTS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_recommendation_events(
+        self,
+        request: _models.ListRecommendationEventsInput
+        | _models.ListRecommendationEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]: ...
+
+    @_overload
+    def paginate_list_recommendation_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRecommendationEventsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]:
+        """
+        Iterates the pages of the ListRecommendationEvents operation.
+
+        Takes the same request as `list_recommendation_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRecommendationEventsOutput` pages.
+        """
+
+    def paginate_list_recommendation_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RECOMMENDATION_EVENTS, args, kwargs),
+                _models.LIST_RECOMMENDATION_EVENTS,
+            ),
+            self.list_recommendation_events,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_recommendations(
         self,
         request: _models.ListRecommendationsInput
@@ -5391,9 +5679,9 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         **kwargs: _Unpack[_models.PutConfigurationSetDeliveryOptionsInputDict],
     ) -> PutConfigurationSetDeliveryOptionsOutput:
         """
-        Associate a configuration set with a dedicated IP pool. You can use
-        dedicated IP pools to create groups of dedicated IP addresses for
-        sending specific types of email.
+        Specify the delivery options for a configuration set. You can associate
+        the configuration set with a dedicated IP pool, and set its TLS policy,
+        maximum delivery time, and shared pool delivery mode.
 
         Args:
             plugins:
@@ -6621,8 +6909,15 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         **kwargs: _Unpack[_models.UpdateContactListInputDict],
     ) -> UpdateContactListOutput:
         """
-        Updates contact list metadata. This operation does a complete
-        replacement.
+        Updates contact list metadata. The request replaces the description and
+        the topics of the contact list. If you don't specify `Description` or
+        `Topics`, Amazon SES API v2 removes it from the contact list. The
+        contact attributes schema changes only if you specify
+        `AttributesSchema`.
+
+        The request fails if it removes a topic that a configuration set uses in
+        its `ContactListOptions`, or if it specifies a different
+        `SubscriptionManagement` value for an existing topic.
 
         Args:
             plugins:
@@ -6794,6 +7089,65 @@ class AsyncSESv2Client(AsyncAwsClient[AsyncSESv2Config]):
         return await self._invoke(
             self._select_input(_models.UPDATE_EMAIL_TEMPLATE, args, kwargs),
             _models.UPDATE_EMAIL_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def update_recommendation(
+        self,
+        request: _models.UpdateRecommendationInput
+        | _models.UpdateRecommendationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateRecommendationOutput: ...
+
+    @_overload
+    async def update_recommendation(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateRecommendationInputDict],
+    ) -> UpdateRecommendationOutput:
+        """
+        Records your decision on a recommendation in your Amazon SES account in
+        the current Amazon Web Services Region. `ACCEPTED` lets Amazon SES make
+        the change that the recommendation's action describes. `REJECTED`
+        declines the change.
+
+        A successful response confirms that your decision is recorded. Action
+        execution is asynchronous. Use `GetRecommendation` to check progress. An
+        action status of `SUCCESS` means the action completed. A recommendation
+        status of `FIXED` means the success condition has been met.
+
+        Retry a failed request with the same decision. Repeating a recorded
+        decision preserves it. Retrying `ACCEPTED` can resume action execution.
+
+        `ConflictException` indicates that the decision conflicts with the
+        recommendation's current state. `BadRequestException` indicates a
+        request with no decision to record, because it omits the optional
+        `Status`. `NotFoundException` indicates that the recommendation or
+        action is unavailable.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateRecommendationOutput`.
+        """
+
+    async def update_recommendation(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateRecommendationOutput:
+        return await self._invoke(
+            self._select_input(_models.UPDATE_RECOMMENDATION, args, kwargs),
+            _models.UPDATE_RECOMMENDATION,
             [],
             plugins,
         )

@@ -9,9 +9,9 @@ n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
+_IC = "InstanceCount"
 _IT = "InstanceType"
 _me = "member"
-_APLc = "AcceleratorPartitionLayouts"
 _RA = "RoleArn"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
@@ -22,36 +22,44 @@ _D = "Disabled"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
+_SUr = "S3Uri"
 _Ur = "Url"
+_De = "Description"
 _Tag = "Tags"
+_VCp = "VpcConfig"
 _SGIe = "SecurityGroupIds"
-_CRP = "CapacityReservationPreference"
-_CRC = "CapacityReservationConfig"
+_SOL = "S3OutputLocation"
+_CCl = "ClusterConfig"
 _Pe = "Pending"
 _Del = "Deleting"
+_FSI = "FileSystemId"
 _KKI = "KmsKeyId"
 _SOP = "S3OutputPath"
 _VSIGB = "VolumeSizeInGB"
+_VKKI = "VolumeKmsKeyId"
+_MRIS = "MaxRuntimeInSeconds"
+_SCt = "StoppingCondition"
+_QPA = "QProfileArn"
 _AQS = "AmazonQSettings"
 _DI = "DomainId"
 _IS = "InService"
+_MPo = "MountPath"
+_ALM = "AppLifecycleManagement"
 _ANAT = "AppNetworkAccessType"
 _ASGM = "AppSecurityGroupManagement"
+_UPA = "UserProfileArn"
+_ARA = "AssumableRoleArns"
 _DSU = "DestinationS3Uri"
 _OCu = "OutputConfig"
 _AMu = "AuthMode"
 _TRAINING = "TRAINING"
+_EICTE = "EnableInterContainerTrafficEncryption"
 _AMHEFS = "AutoMountHomeEFS"
-_DAD = "DEFAULT_AS_DOMAIN"
-_DADe = "DefaultAsDomain"
-_ARC = "AutoRollbackConfig"
-_Ala = "Alarms"
 _METIS = "MaximumExecutionTimeoutInSeconds"
 _WIIS = "WaitIntervalInSeconds"
 _BGUP = "BlueGreenUpdatePolicy"
 _SKKI = "S3KmsKeyId"
 _CAS = "CanvasAppSettings"
-_MRAle = "MlReservationArn"
 _HPC = "HyperPodClusters"
 _ENDPOINTS = "ENDPOINTS"
 _Endp = "Endpoints"
@@ -65,27 +73,81 @@ _ARCu = "AutoRollbackConfiguration"
 _DCe = "DeploymentConfig"
 _Up = "Updating"
 _ERx = "ExecutionRole"
-_MIC = "MinInstanceCount"
+_CIus = "CustomImages"
+_LCAi = "LifecycleConfigArns"
 _CEAS = "CodeEditorAppSettings"
 _DRS = "DefaultResourceSpec"
+_BILCA = "BuiltInLifecycleConfigArn"
+_CRod = "CodeRepositories"
+_UG = "UserGroup"
 _CJN = "CompilationJobName"
-_Stra = "Strategy"
-_MPFIS = "MetricPublishFrequencyInSeconds"
 _PIroj = "ProjectId"
+_NCe = "NetworkConfig"
 _ENn = "EndpointName"
+_DQAS = "DataQualityAppSpecification"
+_DQBC = "DataQualityBaselineConfig"
+_DQJI = "DataQualityJobInput"
+_MCC = "MonitoringClusterConfig"
+_MRon = "MonitoringResources"
+_MNC = "MonitoringNetworkConfig"
+_ENI = "EnableNetworkIsolation"
+_MMRIS = "MonitoringMaxRuntimeInSeconds"
+_MSC = "MonitoringStoppingCondition"
+_CDQJDI = "CreateDataQualityJobDefinitionInput"
+_cCDQJDR = "com.amazonaws.sagemaker#CreateDataQualityJobDefinitionRequest"
+_JDN = "JobDefinitionName"
+_DQJOC = "DataQualityJobOutputConfig"
+_JR = "JobResources"
+_CDQJDO = "CreateDataQualityJobDefinitionOutput"
+_cCDQJDRo = "com.amazonaws.sagemaker#CreateDataQualityJobDefinitionResponse"
+_JDA = "JobDefinitionArn"
+_CDQJD = "CreateDataQualityJobDefinition"
+_DFD = "DeviceFleetDescription"
+_EIRA = "EnableIotRoleAlias"
+_EPDT = "EdgePresetDeploymentType"
+_GVC = "GreengrassV2Component"
+_EOC = "EdgeOutputConfig"
+_PDT = "PresetDeploymentType"
+_PDC = "PresetDeploymentConfig"
+_CDFI = "CreateDeviceFleetInput"
+_cCDFR = "com.amazonaws.sagemaker#CreateDeviceFleetRequest"
 _DFN = "DeviceFleetName"
+_CDFO = "CreateDeviceFleetOutput"
 _sU = "smithy.api#Unit"
+_CDF = "CreateDeviceFleet"
+_FSP = "FileSystemPath"
+_EFSFSC = "EFSFileSystemConfig"
+_FSLFSC = "FSxLustreFileSystemConfig"
+_SSUc = "S3SchemaUri"
+_SFSC = "S3FileSystemConfig"
+_CFSC = "CustomFileSystemConfig"
 _CFSCu = "CustomFileSystemConfigs"
+_Gi = "Gid"
+_Ui = "Uid"
 _CPUC = "CustomPosixUserConfig"
+_ERAx = "ExecutionRoleArns"
+_ESm = "EmrSettings"
 _JLAS = "JupyterLabAppSettings"
 _JSAS = "JupyterServerAppSettings"
 _KGAS = "KernelGatewayAppSettings"
+_DESS = "DefaultEbsStorageSettings"
+_DEVSIG = "DefaultEbsVolumeSizeInGb"
+_MEVSIG = "MaximumEbsVolumeSizeInGb"
+_DSSS = "DefaultSpaceStorageSettings"
 _DSS = "DefaultSpaceSettings"
 _SGe = "SecurityGroups"
 _SSS = "SpaceStorageSettings"
 _RSAS = "RSessionAppSettings"
+_RSSPAS = "RStudioServerProAccessStatus"
+_RSSPUG = "RStudioServerProUserGroup"
+_Adm = "Admin"
+_RSA = "R_STUDIO_ADMIN"
+_Us = "User"
+_RSU = "R_STUDIO_USER"
 _RSSPASt = "RStudioServerProAppSettings"
+_AScc = "AccessStatus"
 _NOO = "NotebookOutputOption"
+_All = "Allowed"
 _SSh = "SharingSettings"
 _SWP = "StudioWebPortal"
 _ERSNM = "ExecutionRoleSessionNameMode"
@@ -262,124 +324,378 @@ _DCC = "DataCaptureConfig"
 _ISP = "InitialSamplingPercentage"
 _COa = "CaptureOptions"
 _ECx = "ExplainerConfig"
-_EDO = "EnableDetailedObservability"
-_EEM = "EnableEnhancedMetrics"
-_MCe = "MetricsConfig"
-_PVAT = "ProductionVariantAcceleratorType"
-_MEM_ = "ML_EIA1_MEDIUM"
-_mle = "ml.eia1.medium"
-_MEL_ = "ML_EIA1_LARGE"
-_mlei = "ml.eia1.large"
-_MEX = "ML_EIA1_XLARGE"
-_mleia = "ml.eia1.xlarge"
-_MEM__ = "ML_EIA2_MEDIUM"
-_mleiam = "ml.eia2.medium"
-_MEL__ = "ML_EIA2_LARGE"
-_mleial = "ml.eia2.large"
-_MEX_ = "ML_EIA2_XLARGE"
-_mleiax = "ml.eia2.xlarge"
-_PVCRC = "ProductionVariantCapacityReservationConfig"
-_PVCSHCTIS = "ProductionVariantContainerStartupHealthCheckTimeoutInSeconds"
-_PVCDC = "ProductionVariantCoreDumpConfig"
-_PVSSMA = "ProductionVariantSSMAccess"
-_PVIAV = "ProductionVariantInferenceAmiVersion"
-_AG = "AL2_GPU_2"
-_aasig = "al2-ami-sagemaker-inference-gpu-2"
-_AG_ = "AL2_GPU_2_1"
-_aasig_ = "al2-ami-sagemaker-inference-gpu-2-1"
-_AG__ = "AL2_GPU_3_1"
-_aasig__ = "al2-ami-sagemaker-inference-gpu-3-1"
-_AN_ = "AL2_NEURON_2"
-_aasin = "al2-ami-sagemaker-inference-neuron-2"
-_AG___ = "AL2023_GPU_4_1"
-_aasig___ = "al2023-ami-sagemaker-inference-gpu-4-1"
-_ITC = "InitialTaskCount"
-_VW = "VariantWeight"
-_IPP = "InstancePoolPriority"
-_IPnsta = "InstancePool"
-_MNO = "ModelNameOverride"
-_Pri = "Priority"
-_IPLn = "InstancePoolList"
-_MISMIC = "ManagedInstanceScalingMaxInstanceCount"
-_MISMICa = "ManagedInstanceScalingMinInstanceCount"
-_MISCIM = "ManagedInstanceScalingCooldownInMinutes"
-_MISMSS = "ManagedInstanceScalingMaximumStepSize"
-_MISSIS = "ManagedInstanceScalingScaleInStrategy"
-_IR__ = "IDLE_RELEASE"
-_CONSOLIDATION = "CONSOLIDATION"
-_PVMISSIP = "ProductionVariantManagedInstanceScalingScaleInPolicy"
-_MSSa = "MaximumStepSize"
-_CIM = "CooldownInMinutes"
-_MISS = "ManagedInstanceScalingStatus"
-_PVMIS = "ProductionVariantManagedInstanceScaling"
-_MICa = "MaxInstanceCount"
-_SIP = "ScaleInPolicy"
-_PVMDDTIS = "ProductionVariantModelDataDownloadTimeoutInSeconds"
-_PARCT = "PrefixAwareRoutingConcurrencyThreshold"
-_PARPL = "PrefixAwareRoutingPrefixLength"
-_PARC = "PrefixAwareRoutingConfig"
-_PL = "PrefixLength"
-_CTonc = "ConcurrencyThreshold"
-_RSou = "RoutingStrategy"
-_LOR = "LEAST_OUTSTANDING_REQUESTS"
-_RANDOM = "RANDOM"
-_PA_ = "PREFIX_AWARE"
-_KA = "KV_AWARE"
-_PVRC = "ProductionVariantRoutingConfig"
-_SMC = "ServerlessMaxConcurrency"
-_SMSIMB = "ServerlessMemorySizeInMB"
-_SPC = "ServerlessProvisionedConcurrency"
-_PVSC = "ProductionVariantServerlessConfig"
-_MSIMB = "MemorySizeInMB"
-_MCax = "MaxConcurrency"
-_PCro = "ProvisionedConcurrency"
-_VIPTIS = "VariantInstanceProvisionTimeoutInSeconds"
-_VN = "VariantName"
-_PVVSIGB = "ProductionVariantVolumeSizeInGB"
-_PVr = "ProductionVariant"
-_IIC = "InitialInstanceCount"
-_IPnstan = "InstancePools"
-_IVW = "InitialVariantWeight"
-_ATc = "AcceleratorType"
-_CDC = "CoreDumpConfig"
-_SCer = "ServerlessConfig"
-_MDDTIS = "ModelDataDownloadTimeoutInSeconds"
-_CSHCTIS = "ContainerStartupHealthCheckTimeoutInSeconds"
-_ESSMA = "EnableSSMAccess"
-_MIS = "ManagedInstanceScaling"
-_RCou = "RoutingConfig"
-_IAV = "InferenceAmiVersion"
-_PVL = "ProductionVariantList"
-_ETna = "EnableTracing"
-_TCra = "TracingConfig"
-_LPDSU = "LargePayloadDeliveryS3Uri"
-_TCas = "TaskCount"
 _DCCS = "DataCaptureConfigSummary"
 _CSPu = "CurrentSamplingPercentage"
-_DIep = "DeployedImage"
-_SIp = "SpecifiedImage"
-_RIe = "ResolvedImage"
-_RTes = "ResolutionTime"
+_DIepl = "DeployedImages"
+_DFA = "DeviceFleetArn"
 _DSoma = "DomainStatus"
 _UF_ = "Update_Failed"
 _DF___ = "Delete_Failed"
+_EUf = "EfsUid"
 
-AUTO_MOUNT_HOME_EFS: StaticSchema = (
-    14,
+Q_PROFILE_ARN: StaticSchema = (3, n0, _QPA, 0)
+
+ASSUMABLE_ROLE_ARNS: StaticSchema = (
+    16,
     n0,
-    _AMHEFS,
+    _ARA,
     0,
-    (_ENABLED, _DISABLED, _DAD),
-    ((-1, {_sV: _E}), (-1, {_sV: _D}), (-1, {_sV: _DADe})),
+    (_me,),
+    ((lambda: schemas.ROLE_ARN, 0),),
 )
 
-AUTO_ROLLBACK_CONFIG: StaticSchema = (
+DESTINATION_S3_URI: StaticSchema = (3, n0, _DSU, 0)
+
+MONITORING_CLUSTER_CONFIG: StaticSchema = (
     18,
     n0,
-    _ARC,
+    _MCC,
     0,
-    (_Ala,),
-    ((lambda: schemas.ALARM_LIST, 0),),
+    (_IC, _IT, _VSIGB, _VKKI),
+    (
+        (lambda: schemas.PROCESSING_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_VOLUME_SIZE_IN_GB, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+    ),
+)
+
+MONITORING_RESOURCES: StaticSchema = (
+    18,
+    n0,
+    _MRon,
+    0,
+    (_CCl,),
+    ((MONITORING_CLUSTER_CONFIG, {_sO: None, _s: None}),),
+)
+
+MONITORING_NETWORK_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _MNC,
+    0,
+    (_EICTE, _ENI, _VCp),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_CONFIG, 0),
+    ),
+)
+
+MONITORING_MAX_RUNTIME_IN_SECONDS: StaticSchema = (7, n0, _MMRIS, 0)
+
+MONITORING_STOPPING_CONDITION: StaticSchema = (
+    18,
+    n0,
+    _MSC,
+    0,
+    (_MRIS,),
+    ((MONITORING_MAX_RUNTIME_IN_SECONDS, {_sO: None, _s: None}),),
+)
+
+CREATE_DATA_QUALITY_JOB_DEFINITION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDQJDI,
+    {_sSI: _cCDQJDR, _sm: None},
+    (_JDN, _DQBC, _DQAS, _DQJI, _DQJOC, _JR, _NCe, _RA, _SCt, _Tag),
+    (
+        (lambda: schemas.MONITORING_JOB_DEFINITION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.DATA_QUALITY_BASELINE_CONFIG, 0),
+        (lambda: schemas.DATA_QUALITY_APP_SPECIFICATION, {_sO: None, _s: None}),
+        (lambda: schemas.DATA_QUALITY_JOB_INPUT, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (MONITORING_RESOURCES, {_sO: None, _s: None}),
+        (MONITORING_NETWORK_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (MONITORING_STOPPING_CONDITION, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DATA_QUALITY_JOB_DEFINITION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDQJDO,
+    {_sSI: _cCDQJDRo, _smi: None},
+    (_JDA,),
+    ((lambda: schemas.MONITORING_JOB_DEFINITION_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_DATA_QUALITY_JOB_DEFINITION: StaticOperationSchema = (
+    23,
+    n0,
+    _CDQJD,
+    0,
+    CREATE_DATA_QUALITY_JOB_DEFINITION_INPUT,
+    CREATE_DATA_QUALITY_JOB_DEFINITION_OUTPUT,
+    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
+)
+
+DEVICE_FLEET_DESCRIPTION: StaticSchema = (3, n0, _DFD, 0)
+
+ENABLE_IOT_ROLE_ALIAS: StaticSchema = (2, n0, _EIRA, 0)
+
+EDGE_PRESET_DEPLOYMENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _EPDT,
+    0,
+    (_GVC,),
+    ((-1, {_sV: _GVC}),),
+)
+
+EDGE_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _EOC,
+    0,
+    (_SOL, _KKI, _PDT, _PDC),
+    (
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (EDGE_PRESET_DEPLOYMENT_TYPE, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+CREATE_DEVICE_FLEET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDFI,
+    {_sSI: _cCDFR, _sm: None},
+    (_DFN, _RA, _De, _OCu, _Tag, _EIRA),
+    (
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, 0),
+        (DEVICE_FLEET_DESCRIPTION, 0),
+        (EDGE_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.TAG_LIST, 0),
+        (ENABLE_IOT_ROLE_ALIAS, 0),
+    ),
+)
+
+CREATE_DEVICE_FLEET_OUTPUT: StaticSchema = (18, n0, _CDFO, {_sSI: _sU, _smi: None})
+
+CREATE_DEVICE_FLEET: StaticOperationSchema = (
+    23,
+    n0,
+    _CDF,
+    0,
+    CREATE_DEVICE_FLEET_INPUT,
+    CREATE_DEVICE_FLEET_OUTPUT,
+    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
+)
+
+FILE_SYSTEM_PATH: StaticSchema = (3, n0, _FSP, 0)
+
+EFS_FILE_SYSTEM_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _EFSFSC,
+    0,
+    (_FSI, _FSP),
+    ((lambda: schemas.FILE_SYSTEM_ID, {_sO: None, _s: None}), (FILE_SYSTEM_PATH, 0)),
+)
+
+F_SX_LUSTRE_FILE_SYSTEM_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _FSLFSC,
+    0,
+    (_FSI, _FSP),
+    ((lambda: schemas.FILE_SYSTEM_ID, {_sO: None, _s: None}), (FILE_SYSTEM_PATH, 0)),
+)
+
+S3_SCHEMA_URI: StaticSchema = (3, n0, _SSUc, 0)
+
+S3_FILE_SYSTEM_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _SFSC,
+    0,
+    (_MPo, _SUr),
+    ((lambda: schemas.STRING1024, 0), (S3_SCHEMA_URI, {_sO: None, _s: None})),
+)
+
+CUSTOM_FILE_SYSTEM_CONFIG: StaticSchema = (
+    19,
+    n0,
+    _CFSC,
+    0,
+    (_EFSFSC, _FSLFSC, _SFSC),
+    (
+        (EFS_FILE_SYSTEM_CONFIG, 0),
+        (F_SX_LUSTRE_FILE_SYSTEM_CONFIG, 0),
+        (S3_FILE_SYSTEM_CONFIG, 0),
+    ),
+)
+
+CUSTOM_FILE_SYSTEM_CONFIGS: StaticSchema = (
+    16,
+    n0,
+    _CFSCu,
+    0,
+    (_me,),
+    ((CUSTOM_FILE_SYSTEM_CONFIG, 0),),
+)
+
+GID: StaticSchema = (8, n0, _Gi, 0)
+
+UID: StaticSchema = (8, n0, _Ui, 0)
+
+CUSTOM_POSIX_USER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CPUC,
+    0,
+    (_Ui, _Gi),
+    ((UID, {_sO: None, _s: None}), (GID, {_sO: None, _s: None})),
+)
+
+EXECUTION_ROLE_ARNS: StaticSchema = (
+    16,
+    n0,
+    _ERAx,
+    0,
+    (_me,),
+    ((lambda: schemas.ROLE_ARN, 0),),
+)
+
+EMR_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ESm,
+    0,
+    (_ARA, _ERAx),
+    ((ASSUMABLE_ROLE_ARNS, 0), (EXECUTION_ROLE_ARNS, 0)),
+)
+
+JUPYTER_LAB_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _JLAS,
+    0,
+    (_DRS, _CIus, _LCAi, _CRod, _ALM, _ESm, _BILCA),
+    (
+        (lambda: schemas.RESOURCE_SPEC, 0),
+        (lambda: schemas.CUSTOM_IMAGES, 0),
+        (lambda: schemas.LIFECYCLE_CONFIG_ARNS, 0),
+        (lambda: schemas.CODE_REPOSITORIES, 0),
+        (lambda: schemas.APP_LIFECYCLE_MANAGEMENT, 0),
+        (EMR_SETTINGS, 0),
+        (lambda: schemas.STUDIO_LIFECYCLE_CONFIG_ARN, 0),
+    ),
+)
+
+JUPYTER_SERVER_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _JSAS,
+    0,
+    (_DRS, _LCAi, _CRod),
+    (
+        (lambda: schemas.RESOURCE_SPEC, 0),
+        (lambda: schemas.LIFECYCLE_CONFIG_ARNS, 0),
+        (lambda: schemas.CODE_REPOSITORIES, 0),
+    ),
+)
+
+KERNEL_GATEWAY_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _KGAS,
+    0,
+    (_DRS, _CIus, _LCAi),
+    (
+        (lambda: schemas.RESOURCE_SPEC, 0),
+        (lambda: schemas.CUSTOM_IMAGES, 0),
+        (lambda: schemas.LIFECYCLE_CONFIG_ARNS, 0),
+    ),
+)
+
+DEFAULT_EBS_STORAGE_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _DESS,
+    0,
+    (_DEVSIG, _MEVSIG),
+    (
+        (lambda: schemas.SPACE_EBS_VOLUME_SIZE_IN_GB, {_sO: None, _s: None}),
+        (lambda: schemas.SPACE_EBS_VOLUME_SIZE_IN_GB, {_sO: None, _s: None}),
+    ),
+)
+
+DEFAULT_SPACE_STORAGE_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _DSSS,
+    0,
+    (_DESS,),
+    ((DEFAULT_EBS_STORAGE_SETTINGS, 0),),
+)
+
+DEFAULT_SPACE_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _DSS,
+    0,
+    (_ERx, _SGe, _JSAS, _KGAS, _JLAS, _SSS, _CPUC, _CFSCu),
+    (
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.SECURITY_GROUP_IDS, 0),
+        (JUPYTER_SERVER_APP_SETTINGS, 0),
+        (KERNEL_GATEWAY_APP_SETTINGS, 0),
+        (JUPYTER_LAB_APP_SETTINGS, 0),
+        (DEFAULT_SPACE_STORAGE_SETTINGS, 0),
+        (CUSTOM_POSIX_USER_CONFIG, 0),
+        (CUSTOM_FILE_SYSTEM_CONFIGS, 0),
+    ),
+)
+
+R_SESSION_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _RSAS,
+    0,
+    (_DRS, _CIus),
+    ((lambda: schemas.RESOURCE_SPEC, 0), (lambda: schemas.CUSTOM_IMAGES, 0)),
+)
+
+R_STUDIO_SERVER_PRO_ACCESS_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RSSPAS,
+    0,
+    (_E, _D),
+    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
+)
+
+R_STUDIO_SERVER_PRO_USER_GROUP: StaticSchema = (
+    14,
+    n0,
+    _RSSPUG,
+    0,
+    (_Adm, _Us),
+    ((-1, {_sV: _RSA}), (-1, {_sV: _RSU})),
+)
+
+R_STUDIO_SERVER_PRO_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _RSSPASt,
+    0,
+    (_AScc, _UG),
+    ((R_STUDIO_SERVER_PRO_ACCESS_STATUS, 0), (R_STUDIO_SERVER_PRO_USER_GROUP, 0)),
+)
+
+NOTEBOOK_OUTPUT_OPTION: StaticSchema = (
+    14,
+    n0,
+    _NOO,
+    0,
+    (_All, _D),
+    ((-1, {_sV: _All}), (-1, {_sV: _D})),
 )
 
 SHARING_SETTINGS: StaticSchema = (
@@ -389,7 +705,7 @@ SHARING_SETTINGS: StaticSchema = (
     0,
     (_NOO, _SOP, _SKKI),
     (
-        (lambda: schemas.NOTEBOOK_OUTPUT_OPTION, 0),
+        (NOTEBOOK_OUTPUT_OPTION, 0),
         (lambda: schemas.S3_URI, 0),
         (lambda: schemas.KMS_KEY_ID, 0),
     ),
@@ -595,21 +911,21 @@ USER_SETTINGS: StaticSchema = (
         (lambda: schemas.ROLE_ARN, 0),
         (lambda: schemas.SECURITY_GROUP_IDS, 0),
         (SHARING_SETTINGS, 0),
-        (lambda: schemas.JUPYTER_SERVER_APP_SETTINGS, 0),
-        (lambda: schemas.KERNEL_GATEWAY_APP_SETTINGS, 0),
+        (JUPYTER_SERVER_APP_SETTINGS, 0),
+        (KERNEL_GATEWAY_APP_SETTINGS, 0),
         (TENSOR_BOARD_APP_SETTINGS, 0),
-        (lambda: schemas.R_STUDIO_SERVER_PRO_APP_SETTINGS, 0),
-        (lambda: schemas.R_SESSION_APP_SETTINGS, 0),
+        (R_STUDIO_SERVER_PRO_APP_SETTINGS, 0),
+        (R_SESSION_APP_SETTINGS, 0),
         (lambda: schemas.CANVAS_APP_SETTINGS, 0),
         (lambda: schemas.CODE_EDITOR_APP_SETTINGS, 0),
-        (lambda: schemas.JUPYTER_LAB_APP_SETTINGS, 0),
-        (lambda: schemas.DEFAULT_SPACE_STORAGE_SETTINGS, 0),
+        (JUPYTER_LAB_APP_SETTINGS, 0),
+        (DEFAULT_SPACE_STORAGE_SETTINGS, 0),
         (lambda: schemas.LANDING_URI, 0),
         (STUDIO_WEB_PORTAL, 0),
-        (lambda: schemas.CUSTOM_POSIX_USER_CONFIG, 0),
-        (lambda: schemas.CUSTOM_FILE_SYSTEM_CONFIGS, 0),
+        (CUSTOM_POSIX_USER_CONFIG, 0),
+        (CUSTOM_FILE_SYSTEM_CONFIGS, 0),
         (STUDIO_WEB_PORTAL_SETTINGS, 0),
-        (AUTO_MOUNT_HOME_EFS, 0),
+        (lambda: schemas.AUTO_MOUNT_HOME_EFS, 0),
     ),
 )
 
@@ -779,7 +1095,7 @@ CREATE_DOMAIN_INPUT: StaticSchema = (
         (lambda: schemas.APP_SECURITY_GROUP_MANAGEMENT, 0),
         (HOME_EFS_FILE_SYSTEM_CREATION, 0),
         (TAG_PROPAGATION, 0),
-        (lambda: schemas.DEFAULT_SPACE_SETTINGS, 0),
+        (DEFAULT_SPACE_SETTINGS, 0),
     ),
 )
 
@@ -971,7 +1287,7 @@ CREATE_EDGE_PACKAGING_JOB_INPUT: StaticSchema = (
         (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
         (lambda: schemas.EDGE_VERSION, {_sO: None, _s: None}),
         (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.EDGE_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (EDGE_OUTPUT_CONFIG, {_sO: None, _s: None}),
         (lambda: schemas.KMS_KEY_ID, 0),
         (lambda: schemas.TAG_LIST, 0),
     ),
@@ -1017,7 +1333,7 @@ DEPLOYMENT_CONFIG: StaticSchema = (
     (
         (lambda: schemas.BLUE_GREEN_UPDATE_POLICY, 0),
         (ROLLING_UPDATE_POLICY, 0),
-        (AUTO_ROLLBACK_CONFIG, 0),
+        (lambda: schemas.AUTO_ROLLBACK_CONFIG, 0),
     ),
 )
 
@@ -1088,7 +1404,7 @@ DATA_CAPTURE_CONFIG: StaticSchema = (
     (
         (ENABLE_CAPTURE, 0),
         (SAMPLING_PERCENTAGE, {_sO: None, _s: None}),
-        (lambda: schemas.DESTINATION_S3_URI, {_sO: None, _s: None}),
+        (DESTINATION_S3_URI, {_sO: None, _s: None}),
         (lambda: schemas.KMS_KEY_ID, 0),
         (lambda: schemas.CAPTURE_OPTION_LIST, {_sO: None, _s: None}),
         (lambda: schemas.CAPTURE_CONTENT_TYPE_HEADER, 0),
@@ -1104,300 +1420,7 @@ EXPLAINER_CONFIG: StaticSchema = (
     ((lambda: schemas.CLARIFY_EXPLAINER_CONFIG, 0),),
 )
 
-ENABLE_DETAILED_OBSERVABILITY: StaticSchema = (2, n0, _EDO, 0)
-
-ENABLE_ENHANCED_METRICS: StaticSchema = (2, n0, _EEM, 0)
-
-METRICS_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _MCe,
-    0,
-    (_EEM, _EDO, _MPFIS),
-    (
-        (ENABLE_ENHANCED_METRICS, 0),
-        (ENABLE_DETAILED_OBSERVABILITY, 0),
-        (lambda: schemas.METRIC_PUBLISH_FREQUENCY_IN_SECONDS, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_ACCELERATOR_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PVAT,
-    0,
-    (_MEM_, _MEL_, _MEX, _MEM__, _MEL__, _MEX_),
-    (
-        (-1, {_sV: _mle}),
-        (-1, {_sV: _mlei}),
-        (-1, {_sV: _mleia}),
-        (-1, {_sV: _mleiam}),
-        (-1, {_sV: _mleial}),
-        (-1, {_sV: _mleiax}),
-    ),
-)
-
-PRODUCTION_VARIANT_CAPACITY_RESERVATION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PVCRC,
-    0,
-    (_CRP, _MRAle),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_PREFERENCE, 0),
-        (lambda: schemas.ML_RESERVATION_ARN, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_CONTAINER_STARTUP_HEALTH_CHECK_TIMEOUT_IN_SECONDS: StaticSchema = (
-    7,
-    n0,
-    _PVCSHCTIS,
-    0,
-)
-
-PRODUCTION_VARIANT_CORE_DUMP_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PVCDC,
-    0,
-    (_DSU, _KKI),
-    (
-        (lambda: schemas.DESTINATION_S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.KMS_KEY_ID, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_SSM_ACCESS: StaticSchema = (2, n0, _PVSSMA, 0)
-
-PRODUCTION_VARIANT_INFERENCE_AMI_VERSION: StaticSchema = (
-    14,
-    n0,
-    _PVIAV,
-    0,
-    (_AG, _AG_, _AG__, _AN_, _AG___),
-    (
-        (-1, {_sV: _aasig}),
-        (-1, {_sV: _aasig_}),
-        (-1, {_sV: _aasig__}),
-        (-1, {_sV: _aasin}),
-        (-1, {_sV: _aasig___}),
-    ),
-)
-
-INITIAL_TASK_COUNT: StaticSchema = (7, n0, _ITC, 0)
-
-VARIANT_WEIGHT: StaticSchema = (9, n0, _VW, 0)
-
-INSTANCE_POOL_PRIORITY: StaticSchema = (7, n0, _IPP, 0)
-
-INSTANCE_POOL: StaticSchema = (
-    18,
-    n0,
-    _IPnsta,
-    0,
-    (_IT, _MNO, _Pri),
-    (
-        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_NAME, 0),
-        (INSTANCE_POOL_PRIORITY, {_sO: None, _s: None}),
-    ),
-)
-
-INSTANCE_POOL_LIST: StaticSchema = (16, n0, _IPLn, 0, (_me,), ((INSTANCE_POOL, 0),))
-
-MANAGED_INSTANCE_SCALING_MAX_INSTANCE_COUNT: StaticSchema = (7, n0, _MISMIC, 0)
-
-MANAGED_INSTANCE_SCALING_MIN_INSTANCE_COUNT: StaticSchema = (7, n0, _MISMICa, 0)
-
-MANAGED_INSTANCE_SCALING_COOLDOWN_IN_MINUTES: StaticSchema = (7, n0, _MISCIM, 0)
-
-MANAGED_INSTANCE_SCALING_MAXIMUM_STEP_SIZE: StaticSchema = (7, n0, _MISMSS, 0)
-
-MANAGED_INSTANCE_SCALING_SCALE_IN_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _MISSIS,
-    0,
-    (_IR__, _CONSOLIDATION),
-    ((-1, {_sV: _IR__}), (-1, {_sV: _CONSOLIDATION})),
-)
-
-PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING_SCALE_IN_POLICY: StaticSchema = (
-    18,
-    n0,
-    _PVMISSIP,
-    0,
-    (_Stra, _MSSa, _CIM),
-    (
-        (MANAGED_INSTANCE_SCALING_SCALE_IN_STRATEGY, {_sO: None, _s: None}),
-        (MANAGED_INSTANCE_SCALING_MAXIMUM_STEP_SIZE, 0),
-        (MANAGED_INSTANCE_SCALING_COOLDOWN_IN_MINUTES, 0),
-    ),
-)
-
-MANAGED_INSTANCE_SCALING_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MISS,
-    0,
-    (_ENABLED, _DISABLED),
-    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
-)
-
-PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING: StaticSchema = (
-    18,
-    n0,
-    _PVMIS,
-    0,
-    (_S, _MIC, _MICa, _SIP),
-    (
-        (MANAGED_INSTANCE_SCALING_STATUS, 0),
-        (MANAGED_INSTANCE_SCALING_MIN_INSTANCE_COUNT, 0),
-        (MANAGED_INSTANCE_SCALING_MAX_INSTANCE_COUNT, 0),
-        (PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING_SCALE_IN_POLICY, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_MODEL_DATA_DOWNLOAD_TIMEOUT_IN_SECONDS: StaticSchema = (
-    7,
-    n0,
-    _PVMDDTIS,
-    0,
-)
-
-PREFIX_AWARE_ROUTING_CONCURRENCY_THRESHOLD: StaticSchema = (7, n0, _PARCT, 0)
-
-PREFIX_AWARE_ROUTING_PREFIX_LENGTH: StaticSchema = (7, n0, _PARPL, 0)
-
-PREFIX_AWARE_ROUTING_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PARC,
-    0,
-    (_PL, _CTonc),
-    (
-        (PREFIX_AWARE_ROUTING_PREFIX_LENGTH, 0),
-        (PREFIX_AWARE_ROUTING_CONCURRENCY_THRESHOLD, 0),
-    ),
-)
-
-ROUTING_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _RSou,
-    0,
-    (_LOR, _RANDOM, _PA_, _KA),
-    ((-1, {_sV: _LOR}), (-1, {_sV: _RANDOM}), (-1, {_sV: _PA_}), (-1, {_sV: _KA})),
-)
-
-PRODUCTION_VARIANT_ROUTING_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PVRC,
-    0,
-    (_RSou, _PARC),
-    ((ROUTING_STRATEGY, {_sO: None, _s: None}), (PREFIX_AWARE_ROUTING_CONFIG, 0)),
-)
-
-SERVERLESS_MAX_CONCURRENCY: StaticSchema = (7, n0, _SMC, 0)
-
-SERVERLESS_MEMORY_SIZE_IN_MB: StaticSchema = (7, n0, _SMSIMB, 0)
-
-SERVERLESS_PROVISIONED_CONCURRENCY: StaticSchema = (7, n0, _SPC, 0)
-
-PRODUCTION_VARIANT_SERVERLESS_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PVSC,
-    0,
-    (_MSIMB, _MCax, _PCro),
-    (
-        (SERVERLESS_MEMORY_SIZE_IN_MB, {_sO: None, _s: None}),
-        (SERVERLESS_MAX_CONCURRENCY, {_sO: None, _s: None}),
-        (SERVERLESS_PROVISIONED_CONCURRENCY, 0),
-    ),
-)
-
-VARIANT_INSTANCE_PROVISION_TIMEOUT_IN_SECONDS: StaticSchema = (7, n0, _VIPTIS, 0)
-
-PRODUCTION_VARIANT_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _PVVSIGB, 0)
-
-PRODUCTION_VARIANT: StaticSchema = (
-    18,
-    n0,
-    _PVr,
-    0,
-    (
-        _VN,
-        _MNod,
-        _IIC,
-        _IT,
-        _IPnstan,
-        _VIPTIS,
-        _IVW,
-        _ATc,
-        _CDC,
-        _SCer,
-        _VSIGB,
-        _MDDTIS,
-        _CSHCTIS,
-        _ESSMA,
-        _MIS,
-        _RCou,
-        _IAV,
-        _CRC,
-        _APLc,
-    ),
-    (
-        (lambda: schemas.VARIANT_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_NAME, 0),
-        (INITIAL_TASK_COUNT, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, 0),
-        (INSTANCE_POOL_LIST, 0),
-        (VARIANT_INSTANCE_PROVISION_TIMEOUT_IN_SECONDS, 0),
-        (VARIANT_WEIGHT, 0),
-        (PRODUCTION_VARIANT_ACCELERATOR_TYPE, 0),
-        (PRODUCTION_VARIANT_CORE_DUMP_CONFIG, 0),
-        (PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
-        (PRODUCTION_VARIANT_VOLUME_SIZE_IN_GB, 0),
-        (PRODUCTION_VARIANT_MODEL_DATA_DOWNLOAD_TIMEOUT_IN_SECONDS, 0),
-        (PRODUCTION_VARIANT_CONTAINER_STARTUP_HEALTH_CHECK_TIMEOUT_IN_SECONDS, 0),
-        (PRODUCTION_VARIANT_SSM_ACCESS, 0),
-        (PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING, 0),
-        (PRODUCTION_VARIANT_ROUTING_CONFIG, 0),
-        (PRODUCTION_VARIANT_INFERENCE_AMI_VERSION, 0),
-        (PRODUCTION_VARIANT_CAPACITY_RESERVATION_CONFIG, 0),
-        (lambda: schemas.ACCELERATOR_PARTITION_LAYOUTS, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_LIST: StaticSchema = (
-    16,
-    n0,
-    _PVL,
-    0,
-    (_me,),
-    ((PRODUCTION_VARIANT, 0),),
-)
-
-ENABLE_TRACING: StaticSchema = (2, n0, _ETna, 0)
-
-TRACING_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TCra,
-    0,
-    (_ETna, _ISP, _LPDSU, _KKI),
-    (
-        (ENABLE_TRACING, {_sO: None, _s: None}),
-        (SAMPLING_PERCENTAGE, {_sO: None, _s: None}),
-        (lambda: schemas.DESTINATION_S3_URI, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-    ),
-)
-
-TASK_COUNT: StaticSchema = (7, n0, _TCas, 0)
+USER_PROFILE_ARN: StaticSchema = (3, n0, _UPA, 0)
 
 DATA_CAPTURE_CONFIG_SUMMARY: StaticSchema = (
     18,
@@ -1409,23 +1432,21 @@ DATA_CAPTURE_CONFIG_SUMMARY: StaticSchema = (
         (ENABLE_CAPTURE, {_sO: None, _s: None}),
         (lambda: schemas.CAPTURE_STATUS, {_sO: None, _s: None}),
         (SAMPLING_PERCENTAGE, {_sO: None, _s: None}),
-        (lambda: schemas.DESTINATION_S3_URI, {_sO: None, _s: None}),
+        (DESTINATION_S3_URI, {_sO: None, _s: None}),
         (lambda: schemas.KMS_KEY_ID, {_sO: None, _s: None}),
     ),
 )
 
-DEPLOYED_IMAGE: StaticSchema = (
-    18,
+DEPLOYED_IMAGES: StaticSchema = (
+    16,
     n0,
-    _DIep,
+    _DIepl,
     0,
-    (_SIp, _RIe, _RTes),
-    (
-        (lambda: schemas.CONTAINER_IMAGE, 0),
-        (lambda: schemas.CONTAINER_IMAGE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
+    (_me,),
+    ((lambda: schemas.DEPLOYED_IMAGE, 0),),
 )
+
+DEVICE_FLEET_ARN: StaticSchema = (3, n0, _DFA, 0)
 
 DOMAIN_STATUS: StaticSchema = (
     14,
@@ -1443,3 +1464,5 @@ DOMAIN_STATUS: StaticSchema = (
         (-1, {_sV: _DF___}),
     ),
 )
+
+EFS_UID: StaticSchema = (3, n0, _EUf, 0)

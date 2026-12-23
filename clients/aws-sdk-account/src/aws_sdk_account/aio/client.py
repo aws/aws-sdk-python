@@ -22,12 +22,14 @@ if TYPE_CHECKING:
     from ..models import (
         AcceptPrimaryEmailUpdateOutput,
         DeleteAlternateContactOutput,
+        DeleteMpaConfigurationOutput,
         DisableRegionOutput,
         EnableRegionOutput,
         GetAccountInformationOutput,
         GetAlternateContactOutput,
         GetContactInformationOutput,
         GetGovCloudAccountInformationOutput,
+        GetMpaConfigurationOutput,
         GetPrimaryEmailOutput,
         GetPrimaryEmailUpdateStatusOutput,
         GetRegionOptStatusOutput,
@@ -35,6 +37,7 @@ if TYPE_CHECKING:
         PutAccountNameOutput,
         PutAlternateContactOutput,
         PutContactInformationOutput,
+        PutMpaConfigurationOutput,
         SendPhoneNumberVerificationOutput,
         StartPrimaryEmailUpdateOutput,
         VerifyPhoneNumberOutput,
@@ -45,7 +48,20 @@ logger = logging.getLogger(__name__)
 
 
 class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
-    """Operations for Amazon Web Services Account Management"""
+    """
+    Amazon Web Services Account Management provides operations to view and
+    modify the settings of an Amazon Web Services account. You can manage
+    the account name and the primary contact information, and verify the
+    contact phone number. You can also set the alternate contacts for
+    billing, operations, and security. You can update the primary email
+    address and control the Amazon Web Services Regions available to the
+    account.
+
+    By default, an operation applies to the account that calls it. If you
+    are in an Organizations management account or a delegated administrator
+    account, you can specify the account ID of a member account in the same
+    organization.
+    """
 
     def __init__(
         self,
@@ -150,6 +166,51 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         return await self._invoke(
             self._select_input(_models.DELETE_ALTERNATE_CONTACT, args, kwargs),
             _models.DELETE_ALTERNATE_CONTACT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_mpa_configuration(
+        self,
+        request: _models.DeleteMpaConfigurationInput
+        | _models.DeleteMpaConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteMpaConfigurationOutput: ...
+
+    @_overload
+    async def delete_mpa_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteMpaConfigurationInputDict],
+    ) -> DeleteMpaConfigurationOutput:
+        """
+        Removes multi-party approval from the calling management account. This
+        operation starts an approval session for the currently associated team
+        and returns an HTTP 202 response. Multi-party approval stays in effect
+        for your account until the team approves the session.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteMpaConfigurationOutput`.
+        """
+
+    async def delete_mpa_configuration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteMpaConfigurationOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_MPA_CONFIGURATION, args, kwargs),
+            _models.DELETE_MPA_CONFIGURATION,
             [],
             plugins,
         )
@@ -433,6 +494,50 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         )
 
     @_overload
+    async def get_mpa_configuration(
+        self,
+        request: _models.GetMpaConfigurationInput
+        | _models.GetMpaConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetMpaConfigurationOutput: ...
+
+    @_overload
+    async def get_mpa_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetMpaConfigurationInputDict],
+    ) -> GetMpaConfigurationOutput:
+        """
+        Returns the multi-party approval configuration of the calling account,
+        which must be the management account of an organization. A call from any
+        other account returns an `AccessDeniedException`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetMpaConfigurationOutput`.
+        """
+
+    async def get_mpa_configuration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetMpaConfigurationOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_MPA_CONFIGURATION, args, kwargs),
+            _models.GET_MPA_CONFIGURATION,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_primary_email(
         self,
         request: _models.GetPrimaryEmailInput | _models.GetPrimaryEmailInputDict,
@@ -493,8 +598,8 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
     ) -> GetPrimaryEmailUpdateStatusOutput:
         """
         Retrieves the status of the most recent primary email update for the
-        specified account. For complete details about how to update the primary
-        email address, see [Update the primary email address for your AWS
+        specified account. For more information about updating the primary email
+        address, see [Update the primary email address for your AWS
         account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html).
 
         Args:
@@ -782,6 +887,9 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         Updates the primary contact information of an Amazon Web Services
         account.
 
+        Changing the phone number doesn't send a verification code. To verify
+        the new phone number, call SendPhoneNumberVerification.
+
         For complete details about how to use the primary contact operations,
         see [Update the primary contact for your Amazon Web Services
         account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
@@ -808,6 +916,61 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         )
 
     @_overload
+    async def put_mpa_configuration(
+        self,
+        request: _models.PutMpaConfigurationInput
+        | _models.PutMpaConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutMpaConfigurationOutput: ...
+
+    @_overload
+    async def put_mpa_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutMpaConfigurationInputDict],
+    ) -> PutMpaConfigurationOutput:
+        """
+        Enables multi-party approval for the calling management account, or
+        changes its approval team. The operation starts the required approval
+        sessions and returns an HTTP 202 response. The change takes effect only
+        after every session is approved.
+
+        To enable multi-party approval, the new team must approve. To change the
+        team, both the new team and the currently associated team must approve.
+
+        Each approval session lasts 24 hours. If a session is rejected or
+        expires, the configuration doesn't change. The account can have only one
+        pending configuration request at a time.
+
+        When multi-party approval isn't yet enabled, the request must come from
+        the root user of the management account.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutMpaConfigurationOutput`.
+        """
+
+    async def put_mpa_configuration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutMpaConfigurationOutput:
+        return await self._invoke(
+            self._select_input(_models.PUT_MPA_CONFIGURATION, args, kwargs),
+            _models.PUT_MPA_CONFIGURATION,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def send_phone_number_verification(
         self,
         request: _models.SendPhoneNumberVerificationInput
@@ -826,9 +989,14 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         **kwargs: _Unpack[_models.SendPhoneNumberVerificationInputDict],
     ) -> SendPhoneNumberVerificationOutput:
         """
-        Sends a one-time passcode to the phone number in the primary contact
-        information of an Amazon Web Services account. Use VerifyPhoneNumber to
-        submit the passcode and complete the verification.
+        Sends a one-time passcode (OTP) by SMS to the primary contact phone
+        number that is currently associated with the specified Amazon Web
+        Services account, to begin verifying that phone number. You do not
+        supply a phone number in the request; the operation uses the number
+        currently on file for the account. To use this operation, you must have
+        the `account:SendPhoneNumberVerification` IAM permission. After the code
+        is delivered, call VerifyPhoneNumber with that code to complete
+        verification.
 
         For complete details about how to use the primary contact operations,
         see [Update the primary contact for your Amazon Web Services
@@ -916,9 +1084,18 @@ class AsyncAccountClient(AsyncAwsClient[AsyncAccountConfig]):
         **kwargs: _Unpack[_models.VerifyPhoneNumberInputDict],
     ) -> VerifyPhoneNumberOutput:
         """
-        Verifies the phone number in the primary contact information of an
-        Amazon Web Services account by submitting the one-time passcode that
-        SendPhoneNumberVerification sent to that phone number.
+        Completes verification of the primary contact phone number for the
+        specified Amazon Web Services account by submitting the one-time
+        passcode (OTP) that was delivered by SendPhoneNumberVerification. You do
+        not supply a phone number in the request; the operation verifies the
+        number that the code was sent to. To use this operation, you must have
+        the `account:VerifyPhoneNumber` IAM permission.
+
+        If the primary contact phone number changes after you call
+        SendPhoneNumberVerification, this operation returns a
+        `ConflictException`. Call SendPhoneNumberVerification again to send a
+        code to the current phone number. If the code is incorrect or has
+        expired, request a new code and try again.
 
         For complete details about how to use the primary contact operations,
         see [Update the primary contact for your Amazon Web Services

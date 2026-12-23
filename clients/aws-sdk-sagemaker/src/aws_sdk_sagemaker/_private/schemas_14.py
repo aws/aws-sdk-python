@@ -9,24 +9,20 @@ n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
-_IC = "InstanceCount"
 _IT = "InstanceType"
 _me = "member"
+_APLc = "AcceleratorPartitionLayouts"
 _AE = "AcceptEula"
 _RA = "RoleArn"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _S = "Status"
 _IP = "IN_PROGRESS"
-_IPn = "InProgress"
 _COMPLETED = "COMPLETED"
-_Co = "Completed"
 _FAILED = "FAILED"
 _F = "Failed"
 _STOPPING = "STOPPING"
-_Sto = "Stopping"
 _STOPPED = "STOPPED"
-_Stop = "Stopped"
-_k = "key"
-_v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
@@ -42,74 +38,148 @@ _HCA = "HubContentArn"
 _SUr = "S3Uri"
 _HCN = "HubContentName"
 _HCV = "HubContentVersion"
-_En = "Environment"
 _De = "Description"
 _Tag = "Tags"
 _VCp = "VpcConfig"
-_IDC = "InputDataConfig"
+_CRP = "CapacityReservationPreference"
+_LOR = "LEAST_OUTSTANDING_REQUESTS"
+_RANDOM = "RANDOM"
+_RS = "RoutingStrategy"
+_RC = "RoutingConfig"
+_USD = "USD"
 _Un = "Unit"
-_TIM = "TrainingInputMode"
-_ASl = "AlgorithmSpecification"
-_TI = "TrainingImage"
-_ANlg = "AlgorithmName"
-_MDet = "MetricDefinitions"
+_CRC = "CapacityReservationConfig"
+_PENDING = "PENDING"
 _DELETING = "DELETING"
 _Del = "Deleting"
 _KKI = "KmsKeyId"
-_ODC = "OutputDataConfig"
 _SOP = "S3OutputPath"
-_RC = "ResourceConfig"
 _VSIGB = "VolumeSizeInGB"
-_VKKI = "VolumeKmsKeyId"
-_MRIS = "MaxRuntimeInSeconds"
-_SCt = "StoppingCondition"
 _IS = "InService"
+_DSU = "DestinationS3Uri"
 _AIC = "AsyncInferenceConfig"
 _OCu = "OutputConfig"
 _Cat = "Catalog"
 _Da = "Database"
 _AUC = "AuthorizedUrlConfigs"
-_AUTO = "AUTO"
-_EICTE = "EnableInterContainerTrafficEncryption"
 _SCe = "SecurityConfig"
-_APut = "AutoParameters"
 _AMHLRS = "AwsManagedHumanLoopRequestSource"
-_BONI = "BestObjectiveNotImproving"
 _ERA = "ExecutionRoleArn"
 _Act = "Active"
-_CPRa = "CategoricalParameterRanges"
+_MRAle = "MlReservationArn"
 _Ce = "Cents"
-_CCh = "CheckpointConfig"
 _CREATING = "CREATING"
 _Cr = "Creating"
 _ODn = "OnDemand"
 _OD_ = "ON_DEMAND"
 _UPDATING = "UPDATING"
 _Up = "Updating"
+_MIC = "MinInstanceCount"
 _CF_ = "CREATE_FAILED"
 _CFr = "CreateFailed"
 _UF = "UPDATE_FAILED"
 _UFp = "UpdateFailed"
 _DF__ = "DELETE_FAILED"
 _DFel = "DeleteFailed"
+_DELETED = "DELETED"
 _CCol = "CollectionConfig"
 _CTol = "CollectionType"
 _Stra = "Strategy"
-_Auto = "Auto"
-_MVin = "MinValue"
-_MVa = "MaxValue"
-_STc = "ScalingType"
-_CPRon = "ContinuousParameterRanges"
-_CDon = "ConvergenceDetected"
-_HPTJO = "HyperParameterTuningJobObjective"
+_MPFIS = "MetricPublishFrequencyInSeconds"
 _ENI = "EnableNetworkIsolation"
+_MNod = "ModelName"
 _ECN = "EndpointConfigName"
 _CRTC = "CrossRegionTrafficConfig"
 _DCC = "DataCaptureConfig"
+_ISP = "InitialSamplingPercentage"
 _ECx = "ExplainerConfig"
+_EDO = "EnableDetailedObservability"
+_EEM = "EnableEnhancedMetrics"
 _MCe = "MetricsConfig"
-_RANDOM = "RANDOM"
+_PVAT = "ProductionVariantAcceleratorType"
+_MEM_ = "ML_EIA1_MEDIUM"
+_mle = "ml.eia1.medium"
+_MEL_ = "ML_EIA1_LARGE"
+_mlei = "ml.eia1.large"
+_MEX = "ML_EIA1_XLARGE"
+_mleia = "ml.eia1.xlarge"
+_MEM__ = "ML_EIA2_MEDIUM"
+_mleiam = "ml.eia2.medium"
+_MEL__ = "ML_EIA2_LARGE"
+_mleial = "ml.eia2.large"
+_MEX_ = "ML_EIA2_XLARGE"
+_mleiax = "ml.eia2.xlarge"
+_PVCRC = "ProductionVariantCapacityReservationConfig"
+_PVCSHCTIS = "ProductionVariantContainerStartupHealthCheckTimeoutInSeconds"
+_PVCDC = "ProductionVariantCoreDumpConfig"
+_PVSSMA = "ProductionVariantSSMAccess"
+_PVIAV = "ProductionVariantInferenceAmiVersion"
+_AG = "AL2_GPU_2"
+_aasig = "al2-ami-sagemaker-inference-gpu-2"
+_AG_ = "AL2_GPU_2_1"
+_aasig_ = "al2-ami-sagemaker-inference-gpu-2-1"
+_AG__ = "AL2_GPU_3_1"
+_aasig__ = "al2-ami-sagemaker-inference-gpu-3-1"
+_AN_ = "AL2_NEURON_2"
+_aasin = "al2-ami-sagemaker-inference-neuron-2"
+_AG___ = "AL2023_GPU_4_1"
+_aasig___ = "al2023-ami-sagemaker-inference-gpu-4-1"
+_ITC = "InitialTaskCount"
+_VW = "VariantWeight"
+_IPP = "InstancePoolPriority"
+_IPnsta = "InstancePool"
+_MNO = "ModelNameOverride"
+_Pri = "Priority"
+_IPLn = "InstancePoolList"
+_MISMIC = "ManagedInstanceScalingMaxInstanceCount"
+_MISMICa = "ManagedInstanceScalingMinInstanceCount"
+_MISCIM = "ManagedInstanceScalingCooldownInMinutes"
+_MISMSS = "ManagedInstanceScalingMaximumStepSize"
+_MISSIS = "ManagedInstanceScalingScaleInStrategy"
+_IR__ = "IDLE_RELEASE"
+_CONSOLIDATION = "CONSOLIDATION"
+_PVMISSIP = "ProductionVariantManagedInstanceScalingScaleInPolicy"
+_MSSa = "MaximumStepSize"
+_CIM = "CooldownInMinutes"
+_MISS = "ManagedInstanceScalingStatus"
+_PVMIS = "ProductionVariantManagedInstanceScaling"
+_MICa = "MaxInstanceCount"
+_SIP = "ScaleInPolicy"
+_PVMDDTIS = "ProductionVariantModelDataDownloadTimeoutInSeconds"
+_PARCT = "PrefixAwareRoutingConcurrencyThreshold"
+_PARPL = "PrefixAwareRoutingPrefixLength"
+_PARC = "PrefixAwareRoutingConfig"
+_PL = "PrefixLength"
+_CTonc = "ConcurrencyThreshold"
+_PA_ = "PREFIX_AWARE"
+_KA = "KV_AWARE"
+_PVRC = "ProductionVariantRoutingConfig"
+_SMC = "ServerlessMaxConcurrency"
+_SMSIMB = "ServerlessMemorySizeInMB"
+_SPC = "ServerlessProvisionedConcurrency"
+_PVSC = "ProductionVariantServerlessConfig"
+_MSIMB = "MemorySizeInMB"
+_MCax = "MaxConcurrency"
+_PCro = "ProvisionedConcurrency"
+_VIPTIS = "VariantInstanceProvisionTimeoutInSeconds"
+_VN = "VariantName"
+_PVVSIGB = "ProductionVariantVolumeSizeInGB"
+_PVr = "ProductionVariant"
+_IIC = "InitialInstanceCount"
+_IPnstan = "InstancePools"
+_IVW = "InitialVariantWeight"
+_ATc = "AcceleratorType"
+_CDC = "CoreDumpConfig"
+_SCer = "ServerlessConfig"
+_MDDTIS = "ModelDataDownloadTimeoutInSeconds"
+_CSHCTIS = "ContainerStartupHealthCheckTimeoutInSeconds"
+_ESSMA = "EnableSSMAccess"
+_MIS = "ManagedInstanceScaling"
+_IAV = "InferenceAmiVersion"
+_PVL = "ProductionVariantList"
+_ETna = "EnableTracing"
 _TCra = "TracingConfig"
+_LPDSU = "LargePayloadDeliveryS3Uri"
 _CECI = "CreateEndpointConfigInput"
 _PVro = "ProductionVariants"
 _SPVh = "ShadowProductionVariants"
@@ -192,7 +262,6 @@ _HLACu = "HumanLoopActivationConfig"
 _HTUA = "HumanTaskUiArn"
 _Dol = "Dollars"
 _TFOAC = "TenthFractionsOfACent"
-_USD = "USD"
 _PWTP = "PublicWorkforceTaskPrice"
 _AIU = "AmountInUsd"
 _FDTALIS = "FlowDefinitionTaskAvailabilityLifetimeInSeconds"
@@ -278,73 +347,309 @@ _MVine = "MinVersion"
 _CHCRO = "CreateHubContentReferenceOutput"
 _cCHCRRo = "com.amazonaws.sagemaker#CreateHubContentReferenceResponse"
 _CHCR = "CreateHubContentReference"
-_HTUN = "HumanTaskUiName"
-_TCem = "TemplateContent"
-_UT = "UiTemplate"
-_Conte = "Content"
-_CHTUI = "CreateHumanTaskUiInput"
-_cCHTUR = "com.amazonaws.sagemaker#CreateHumanTaskUiRequest"
-_CHTUO = "CreateHumanTaskUiOutput"
-_cCHTURo = "com.amazonaws.sagemaker#CreateHumanTaskUiResponse"
-_CHTU = "CreateHumanTaskUi"
-_IPR = "IntegerParameterRange"
-_IPRn = "IntegerParameterRanges"
-_PRa = "ParameterRanges"
-_RSa = "RandomSeed"
-_MNOTJ = "MaxNumberOfTrainingJobs"
-_MPTJ = "MaxParallelTrainingJobs"
-_HPTMRIS = "HyperParameterTuningMaxRuntimeInSeconds"
-_RLes = "ResourceLimits"
-_HPTJST = "HyperParameterTuningJobStrategyType"
-_BAYESIAN = "BAYESIAN"
-_Bay = "Bayesian"
-_Ran = "Random"
-_HYPERBAND = "HYPERBAND"
-_Hy = "Hyperband"
-_GRID = "GRID"
-_Gri = "Grid"
-_HSMR = "HyperbandStrategyMaxResource"
-_HSMRy = "HyperbandStrategyMinResource"
-_HSC = "HyperbandStrategyConfig"
-_MRi = "MinResource"
-_MRax = "MaxResource"
-_HPTJSC = "HyperParameterTuningJobStrategyConfig"
-_TJEST = "TrainingJobEarlyStoppingType"
-_OFF = "OFF"
-_Of = "Off"
-_TOMV = "TargetObjectiveMetricValue"
-_TJCC = "TuningJobCompletionCriteria"
-_HPTJC = "HyperParameterTuningJobConfig"
-_SCtr = "StrategyConfig"
-_HPAS = "HyperParameterAlgorithmSpecification"
-_HPTJDN = "HyperParameterTrainingJobDefinitionName"
-_HPTJEK = "HyperParameterTrainingJobEnvironmentKey"
-_HPTJEV = "HyperParameterTrainingJobEnvironmentValue"
-_HPTJEM = "HyperParameterTrainingJobEnvironmentMap"
-_HPTAS = "HyperParameterTuningAllocationStrategy"
-_PRIORITIZED = "PRIORITIZED"
-_Prio = "Prioritized"
-_HPTIC = "HyperParameterTuningInstanceConfig"
-_HPTICy = "HyperParameterTuningInstanceConfigs"
-_HPTRC = "HyperParameterTuningResourceConfig"
-_ASll = "AllocationStrategy"
-_ICnst = "InstanceConfigs"
-_MRAa = "MaximumRetryAttempts"
-_RSe = "RetryStrategy"
-_HPTJD = "HyperParameterTrainingJobDefinition"
-_DNef = "DefinitionName"
-_TOu = "TuningObjective"
-_HPR = "HyperParameterRanges"
-_SHPt = "StaticHyperParameters"
-_EMST = "EnableManagedSpotTraining"
-_HPTJA = "HyperParameterTuningJobArn"
 _IS__ = "IN_SERVICE"
 _FDS = "FlowDefinitionStatus"
 _INITIALIZING = "INITIALIZING"
 _Ini = "Initializing"
 _HS = "HubStatus"
-_TJS = "TrainingJobStatus"
+_RJS = "RecommendationJobStatus"
+_String___ = "String3072"
 _LMRi = "ListMaxResults"
+
+ENABLE_DETAILED_OBSERVABILITY: StaticSchema = (2, n0, _EDO, 0)
+
+ENABLE_ENHANCED_METRICS: StaticSchema = (2, n0, _EEM, 0)
+
+METRICS_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _MCe,
+    0,
+    (_EEM, _EDO, _MPFIS),
+    (
+        (ENABLE_ENHANCED_METRICS, 0),
+        (ENABLE_DETAILED_OBSERVABILITY, 0),
+        (lambda: schemas.METRIC_PUBLISH_FREQUENCY_IN_SECONDS, 0),
+    ),
+)
+
+PRODUCTION_VARIANT_ACCELERATOR_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PVAT,
+    0,
+    (_MEM_, _MEL_, _MEX, _MEM__, _MEL__, _MEX_),
+    (
+        (-1, {_sV: _mle}),
+        (-1, {_sV: _mlei}),
+        (-1, {_sV: _mleia}),
+        (-1, {_sV: _mleiam}),
+        (-1, {_sV: _mleial}),
+        (-1, {_sV: _mleiax}),
+    ),
+)
+
+PRODUCTION_VARIANT_CAPACITY_RESERVATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PVCRC,
+    0,
+    (_CRP, _MRAle),
+    (
+        (lambda: schemas.CAPACITY_RESERVATION_PREFERENCE, 0),
+        (lambda: schemas.ML_RESERVATION_ARN, 0),
+    ),
+)
+
+PRODUCTION_VARIANT_CONTAINER_STARTUP_HEALTH_CHECK_TIMEOUT_IN_SECONDS: StaticSchema = (
+    7,
+    n0,
+    _PVCSHCTIS,
+    0,
+)
+
+PRODUCTION_VARIANT_CORE_DUMP_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PVCDC,
+    0,
+    (_DSU, _KKI),
+    (
+        (lambda: schemas.DESTINATION_S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+    ),
+)
+
+PRODUCTION_VARIANT_SSM_ACCESS: StaticSchema = (2, n0, _PVSSMA, 0)
+
+PRODUCTION_VARIANT_INFERENCE_AMI_VERSION: StaticSchema = (
+    14,
+    n0,
+    _PVIAV,
+    0,
+    (_AG, _AG_, _AG__, _AN_, _AG___),
+    (
+        (-1, {_sV: _aasig}),
+        (-1, {_sV: _aasig_}),
+        (-1, {_sV: _aasig__}),
+        (-1, {_sV: _aasin}),
+        (-1, {_sV: _aasig___}),
+    ),
+)
+
+INITIAL_TASK_COUNT: StaticSchema = (7, n0, _ITC, 0)
+
+VARIANT_WEIGHT: StaticSchema = (9, n0, _VW, 0)
+
+INSTANCE_POOL_PRIORITY: StaticSchema = (7, n0, _IPP, 0)
+
+INSTANCE_POOL: StaticSchema = (
+    18,
+    n0,
+    _IPnsta,
+    0,
+    (_IT, _MNO, _Pri),
+    (
+        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_NAME, 0),
+        (INSTANCE_POOL_PRIORITY, {_sO: None, _s: None}),
+    ),
+)
+
+INSTANCE_POOL_LIST: StaticSchema = (16, n0, _IPLn, 0, (_me,), ((INSTANCE_POOL, 0),))
+
+MANAGED_INSTANCE_SCALING_MAX_INSTANCE_COUNT: StaticSchema = (7, n0, _MISMIC, 0)
+
+MANAGED_INSTANCE_SCALING_MIN_INSTANCE_COUNT: StaticSchema = (7, n0, _MISMICa, 0)
+
+MANAGED_INSTANCE_SCALING_COOLDOWN_IN_MINUTES: StaticSchema = (7, n0, _MISCIM, 0)
+
+MANAGED_INSTANCE_SCALING_MAXIMUM_STEP_SIZE: StaticSchema = (7, n0, _MISMSS, 0)
+
+MANAGED_INSTANCE_SCALING_SCALE_IN_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _MISSIS,
+    0,
+    (_IR__, _CONSOLIDATION),
+    ((-1, {_sV: _IR__}), (-1, {_sV: _CONSOLIDATION})),
+)
+
+PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING_SCALE_IN_POLICY: StaticSchema = (
+    18,
+    n0,
+    _PVMISSIP,
+    0,
+    (_Stra, _MSSa, _CIM),
+    (
+        (MANAGED_INSTANCE_SCALING_SCALE_IN_STRATEGY, {_sO: None, _s: None}),
+        (MANAGED_INSTANCE_SCALING_MAXIMUM_STEP_SIZE, 0),
+        (MANAGED_INSTANCE_SCALING_COOLDOWN_IN_MINUTES, 0),
+    ),
+)
+
+MANAGED_INSTANCE_SCALING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MISS,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
+)
+
+PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING: StaticSchema = (
+    18,
+    n0,
+    _PVMIS,
+    0,
+    (_S, _MIC, _MICa, _SIP),
+    (
+        (MANAGED_INSTANCE_SCALING_STATUS, 0),
+        (MANAGED_INSTANCE_SCALING_MIN_INSTANCE_COUNT, 0),
+        (MANAGED_INSTANCE_SCALING_MAX_INSTANCE_COUNT, 0),
+        (PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING_SCALE_IN_POLICY, 0),
+    ),
+)
+
+PRODUCTION_VARIANT_MODEL_DATA_DOWNLOAD_TIMEOUT_IN_SECONDS: StaticSchema = (
+    7,
+    n0,
+    _PVMDDTIS,
+    0,
+)
+
+PREFIX_AWARE_ROUTING_CONCURRENCY_THRESHOLD: StaticSchema = (7, n0, _PARCT, 0)
+
+PREFIX_AWARE_ROUTING_PREFIX_LENGTH: StaticSchema = (7, n0, _PARPL, 0)
+
+PREFIX_AWARE_ROUTING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PARC,
+    0,
+    (_PL, _CTonc),
+    (
+        (PREFIX_AWARE_ROUTING_PREFIX_LENGTH, 0),
+        (PREFIX_AWARE_ROUTING_CONCURRENCY_THRESHOLD, 0),
+    ),
+)
+
+ROUTING_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _RS,
+    0,
+    (_LOR, _RANDOM, _PA_, _KA),
+    ((-1, {_sV: _LOR}), (-1, {_sV: _RANDOM}), (-1, {_sV: _PA_}), (-1, {_sV: _KA})),
+)
+
+PRODUCTION_VARIANT_ROUTING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PVRC,
+    0,
+    (_RS, _PARC),
+    ((ROUTING_STRATEGY, {_sO: None, _s: None}), (PREFIX_AWARE_ROUTING_CONFIG, 0)),
+)
+
+SERVERLESS_MAX_CONCURRENCY: StaticSchema = (7, n0, _SMC, 0)
+
+SERVERLESS_MEMORY_SIZE_IN_MB: StaticSchema = (7, n0, _SMSIMB, 0)
+
+SERVERLESS_PROVISIONED_CONCURRENCY: StaticSchema = (7, n0, _SPC, 0)
+
+PRODUCTION_VARIANT_SERVERLESS_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PVSC,
+    0,
+    (_MSIMB, _MCax, _PCro),
+    (
+        (SERVERLESS_MEMORY_SIZE_IN_MB, {_sO: None, _s: None}),
+        (SERVERLESS_MAX_CONCURRENCY, {_sO: None, _s: None}),
+        (SERVERLESS_PROVISIONED_CONCURRENCY, 0),
+    ),
+)
+
+VARIANT_INSTANCE_PROVISION_TIMEOUT_IN_SECONDS: StaticSchema = (7, n0, _VIPTIS, 0)
+
+VARIANT_NAME: StaticSchema = (3, n0, _VN, 0)
+
+PRODUCTION_VARIANT_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _PVVSIGB, 0)
+
+PRODUCTION_VARIANT: StaticSchema = (
+    18,
+    n0,
+    _PVr,
+    0,
+    (
+        _VN,
+        _MNod,
+        _IIC,
+        _IT,
+        _IPnstan,
+        _VIPTIS,
+        _IVW,
+        _ATc,
+        _CDC,
+        _SCer,
+        _VSIGB,
+        _MDDTIS,
+        _CSHCTIS,
+        _ESSMA,
+        _MIS,
+        _RC,
+        _IAV,
+        _CRC,
+        _APLc,
+    ),
+    (
+        (VARIANT_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_NAME, 0),
+        (INITIAL_TASK_COUNT, 0),
+        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, 0),
+        (INSTANCE_POOL_LIST, 0),
+        (VARIANT_INSTANCE_PROVISION_TIMEOUT_IN_SECONDS, 0),
+        (VARIANT_WEIGHT, 0),
+        (PRODUCTION_VARIANT_ACCELERATOR_TYPE, 0),
+        (PRODUCTION_VARIANT_CORE_DUMP_CONFIG, 0),
+        (PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
+        (PRODUCTION_VARIANT_VOLUME_SIZE_IN_GB, 0),
+        (PRODUCTION_VARIANT_MODEL_DATA_DOWNLOAD_TIMEOUT_IN_SECONDS, 0),
+        (PRODUCTION_VARIANT_CONTAINER_STARTUP_HEALTH_CHECK_TIMEOUT_IN_SECONDS, 0),
+        (PRODUCTION_VARIANT_SSM_ACCESS, 0),
+        (PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING, 0),
+        (PRODUCTION_VARIANT_ROUTING_CONFIG, 0),
+        (PRODUCTION_VARIANT_INFERENCE_AMI_VERSION, 0),
+        (PRODUCTION_VARIANT_CAPACITY_RESERVATION_CONFIG, 0),
+        (lambda: schemas.ACCELERATOR_PARTITION_LAYOUTS, 0),
+    ),
+)
+
+PRODUCTION_VARIANT_LIST: StaticSchema = (
+    16,
+    n0,
+    _PVL,
+    0,
+    (_me,),
+    ((PRODUCTION_VARIANT, 0),),
+)
+
+ENABLE_TRACING: StaticSchema = (2, n0, _ETna, 0)
+
+TRACING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TCra,
+    0,
+    (_ETna, _ISP, _LPDSU, _KKI),
+    (
+        (ENABLE_TRACING, {_sO: None, _s: None}),
+        (lambda: schemas.SAMPLING_PERCENTAGE, {_sO: None, _s: None}),
+        (lambda: schemas.DESTINATION_S3_URI, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+    ),
+)
 
 CREATE_ENDPOINT_CONFIG_INPUT: StaticSchema = (
     18,
@@ -369,18 +674,18 @@ CREATE_ENDPOINT_CONFIG_INPUT: StaticSchema = (
     ),
     (
         (lambda: schemas.ENDPOINT_CONFIG_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.PRODUCTION_VARIANT_LIST, {_sO: None, _s: None}),
+        (PRODUCTION_VARIANT_LIST, {_sO: None, _s: None}),
         (lambda: schemas.DATA_CAPTURE_CONFIG, 0),
         (lambda: schemas.TAG_LIST, 0),
         (lambda: schemas.KMS_KEY_ID, 0),
         (lambda: schemas.ASYNC_INFERENCE_CONFIG, 0),
         (lambda: schemas.EXPLAINER_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_LIST, 0),
+        (PRODUCTION_VARIANT_LIST, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (lambda: schemas.VPC_CONFIG, 0),
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.METRICS_CONFIG, 0),
-        (lambda: schemas.TRACING_CONFIG, 0),
+        (METRICS_CONFIG, 0),
+        (TRACING_CONFIG, 0),
         (lambda: schemas.CROSS_REGION_TRAFFIC_CONFIG, 0),
     ),
 )
@@ -391,7 +696,7 @@ CREATE_ENDPOINT_CONFIG_OUTPUT: StaticSchema = (
     _CECO,
     {_smi: None},
     (_ECAn,),
-    ((lambda: schemas.ENDPOINT_CONFIG_ARN, {_sO: None, _s: None}),),
+    ((lambda: ENDPOINT_CONFIG_ARN, {_sO: None, _s: None}),),
 )
 
 CREATE_ENDPOINT_CONFIG: StaticOperationSchema = (
@@ -403,6 +708,8 @@ CREATE_ENDPOINT_CONFIG: StaticOperationSchema = (
     CREATE_ENDPOINT_CONFIG_OUTPUT,
     (lambda: schemas.RESOURCE_LIMIT_EXCEEDED,),
 )
+
+ENDPOINT_CONFIG_ARN: StaticSchema = (3, n0, _ECAn, 0)
 
 CREATE_EXPERIMENT_INPUT: StaticSchema = (
     18,
@@ -665,8 +972,6 @@ HUMAN_LOOP_ACTIVATION_CONFIG: StaticSchema = (
     ((HUMAN_LOOP_ACTIVATION_CONDITIONS_CONFIG, {_sO: None, _s: None}),),
 )
 
-HUMAN_TASK_UI_ARN: StaticSchema = (3, n0, _HTUA, 0)
-
 DOLLARS: StaticSchema = (7, n0, _Dol, 0)
 
 TENTH_FRACTIONS_OF_A_CENT: StaticSchema = (7, n0, _TFOAC, 0)
@@ -716,7 +1021,7 @@ HUMAN_LOOP_CONFIG: StaticSchema = (
     (_WA, _HTUA, _TT, _TDa, _TCas, _TALIS, _TTLIS, _TKa, _PWTP),
     (
         (lambda: schemas.WORKTEAM_ARN, {_sO: None, _s: None}),
-        (HUMAN_TASK_UI_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.HUMAN_TASK_UI_ARN, {_sO: None, _s: None}),
         (FLOW_DEFINITION_TASK_TITLE, {_sO: None, _s: None}),
         (FLOW_DEFINITION_TASK_DESCRIPTION, {_sO: None, _s: None}),
         (FLOW_DEFINITION_TASK_COUNT, {_sO: None, _s: None}),
@@ -1044,321 +1349,6 @@ CREATE_HUB_CONTENT_REFERENCE: StaticOperationSchema = (
     ),
 )
 
-TEMPLATE_CONTENT: StaticSchema = (3, n0, _TCem, 0)
-
-UI_TEMPLATE: StaticSchema = (
-    18,
-    n0,
-    _UT,
-    0,
-    (_Conte,),
-    ((TEMPLATE_CONTENT, {_sO: None, _s: None}),),
-)
-
-CREATE_HUMAN_TASK_UI_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CHTUI,
-    {_sSI: _cCHTUR, _sm: None},
-    (_HTUN, _UT, _Tag),
-    (
-        (lambda: schemas.HUMAN_TASK_UI_NAME, {_sO: None, _s: None}),
-        (UI_TEMPLATE, {_sO: None, _s: None}),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_HUMAN_TASK_UI_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CHTUO,
-    {_sSI: _cCHTURo, _smi: None},
-    (_HTUA,),
-    ((HUMAN_TASK_UI_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_HUMAN_TASK_UI: StaticOperationSchema = (
-    23,
-    n0,
-    _CHTU,
-    0,
-    CREATE_HUMAN_TASK_UI_INPUT,
-    CREATE_HUMAN_TASK_UI_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
-)
-
-INTEGER_PARAMETER_RANGE: StaticSchema = (
-    18,
-    n0,
-    _IPR,
-    0,
-    (_Na, _MVin, _MVa, _STc),
-    (
-        (lambda: schemas.PARAMETER_KEY, {_sO: None, _s: None}),
-        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
-        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
-        (lambda: schemas.HYPER_PARAMETER_SCALING_TYPE, 0),
-    ),
-)
-
-INTEGER_PARAMETER_RANGES: StaticSchema = (
-    16,
-    n0,
-    _IPRn,
-    0,
-    (_me,),
-    ((INTEGER_PARAMETER_RANGE, 0),),
-)
-
-PARAMETER_RANGES: StaticSchema = (
-    18,
-    n0,
-    _PRa,
-    0,
-    (_IPRn, _CPRon, _CPRa, _APut),
-    (
-        (INTEGER_PARAMETER_RANGES, 0),
-        (lambda: schemas.CONTINUOUS_PARAMETER_RANGES, 0),
-        (lambda: schemas.CATEGORICAL_PARAMETER_RANGES, 0),
-        (lambda: schemas.AUTO_PARAMETERS, 0),
-    ),
-)
-
-RANDOM_SEED: StaticSchema = (7, n0, _RSa, 0)
-
-MAX_NUMBER_OF_TRAINING_JOBS: StaticSchema = (7, n0, _MNOTJ, 0)
-
-MAX_PARALLEL_TRAINING_JOBS: StaticSchema = (7, n0, _MPTJ, 0)
-
-HYPER_PARAMETER_TUNING_MAX_RUNTIME_IN_SECONDS: StaticSchema = (7, n0, _HPTMRIS, 0)
-
-RESOURCE_LIMITS: StaticSchema = (
-    18,
-    n0,
-    _RLes,
-    0,
-    (_MNOTJ, _MPTJ, _MRIS),
-    (
-        (MAX_NUMBER_OF_TRAINING_JOBS, 0),
-        (MAX_PARALLEL_TRAINING_JOBS, {_sO: None, _s: None}),
-        (HYPER_PARAMETER_TUNING_MAX_RUNTIME_IN_SECONDS, 0),
-    ),
-)
-
-HYPER_PARAMETER_TUNING_JOB_STRATEGY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _HPTJST,
-    0,
-    (_BAYESIAN, _RANDOM, _HYPERBAND, _GRID),
-    ((-1, {_sV: _Bay}), (-1, {_sV: _Ran}), (-1, {_sV: _Hy}), (-1, {_sV: _Gri})),
-)
-
-HYPERBAND_STRATEGY_MAX_RESOURCE: StaticSchema = (7, n0, _HSMR, 0)
-
-HYPERBAND_STRATEGY_MIN_RESOURCE: StaticSchema = (7, n0, _HSMRy, 0)
-
-HYPERBAND_STRATEGY_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HSC,
-    0,
-    (_MRi, _MRax),
-    ((HYPERBAND_STRATEGY_MIN_RESOURCE, 0), (HYPERBAND_STRATEGY_MAX_RESOURCE, 0)),
-)
-
-HYPER_PARAMETER_TUNING_JOB_STRATEGY_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HPTJSC,
-    0,
-    (_HSC,),
-    ((HYPERBAND_STRATEGY_CONFIG, 0),),
-)
-
-TRAINING_JOB_EARLY_STOPPING_TYPE: StaticSchema = (
-    14,
-    n0,
-    _TJEST,
-    0,
-    (_OFF, _AUTO),
-    ((-1, {_sV: _Of}), (-1, {_sV: _Auto})),
-)
-
-TARGET_OBJECTIVE_METRIC_VALUE: StaticSchema = (9, n0, _TOMV, 0)
-
-TUNING_JOB_COMPLETION_CRITERIA: StaticSchema = (
-    18,
-    n0,
-    _TJCC,
-    0,
-    (_TOMV, _BONI, _CDon),
-    (
-        (TARGET_OBJECTIVE_METRIC_VALUE, 0),
-        (lambda: schemas.BEST_OBJECTIVE_NOT_IMPROVING, 0),
-        (lambda: schemas.CONVERGENCE_DETECTED, 0),
-    ),
-)
-
-HYPER_PARAMETER_TUNING_JOB_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HPTJC,
-    0,
-    (_Stra, _SCtr, _HPTJO, _RLes, _PRa, _TJEST, _TJCC, _RSa),
-    (
-        (HYPER_PARAMETER_TUNING_JOB_STRATEGY_TYPE, {_sO: None, _s: None}),
-        (HYPER_PARAMETER_TUNING_JOB_STRATEGY_CONFIG, 0),
-        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVE, 0),
-        (RESOURCE_LIMITS, {_sO: None, _s: None}),
-        (PARAMETER_RANGES, 0),
-        (TRAINING_JOB_EARLY_STOPPING_TYPE, 0),
-        (TUNING_JOB_COMPLETION_CRITERIA, 0),
-        (RANDOM_SEED, 0),
-    ),
-)
-
-HYPER_PARAMETER_ALGORITHM_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _HPAS,
-    0,
-    (_TI, _TIM, _ANlg, _MDet),
-    (
-        (lambda: schemas.ALGORITHM_IMAGE, 0),
-        (lambda: schemas.TRAINING_INPUT_MODE, {_sO: None, _s: None}),
-        (lambda: schemas.ARN_OR_NAME, 0),
-        (lambda: schemas.METRIC_DEFINITION_LIST, 0),
-    ),
-)
-
-HYPER_PARAMETER_TRAINING_JOB_DEFINITION_NAME: StaticSchema = (3, n0, _HPTJDN, 0)
-
-HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_KEY: StaticSchema = (3, n0, _HPTJEK, 0)
-
-HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_VALUE: StaticSchema = (3, n0, _HPTJEV, 0)
-
-HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_MAP: StaticSchema = (
-    17,
-    n0,
-    _HPTJEM,
-    0,
-    (_k, _v),
-    (
-        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_KEY, 0),
-        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_VALUE, 0),
-    ),
-)
-
-HYPER_PARAMETER_TUNING_ALLOCATION_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _HPTAS,
-    0,
-    (_PRIORITIZED,),
-    ((-1, {_sV: _Prio}),),
-)
-
-VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _VSIGB, 0)
-
-HYPER_PARAMETER_TUNING_INSTANCE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HPTIC,
-    0,
-    (_IT, _IC, _VSIGB),
-    (
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TRAINING_INSTANCE_COUNT, {_sO: None, _s: None}),
-        (VOLUME_SIZE_IN_GB, {_sO: None, _s: None}),
-    ),
-)
-
-HYPER_PARAMETER_TUNING_INSTANCE_CONFIGS: StaticSchema = (
-    16,
-    n0,
-    _HPTICy,
-    0,
-    (_me,),
-    ((HYPER_PARAMETER_TUNING_INSTANCE_CONFIG, 0),),
-)
-
-HYPER_PARAMETER_TUNING_RESOURCE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HPTRC,
-    0,
-    (_IT, _IC, _VSIGB, _VKKI, _ASll, _ICnst),
-    (
-        (lambda: schemas.TRAINING_INSTANCE_TYPE, 0),
-        (lambda: schemas.TRAINING_INSTANCE_COUNT, 0),
-        (lambda: schemas.OPTIONAL_VOLUME_SIZE_IN_GB, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (HYPER_PARAMETER_TUNING_ALLOCATION_STRATEGY, 0),
-        (HYPER_PARAMETER_TUNING_INSTANCE_CONFIGS, 0),
-    ),
-)
-
-MAXIMUM_RETRY_ATTEMPTS: StaticSchema = (7, n0, _MRAa, 0)
-
-RETRY_STRATEGY: StaticSchema = (
-    18,
-    n0,
-    _RSe,
-    0,
-    (_MRAa,),
-    ((MAXIMUM_RETRY_ATTEMPTS, {_sO: None, _s: None}),),
-)
-
-HYPER_PARAMETER_TRAINING_JOB_DEFINITION: StaticSchema = (
-    18,
-    n0,
-    _HPTJD,
-    0,
-    (
-        _DNef,
-        _TOu,
-        _HPR,
-        _SHPt,
-        _ASl,
-        _RA,
-        _IDC,
-        _VCp,
-        _ODC,
-        _RC,
-        _HPTRC,
-        _SCt,
-        _ENI,
-        _EICTE,
-        _EMST,
-        _CCh,
-        _RSe,
-        _En,
-    ),
-    (
-        (HYPER_PARAMETER_TRAINING_JOB_DEFINITION_NAME, 0),
-        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVE, 0),
-        (PARAMETER_RANGES, 0),
-        (lambda: schemas.HYPER_PARAMETERS, 0),
-        (HYPER_PARAMETER_ALGORITHM_SPECIFICATION, {_sO: None, _s: None}),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.INPUT_DATA_CONFIG, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (lambda: schemas.OUTPUT_DATA_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.RESOURCE_CONFIG, 0),
-        (HYPER_PARAMETER_TUNING_RESOURCE_CONFIG, 0),
-        (lambda: schemas.STOPPING_CONDITION, {_sO: None, _s: None}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.CHECKPOINT_CONFIG, 0),
-        (RETRY_STRATEGY, 0),
-        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_MAP, 0),
-    ),
-)
-
-HYPER_PARAMETER_TUNING_JOB_ARN: StaticSchema = (3, n0, _HPTJA, 0)
-
 FLOW_DEFINITION_STATUS: StaticSchema = (
     14,
     n0,
@@ -1385,20 +1375,24 @@ HUB_STATUS: StaticSchema = (
     ),
 )
 
-TRAINING_JOB_STATUS: StaticSchema = (
+RECOMMENDATION_JOB_STATUS: StaticSchema = (
     14,
     n0,
-    _TJS,
+    _RJS,
     0,
-    (_IP, _COMPLETED, _FAILED, _STOPPING, _STOPPED, _DELETING),
+    (_PENDING, _IP, _COMPLETED, _FAILED, _STOPPING, _STOPPED, _DELETING, _DELETED),
     (
-        (-1, {_sV: _IPn}),
-        (-1, {_sV: _Co}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _Sto}),
-        (-1, {_sV: _Stop}),
-        (-1, {_sV: _Del}),
+        (-1, {_sV: _PENDING}),
+        (-1, {_sV: _IP}),
+        (-1, {_sV: _COMPLETED}),
+        (-1, {_sV: _FAILED}),
+        (-1, {_sV: _STOPPING}),
+        (-1, {_sV: _STOPPED}),
+        (-1, {_sV: _DELETING}),
+        (-1, {_sV: _DELETED}),
     ),
 )
+
+STRING3072: StaticSchema = (3, n0, _String___, 0)
 
 LIST_MAX_RESULTS: StaticSchema = (7, n0, _LMRi, 0)

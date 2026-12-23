@@ -122,8 +122,6 @@ _aSss = "associationSet"
 _VISL = "VolumeIdStringList"
 _TGAISL = "TransitGatewayAttachmentIdStringList"
 _Ow = "Owner"
-_VFLI = "VpcFlowLogId"
-_FLIL = "FlowLogIdList"
 _tag = "tag"
 _DAVECI = "DescribeAccountVpcEncryptionControlInput"
 _cDAVECR = "com.amazonaws.ec2#DescribeAccountVpcEncryptionControlRequest"
@@ -147,7 +145,7 @@ _NTex = "NextToken"
 _DAAIe = "DescribeAddressesAttributeInput"
 _cDAARom = "com.amazonaws.ec2#DescribeAddressesAttributeRequest"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _DAAOe = "DescribeAddressesAttributeOutput"
 _cDAARoma = "com.amazonaws.ec2#DescribeAddressesAttributeResult"
 _nT = "nextToken"
@@ -448,8 +446,10 @@ _LV_ = "Linux/UNIX (Amazon VPC)"
 _WAV = "Windows_Amazon_VPC_"
 _WV = "Windows (Amazon VPC)"
 _RSMR = "RouteServerMaxResults"
+_TMMR = "TrafficMirroringMaxResults"
 _TGMR = "TransitGatewayMaxResults"
 _GVCDMR = "GVCDMaxResults"
+_UILn = "UnsuccessfulItemList"
 
 CURRENCY_CODE_VALUES: StaticSchema = (14, n0, _CCV, 0, (_USD,), ((-1, {_sV: _USD}),))
 
@@ -478,17 +478,6 @@ TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),),
-)
-
-VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
-
-FLOW_LOG_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _FLIL,
-    0,
-    (_me,),
-    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
 )
 
 DESCRIBE_ACCOUNT_VPC_ENCRYPTION_CONTROL_INPUT: StaticSchema = (
@@ -579,7 +568,7 @@ DESCRIBE_ADDRESSES_ATTRIBUTE_INPUT: StaticSchema = (
     n0,
     _DAAIe,
     {_sSI: _cDAARom, _sm: None},
-    (_AIl, _Attr, _NTex, _MR, _DR),
+    (_AIl, _Attr, _NTex, _MRa, _DR),
     (
         (lambda: schemas.ALLOCATION_IDS, {_sN: _AI}),
         (lambda: schemas.ADDRESS_ATTRIBUTE_NAME, 0),
@@ -618,7 +607,7 @@ DESCRIBE_ADDRESS_TRANSFERS_INPUT: StaticSchema = (
     n0,
     _DATI,
     {_sSI: _cDATR, _sm: None},
-    (_AIl, _NTex, _MR, _DR),
+    (_AIl, _NTex, _MRa, _DR),
     (
         (lambda: schemas.ALLOCATION_ID_LIST, {_sN: _AI}),
         (lambda: schemas.STRING, 0),
@@ -702,7 +691,7 @@ DESCRIBE_APPLICATION_STATUS_INPUT: StaticSchema = (
     n0,
     _DASI,
     {_sSI: _cDASR, _sm: None},
-    (_IIn, _Fil, _MR, _NTex, _DR),
+    (_IIn, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.INSTANCE_ID_LIST, {_sN: _II}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -873,7 +862,7 @@ DESCRIBE_APPLICATION_STATUS_CHECK_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DASCAI,
     {_sSI: _cDASCAR, _sm: None},
-    (_ASCIp, _Fil, _MR, _NTex, _DR),
+    (_ASCIp, _Fil, _MRa, _NTex, _DR),
     (
         (APPLICATION_STATUS_CHECK_ID_LIST, {_sN: _ASCI}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -945,7 +934,7 @@ DESCRIBE_APPLICATION_STATUS_CHECKS_INPUT: StaticSchema = (
     n0,
     _DASCIe,
     {_sSI: _cDASCRom, _sm: None},
-    (_ASCIp, _Fil, _MR, _NTex, _IAnc, _DR),
+    (_ASCIp, _Fil, _MRa, _NTex, _IAnc, _DR),
     (
         (APPLICATION_STATUS_CHECK_ID_LIST, {_sN: _ASCI}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -1157,7 +1146,7 @@ DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_INPUT: StaticSchema = (
     n0,
     _DANPMSI,
     {_sSI: _cDANPMSR, _sm: None},
-    (_MR, _NTex, _Fil, _DR),
+    (_MRa, _NTex, _Fil, _DR),
     (
         (MAX_RESULTS_PARAM, 0),
         (lambda: schemas.STRING, 0),
@@ -1340,7 +1329,7 @@ DESCRIBE_BYOIP_CIDRS_INPUT: StaticSchema = (
     n0,
     _DBCIe,
     {_sSI: _cDBCRom, _sm: None},
-    (_DR, _MR, _NTex),
+    (_DR, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (DESCRIBE_BYOIP_CIDRS_MAX_RESULTS, {_sO: None, _smi: None}),
@@ -1386,7 +1375,7 @@ DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_INPUT: StaticSchema = (
     n0,
     _DCBEHI,
     {_sSI: _cDCBEHR, _sm: None},
-    (_CRIa, _NTex, _MR, _Fil, _DR),
+    (_CRIa, _NTex, _MRa, _Fil, _DR),
     (
         (CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
         (lambda: schemas.STRING, 0),
@@ -1489,7 +1478,7 @@ DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DCBEOI,
     {_sSI: _cDCBEOR, _sm: None},
-    (_DR, _CBEDH, _CRI, _NTex, _MR),
+    (_DR, _CBEDH, _CRI, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
@@ -1578,7 +1567,7 @@ DESCRIBE_CAPACITY_BLOCK_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DCBOI,
     {_sSI: _cDCBOR, _sm: None},
-    (_DR, _IT, _IC, _SDR, _EDR, _CDH, _NTex, _MR, _UTl, _UC, _AAZ, _ITP),
+    (_DR, _IT, _IC, _SDR, _EDR, _CDH, _NTex, _MRa, _UTl, _UC, _AAZ, _ITP),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -1769,8 +1758,19 @@ RI_PRODUCT_DESCRIPTION: StaticSchema = (
 
 ROUTE_SERVER_MAX_RESULTS: StaticSchema = (7, n0, _RSMR, 0)
 
+TRAFFIC_MIRRORING_MAX_RESULTS: StaticSchema = (7, n0, _TMMR, 0)
+
 TRANSIT_GATEWAY_MAX_RESULTS: StaticSchema = (7, n0, _TGMR, 0)
 
 GVCD_MAX_RESULTS: StaticSchema = (7, n0, _GVCDMR, 0)
 
-MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
+MAX_RESULTS: StaticSchema = (7, n0, _MRa, 0)
+
+UNSUCCESSFUL_ITEM_LIST: StaticSchema = (
+    16,
+    n0,
+    _UILn,
+    0,
+    (_me,),
+    ((lambda: schemas.UNSUCCESSFUL_ITEM, {_sN: _i}),),
+)

@@ -168,12 +168,12 @@ _rout = "routes"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _OK_ = "OK"
 _IMPAIRED = "IMPAIRED"
 _smithy = "smithy.waiters#waitable"
-_mR = "maxResults"
+_mRa = "maxResults"
 _ATN = "AssociatedTargetNetwork"
 _ATNS = "AssociatedTargetNetworkSet"
 _DSA = "DirectoryServiceAuthentication"
@@ -709,7 +709,7 @@ DESCRIBE_CLIENT_VPN_ROUTES_INPUT: StaticSchema = (
     n0,
     _DCVRIe,
     {_sSI: _cDCVRRom, _sm: None},
-    (_CVEI, _Fil, _MR, _NTex, _DR),
+    (_CVEI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -775,7 +775,7 @@ DESCRIBE_CLIENT_VPN_TARGET_NETWORKS_INPUT: StaticSchema = (
     n0,
     _DCVTNI,
     {_sSI: _cDCVTNR, _sm: None},
-    (_CVEI, _AIsso, _MR, _NTex, _Fil, _DR),
+    (_CVEI, _AIsso, _MRa, _NTex, _Fil, _DR),
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.VALUE_STRING_LIST, 0),
@@ -852,7 +852,7 @@ DESCRIBE_COIP_POOLS_INPUT: StaticSchema = (
     n0,
     _DCPIe,
     {_sSI: _cDCPRom, _sm: None},
-    (_PIoo, _Fil, _MR, _NTex, _DR),
+    (_PIoo, _Fil, _MRa, _NTex, _DR),
     (
         (COIP_POOL_ID_SET, {_sN: _PIo}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1276,7 +1276,7 @@ DESCRIBE_DECLARATIVE_POLICIES_REPORTS_INPUT: StaticSchema = (
     n0,
     _DDPRI,
     {_sSI: _cDDPRR, _sm: None},
-    (_DR, _NTex, _MR, _RIepo),
+    (_DR, _NTex, _MRa, _RIepo),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -1359,7 +1359,7 @@ DESCRIBE_DHCP_OPTIONS_INPUT: StaticSchema = (
     n0,
     _DDOIes,
     {_sSI: _cDDORo, _sm: None},
-    (_DOIh, _NTex, _MR, _DR, _Fil),
+    (_DOIh, _NTex, _MRa, _DR, _Fil),
     (
         (DHCP_OPTIONS_ID_STRING_LIST, {_sN: _DOI}),
         (lambda: schemas.STRING, 0),
@@ -1416,7 +1416,7 @@ DESCRIBE_EGRESS_ONLY_INTERNET_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DEOIGIe,
     {_sSI: _cDEOIGRom, _sm: None},
-    (_DR, _EOIGIg, _MR, _NTex, _Fil),
+    (_DR, _EOIGIg, _MRa, _NTex, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (EGRESS_ONLY_INTERNET_GATEWAY_ID_LIST, {_sN: _EOIGI}),
@@ -1473,7 +1473,7 @@ DESCRIBE_ELASTIC_GPUS_INPUT: StaticSchema = (
     n0,
     _DEGI,
     {_sSI: _cDEGR, _sm: None},
-    (_EGIl, _DR, _Fil, _MR, _NTex),
+    (_EGIl, _DR, _Fil, _MRa, _NTex),
     (
         (ELASTIC_GPU_ID_SET, {_sN: _EGI}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1488,10 +1488,10 @@ DESCRIBE_ELASTIC_GPUS_OUTPUT: StaticSchema = (
     n0,
     _DEGO,
     {_sSI: _cDEGRo, _smit: None},
-    (_EGSlast, _MR, _NTex),
+    (_EGSlast, _MRa, _NTex),
     (
         (lambda: ELASTIC_GPU_SET, {_aQN: _EGSlast, _sN: _eGSl}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1577,7 +1577,7 @@ DESCRIBE_EXPORT_IMAGE_TASKS_INPUT: StaticSchema = (
     n0,
     _DEITI,
     {_sSI: _cDEITR, _sm: None},
-    (_DR, _Fil, _EITIx, _MR, _NTex),
+    (_DR, _Fil, _EITIx, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1766,7 +1766,7 @@ DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
     n0,
     _DFLII,
     {_sSI: _cDFLIR, _sm: None},
-    (_IIma, _Fil, _MR, _NTex, _DR),
+    (_IIma, _Fil, _MRa, _NTex, _DR),
     (
         (FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),

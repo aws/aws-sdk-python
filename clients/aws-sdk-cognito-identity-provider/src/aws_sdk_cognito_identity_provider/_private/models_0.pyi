@@ -23,6 +23,7 @@ from ..models import (
     LambdaConfigTypeDict,
     MFAOptionType,
     MFAOptionTypeDict,
+    ManagedLoginBrandingAssociationType,
     ManagedLoginBrandingType,
     MessageTemplateType,
     MessageTemplateTypeDict,
@@ -52,6 +53,7 @@ from ..models import (
     SmsConfigurationTypeDict,
     SoftwareTokenMfaSettingsType,
     SoftwareTokenMfaSettingsTypeDict,
+    TermsAssociationType,
     TermsType,
     TokenValidityUnitsType,
     TokenValidityUnitsTypeDict,
@@ -2650,6 +2652,12 @@ class AdminResetUserPasswordInput(_SerdeShape):
         - Encrypt the `ClientMetadata` value. Don't send sensitive
           information in this parameter.
     """
+    message_action: str | None = ...
+    """
+    Set to `SUPPRESS` to suppress sending the password-reset message. Set to
+    `SEND`, or omit this parameter, to send the user a message with a
+    password-reset code. You can specify only one value.
+    """
 
 class AdminResetUserPasswordInputDict(TypedDict, total=False):
     """Dictionary form of `AdminResetUserPasswordInput`."""
@@ -2694,6 +2702,16 @@ class AdminResetUserPasswordInputDict(TypedDict, total=False):
         - Encrypt the `ClientMetadata` value. Don't send sensitive
           information in this parameter.
     """
+    message_action: str | None
+    """
+    Set to `SUPPRESS` to suppress sending the password-reset message. Set to
+    `SEND`, or omit this parameter, to send the user a message with a
+    password-reset code. You can specify only one value.
+    """
+
+class AdminResetUserPasswordMessageActionType(UnknownEnumMixin, StrEnum):
+    SEND = "SEND"
+    SUPPRESS = "SUPPRESS"
 
 @dataclass(kw_only=True)
 class AdminResetUserPasswordOutput(_SerdeShape):
@@ -4341,6 +4359,56 @@ class AssetTypeDict(TypedDict, total=False):
     """The ID of the asset."""
 
 @dataclass(kw_only=True)
+class AssociateManagedLoginBrandingInput(_SerdeShape):
+    """Dataclass for AssociateManagedLoginBrandingInput structure."""
+
+    user_pool_id: str | None = ...
+    """
+    The ID of the user pool that contains the branding style and the app
+    client.
+    """
+    managed_login_branding_id: str | None = ...
+    """The ID of the branding style that you want the app client to display."""
+    client_id: str | None = ...
+    """
+    The ID of the app client that you want to display the requested branding
+    style. Must be an app client in the requested user pool.
+    """
+
+class AssociateManagedLoginBrandingInputDict(TypedDict, total=False):
+    """Dictionary form of `AssociateManagedLoginBrandingInput`."""
+
+    user_pool_id: Required[str]
+    """
+    The ID of the user pool that contains the branding style and the app
+    client.
+    """
+    managed_login_branding_id: Required[str]
+    """The ID of the branding style that you want the app client to display."""
+    client_id: Required[str]
+    """
+    The ID of the app client that you want to display the requested branding
+    style. Must be an app client in the requested user pool.
+    """
+
+@dataclass(kw_only=True)
+class AssociateManagedLoginBrandingOutput(_SerdeShape):
+    """Dataclass for AssociateManagedLoginBrandingOutput structure."""
+
+    managed_login_branding_association: ManagedLoginBrandingAssociationType
+    """
+    The details of the assignment between the branding style and the app
+    client.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class AssociateSoftwareTokenInput(_SerdeShape):
     """Dataclass for AssociateSoftwareTokenInput structure."""
 
@@ -4392,6 +4460,56 @@ class AssociateSoftwareTokenOutput(_SerdeShape):
     """
     The session identifier that maintains the state of authentication
     requests and challenge responses.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class AssociateTermsInput(_SerdeShape):
+    """Dataclass for AssociateTermsInput structure."""
+
+    user_pool_id: str | None = ...
+    """
+    The ID of the user pool that contains the terms documents and the app
+    client.
+    """
+    terms_id: str | None = ...
+    """The ID of the terms documents that you want the app client to display."""
+    client_id: str | None = ...
+    """
+    The ID of the app client that you want to display the requested terms
+    documents. Must be an app client in the requested user pool.
+    """
+
+class AssociateTermsInputDict(TypedDict, total=False):
+    """Dictionary form of `AssociateTermsInput`."""
+
+    user_pool_id: Required[str]
+    """
+    The ID of the user pool that contains the terms documents and the app
+    client.
+    """
+    terms_id: Required[str]
+    """The ID of the terms documents that you want the app client to display."""
+    client_id: Required[str]
+    """
+    The ID of the app client that you want to display the requested terms
+    documents. Must be an app client in the requested user pool.
+    """
+
+@dataclass(kw_only=True)
+class AssociateTermsOutput(_SerdeShape):
+    """Dataclass for AssociateTermsOutput structure."""
+
+    terms_association: TermsAssociationType
+    """
+    The details of the assignment between the terms documents and the app
+    client.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4849,16 +4967,29 @@ class CIMDPolicySummaryType(_SerdeShape):
     cache_duration: int | None = ...
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     """
     creation_date: datetime | None = ...
-    """The date and time when the CIMD policy was created."""
+    """
+    The date and time when the item was created. Amazon Cognito returns this
+    timestamp in UNIX epoch time format. Your SDK might render the output in
+    a human-readable format like ISO 8601 or a Java `Date` object.
+    """
     last_modified_date: datetime | None = ...
-    """The date and time when the CIMD policy was last modified."""
+    """
+    The date and time when the item was modified. Amazon Cognito returns
+    this timestamp in UNIX epoch time format. Your SDK might render the
+    output in a human-readable format like ISO 8601 or a Java `Date` object.
+    """
 
 @dataclass(kw_only=True)
 class CIMDPolicyType(_SerdeShape):
-    """The configuration of a Client ID Metadata Document (CIMD) policy."""
+    """
+    The configuration of a Client ID Metadata Document (CIMD) policy,
+    including its app client, name, cache duration, and URL patterns.
+    """
 
     user_pool_id: str
     """The ID of the user pool that contains the CIMD policy."""
@@ -4874,17 +5005,27 @@ class CIMDPolicyType(_SerdeShape):
     cache_duration: int | None = ...
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     """
     url_patterns: list[str] | None = ...
     """
     The HTTPS URL patterns that a client ID metadata document URL must
-    match.
+    match. Each pattern contains at most one `*` wildcard.
     """
     creation_date: datetime | None = ...
-    """The date and time when the CIMD policy was created."""
+    """
+    The date and time when the item was created. Amazon Cognito returns this
+    timestamp in UNIX epoch time format. Your SDK might render the output in
+    a human-readable format like ISO 8601 or a Java `Date` object.
+    """
     last_modified_date: datetime | None = ...
-    """The date and time when the CIMD policy was last modified."""
+    """
+    The date and time when the item was modified. Amazon Cognito returns
+    this timestamp in UNIX epoch time format. Your SDK might render the
+    output in a human-readable format like ISO 8601 or a Java `Date` object.
+    """
 
 @dataclass(kw_only=True)
 class ClientAuthenticationResultType(_SerdeShape):
@@ -4916,10 +5057,17 @@ class ClientMetadataURLType(_SerdeShape):
     cached_date: datetime | None = ...
     """
     The date and time when Amazon Cognito cached the client metadata
-    document from this URL.
+    document from this URL. Amazon Cognito returns this timestamp in UNIX
+    epoch time format. Your SDK might render the output in a human-readable
+    format like ISO 8601 or a Java `Date` object.
     """
     expiration_date: datetime | None = ...
-    """The date and time when the cached client metadata document expires."""
+    """
+    The date and time when the cached client metadata document expires.
+    Amazon Cognito returns this timestamp in UNIX epoch time format. Your
+    SDK might render the output in a human-readable format like ISO 8601 or
+    a Java `Date` object.
+    """
 
 @dataclass(kw_only=True)
 class ClientSecretDescriptorType(_SerdeShape):
@@ -5714,15 +5862,21 @@ class CreateCIMDPolicyInput(_SerdeShape):
     cache_duration: int | None = ...
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     The value must be between 86,400 seconds (one day) and 31,556,952
-    seconds (one year).
+    seconds (one year). If you don't set a value, the default is 86,400
+    seconds.
     """
     url_patterns: list[str] | None = ...
     """
     One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    metadata document URL only when it matches one of these patterns.
-    Patterns can contain the `*` wildcard character.
+    metadata document URL only when it matches one of these patterns. Each
+    pattern can contain at most one `*` wildcard, which must replace a whole
+    domain label or path segment. For example,
+    `https://*.example.com/client.json` or
+    `https://client.example.com/cimd/*`.
     """
 
 class CreateCIMDPolicyInputDict(TypedDict, total=False):
@@ -5740,15 +5894,21 @@ class CreateCIMDPolicyInputDict(TypedDict, total=False):
     cache_duration: int | None
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     The value must be between 86,400 seconds (one day) and 31,556,952
-    seconds (one year).
+    seconds (one year). If you don't set a value, the default is 86,400
+    seconds.
     """
     url_patterns: Required[Sequence[str]]
     """
     One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    metadata document URL only when it matches one of these patterns.
-    Patterns can contain the `*` wildcard character.
+    metadata document URL only when it matches one of these patterns. Each
+    pattern can contain at most one `*` wildcard, which must replace a whole
+    domain label or path segment. For example,
+    `https://*.example.com/client.json` or
+    `https://client.example.com/cimd/*`.
     """
 
 @dataclass(kw_only=True)
@@ -6235,8 +6395,17 @@ class CreateManagedLoginBrandingInput(_SerdeShape):
     """The ID of the user pool where you want to create a new branding style."""
     client_id: str | None = ...
     """
-    The app client that you want to create the branding style for. Each
-    style is linked to an app client until you delete it.
+    The app client that you want to display the new branding style. Must be
+    an app client in the requested user pool.
+
+    When you omit this parameter, Amazon Cognito creates the style without
+    an app client. Assign it to app clients later with .
+    """
+    managed_login_branding_name: str | None = ...
+    """
+    A friendly name that identifies the new branding style in responses and
+    in the branding editor. When you reuse a style across app clients, a
+    name tells you what the style is for.
     """
     use_cognito_provided_values: bool | None = ...
     """
@@ -6273,10 +6442,19 @@ class CreateManagedLoginBrandingInputDict(TypedDict, total=False):
 
     user_pool_id: Required[str]
     """The ID of the user pool where you want to create a new branding style."""
-    client_id: Required[str]
+    client_id: str | None
     """
-    The app client that you want to create the branding style for. Each
-    style is linked to an app client until you delete it.
+    The app client that you want to display the new branding style. Must be
+    an app client in the requested user pool.
+
+    When you omit this parameter, Amazon Cognito creates the style without
+    an app client. Assign it to app clients later with .
+    """
+    managed_login_branding_name: str | None
+    """
+    A friendly name that identifies the new branding style in responses and
+    in the branding editor. When you reuse a style across app clients, a
+    name tells you what the style is for.
     """
     use_cognito_provided_values: bool | None
     """
@@ -6397,8 +6575,11 @@ class CreateTermsInput(_SerdeShape):
     """The ID of the user pool where you want to create terms documents."""
     client_id: str | None = ...
     """
-    The ID of the app client where you want to create terms documents. Must
-    be an app client in the requested user pool.
+    The ID of the app client that you want to display the new terms
+    documents. Must be an app client in the requested user pool.
+
+    When you omit this parameter, Amazon Cognito creates the terms documents
+    without an app client. Assign them to app clients later with .
     """
     terms_name: str | None = ...
     """
@@ -6434,10 +6615,13 @@ class CreateTermsInputDict(TypedDict, total=False):
 
     user_pool_id: Required[str]
     """The ID of the user pool where you want to create terms documents."""
-    client_id: Required[str]
+    client_id: str | None
     """
-    The ID of the app client where you want to create terms documents. Must
-    be an app client in the requested user pool.
+    The ID of the app client that you want to display the new terms
+    documents. Must be an app client in the requested user pool.
+
+    When you omit this parameter, Amazon Cognito creates the terms documents
+    without an app client. Assign them to app clients later with .
     """
     terms_name: Required[str]
     """
@@ -6652,11 +6836,20 @@ class CreateUserPoolClientInput(_SerdeShape):
     attribute in this list.
 
     When you don't specify the `WriteAttributes` for your app client, your
-    app can write the values of the Standard attributes of your user pool.
-    When your user pool has write access to these default attributes,
-    `WriteAttributes` doesn't return any information. Amazon Cognito only
-    populates `WriteAttributes` in the API response if you have specified
-    your own custom set of write attributes.
+    app can write the values of all standard and custom attributes of your
+    user pool. When your user pool has write access to these default
+    attributes, `WriteAttributes` doesn't return any information. Amazon
+    Cognito only populates `WriteAttributes` in the API response if you have
+    specified your own custom set of write attributes.
+
+    User attributes are shared by all app clients in a user pool. A value
+    that a user writes through one app client appears in the tokens that
+    every app client issues for that user. If you use an attribute for
+    authorization decisions, for example as a principal tag in an identity
+    pool, remove that attribute from the `WriteAttributes` of every app
+    client in your user pool. For more information, see [Using attributes
+    for access
+    control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
 
     If your app client allows users to sign in through an IdP, this array
     must include all attributes that you have mapped to IdP attributes.
@@ -7028,11 +7221,20 @@ class CreateUserPoolClientInputDict(TypedDict, total=False):
     attribute in this list.
 
     When you don't specify the `WriteAttributes` for your app client, your
-    app can write the values of the Standard attributes of your user pool.
-    When your user pool has write access to these default attributes,
-    `WriteAttributes` doesn't return any information. Amazon Cognito only
-    populates `WriteAttributes` in the API response if you have specified
-    your own custom set of write attributes.
+    app can write the values of all standard and custom attributes of your
+    user pool. When your user pool has write access to these default
+    attributes, `WriteAttributes` doesn't return any information. Amazon
+    Cognito only populates `WriteAttributes` in the API response if you have
+    specified your own custom set of write attributes.
+
+    User attributes are shared by all app clients in a user pool. A value
+    that a user writes through one app client appears in the tokens that
+    every app client issues for that user. If you use an attribute for
+    authorization decisions, for example as a principal tag in an identity
+    pool, remove that attribute from the `WriteAttributes` of every app
+    client in your user pool. For more information, see [Using attributes
+    for access
+    control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
 
     If your app client allows users to sign in through an IdP, this array
     must include all attributes that you have mapped to IdP attributes.
@@ -9533,6 +9735,108 @@ class DeviceType(_SerdeShape):
     """The date when the user last signed in with the device."""
 
 @dataclass(kw_only=True)
+class DisassociateManagedLoginBrandingInput(_SerdeShape):
+    """Dataclass for DisassociateManagedLoginBrandingInput structure."""
+
+    user_pool_id: str | None = ...
+    """
+    The ID of the user pool that contains the branding style and the app
+    client.
+    """
+    managed_login_branding_id: str | None = ...
+    """
+    The ID of the branding style that you want the app client to stop
+    displaying.
+    """
+    client_id: str | None = ...
+    """
+    The ID of the app client that you want to stop displaying the requested
+    branding style.
+    """
+
+class DisassociateManagedLoginBrandingInputDict(TypedDict, total=False):
+    """Dictionary form of `DisassociateManagedLoginBrandingInput`."""
+
+    user_pool_id: Required[str]
+    """
+    The ID of the user pool that contains the branding style and the app
+    client.
+    """
+    managed_login_branding_id: Required[str]
+    """
+    The ID of the branding style that you want the app client to stop
+    displaying.
+    """
+    client_id: Required[str]
+    """
+    The ID of the app client that you want to stop displaying the requested
+    branding style.
+    """
+
+@dataclass(kw_only=True)
+class DisassociateManagedLoginBrandingOutput(_SerdeShape):
+    """Dataclass for DisassociateManagedLoginBrandingOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DisassociateTermsInput(_SerdeShape):
+    """Dataclass for DisassociateTermsInput structure."""
+
+    user_pool_id: str | None = ...
+    """
+    The ID of the user pool that contains the terms documents and the app
+    client.
+    """
+    terms_id: str | None = ...
+    """
+    The ID of the terms documents that you want the app client to stop
+    displaying.
+    """
+    client_id: str | None = ...
+    """
+    The ID of the app client that you want to stop displaying the requested
+    terms documents.
+    """
+
+class DisassociateTermsInputDict(TypedDict, total=False):
+    """Dictionary form of `DisassociateTermsInput`."""
+
+    user_pool_id: Required[str]
+    """
+    The ID of the user pool that contains the terms documents and the app
+    client.
+    """
+    terms_id: Required[str]
+    """
+    The ID of the terms documents that you want the app client to stop
+    displaying.
+    """
+    client_id: Required[str]
+    """
+    The ID of the app client that you want to stop displaying the requested
+    terms documents.
+    """
+
+@dataclass(kw_only=True)
+class DisassociateTermsOutput(_SerdeShape):
+    """Dataclass for DisassociateTermsOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DomainDescriptionType(_SerdeShape):
     """
     A container for information about the user pool domain associated with
@@ -10331,538 +10635,4 @@ class ForgetDeviceInputDict(TypedDict, total=False):
     """
     The unique identifier, or device key, of the device that the user wants
     to forget.
-    """
-
-@dataclass(kw_only=True)
-class ForgetDeviceOutput(_SerdeShape):
-    """Dataclass for ForgetDeviceOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ForgotPasswordInput(_SerdeShape):
-    """Represents the request to reset a user's password."""
-
-    client_id: str | None = ...
-    """
-    The ID of the user pool app client associated with the current signed-in
-    user.
-    """
-    secret_hash: str | None = ...
-    """
-    A keyed-hash message authentication code (HMAC) calculated using the
-    secret key of a user pool client and username plus the client ID in the
-    message. For more information about `SecretHash`, see [Computing secret
-    hash
-    values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
-    """
-    user_context_data: UserContextDataType | None = ...
-    """
-    Contextual data about your user session like the device fingerprint, IP
-    address, or location. Amazon Cognito threat protection evaluates the
-    risk of an authentication event based on the context that your app
-    generates and passes to Amazon Cognito when it makes API requests.
-
-    For more information, see [Collecting data for threat protection in
-    applications](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html).
-    """
-    username: str | None = ...
-    """
-    The name of the user that you want to query or modify. The value of this
-    parameter is typically your user's username, but it can be any of their
-    alias attributes. If `username` isn't an alias attribute in your user
-    pool, this value must be the `sub` of a local user or the username of a
-    user from a third-party IdP.
-    """
-    analytics_metadata: AnalyticsMetadataType | None = ...
-    """
-    Information that supports analytics outcomes with Amazon Pinpoint,
-    including the user's endpoint ID. The endpoint ID is a destination for
-    Amazon Pinpoint push notifications, for example a device identifier,
-    email address, or phone number.
-    """
-    client_metadata: dict[str, str] | None = ...
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon
-        Cognito won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-          Lambda triggers that are assigned to a user pool to support custom
-          workflows. If your user pool configuration doesn't include
-          triggers, the `ClientMetadata` parameter serves no purpose.
-        - Validate the `ClientMetadata` value.
-        - Encrypt the `ClientMetadata` value. Don't send sensitive
-          information in this parameter.
-    """
-
-class ForgotPasswordInputDict(TypedDict, total=False):
-    """Dictionary form of `ForgotPasswordInput`."""
-
-    client_id: Required[str]
-    """
-    The ID of the user pool app client associated with the current signed-in
-    user.
-    """
-    secret_hash: str | None
-    """
-    A keyed-hash message authentication code (HMAC) calculated using the
-    secret key of a user pool client and username plus the client ID in the
-    message. For more information about `SecretHash`, see [Computing secret
-    hash
-    values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
-    """
-    user_context_data: UserContextDataType | UserContextDataTypeDict | None
-    """
-    Contextual data about your user session like the device fingerprint, IP
-    address, or location. Amazon Cognito threat protection evaluates the
-    risk of an authentication event based on the context that your app
-    generates and passes to Amazon Cognito when it makes API requests.
-
-    For more information, see [Collecting data for threat protection in
-    applications](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html).
-    """
-    username: Required[str]
-    """
-    The name of the user that you want to query or modify. The value of this
-    parameter is typically your user's username, but it can be any of their
-    alias attributes. If `username` isn't an alias attribute in your user
-    pool, this value must be the `sub` of a local user or the username of a
-    user from a third-party IdP.
-    """
-    analytics_metadata: AnalyticsMetadataType | AnalyticsMetadataTypeDict | None
-    """
-    Information that supports analytics outcomes with Amazon Pinpoint,
-    including the user's endpoint ID. The endpoint ID is a destination for
-    Amazon Pinpoint push notifications, for example a device identifier,
-    email address, or phone number.
-    """
-    client_metadata: Mapping[str, str] | None
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon
-        Cognito won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-          Lambda triggers that are assigned to a user pool to support custom
-          workflows. If your user pool configuration doesn't include
-          triggers, the `ClientMetadata` parameter serves no purpose.
-        - Validate the `ClientMetadata` value.
-        - Encrypt the `ClientMetadata` value. Don't send sensitive
-          information in this parameter.
-    """
-
-@dataclass(kw_only=True)
-class ForgotPasswordOutput(_SerdeShape):
-    """The response from Amazon Cognito to a request to reset a password."""
-
-    code_delivery_details: CodeDeliveryDetailsType | None = ...
-    """
-    Information about the phone number or email address that Amazon Cognito
-    sent the password-recovery code to.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetClientTokenInput(_SerdeShape):
-    """Dataclass for GetClientTokenInput structure."""
-
-    client_id: str | None = ...
-    """
-    The ID of the app client that requests the access token. The app client
-    must have a client secret and the `ALLOW_CLIENT_TOKEN_AUTH`
-    authentication flow.
-    """
-    secret: str | None = ...
-    """An active secret for the app client."""
-    scopes: list[str] | None = ...
-    """
-    The custom scopes to authorize in the access token, in the format
-    `resource-server-identifier/scope-name`. Each scope must belong to a
-    resource server in your user pool. If you don't specify any scopes,
-    Amazon Cognito authorizes the scopes that are configured for the app
-    client.
-    """
-    client_metadata: dict[str, str] | None = ...
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon
-        Cognito won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-          Lambda triggers that are assigned to a user pool to support custom
-          workflows. If your user pool configuration doesn't include
-          triggers, the `ClientMetadata` parameter serves no purpose.
-        - Validate the `ClientMetadata` value.
-        - Encrypt the `ClientMetadata` value. Don't send sensitive
-          information in this parameter.
-    """
-
-class GetClientTokenInputDict(TypedDict, total=False):
-    """Dictionary form of `GetClientTokenInput`."""
-
-    client_id: Required[str]
-    """
-    The ID of the app client that requests the access token. The app client
-    must have a client secret and the `ALLOW_CLIENT_TOKEN_AUTH`
-    authentication flow.
-    """
-    secret: Required[str]
-    """An active secret for the app client."""
-    scopes: Sequence[str] | None
-    """
-    The custom scopes to authorize in the access token, in the format
-    `resource-server-identifier/scope-name`. Each scope must belong to a
-    resource server in your user pool. If you don't specify any scopes,
-    Amazon Cognito authorizes the scopes that are configured for the app
-    client.
-    """
-    client_metadata: Mapping[str, str] | None
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon
-        Cognito won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-          Lambda triggers that are assigned to a user pool to support custom
-          workflows. If your user pool configuration doesn't include
-          triggers, the `ClientMetadata` parameter serves no purpose.
-        - Validate the `ClientMetadata` value.
-        - Encrypt the `ClientMetadata` value. Don't send sensitive
-          information in this parameter.
-    """
-
-@dataclass(kw_only=True)
-class GetClientTokenOutput(_SerdeShape):
-    """Dataclass for GetClientTokenOutput structure."""
-
-    client_authentication_result: ClientAuthenticationResultType | None = ...
-    """
-    The access token that Amazon Cognito issues for the app client, and its
-    metadata.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetCSVHeaderInput(_SerdeShape):
-    """
-    Represents the request to get the header information of the CSV file for
-    the user import job.
-    """
-
-    user_pool_id: str | None = ...
-    """The ID of the user pool that you want to import users into."""
-
-class GetCSVHeaderInputDict(TypedDict, total=False):
-    """Dictionary form of `GetCSVHeaderInput`."""
-
-    user_pool_id: Required[str]
-    """The ID of the user pool that you want to import users into."""
-
-@dataclass(kw_only=True)
-class GetCSVHeaderOutput(_SerdeShape):
-    """
-    Represents the response from the server to the request to get the header
-    information of the CSV file for the user import job.
-    """
-
-    user_pool_id: str | None = ...
-    """The ID of the requested user pool."""
-    csv_header: list[str] | None = ...
-    """
-    A comma-separated list of attributes from your user pool. Save this
-    output to a `.csv` file and populate it with the attributes of the users
-    that you want to import.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetDerivedTokenInput(_SerdeShape):
-    """Represents the request to exchange a subject token for a new token."""
-
-    client_id: str | None = ...
-    """The ID of the app client that requests the token exchange."""
-    client_secret: str | None = ...
-    """
-    The client secret of the requested app client, if the client has a
-    secret.
-    """
-    subject_token: str | None = ...
-    """
-    The token that you want to exchange for a new token. This is the
-    credential that represents the identity of the party on behalf of whom
-    the request is being made.
-    """
-    subject_token_type: str | None = ...
-    """
-    The type of the `SubjectToken` that you want to exchange. Valid values:
-
-    - `ACCESS_TOKEN` – The subject token is an access token.
-    - `ID_TOKEN` – The subject token is an ID token.
-    - `SAML2` – The subject token is a SAML 2.0 assertion.
-    """
-    subject_token_provider_name: str | None = ...
-    """
-    The name of the third-party identity provider that issued the
-    `SubjectToken`, if the subject token isn't a Amazon Cognito token.
-    Provide this value when your `SubjectToken` came from a SAML or OIDC
-    provider that you registered with your user pool, so that Amazon Cognito
-    can validate it against that provider's configuration. Omit this
-    parameter for a Amazon Cognito ID or access token.
-    """
-    actor_token: str | None = ...
-    """
-    A token that identifies the intermediary service that is exchanging the
-    token on behalf of the user. When you provide an `ActorToken`, the token
-    that Amazon Cognito issues carries an `act` claim that identifies the
-    intermediary, so that downstream services can distinguish a user acting
-    directly from an intermediary acting on the user's behalf.
-    """
-    actor_token_type: str | None = ...
-    """
-    The type of the `ActorToken` that you provide. Required when you provide
-    an `ActorToken`. Valid values:
-
-    - `ACCESS_TOKEN` – The actor token is an access token.
-    - `ID_TOKEN` – The actor token is an ID token.
-    - `SAML2` – The actor token is a SAML 2.0 assertion.
-    """
-    actor_token_provider_name: str | None = ...
-    """
-    The name of the third-party identity provider that issued the
-    `ActorToken`, if the actor token isn't a Amazon Cognito token.
-    """
-    scopes: list[str] | None = ...
-    """
-    The scopes that you want the new token to have. Amazon Cognito issues a
-    token with the intersection of these requested scopes, the scopes of
-    your `SubjectToken`, and the scopes that are allowed for the requesting
-    app client. If you don't specify any scopes, Amazon Cognito issues a
-    token with the same scopes as your `SubjectToken`.
-    """
-    audiences: list[str] | None = ...
-    """
-    The logical name of the target service where you intend to use the
-    issued token. You can't request both `Audiences` and `Resources` in the
-    same request.
-    """
-    resources: list[str] | None = ...
-    """
-    The identifier of a resource server in your user pool where you intend
-    to use the issued token. You can't request both `Resources` and
-    `Audiences` in the same request.
-    """
-    requested_token_type: str | None = ...
-    """
-    The type of token that you want Amazon Cognito to issue. Valid values:
-
-    - `ACCESS_TOKEN` – Issues an access token.
-    - `ID_TOKEN` – Issues an ID token.
-
-    Amazon Cognito can't issue a SAML assertion, so `SAML2` isn't a valid
-    value for this parameter.
-    """
-
-class GetDerivedTokenInputDict(TypedDict, total=False):
-    """Dictionary form of `GetDerivedTokenInput`."""
-
-    client_id: Required[str]
-    """The ID of the app client that requests the token exchange."""
-    client_secret: str | None
-    """
-    The client secret of the requested app client, if the client has a
-    secret.
-    """
-    subject_token: Required[str]
-    """
-    The token that you want to exchange for a new token. This is the
-    credential that represents the identity of the party on behalf of whom
-    the request is being made.
-    """
-    subject_token_type: Required[str]
-    """
-    The type of the `SubjectToken` that you want to exchange. Valid values:
-
-    - `ACCESS_TOKEN` – The subject token is an access token.
-    - `ID_TOKEN` – The subject token is an ID token.
-    - `SAML2` – The subject token is a SAML 2.0 assertion.
-    """
-    subject_token_provider_name: str | None
-    """
-    The name of the third-party identity provider that issued the
-    `SubjectToken`, if the subject token isn't a Amazon Cognito token.
-    Provide this value when your `SubjectToken` came from a SAML or OIDC
-    provider that you registered with your user pool, so that Amazon Cognito
-    can validate it against that provider's configuration. Omit this
-    parameter for a Amazon Cognito ID or access token.
-    """
-    actor_token: str | None
-    """
-    A token that identifies the intermediary service that is exchanging the
-    token on behalf of the user. When you provide an `ActorToken`, the token
-    that Amazon Cognito issues carries an `act` claim that identifies the
-    intermediary, so that downstream services can distinguish a user acting
-    directly from an intermediary acting on the user's behalf.
-    """
-    actor_token_type: str | None
-    """
-    The type of the `ActorToken` that you provide. Required when you provide
-    an `ActorToken`. Valid values:
-
-    - `ACCESS_TOKEN` – The actor token is an access token.
-    - `ID_TOKEN` – The actor token is an ID token.
-    - `SAML2` – The actor token is a SAML 2.0 assertion.
-    """
-    actor_token_provider_name: str | None
-    """
-    The name of the third-party identity provider that issued the
-    `ActorToken`, if the actor token isn't a Amazon Cognito token.
-    """
-    scopes: Sequence[str] | None
-    """
-    The scopes that you want the new token to have. Amazon Cognito issues a
-    token with the intersection of these requested scopes, the scopes of
-    your `SubjectToken`, and the scopes that are allowed for the requesting
-    app client. If you don't specify any scopes, Amazon Cognito issues a
-    token with the same scopes as your `SubjectToken`.
-    """
-    audiences: Sequence[str] | None
-    """
-    The logical name of the target service where you intend to use the
-    issued token. You can't request both `Audiences` and `Resources` in the
-    same request.
-    """
-    resources: Sequence[str] | None
-    """
-    The identifier of a resource server in your user pool where you intend
-    to use the issued token. You can't request both `Resources` and
-    `Audiences` in the same request.
-    """
-    requested_token_type: str | None
-    """
-    The type of token that you want Amazon Cognito to issue. Valid values:
-
-    - `ACCESS_TOKEN` – Issues an access token.
-    - `ID_TOKEN` – Issues an ID token.
-
-    Amazon Cognito can't issue a SAML assertion, so `SAML2` isn't a valid
-    value for this parameter.
-    """
-
-@dataclass(kw_only=True)
-class GetDerivedTokenOutput(_SerdeShape):
-    """Represents the response to a token exchange request."""
-
-    issued_token: str
-    """
-    The token that Amazon Cognito issued in response to the token exchange
-    request.
-    """
-    issued_token_type: str
-    """
-    The type of the token in the `IssuedToken` parameter. Valid values:
-
-    - `ACCESS_TOKEN` – The issued token is an access token.
-    - `ID_TOKEN` – The issued token is an ID token.
-    """
-    token_type: str
-    """The type of the issued token. For example, `Bearer`."""
-    expires_in: int | None = ...
-    """The number of seconds until the issued token expires."""
-    scopes: list[str] | None = ...
-    """The scopes that Amazon Cognito granted in the issued token."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
     """

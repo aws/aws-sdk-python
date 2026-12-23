@@ -239,7 +239,8 @@ _RRe = "RevocationReason"
 _CAA = "CertificateAuthorityArn"
 _me = "message"
 _MCAA = "MemberCertificateAuthorityArn"
-_RIPE = "RequestInProgressException"
+_IB = "InventoryBoolean"
+_Re = "Region"
 _NT = "NextToken"
 _ISEn = "InvalidStateException"
 
@@ -707,7 +708,14 @@ PREVALIDATION_DETAILS: StaticSchema = (
     ((DNS_PREVALIDATION_DETAILS, 0),),
 )
 
-PREVALIDATION_TYPE: StaticSchema = (14, n0, _PT, 0, (_DP_,), ((-1, {_sV: _DP_}),))
+PREVALIDATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PT,
+    0,
+    (_DP_, _DNS),
+    ((-1, {_sV: _DP_}), (-1, {_sV: _DNS})),
+)
 
 ACME_DOMAIN_VALIDATION_STATUS: StaticSchema = (
     14,
@@ -1141,14 +1149,9 @@ ACM_METADATA_CERTIFICATE: StaticSchema = (
 
 MEMBER_CERTIFICATE_AUTHORITY_ARN: StaticSchema = (3, n0, _MCAA, 0)
 
-REQUEST_IN_PROGRESS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _RIPE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
-)
+INVENTORY_BOOLEAN: StaticSchema = (2, n0, _IB, 0)
+
+REGION: StaticSchema = (3, n0, _Re, 0)
 
 NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
 

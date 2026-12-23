@@ -84,11 +84,6 @@ _VE = "VpcEndpoint"
 _AKER = "AdditionalKeyExchangeRound"
 _aKER = "additionalKeyExchangeRound"
 _KEM = "KeyExchangeMethod"
-_IHS = "InstanceHealthStatus"
-_HS = "HEALTHY_STATUS"
-_he = "healthy"
-_US = "UNHEALTHY_STATUS"
-_unh = "unhealthy"
 _AIc = "ActiveInstance"
 _IT = "InstanceType"
 _iT = "instanceType"
@@ -216,8 +211,6 @@ _pRU = "ptrRecordUpdate"
 _AANd = "AddressAttributeName"
 _dn = "domain_name"
 _dn_ = "domain-name"
-_ipv = "ipv4"
-_ipv_ = "ipv6"
 _AL = "AddressList"
 _AMRd = "AddressMaxResults"
 _ATL = "AddressTransferList"
@@ -461,6 +454,7 @@ _cAARoma = "com.amazonaws.ec2#AssociateAddressResult"
 _AAss = "AssociateAddress"
 _IIL = "InstanceIdList"
 _CTKVRP = "CustomTagKeyValueRequestPair"
+_CKVPRS = "CustomKeyValuePairRequestSet"
 _RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
@@ -472,6 +466,7 @@ _GN = "GroupName"
 _gN = "groupName"
 _PSe = "PeeringStatus"
 _pSe = "peeringStatus"
+_SGN = "SecurityGroupName"
 _W = "Windows"
 _ded = "dedicated"
 _Ten = "Tenancy"
@@ -479,17 +474,6 @@ _SMC = "SensitiveMacCredentials"
 _PGN = "PlacementGroupName"
 _FIl = "FleetId"
 _PV = "PlatformValues"
-_IAT = "IpAddressType"
-_du = "dualstack"
-
-INSTANCE_HEALTH_STATUS: StaticSchema = (
-    14,
-    n0,
-    _IHS,
-    0,
-    (_HS, _US),
-    ((-1, {_sV: _he}), (-1, {_sV: _unh})),
-)
 
 ACTIVE_INSTANCE: StaticSchema = (
     18,
@@ -501,7 +485,7 @@ ACTIVE_INSTANCE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
         (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.STRING, {_aQN: _SIRI, _sN: _sIRI}),
-        (INSTANCE_HEALTH_STATUS, {_aQN: _IHn, _sN: _iHn}),
+        (lambda: schemas.INSTANCE_HEALTH_STATUS, {_aQN: _IHn, _sN: _iHn}),
     ),
 )
 
@@ -1679,6 +1663,15 @@ CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
+CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
+    16,
+    n0,
+    _CKVPRS,
+    0,
+    (_me,),
+    ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
+)
+
 ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
 
 GROUP_ID_STRING_LIST: StaticSchema = (
@@ -1707,6 +1700,8 @@ USER_ID_GROUP_PAIR: StaticSchema = (
     ),
 )
 
+SECURITY_GROUP_NAME: StaticSchema = (3, n0, _SGN, 0)
+
 CARRIER_GATEWAY_ID: StaticSchema = (3, n0, _CGI, 0)
 
 TENANCY: StaticSchema = (
@@ -1727,12 +1722,3 @@ PLACEMENT_GROUP_NAME: StaticSchema = (3, n0, _PGN, 0)
 FLEET_ID: StaticSchema = (3, n0, _FIl, 0)
 
 PLATFORM_VALUES: StaticSchema = (14, n0, _PV, 0, (_W,), ((-1, {_sV: _W}),))
-
-IP_ADDRESS_TYPE: StaticSchema = (
-    14,
-    n0,
-    _IAT,
-    0,
-    (_ipv, _du, _ipv_),
-    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
-)

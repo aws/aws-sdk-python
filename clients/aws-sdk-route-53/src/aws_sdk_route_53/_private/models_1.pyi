@@ -1791,6 +1791,7 @@ class ResourceRecordSetRegion(UnknownEnumMixin, StrEnum):
     AP_EAST_2 = "ap-east-2"
     AP_SOUTHEAST_6 = "ap-southeast-6"
     EUSC_DE_EAST_1 = "eusc-de-east-1"
+    SA_WEST_1 = "sa-west-1"
 
 @dataclass(kw_only=True)
 class ResourceTagSet(_SerdeShape):
@@ -3625,3 +3626,4 @@ class VPCRegion(UnknownEnumMixin, StrEnum):
     AP_SOUTHEAST_6 = "ap-southeast-6"
     US_ISOB_WEST_1 = "us-isob-west-1"
     EUSC_DE_EAST_1 = "eusc-de-east-1"
+    SA_WEST_1 = "sa-west-1"

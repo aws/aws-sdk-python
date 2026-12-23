@@ -570,7 +570,6 @@ _NIPI = "NetworkInsightsPathId"
 _NIAI = "NetworkInsightsAnalysisId"
 _ru = "running"
 _ASn = "AnalysisStatus"
-_UILn = "UnsuccessfulItemList"
 
 TRANSIT_GATEWAY_ATTACHMENT_ID_LIST: StaticSchema = (
     16,
@@ -1750,13 +1749,4 @@ ANALYSIS_STATUS: StaticSchema = (
     0,
     (_ru, _suc, _fa),
     ((-1, {_sV: _ru}), (-1, {_sV: _suc}), (-1, {_sV: _fa})),
-)
-
-UNSUCCESSFUL_ITEM_LIST: StaticSchema = (
-    16,
-    n0,
-    _UILn,
-    0,
-    (_me,),
-    ((UNSUCCESSFUL_ITEM, {_sN: _i}),),
 )

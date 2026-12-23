@@ -28,6 +28,8 @@ _Na = "Name"
 _Ar = "Arn"
 _Id_ = "Id"
 _De = "Description"
+_AIBJA = "AIBenchmarkJobArn"
+_AIBJN = "AIBenchmarkJobName"
 _AIRJA = "AIRecommendationJobArn"
 _AIRJN = "AIRecommendationJobName"
 _IGn = "InstanceGroups"
@@ -61,7 +63,7 @@ _CQC = "ComputeQuotaConfig"
 _CQI = "ComputeQuotaId"
 _CQT = "ComputeQuotaTarget"
 _CQV = "ComputeQuotaVersion"
-_CAont = "ContextArn"
+_CAonte = "ContextArn"
 _CNon = "ContextName"
 _Pro = "Properties"
 _ENn = "EndpointName"
@@ -105,11 +107,6 @@ _PRCU = "ProvisionedReadCapacityUnits"
 _PWCU = "ProvisionedWriteCapacityUnits"
 _FGA = "FeatureGroupArn"
 _Rout = "Routing"
-_HD = "HubDescription"
-_HDN = "HubDisplayName"
-_HN = "HubName"
-_HSKu = "HubSearchKeywords"
-_HA = "HubArn"
 _HPTJN = "HyperParameterTuningJobName"
 _IEA = "InferenceExperimentArn"
 _JNo = "JobName"
@@ -129,7 +126,20 @@ _DICes = "DesiredInstanceCount"
 _Devi = "Devices"
 _DSFU = "DomainSettingsForUpdate"
 _FAe = "FeatureAdditions"
-_LLEPK = "ListLineageEntityParameterKey"
+_RIeso = "ResourceIdentifier"
+_SSI = "StartSessionInput"
+_cSSR = "com.amazonaws.sagemaker#StartSessionRequest"
+_SIe = "SessionId"
+_SUt = "StreamUrl"
+_TVo = "TokenValue"
+_SSOt = "StartSessionOutput"
+_cSSRo = "com.amazonaws.sagemaker#StartSessionResponse"
+_SSta = "StartSession"
+_SAIBJI = "StopAIBenchmarkJobInput"
+_cSAIBJR = "com.amazonaws.sagemaker#StopAIBenchmarkJobRequest"
+_SAIBJO = "StopAIBenchmarkJobOutput"
+_cSAIBJRo = "com.amazonaws.sagemaker#StopAIBenchmarkJobResponse"
+_SAIBJ = "StopAIBenchmarkJob"
 _SAIRJI = "StopAIRecommendationJobInput"
 _cSAIRJR = "com.amazonaws.sagemaker#StopAIRecommendationJobRequest"
 _SAIRJO = "StopAIRecommendationJobOutput"
@@ -315,19 +325,67 @@ _cUGIGR = "com.amazonaws.sagemaker#UpdateGlobalInferenceGatewayRequest"
 _UGIGO = "UpdateGlobalInferenceGatewayOutput"
 _cUGIGRo = "com.amazonaws.sagemaker#UpdateGlobalInferenceGatewayResponse"
 _UGIG = "UpdateGlobalInferenceGateway"
-_UHI = "UpdateHubInput"
-_cUHR = "com.amazonaws.sagemaker#UpdateHubRequest"
-_UHO = "UpdateHubOutput"
-_cUHRo = "com.amazonaws.sagemaker#UpdateHubResponse"
-_UH = "UpdateHub"
 
-LIST_LINEAGE_ENTITY_PARAMETER_KEY: StaticSchema = (
-    16,
+START_SESSION_INPUT: StaticSchema = (
+    18,
     n0,
-    _LLEPK,
+    _SSI,
+    {_sSI: _cSSR, _sm: None},
+    (_RIeso,),
+    ((lambda: schemas.RESOURCE_IDENTIFIER, {_sO: None, _s: None}),),
+)
+
+START_SESSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SSOt,
+    {_sSI: _cSSRo, _smi: None},
+    (_SIe, _SUt, _TVo),
+    ((lambda: SESSION_ID, 0), (lambda: STREAM_URL, 0), (lambda: TOKEN_VALUE, 0)),
+)
+
+START_SESSION: StaticOperationSchema = (
+    23,
+    n0,
+    _SSta,
     0,
-    (_me,),
-    ((lambda: schemas.STRING_PARAMETER_VALUE, 0),),
+    START_SESSION_INPUT,
+    START_SESSION_OUTPUT,
+    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED, lambda: schemas.RESOURCE_NOT_FOUND),
+)
+
+SESSION_ID: StaticSchema = (3, n0, _SIe, 0)
+
+STREAM_URL: StaticSchema = (3, n0, _SUt, 0)
+
+TOKEN_VALUE: StaticSchema = (3, n0, _TVo, 0)
+
+STOP_AI_BENCHMARK_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SAIBJI,
+    {_sSI: _cSAIBJR, _sm: None},
+    (_AIBJN,),
+    ((lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),),
+)
+
+STOP_AI_BENCHMARK_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SAIBJO,
+    {_sSI: _cSAIBJRo, _smi: None},
+    (_AIBJA,),
+    ((lambda: schemas.AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+STOP_AI_BENCHMARK_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _SAIBJ,
+    0,
+    STOP_AI_BENCHMARK_JOB_INPUT,
+    STOP_AI_BENCHMARK_JOB_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )
 
 STOP_AI_RECOMMENDATION_JOB_INPUT: StaticSchema = (
@@ -808,7 +866,7 @@ UPDATE_ACTION_INPUT: StaticSchema = (
         (lambda: schemas.EXPERIMENT_DESCRIPTION, 0),
         (lambda: schemas.ACTION_STATUS, 0),
         (lambda: schemas.LINEAGE_ENTITY_PARAMETERS, 0),
-        (LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
+        (lambda: schemas.LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
     ),
 )
 
@@ -874,7 +932,7 @@ UPDATE_ARTIFACT_INPUT: StaticSchema = (
         (lambda: schemas.ARTIFACT_ARN, {_sO: None, _s: None}),
         (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
         (lambda: schemas.ARTIFACT_PROPERTIES, 0),
-        (LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
+        (lambda: schemas.LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
     ),
 )
 
@@ -1152,7 +1210,7 @@ UPDATE_CONTEXT_INPUT: StaticSchema = (
         (lambda: schemas.CONTEXT_NAME, {_sO: None, _s: None}),
         (lambda: schemas.EXPERIMENT_DESCRIPTION, 0),
         (lambda: schemas.LINEAGE_ENTITY_PARAMETERS, 0),
-        (LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
+        (lambda: schemas.LIST_LINEAGE_ENTITY_PARAMETER_KEY, 0),
     ),
 )
 
@@ -1161,7 +1219,7 @@ UPDATE_CONTEXT_OUTPUT: StaticSchema = (
     n0,
     _UCOp,
     {_sSI: _cUCRoma, _smi: None},
-    (_CAont,),
+    (_CAonte,),
     ((lambda: schemas.CONTEXT_ARN, 0),),
 )
 
@@ -1502,37 +1560,4 @@ UPDATE_GLOBAL_INFERENCE_GATEWAY: StaticOperationSchema = (
     UPDATE_GLOBAL_INFERENCE_GATEWAY_INPUT,
     UPDATE_GLOBAL_INFERENCE_GATEWAY_OUTPUT,
     (lambda: schemas.CONFLICT_EXCEPTION, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-UPDATE_HUB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UHI,
-    {_sSI: _cUHR, _sm: None},
-    (_HN, _HD, _HDN, _HSKu),
-    (
-        (lambda: schemas.HUB_NAME_OR_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.HUB_DESCRIPTION, 0),
-        (lambda: schemas.HUB_DISPLAY_NAME, 0),
-        (lambda: schemas.HUB_SEARCH_KEYWORD_LIST, 0),
-    ),
-)
-
-UPDATE_HUB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UHO,
-    {_sSI: _cUHRo, _smi: None},
-    (_HA,),
-    ((lambda: schemas.HUB_ARN, {_sO: None, _s: None}),),
-)
-
-UPDATE_HUB: StaticOperationSchema = (
-    23,
-    n0,
-    _UH,
-    0,
-    UPDATE_HUB_INPUT,
-    UPDATE_HUB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

@@ -45,6 +45,7 @@ _Comm = "Comment"
 _CPa = "CachePolicy"
 _T = "Type"
 _L = "Location"
+_RT = "RestrictionType"
 _DC = "DistributionConfig"
 _AILI = "AnycastIpListId"
 _Dis = "Distribution"
@@ -181,6 +182,11 @@ _IOACl = "IllegalOriginAccessConfiguration"
 _IDNFOAC = "InvalidDomainNameForOriginAccessControl"
 _NSCDP = "NoSuchContinuousDeploymentPolicy"
 _CDr = "CreateDistribution"
+_GRC = "GeoRestrictionCustomization"
+_Loc = "Locations"
+_CAT = "CustomizationActionType"
+_ov = "override"
+_dis = "disable"
 _KVSC = "KeyValueStoreComment"
 _KVSN = "KeyValueStoreName"
 _KVS = "KeyValueStore"
@@ -1167,6 +1173,24 @@ NO_SUCH_CONTINUOUS_DEPLOYMENT_POLICY: StaticSchema = (
     {_sm: _c, _sE: 404},
     (_Me,),
     ((lambda: schemas.STRING, 0),),
+)
+
+GEO_RESTRICTION_CUSTOMIZATION: StaticSchema = (
+    18,
+    n0,
+    _GRC,
+    0,
+    (_RT, _Loc),
+    ((lambda: schemas.GEO_RESTRICTION_TYPE, 1), (lambda: schemas.LOCATION_LIST, 0)),
+)
+
+CUSTOMIZATION_ACTION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CAT,
+    0,
+    (_ov, _dis),
+    ((-1, {_sV: _ov}), (-1, {_sV: _dis})),
 )
 
 KEY_VALUE_STORE_COMMENT: StaticSchema = (3, n0, _KVSC, 0)

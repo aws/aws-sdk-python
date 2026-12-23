@@ -99,6 +99,8 @@ _PIAr = "PrivateIpAddress"
 _PIP = "PublicIpv4Pool"
 _Rea = "Reason"
 _rea = "reason"
+_ipv = "ipv4"
+_ipv_ = "ipv6"
 _Asn = "Asn"
 _AAs = "AsnAssociation"
 _SMt = "StatusMessage"
@@ -116,7 +118,6 @@ _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
 _ASCI = "ApplicationStatusCheckId"
-_CKVPRS = "CustomKeyValuePairRequestSet"
 _AASCI = "AssociateApplicationStatusCheckInput"
 _cAASCR = "com.amazonaws.ec2#AssociateApplicationStatusCheckRequest"
 _TTA = "TargetTagAssociations"
@@ -451,6 +452,8 @@ _SDp = "SpreadDomain"
 _sDp = "spreadDomain"
 _HRGA = "HostResourceGroupArn"
 _hRGA = "hostResourceGroupArn"
+_IAT = "IpAddressType"
+_du = "dualstack"
 _SGIS = "SecurityGroupIdSet"
 _sGIS = "securityGroupIdSet"
 _ORper = "OperatorRequest"
@@ -488,24 +491,15 @@ _pCr = "productCodes"
 _IIPAI = "IamInstanceProfileAssociationId"
 _BDML = "BlockDeviceMappingList"
 _AVr = "ArchitectureValues"
-_i__________________________________________________________________________ = "i386"
-_x______________________________________________________ = "x86_64"
+_i__________________________________________________________________________________________ = "i386"
+_x__________________________________________________________________ = "x86_64"
 _arm = "arm64"
-_xm____________ = "x86_64_mac"
+_xm________________ = "x86_64_mac"
 _am______ = "arm64_mac"
 _SISL = "SnapshotIdStringList"
 _FCAPAIL = "FlexCostAllocationPolicyAssociationIdList"
 _SAN = "SnapshotAttributeName"
 _cVP = "createVolumePermission"
-
-CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
-    16,
-    n0,
-    _CKVPRS,
-    0,
-    (_me,),
-    ((lambda: schemas.CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
-)
 
 ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
     18,
@@ -515,7 +509,7 @@ ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
     (_ASCI, _TTA, _IIn, _CTl, _DR),
     (
         (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_sO: None, _smi: None}),
-        (CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
+        (lambda: schemas.CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
         (lambda: schemas.INSTANCE_ID_LIST, {_sN: _II}),
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
@@ -1700,6 +1694,15 @@ VOLUME_PLACEMENT: StaticSchema = (
     ((lambda: schemas.PLACEMENT_GROUP_ID, 0), (lambda: schemas.INTEGER, 0)),
 )
 
+IP_ADDRESS_TYPE: StaticSchema = (
+    14,
+    n0,
+    _IAT,
+    0,
+    (_ipv, _du, _ipv_),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
+)
+
 OPERATOR_REQUEST: StaticSchema = (
     18,
     n0,
@@ -1823,22 +1826,25 @@ ARCHITECTURE_VALUES: StaticSchema = (
     _AVr,
     0,
     (
-        _i__________________________________________________________________________,
-        _x______________________________________________________,
+        _i__________________________________________________________________________________________,
+        _x__________________________________________________________________,
         _arm,
-        _xm____________,
+        _xm________________,
         _am______,
     ),
     (
         (
             -1,
             {
-                _sV: _i__________________________________________________________________________
+                _sV: _i__________________________________________________________________________________________
             },
         ),
-        (-1, {_sV: _x______________________________________________________}),
+        (
+            -1,
+            {_sV: _x__________________________________________________________________},
+        ),
         (-1, {_sV: _arm}),
-        (-1, {_sV: _xm____________}),
+        (-1, {_sV: _xm________________}),
         (-1, {_sV: _am______}),
     ),
 )

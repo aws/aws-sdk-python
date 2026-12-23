@@ -33,8 +33,9 @@ _Tag = "Tags"
 _Ve = "Version"
 _MPA = "ModelPackageArn"
 _ETn = "EndTime"
+_Fil = "Filters"
 _TPA = "TrainingPlanArn"
-_RC = "ResourceConfig"
+_RCe = "ResourceConfig"
 _VSIGB = "VolumeSizeInGB"
 _DI = "DomainId"
 _IAm = "ImageArn"
@@ -59,7 +60,10 @@ _OCn = "OnCreate"
 _IN = "ImageName"
 _US = "UserSettings"
 _IAT = "IpAddressType"
+_HD = "HubDescription"
+_HDN = "HubDisplayName"
 _HN = "HubName"
+_HSKu = "HubSearchKeywords"
 _HA = "HubArn"
 _HCT = "HubContentType"
 _MVine = "MinVersion"
@@ -173,12 +177,16 @@ _Wor = "Workteam"
 _DACR = "DisassociateAdditionalCodeRepositories"
 _DDCR = "DisassociateDefaultCodeRepository"
 _Ope = "Operator"
-_Filte = "Filters"
 _SEe = "SearchExpression"
 _MANo = "MonitoringAlertName"
 _DTA = "DatapointsToAlert"
 _EPv = "EvaluationPeriod"
 _NFe = "NestedFilters"
+_UHI = "UpdateHubInput"
+_cUHR = "com.amazonaws.sagemaker#UpdateHubRequest"
+_UHO = "UpdateHubOutput"
+_cUHRo = "com.amazonaws.sagemaker#UpdateHubResponse"
+_UH = "UpdateHub"
 _UHCI = "UpdateHubContentInput"
 _cUHCR = "com.amazonaws.sagemaker#UpdateHubContentRequest"
 _UHCO = "UpdateHubContentOutput"
@@ -338,6 +346,39 @@ _SMa = "SageMaker"
 _aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
 _sN = "smithy.api#xmlNamespace"
+
+UPDATE_HUB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UHI,
+    {_sSI: _cUHR, _sm: None},
+    (_HN, _HD, _HDN, _HSKu),
+    (
+        (lambda: schemas.HUB_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.HUB_DESCRIPTION, 0),
+        (lambda: schemas.HUB_DISPLAY_NAME, 0),
+        (lambda: schemas.HUB_SEARCH_KEYWORD_LIST, 0),
+    ),
+)
+
+UPDATE_HUB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _UHO,
+    {_sSI: _cUHRo, _smi: None},
+    (_HA,),
+    ((lambda: schemas.HUB_ARN, {_sO: None, _s: None}),),
+)
+
+UPDATE_HUB: StaticOperationSchema = (
+    23,
+    n0,
+    _UH,
+    0,
+    UPDATE_HUB_INPUT,
+    UPDATE_HUB_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
 
 UPDATE_HUB_CONTENT_INPUT: StaticSchema = (
     18,
@@ -1224,7 +1265,7 @@ UPDATE_TRAINING_JOB_INPUT: StaticSchema = (
     n0,
     _UTJI,
     {_sSI: _cUTJR, _sm: None},
-    (_TJN, _PCrof, _PRCr, _RC, _RDC),
+    (_TJN, _PCrof, _PRCr, _RCe, _RDC),
     (
         (lambda: schemas.TRAINING_JOB_NAME, {_sO: None, _s: None}),
         (lambda: schemas.PROFILER_CONFIG_FOR_UPDATE, 0),
@@ -1469,7 +1510,7 @@ SEARCH_EXPRESSION: StaticSchema = (
     n0,
     _SEe,
     0,
-    (_Filte, _NFe, _SEu, _Ope),
+    (_Fil, _NFe, _SEu, _Ope),
     (
         (lambda: schemas.FILTER_LIST, 0),
         (lambda: schemas.NESTED_FILTERS_LIST, 0),

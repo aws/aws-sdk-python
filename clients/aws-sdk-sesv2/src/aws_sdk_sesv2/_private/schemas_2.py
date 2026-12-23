@@ -13,7 +13,10 @@ _sV = "smithy.api#enumValue"
 _PENDING = "PENDING"
 _FAILED = "FAILED"
 _S = "Status"
-_EA = "EmailAddress"
+_sm = "smithy.api#error"
+_c = "client"
+_sE = "smithy.api#httpError"
+_me = "message"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _EI = "EmailIdentity"
@@ -32,30 +35,110 @@ _DELIVERY = "DELIVERY"
 _N = "Namespace"
 _SD = "StartDate"
 _ED = "EndDate"
+_Me = "Message"
 _smithya = "smithy.api#default"
+_De = "Description"
+_Con = "Content"
+_Da = "Data"
+_B = "Body"
 _Na = "Name"
 _Su = "Subject"
+_Tem = "Template"
 _TNe = "TemplateName"
 _TC = "TemplateContent"
+_He = "Headers"
+_At = "Attachments"
 _Des = "Destination"
 _SUCCESS = "SUCCESS"
-_JI = "JobId"
-_CSN = "ConfigurationSetName"
+_Tr = "Tracking"
 _CLN = "ContactListName"
-_DELETE = "DELETE"
-_PUT = "PUT"
-_CLD = "ContactListDestination"
+_TNo = "TopicName"
+_CSN = "ConfigurationSetName"
+_DSS = "DefaultSubscriptionStatus"
 _PN = "PoolName"
 _SR = "SuppressedReasons"
 _SSu = "SuppressionScope"
 _Tag = "Tags"
-_EDN = "EventDestinationName"
+_DNi = "DisplayName"
+_To = "Topic"
+_SM = "SubscriptionManagement"
+_Top = "Topics"
+_CCLI = "CreateContactListInput"
+_cCCLR = "com.amazonaws.sesv2#CreateContactListRequest"
+_ASt = "AttributesSchema"
+_CCLO = "CreateContactListOutput"
+_cCCLRo = "com.amazonaws.sesv2#CreateContactListResponse"
+_CCL = "CreateContactList"
 _FRURL = "FailureRedirectionURL"
 _SRURL = "SuccessRedirectionURL"
+_CCVETI = "CreateCustomVerificationEmailTemplateInput"
+_cCCVETR = "com.amazonaws.sesv2#CreateCustomVerificationEmailTemplateRequest"
 _FEA = "FromEmailAddress"
 _TS = "TemplateSubject"
-_SM = "ScalingMode"
+_CCVETO = "CreateCustomVerificationEmailTemplateOutput"
+_cCCVETRo = "com.amazonaws.sesv2#CreateCustomVerificationEmailTemplateResponse"
+_CCVET = "CreateCustomVerificationEmailTemplate"
+_SMc = "ScalingMode"
+_CDIPI = "CreateDedicatedIpPoolInput"
+_cCDIPR = "com.amazonaws.sesv2#CreateDedicatedIpPoolRequest"
+_CDIPO = "CreateDedicatedIpPoolOutput"
+_cCDIPRo = "com.amazonaws.sesv2#CreateDedicatedIpPoolResponse"
+_CDIP = "CreateDedicatedIpPool"
+_RMD = "RawMessageData"
+_RMa = "RawMessage"
+_EC = "EmailContent"
+_Si = "Simple"
+_Ra = "Raw"
+_RNe = "ReportName"
+_CDTRI = "CreateDeliverabilityTestReportInput"
+_cCDTRR = "com.amazonaws.sesv2#CreateDeliverabilityTestReportRequest"
+_DTS = "DeliverabilityTestStatus"
 _IP_ = "IN_PROGRESS"
+_COMPLETED = "COMPLETED"
+_RI = "ReportId"
+_CDTRO = "CreateDeliverabilityTestReportOutput"
+_cCDTRRo = "com.amazonaws.sesv2#CreateDeliverabilityTestReportResponse"
+_MFDNVE = "MailFromDomainNotVerifiedException"
+_MRe = "MessageRejected"
+_SPE = "SendingPausedException"
+_CDTR = "CreateDeliverabilityTestReport"
+_DSBU = "DnsSetupBimiUrl"
+_DSB = "DnsSetupBimi"
+_LU = "LogoUrl"
+_CU = "CertificateUrl"
+_DSD = "DnsSetupDkim"
+_DSDn = "DnsSetupDmarc"
+_DSMF = "DnsSetupMailFrom"
+_DSSP = "DnsSetupSubdomainPrefix"
+_DST = "DnsSetupTracking"
+_SP = "SubdomainPrefix"
+_CDSUI = "CreateDnsSetupUrlInput"
+_cCDSUR = "com.amazonaws.sesv2#CreateDnsSetupUrlRequest"
+_Dk = "Dkim"
+_MF = "MailFrom"
+_Dm = "Dmarc"
+_Bi = "Bimi"
+_DSP = "DnsSetupProvider"
+_DSRO = "DnsSetupRecordsOutcome"
+_INCLUDED = "INCLUDED"
+_SKIPPED = "SKIPPED"
+_DSSR = "DnsSetupSkipReason"
+_ER = "EXISTING_RECORD"
+_CONFLICT = "CONFLICT"
+_NC_ = "NOT_CONFIGURED"
+_EK = "EXTERNAL_KEY"
+_DSRR = "DnsSetupRecordsResult"
+_Ou = "Outcome"
+_Re = "Reason"
+_DSR = "DnsSetupRecords"
+_DSU = "DnsSetupUrl"
+_CDSUO = "CreateDnsSetupUrlOutput"
+_cCDSURo = "com.amazonaws.sesv2#CreateDnsSetupUrlResponse"
+_SU = "SetupUrl"
+_SRe = "SetupRecords"
+_DP = "DnsProvider"
+_DSNSE = "DnsSetupNotSupportedException"
+_CDSU = "CreateDnsSetupUrl"
 _DSAO = "DkimSigningAttributesOrigin"
 _AS_ = "AWS_SES"
 _EXTERNAL = "EXTERNAL"
@@ -113,7 +196,7 @@ _SHZ = "SigningHostedZone"
 _SAO = "SigningAttributesOrigin"
 _CSKL = "CurrentSigningKeyLength"
 _LKGT = "LastKeyGenerationTimestamp"
-_IT = "IdentityType"
+_ITd = "IdentityType"
 _CEIO = "CreateEmailIdentityOutput"
 _cCEIRo = "com.amazonaws.sesv2#CreateEmailIdentityResponse"
 _VFSS = "VerifiedForSendingStatus"
@@ -129,7 +212,7 @@ _CETI = "CreateEmailTemplateInput"
 _cCETR = "com.amazonaws.sesv2#CreateEmailTemplateRequest"
 _CETO = "CreateEmailTemplateOutput"
 _cCETRo = "com.amazonaws.sesv2#CreateEmailTemplateResponse"
-_CET = "CreateEmailTemplate"
+_CETr = "CreateEmailTemplate"
 _IEA = "InsightsEmailAddress"
 _EAFL = "EmailAddressFilterList"
 _Is = "Isp"
@@ -149,7 +232,7 @@ _LEEa = "LastEngagementEvent"
 _MIEMR = "MessageInsightsExportMaxResults"
 _MIDS = "MessageInsightsDataSource"
 _In = "Include"
-_Ex = "Exclude"
+_Exc = "Exclude"
 _MRa = "MaxResults"
 _EDV = "ExportDimensionValue"
 _EDx = "ExportDimensions"
@@ -165,92 +248,420 @@ _EDS = "ExportDataSource"
 _DF = "DataFormat"
 _CSV = "CSV"
 _JSON = "JSON"
-_SU = "S3Url"
+_SUr = "S3Url"
 _EDxp = "ExportDestination"
-_CEJIr = "CreateExportJobInput"
-_cCEJRom = "com.amazonaws.sesv2#CreateExportJobRequest"
-_CEJOr = "CreateExportJobOutput"
-_cCEJRoma = "com.amazonaws.sesv2#CreateExportJobResponse"
-_CEJr = "CreateExportJob"
-_IDS = "ImportDataSource"
-_SLIA = "SuppressionListImportAction"
-_SLD = "SuppressionListDestination"
-_ID = "ImportDestination"
-_CIJI = "CreateImportJobInput"
-_cCIJR = "com.amazonaws.sesv2#CreateImportJobRequest"
-_CIJO = "CreateImportJobOutput"
-_cCIJRo = "com.amazonaws.sesv2#CreateImportJobResponse"
-_CIJ = "CreateImportJob"
-_Re = "Region"
-_RDo = "RouteDetails"
-_RDou = "RoutesDetails"
-_Det = "Details"
-_ENn = "EndpointName"
-_CMREI = "CreateMultiRegionEndpointInput"
-_cCMRER = "com.amazonaws.sesv2#CreateMultiRegionEndpointRequest"
-_EIn = "EndpointId"
-_CREATING = "CREATING"
-_READY = "READY"
-_DELETING = "DELETING"
-_CMREO = "CreateMultiRegionEndpointOutput"
-_cCMRERo = "com.amazonaws.sesv2#CreateMultiRegionEndpointResponse"
-_CMRE = "CreateMultiRegionEndpoint"
 _TSA = "TenantSuppressionAttributes"
-_CTI = "CreateTenantInput"
-_cCTR = "com.amazonaws.sesv2#CreateTenantRequest"
-_SA = "SuppressionAttributes"
-_SSe = "SendingStatus"
 _TI = "TenantId"
-_CTO = "CreateTenantOutput"
-_cCTRo = "com.amazonaws.sesv2#CreateTenantResponse"
-_TAe = "TenantArn"
-_CTr = "CreatedTimestamp"
-_CTre = "CreateTenant"
-_CTRAI = "CreateTenantResourceAssociationInput"
-_cCTRAR = "com.amazonaws.sesv2#CreateTenantResourceAssociationRequest"
-_RA = "ResourceArn"
-_CTRAO = "CreateTenantResourceAssociationOutput"
-_cCTRARo = "com.amazonaws.sesv2#CreateTenantResourceAssociationResponse"
-_CTRA = "CreateTenantResourceAssociation"
-_CVETM = "CustomVerificationEmailTemplateMetadata"
-_CVETL = "CustomVerificationEmailTemplatesList"
-_Vo = "Volume"
-_IN = "IspName"
-_DIP = "DomainIspPlacement"
-_IRC = "InboxRawCount"
-_SRC = "SpamRawCount"
-_IPn = "InboxPercentage"
-_SP = "SpamPercentage"
-_DIPo = "DomainIspPlacements"
-_VS = "VolumeStatistics"
-_PI = "ProjectedInbox"
-_PS = "ProjectedSpam"
-_DV = "DailyVolume"
-_DVa = "DailyVolumes"
-_Ip = "Ip"
-_PW = "Percentage100Wrapper"
-_WS = "WarmupStatus"
-_DONE = "DONE"
-_NA = "NOT_APPLICABLE"
-_DI = "DedicatedIp"
-_WP = "WarmupPercentage"
-_DIL = "DedicatedIpList"
-_DIPe = "DedicatedIpPool"
-_DCSI = "DeleteConfigurationSetInput"
-_cDCSR = "com.amazonaws.sesv2#DeleteConfigurationSetRequest"
-_DCSO = "DeleteConfigurationSetOutput"
-_cDCSRo = "com.amazonaws.sesv2#DeleteConfigurationSetResponse"
-_DCS = "DeleteConfigurationSet"
-_DCSEDI = "DeleteConfigurationSetEventDestinationInput"
-_cDCSEDR = "com.amazonaws.sesv2#DeleteConfigurationSetEventDestinationRequest"
-_DCSEDO = "DeleteConfigurationSetEventDestinationOutput"
-_cDCSEDRo = "com.amazonaws.sesv2#DeleteConfigurationSetEventDestinationResponse"
-_DCSED = "DeleteConfigurationSetEventDestination"
-_DCI = "DeleteContactInput"
-_cDCR = "com.amazonaws.sesv2#DeleteContactRequest"
-_DCO = "DeleteContactOutput"
-_cDCRo = "com.amazonaws.sesv2#DeleteContactResponse"
-_DCe = "DeleteContact"
+
+DESCRIPTION: StaticSchema = (3, n0, _De, 0)
+
+DISPLAY_NAME: StaticSchema = (3, n0, _DNi, 0)
+
+TOPIC: StaticSchema = (
+    18,
+    n0,
+    _To,
+    0,
+    (_TNo, _DNi, _De, _DSS, _SM),
+    (
+        (lambda: schemas.TOPIC_NAME, 1),
+        (DISPLAY_NAME, 1),
+        (DESCRIPTION, 0),
+        (lambda: schemas.SUBSCRIPTION_STATUS, 1),
+        (lambda: schemas.FEATURE_STATUS, 0),
+    ),
+)
+
+TOPICS: StaticSchema = (16, n0, _Top, 0, (_m,), ((TOPIC, 0),))
+
+CREATE_CONTACT_LIST_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CCLI,
+    {_sSI: _cCCLR, _smi: None},
+    (_CLN, _Top, _De, _Tag, _ASt),
+    (
+        (lambda: schemas.CONTACT_LIST_NAME, 1),
+        (TOPICS, 0),
+        (DESCRIPTION, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.CONTACT_ATTRIBUTES_SCHEMA, 0),
+    ),
+)
+
+CREATE_CONTACT_LIST_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CCLO,
+    {_sSI: _cCCLRo, _smith: None},
+)
+
+CREATE_CONTACT_LIST: StaticOperationSchema = (
+    23,
+    n0,
+    _CCL,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/contact-lists", "code": 200}
+        )
+    },
+    CREATE_CONTACT_LIST_INPUT,
+    CREATE_CONTACT_LIST_OUTPUT,
+    (
+        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+FAILURE_REDIRECTION_URL: StaticSchema = (3, n0, _FRURL, 0)
+
+SUCCESS_REDIRECTION_URL: StaticSchema = (3, n0, _SRURL, 0)
+
+TEMPLATE_CONTENT: StaticSchema = (3, n0, _TC, 0)
+
+CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CCVETI,
+    {_sSI: _cCCVETR, _smi: None},
+    (_TNe, _FEA, _TS, _TC, _Tag, _SRURL, _FRURL),
+    (
+        (lambda: schemas.EMAIL_TEMPLATE_NAME, 1),
+        (lambda: schemas.EMAIL_ADDRESS, 1),
+        (lambda: schemas.EMAIL_TEMPLATE_SUBJECT, 1),
+        (TEMPLATE_CONTENT, 1),
+        (lambda: schemas.TAG_LIST, 0),
+        (SUCCESS_REDIRECTION_URL, 1),
+        (FAILURE_REDIRECTION_URL, 1),
+    ),
+)
+
+CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CCVETO,
+    {_sSI: _cCCVETRo, _smith: None},
+)
+
+CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE: StaticOperationSchema = (
+    23,
+    n0,
+    _CCVET,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/v2/email/custom-verification-email-templates",
+                "code": 200,
+            }
+        )
+    },
+    CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_INPUT,
+    CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE_OUTPUT,
+    (
+        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+CREATE_DEDICATED_IP_POOL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDIPI,
+    {_sSI: _cCDIPR, _smi: None},
+    (_PN, _Tag, _SMc),
+    (
+        (lambda: schemas.POOL_NAME, 1),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.SCALING_MODE, 0),
+    ),
+)
+
+CREATE_DEDICATED_IP_POOL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDIPO,
+    {_sSI: _cCDIPRo, _smith: None},
+)
+
+CREATE_DEDICATED_IP_POOL: StaticOperationSchema = (
+    23,
+    n0,
+    _CDIP,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/v2/email/dedicated-ip-pools", "code": 200}
+        )
+    },
+    CREATE_DEDICATED_IP_POOL_INPUT,
+    CREATE_DEDICATED_IP_POOL_OUTPUT,
+    (
+        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+RAW_MESSAGE_DATA: StaticSchema = (1, n0, _RMD, 0)
+
+RAW_MESSAGE: StaticSchema = (18, n0, _RMa, 0, (_Da,), ((RAW_MESSAGE_DATA, 1),))
+
+MESSAGE: StaticSchema = (
+    18,
+    n0,
+    _Me,
+    0,
+    (_Su, _B, _He, _At),
+    (
+        (lambda: schemas.CONTENT, 1),
+        (lambda: schemas.BODY, 1),
+        (lambda: schemas.MESSAGE_HEADER_LIST, 0),
+        (lambda: schemas.ATTACHMENT_LIST, 0),
+    ),
+)
+
+EMAIL_CONTENT: StaticSchema = (
+    18,
+    n0,
+    _EC,
+    0,
+    (_Si, _Ra, _Tem),
+    ((MESSAGE, 0), (RAW_MESSAGE, 0), (lambda: schemas.TEMPLATE, 0)),
+)
+
+REPORT_NAME: StaticSchema = (3, n0, _RNe, 0)
+
+CREATE_DELIVERABILITY_TEST_REPORT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDTRI,
+    {_sSI: _cCDTRR, _smi: None},
+    (_RNe, _FEA, _Con, _Tag),
+    (
+        (REPORT_NAME, 0),
+        (lambda: schemas.EMAIL_ADDRESS, 1),
+        (EMAIL_CONTENT, 1),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DELIVERABILITY_TEST_REPORT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDTRO,
+    {_sSI: _cCDTRRo, _smith: None},
+    (_RI, _DTS),
+    ((lambda: REPORT_ID, 1), (lambda: DELIVERABILITY_TEST_STATUS, 1)),
+)
+
+CREATE_DELIVERABILITY_TEST_REPORT: StaticOperationSchema = (
+    23,
+    n0,
+    _CDTR,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/v2/email/deliverability-dashboard/test",
+                "code": 200,
+            }
+        )
+    },
+    CREATE_DELIVERABILITY_TEST_REPORT_INPUT,
+    CREATE_DELIVERABILITY_TEST_REPORT_OUTPUT,
+    (
+        lambda: schemas.ACCOUNT_SUSPENDED_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION,
+        lambda: MESSAGE_REJECTED,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: SENDING_PAUSED_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+DELIVERABILITY_TEST_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DTS,
+    0,
+    (_IP_, _COMPLETED),
+    ((-1, {_sV: _IP_}), (-1, {_sV: _COMPLETED})),
+)
+
+REPORT_ID: StaticSchema = (3, n0, _RI, 0)
+
+MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _MFDNVE,
+    {_sm: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+MESSAGE_REJECTED: StaticSchema = (
+    18,
+    n0,
+    _MRe,
+    {_sm: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+SENDING_PAUSED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _SPE,
+    {_sm: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+DNS_SETUP_BIMI_URL: StaticSchema = (3, n0, _DSBU, 0)
+
+DNS_SETUP_BIMI: StaticSchema = (
+    18,
+    n0,
+    _DSB,
+    0,
+    (_LU, _CU),
+    ((DNS_SETUP_BIMI_URL, 1), (DNS_SETUP_BIMI_URL, 0)),
+)
+
+DNS_SETUP_DKIM: StaticSchema = (18, n0, _DSD, 0)
+
+DNS_SETUP_DMARC: StaticSchema = (18, n0, _DSDn, 0)
+
+DNS_SETUP_MAIL_FROM: StaticSchema = (18, n0, _DSMF, 0)
+
+DNS_SETUP_SUBDOMAIN_PREFIX: StaticSchema = (3, n0, _DSSP, 0)
+
+DNS_SETUP_TRACKING: StaticSchema = (
+    18,
+    n0,
+    _DST,
+    0,
+    (_SP,),
+    ((DNS_SETUP_SUBDOMAIN_PREFIX, 1),),
+)
+
+CREATE_DNS_SETUP_URL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDSUI,
+    {_sSI: _cCDSUR, _smi: None},
+    (_EI, _Dk, _MF, _Dm, _Tr, _Bi),
+    (
+        (lambda: schemas.IDENTITY, 9),
+        (DNS_SETUP_DKIM, 0),
+        (DNS_SETUP_MAIL_FROM, 0),
+        (DNS_SETUP_DMARC, 0),
+        (DNS_SETUP_TRACKING, 0),
+        (DNS_SETUP_BIMI, 0),
+    ),
+)
+
+CREATE_DNS_SETUP_URL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDSUO,
+    {_sSI: _cCDSURo, _smith: None},
+    (_SU, _SRe, _DP),
+    (
+        (lambda: DNS_SETUP_URL, 0),
+        (lambda: DNS_SETUP_RECORDS, 1),
+        (lambda: DNS_SETUP_PROVIDER, 0),
+    ),
+)
+
+CREATE_DNS_SETUP_URL: StaticOperationSchema = (
+    23,
+    n0,
+    _CDSU,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/v2/email/identities/{EmailIdentity}/dns-setup-url",
+                "code": 200,
+            }
+        )
+    },
+    CREATE_DNS_SETUP_URL_INPUT,
+    CREATE_DNS_SETUP_URL_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: DNS_SETUP_NOT_SUPPORTED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVICE_ERROR_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+DNS_SETUP_PROVIDER: StaticSchema = (3, n0, _DSP, 0)
+
+DNS_SETUP_RECORDS_OUTCOME: StaticSchema = (
+    14,
+    n0,
+    _DSRO,
+    0,
+    (_INCLUDED, _SKIPPED),
+    ((-1, {_sV: _INCLUDED}), (-1, {_sV: _SKIPPED})),
+)
+
+DNS_SETUP_SKIP_REASON: StaticSchema = (
+    14,
+    n0,
+    _DSSR,
+    0,
+    (_ER, _CONFLICT, _NC_, _EK),
+    ((-1, {_sV: _ER}), (-1, {_sV: _CONFLICT}), (-1, {_sV: _NC_}), (-1, {_sV: _EK})),
+)
+
+DNS_SETUP_RECORDS_RESULT: StaticSchema = (
+    18,
+    n0,
+    _DSRR,
+    0,
+    (_Ou, _Re),
+    ((DNS_SETUP_RECORDS_OUTCOME, 1), (DNS_SETUP_SKIP_REASON, 0)),
+)
+
+DNS_SETUP_RECORDS: StaticSchema = (
+    18,
+    n0,
+    _DSR,
+    0,
+    (_Dk, _MF, _Dm, _Tr, _Bi),
+    (
+        (DNS_SETUP_RECORDS_RESULT, 0),
+        (DNS_SETUP_RECORDS_RESULT, 0),
+        (DNS_SETUP_RECORDS_RESULT, 0),
+        (DNS_SETUP_RECORDS_RESULT, 0),
+        (DNS_SETUP_RECORDS_RESULT, 0),
+    ),
+)
+
+DNS_SETUP_URL: StaticSchema = (3, n0, _DSU, 4)
+
+DNS_SETUP_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _DSNSE,
+    {_sm: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
 
 DKIM_SIGNING_ATTRIBUTES_ORIGIN: StaticSchema = (
     14,
@@ -371,7 +782,7 @@ CREATE_EMAIL_IDENTITY_OUTPUT: StaticSchema = (
     n0,
     _CEIO,
     {_sSI: _cCEIRo, _smith: None},
-    (_IT, _VFSS, _DA),
+    (_ITd, _VFSS, _DA),
     (
         (lambda: schemas.IDENTITY_TYPE, 0),
         (lambda: schemas.ENABLED, {_smithya: False}),
@@ -506,7 +917,7 @@ CREATE_EMAIL_TEMPLATE_OUTPUT: StaticSchema = (
 CREATE_EMAIL_TEMPLATE: StaticOperationSchema = (
     23,
     n0,
-    _CET,
+    _CETr,
     {
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v2/email/templates", "code": 200}
@@ -619,7 +1030,7 @@ MESSAGE_INSIGHTS_DATA_SOURCE: StaticSchema = (
     n0,
     _MIDS,
     0,
-    (_SD, _ED, _In, _Ex, _MRa),
+    (_SD, _ED, _In, _Exc, _MRa),
     (
         (lambda: schemas.TIMESTAMP, 1),
         (lambda: schemas.TIMESTAMP, 1),
@@ -700,187 +1111,15 @@ DATA_FORMAT: StaticSchema = (
     ((-1, {_sV: _CSV}), (-1, {_sV: _JSON})),
 )
 
-S3_URL: StaticSchema = (3, n0, _SU, 0)
+S3_URL: StaticSchema = (3, n0, _SUr, 0)
 
 EXPORT_DESTINATION: StaticSchema = (
     18,
     n0,
     _EDxp,
     0,
-    (_DF, _SU),
+    (_DF, _SUr),
     ((DATA_FORMAT, 1), (S3_URL, 0)),
-)
-
-CREATE_EXPORT_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CEJIr,
-    {_sSI: _cCEJRom, _smi: None},
-    (_EDS, _EDxp),
-    ((EXPORT_DATA_SOURCE, 1), (EXPORT_DESTINATION, 1)),
-)
-
-CREATE_EXPORT_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CEJOr,
-    {_sSI: _cCEJRoma, _smith: None},
-    (_JI,),
-    ((lambda: schemas.JOB_ID, 0),),
-)
-
-CREATE_EXPORT_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _CEJr,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/export-jobs", "code": 200}
-        )
-    },
-    CREATE_EXPORT_JOB_INPUT,
-    CREATE_EXPORT_JOB_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-IMPORT_DATA_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _IDS,
-    0,
-    (_SU, _DF),
-    ((S3_URL, 1), (DATA_FORMAT, 1)),
-)
-
-SUPPRESSION_LIST_IMPORT_ACTION: StaticSchema = (
-    14,
-    n0,
-    _SLIA,
-    0,
-    (_DELETE, _PUT),
-    ((-1, {_sV: _DELETE}), (-1, {_sV: _PUT})),
-)
-
-SUPPRESSION_LIST_DESTINATION: StaticSchema = (
-    18,
-    n0,
-    _SLD,
-    0,
-    (_SLIA,),
-    ((SUPPRESSION_LIST_IMPORT_ACTION, 1),),
-)
-
-IMPORT_DESTINATION: StaticSchema = (
-    18,
-    n0,
-    _ID,
-    0,
-    (_SLD, _CLD),
-    ((SUPPRESSION_LIST_DESTINATION, 0), (lambda: schemas.CONTACT_LIST_DESTINATION, 0)),
-)
-
-CREATE_IMPORT_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CIJI,
-    {_sSI: _cCIJR, _smi: None},
-    (_ID, _IDS),
-    ((IMPORT_DESTINATION, 1), (IMPORT_DATA_SOURCE, 1)),
-)
-
-CREATE_IMPORT_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CIJO,
-    {_sSI: _cCIJRo, _smith: None},
-    (_JI,),
-    ((lambda: schemas.JOB_ID, 0),),
-)
-
-CREATE_IMPORT_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _CIJ,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/import-jobs", "code": 200}
-        )
-    },
-    CREATE_IMPORT_JOB_INPUT,
-    CREATE_IMPORT_JOB_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-REGION: StaticSchema = (3, n0, _Re, 0)
-
-ROUTE_DETAILS: StaticSchema = (18, n0, _RDo, 0, (_Re,), ((REGION, 1),))
-
-ROUTES_DETAILS: StaticSchema = (16, n0, _RDou, 0, (_m,), ((ROUTE_DETAILS, 0),))
-
-DETAILS: StaticSchema = (18, n0, _Det, 0, (_RDou,), ((ROUTES_DETAILS, 1),))
-
-ENDPOINT_NAME: StaticSchema = (3, n0, _ENn, 0)
-
-CREATE_MULTI_REGION_ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CMREI,
-    {_sSI: _cCMRER, _smi: None},
-    (_ENn, _Det, _Tag),
-    ((ENDPOINT_NAME, 1), (DETAILS, 1), (lambda: schemas.TAG_LIST, 0)),
-)
-
-CREATE_MULTI_REGION_ENDPOINT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CMREO,
-    {_sSI: _cCMRERo, _smith: None},
-    (_S, _EIn),
-    ((lambda: STATUS, 0), (lambda: ENDPOINT_ID, 0)),
-)
-
-CREATE_MULTI_REGION_ENDPOINT: StaticOperationSchema = (
-    23,
-    n0,
-    _CMRE,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/multi-region-endpoints", "code": 200}
-        )
-    },
-    CREATE_MULTI_REGION_ENDPOINT_INPUT,
-    CREATE_MULTI_REGION_ENDPOINT_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-ENDPOINT_ID: StaticSchema = (3, n0, _EIn, 0)
-
-STATUS: StaticSchema = (
-    14,
-    n0,
-    _S,
-    0,
-    (_CREATING, _READY, _FAILED, _DELETING),
-    (
-        (-1, {_sV: _CREATING}),
-        (-1, {_sV: _READY}),
-        (-1, {_sV: _FAILED}),
-        (-1, {_sV: _DELETING}),
-    ),
 )
 
 TENANT_SUPPRESSION_ATTRIBUTES: StaticSchema = (
@@ -895,313 +1134,4 @@ TENANT_SUPPRESSION_ATTRIBUTES: StaticSchema = (
     ),
 )
 
-CREATE_TENANT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTI,
-    {_sSI: _cCTR, _smi: None},
-    (_TNen, _Tag, _SA),
-    (
-        (TENANT_NAME, 1),
-        (lambda: schemas.TAG_LIST, 0),
-        (TENANT_SUPPRESSION_ATTRIBUTES, 0),
-    ),
-)
-
-CREATE_TENANT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTO,
-    {_sSI: _cCTRo, _smith: None},
-    (_TNen, _TI, _TAe, _CTr, _Tag, _SSe, _SA),
-    (
-        (TENANT_NAME, 0),
-        (lambda: TENANT_ID, 0),
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.SENDING_STATUS, 0),
-        (TENANT_SUPPRESSION_ATTRIBUTES, 0),
-    ),
-)
-
-CREATE_TENANT: StaticOperationSchema = (
-    23,
-    n0,
-    _CTre,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/tenants", "code": 200}
-        )
-    },
-    CREATE_TENANT_INPUT,
-    CREATE_TENANT_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
 TENANT_ID: StaticSchema = (3, n0, _TI, 0)
-
-CREATE_TENANT_RESOURCE_ASSOCIATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTRAI,
-    {_sSI: _cCTRAR, _smi: None},
-    (_TNen, _RA),
-    ((TENANT_NAME, 1), (lambda: schemas.AMAZON_RESOURCE_NAME, 1)),
-)
-
-CREATE_TENANT_RESOURCE_ASSOCIATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTRAO,
-    {_sSI: _cCTRARo, _smith: None},
-)
-
-CREATE_TENANT_RESOURCE_ASSOCIATION: StaticOperationSchema = (
-    23,
-    n0,
-    _CTRA,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/v2/email/tenants/resources", "code": 200}
-        )
-    },
-    CREATE_TENANT_RESOURCE_ASSOCIATION_INPUT,
-    CREATE_TENANT_RESOURCE_ASSOCIATION_OUTPUT,
-    (
-        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-CUSTOM_VERIFICATION_EMAIL_TEMPLATE_METADATA: StaticSchema = (
-    18,
-    n0,
-    _CVETM,
-    0,
-    (_TNe, _FEA, _TS, _SRURL, _FRURL),
-    (
-        (lambda: schemas.EMAIL_TEMPLATE_NAME, 0),
-        (lambda: schemas.EMAIL_ADDRESS, 0),
-        (lambda: schemas.EMAIL_TEMPLATE_SUBJECT, 0),
-        (lambda: schemas.SUCCESS_REDIRECTION_URL, 0),
-        (lambda: schemas.FAILURE_REDIRECTION_URL, 0),
-    ),
-)
-
-CUSTOM_VERIFICATION_EMAIL_TEMPLATES_LIST: StaticSchema = (
-    16,
-    n0,
-    _CVETL,
-    0,
-    (_m,),
-    ((CUSTOM_VERIFICATION_EMAIL_TEMPLATE_METADATA, 0),),
-)
-
-VOLUME: StaticSchema = (8, n0, _Vo, 0)
-
-DOMAIN_ISP_PLACEMENT: StaticSchema = (
-    18,
-    n0,
-    _DIP,
-    0,
-    (_IN, _IRC, _SRC, _IPn, _SP),
-    (
-        (lambda: schemas.ISP_NAME, 0),
-        (VOLUME, 0),
-        (VOLUME, 0),
-        (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.PERCENTAGE, 0),
-    ),
-)
-
-DOMAIN_ISP_PLACEMENTS: StaticSchema = (
-    16,
-    n0,
-    _DIPo,
-    0,
-    (_m,),
-    ((DOMAIN_ISP_PLACEMENT, 0),),
-)
-
-VOLUME_STATISTICS: StaticSchema = (
-    18,
-    n0,
-    _VS,
-    0,
-    (_IRC, _SRC, _PI, _PS),
-    ((VOLUME, 0), (VOLUME, 0), (VOLUME, 0), (VOLUME, 0)),
-)
-
-DAILY_VOLUME: StaticSchema = (
-    18,
-    n0,
-    _DV,
-    0,
-    (_SD, _VS, _DIPo),
-    (
-        (lambda: schemas.TIMESTAMP, 0),
-        (VOLUME_STATISTICS, 0),
-        (DOMAIN_ISP_PLACEMENTS, 0),
-    ),
-)
-
-DAILY_VOLUMES: StaticSchema = (16, n0, _DVa, 0, (_m,), ((DAILY_VOLUME, 0),))
-
-IP: StaticSchema = (3, n0, _Ip, 0)
-
-PERCENTAGE100_WRAPPER: StaticSchema = (7, n0, _PW, 0)
-
-WARMUP_STATUS: StaticSchema = (
-    14,
-    n0,
-    _WS,
-    0,
-    (_IP_, _DONE, _NA),
-    ((-1, {_sV: _IP_}), (-1, {_sV: _DONE}), (-1, {_sV: _NA})),
-)
-
-DEDICATED_IP: StaticSchema = (
-    18,
-    n0,
-    _DI,
-    0,
-    (_Ip, _WS, _WP, _PN),
-    (
-        (IP, 1),
-        (WARMUP_STATUS, 1),
-        (PERCENTAGE100_WRAPPER, 1),
-        (lambda: schemas.POOL_NAME, 0),
-    ),
-)
-
-DEDICATED_IP_LIST: StaticSchema = (16, n0, _DIL, 0, (_m,), ((DEDICATED_IP, 0),))
-
-DEDICATED_IP_POOL: StaticSchema = (
-    18,
-    n0,
-    _DIPe,
-    0,
-    (_PN, _SM),
-    ((lambda: schemas.POOL_NAME, 1), (lambda: schemas.SCALING_MODE, 1)),
-)
-
-DELETE_CONFIGURATION_SET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSI,
-    {_sSI: _cDCSR, _smi: None},
-    (_CSN,),
-    ((lambda: schemas.CONFIGURATION_SET_NAME, 9),),
-)
-
-DELETE_CONFIGURATION_SET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSO,
-    {_sSI: _cDCSRo, _smith: None},
-)
-
-DELETE_CONFIGURATION_SET: StaticOperationSchema = (
-    23,
-    n0,
-    _DCS,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}",
-                "code": 200,
-            }
-        )
-    },
-    DELETE_CONFIGURATION_SET_INPUT,
-    DELETE_CONFIGURATION_SET_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-DELETE_CONFIGURATION_SET_EVENT_DESTINATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSEDI,
-    {_sSI: _cDCSEDR, _smi: None},
-    (_CSN, _EDN),
-    (
-        (lambda: schemas.CONFIGURATION_SET_NAME, 9),
-        (lambda: schemas.EVENT_DESTINATION_NAME, 9),
-    ),
-)
-
-DELETE_CONFIGURATION_SET_EVENT_DESTINATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSEDO,
-    {_sSI: _cDCSEDRo, _smith: None},
-)
-
-DELETE_CONFIGURATION_SET_EVENT_DESTINATION: StaticOperationSchema = (
-    23,
-    n0,
-    _DCSED,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
-                "code": 200,
-            }
-        )
-    },
-    DELETE_CONFIGURATION_SET_EVENT_DESTINATION_INPUT,
-    DELETE_CONFIGURATION_SET_EVENT_DESTINATION_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-DELETE_CONTACT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCI,
-    {_sSI: _cDCR, _smi: None},
-    (_CLN, _EA),
-    ((lambda: schemas.CONTACT_LIST_NAME, 9), (lambda: schemas.EMAIL_ADDRESS, 9)),
-)
-
-DELETE_CONTACT_OUTPUT: StaticSchema = (18, n0, _DCO, {_sSI: _cDCRo, _smith: None})
-
-DELETE_CONTACT: StaticOperationSchema = (
-    23,
-    n0,
-    _DCe,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
-                "code": 200,
-            }
-        )
-    },
-    DELETE_CONTACT_INPUT,
-    DELETE_CONTACT_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)

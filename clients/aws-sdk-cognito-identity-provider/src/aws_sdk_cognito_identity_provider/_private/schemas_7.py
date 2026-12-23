@@ -17,7 +17,6 @@ _smith = "smithy.api#output"
 _CI = "ClientId"
 _U = "Username"
 _CM = "ClientMetadata"
-_AN = "AttributeName"
 _E = "Enabled"
 _PN = "ProviderName"
 _PMS = "PreferredMfaSetting"
@@ -40,6 +39,8 @@ _LMD = "LastModifiedDate"
 _CDr = "CreationDate"
 _G = "Groups"
 _MRa = "MaxResults"
+_MLBI = "ManagedLoginBrandingId"
+_TI = "TermsId"
 _RIe = "RestoreId"
 _RS = "RestoreStatus"
 _RTest = "RestoreTimestamp"
@@ -49,27 +50,16 @@ _PNo = "PolicyName"
 _CDa = "CacheDuration"
 _CIMDPI = "CIMDPolicyId"
 _PTro = "ProviderType"
+_MLBN = "ManagedLoginBrandingName"
+_UCPV = "UseCognitoProvidedValues"
 _TN = "TermsName"
 _Enf = "Enforcement"
-_TI = "TermsId"
 _Te = "Terms"
 _SAM = "SmsAuthenticationMessage"
 _MC = "MfaConfiguration"
 _SCm = "SmsConfiguration"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
-_CNl = "ClientName"
-_CTl = "ClientType"
-_CDD = "CodeDeliveryDetails"
-_GUAVCI = "GetUserAttributeVerificationCodeInput"
-_cGUAVCR = (
-    "com.amazonaws.cognitoidentityprovider#GetUserAttributeVerificationCodeRequest"
-)
-_GUAVCO = "GetUserAttributeVerificationCodeOutput"
-_cGUAVCRo = (
-    "com.amazonaws.cognitoidentityprovider#GetUserAttributeVerificationCodeResponse"
-)
-_GUAVC = "GetUserAttributeVerificationCode"
 _GUAFI = "GetUserAuthFactorsInput"
 _cGUAFR = "com.amazonaws.cognitoidentityprovider#GetUserAuthFactorsRequest"
 _GUAFO = "GetUserAuthFactorsOutput"
@@ -145,6 +135,7 @@ _IPITRO = "InitiatePointInTimeRecoveryOutput"
 _cIPITRRo = "com.amazonaws.cognitoidentityprovider#InitiatePointInTimeRecoveryResponse"
 _IPITR = "InitiatePointInTimeRecovery"
 _PQLT = "PoolQueryLimitType"
+_PKT = "PaginationKeyType"
 _LCIMDPI = "ListCIMDPoliciesInput"
 _cLCIMDPR = "com.amazonaws.cognitoidentityprovider#ListCIMDPoliciesRequest"
 _CIMDPST = "CIMDPolicySummaryType"
@@ -183,6 +174,26 @@ _LIPO = "ListIdentityProvidersOutput"
 _cLIPRo = "com.amazonaws.cognitoidentityprovider#ListIdentityProvidersResponse"
 _Prov = "Providers"
 _LIP = "ListIdentityProviders"
+_LMRT = "ListMaxResultsType"
+_LMLBAI = "ListManagedLoginBrandingAssociationsInput"
+_cLMLBAR = (
+    "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsRequest"
+)
+_MLBALT = "ManagedLoginBrandingAssociationListType"
+_LMLBAO = "ListManagedLoginBrandingAssociationsOutput"
+_cLMLBARo = (
+    "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsResponse"
+)
+_MLBAa = "ManagedLoginBrandingAssociations"
+_LMLBA = "ListManagedLoginBrandingAssociations"
+_LMLBI = "ListManagedLoginBrandingsInput"
+_cLMLBR = "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsRequest"
+_MLBDT = "ManagedLoginBrandingsDescriptionType"
+_MLBDLT = "ManagedLoginBrandingsDescriptionListType"
+_LMLBO = "ListManagedLoginBrandingsOutput"
+_cLMLBRo = "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsResponse"
+_MLBa = "ManagedLoginBrandings"
+_LMLB = "ListManagedLoginBrandings"
 _LPITRI = "ListPointInTimeRecoveriesInput"
 _cLPITRR = "com.amazonaws.cognitoidentityprovider#ListPointInTimeRecoveriesRequest"
 _RDTe = "RestorationDescriptionType"
@@ -214,73 +225,19 @@ _TDLT = "TermsDescriptionListType"
 _LTO = "ListTermsOutput"
 _cLTRo = "com.amazonaws.cognitoidentityprovider#ListTermsResponse"
 _LTis = "ListTerms"
+_LTAI = "ListTermsAssociationsInput"
+_cLTAR = "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsRequest"
+_TALT = "TermsAssociationListType"
+_LTAO = "ListTermsAssociationsOutput"
+_cLTARo = "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsResponse"
+_TAe = "TermsAssociations"
+_LTA = "ListTermsAssociations"
 _LUIJI = "ListUserImportJobsInput"
 _cLUIJR = "com.amazonaws.cognitoidentityprovider#ListUserImportJobsRequest"
-_UIJLT = "UserImportJobsListType"
 _LUIJO = "ListUserImportJobsOutput"
 _cLUIJRo = "com.amazonaws.cognitoidentityprovider#ListUserImportJobsResponse"
 _UIJs = "UserImportJobs"
 _LUIJ = "ListUserImportJobs"
-_QL = "QueryLimit"
-_LUPCI = "ListUserPoolClientsInput"
-_cLUPCR = "com.amazonaws.cognitoidentityprovider#ListUserPoolClientsRequest"
-_UPCD = "UserPoolClientDescription"
-_UPCLT = "UserPoolClientListType"
-_LUPCO = "ListUserPoolClientsOutput"
-_cLUPCRo = "com.amazonaws.cognitoidentityprovider#ListUserPoolClientsResponse"
-_UPCs = "UserPoolClients"
-_LUPC = "ListUserPoolClients"
-
-GET_USER_ATTRIBUTE_VERIFICATION_CODE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GUAVCI,
-    {_sSI: _cGUAVCR, _smit: None},
-    (_ATc, _AN, _CM),
-    (
-        (lambda: schemas.TOKEN_MODEL_TYPE, 1),
-        (lambda: schemas.ATTRIBUTE_NAME_TYPE, 1),
-        (lambda: schemas.CLIENT_METADATA_TYPE, 0),
-    ),
-)
-
-GET_USER_ATTRIBUTE_VERIFICATION_CODE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GUAVCO,
-    {_sSI: _cGUAVCRo, _smith: None},
-    (_CDD,),
-    ((lambda: schemas.CODE_DELIVERY_DETAILS_TYPE, 0),),
-)
-
-GET_USER_ATTRIBUTE_VERIFICATION_CODE: StaticOperationSchema = (
-    23,
-    n0,
-    _GUAVC,
-    0,
-    GET_USER_ATTRIBUTE_VERIFICATION_CODE_INPUT,
-    GET_USER_ATTRIBUTE_VERIFICATION_CODE_OUTPUT,
-    (
-        lambda: schemas.CODE_DELIVERY_FAILURE_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
-        lambda: schemas.INVALID_EMAIL_ROLE_ACCESS_POLICY_EXCEPTION,
-        lambda: schemas.INVALID_LAMBDA_RESPONSE_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.INVALID_SMS_ROLE_ACCESS_POLICY_EXCEPTION,
-        lambda: schemas.INVALID_SMS_ROLE_TRUST_RELATIONSHIP_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
-        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.PASSWORD_RESET_REQUIRED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-        lambda: schemas.UNEXPECTED_LAMBDA_EXCEPTION,
-        lambda: schemas.USER_LAMBDA_VALIDATION_EXCEPTION,
-        lambda: schemas.USER_NOT_CONFIRMED_EXCEPTION,
-        lambda: schemas.USER_NOT_FOUND_EXCEPTION,
-    ),
-)
 
 GET_USER_AUTH_FACTORS_INPUT: StaticSchema = (
     18,
@@ -675,6 +632,8 @@ INITIATE_POINT_IN_TIME_RECOVERY: StaticOperationSchema = (
 
 POOL_QUERY_LIMIT_TYPE: StaticSchema = (7, n0, _PQLT, 0)
 
+PAGINATION_KEY_TYPE: StaticSchema = (3, n0, _PKT, 0)
+
 LIST_CIMD_POLICIES_INPUT: StaticSchema = (
     18,
     n0,
@@ -683,7 +642,7 @@ LIST_CIMD_POLICIES_INPUT: StaticSchema = (
     (_UPI, _NT, _MRa),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
         (POOL_QUERY_LIMIT_TYPE, 0),
     ),
 )
@@ -694,10 +653,7 @@ LIST_CIMD_POLICIES_OUTPUT: StaticSchema = (
     _LCIMDPO,
     {_sSI: _cLCIMDPRo, _smith: None},
     (_NT, _CIMDPo),
-    (
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
-        (lambda: CIMD_POLICY_SUMMARY_LIST_TYPE, 1),
-    ),
+    ((PAGINATION_KEY_TYPE, 0), (lambda: CIMD_POLICY_SUMMARY_LIST_TYPE, 1)),
 )
 
 LIST_CIMD_POLICIES: StaticOperationSchema = (
@@ -750,7 +706,7 @@ LIST_CLIENT_METADATA_UR_LS_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (lambda: schemas.CIMD_POLICY_ID_TYPE, 1),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
         (POOL_QUERY_LIMIT_TYPE, 0),
     ),
 )
@@ -761,10 +717,7 @@ LIST_CLIENT_METADATA_UR_LS_OUTPUT: StaticSchema = (
     _LCMURLO,
     {_sSI: _cLCMURLRo, _smith: None},
     (_NT, _CMURL),
-    (
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
-        (lambda: CLIENT_METADATA_URL_LIST_TYPE, 1),
-    ),
+    ((PAGINATION_KEY_TYPE, 0), (lambda: CLIENT_METADATA_URL_LIST_TYPE, 1)),
 )
 
 LIST_CLIENT_METADATA_UR_LS: StaticOperationSchema = (
@@ -902,7 +855,7 @@ LIST_IDENTITY_PROVIDERS_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (LIST_PROVIDERS_LIMIT_TYPE, 0),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
     ),
 )
 
@@ -912,7 +865,7 @@ LIST_IDENTITY_PROVIDERS_OUTPUT: StaticSchema = (
     _LIPO,
     {_sSI: _cLIPRo, _smith: None},
     (_Prov, _NT),
-    ((lambda: PROVIDERS_LIST_TYPE, 1), (lambda: schemas.PAGINATION_KEY_TYPE, 0)),
+    ((lambda: PROVIDERS_LIST_TYPE, 1), (PAGINATION_KEY_TYPE, 0)),
 )
 
 LIST_IDENTITY_PROVIDERS: StaticOperationSchema = (
@@ -954,6 +907,127 @@ PROVIDERS_LIST_TYPE: StaticSchema = (
     ((PROVIDER_DESCRIPTION, 0),),
 )
 
+LIST_MAX_RESULTS_TYPE: StaticSchema = (7, n0, _LMRT, 0)
+
+LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LMLBAI,
+    {_sSI: _cLMLBAR, _smit: None},
+    (_UPI, _MLBI, _MRa, _NT),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 1),
+        (LIST_MAX_RESULTS_TYPE, 0),
+        (lambda: schemas.STRING_TYPE, 0),
+    ),
+)
+
+LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LMLBAO,
+    {_sSI: _cLMLBARo, _smith: None},
+    (_MLBAa, _NT),
+    (
+        (lambda: MANAGED_LOGIN_BRANDING_ASSOCIATION_LIST_TYPE, 1),
+        (lambda: schemas.STRING_TYPE, 0),
+    ),
+)
+
+LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LMLBA,
+    0,
+    LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS_INPUT,
+    LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+MANAGED_LOGIN_BRANDING_ASSOCIATION_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _MLBALT,
+    0,
+    (_me,),
+    ((lambda: schemas.MANAGED_LOGIN_BRANDING_ASSOCIATION_TYPE, 0),),
+)
+
+LIST_MANAGED_LOGIN_BRANDINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LMLBI,
+    {_sSI: _cLMLBR, _smit: None},
+    (_UPI, _MRa, _NT),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (LIST_MAX_RESULTS_TYPE, 0),
+        (lambda: schemas.STRING_TYPE, 0),
+    ),
+)
+
+LIST_MANAGED_LOGIN_BRANDINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LMLBO,
+    {_sSI: _cLMLBRo, _smith: None},
+    (_MLBa, _NT),
+    (
+        (lambda: MANAGED_LOGIN_BRANDINGS_DESCRIPTION_LIST_TYPE, 1),
+        (lambda: schemas.STRING_TYPE, 0),
+    ),
+)
+
+LIST_MANAGED_LOGIN_BRANDINGS: StaticOperationSchema = (
+    23,
+    n0,
+    _LMLB,
+    0,
+    LIST_MANAGED_LOGIN_BRANDINGS_INPUT,
+    LIST_MANAGED_LOGIN_BRANDINGS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+MANAGED_LOGIN_BRANDINGS_DESCRIPTION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _MLBDT,
+    0,
+    (_MLBI, _MLBN, _UPI, _UCPV, _CDr, _LMD),
+    (
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 0),
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_NAME_TYPE, 0),
+        (lambda: schemas.USER_POOL_ID_TYPE, 0),
+        (lambda: schemas.BOOLEAN_TYPE, {_smi: False}),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+    ),
+)
+
+MANAGED_LOGIN_BRANDINGS_DESCRIPTION_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _MLBDLT,
+    0,
+    (_me,),
+    ((MANAGED_LOGIN_BRANDINGS_DESCRIPTION_TYPE, 0),),
+)
+
 LIST_POINT_IN_TIME_RECOVERIES_INPUT: StaticSchema = (
     18,
     n0,
@@ -962,7 +1036,7 @@ LIST_POINT_IN_TIME_RECOVERIES_INPUT: StaticSchema = (
     (_UPI, _NT, _MRa),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
         (POOL_QUERY_LIMIT_TYPE, 0),
     ),
 )
@@ -973,7 +1047,7 @@ LIST_POINT_IN_TIME_RECOVERIES_OUTPUT: StaticSchema = (
     _LPITRO,
     {_sSI: _cLPITRRo, _smith: None},
     (_Rest, _NT),
-    ((lambda: RESTORATION_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY_TYPE, 0)),
+    ((lambda: RESTORATION_LIST_TYPE, 0), (PAGINATION_KEY_TYPE, 0)),
 )
 
 LIST_POINT_IN_TIME_RECOVERIES: StaticOperationSchema = (
@@ -1027,7 +1101,7 @@ LIST_RESOURCE_SERVERS_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (LIST_RESOURCE_SERVERS_LIMIT_TYPE, 0),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
     ),
 )
 
@@ -1037,7 +1111,7 @@ LIST_RESOURCE_SERVERS_OUTPUT: StaticSchema = (
     _LRSO,
     {_sSI: _cLRSRo, _smith: None},
     (_RSes, _NT),
-    ((lambda: RESOURCE_SERVERS_LIST_TYPE, 1), (lambda: schemas.PAGINATION_KEY_TYPE, 0)),
+    ((lambda: RESOURCE_SERVERS_LIST_TYPE, 1), (PAGINATION_KEY_TYPE, 0)),
 )
 
 LIST_RESOURCE_SERVERS: StaticOperationSchema = (
@@ -1166,6 +1240,55 @@ TERMS_DESCRIPTION_LIST_TYPE: StaticSchema = (
     ((TERMS_DESCRIPTION_TYPE, 0),),
 )
 
+LIST_TERMS_ASSOCIATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTAI,
+    {_sSI: _cLTAR, _smit: None},
+    (_UPI, _TI, _MRa, _NT),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.TERMS_ID_TYPE, 1),
+        (LIST_MAX_RESULTS_TYPE, 0),
+        (lambda: schemas.STRING_TYPE, 0),
+    ),
+)
+
+LIST_TERMS_ASSOCIATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTAO,
+    {_sSI: _cLTARo, _smith: None},
+    (_TAe, _NT),
+    ((lambda: TERMS_ASSOCIATION_LIST_TYPE, 1), (lambda: schemas.STRING_TYPE, 0)),
+)
+
+LIST_TERMS_ASSOCIATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LTA,
+    0,
+    LIST_TERMS_ASSOCIATIONS_INPUT,
+    LIST_TERMS_ASSOCIATIONS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+TERMS_ASSOCIATION_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _TALT,
+    0,
+    (_me,),
+    ((lambda: schemas.TERMS_ASSOCIATION_TYPE, 0),),
+)
+
 LIST_USER_IMPORT_JOBS_INPUT: StaticSchema = (
     18,
     n0,
@@ -1175,7 +1298,7 @@ LIST_USER_IMPORT_JOBS_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (POOL_QUERY_LIMIT_TYPE, 1),
-        (lambda: schemas.PAGINATION_KEY_TYPE, 0),
+        (PAGINATION_KEY_TYPE, 0),
     ),
 )
 
@@ -1185,7 +1308,7 @@ LIST_USER_IMPORT_JOBS_OUTPUT: StaticSchema = (
     _LUIJO,
     {_sSI: _cLUIJRo, _smith: None},
     (_UIJs, _PTag),
-    ((lambda: USER_IMPORT_JOBS_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY_TYPE, 0)),
+    ((lambda: schemas.USER_IMPORT_JOBS_LIST_TYPE, 0), (PAGINATION_KEY_TYPE, 0)),
 )
 
 LIST_USER_IMPORT_JOBS: StaticOperationSchema = (
@@ -1203,77 +1326,4 @@ LIST_USER_IMPORT_JOBS: StaticOperationSchema = (
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
-)
-
-USER_IMPORT_JOBS_LIST_TYPE: StaticSchema = (
-    16,
-    n0,
-    _UIJLT,
-    0,
-    (_me,),
-    ((lambda: schemas.USER_IMPORT_JOB_TYPE, 0),),
-)
-
-QUERY_LIMIT: StaticSchema = (7, n0, _QL, 0)
-
-LIST_USER_POOL_CLIENTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LUPCI,
-    {_sSI: _cLUPCR, _smit: None},
-    (_UPI, _MRa, _NT, _CTl),
-    (
-        (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (QUERY_LIMIT, 0),
-        (lambda: schemas.PAGINATION_KEY, 0),
-        (lambda: schemas.CLIENT_TYPE_TYPE, 0),
-    ),
-)
-
-LIST_USER_POOL_CLIENTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LUPCO,
-    {_sSI: _cLUPCRo, _smith: None},
-    (_UPCs, _NT),
-    ((lambda: USER_POOL_CLIENT_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY, 0)),
-)
-
-LIST_USER_POOL_CLIENTS: StaticOperationSchema = (
-    23,
-    n0,
-    _LUPC,
-    0,
-    LIST_USER_POOL_CLIENTS_INPUT,
-    LIST_USER_POOL_CLIENTS_OUTPUT,
-    (
-        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
-        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-USER_POOL_CLIENT_DESCRIPTION: StaticSchema = (
-    18,
-    n0,
-    _UPCD,
-    0,
-    (_CI, _UPI, _CNl),
-    (
-        (lambda: schemas.CLIENT_ID_TYPE, 0),
-        (lambda: schemas.USER_POOL_ID_TYPE, 0),
-        (lambda: schemas.CLIENT_NAME_TYPE, 0),
-    ),
-)
-
-USER_POOL_CLIENT_LIST_TYPE: StaticSchema = (
-    16,
-    n0,
-    _UPCLT,
-    0,
-    (_me,),
-    ((USER_POOL_CLIENT_DESCRIPTION, 0),),
 )

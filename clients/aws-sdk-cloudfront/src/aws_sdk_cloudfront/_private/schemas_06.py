@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.cloudfront"
-_sV = "smithy.api#enumValue"
 _sm = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
@@ -43,8 +42,6 @@ _RE = "RoutingEndpoint"
 _CDPC = "ContinuousDeploymentPolicyConfig"
 _CDP = "ContinuousDeploymentPolicy"
 _Do = "Domain"
-_In = "Inactive"
-_in = "inactive"
 _DT = "DistributionTenant"
 _CTon = "ContentType"
 _FLEC = "FieldLevelEncryptionConfig"
@@ -56,9 +53,12 @@ _FSu = "FunctionSummary"
 _Inv = "Invalidation"
 _KGC = "KeyGroupConfig"
 _KVS = "KeyValueStore"
-_Fa = "Failed"
-_fai = "failed"
 _VO = "VpcOrigin"
+_DSDI = "DeleteStreamingDistributionInput"
+_cDSDR = "com.amazonaws.cloudfront#DeleteStreamingDistributionRequest"
+_DSDO = "DeleteStreamingDistributionOutput"
+_SDND = "StreamingDistributionNotDisabled"
+_DSD = "DeleteStreamingDistribution"
 _DTSI = "DeleteTrustStoreInput"
 _cDTSR = "com.amazonaws.cloudfront#DeleteTrustStoreRequest"
 _DTSO = "DeleteTrustStoreOutput"
@@ -216,21 +216,59 @@ _cGKGCRo = "com.amazonaws.cloudfront#GetKeyGroupConfigResult"
 _GKGC = "GetKeyGroupConfig"
 _GMCDI = "GetManagedCertificateDetailsInput"
 _cGMCDR = "com.amazonaws.cloudfront#GetManagedCertificateDetailsRequest"
-_MCS = "ManagedCertificateStatus"
-_PVe = "PendingValidation"
-_pv = "pending-validation"
-_Is = "Issued"
-_is = "issued"
-_Ex = "Expired"
-_ex = "expired"
-_VTO = "ValidationTimedOut"
-_vto = "validation-timed-out"
-_Rev = "Revoked"
-_rev = "revoked"
 _MCD = "ManagedCertificateDetails"
 _GMCDO = "GetManagedCertificateDetailsOutput"
 _cGMCDRo = "com.amazonaws.cloudfront#GetManagedCertificateDetailsResult"
 _GMCD = "GetManagedCertificateDetails"
+
+DELETE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSDI,
+    {_sSI: _cDSDR, _smit: None},
+    (_Id, _IM),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, {_sH: _IM_})),
+)
+
+DELETE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSDO,
+    {_sSI: _sU, _smith: None},
+)
+
+DELETE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DSD,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/2020-05-31/streaming-distribution/{Id}",
+                "code": 204,
+            }
+        )
+    },
+    DELETE_STREAMING_DISTRIBUTION_INPUT,
+    DELETE_STREAMING_DISTRIBUTION_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.INVALID_IF_MATCH_VERSION,
+        lambda: schemas.NO_SUCH_STREAMING_DISTRIBUTION,
+        lambda: schemas.PRECONDITION_FAILED,
+        lambda: STREAMING_DISTRIBUTION_NOT_DISABLED,
+    ),
+)
+
+STREAMING_DISTRIBUTION_NOT_DISABLED: StaticSchema = (
+    18,
+    n0,
+    _SDND,
+    {_sm: _c, _sE: 409},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
 
 DELETE_TRUST_STORE_INPUT: StaticSchema = (
     18,
@@ -1514,21 +1552,4 @@ GET_MANAGED_CERTIFICATE_DETAILS: StaticOperationSchema = (
     GET_MANAGED_CERTIFICATE_DETAILS_INPUT,
     GET_MANAGED_CERTIFICATE_DETAILS_OUTPUT,
     (lambda: schemas.ACCESS_DENIED, lambda: schemas.ENTITY_NOT_FOUND),
-)
-
-MANAGED_CERTIFICATE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MCS,
-    0,
-    (_PVe, _Is, _In, _Ex, _VTO, _Rev, _Fa),
-    (
-        (-1, {_sV: _pv}),
-        (-1, {_sV: _is}),
-        (-1, {_sV: _in}),
-        (-1, {_sV: _ex}),
-        (-1, {_sV: _vto}),
-        (-1, {_sV: _rev}),
-        (-1, {_sV: _fai}),
-    ),
 )

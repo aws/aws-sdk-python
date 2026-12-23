@@ -199,6 +199,9 @@ _sG = "securityGroups"
 _TVSGB = "TaskVolumeStorageGiB"
 _MISC = "ManagedInstancesStorageConfiguration"
 _sSGB = "storageSizeGiB"
+_vT = "volumeType"
+_io = "iops"
+_tMB = "throughputMiBps"
 _ILT = "InstanceLaunchTemplate"
 _eIPA = "ec2InstanceProfileArn"
 _nC = "networkConfiguration"
@@ -304,12 +307,6 @@ _cUCPR = "com.amazonaws.ecs#UpdateCapacityProviderRequest"
 _UCPO = "UpdateCapacityProviderOutput"
 _cUCPRo = "com.amazonaws.ecs#UpdateCapacityProviderResponse"
 _UCP = "UpdateCapacityProvider"
-_ECLC = "ExecuteCommandLogConfiguration"
-_cWLGN = "cloudWatchLogGroupName"
-_cWEE = "cloudWatchEncryptionEnabled"
-_sBN = "s3BucketName"
-_sEE = "s3EncryptionEnabled"
-_sKP = "s3KeyPrefix"
 _NNFE = "NamespaceNotFoundException"
 _SDNFE = "ServiceDeploymentNotFoundException"
 _SO = "SortOrder"
@@ -856,8 +853,13 @@ MANAGED_INSTANCES_STORAGE_CONFIGURATION: StaticSchema = (
     n0,
     _MISC,
     0,
-    (_sSGB,),
-    ((TASK_VOLUME_STORAGE_GI_B, 0),),
+    (_sSGB, _vT, _io, _tMB),
+    (
+        (TASK_VOLUME_STORAGE_GI_B, 0),
+        (STRING, 0),
+        (BOXED_INTEGER, 0),
+        (BOXED_INTEGER, 0),
+    ),
 )
 
 INSTANCE_LAUNCH_TEMPLATE: StaticSchema = (
@@ -1258,21 +1260,6 @@ UPDATE_CAPACITY_PROVIDER: StaticOperationSchema = (
         INVALID_PARAMETER_EXCEPTION,
         SERVER_EXCEPTION,
         UNSUPPORTED_FEATURE_EXCEPTION,
-    ),
-)
-
-EXECUTE_COMMAND_LOG_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _ECLC,
-    0,
-    (_cWLGN, _cWEE, _sBN, _sEE, _sKP),
-    (
-        (STRING, 0),
-        (BOOLEAN, {_smi: False}),
-        (STRING, 0),
-        (BOOLEAN, {_smi: False}),
-        (STRING, 0),
     ),
 )
 

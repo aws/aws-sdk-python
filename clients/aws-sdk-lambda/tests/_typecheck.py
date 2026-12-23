@@ -30,6 +30,9 @@ from aws_sdk_lambda.models import (
     CallbackStartedDetails,
     CallbackSucceededDetails,
     CallbackTimedOutDetails,
+    CancelDurableExecutionJobInput,
+    CancelDurableExecutionJobInputDict,
+    CancelDurableExecutionJobOutput,
     CapacityProvider,
     CapacityProviderConfig,
     CapacityProviderConfigDict,
@@ -138,6 +141,7 @@ from aws_sdk_lambda.models import (
     DocumentDBEventSourceConfigDict,
     DurableConfig,
     DurableConfigDict,
+    DurableExecutionJob,
     Environment,
     EnvironmentDict,
     EnvironmentError as _aws_sdk_lambda_models_EnvironmentError,
@@ -202,6 +206,9 @@ from aws_sdk_lambda.models import (
     GetDurableExecutionHistoryOutput,
     GetDurableExecutionInput,
     GetDurableExecutionInputDict,
+    GetDurableExecutionJobInput,
+    GetDurableExecutionJobInputDict,
+    GetDurableExecutionJobOutput,
     GetDurableExecutionOutput,
     GetDurableExecutionStateInput,
     GetDurableExecutionStateInputDict,
@@ -298,6 +305,9 @@ from aws_sdk_lambda.models import (
     ListCodeSigningConfigsInput,
     ListCodeSigningConfigsInputDict,
     ListCodeSigningConfigsOutput,
+    ListDurableExecutionJobsInput,
+    ListDurableExecutionJobsInputDict,
+    ListDurableExecutionJobsOutput,
     ListDurableExecutionsByFunctionInput,
     ListDurableExecutionsByFunctionInputDict,
     ListDurableExecutionsByFunctionOutput,
@@ -426,6 +436,10 @@ from aws_sdk_lambda.models import (
     StopDurableExecutionInput,
     StopDurableExecutionInputDict,
     StopDurableExecutionOutput,
+    StopDurableExecutionsByFunctionDetails,
+    StopDurableExecutionsByFunctionInput,
+    StopDurableExecutionsByFunctionInputDict,
+    StopDurableExecutionsByFunctionOutput,
     TagResourceInput,
     TagResourceInputDict,
     TagResourceOutput,
@@ -503,6 +517,8 @@ CallbackOptions()
 CallbackStartedDetails(callback_id=_)
 CallbackSucceededDetails(result=_)
 CallbackTimedOutDetails(error=_)
+CancelDurableExecutionJobInput()
+CancelDurableExecutionJobOutput(job_id=_, job_status=_, job_type=_)
 CapacityProvider(capacity_provider_arn=_, state=_, vpc_config=_, permissions_config=_)
 CapacityProviderConfig(lambda_managed_instances_capacity_provider_config=_)
 CapacityProviderLoggingConfig()
@@ -583,6 +599,7 @@ DeleteResourcePolicyOutput()
 DestinationConfig()
 DocumentDBEventSourceConfig()
 DurableConfig()
+DurableExecutionJob(job_id=_, job_status=_, job_type=_, start_timestamp=_)
 Environment()
 _aws_sdk_lambda_models_EnvironmentError()
 EnvironmentResponse()
@@ -638,6 +655,8 @@ GetCodeSigningConfigOutput(code_signing_config=_)
 GetDurableExecutionHistoryInput()
 GetDurableExecutionHistoryOutput(events=_)
 GetDurableExecutionInput()
+GetDurableExecutionJobInput()
+GetDurableExecutionJobOutput(job_id=_, job_status=_, job_type=_, start_timestamp=_)
 GetDurableExecutionOutput(
     durable_execution_arn=_,
     durable_execution_name=_,
@@ -711,6 +730,8 @@ ListCapacityProvidersInput()
 ListCapacityProvidersOutput(capacity_providers=_)
 ListCodeSigningConfigsInput()
 ListCodeSigningConfigsOutput()
+ListDurableExecutionJobsInput()
+ListDurableExecutionJobsOutput(jobs=_)
 ListDurableExecutionsByFunctionInput()
 ListDurableExecutionsByFunctionOutput()
 ListEventSourceMappingsInput()
@@ -798,6 +819,11 @@ StepStartedDetails()
 StepSucceededDetails(result=_, retry_details=_)
 StopDurableExecutionInput()
 StopDurableExecutionOutput(stop_timestamp=_)
+StopDurableExecutionsByFunctionDetails()
+StopDurableExecutionsByFunctionInput()
+StopDurableExecutionsByFunctionOutput(
+    job_id=_, job_status=_, job_type=_, start_timestamp=_
+)
 TagResourceInput()
 TagResourceOutput()
 TagsError(error_code=_, message=_)
@@ -852,199 +878,206 @@ _params_3: AliasRoutingConfigurationDict = {}
 _params_4: AllowedPublishersDict = {"signing_profile_version_arns": _}
 _params_5: AmazonManagedKafkaEventSourceConfigDict = {}
 _params_6: CallbackOptionsDict = {}
-_params_7: CapacityProviderConfigDict = {
+_params_7: CancelDurableExecutionJobInputDict = {"function_name": _, "job_id": _}
+_params_8: CapacityProviderConfigDict = {
     "lambda_managed_instances_capacity_provider_config": _
 }
-_params_8: CapacityProviderLoggingConfigDict = {}
-_params_9: CapacityProviderPermissionsConfigDict = {
+_params_9: CapacityProviderLoggingConfigDict = {}
+_params_10: CapacityProviderPermissionsConfigDict = {
     "capacity_provider_operator_role_arn": _
 }
-_params_10: CapacityProviderScalingConfigDict = {}
-_params_11: CapacityProviderTelemetryConfigDict = {}
-_params_12: CapacityProviderVpcConfigDict = {"subnet_ids": _, "security_group_ids": _}
-_params_13: ChainedInvokeOptionsDict = {"function_name": _}
-_params_14: CheckpointDurableExecutionInputDict = {
+_params_11: CapacityProviderScalingConfigDict = {}
+_params_12: CapacityProviderTelemetryConfigDict = {}
+_params_13: CapacityProviderVpcConfigDict = {"subnet_ids": _, "security_group_ids": _}
+_params_14: ChainedInvokeOptionsDict = {"function_name": _}
+_params_15: CheckpointDurableExecutionInputDict = {
     "durable_execution_arn": _,
     "checkpoint_token": _,
 }
-_params_15: CodeSigningPoliciesDict = {}
-_params_16: ContextOptionsDict = {}
-_params_17: CorsDict = {}
-_params_18: CreateAliasInputDict = {
+_params_16: CodeSigningPoliciesDict = {}
+_params_17: ContextOptionsDict = {}
+_params_18: CorsDict = {}
+_params_19: CreateAliasInputDict = {
     "function_name": _,
     "name": _,
     "function_version": _,
 }
-_params_19: CreateCapacityProviderInputDict = {
+_params_20: CreateCapacityProviderInputDict = {
     "capacity_provider_name": _,
     "vpc_config": _,
     "permissions_config": _,
 }
-_params_20: CreateCodeSigningConfigInputDict = {"allowed_publishers": _}
-_params_21: CreateEventSourceMappingInputDict = {"function_name": _}
-_params_22: CreateFunctionInputDict = {"function_name": _, "role": _, "code": _}
-_params_23: CreateFunctionUrlConfigInputDict = {"function_name": _, "auth_type": _}
-_params_24: CreateLayerInputDict = {"layer_name": _}
-_params_25: DeadLetterConfigDict = {}
-_params_26: DeleteAliasInputDict = {"function_name": _, "name": _}
-_params_27: DeleteCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_28: DeleteCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_29: DeleteDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_30: DeleteEventSourceMappingInputDict = {"uuid": _}
-_params_31: DeleteFunctionCodeSigningConfigInputDict = {"function_name": _}
-_params_32: DeleteFunctionConcurrencyInputDict = {"function_name": _}
-_params_33: DeleteFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_34: DeleteFunctionInputDict = {"function_name": _}
-_params_35: DeleteFunctionUrlConfigInputDict = {"function_name": _}
-_params_36: DeleteLayerInputDict = {"layer_name": _}
-_params_37: DeleteLayerVersionInputDict = {"layer_name": _}
-_params_38: DeleteProvisionedConcurrencyConfigInputDict = {
+_params_21: CreateCodeSigningConfigInputDict = {"allowed_publishers": _}
+_params_22: CreateEventSourceMappingInputDict = {"function_name": _}
+_params_23: CreateFunctionInputDict = {"function_name": _, "role": _, "code": _}
+_params_24: CreateFunctionUrlConfigInputDict = {"function_name": _, "auth_type": _}
+_params_25: CreateLayerInputDict = {"layer_name": _}
+_params_26: DeadLetterConfigDict = {}
+_params_27: DeleteAliasInputDict = {"function_name": _, "name": _}
+_params_28: DeleteCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_29: DeleteCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_30: DeleteDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_31: DeleteEventSourceMappingInputDict = {"uuid": _}
+_params_32: DeleteFunctionCodeSigningConfigInputDict = {"function_name": _}
+_params_33: DeleteFunctionConcurrencyInputDict = {"function_name": _}
+_params_34: DeleteFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_35: DeleteFunctionInputDict = {"function_name": _}
+_params_36: DeleteFunctionUrlConfigInputDict = {"function_name": _}
+_params_37: DeleteLayerInputDict = {"layer_name": _}
+_params_38: DeleteLayerVersionInputDict = {"layer_name": _}
+_params_39: DeleteProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
 }
-_params_39: DeleteResourcePolicyInputDict = {"resource_arn": _}
-_params_40: DestinationConfigDict = {}
-_params_41: DocumentDBEventSourceConfigDict = {}
-_params_42: DurableConfigDict = {}
-_params_43: EnvironmentDict = {}
-_params_44: EphemeralStorageDict = {"size": _}
-_params_45: ErrorObjectDict = {}
-_params_46: EventSourceMappingLoggingConfigDict = {}
-_params_47: EventSourceMappingMetricsConfigDict = {}
-_params_48: FileSystemConfigDict = {"arn": _, "local_mount_path": _}
-_params_49: FilterDict = {}
-_params_50: FilterCriteriaDict = {}
-_params_51: FunctionCodeDict = {}
-_params_52: FunctionRuntimeConfigDict = {"runtime_arn": _, "runtime_alias": _}
-_params_53: FunctionScalingConfigDict = {}
-_params_54: GetAccountSettingsInputDict = {}
-_params_55: GetAliasInputDict = {"function_name": _, "name": _}
-_params_56: GetCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_57: GetCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_58: GetDurableExecutionHistoryInputDict = {"durable_execution_arn": _}
-_params_59: GetDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_60: GetDurableExecutionStateInputDict = {
+_params_40: DeleteResourcePolicyInputDict = {"resource_arn": _}
+_params_41: DestinationConfigDict = {}
+_params_42: DocumentDBEventSourceConfigDict = {}
+_params_43: DurableConfigDict = {}
+_params_44: EnvironmentDict = {}
+_params_45: EphemeralStorageDict = {"size": _}
+_params_46: ErrorObjectDict = {}
+_params_47: EventSourceMappingLoggingConfigDict = {}
+_params_48: EventSourceMappingMetricsConfigDict = {}
+_params_49: FileSystemConfigDict = {"arn": _, "local_mount_path": _}
+_params_50: FilterDict = {}
+_params_51: FilterCriteriaDict = {}
+_params_52: FunctionCodeDict = {}
+_params_53: FunctionRuntimeConfigDict = {"runtime_arn": _, "runtime_alias": _}
+_params_54: FunctionScalingConfigDict = {}
+_params_55: GetAccountSettingsInputDict = {}
+_params_56: GetAliasInputDict = {"function_name": _, "name": _}
+_params_57: GetCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_58: GetCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_59: GetDurableExecutionHistoryInputDict = {"durable_execution_arn": _}
+_params_60: GetDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_61: GetDurableExecutionJobInputDict = {"function_name": _, "job_id": _}
+_params_62: GetDurableExecutionStateInputDict = {
     "durable_execution_arn": _,
     "checkpoint_token": _,
 }
-_params_61: GetEventSourceMappingInputDict = {"uuid": _}
-_params_62: GetFunctionCodeSigningConfigInputDict = {"function_name": _}
-_params_63: GetFunctionConcurrencyInputDict = {"function_name": _}
-_params_64: GetFunctionConfigurationInputDict = {"function_name": _}
-_params_65: GetFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_66: GetFunctionInputDict = {"function_name": _}
-_params_67: GetFunctionRecursionConfigInputDict = {"function_name": _}
-_params_68: GetFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
-_params_69: GetFunctionUrlConfigInputDict = {"function_name": _}
-_params_70: GetLayerInputDict = {"layer_name": _}
-_params_71: GetLayerVersionByArnInputDict = {"arn": _}
-_params_72: GetLayerVersionInputDict = {"layer_name": _}
-_params_73: GetLayerVersionPolicyInputDict = {"layer_name": _}
-_params_74: GetPolicyInputDict = {"function_name": _}
-_params_75: GetProvisionedConcurrencyConfigInputDict = {
+_params_63: GetEventSourceMappingInputDict = {"uuid": _}
+_params_64: GetFunctionCodeSigningConfigInputDict = {"function_name": _}
+_params_65: GetFunctionConcurrencyInputDict = {"function_name": _}
+_params_66: GetFunctionConfigurationInputDict = {"function_name": _}
+_params_67: GetFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_68: GetFunctionInputDict = {"function_name": _}
+_params_69: GetFunctionRecursionConfigInputDict = {"function_name": _}
+_params_70: GetFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
+_params_71: GetFunctionUrlConfigInputDict = {"function_name": _}
+_params_72: GetLayerInputDict = {"layer_name": _}
+_params_73: GetLayerVersionByArnInputDict = {"arn": _}
+_params_74: GetLayerVersionInputDict = {"layer_name": _}
+_params_75: GetLayerVersionPolicyInputDict = {"layer_name": _}
+_params_76: GetPolicyInputDict = {"function_name": _}
+_params_77: GetProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
 }
-_params_76: GetResourcePolicyInputDict = {"resource_arn": _}
-_params_77: GetRuntimeManagementConfigInputDict = {"function_name": _}
-_params_78: ImageConfigDict = {}
-_params_79: InstanceRequirementsDict = {}
-_params_80: InvokeAsyncInputDict = {"function_name": _}
-_params_81: InvokeInputDict = {"function_name": _}
-_params_82: InvokeWithResponseStreamInputDict = {"function_name": _}
-_params_83: KafkaSchemaRegistryAccessConfigDict = {}
-_params_84: KafkaSchemaRegistryConfigDict = {}
-_params_85: KafkaSchemaValidationConfigDict = {}
-_params_86: LambdaManagedInstancesCapacityProviderConfigDict = {
+_params_78: GetResourcePolicyInputDict = {"resource_arn": _}
+_params_79: GetRuntimeManagementConfigInputDict = {"function_name": _}
+_params_80: ImageConfigDict = {}
+_params_81: InstanceRequirementsDict = {}
+_params_82: InvokeAsyncInputDict = {"function_name": _}
+_params_83: InvokeInputDict = {"function_name": _}
+_params_84: InvokeWithResponseStreamInputDict = {"function_name": _}
+_params_85: KafkaSchemaRegistryAccessConfigDict = {}
+_params_86: KafkaSchemaRegistryConfigDict = {}
+_params_87: KafkaSchemaValidationConfigDict = {}
+_params_88: LambdaManagedInstancesCapacityProviderConfigDict = {
     "capacity_provider_arn": _
 }
-_params_87: LayerVersionContentInputDict = {}
-_params_88: ListAliasesInputDict = {"function_name": _}
-_params_89: ListCapacityProvidersInputDict = {}
-_params_90: ListCodeSigningConfigsInputDict = {}
-_params_91: ListDurableExecutionsByFunctionInputDict = {"function_name": _}
-_params_92: ListEventSourceMappingsInputDict = {}
-_params_93: ListFunctionEventInvokeConfigsInputDict = {"function_name": _}
-_params_94: ListFunctionsByCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_95: ListFunctionsInputDict = {}
-_params_96: ListFunctionUrlConfigsInputDict = {"function_name": _}
-_params_97: ListFunctionVersionsByCapacityProviderInputDict = {
+_params_89: LayerVersionContentInputDict = {}
+_params_90: ListAliasesInputDict = {"function_name": _}
+_params_91: ListCapacityProvidersInputDict = {}
+_params_92: ListCodeSigningConfigsInputDict = {}
+_params_93: ListDurableExecutionJobsInputDict = {"function_name": _}
+_params_94: ListDurableExecutionsByFunctionInputDict = {"function_name": _}
+_params_95: ListEventSourceMappingsInputDict = {}
+_params_96: ListFunctionEventInvokeConfigsInputDict = {"function_name": _}
+_params_97: ListFunctionsByCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_98: ListFunctionsInputDict = {}
+_params_99: ListFunctionUrlConfigsInputDict = {"function_name": _}
+_params_100: ListFunctionVersionsByCapacityProviderInputDict = {
     "capacity_provider_name": _
 }
-_params_98: ListLayersInputDict = {}
-_params_99: ListLayerVersionsInputDict = {"layer_name": _}
-_params_100: ListProvisionedConcurrencyConfigsInputDict = {"function_name": _}
-_params_101: ListTagsInputDict = {"resource": _}
-_params_102: ListVersionsByFunctionInputDict = {"function_name": _}
-_params_103: LoggingConfigDict = {}
-_params_104: OnFailureDict = {}
-_params_105: OnSuccessDict = {}
-_params_106: OperationUpdateDict = {"id": _, "type": _, "action": _}
-_params_107: PauseDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_108: PropagateTagsDict = {}
-_params_109: ProvisionedPollerConfigDict = {}
-_params_110: PublishLayerVersionInputDict = {"layer_name": _, "content": _}
-_params_111: PublishVersionInputDict = {"function_name": _}
-_params_112: PutFunctionCodeSigningConfigInputDict = {
+_params_101: ListLayersInputDict = {}
+_params_102: ListLayerVersionsInputDict = {"layer_name": _}
+_params_103: ListProvisionedConcurrencyConfigsInputDict = {"function_name": _}
+_params_104: ListTagsInputDict = {"resource": _}
+_params_105: ListVersionsByFunctionInputDict = {"function_name": _}
+_params_106: LoggingConfigDict = {}
+_params_107: OnFailureDict = {}
+_params_108: OnSuccessDict = {}
+_params_109: OperationUpdateDict = {"id": _, "type": _, "action": _}
+_params_110: PauseDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_111: PropagateTagsDict = {}
+_params_112: ProvisionedPollerConfigDict = {}
+_params_113: PublishLayerVersionInputDict = {"layer_name": _, "content": _}
+_params_114: PublishVersionInputDict = {"function_name": _}
+_params_115: PutFunctionCodeSigningConfigInputDict = {
     "code_signing_config_arn": _,
     "function_name": _,
 }
-_params_113: PutFunctionConcurrencyInputDict = {
+_params_116: PutFunctionConcurrencyInputDict = {
     "function_name": _,
     "reserved_concurrent_executions": _,
 }
-_params_114: PutFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_115: PutFunctionRecursionConfigInputDict = {
+_params_117: PutFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_118: PutFunctionRecursionConfigInputDict = {
     "function_name": _,
     "recursive_loop": _,
 }
-_params_116: PutFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
-_params_117: PutProvisionedConcurrencyConfigInputDict = {
+_params_119: PutFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
+_params_120: PutProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
     "provisioned_concurrent_executions": _,
 }
-_params_118: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
-_params_119: PutRuntimeManagementConfigInputDict = {
+_params_121: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
+_params_122: PutRuntimeManagementConfigInputDict = {
     "function_name": _,
     "update_runtime_on": _,
 }
-_params_120: RemoveLayerVersionPermissionInputDict = {
+_params_123: RemoveLayerVersionPermissionInputDict = {
     "layer_name": _,
     "statement_id": _,
 }
-_params_121: RemovePermissionInputDict = {"function_name": _, "statement_id": _}
-_params_122: ResumeDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_123: S3FilesConfigDict = {}
-_params_124: ScalingConfigDict = {}
-_params_125: SelfManagedEventSourceDict = {}
-_params_126: SelfManagedKafkaEventSourceConfigDict = {}
-_params_127: SendDurableExecutionCallbackFailureInputDict = {"callback_id": _}
-_params_128: SendDurableExecutionCallbackHeartbeatInputDict = {"callback_id": _}
-_params_129: SendDurableExecutionCallbackSuccessInputDict = {"callback_id": _}
-_params_130: SnapStartDict = {}
-_params_131: SourceAccessConfigurationDict = {}
-_params_132: StepOptionsDict = {}
-_params_133: StopDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_134: TagResourceInputDict = {"resource": _, "tags": _}
-_params_135: TargetTrackingScalingPolicyDict = {
+_params_124: RemovePermissionInputDict = {"function_name": _, "statement_id": _}
+_params_125: ResumeDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_126: S3FilesConfigDict = {}
+_params_127: ScalingConfigDict = {}
+_params_128: SelfManagedEventSourceDict = {}
+_params_129: SelfManagedKafkaEventSourceConfigDict = {}
+_params_130: SendDurableExecutionCallbackFailureInputDict = {"callback_id": _}
+_params_131: SendDurableExecutionCallbackHeartbeatInputDict = {"callback_id": _}
+_params_132: SendDurableExecutionCallbackSuccessInputDict = {"callback_id": _}
+_params_133: SnapStartDict = {}
+_params_134: SourceAccessConfigurationDict = {}
+_params_135: StepOptionsDict = {}
+_params_136: StopDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_137: StopDurableExecutionsByFunctionInputDict = {
+    "function_name": _,
+    "execution_statuses": _,
+}
+_params_138: TagResourceInputDict = {"resource": _, "tags": _}
+_params_139: TargetTrackingScalingPolicyDict = {
     "predefined_metric_type": _,
     "target_value": _,
 }
-_params_136: TenancyConfigDict = {"tenant_isolation_mode": _}
-_params_137: TracingConfigDict = {}
-_params_138: UntagResourceInputDict = {"resource": _, "tag_keys": _}
-_params_139: UpdateAliasInputDict = {"function_name": _, "name": _}
-_params_140: UpdateCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_141: UpdateCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_142: UpdateEventSourceMappingInputDict = {"uuid": _}
-_params_143: UpdateFunctionCodeInputDict = {"function_name": _}
-_params_144: UpdateFunctionConfigurationInputDict = {"function_name": _}
-_params_145: UpdateFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_146: UpdateFunctionUrlConfigInputDict = {"function_name": _}
-_params_147: UpdateLayerInputDict = {"layer_name": _}
-_params_148: VpcConfigDict = {}
-_params_149: WaitOptionsDict = {}
+_params_140: TenancyConfigDict = {"tenant_isolation_mode": _}
+_params_141: TracingConfigDict = {}
+_params_142: UntagResourceInputDict = {"resource": _, "tag_keys": _}
+_params_143: UpdateAliasInputDict = {"function_name": _, "name": _}
+_params_144: UpdateCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_145: UpdateCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_146: UpdateEventSourceMappingInputDict = {"uuid": _}
+_params_147: UpdateFunctionCodeInputDict = {"function_name": _}
+_params_148: UpdateFunctionConfigurationInputDict = {"function_name": _}
+_params_149: UpdateFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_150: UpdateFunctionUrlConfigInputDict = {"function_name": _}
+_params_151: UpdateLayerInputDict = {"layer_name": _}
+_params_152: VpcConfigDict = {}
+_params_153: WaitOptionsDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1067,6 +1100,14 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.add_permission(**_request(AddPermissionInputDict))
     await client.add_permission(_request(AddPermissionInput))
     await client.add_permission(_request(AddPermissionInputDict))
+    await client.cancel_durable_execution_job(function_name=_, job_id=_)
+    await client.cancel_durable_execution_job(
+        **_request(CancelDurableExecutionJobInputDict)
+    )
+    await client.cancel_durable_execution_job(_request(CancelDurableExecutionJobInput))
+    await client.cancel_durable_execution_job(
+        _request(CancelDurableExecutionJobInputDict)
+    )
     await client.checkpoint_durable_execution(
         durable_execution_arn=_, checkpoint_token=_
     )
@@ -1231,6 +1272,10 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.get_durable_execution_history(
         _request(GetDurableExecutionHistoryInputDict)
     )
+    await client.get_durable_execution_job(function_name=_, job_id=_)
+    await client.get_durable_execution_job(**_request(GetDurableExecutionJobInputDict))
+    await client.get_durable_execution_job(_request(GetDurableExecutionJobInput))
+    await client.get_durable_execution_job(_request(GetDurableExecutionJobInputDict))
     await client.get_durable_execution_state(
         durable_execution_arn=_, checkpoint_token=_
     )
@@ -1375,6 +1420,14 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.list_code_signing_configs(**_request(ListCodeSigningConfigsInputDict))
     await client.list_code_signing_configs(_request(ListCodeSigningConfigsInput))
     await client.list_code_signing_configs(_request(ListCodeSigningConfigsInputDict))
+    await client.list_durable_execution_jobs(function_name=_)
+    await client.list_durable_execution_jobs(
+        **_request(ListDurableExecutionJobsInputDict)
+    )
+    await client.list_durable_execution_jobs(_request(ListDurableExecutionJobsInput))
+    await client.list_durable_execution_jobs(
+        _request(ListDurableExecutionJobsInputDict)
+    )
     await client.list_durable_executions_by_function(function_name=_)
     await client.list_durable_executions_by_function(
         **_request(ListDurableExecutionsByFunctionInputDict)
@@ -1591,6 +1644,18 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.stop_durable_execution(**_request(StopDurableExecutionInputDict))
     await client.stop_durable_execution(_request(StopDurableExecutionInput))
     await client.stop_durable_execution(_request(StopDurableExecutionInputDict))
+    await client.stop_durable_executions_by_function(
+        function_name=_, execution_statuses=_
+    )
+    await client.stop_durable_executions_by_function(
+        **_request(StopDurableExecutionsByFunctionInputDict)
+    )
+    await client.stop_durable_executions_by_function(
+        _request(StopDurableExecutionsByFunctionInput)
+    )
+    await client.stop_durable_executions_by_function(
+        _request(StopDurableExecutionsByFunctionInputDict)
+    )
     await client.tag_resource(resource=_, tags=_)
     await client.tag_resource(**_request(TagResourceInputDict))
     await client.tag_resource(_request(TagResourceInput))
@@ -1669,6 +1734,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.add_permission(**_request(AddPermissionInputDict))
     client.add_permission(_request(AddPermissionInput))
     client.add_permission(_request(AddPermissionInputDict))
+    client.cancel_durable_execution_job(function_name=_, job_id=_)
+    client.cancel_durable_execution_job(**_request(CancelDurableExecutionJobInputDict))
+    client.cancel_durable_execution_job(_request(CancelDurableExecutionJobInput))
+    client.cancel_durable_execution_job(_request(CancelDurableExecutionJobInputDict))
     client.checkpoint_durable_execution(durable_execution_arn=_, checkpoint_token=_)
     client.checkpoint_durable_execution(**_request(CheckpointDurableExecutionInputDict))
     client.checkpoint_durable_execution(_request(CheckpointDurableExecutionInput))
@@ -1803,6 +1872,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     )
     client.get_durable_execution_history(_request(GetDurableExecutionHistoryInput))
     client.get_durable_execution_history(_request(GetDurableExecutionHistoryInputDict))
+    client.get_durable_execution_job(function_name=_, job_id=_)
+    client.get_durable_execution_job(**_request(GetDurableExecutionJobInputDict))
+    client.get_durable_execution_job(_request(GetDurableExecutionJobInput))
+    client.get_durable_execution_job(_request(GetDurableExecutionJobInputDict))
     client.get_durable_execution_state(durable_execution_arn=_, checkpoint_token=_)
     client.get_durable_execution_state(**_request(GetDurableExecutionStateInputDict))
     client.get_durable_execution_state(_request(GetDurableExecutionStateInput))
@@ -1917,6 +1990,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.list_code_signing_configs(**_request(ListCodeSigningConfigsInputDict))
     client.list_code_signing_configs(_request(ListCodeSigningConfigsInput))
     client.list_code_signing_configs(_request(ListCodeSigningConfigsInputDict))
+    client.list_durable_execution_jobs(function_name=_)
+    client.list_durable_execution_jobs(**_request(ListDurableExecutionJobsInputDict))
+    client.list_durable_execution_jobs(_request(ListDurableExecutionJobsInput))
+    client.list_durable_execution_jobs(_request(ListDurableExecutionJobsInputDict))
     client.list_durable_executions_by_function(function_name=_)
     client.list_durable_executions_by_function(
         **_request(ListDurableExecutionsByFunctionInputDict)
@@ -2109,6 +2186,16 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.stop_durable_execution(**_request(StopDurableExecutionInputDict))
     client.stop_durable_execution(_request(StopDurableExecutionInput))
     client.stop_durable_execution(_request(StopDurableExecutionInputDict))
+    client.stop_durable_executions_by_function(function_name=_, execution_statuses=_)
+    client.stop_durable_executions_by_function(
+        **_request(StopDurableExecutionsByFunctionInputDict)
+    )
+    client.stop_durable_executions_by_function(
+        _request(StopDurableExecutionsByFunctionInput)
+    )
+    client.stop_durable_executions_by_function(
+        _request(StopDurableExecutionsByFunctionInputDict)
+    )
     client.tag_resource(resource=_, tags=_)
     client.tag_resource(**_request(TagResourceInputDict))
     client.tag_resource(_request(TagResourceInput))

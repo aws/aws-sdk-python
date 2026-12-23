@@ -177,9 +177,12 @@ _NGRS = "NatGatewayRuleSet"
 _nGRS = "natGatewayRuleSet"
 _PEo = "PolicyEnabled"
 _pEo = "policyEnabled"
+_Add_ = "Add"
+_Remo = "Remove"
 _OTp = "OperationType"
 _UG = "UserGroup"
 _UIse = "UserIds"
+_CVPM = "CreateVolumePermissionModifications"
 _MSAI = "ModifySnapshotAttributeInput"
 _cMSAR = "com.amazonaws.ec2#ModifySnapshotAttributeRequest"
 _MSAO = "ModifySnapshotAttributeOutput"
@@ -355,6 +358,18 @@ _MVATPO = "ModifyVerifiedAccessTrustProviderOutput"
 _cMVATPRo = "com.amazonaws.ec2#ModifyVerifiedAccessTrustProviderResult"
 _MVATP = "ModifyVerifiedAccessTrustProvider"
 
+CREATE_VOLUME_PERMISSION_MODIFICATIONS: StaticSchema = (
+    18,
+    n0,
+    _CVPM,
+    0,
+    (_Add_, _Remo),
+    (
+        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
+        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
+    ),
+)
+
 MODIFY_SNAPSHOT_ATTRIBUTE_INPUT: StaticSchema = (
     18,
     n0,
@@ -363,7 +378,7 @@ MODIFY_SNAPSHOT_ATTRIBUTE_INPUT: StaticSchema = (
     (_Attr, _CVP, _GNr, _OTp, _SIn, _UIse, _DR),
     (
         (lambda: schemas.SNAPSHOT_ATTRIBUTE_NAME, 0),
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_MODIFICATIONS, 0),
+        (CREATE_VOLUME_PERMISSION_MODIFICATIONS, 0),
         (lambda: schemas.GROUP_NAME_STRING_LIST, {_sN: _UG}),
         (lambda: schemas.OPERATION_TYPE, 0),
         (lambda: schemas.SNAPSHOT_ID, {_sO: None, _smi: None}),

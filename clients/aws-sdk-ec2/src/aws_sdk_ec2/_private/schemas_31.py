@@ -172,7 +172,7 @@ _sII = "secondaryInterfaceId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _pas = "passed"
 _init = "initializing"
@@ -463,6 +463,7 @@ _ITH = "InstanceTypeHypervisor"
 _NITRO = "NITRO"
 _nit = "nitro"
 _XEN = "XEN"
+_IDC = "InferenceDeviceCount"
 _DITOes = "DescribeInstanceTypesOutput"
 _cDITRoma = "com.amazonaws.ec2#DescribeInstanceTypesResult"
 _ITSns = "InstanceTypeSet"
@@ -704,7 +705,7 @@ DESCRIBE_INSTANCE_SQL_HA_HISTORY_STATES_INPUT: StaticSchema = (
     n0,
     _DISHHSI,
     {_sSI: _cDISHHSR, _sm: None},
-    (_IIn, _ST, _ETnd, _NTex, _MR, _Fil, _DR),
+    (_IIn, _ST, _ETnd, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II}),
         (lambda: schemas.MILLISECOND_DATE_TIME, 0),
@@ -787,7 +788,7 @@ DESCRIBE_INSTANCE_SQL_HA_STATES_INPUT: StaticSchema = (
     n0,
     _DISHSI,
     {_sSI: _cDISHSR, _sm: None},
-    (_IIn, _NTex, _MR, _Fil, _DR),
+    (_IIn, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II}),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -824,7 +825,7 @@ DESCRIBE_INSTANCE_STATUS_INPUT: StaticSchema = (
     n0,
     _DISIe,
     {_sSI: _cDISRom, _sm: None},
-    (_IIn, _MR, _NTex, _IMR, _DR, _Fil, _IAI),
+    (_IIn, _MRa, _NTex, _IMR, _DR, _Fil, _IAI),
     (
         (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II}),
         (lambda: schemas.INTEGER, 0),
@@ -1134,7 +1135,7 @@ DESCRIBE_INSTANCE_TOPOLOGY_INPUT: StaticSchema = (
     n0,
     _DITI,
     {_sSI: _cDITR, _sm: None},
-    (_DR, _NTex, _MR, _IIn, _GNr, _Fil),
+    (_DR, _NTex, _MRa, _IIn, _GNr, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -1218,7 +1219,7 @@ DESCRIBE_INSTANCE_TYPE_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DITOI,
     {_sSI: _cDITOR, _sm: None},
-    (_DR, _LTo, _Fil, _MR, _NTex),
+    (_DR, _LTo, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (LOCATION_TYPE, 0),
@@ -1292,7 +1293,7 @@ DESCRIBE_INSTANCE_TYPES_INPUT: StaticSchema = (
     n0,
     _DITIe,
     {_sSI: _cDITRom, _sm: None},
-    (_DR, _ITnsta, _Fil, _MR, _NTex, _IUIR),
+    (_DR, _ITnsta, _Fil, _MRa, _NTex, _IUIR),
     (
         (lambda: schemas.BOOLEAN, 0),
         (REQUEST_INSTANCE_TYPE_LIST, {_sN: _IT}),
@@ -1580,6 +1581,8 @@ INSTANCE_TYPE_HYPERVISOR: StaticSchema = (
     (_NITRO, _XEN),
     ((-1, {_sV: _nit}), (-1, {_sV: _xen})),
 )
+
+INFERENCE_DEVICE_COUNT: StaticSchema = (7, n0, _IDC, 0)
 
 INSTANCE_ID_UPDATE_STRING_LIST: StaticSchema = (
     16,

@@ -36,6 +36,7 @@ _PLI = "PrefixListId"
 _unm = "unmanaged"
 _Des = "Description"
 _al = "alb"
+_nl = "nlb"
 _rn = "rnat"
 _rd = "rds"
 _lnc = "lambda_network_connector"
@@ -130,7 +131,7 @@ _eSn = "entrySet"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _ETnd = "EndTime"
 _inv = "invalid"
@@ -422,7 +423,7 @@ GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS_INPUT: StaticSchema = (
     n0,
     _GIIRAAI,
     {_sSI: _cGIIRAAR, _sm: None},
-    (_DR, _IIRAI, _MR, _NTex, _Fil),
+    (_DR, _IIRAI, _MRa, _NTex, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (
@@ -486,7 +487,7 @@ GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS_INPUT: StaticSchema = (
     n0,
     _GIIRACI,
     {_sSI: _cGIIRACR, _sm: None},
-    (_DR, _IIRAI, _MR, _NTex, _Fil),
+    (_DR, _IIRAI, _MRa, _NTex, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (
@@ -550,7 +551,7 @@ IPAM_POLICY_RESOURCE_TYPE: StaticSchema = (
     n0,
     _IPRT,
     0,
-    (_al, _eip, _rd, _rn, _lnc, _if),
+    (_al, _eip, _rd, _rn, _lnc, _if, _nl),
     (
         (-1, {_sV: _al}),
         (-1, {_sV: _eip}),
@@ -558,6 +559,7 @@ IPAM_POLICY_RESOURCE_TYPE: StaticSchema = (
         (-1, {_sV: _rn}),
         (-1, {_sV: _lnc_}),
         (-1, {_sV: _if_}),
+        (-1, {_sV: _nl}),
     ),
 )
 
@@ -566,7 +568,7 @@ GET_IPAM_POLICY_ALLOCATION_RULES_INPUT: StaticSchema = (
     n0,
     _GIPARI,
     {_sSI: _cGIPARR, _sm: None},
-    (_DR, _IPIp, _Fil, _Loc, _RT, _MR, _NTex),
+    (_DR, _IPIp, _Fil, _Loc, _RT, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_POLICY_ID, {_sO: None, _smi: None}),
@@ -646,7 +648,7 @@ GET_IPAM_POLICY_ORGANIZATION_TARGETS_INPUT: StaticSchema = (
     n0,
     _GIPOTI,
     {_sSI: _cGIPOTR, _sm: None},
-    (_DR, _MR, _NTex, _IPIp, _Fil),
+    (_DR, _MRa, _NTex, _IPIp, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_MAX_RESULTS, 0),
@@ -703,7 +705,7 @@ GET_IPAM_POOL_ALLOCATIONS_INPUT: StaticSchema = (
     n0,
     _GIPAI,
     {_sSI: _cGIPAR, _sm: None},
-    (_DR, _IPI, _IPAI, _Fil, _MR, _NTex),
+    (_DR, _IPI, _IPAI, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_POOL_ID, {_sO: None, _smi: None}),
@@ -741,7 +743,7 @@ GET_IPAM_POOL_CIDRS_INPUT: StaticSchema = (
     n0,
     _GIPCI,
     {_sSI: _cGIPCR, _sm: None},
-    (_DR, _IPI, _Fil, _MR, _NTex),
+    (_DR, _IPI, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_POOL_ID, {_sO: None, _smi: None}),
@@ -787,7 +789,7 @@ GET_IPAM_PREFIX_LIST_RESOLVER_RULES_INPUT: StaticSchema = (
     n0,
     _GIPLRRI,
     {_sSI: _cGIPLRRR, _sm: None},
-    (_DR, _IPLRI, _Fil, _MR, _NTex),
+    (_DR, _IPLRI, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
@@ -877,7 +879,7 @@ GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES_INPUT: StaticSchema = (
     n0,
     _GIPLRVEI,
     {_sSI: _cGIPLRVER, _sm: None},
-    (_DR, _IPLRI, _IPLRV, _MR, _NTex),
+    (_DR, _IPLRI, _IPLRV, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
@@ -941,7 +943,7 @@ GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS_INPUT: StaticSchema = (
     n0,
     _GIPLRVI,
     {_sSI: _cGIPLRVR, _sm: None},
-    (_DR, _IPLRI, _IPLRVp, _MR, _Fil, _NTex),
+    (_DR, _IPLRI, _IPLRVp, _MRa, _Fil, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
@@ -997,7 +999,7 @@ GET_IPAM_RESOURCE_CIDRS_INPUT: StaticSchema = (
     n0,
     _GIRCI,
     {_sSI: _cGIRCR, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _ISI, _IPI, _RIe, _RT, _RTeso, _ROe),
+    (_DR, _Fil, _MRa, _NTex, _ISI, _IPI, _RIe, _RT, _RTeso, _ROe),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1100,7 +1102,7 @@ GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS_INPUT: StaticSchema = (
     n0,
     _GIROAI,
     {_sSI: _cGIROAR, _sm: None},
-    (_DR, _IIRAI, _Ci, _MR, _NTex),
+    (_DR, _IIRAI, _Ci, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (
@@ -1162,7 +1164,7 @@ GET_IPAM_ROUTE_PROTECTION_FINDINGS_INPUT: StaticSchema = (
     n0,
     _GIRPFI,
     {_sSI: _cGIRPFR, _sm: None},
-    (_DR, _IIp, _Fil, _NTex, _MR),
+    (_DR, _IIp, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
@@ -1323,7 +1325,7 @@ GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS_INPUT: StaticSchema = (
     n0,
     _GIRPRDI,
     {_sSI: _cGIRPRDR, _sm: None},
-    (_DR, _IIRAI, _DIe, _ST, _ETnd, _COh, _MR, _NTex),
+    (_DR, _IIRAI, _DIe, _ST, _ETnd, _COh, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (
@@ -1378,7 +1380,7 @@ GET_IPAM_ROUTING_POLICY_REGISTRATIONS_INPUT: StaticSchema = (
     n0,
     _GIRPRI,
     {_sSI: _cGIRPRR, _sm: None},
-    (_DR, _IIRAI, _Ci, _MR, _NTex),
+    (_DR, _IIRAI, _Ci, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (
@@ -1499,7 +1501,7 @@ GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _GMPLAI,
     {_sSI: _cGMPLAR, _sm: None},
-    (_DR, _PLI, _MR, _NTex),
+    (_DR, _PLI, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
@@ -1515,7 +1517,7 @@ GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_OUTPUT: StaticSchema = (
     {_sSI: _cGMPLARo, _smit: None},
     (_PLAre, _NTex),
     (
-        (lambda: schemas.PREFIX_LIST_ASSOCIATION_SET, {_aQN: _PLAS, _sN: _pLAS}),
+        (lambda: PREFIX_LIST_ASSOCIATION_SET, {_aQN: _PLAS, _sN: _pLAS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1540,4 +1542,13 @@ PREFIX_LIST_ASSOCIATION: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
         (lambda: schemas.STRING, {_aQN: _ROe, _sN: _rOe}),
     ),
+)
+
+PREFIX_LIST_ASSOCIATION_SET: StaticSchema = (
+    16,
+    n0,
+    _PLAS,
+    0,
+    (_me,),
+    ((PREFIX_LIST_ASSOCIATION, {_sN: _i}),),
 )

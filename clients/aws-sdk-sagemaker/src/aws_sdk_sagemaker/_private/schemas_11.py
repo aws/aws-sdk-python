@@ -6,21 +6,32 @@ from . import schemas
 
 
 n0 = "com.amazonaws.sagemaker"
+_I = "Integer"
 _sV = "smithy.api#enumValue"
+_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _me = "member"
 _RA = "RoleArn"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
+_S = "Status"
+_AAc = "ActionArn"
+_SU = "SourceUri"
+_ST = "SourceType"
+_SI = "SourceId"
 _FAILED = "FAILED"
 _F = "Failed"
+_STOPPED = "STOPPED"
+_Stop = "Stopped"
+_AN = "ActionName"
 _So = "Source"
+_AT = "ActionType"
+_CT = "CreationTime"
+_LMT = "LastModifiedTime"
 _ASctiv = "ActivationState"
 _E = "Enabled"
 _D = "Disabled"
-_k = "key"
-_v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
@@ -28,39 +39,47 @@ _CTl = "ClientToken"
 _sT = "smithy.api#idempotencyToken"
 _CA = "ClusterArn"
 _Na = "Name"
-_SUr = "S3Uri"
+_ACTIVE = "ACTIVE"
+_AMDSd = "AdditionalModelDataSources"
 _ASDS = "AdditionalS3DataSource"
-_DIC = "DataInputConfig"
+_CH = "ContainerHostname"
+_MDS = "ModelDataSource"
+_Im = "Image"
+_MDU = "ModelDataUrl"
 _En = "Environment"
-_Fr = "Framework"
-_FV = "FrameworkVersion"
 _De = "Description"
 _Tag = "Tags"
-_Sub = "Subnets"
+_AIBJA = "AIBenchmarkJobArn"
+_AIBJN = "AIBenchmarkJobName"
+_AIWCN = "AIWorkloadConfigName"
 _VCp = "VpcConfig"
-_SGIe = "SecurityGroupIds"
-_SOL = "S3OutputLocation"
 _IDC = "InputDataConfig"
-_IU = "ImageUri"
+_ISN = "InferenceSpecificationName"
+_AIRJA = "AIRecommendationJobArn"
+_AIRJN = "AIRecommendationJobName"
+_AIWCA = "AIWorkloadConfigArn"
+_AIWC = "AIWorkloadConfigs"
 _AAl = "AlgorithmArn"
+_MNe = "MetricName"
+_PLATFORM = "PLATFORM"
+_Pl = "Platform"
+_VPC = "VPC"
+_Vp = "Vpc"
 _TI = "TrainingImage"
 _ANlg = "AlgorithmName"
 _MDet = "MetricDefinitions"
-_CEo = "ContainerEntrypoint"
-_CAo = "ContainerArguments"
+_PENDING = "PENDING"
+_Pe = "Pending"
 _DELETING = "DELETING"
 _Del = "Deleting"
 _ADlg = "AlgorithmDescription"
-_SDDT = "S3DataDistributionType"
-_KKI = "KmsKeyId"
 _ODC = "OutputDataConfig"
 _IGn = "InstanceGroups"
-_SCt = "StoppingCondition"
 _AAp = "AppArn"
 _ANp = "AppName"
 _ATp = "AppType"
 _DI = "DomainId"
-_RS = "ResourceSpec"
+_RSe = "ResourceSpec"
 _SN = "SpaceName"
 _IS = "InService"
 _UPN = "UserProfileName"
@@ -74,60 +93,191 @@ _ANr = "ArtifactName"
 _ATr = "ArtifactType"
 _OCu = "OutputConfig"
 _CNl = "ClusterName"
-_LP = "LocalPath"
 _AGEN = "AutoGenerateEndpointName"
-_XGBOOST = "XGBOOST"
 _AMLCC = "AutoMLComputeConfig"
 _AMLJA = "AutoMLJobArn"
+_AUTO = "AUTO"
 _AMLJCu = "AutoMLJobConfig"
 _SCe = "SecurityConfig"
 _DSC = "DataSplitConfig"
+_Mo = "Mode"
 _AMLJIDC = "AutoMLJobInputDataConfig"
 _AMLJN = "AutoMLJobName"
 _AMLJO = "AutoMLJobObjective"
 _GCDO = "GenerateCandidateDefinitionsOnly"
 _PTro = "ProblemType"
 _AMLPTC = "AutoMLProblemTypeConfig"
+_ARC = "AutoRollbackConfig"
+_Ala = "Alarms"
 _SU_ = "SYSTEM_UPDATING"
 _SUy = "SystemUpdating"
 _ISn = "InferenceSpecification"
-_EFA = "ExcludeFeaturesAttribute"
-_PTAr = "ProbabilityThresholdAttribute"
-_BTI = "BatchTransformInput"
-_SIM = "S3InputMode"
-_FA = "FeaturesAttribute"
-_IAn = "InferenceAttribute"
-_PA = "ProbabilityAttribute"
-_STO = "StartTimeOffset"
-_ETO = "EndTimeOffset"
+_LINEAR = "LINEAR"
+_BL = "BorrowLimit"
+_SCHEDULED = "SCHEDULED"
+_Sch = "Scheduled"
+_Act = "Active"
+_CPRS = "CategoricalParameterRangeSpecification"
 _CFM = "CertifyForMarketplace"
+_IR = "IsRequired"
+_CATEGORICAL = "CATEGORICAL"
 _CREATING = "CREATING"
 _Cr = "Creating"
 _UPDATING = "UPDATING"
 _Up = "Updating"
+_DEGRADED = "DEGRADED"
+_Deg = "Degraded"
 _CONTINUOUS = "CONTINUOUS"
 _Conti = "Continuous"
 _CSCA = "ClusterSchedulerConfigArn"
 _CSCI = "ClusterSchedulerConfigId"
+_CF_ = "CREATE_FAILED"
+_CFr = "CreateFailed"
+_UF = "UPDATE_FAILED"
+_UFp = "UpdateFailed"
 _URF = "UPDATE_ROLLBACK_FAILED"
 _URFp = "UpdateRollbackFailed"
+_DF__ = "DELETE_FAILED"
+_DFel = "DeleteFailed"
 _RB = "RollingBack"
-_CRAo = "CodeRepositoryArn"
-_GC = "GitConfig"
-_CRN = "CodeRepositoryName"
-_CJAo = "CompilationJobArn"
-_TD = "TargetDevice"
-_CJN = "CompilationJobName"
-_COo = "CompilerOptions"
+_CJSom = "CompilationJobSummaries"
+_COCo = "CompleteOnConvergence"
 _CQA = "ComputeQuotaArn"
+_CQRCL = "ComputeQuotaResourceConfigList"
+_PTT = "PreemptTeamTasks"
+_NEVER = "NEVER"
+_Ne = "Never"
+_LOWERPRIORITY = "LOWERPRIORITY"
+_LPo = "LowerPriority"
+_RSS = "ResourceSharingStrategy"
+_LEND = "LEND"
+_Le = "Lend"
+_DONTLEND = "DONTLEND"
+_DLo = "DontLend"
+_LENDANDBORROW = "LENDANDBORROW"
+_LAB = "LendAndBorrow"
+_RSC = "ResourceSharingConfig"
+_Stra = "Strategy"
+_ABL = "AbsoluteBorrowLimits"
 _CQC = "ComputeQuotaConfig"
+_CQR = "ComputeQuotaResources"
 _CQI = "ComputeQuotaId"
+_FSW = "FairShareWeight"
+_CQTTN = "ComputeQuotaTargetTeamName"
 _CQT = "ComputeQuotaTarget"
-_CAont = "ContextArn"
+_TNea = "TeamName"
+_CQS = "ComputeQuotaSummary"
+_CQV = "ComputeQuotaVersion"
+_CQSL = "ComputeQuotaSummaryList"
+_COon = "ConditionOutcome"
+_TRUE = "TRUE"
+_Tru = "True"
+_FALSE = "FALSE"
+_Fal = "False"
+_CSMo = "ConditionStepMetadata"
+_Out = "Outcome"
+_CSIC = "ConfiguredSpareInstanceCount"
+_MPFIS = "MetricPublishFrequencyInSeconds"
+_MEP = "MetricsEndpointPath"
+_MEe = "MetricsEndpoint"
+_MEL = "MetricsEndpointList"
+_CMCo = "ContainerMetricsConfig"
+_MEet = "MetricsEndpoints"
+_RAM = "RepositoryAccessMode"
+_RCPA = "RepositoryCredentialsProviderArn"
+_RAC = "RepositoryAuthConfig"
+_ICma = "ImageConfig"
+_CMo = "ContainerMode"
+_SM_ = "SINGLE_MODEL"
+_SMi = "SingleModel"
+_MM________________________________________________________________________________ = (
+    "MULTI_MODEL"
+)
+_MMu = "MultiModel"
+_MCS = "ModelCacheSetting"
+_MMC = "MultiModelConfig"
+_CDo = "ContainerDefinition"
+_MPN = "ModelPackageName"
+_CDL = "ContainerDefinitionList"
+_CCont = "ContentClassifier"
+_FOPII = "FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION"
+_FOPIIr = "FreeOfPersonallyIdentifiableInformation"
+_FOAC = "FREE_OF_ADULT_CONTENT"
+_FOACr = "FreeOfAdultContent"
+_CConte = "ContentClassifiers"
+_CAonte = "ContextArn"
 _CNon = "ContextName"
+_CNOAo = "ContextNameOrArn"
+_CSo = "ContextSource"
+_CSon = "ContextSummary"
 _CTontex = "ContextType"
+_CSont = "ContextSummaries"
+_HPST = "HyperParameterScalingType"
+_Auto = "Auto"
+_Lin = "Linear"
+_LOGARITHMIC = "LOGARITHMIC"
+_Loga = "Logarithmic"
+_RL_ = "REVERSE_LOGARITHMIC"
+_RLe = "ReverseLogarithmic"
+_CPRo = "ContinuousParameterRange"
+_MVin = "MinValue"
+_MVa = "MaxValue"
+_STc = "ScalingType"
+_CPRon = "ContinuousParameterRanges"
+_CPRSo = "ContinuousParameterRangeSpecification"
+_CDon = "ConvergenceDetected"
+_MPVe = "MetadataPropertyValue"
 _MPe = "MetadataProperties"
+_CIom = "CommitId"
+_Repo = "Repository"
+_GB = "GeneratedBy"
+_PIroj = "ProjectId"
+_CAI = "CreateActionInput"
+_cCAR = "com.amazonaws.sagemaker#CreateActionRequest"
 _Pro = "Properties"
+_CAO = "CreateActionOutput"
+_cCARo = "com.amazonaws.sagemaker#CreateActionResponse"
+_CAr = "CreateAction"
+_CAIBJI = "CreateAIBenchmarkJobInput"
+_cCAIBJR = "com.amazonaws.sagemaker#CreateAIBenchmarkJobRequest"
+_BT = "BenchmarkTarget"
+_AIWCI = "AIWorkloadConfigIdentifier"
+_NCe = "NetworkConfig"
+_CAIBJO = "CreateAIBenchmarkJobOutput"
+_cCAIBJRo = "com.amazonaws.sagemaker#CreateAIBenchmarkJobResponse"
+_CAIBJ = "CreateAIBenchmarkJob"
+_CAIRJI = "CreateAIRecommendationJobInput"
+_cCAIRJR = "com.amazonaws.sagemaker#CreateAIRecommendationJobRequest"
+_MSo = "ModelSource"
+_PTe = "PerformanceTarget"
+_OM = "OptimizeModel"
+_CSom = "ComputeSpec"
+_ASd = "AdapterSource"
+_CAIRJO = "CreateAIRecommendationJobOutput"
+_cCAIRJRo = "com.amazonaws.sagemaker#CreateAIRecommendationJobResponse"
+_CAIRJ = "CreateAIRecommendationJob"
+_CAIWCI = "CreateAIWorkloadConfigInput"
+_cCAIWCR = "com.amazonaws.sagemaker#CreateAIWorkloadConfigRequest"
+_DCat = "DatasetConfig"
+_CAIWCO = "CreateAIWorkloadConfigOutput"
+_cCAIWCRo = "com.amazonaws.sagemaker#CreateAIWorkloadConfigResponse"
+_CAIWC = "CreateAIWorkloadConfig"
+_PNar = "ParameterName"
+_IPRS = "IntegerParameterRangeSpecification"
+_PR = "ParameterRange"
+_PTa = "ParameterType"
+_INTEGER = "INTEGER"
+_Cate = "Categorical"
+_FT_ = "FREE_TEXT"
+_FTr = "FreeText"
+_HPS = "HyperParameterSpecification"
+_Ra = "Range"
+_ITs = "IsTunable"
+_DV = "DefaultValue"
+_HPSy = "HyperParameterSpecifications"
+_TITrai = "TrainingInstanceTypes"
+_HPTJO = "HyperParameterTuningJobObjective"
+_HPTJOy = "HyperParameterTuningJobObjectives"
 _TS = "TrainingSpecification"
 _TID = "TrainingImageDigest"
 _SHP = "SupportedHyperParameters"
@@ -203,76 +353,664 @@ _cCCSCR = "com.amazonaws.sagemaker#CreateClusterSchedulerConfigRequest"
 _CCSCO = "CreateClusterSchedulerConfigOutput"
 _cCCSCRo = "com.amazonaws.sagemaker#CreateClusterSchedulerConfigResponse"
 _CCSC = "CreateClusterSchedulerConfig"
-_CCRI = "CreateCodeRepositoryInput"
-_CCRO = "CreateCodeRepositoryOutput"
-_CCRr = "CreateCodeRepository"
-_TENSORFLOW = "TENSORFLOW"
-_KERAS = "KERAS"
-_MXNET = "MXNET"
-_ONNX = "ONNX"
-_PYTORCH = "PYTORCH"
-_TFLITE = "TFLITE"
-_DARKNET = "DARKNET"
-_SKLEARN = "SKLEARN"
-_ICnp = "InputConfig"
-_TP = "TargetPlatform"
-_Os = "Os"
-_Arc = "Arch"
-_Acce = "Accelerator"
-_NVSGI = "NeoVpcSecurityGroupId"
-_NVSGIe = "NeoVpcSecurityGroupIds"
-_NVSI = "NeoVpcSubnetId"
-_NVS = "NeoVpcSubnets"
-_NVC = "NeoVpcConfig"
-_CCJI = "CreateCompilationJobInput"
-_cCCJR = "com.amazonaws.sagemaker#CreateCompilationJobRequest"
-_MPVA = "ModelPackageVersionArn"
-_CCJO = "CreateCompilationJobOutput"
-_cCCJRo = "com.amazonaws.sagemaker#CreateCompilationJobResponse"
-_CCJ = "CreateCompilationJob"
-_CCQI = "CreateComputeQuotaInput"
-_cCCQR = "com.amazonaws.sagemaker#CreateComputeQuotaRequest"
-_CCQO = "CreateComputeQuotaOutput"
-_cCCQRo = "com.amazonaws.sagemaker#CreateComputeQuotaResponse"
-_CCQ = "CreateComputeQuota"
-_CCIr = "CreateContextInput"
-_cCCRom = "com.amazonaws.sagemaker#CreateContextRequest"
-_CCOr = "CreateContextOutput"
-_cCCRoma = "com.amazonaws.sagemaker#CreateContextResponse"
-_CCre = "CreateContext"
-_MCA = "MonitoringContainerArguments"
-_PEK = "ProcessingEnvironmentKey"
-_PEV = "ProcessingEnvironmentValue"
-_MEM = "MonitoringEnvironmentMap"
-_DQAS = "DataQualityAppSpecification"
-_RPSU = "RecordPreprocessorSourceUri"
-_PAPSU = "PostAnalyticsProcessorSourceUri"
-_MCRo = "MonitoringConstraintsResource"
-_MSR = "MonitoringStatisticsResource"
-_DQBC = "DataQualityBaselineConfig"
-_BJN = "BaseliningJobName"
-_CRon = "ConstraintsResource"
-_SRt = "StatisticsResource"
-_EIn = "EndpointInput"
-_DQJI = "DataQualityJobInput"
-_PSUM = "ProcessingS3UploadMode"
-_EOJ = "END_OF_JOB"
-_EOJn = "EndOfJob"
-_MSUo = "MonitoringS3Uri"
-_MSO = "MonitoringS3Output"
-_SUM = "S3UploadMode"
-_MO = "MonitoringOutput"
-_SOu = "S3Output"
-_MOo = "MonitoringOutputs"
-_MOC = "MonitoringOutputConfig"
-_MJDN = "MonitoringJobDefinitionName"
-_PIC = "ProcessingInstanceCount"
+_MJDA = "MonitoringJobDefinitionArn"
+_EAn = "EndpointArn"
+_DIep = "DeployedImage"
+_SIp = "SpecifiedImage"
+_RIe = "ResolvedImage"
+_RTes = "ResolutionTime"
+_EENOA = "ExperimentEntityNameOrArn"
+_MDR = "ModelDeployResult"
+_ESx = "ExtensionStatus"
 _ESn = "EndpointStatus"
 _OOS = "OUT_OF_SERVICE"
 _OOSu = "OutOfService"
 _RB_ = "ROLLING_BACK"
 _IS__ = "IN_SERVICE"
+_SSc = "ScheduleStatus"
 _EPD = "EndpointPolicyDocument"
+
+AUTO_ROLLBACK_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _ARC,
+    0,
+    (_Ala,),
+    ((lambda: schemas.ALARM_LIST, 0),),
+)
+
+BORROW_LIMIT: StaticSchema = (7, n0, _BL, 0)
+
+COMPILATION_JOB_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _CJSom,
+    0,
+    (_me,),
+    ((lambda: schemas.COMPILATION_JOB_SUMMARY, 0),),
+)
+
+COMPLETE_ON_CONVERGENCE: StaticSchema = (
+    14,
+    n0,
+    _COCo,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _D}), (-1, {_sV: _E})),
+)
+
+COMPUTE_QUOTA_ARN: StaticSchema = (3, n0, _CQA, 0)
+
+COMPUTE_QUOTA_RESOURCE_CONFIG_LIST: StaticSchema = (
+    16,
+    n0,
+    _CQRCL,
+    0,
+    (_me,),
+    ((lambda: schemas.COMPUTE_QUOTA_RESOURCE_CONFIG, 0),),
+)
+
+PREEMPT_TEAM_TASKS: StaticSchema = (
+    14,
+    n0,
+    _PTT,
+    0,
+    (_NEVER, _LOWERPRIORITY),
+    ((-1, {_sV: _Ne}), (-1, {_sV: _LPo})),
+)
+
+RESOURCE_SHARING_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _RSS,
+    0,
+    (_LEND, _DONTLEND, _LENDANDBORROW),
+    ((-1, {_sV: _Le}), (-1, {_sV: _DLo}), (-1, {_sV: _LAB})),
+)
+
+RESOURCE_SHARING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RSC,
+    0,
+    (_Stra, _BL, _ABL),
+    (
+        (RESOURCE_SHARING_STRATEGY, {_sO: None, _s: None}),
+        (BORROW_LIMIT, 0),
+        (lambda: schemas.ABSOLUTE_BORROW_LIMIT_RESOURCE_LIST, 0),
+    ),
+)
+
+COMPUTE_QUOTA_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CQC,
+    0,
+    (_CQR, _RSC, _PTT),
+    (
+        (COMPUTE_QUOTA_RESOURCE_CONFIG_LIST, 0),
+        (RESOURCE_SHARING_CONFIG, 0),
+        (PREEMPT_TEAM_TASKS, 0),
+    ),
+)
+
+FAIR_SHARE_WEIGHT: StaticSchema = (7, n0, _FSW, 0)
+
+COMPUTE_QUOTA_TARGET_TEAM_NAME: StaticSchema = (3, n0, _CQTTN, 0)
+
+COMPUTE_QUOTA_TARGET: StaticSchema = (
+    18,
+    n0,
+    _CQT,
+    0,
+    (_TNea, _FSW),
+    ((COMPUTE_QUOTA_TARGET_TEAM_NAME, {_sO: None, _s: None}), (FAIR_SHARE_WEIGHT, 0)),
+)
+
+COMPUTE_QUOTA_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _CQS,
+    0,
+    (_CQA, _CQI, _Na, _CQV, _S, _CA, _CQC, _CQT, _ASctiv, _CT, _LMT),
+    (
+        (COMPUTE_QUOTA_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.COMPUTE_QUOTA_ID, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_ARN, 0),
+        (COMPUTE_QUOTA_CONFIG, 0),
+        (COMPUTE_QUOTA_TARGET, {_sO: None, _s: None}),
+        (lambda: schemas.ACTIVATION_STATE, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+COMPUTE_QUOTA_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _CQSL,
+    0,
+    (_me,),
+    ((COMPUTE_QUOTA_SUMMARY, 0),),
+)
+
+CONDITION_OUTCOME: StaticSchema = (
+    14,
+    n0,
+    _COon,
+    0,
+    (_TRUE, _FALSE),
+    ((-1, {_sV: _Tru}), (-1, {_sV: _Fal})),
+)
+
+CONDITION_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _CSMo,
+    0,
+    (_Out,),
+    ((CONDITION_OUTCOME, 0),),
+)
+
+CONFIGURED_SPARE_INSTANCE_COUNT: StaticSchema = (7, n0, _CSIC, 0)
+
+METRICS_ENDPOINT_PATH: StaticSchema = (3, n0, _MEP, 0)
+
+METRICS_ENDPOINT: StaticSchema = (
+    18,
+    n0,
+    _MEe,
+    0,
+    (_MEP, _MPFIS),
+    (
+        (METRICS_ENDPOINT_PATH, {_sO: None, _s: None}),
+        (lambda: schemas.METRIC_PUBLISH_FREQUENCY_IN_SECONDS, 0),
+    ),
+)
+
+METRICS_ENDPOINT_LIST: StaticSchema = (
+    16,
+    n0,
+    _MEL,
+    0,
+    (_me,),
+    ((METRICS_ENDPOINT, 0),),
+)
+
+CONTAINER_METRICS_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CMCo,
+    0,
+    (_MEet,),
+    ((METRICS_ENDPOINT_LIST, 0),),
+)
+
+REPOSITORY_ACCESS_MODE: StaticSchema = (
+    14,
+    n0,
+    _RAM,
+    0,
+    (_PLATFORM, _VPC),
+    ((-1, {_sV: _Pl}), (-1, {_sV: _Vp})),
+)
+
+REPOSITORY_CREDENTIALS_PROVIDER_ARN: StaticSchema = (3, n0, _RCPA, 0)
+
+REPOSITORY_AUTH_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RAC,
+    0,
+    (_RCPA,),
+    ((REPOSITORY_CREDENTIALS_PROVIDER_ARN, {_sO: None, _s: None}),),
+)
+
+IMAGE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _ICma,
+    0,
+    (_RAM, _RAC),
+    ((REPOSITORY_ACCESS_MODE, {_sO: None, _s: None}), (REPOSITORY_AUTH_CONFIG, 0)),
+)
+
+CONTAINER_MODE: StaticSchema = (
+    14,
+    n0,
+    _CMo,
+    0,
+    (
+        _SM_,
+        _MM________________________________________________________________________________,
+    ),
+    ((-1, {_sV: _SMi}), (-1, {_sV: _MMu})),
+)
+
+MODEL_CACHE_SETTING: StaticSchema = (
+    14,
+    n0,
+    _MCS,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _E}), (-1, {_sV: _D})),
+)
+
+MULTI_MODEL_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _MMC,
+    0,
+    (_MCS,),
+    ((MODEL_CACHE_SETTING, 0),),
+)
+
+CONTAINER_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _CDo,
+    0,
+    (_CH, _Im, _ICma, _Mo, _MDU, _MDS, _AMDSd, _En, _MPN, _ISN, _MMC, _CMCo),
+    (
+        (lambda: schemas.CONTAINER_HOSTNAME, 0),
+        (lambda: schemas.CONTAINER_IMAGE, 0),
+        (IMAGE_CONFIG, 0),
+        (CONTAINER_MODE, 0),
+        (lambda: schemas.URL, 0),
+        (lambda: schemas.MODEL_DATA_SOURCE, 0),
+        (lambda: schemas.ADDITIONAL_MODEL_DATA_SOURCES, 0),
+        (lambda: schemas.ENVIRONMENT_MAP, 0),
+        (lambda: schemas.VERSIONED_ARN_OR_NAME, 0),
+        (lambda: schemas.INFERENCE_SPECIFICATION_NAME, 0),
+        (MULTI_MODEL_CONFIG, 0),
+        (CONTAINER_METRICS_CONFIG, 0),
+    ),
+)
+
+CONTAINER_DEFINITION_LIST: StaticSchema = (
+    16,
+    n0,
+    _CDL,
+    0,
+    (_me,),
+    ((CONTAINER_DEFINITION, 0),),
+)
+
+CONTENT_CLASSIFIER: StaticSchema = (
+    14,
+    n0,
+    _CCont,
+    0,
+    (_FOPII, _FOAC),
+    ((-1, {_sV: _FOPIIr}), (-1, {_sV: _FOACr})),
+)
+
+CONTENT_CLASSIFIERS: StaticSchema = (
+    16,
+    n0,
+    _CConte,
+    0,
+    (_me,),
+    ((CONTENT_CLASSIFIER, 0),),
+)
+
+CONTEXT_ARN: StaticSchema = (3, n0, _CAonte, 0)
+
+CONTEXT_NAME: StaticSchema = (3, n0, _CNon, 0)
+
+CONTEXT_NAME_OR_ARN: StaticSchema = (3, n0, _CNOAo, 0)
+
+CONTEXT_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _CSo,
+    0,
+    (_SU, _ST, _SI),
+    (
+        (lambda: schemas.SOURCE_URI, {_sO: None, _s: None}),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING256, 0),
+    ),
+)
+
+CONTEXT_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _CSon,
+    0,
+    (_CAonte, _CNon, _So, _CTontex, _CT, _LMT),
+    (
+        (CONTEXT_ARN, 0),
+        (CONTEXT_NAME, 0),
+        (CONTEXT_SOURCE, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+CONTEXT_SUMMARIES: StaticSchema = (16, n0, _CSont, 0, (_me,), ((CONTEXT_SUMMARY, 0),))
+
+HYPER_PARAMETER_SCALING_TYPE: StaticSchema = (
+    14,
+    n0,
+    _HPST,
+    0,
+    (_AUTO, _LINEAR, _LOGARITHMIC, _RL_),
+    ((-1, {_sV: _Auto}), (-1, {_sV: _Lin}), (-1, {_sV: _Loga}), (-1, {_sV: _RLe})),
+)
+
+CONTINUOUS_PARAMETER_RANGE: StaticSchema = (
+    18,
+    n0,
+    _CPRo,
+    0,
+    (_Na, _MVin, _MVa, _STc),
+    (
+        (lambda: schemas.PARAMETER_KEY, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (HYPER_PARAMETER_SCALING_TYPE, 0),
+    ),
+)
+
+CONTINUOUS_PARAMETER_RANGES: StaticSchema = (
+    16,
+    n0,
+    _CPRon,
+    0,
+    (_me,),
+    ((CONTINUOUS_PARAMETER_RANGE, 0),),
+)
+
+CONTINUOUS_PARAMETER_RANGE_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _CPRSo,
+    0,
+    (_MVin, _MVa),
+    (
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+    ),
+)
+
+CONVERGENCE_DETECTED: StaticSchema = (
+    18,
+    n0,
+    _CDon,
+    0,
+    (_COCo,),
+    ((COMPLETE_ON_CONVERGENCE, 0),),
+)
+
+METADATA_PROPERTY_VALUE: StaticSchema = (3, n0, _MPVe, 0)
+
+METADATA_PROPERTIES: StaticSchema = (
+    18,
+    n0,
+    _MPe,
+    0,
+    (_CIom, _Repo, _GB, _PIroj),
+    (
+        (METADATA_PROPERTY_VALUE, 0),
+        (METADATA_PROPERTY_VALUE, 0),
+        (METADATA_PROPERTY_VALUE, 0),
+        (METADATA_PROPERTY_VALUE, 0),
+    ),
+)
+
+CREATE_ACTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CAI,
+    {_sSI: _cCAR, _sm: None},
+    (_AN, _So, _AT, _De, _S, _Pro, _MPe, _Tag),
+    (
+        (lambda: schemas.EXPERIMENT_ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.ACTION_SOURCE, {_sO: None, _s: None}),
+        (lambda: schemas.STRING256, {_sO: None, _s: None}),
+        (lambda: schemas.EXPERIMENT_DESCRIPTION, 0),
+        (lambda: schemas.ACTION_STATUS, 0),
+        (lambda: schemas.LINEAGE_ENTITY_PARAMETERS, 0),
+        (METADATA_PROPERTIES, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_ACTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CAO,
+    {_sSI: _cCARo, _smi: None},
+    (_AAc,),
+    ((lambda: schemas.ACTION_ARN, 0),),
+)
+
+CREATE_ACTION: StaticOperationSchema = (
+    23,
+    n0,
+    _CAr,
+    0,
+    CREATE_ACTION_INPUT,
+    CREATE_ACTION_OUTPUT,
+    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED,),
+)
+
+CREATE_AI_BENCHMARK_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIBJI,
+    {_sSI: _cCAIBJR, _sm: None},
+    (_AIBJN, _BT, _OCu, _AIWCI, _RA, _NCe, _Tag),
+    (
+        (lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.AI_BENCHMARK_TARGET, {_sO: None, _s: None}),
+        (lambda: schemas.AI_BENCHMARK_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.AI_RESOURCE_IDENTIFIER, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.AI_BENCHMARK_NETWORK_CONFIG, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_AI_BENCHMARK_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIBJO,
+    {_sSI: _cCAIBJRo, _smi: None},
+    (_AIBJA,),
+    ((lambda: schemas.AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_AI_BENCHMARK_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CAIBJ,
+    0,
+    CREATE_AI_BENCHMARK_JOB_INPUT,
+    CREATE_AI_BENCHMARK_JOB_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_IN_USE,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+        lambda: schemas.RESOURCE_NOT_FOUND,
+    ),
+)
+
+CREATE_AI_RECOMMENDATION_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIRJI,
+    {_sSI: _cCAIRJR, _sm: None},
+    (_AIRJN, _MSo, _OCu, _AIWCI, _PTe, _RA, _ISn, _OM, _CSom, _ASd, _Tag),
+    (
+        (lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.AI_MODEL_SOURCE, {_sO: None, _s: None}),
+        (lambda: schemas.AI_RECOMMENDATION_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.AI_RESOURCE_IDENTIFIER, {_sO: None, _s: None}),
+        (lambda: schemas.AI_RECOMMENDATION_PERFORMANCE_TARGET, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.AI_RECOMMENDATION_INFERENCE_SPECIFICATION, 0),
+        (lambda: schemas.AI_RECOMMENDATION_ALLOW_OPTIMIZATION, 0),
+        (lambda: schemas.AI_RECOMMENDATION_COMPUTE_SPEC, 0),
+        (lambda: schemas.AI_ADAPTER_SOURCE, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_AI_RECOMMENDATION_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIRJO,
+    {_sSI: _cCAIRJRo, _smi: None},
+    (_AIRJA,),
+    ((lambda: schemas.AI_RECOMMENDATION_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_AI_RECOMMENDATION_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CAIRJ,
+    0,
+    CREATE_AI_RECOMMENDATION_JOB_INPUT,
+    CREATE_AI_RECOMMENDATION_JOB_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_IN_USE,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+        lambda: schemas.RESOURCE_NOT_FOUND,
+    ),
+)
+
+CREATE_AI_WORKLOAD_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIWCI,
+    {_sSI: _cCAIWCR, _sm: None},
+    (_AIWCN, _DCat, _AIWC, _Tag),
+    (
+        (lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.AI_DATASET_CONFIG, 0),
+        (lambda: schemas.AI_WORKLOAD_CONFIGS, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_AI_WORKLOAD_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CAIWCO,
+    {_sSI: _cCAIWCRo, _smi: None},
+    (_AIWCA,),
+    ((lambda: schemas.AI_WORKLOAD_CONFIG_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_AI_WORKLOAD_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _CAIWC,
+    0,
+    CREATE_AI_WORKLOAD_CONFIG_INPUT,
+    CREATE_AI_WORKLOAD_CONFIG_OUTPUT,
+    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
+)
+
+PARAMETER_NAME: StaticSchema = (3, n0, _PNar, 0)
+
+INTEGER_PARAMETER_RANGE_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _IPRS,
+    0,
+    (_MVin, _MVa),
+    (
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+    ),
+)
+
+PARAMETER_RANGE: StaticSchema = (
+    18,
+    n0,
+    _PR,
+    0,
+    (_IPRS, _CPRSo, _CPRS),
+    (
+        (INTEGER_PARAMETER_RANGE_SPECIFICATION, 0),
+        (CONTINUOUS_PARAMETER_RANGE_SPECIFICATION, 0),
+        (lambda: schemas.CATEGORICAL_PARAMETER_RANGE_SPECIFICATION, 0),
+    ),
+)
+
+PARAMETER_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PTa,
+    0,
+    (_INTEGER, _CONTINUOUS, _CATEGORICAL, _FT_),
+    ((-1, {_sV: _I}), (-1, {_sV: _Conti}), (-1, {_sV: _Cate}), (-1, {_sV: _FTr})),
+)
+
+HYPER_PARAMETER_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _HPS,
+    0,
+    (_Na, _De, _T, _Ra, _ITs, _IR, _DV),
+    (
+        (PARAMETER_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_DESCRIPTION, 0),
+        (PARAMETER_TYPE, {_sO: None, _s: None}),
+        (PARAMETER_RANGE, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.HYPER_PARAMETER_VALUE, 0),
+    ),
+)
+
+HYPER_PARAMETER_SPECIFICATIONS: StaticSchema = (
+    16,
+    n0,
+    _HPSy,
+    0,
+    (_me,),
+    ((HYPER_PARAMETER_SPECIFICATION, 0),),
+)
+
+TRAINING_INSTANCE_TYPES: StaticSchema = (
+    16,
+    n0,
+    _TITrai,
+    0,
+    (_me,),
+    ((lambda: schemas.TRAINING_INSTANCE_TYPE, 0),),
+)
+
+HYPER_PARAMETER_TUNING_JOB_OBJECTIVE: StaticSchema = (
+    18,
+    n0,
+    _HPTJO,
+    0,
+    (_T, _MNe),
+    (
+        (
+            lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVE_TYPE,
+            {_sO: None, _s: None},
+        ),
+        (lambda: schemas.METRIC_NAME, {_sO: None, _s: None}),
+    ),
+)
+
+HYPER_PARAMETER_TUNING_JOB_OBJECTIVES: StaticSchema = (
+    16,
+    n0,
+    _HPTJOy,
+    0,
+    (_me,),
+    ((HYPER_PARAMETER_TUNING_JOB_OBJECTIVE, 0),),
+)
 
 TRAINING_SPECIFICATION: StaticSchema = (
     18,
@@ -283,12 +1021,12 @@ TRAINING_SPECIFICATION: StaticSchema = (
     (
         (lambda: schemas.CONTAINER_IMAGE, {_sO: None, _s: None}),
         (lambda: schemas.IMAGE_DIGEST, 0),
-        (lambda: schemas.HYPER_PARAMETER_SPECIFICATIONS, 0),
-        (lambda: schemas.TRAINING_INSTANCE_TYPES, {_sO: None, _s: None}),
+        (HYPER_PARAMETER_SPECIFICATIONS, 0),
+        (TRAINING_INSTANCE_TYPES, {_sO: None, _s: None}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.METRIC_DEFINITION_LIST, 0),
         (lambda: schemas.CHANNEL_SPECIFICATIONS, {_sO: None, _s: None}),
-        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVES, 0),
+        (HYPER_PARAMETER_TUNING_JOB_OBJECTIVES, 0),
         (lambda: schemas.ADDITIONAL_S3_DATA_SOURCE, 0),
     ),
 )
@@ -334,7 +1072,7 @@ CREATE_APP_INPUT: StaticSchema = (
     n0,
     _CAIre,
     {_sSI: _cCARom, _sm: None},
-    (_DI, _UPN, _SN, _ATp, _ANp, _Tag, _RS, _RMec),
+    (_DI, _UPN, _SN, _ATp, _ANp, _Tag, _RSe, _RMec),
     (
         (lambda: schemas.DOMAIN_ID, {_sO: None, _s: None}),
         (lambda: schemas.USER_PROFILE_NAME, 0),
@@ -411,7 +1149,7 @@ CREATE_ARTIFACT_INPUT: StaticSchema = (
         (lambda: schemas.ARTIFACT_SOURCE, {_sO: None, _s: None}),
         (lambda: schemas.STRING256, {_sO: None, _s: None}),
         (lambda: schemas.ARTIFACT_PROPERTIES, 0),
-        (lambda: schemas.METADATA_PROPERTIES, 0),
+        (METADATA_PROPERTIES, 0),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
@@ -691,395 +1429,44 @@ CREATE_CLUSTER_SCHEDULER_CONFIG: StaticOperationSchema = (
     (lambda: schemas.CONFLICT_EXCEPTION, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
 )
 
-CREATE_CODE_REPOSITORY_INPUT: StaticSchema = (
+MONITORING_JOB_DEFINITION_ARN: StaticSchema = (3, n0, _MJDA, 0)
+
+ENDPOINT_ARN: StaticSchema = (3, n0, _EAn, 0)
+
+DEPLOYED_IMAGE: StaticSchema = (
     18,
     n0,
-    _CCRI,
-    {_sm: None},
-    (_CRN, _GC, _Tag),
+    _DIep,
+    0,
+    (_SIp, _RIe, _RTes),
     (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.GIT_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.CONTAINER_IMAGE, 0),
+        (lambda: schemas.CONTAINER_IMAGE, 0),
+        (lambda: schemas.TIMESTAMP, 0),
     ),
 )
 
-CREATE_CODE_REPOSITORY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCRO,
-    {_smi: None},
-    (_CRAo,),
-    ((lambda: schemas.CODE_REPOSITORY_ARN, {_sO: None, _s: None}),),
-)
+EXPERIMENT_ENTITY_NAME_OR_ARN: StaticSchema = (3, n0, _EENOA, 0)
 
-CREATE_CODE_REPOSITORY: StaticOperationSchema = (
-    23,
-    n0,
-    _CCRr,
-    0,
-    CREATE_CODE_REPOSITORY_INPUT,
-    CREATE_CODE_REPOSITORY_OUTPUT,
-    (),
-)
+MODEL_DEPLOY_RESULT: StaticSchema = (18, n0, _MDR, 0, (_ENn,), ((ENDPOINT_NAME, 0),))
 
-FRAMEWORK: StaticSchema = (
+EXTENSION_STATUS: StaticSchema = (
     14,
     n0,
-    _Fr,
+    _ESx,
     0,
+    (_CREATING, _ACTIVE, _CF_, _UPDATING, _DELETING, _DF__, _DEGRADED, _UF),
     (
-        _TENSORFLOW,
-        _KERAS,
-        _MXNET,
-        _ONNX,
-        _PYTORCH,
-        _XGBOOST,
-        _TFLITE,
-        _DARKNET,
-        _SKLEARN,
-    ),
-    (
-        (-1, {_sV: _TENSORFLOW}),
-        (-1, {_sV: _KERAS}),
-        (-1, {_sV: _MXNET}),
-        (-1, {_sV: _ONNX}),
-        (-1, {_sV: _PYTORCH}),
-        (-1, {_sV: _XGBOOST}),
-        (-1, {_sV: _TFLITE}),
-        (-1, {_sV: _DARKNET}),
-        (-1, {_sV: _SKLEARN}),
+        (-1, {_sV: _Cr}),
+        (-1, {_sV: _Act}),
+        (-1, {_sV: _CFr}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _DFel}),
+        (-1, {_sV: _Deg}),
+        (-1, {_sV: _UFp}),
     ),
 )
-
-FRAMEWORK_VERSION: StaticSchema = (3, n0, _FV, 0)
-
-INPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _ICnp,
-    0,
-    (_SUr, _DIC, _Fr, _FV),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.DATA_INPUT_CONFIG, 0),
-        (FRAMEWORK, {_sO: None, _s: None}),
-        (FRAMEWORK_VERSION, 0),
-    ),
-)
-
-TARGET_PLATFORM: StaticSchema = (
-    18,
-    n0,
-    _TP,
-    0,
-    (_Os, _Arc, _Acce),
-    (
-        (lambda: schemas.TARGET_PLATFORM_OS, {_sO: None, _s: None}),
-        (lambda: schemas.TARGET_PLATFORM_ARCH, {_sO: None, _s: None}),
-        (lambda: schemas.TARGET_PLATFORM_ACCELERATOR, 0),
-    ),
-)
-
-OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _OCu,
-    0,
-    (_SOL, _TD, _TP, _COo, _KKI),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.TARGET_DEVICE, 0),
-        (TARGET_PLATFORM, 0),
-        (lambda: schemas.COMPILER_OPTIONS, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-    ),
-)
-
-NEO_VPC_SECURITY_GROUP_ID: StaticSchema = (3, n0, _NVSGI, 0)
-
-NEO_VPC_SECURITY_GROUP_IDS: StaticSchema = (
-    16,
-    n0,
-    _NVSGIe,
-    0,
-    (_me,),
-    ((NEO_VPC_SECURITY_GROUP_ID, 0),),
-)
-
-NEO_VPC_SUBNET_ID: StaticSchema = (3, n0, _NVSI, 0)
-
-NEO_VPC_SUBNETS: StaticSchema = (16, n0, _NVS, 0, (_me,), ((NEO_VPC_SUBNET_ID, 0),))
-
-NEO_VPC_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _NVC,
-    0,
-    (_SGIe, _Sub),
-    (
-        (NEO_VPC_SECURITY_GROUP_IDS, {_sO: None, _s: None}),
-        (NEO_VPC_SUBNETS, {_sO: None, _s: None}),
-    ),
-)
-
-CREATE_COMPILATION_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCJI,
-    {_sSI: _cCCJR, _sm: None},
-    (_CJN, _RA, _MPVA, _ICnp, _OCu, _VCp, _SCt, _Tag),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
-        (INPUT_CONFIG, 0),
-        (OUTPUT_CONFIG, {_sO: None, _s: None}),
-        (NEO_VPC_CONFIG, 0),
-        (lambda: schemas.STOPPING_CONDITION, {_sO: None, _s: None}),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_COMPILATION_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCJO,
-    {_sSI: _cCCJRo, _smi: None},
-    (_CJAo,),
-    ((lambda: schemas.COMPILATION_JOB_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_COMPILATION_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _CCJ,
-    0,
-    CREATE_COMPILATION_JOB_INPUT,
-    CREATE_COMPILATION_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
-)
-
-CREATE_COMPUTE_QUOTA_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCQI,
-    {_sSI: _cCCQR, _sm: None},
-    (_Na, _De, _CA, _CQC, _CQT, _ASctiv, _Tag),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_DESCRIPTION, 0),
-        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.COMPUTE_QUOTA_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.COMPUTE_QUOTA_TARGET, {_sO: None, _s: None}),
-        (lambda: schemas.ACTIVATION_STATE, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_COMPUTE_QUOTA_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCQO,
-    {_sSI: _cCCQRo, _smi: None},
-    (_CQA, _CQI),
-    (
-        (lambda: schemas.COMPUTE_QUOTA_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.COMPUTE_QUOTA_ID, {_sO: None, _s: None}),
-    ),
-)
-
-CREATE_COMPUTE_QUOTA: StaticOperationSchema = (
-    23,
-    n0,
-    _CCQ,
-    0,
-    CREATE_COMPUTE_QUOTA_INPUT,
-    CREATE_COMPUTE_QUOTA_OUTPUT,
-    (lambda: schemas.CONFLICT_EXCEPTION, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
-)
-
-CREATE_CONTEXT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCIr,
-    {_sSI: _cCCRom, _sm: None},
-    (_CNon, _So, _CTontex, _De, _Pro, _Tag),
-    (
-        (lambda: schemas.CONTEXT_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.CONTEXT_SOURCE, {_sO: None, _s: None}),
-        (lambda: schemas.STRING256, {_sO: None, _s: None}),
-        (lambda: schemas.EXPERIMENT_DESCRIPTION, 0),
-        (lambda: schemas.LINEAGE_ENTITY_PARAMETERS, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_CONTEXT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCOr,
-    {_sSI: _cCCRoma, _smi: None},
-    (_CAont,),
-    ((lambda: schemas.CONTEXT_ARN, 0),),
-)
-
-CREATE_CONTEXT: StaticOperationSchema = (
-    23,
-    n0,
-    _CCre,
-    0,
-    CREATE_CONTEXT_INPUT,
-    CREATE_CONTEXT_OUTPUT,
-    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED,),
-)
-
-MONITORING_CONTAINER_ARGUMENTS: StaticSchema = (
-    16,
-    n0,
-    _MCA,
-    0,
-    (_me,),
-    ((lambda: schemas.CONTAINER_ARGUMENT, 0),),
-)
-
-PROCESSING_ENVIRONMENT_KEY: StaticSchema = (3, n0, _PEK, 0)
-
-PROCESSING_ENVIRONMENT_VALUE: StaticSchema = (3, n0, _PEV, 0)
-
-MONITORING_ENVIRONMENT_MAP: StaticSchema = (
-    17,
-    n0,
-    _MEM,
-    0,
-    (_k, _v),
-    ((PROCESSING_ENVIRONMENT_KEY, 0), (PROCESSING_ENVIRONMENT_VALUE, 0)),
-)
-
-DATA_QUALITY_APP_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _DQAS,
-    0,
-    (_IU, _CEo, _CAo, _RPSU, _PAPSU, _En),
-    (
-        (lambda: schemas.IMAGE_URI, {_sO: None, _s: None}),
-        (lambda: schemas.CONTAINER_ENTRYPOINT, 0),
-        (MONITORING_CONTAINER_ARGUMENTS, 0),
-        (lambda: schemas.S3_URI, 0),
-        (lambda: schemas.S3_URI, 0),
-        (MONITORING_ENVIRONMENT_MAP, 0),
-    ),
-)
-
-MONITORING_CONSTRAINTS_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _MCRo,
-    0,
-    (_SUr,),
-    ((lambda: schemas.S3_URI, 0),),
-)
-
-MONITORING_STATISTICS_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _MSR,
-    0,
-    (_SUr,),
-    ((lambda: schemas.S3_URI, 0),),
-)
-
-DATA_QUALITY_BASELINE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _DQBC,
-    0,
-    (_BJN, _CRon, _SRt),
-    (
-        (lambda: schemas.PROCESSING_JOB_NAME, 0),
-        (MONITORING_CONSTRAINTS_RESOURCE, 0),
-        (MONITORING_STATISTICS_RESOURCE, 0),
-    ),
-)
-
-ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _EIn,
-    0,
-    (_ENn, _LP, _SIM, _SDDT, _FA, _IAn, _PA, _PTAr, _STO, _ETO, _EFA),
-    (
-        (ENDPOINT_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_LOCAL_PATH, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_S3_INPUT_MODE, 0),
-        (lambda: schemas.PROCESSING_S3_DATA_DISTRIBUTION_TYPE, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.PROBABILITY_THRESHOLD_ATTRIBUTE, 0),
-        (lambda: schemas.MONITORING_TIME_OFFSET_STRING, 0),
-        (lambda: schemas.MONITORING_TIME_OFFSET_STRING, 0),
-        (lambda: schemas.EXCLUDE_FEATURES_ATTRIBUTE, 0),
-    ),
-)
-
-DATA_QUALITY_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DQJI,
-    0,
-    (_EIn, _BTI),
-    ((ENDPOINT_INPUT, 0), (lambda: schemas.BATCH_TRANSFORM_INPUT, 0)),
-)
-
-PROCESSING_S3_UPLOAD_MODE: StaticSchema = (
-    14,
-    n0,
-    _PSUM,
-    0,
-    (_CONTINUOUS, _EOJ),
-    ((-1, {_sV: _Conti}), (-1, {_sV: _EOJn})),
-)
-
-MONITORING_S3_URI: StaticSchema = (3, n0, _MSUo, 0)
-
-MONITORING_S3_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _MSO,
-    0,
-    (_SUr, _LP, _SUM),
-    (
-        (MONITORING_S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_LOCAL_PATH, {_sO: None, _s: None}),
-        (PROCESSING_S3_UPLOAD_MODE, 0),
-    ),
-)
-
-MONITORING_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _MO,
-    0,
-    (_SOu,),
-    ((MONITORING_S3_OUTPUT, {_sO: None, _s: None}),),
-)
-
-MONITORING_OUTPUTS: StaticSchema = (16, n0, _MOo, 0, (_me,), ((MONITORING_OUTPUT, 0),))
-
-MONITORING_OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _MOC,
-    0,
-    (_MOo, _KKI),
-    ((MONITORING_OUTPUTS, {_sO: None, _s: None}), (lambda: schemas.KMS_KEY_ID, 0)),
-)
-
-MONITORING_JOB_DEFINITION_NAME: StaticSchema = (3, n0, _MJDN, 0)
-
-PROCESSING_INSTANCE_COUNT: StaticSchema = (7, n0, _PIC, 0)
 
 ENDPOINT_STATUS: StaticSchema = (
     14,
@@ -1098,6 +1485,15 @@ ENDPOINT_STATUS: StaticSchema = (
         (-1, {_sV: _F}),
         (-1, {_sV: _URFp}),
     ),
+)
+
+SCHEDULE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSc,
+    0,
+    (_PENDING, _FAILED, _SCHEDULED, _STOPPED),
+    ((-1, {_sV: _Pe}), (-1, {_sV: _F}), (-1, {_sV: _Sch}), (-1, {_sV: _Stop})),
 )
 
 ENDPOINT_POLICY_DOCUMENT: StaticSchema = (3, n0, _EPD, 0)

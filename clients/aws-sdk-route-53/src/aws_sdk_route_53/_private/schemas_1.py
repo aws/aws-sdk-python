@@ -61,6 +61,7 @@ _CRC = "CidrRoutingConfig"
 _GL = "GeoLocation"
 _GPL = "GeoProximityLocation"
 _HCI = "HealthCheckId"
+_RR = "ResourceRecord"
 _RRe = "ResourceRecords"
 _RRSI = "ResourceRecordSetIdentifier"
 _TPII = "TrafficPolicyInstanceId"
@@ -255,14 +256,21 @@ _FE = "FeatureEnablement"
 _CHF = "ChangeHistoryFeature"
 _RSA = "RetentionStartsAt"
 _FR = "FailureReason"
-_HZFR = "HostedZoneFailureReasons"
-_AR = "AcceleratedRecovery"
 _HZ = "HostedZone"
 _CHZO = "CreateHostedZoneOutput"
 _cCHZRo = "com.amazonaws.route53#CreateHostedZoneResponse"
 _CHZ = "CreateHostedZone"
 _IV = "IncompatibleVersion"
 _PM = "PageMarker"
+
+RESOURCE_RECORDS: StaticSchema = (
+    16,
+    n0,
+    _RRe,
+    0,
+    (_me,),
+    ((lambda: schemas.RESOURCE_RECORD, {_sN: _RR}),),
+)
 
 RESOURCE_RECORD_SET_IDENTIFIER: StaticSchema = (3, n0, _RRSI, 0)
 
@@ -348,7 +356,7 @@ RESOURCE_RECORD_SET: StaticSchema = (
         (lambda: schemas.RESOURCE_RECORD_SET_FAILOVER, 0),
         (lambda: schemas.RESOURCE_RECORD_SET_MULTI_VALUE_ANSWER, 0),
         (TTL, 0),
-        (lambda: schemas.RESOURCE_RECORDS, 0),
+        (RESOURCE_RECORDS, 0),
         (lambda: schemas.ALIAS_TARGET, 0),
         (lambda: schemas.HEALTH_CHECK_ID, 0),
         (lambda: schemas.TRAFFIC_POLICY_INSTANCE_ID, 0),
@@ -1159,15 +1167,6 @@ CHANGE_HISTORY_FEATURE: StaticSchema = (
 )
 
 FAILURE_REASON: StaticSchema = (3, n0, _FR, 0)
-
-HOSTED_ZONE_FAILURE_REASONS: StaticSchema = (
-    18,
-    n0,
-    _HZFR,
-    0,
-    (_AR,),
-    ((FAILURE_REASON, 0),),
-)
 
 INCOMPATIBLE_VERSION: StaticSchema = (
     18,
