@@ -7342,7 +7342,7 @@
                             "cluster": {
                                 "name": "devel",
                                 "arn": "arn:aws:eks:us-west-2:012345678910:cluster/devel",
-                                "createdAt": 1527807879.988,
+                                "createdAt": 1.527807879988E9,
                                 "version": "1.10",
                                 "endpoint": "https://A0DCCD80A04F01705DD065655C30CC3D.yl4.us-west-2.eks.amazonaws.com",
                                 "roleArn": "arn:aws:iam::012345678910:role/eks-service-role-AWSServiceRoleForAmazonEKS-J7ONKE3BQ4PI",
