@@ -1,3 +1,8 @@
+---
+name: codegen-sync
+description: Prepare a codegen sync PR that moves the smithy-python pointer, regenerates the clients, and writes changelog fragments.
+---
+
 # Instructions for performing a code generation sync
 
 A code generation sync is a standardized type of PR that updates the version of Smithy Python
