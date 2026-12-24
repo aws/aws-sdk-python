@@ -63,6 +63,8 @@ test-unit: ## Runs each package's unit tests and the release tooling's tests, so
 TEST_JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 # playback answers from committed recordings. Tests without recordings still call AWS.
 INTEGRATION_MODE ?= playback
+# Live calls can hit a connection fault or a throttle that outlasts the client's default 3 attempts.
+LIVE_MAX_ATTEMPTS ?= 10
 # Live suites slow enough to split across pytest-xdist workers within the client,
 # which declares pytest-xdist in its test group.
 INTEGRATION_WORKERS_clients/aws-sdk-s3 ?= 8
@@ -122,10 +124,10 @@ functional/%: FORCE
 	$(call run_project,$(UV_RUN) $* --group test pytest $*/tests --ignore=$*/tests/unit --ignore=$*/tests/integration --ignore=$*/tests/smoke,[ $$status -eq 5 ] && status=0;)
 
 smoke/%: FORCE
-	$(call run_project,$(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5)
+	$(call run_project,AWS_MAX_ATTEMPTS=$(LIVE_MAX_ATTEMPTS) $(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5)
 
 integration/%: FORCE
-	$(call run_project,SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5 $(if $(INTEGRATION_WORKERS_$*),-n $(INTEGRATION_WORKERS_$*)),if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; fi;)
+	$(call run_project,AWS_MAX_ATTEMPTS=$(LIVE_MAX_ATTEMPTS) SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5 $(if $(INTEGRATION_WORKERS_$*),-n $(INTEGRATION_WORKERS_$*)),if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; fi;)
 
 test-integration-record: ## Runs the integration tests against live services with your AWS credentials and rewrites their recordings, formatted for commit, after writing or changing a test.
 	@$(MAKE) --no-print-directory test-integration INTEGRATION_MODE=record
