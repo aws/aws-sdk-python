@@ -1,10 +1,10 @@
 # Instructions for performing a code generation sync
 
-A code generation sync is a standardized type of PR that updates the version of Smithy-Python
+A code generation sync is a standardized type of PR that updates the version of Smithy Python
 in use here, regenerates all the clients, and updates any other packages published from here
 to rely on the same set of upstream (smithy-python) dependencies.
 
-## Prerequisite
+## Prerequisites
 
 - Adjacent checkout of smithy-python.
     - `./smithy-python` # codegen upstream
@@ -25,7 +25,7 @@ runtime packages changed since the last release have been published to PyPI, whi
 it a good candidate. It may be followed by administrative commits like "merge main into develop" and 
 "merge develop into main", in which case the latest of that group of commits can be taken.
 
- If the latest commit is not a release and changes runtime code under
+If the latest commit is not a release and changes runtime code under
 `packages/`, the generated clients may require runtime versions that are not published,
 so it is likely not an appropriate target. If the target commit of smithy-python reports
 pending publishes via `make what-will-release` (run in smithy-python root), then it is likely
@@ -65,8 +65,7 @@ This clears each generated client except the paths kept by `codegen/gen_client.p
 (`.changes`, `CHANGELOG.md`, `examples`, `tests/functional`, `tests/integration`),
 regenerates it from `codegen/aws-models/`, and applies `scripts/client-overlays`. The
 generated `pyproject.toml` files carry the `smithy-*` version pins of the target
-commit. The result is uncommitted
-changes under `clients/`.
+commit. The result is uncommitted changes under `clients/`.
 
 Use `make gen <name>` to regenerate one client from the adjacent checkout as it is, for
 example `make gen dynamodb`. It does not use the pinned commit, so the output can differ
@@ -126,6 +125,7 @@ client, so skip the clients it does not apply to:
 ```
 for client in clients/*/; do
   name=$(basename "$client")
+  [ "$name" = aws-sdk-python ] && continue
   mkdir -p "$client/.changes/next-release"
   for f in <scratch>/*.json; do
     cp "$f" "$client/.changes/next-release/$name-$(basename "$f")"
@@ -188,6 +188,7 @@ place.
 make static-analysis
 make test-unit
 make test-functional
+make docs
 ```
 
 `make static-analysis` includes `wwr`, which prints what a release would publish. If the
