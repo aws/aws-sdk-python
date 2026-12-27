@@ -199,6 +199,11 @@ def _parse_expiration(expiration: object) -> datetime | None:
 
 
 def _validate_allowed_url(uri: URI) -> None:
+    if uri.scheme not in ("http", "https"):
+        raise SmithyIdentityError(
+            f"Unsupported scheme '{uri.scheme}'. "
+            "Container metadata endpoints must use HTTP or HTTPS."
+        )
     if uri.scheme == "https" or _is_loopback(uri.host):
         return
     if _normalize_host(uri.host) not in _CONTAINER_METADATA_ALLOWED_HOSTS:

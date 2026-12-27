@@ -78,6 +78,25 @@ def test_client_invalid_host() -> None:
         client.get_credentials(URI(scheme="http", host="169.254.169.254"), Fields())
 
 
+@pytest.mark.parametrize(
+    ("scheme", "host"),
+    [
+        ("file", "localhost"),
+        ("ftp", "127.0.0.1"),
+        ("ftp", "169.254.170.2"),
+    ],
+)
+def test_client_invalid_scheme(scheme: str, host: str) -> None:
+    response_body = json.dumps(DEFAULT_RESPONSE_DATA)
+    http_client = mock_http_client_response(200, response_body.encode())
+    client = HttpCredentialsClient(http_client, retries=1)
+
+    with pytest.raises(SmithyIdentityError, match="Unsupported scheme"):
+        client.get_credentials(URI(scheme=scheme, host=host), Fields())
+
+    http_client.send.assert_not_called()
+
+
 def test_client_non_200_response() -> None:
     http_client = mock_http_client_response(404, b"not found")
     client = HttpCredentialsClient(http_client, retries=1)
