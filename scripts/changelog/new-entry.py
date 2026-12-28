@@ -7,6 +7,7 @@ Create new changelog entries for a specific package.
 
 import argparse
 import json
+import re
 import uuid
 from pathlib import Path
 
@@ -30,11 +31,11 @@ def create_change_entry(
     change_type: str,
     description: str,
     package_name: str,
+    entry_id: str | None = None,
 ) -> str:
     next_release_dir = setup_changes_directories(package_name)
 
-    # Generate unique filename
-    unique_id = uuid.uuid4().hex
+    unique_id = entry_id or uuid.uuid4().hex
     filename = f"{package_name}-{change_type}-{unique_id}.json"
 
     entry_data = {
@@ -74,6 +75,14 @@ def create_summary_entry(
     return str(summary_file)
 
 
+def _entry_id(value: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", value):
+        raise argparse.ArgumentTypeError(
+            "must contain only letters, digits, '.', '_' and '-'"
+        )
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description="Create a new changelog entry")
     parser.add_argument(
@@ -97,6 +106,11 @@ def main():
         "-d", "--description", required=True, help="Description of the change"
     )
     parser.add_argument(
+        "--id",
+        type=_entry_id,
+        help="File name suffix in place of a random UUID, so a rerun overwrites the entry",
+    )
+    parser.add_argument(
         "-p",
         "--package",
         required=True,
@@ -114,6 +128,7 @@ def main():
             change_type=args.type,
             description=args.description,
             package_name=args.package,
+            entry_id=args.id,
         )
 
 

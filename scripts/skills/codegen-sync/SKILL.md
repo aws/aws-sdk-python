@@ -114,15 +114,18 @@ the description with a link to the smithy-python range only if it helps locate t
 change.
 
 Create fragments with `scripts/changelog/new-entry.py`, which validates the type and
-writes `.changes/next-release/<client>-<type>-<uuid>.json` in the named package. Run it
-once for each client the change applies to. This example writes one fragment to every
-client, so skip the clients it does not apply to:
+writes `.changes/next-release/<client>-<type>-<id>.json` in the named package. Pass
+`--id codegen-sync-<topic>-<commit>`, with the full target commit hash, so that rerunning
+the step overwrites the fragment and does not add a duplicate. Run it once for each client
+the change applies to. This example writes one fragment to every client, so skip the
+clients it does not apply to:
 
 ```
 for client in clients/*/; do
   name=$(basename "$client")
   [ "$name" = aws-sdk-python ] && continue
   python3 scripts/changelog/new-entry.py -t enhancement -p "$name" \
+    --id codegen-sync-retries-<commit> \
     -d "Retry errors with a known throttling or transient error code."
 done
 ```
