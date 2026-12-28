@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "d009f4af5160a4f028395b039c37084fcad5be008274455914f61fc0ab89ec12",
+    "pyproject.toml": "43da36cb5f08e669a0d6a700c3bb1e7e31d78ddc3b410cc1c0e38e5dc7dfae43",
+    "src/aws_sdk_neptune_graph/__init__.py": "3e0774028ac6458486db587e9ef70477019c367d061274b969bcf31dc2c47480",
+    "src/aws_sdk_neptune_graph/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_neptune_graph/_private/endpoints.py": "81a2bddae498b7014a628de6be1f963b80d7a8fefb1fd3e8f51cb4727a7a59a8",
+    "src/aws_sdk_neptune_graph/_private/schemas.py": "d022aca6293decff8d25cb01f4d0209fd28d06b7d4a6819fe2e48b6378667c88",
+    "src/aws_sdk_neptune_graph/_private/schemas_0.py": "6311d5e3e12c80f2f58905e5b63a08a9cb67f7add3d17d6299af79016aba5639",
+    "src/aws_sdk_neptune_graph/_private/schemas_1.py": "fdcc4731d28c47c8f4333dd8c1541e351d02282d9a628efe8253d5f51e595db2",
+    "src/aws_sdk_neptune_graph/_private/schemas_2.py": "513eb071236a87b94e4055567cf6d87f91eb3afdc5a5b3a4ee8835cf31760a78",
+    "src/aws_sdk_neptune_graph/aio/__init__.py": "dd64c2278de4af123f8c1ecac62f6fe9a99d425d6d99da624e87c20e94de402f",
+    "src/aws_sdk_neptune_graph/aio/client.py": "b2a06ffaebbfc27c51d86e4c56a4ecc1c1dff28b5ab73e24ddf79d46f1009e24",
+    "src/aws_sdk_neptune_graph/aio/config.py": "099cffdd5554b4361a251838f1c3501c94d012bd6605a6fcb540fb1a5273b822",
+    "src/aws_sdk_neptune_graph/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_neptune_graph/client.py": "7aaa897fd5174d4d69de577475181c493c1112f8f3af058c2fccb37f8142c255",
+    "src/aws_sdk_neptune_graph/config.py": "8d92c8ac32f6f3fc6644b1297b76b309fdf1cfef1e2c1731586f23ad193bdedd",
+    "src/aws_sdk_neptune_graph/models.py": "5ed4e48c25b51a43a8d2114b89acc0f89c2a0f27314ce91bb3980f1a5be61d7c",
+    "src/aws_sdk_neptune_graph/models.pyi": "36688461235ddbd55ffc3848d33461314d8de0b491506c3bee8d7e79751b1e58",
+    "src/aws_sdk_neptune_graph/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "8aa3342683b57b033e2fdf5ebffd4c605637b2e62539a306f2c393b810b1fae6",
+    "tests/test_endpoints.py": "4e11cd27d3535498a28802a125681e998a96bcbdde620691f1a93b244260f66e",
+    "tests/test_model_conformance.py": "58896368e0c810525a3c6a382b7bd153a69a3ca8c36026023163affe356357d8",
+    "tests/test_restjson_protocol.py": "6e5b0b38481d7da57bdca7b64d473d37736c6d94f422474a1960ba3eaa14f77a"
+  },
+  "version": 1
+}

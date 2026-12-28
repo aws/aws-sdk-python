@@ -47,7 +47,6 @@ _MPo = "MountPath"
 _ALM = "AppLifecycleManagement"
 _ANAT = "AppNetworkAccessType"
 _ASGM = "AppSecurityGroupManagement"
-_UPA = "UserProfileArn"
 _ARA = "AssumableRoleArns"
 _DSU = "DestinationS3Uri"
 _OCu = "OutputConfig"
@@ -335,15 +334,6 @@ _EUf = "EfsUid"
 
 Q_PROFILE_ARN: StaticSchema = (3, n0, _QPA, 0)
 
-ASSUMABLE_ROLE_ARNS: StaticSchema = (
-    16,
-    n0,
-    _ARA,
-    0,
-    (_me,),
-    ((lambda: schemas.ROLE_ARN, 0),),
-)
-
 DESTINATION_S3_URI: StaticSchema = (3, n0, _DSU, 0)
 
 MONITORING_CLUSTER_CONFIG: StaticSchema = (
@@ -568,7 +558,7 @@ EMR_SETTINGS: StaticSchema = (
     _ESm,
     0,
     (_ARA, _ERAx),
-    ((ASSUMABLE_ROLE_ARNS, 0), (EXECUTION_ROLE_ARNS, 0)),
+    ((lambda: schemas.ASSUMABLE_ROLE_ARNS, 0), (EXECUTION_ROLE_ARNS, 0)),
 )
 
 JUPYTER_LAB_APP_SETTINGS: StaticSchema = (
@@ -1419,8 +1409,6 @@ EXPLAINER_CONFIG: StaticSchema = (
     (_CEC,),
     ((lambda: schemas.CLARIFY_EXPLAINER_CONFIG, 0),),
 )
-
-USER_PROFILE_ARN: StaticSchema = (3, n0, _UPA, 0)
 
 DATA_CAPTURE_CONFIG_SUMMARY: StaticSchema = (
     18,

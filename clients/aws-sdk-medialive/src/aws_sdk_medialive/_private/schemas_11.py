@@ -9,10 +9,10 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _sN = "smithy.api#jsonName"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _N = "Name"
 _n = "name"
+_sO = "smithy.api#clientOptional"
+_sm = "smithy.api#required"
 _Ch = "Channels"
 _ch = "channels"
 _GI = "GroupId"
@@ -77,7 +77,13 @@ _th = "threshold"
 _TMD = "TreatMissingData"
 _tMD = "treatMissingData"
 _NIo = "NodeId"
+_CTlu = "ClusterType"
 _NIe = "NetworkId"
+_CIha = "ChannelIds"
+_cIha = "channelIds"
+_cTlu = "clusterType"
+_IRA = "InstanceRoleArn"
+_iRA = "instanceRoleArn"
 _NSe = "NetworkSettings"
 _nS = "networkSettings"
 _ACI = "AssociatedClusterIds"
@@ -140,7 +146,7 @@ _CIo = "ConfiguredInput"
 _cIo = "configuredInput"
 _MBa = "MaxBitrate"
 _mBa = "maxBitrate"
-_LM = "LatencyMs"
+_LMa = "LatencyMs"
 _lM = "latencyMs"
 _SNo = "SourceName"
 _sNo = "sourceName"
@@ -248,6 +254,11 @@ _ISGIn = "InputSecurityGroupId"
 _SSId = "SdiSourceId"
 _sQ = "smithy.api#httpQuery"
 _smithyw = "smithy.waiters#waitable"
+_DCIesc = "DescribeClusterInput"
+_cDCRomamaz = "com.amazonaws.medialive#DescribeClusterRequest"
+_DCOesc = "DescribeClusterOutput"
+_cDCRomamazo = "com.amazonaws.medialive#DescribeClusterResponse"
+_DCesc = "DescribeCluster"
 _DIIe = "DescribeInputInput"
 _cDIRom = "com.amazonaws.medialive#DescribeInputRequest"
 _DIOe = "DescribeInputOutput"
@@ -274,8 +285,8 @@ _CT_ = "Content-Type"
 _CLo = "ContentLength"
 _CL_ = "Content-Length"
 _ETa = "ETag"
-_LMa = "LastModified"
-_LM_ = "Last-Modified"
+_LMas = "LastModified"
+_LM____ = "Last-Modified"
 _DIDT = "DescribeInputDeviceThumbnail"
 _DISGIe = "DescribeInputSecurityGroupInput"
 _cDISGRom = "com.amazonaws.medialive#DescribeInputSecurityGroupRequest"
@@ -402,13 +413,171 @@ _cLCAR = "com.amazonaws.medialive#ListClusterAlertsRequest"
 _LCAO = "ListClusterAlertsOutput"
 _cLCARo = "com.amazonaws.medialive#ListClusterAlertsResponse"
 _LCA = "ListClusterAlerts"
-_LCIi = "ListClustersInput"
-_cLCRom = "com.amazonaws.medialive#ListClustersRequest"
-_LCOi = "ListClustersOutput"
-_cLCRoma = "com.amazonaws.medialive#ListClustersResponse"
-_Cl = "Clusters"
-_clu = "clusters"
-_LCis = "ListClusters"
+
+DESCRIBE_CLUSTER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCIesc,
+    {_sSIm: _cDCRomamaz, _smi: None},
+    (_CIl,),
+    ((lambda: schemas.STRING, 9),),
+)
+
+DESCRIBE_CLUSTER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCOesc,
+    {_sSIm: _cDCRomamazo, _smit: None},
+    (_Ar, _CIha, _CTlu, _Id, _IRA, _N, _NSe, _St),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cIha}),
+        (lambda: schemas.CLUSTER_TYPE, {_sN: _cTlu}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _iRA}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.CLUSTER_NETWORK_SETTINGS, {_sN: _nS}),
+        (lambda: schemas.CLUSTER_STATE, {_sN: _st}),
+    ),
+)
+
+DESCRIBE_CLUSTER: StaticOperationSchema = (
+    23,
+    n0,
+    _DCesc,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/prod/clusters/{ClusterId}", "code": 200}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "ClusterCreated": MappingProxyType(
+                    {
+                        "documentation": "Wait until a cluster has been created",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "InternalServerErrorException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "CREATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 3,
+                    }
+                ),
+                "ClusterDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until a cluster has been deleted",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DELETED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "InternalServerErrorException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+            }
+        ),
+    },
+    DESCRIBE_CLUSTER_INPUT,
+    DESCRIBE_CLUSTER_OUTPUT,
+    (
+        lambda: schemas.BAD_GATEWAY_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 DESCRIBE_INPUT_INPUT: StaticSchema = (
     18,
@@ -751,13 +920,13 @@ DESCRIBE_INPUT_DEVICE_THUMBNAIL_OUTPUT: StaticSchema = (
     n0,
     _DIDTO,
     {_sSIm: _cDIDTRo, _smit: None},
-    (_Bo, _CTo, _CLo, _ETa, _LMa),
+    (_Bo, _CTo, _CLo, _ETa, _LMas),
     (
         (lambda: INPUT_DEVICE_THUMBNAIL, {_smithyap: _v_, _sN: _bo, _sPmi: None}),
         (lambda: schemas.CONTENT_TYPE, {_sH: _CT_}),
         (lambda: schemas.LONG, {_sH: _CL_}),
         (lambda: schemas.STRING, {_sH: _ETa}),
-        (lambda: schemas.TIMESTAMP, {_sH: _LM_}),
+        (lambda: schemas.TIMESTAMP, {_sH: _LM____}),
     ),
 )
 
@@ -2302,7 +2471,7 @@ INPUT_DEVICE_CONFIGURABLE_SETTINGS: StaticSchema = (
     n0,
     _IDCSn,
     0,
-    (_CIo, _MBa, _LM, _Cod, _MSe, _ACP, _IR),
+    (_CIo, _MBa, _LMa, _Cod, _MSe, _ACP, _IR),
     (
         (lambda: schemas.INPUT_DEVICE_CONFIGURED_INPUT, {_sN: _cIo}),
         (lambda: schemas.INTEGER, {_sN: _mBa}),
@@ -2601,48 +2770,6 @@ LIST_CLUSTER_ALERTS: StaticOperationSchema = (
         lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
         lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-LIST_CLUSTERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCIi,
-    {_sSIm: _cLCRom, _smi: None},
-    (_MRa, _NT),
-    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
-)
-
-LIST_CLUSTERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCOi,
-    {_sSIm: _cLCRoma, _smit: None},
-    (_Cl, _NT),
-    (
-        (lambda: schemas.LIST_OF_DESCRIBE_CLUSTER_SUMMARY, {_sN: _clu}),
-        (lambda: schemas.STRING, {_sN: _nT}),
-    ),
-)
-
-LIST_CLUSTERS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCis,
-    {
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/prod/clusters", "code": 200}
-        )
-    },
-    LIST_CLUSTERS_INPUT,
-    LIST_CLUSTERS_OUTPUT,
-    (
-        lambda: schemas.BAD_GATEWAY_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )

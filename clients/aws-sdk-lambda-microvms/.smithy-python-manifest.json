@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "e21db430387933197d2b6f9f446caa4b8c922142c44a912e32d580c5521d8591",
+    "pyproject.toml": "5f5e6213b1549088a51c0233751a3419f3aefccec3ef595bb1aa32e32d7fca7c",
+    "src/aws_sdk_lambda_microvms/__init__.py": "84a3ce4d9dc8af1b4169c2d28be88a847a96fb98d212fc011e1d21d780c39d9b",
+    "src/aws_sdk_lambda_microvms/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_lambda_microvms/_private/endpoints.py": "5914e3724ca9e3fb2591ce808d35beba649a57e3f5ab9552063269cabbbc321d",
+    "src/aws_sdk_lambda_microvms/_private/schemas.py": "a59f4359f06dbce3cb13b61d4af5e62caffb783e0e66667ea1a76dcf830f0435",
+    "src/aws_sdk_lambda_microvms/_private/schemas_0.py": "d36e6828d1e8e99ecccb0a125294763eac12988a7e8b69032c071816f6a05a03",
+    "src/aws_sdk_lambda_microvms/_private/schemas_1.py": "e09761612d9f17a9c3387667d4d6a8e74b234fec7d304300af18ebfc15c6ec21",
+    "src/aws_sdk_lambda_microvms/aio/__init__.py": "76bc7fa54e97816253a0458f73fe5a373bdb531d18fb922183ee037d0a0e5068",
+    "src/aws_sdk_lambda_microvms/aio/client.py": "f9c9fd640097856b1764a6963c74ebddc4b241d62dc5069444e4dbc412ae7570",
+    "src/aws_sdk_lambda_microvms/aio/config.py": "37c0dbd3668a369ddc143e401cb6f914c058fb227928b1b7269618df11d48abe",
+    "src/aws_sdk_lambda_microvms/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_lambda_microvms/client.py": "cac5bc031209288e039f031e42d2f8d0b79801e361f7bfaf61f69f3a01ce0eaf",
+    "src/aws_sdk_lambda_microvms/config.py": "17860db207263375984fbcc9a73bf305574bb955e5fa01dbe4a0b7d238f2929a",
+    "src/aws_sdk_lambda_microvms/models.py": "2ba302449a998b6547c230330add7ea0aa8aae8567409f0769fef41bfd40ab87",
+    "src/aws_sdk_lambda_microvms/models.pyi": "c1d84102d3a791ff557208ab47a873b9003eb5fa9562ae00d6e4531db8571aec",
+    "src/aws_sdk_lambda_microvms/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "d24d3c552f8c50f7106229c87978bdd420b16615fea08a98a663fd1da5603ebc",
+    "tests/test_endpoints.py": "07f39ca2cbbac7d1caaea0d7ff48cac062f0e38451f621800f3c946392d3edcf",
+    "tests/test_model_conformance.py": "6335b615806b9200a7d7a54d2cfc19525b040a8768fbc1e36380cff1cd6d980b",
+    "tests/test_restjson_protocol.py": "2d63c5d8318e9802505344a838de225877282defc5b18a9a6ea32ac7cd47f3ac"
+  },
+  "version": 1
+}

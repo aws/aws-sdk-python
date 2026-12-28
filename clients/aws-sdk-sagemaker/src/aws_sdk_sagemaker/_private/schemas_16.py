@@ -832,8 +832,6 @@ LABELING_JOB_INPUT_CONFIG: StaticSchema = (
 
 LABEL_ATTRIBUTE_NAME: StaticSchema = (3, n0, _LAN, 0)
 
-MODEL_ARN: StaticSchema = (3, n0, _MA, 0)
-
 LABELING_JOB_ALGORITHM_SPECIFICATION_ARN: StaticSchema = (3, n0, _LJASA, 0)
 
 LABELING_JOB_RESOURCE_CONFIG: StaticSchema = (
@@ -853,7 +851,7 @@ LABELING_JOB_ALGORITHMS_CONFIG: StaticSchema = (
     (_LJASA, _IALMA, _LJRC),
     (
         (LABELING_JOB_ALGORITHM_SPECIFICATION_ARN, {_sO: None, _s: None}),
-        (MODEL_ARN, 0),
+        (lambda: schemas.MODEL_ARN, 0),
         (LABELING_JOB_RESOURCE_CONFIG, 0),
     ),
 )
@@ -1159,7 +1157,7 @@ CREATE_MODEL_OUTPUT: StaticSchema = (
     _CMO,
     {_smi: None},
     (_MA,),
-    ((MODEL_ARN, {_sO: None, _s: None}),),
+    ((lambda: schemas.MODEL_ARN, {_sO: None, _s: None}),),
 )
 
 CREATE_MODEL: StaticOperationSchema = (

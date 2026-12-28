@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "998927e27616f07a73213cc682816e823ea332b51cb195681cae2ae23aca8891",
+    "pyproject.toml": "c1581852f08fc8892b644907d457522c226926c87400f0cd17d5f40cd668fa5d",
+    "src/aws_sdk_redshift_serverless/__init__.py": "578f9a5ac8450a00b3b957dfb9307604c1f8847f26ce8b2de2cb7a138944679f",
+    "src/aws_sdk_redshift_serverless/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_redshift_serverless/_private/endpoints.py": "aefaecaa55f59047ee60bb96d6364f9ebb6516abdeb54c6e9e30841e23a67e52",
+    "src/aws_sdk_redshift_serverless/_private/schemas.py": "e5eda7cf590c8d98eba625e974589ff0b8fde0e0216f1271f701d99bc99f9b4c",
+    "src/aws_sdk_redshift_serverless/_private/schemas_0.py": "5434bc97276efd86e8c5227f2a673326a0c01451b329d8c0b4280d6972ea053c",
+    "src/aws_sdk_redshift_serverless/_private/schemas_1.py": "c9c6d6fb2ce766ac3c4373fb27fdf9a070f518ccd558ee4a9c9c83b1e23a4ef9",
+    "src/aws_sdk_redshift_serverless/_private/schemas_2.py": "9c9d0665f5903524772f8281c4dd3a97355fd86b4ecca5829e65b2e497e9227f",
+    "src/aws_sdk_redshift_serverless/_private/schemas_3.py": "6649aee2807c55eefd17c219d10cbfd75605eda3dfaae061782b8a1cae7a5ce1",
+    "src/aws_sdk_redshift_serverless/aio/__init__.py": "482f99705da3676141617ff487c22a1cb40d69286fb2bd4a67cabc2e226e8743",
+    "src/aws_sdk_redshift_serverless/aio/client.py": "b257b7a401a7f65f9cbcaa802281b8e7da259a384195018f57c1e27c3651fcca",
+    "src/aws_sdk_redshift_serverless/aio/config.py": "34cc846ba8e45776991075570a10a5c615751c45b3e0bb9cecc4bbbebf21e89b",
+    "src/aws_sdk_redshift_serverless/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_redshift_serverless/client.py": "c3e71bceeb8638b16b6ee41f78c8d989f6a14dc64cca63916cf57deacad9108d",
+    "src/aws_sdk_redshift_serverless/config.py": "f3834b6dd900761657e294cefa01873f812a0aab3b4065a93a9f83de0c9df27f",
+    "src/aws_sdk_redshift_serverless/models.py": "260563b2f803b4f0fba801a0339c29a962ae053ccc551ee4612d603a78bdfcd0",
+    "src/aws_sdk_redshift_serverless/models.pyi": "5e1e628eb7e10b48d2d567d283eb4185cc793fc4a1e07072aef02641000af4d7",
+    "src/aws_sdk_redshift_serverless/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "2db2b6e903318e8c4bad3c96215a230fc6a1b093c2118d5e16152c84bdf48e9c",
+    "tests/test_awsjson11_protocol.py": "9dae9671f09fcf62995b7951e831d4b12ff2b24bbe4e8260bc90a669a370f685",
+    "tests/test_endpoints.py": "f5fd581227b4bc81a23133c67b981f1856300e1993c3a077e0966fc5a26228d4",
+    "tests/test_model_conformance.py": "2ddd772b96e36c09680c617cb95aa6e807a65ad15008627d5c5f5418aac984b9"
+  },
+  "version": 1
+}

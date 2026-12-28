@@ -225,8 +225,6 @@ _mlgxlarge_______________ = "ml.g7.48xlarge"
 _IT = "InstanceType"
 _me = "member"
 _AE = "AcceptEula"
-_ENABLED = "ENABLED"
-_DISABLED = "DISABLED"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
@@ -238,8 +236,6 @@ _Sto = "Stopping"
 _STOPPED = "STOPPED"
 _Stop = "Stopped"
 _CT = "CreationTime"
-_E = "Enabled"
-_D = "Disabled"
 _k = "key"
 _v = "value"
 _sm = "smithy.api#input"
@@ -450,13 +446,14 @@ _AIRPSC = "AIRecommendationPriceServiceCode"
 _AIRPS = "AIRecommendationPriceSource"
 _SC = "ServiceCode"
 _Fil = "Filters"
-_ACCn = "AnnotationConsolidationConfig"
-_ACLA = "AnnotationConsolidationLambdaArn"
+_KKI = "KmsKeyId"
 _TN = "TrialName"
-_AMHEFS = "AutoMountHomeEFS"
-_DAD = "DEFAULT_AS_DOMAIN"
-_DADe = "DefaultAsDomain"
+_DSU = "DestinationS3Uri"
+_LP = "LocalPath"
 _BMA = "BaseModelArn"
+_BDCC = "BatchDataCaptureConfig"
+_GII = "GenerateInferenceId"
+_CCh = "CheckpointConfig"
 _ENxp = "ExperimentName"
 _LJA = "LabelingJobArn"
 _MPGA = "ModelPackageGroupArn"
@@ -1397,25 +1394,32 @@ AI_RECOMMENDATION_PRICE_SOURCE: StaticSchema = (
     ),
 )
 
-ANNOTATION_CONSOLIDATION_CONFIG: StaticSchema = (
+BASE_MODEL_ARN: StaticSchema = (3, n0, _BMA, 0)
+
+BATCH_DATA_CAPTURE_CONFIG: StaticSchema = (
     18,
     n0,
-    _ACCn,
+    _BDCC,
     0,
-    (_ACLA,),
-    ((lambda: schemas.LAMBDA_FUNCTION_ARN, {_sO: None, _s: None}),),
+    (_DSU, _KKI, _GII),
+    (
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
 )
 
-AUTO_MOUNT_HOME_EFS: StaticSchema = (
-    14,
+CHECKPOINT_CONFIG: StaticSchema = (
+    18,
     n0,
-    _AMHEFS,
+    _CCh,
     0,
-    (_ENABLED, _DISABLED, _DAD),
-    ((-1, {_sV: _E}), (-1, {_sV: _D}), (-1, {_sV: _DADe})),
+    (_SUr, _LP),
+    (
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.DIRECTORY_PATH, 0),
+    ),
 )
-
-BASE_MODEL_ARN: StaticSchema = (3, n0, _BMA, 0)
 
 SECURITY_GROUP_IDS: StaticSchema = (16, n0, _SGIe, 0, (_me,), ((SECURITY_GROUP_ID, 0),))
 

@@ -7,24 +7,24 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
 _AD = "AdditionalDestinations"
 _D = "Destination"
 _sO = "smithy.api#clientOptional"
 _de = "destination"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _NONE = "NONE"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
 _HEV = "HEV1"
 _P = "Profile"
 _p = "profile"
+_AUTO = "AUTO"
 _NP = "NO_PASSTHROUGH"
 _EXCLUDE = "EXCLUDE"
 _INCLUDE = "INCLUDE"
 _PASSTHROUGH = "PASSTHROUGH"
-_AUTO = "AUTO"
 _STANDARD = "STANDARD"
 _ET = "EncryptionType"
 _eT = "encryptionType"
@@ -72,14 +72,52 @@ _nM = "nameModifier"
 _CIOS = "CmafIngestOutputSettings"
 _FCOS = "FrameCaptureOutputSettings"
 _HVC = "HVC1"
+_AOHS = "AudioOnlyHlsSettings"
+_AGI = "AudioGroupId"
+_aGI = "audioGroupId"
+_FHS = "Fmp4HlsSettings"
+_ARS = "AudioRenditionSets"
+_aRS = "audioRenditionSets"
+_FCHS = "FrameCaptureHlsSettings"
 _KB = "KlvBehavior"
 _kB = "klvBehavior"
+_SHS = "StandardHlsSettings"
+_HSl = "HlsSettings"
+_aOHS = "audioOnlyHlsSettings"
+_fHS = "fmp4HlsSettings"
+_fCHS = "frameCaptureHlsSettings"
+_sHS = "standardHlsSettings"
 _HOS = "HlsOutputSettings"
 _HPT = "H265PackagingType"
 _hPT = "h265PackagingType"
+_hSl = "hlsSettings"
+_SMeg = "SegmentModifier"
+_sMeg = "segmentModifier"
+_MCROCM = "MediaConnectRouterOutputConnectionMap"
+_Pip = "Pipeline0"
+_pip = "pipeline0"
+_Pipe = "Pipeline1"
+_pipe = "pipeline1"
+_MCRCS = "MediaConnectRouterContainerSettings"
 _MCROS = "MediaConnectRouterOutputSettings"
+_CRI = "ConnectedRouterInputs"
+_cRI = "connectedRouterInputs"
+_HAS = "HlsAutoSelect"
+_NO = "NO"
 _OMIT = "OMIT"
+_YES = "YES"
+_HDl = "HlsDefault"
+_OU = "OutputUsage"
+_MESV = "MULTIVIEW_EQUAL_SIZE_VIEW"
+_MPV = "MULTIVIEW_PRIMARY_VIEW"
+_MSV = "MULTIVIEW_SECONDARY_VIEW"
+_lOOU = "__listOfOutputUsage"
+_MPVDS = "MediaPackageV2DestinationSettings"
+_hAS = "hlsAutoSelect"
+_hD = "hlsDefault"
+_oU = "outputUsage"
 _MPOS = "MediaPackageOutputSettings"
+_mPVDS = "mediaPackageV2DestinationSettings"
 _MSHPT = "MsSmoothH265PackagingType"
 _MSOS = "MsSmoothOutputSettings"
 _MMS = "MultiplexM2tsSettings"
@@ -101,7 +139,7 @@ _SETr = "SrtEncryptionType"
 _SOS = "SrtOutputSettings"
 _BMuf = "BufferMsec"
 _bMuf = "bufferMsec"
-_L = "Latency"
+_La = "Latency"
 _l = "latency"
 _FOIF = "FecOutputIncludeFec"
 _COLUMN = "COLUMN"
@@ -138,7 +176,7 @@ _oSut = "outputSettings"
 _VDNi = "VideoDescriptionName"
 _vDNi = "videoDescriptionName"
 _lOOi = "__listOfOutput"
-_sMtringa = "__stringMax32"
+_sMtringax = "__stringMax32"
 _SCA = "S3CannedAcl"
 _AR = "AUTHENTICATED_READ"
 _BOFC = "BUCKET_OWNER_FULL_CONTROL"
@@ -154,7 +192,7 @@ _aCS = "archiveCdnSettings"
 _RIo = "RolloverInterval"
 _rIo = "rolloverInterval"
 _CIB = "CmafId3Behavior"
-_sMtringax = "__stringMax100"
+_sMtringax_ = "__stringMax100"
 _CKLVB = "CmafKLVBehavior"
 _CNIB = "CmafNielsenId3Behavior"
 _STct = "Scte35Type"
@@ -194,8 +232,8 @@ _LIGHT = "LIGHT"
 _MEDIUM = "MEDIUM"
 _STRONG = "STRONG"
 _AWVPb = "AbWatermarkingVmaskProfile"
-_Pr = "Preset"
-_pr = "preset"
+_Pre = "Preset"
+_pre = "preset"
 _PH = "PsnrHf"
 _pH = "psnrHf"
 _PL = "PsnrLf"
@@ -266,9 +304,9 @@ _R_____ = "RFC_4281"
 _R______ = "RFC_6381"
 _sMMtringina = "__stringMin32Max32"
 _HDSl = "HlsDirectoryStructure"
-_SD__ = "SINGLE_DIRECTORY"
+_SD___ = "SINGLE_DIRECTORY"
 _SPS = "SUBDIRECTORY_PER_STREAM"
-_HDT = "HlsDiscontinuityTags"
+_HDTl = "HlsDiscontinuityTags"
 _NI_ = "NEVER_INSERT"
 _HET = "HlsEncryptionType"
 _SA_ = "SAMPLE_AES"
@@ -419,15 +457,118 @@ _TFM = "TsFileMode"
 _tFM = "tsFileMode"
 _MCRGS = "MediaConnectRouterGroupSettings"
 _MPVCLS = "MediaPackageV2CaptionLanguageSetting"
-_MPVAWIS = "MediaPackageV2AbWatermarkerIrdetoSettings"
-_MPVWS = "MediaPackageV2WatermarkingSettings"
-_mPVAWIS = "mediaPackageV2AbWatermarkerIrdetoSettings"
-_MPVGS = "MediaPackageV2GroupSettings"
-_MPGS = "MediaPackageGroupSettings"
-_MVGS = "MediapackageV2GroupSettings"
-_mVGS = "mediapackageV2GroupSettings"
-_SGAOTC = "SmoothGroupAudioOnlyTimecodeControl"
-_UCC = "USE_CONFIGURED_CLOCK"
+
+HLS_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _HSl,
+    0,
+    (_AOHS, _FHS, _FCHS, _SHS),
+    (
+        (lambda: schemas.AUDIO_ONLY_HLS_SETTINGS, {_sN: _aOHS}),
+        (lambda: schemas.FMP4_HLS_SETTINGS, {_sN: _fHS}),
+        (lambda: schemas.FRAME_CAPTURE_HLS_SETTINGS, {_sN: _fCHS}),
+        (lambda: schemas.STANDARD_HLS_SETTINGS, {_sN: _sHS}),
+    ),
+)
+
+HLS_OUTPUT_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _HOS,
+    0,
+    (_HPT, _HSl, _NM, _SMeg),
+    (
+        (lambda: schemas.HLS_H265_PACKAGING_TYPE, {_sN: _hPT}),
+        (HLS_SETTINGS, {_sO: None, _sN: _hSl, _sm: None}),
+        (lambda: schemas.STRING_MIN1, {_sN: _nM}),
+        (lambda: schemas.STRING, {_sN: _sMeg}),
+    ),
+)
+
+MEDIA_CONNECT_ROUTER_OUTPUT_CONNECTION_MAP: StaticSchema = (
+    18,
+    n0,
+    _MCROCM,
+    0,
+    (_Pip, _Pipe),
+    ((lambda: schemas.STRING, {_sN: _pip}), (lambda: schemas.STRING, {_sN: _pipe})),
+)
+
+MEDIA_CONNECT_ROUTER_CONTAINER_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MCRCS,
+    0,
+    (_MSt,),
+    ((lambda: schemas.M2TS_SETTINGS, {_sN: _mSt}),),
+)
+
+MEDIA_CONNECT_ROUTER_OUTPUT_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MCROS,
+    0,
+    (_CRI, _CSont, _D),
+    (
+        (MEDIA_CONNECT_ROUTER_OUTPUT_CONNECTION_MAP, {_sN: _cRI}),
+        (MEDIA_CONNECT_ROUTER_CONTAINER_SETTINGS, {_sO: None, _sN: _cSont, _sm: None}),
+        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
+    ),
+)
+
+HLS_AUTO_SELECT: StaticSchema = (
+    14,
+    n0,
+    _HAS,
+    0,
+    (_NO, _OMIT, _YES),
+    ((-1, {_sV: _NO}), (-1, {_sV: _OMIT}), (-1, {_sV: _YES})),
+)
+
+HLS_DEFAULT: StaticSchema = (
+    14,
+    n0,
+    _HDl,
+    0,
+    (_NO, _OMIT, _YES),
+    ((-1, {_sV: _NO}), (-1, {_sV: _OMIT}), (-1, {_sV: _YES})),
+)
+
+OUTPUT_USAGE: StaticSchema = (
+    14,
+    n0,
+    _OU,
+    0,
+    (_MESV, _MPV, _MSV),
+    ((-1, {_sV: _MESV}), (-1, {_sV: _MPV}), (-1, {_sV: _MSV})),
+)
+
+LIST_OF_OUTPUT_USAGE: StaticSchema = (16, n0, _lOOU, 0, (_m,), ((OUTPUT_USAGE, 0),))
+
+MEDIA_PACKAGE_V2_DESTINATION_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPVDS,
+    0,
+    (_AGI, _ARS, _HAS, _HDl, _OU),
+    (
+        (lambda: schemas.STRING, {_sN: _aGI}),
+        (lambda: schemas.STRING, {_sN: _aRS}),
+        (HLS_AUTO_SELECT, {_sN: _hAS}),
+        (HLS_DEFAULT, {_sN: _hD}),
+        (LIST_OF_OUTPUT_USAGE, {_sN: _oU}),
+    ),
+)
+
+MEDIA_PACKAGE_OUTPUT_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPOS,
+    0,
+    (_MPVDS,),
+    ((MEDIA_PACKAGE_V2_DESTINATION_SETTINGS, {_sN: _mPVDS}),),
+)
 
 MS_SMOOTH_H265_PACKAGING_TYPE: StaticSchema = (
     14,
@@ -556,7 +697,7 @@ SRT_OUTPUT_SETTINGS: StaticSchema = (
     n0,
     _SOS,
     0,
-    (_BMuf, _CSont, _D, _ET, _L),
+    (_BMuf, _CSont, _D, _ET, _La),
     (
         (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _bMuf}),
         (UDP_CONTAINER_SETTINGS, {_sO: None, _sN: _cSont, _sm: None}),
@@ -611,15 +752,15 @@ OUTPUT_SETTINGS: StaticSchema = (
     (
         (lambda: schemas.ARCHIVE_OUTPUT_SETTINGS, {_sN: _aOS}),
         (lambda: schemas.FRAME_CAPTURE_OUTPUT_SETTINGS, {_sN: _fCOS}),
-        (lambda: schemas.HLS_OUTPUT_SETTINGS, {_sN: _hOS}),
-        (lambda: schemas.MEDIA_PACKAGE_OUTPUT_SETTINGS, {_sN: _mPOS}),
+        (HLS_OUTPUT_SETTINGS, {_sN: _hOS}),
+        (MEDIA_PACKAGE_OUTPUT_SETTINGS, {_sN: _mPOS}),
         (MS_SMOOTH_OUTPUT_SETTINGS, {_sN: _mSOS}),
         (MULTIPLEX_OUTPUT_SETTINGS, {_sN: _mOS}),
         (RTMP_OUTPUT_SETTINGS, {_sN: _rOS}),
         (UDP_OUTPUT_SETTINGS, {_sN: _uOS}),
         (lambda: schemas.CMAF_INGEST_OUTPUT_SETTINGS, {_sN: _cIOS}),
         (SRT_OUTPUT_SETTINGS, {_sN: _sOS}),
-        (lambda: schemas.MEDIA_CONNECT_ROUTER_OUTPUT_SETTINGS, {_sN: _mCROS}),
+        (MEDIA_CONNECT_ROUTER_OUTPUT_SETTINGS, {_sN: _mCROS}),
     ),
 )
 
@@ -640,7 +781,7 @@ OUTPUT: StaticSchema = (
 
 LIST_OF_OUTPUT: StaticSchema = (16, n0, _lOOi, 0, (_m,), ((OUTPUT, 0),))
 
-STRING_MAX32: StaticSchema = (3, n0, _sMtringa, 0)
+STRING_MAX32: StaticSchema = (3, n0, _sMtringax, 0)
 
 S3_CANNED_ACL: StaticSchema = (
     14,
@@ -691,7 +832,7 @@ CMAF_ID3_BEHAVIOR: StaticSchema = (
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )
 
-STRING_MAX100: StaticSchema = (3, n0, _sMtringax, 0)
+STRING_MAX100: StaticSchema = (3, n0, _sMtringax_, 0)
 
 CMAF_KLV_BEHAVIOR: StaticSchema = (
     14,
@@ -821,12 +962,12 @@ AB_WATERMARKING_VMASK_PROFILE: StaticSchema = (
     n0,
     _AWVPb,
     0,
-    (_EF, _FM, _IO, _Pr, _PH, _PL, _SCce, _Str),
+    (_EF, _FM, _IO, _Pre, _PH, _PL, _SCce, _Str),
     (
         (lambda: schemas.DOUBLE, {_sO: None, _sN: _eF, _sm: None}),
         (AB_WATERMARKING_FREQUENCY_MODE, {_sN: _fM}),
         (lambda: schemas.INTEGER_MIN_NEGATIVE1, {_sN: _iO}),
-        (AB_WATERMARKING_VMASK_PRESET, {_sO: None, _sN: _pr, _sm: None}),
+        (AB_WATERMARKING_VMASK_PRESET, {_sO: None, _sN: _pre, _sm: None}),
         (lambda: schemas.DOUBLE_MIN34_MAX40, {_sN: _pH}),
         (lambda: schemas.DOUBLE_MIN40_MAX48, {_sN: _pL}),
         (lambda: schemas.DOUBLE_MIN_NEGATIVE1_MAX5, {_sO: None, _sN: _sCce, _sm: None}),
@@ -982,14 +1123,14 @@ HLS_DIRECTORY_STRUCTURE: StaticSchema = (
     n0,
     _HDSl,
     0,
-    (_SD__, _SPS),
-    ((-1, {_sV: _SD__}), (-1, {_sV: _SPS})),
+    (_SD___, _SPS),
+    ((-1, {_sV: _SD___}), (-1, {_sV: _SPS})),
 )
 
 HLS_DISCONTINUITY_TAGS: StaticSchema = (
     14,
     n0,
-    _HDT,
+    _HDTl,
     0,
     (_INSERT, _NI_),
     ((-1, {_sV: _INSERT}), (-1, {_sV: _NI_})),
@@ -1403,76 +1544,4 @@ MEDIA_PACKAGE_V2_CAPTION_LANGUAGE_SETTING: StaticSchema = (
     0,
     (_AUTO, _NONE),
     ((-1, {_sV: _AUTO}), (-1, {_sV: _NONE})),
-)
-
-MEDIA_PACKAGE_V2_AB_WATERMARKER_IRDETO_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPVAWIS,
-    0,
-    (_ADAD, _ADl, _CP, _Li, _OIp, _PPo, _P, _WIL, _VPm),
-    (
-        (LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
-        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _aD, _sm: None}),
-        (AB_WATERMARKING_CUSTOM_PROFILE, {_sN: _cP}),
-        (lambda: schemas.STRING, {_sN: _lic}),
-        (lambda: schemas.INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
-        (lambda: schemas.INTEGER_MIN1_MAX1000, {_sN: _pPo}),
-        (AB_WATERMARKING_PROFILE, {_sO: None, _sN: _p, _sm: None}),
-        (AB_WATERMARKER_ID_LENGTH, {_sN: _wIL}),
-        (AB_WATERMARKING_VMASK_PROFILE, {_sN: _vPm}),
-    ),
-)
-
-MEDIA_PACKAGE_V2_WATERMARKING_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPVWS,
-    0,
-    (_MPVAWIS,),
-    ((MEDIA_PACKAGE_V2_AB_WATERMARKER_IRDETO_SETTINGS, {_sN: _mPVAWIS}),),
-)
-
-MEDIA_PACKAGE_V2_GROUP_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPVGS,
-    0,
-    (_CLMa, _IB, _KB, _NIB, _STct, _SLe, _SLU, _TMIF, _TMIP, _TMPi, _AD, _WSa, _CLS),
-    (
-        (lambda: schemas.LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
-        (CMAF_ID3_BEHAVIOR, {_sN: _iB}),
-        (CMAF_KLV_BEHAVIOR, {_sN: _kB}),
-        (CMAF_NIELSEN_ID3_BEHAVIOR, {_sN: _nIB}),
-        (SCTE35_TYPE, {_sN: _sTct}),
-        (lambda: schemas.INTEGER_MIN1, {_sN: _sL}),
-        (CMAF_INGEST_SEGMENT_LENGTH_UNITS, {_sN: _sLU}),
-        (CMAF_TIMED_METADATA_ID3_FRAME, {_sN: _tMIF}),
-        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
-        (CMAF_TIMED_METADATA_PASSTHROUGH, {_sN: _tMPi}),
-        (lambda: schemas.LIST_OF_MEDIA_PACKAGE_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
-        (MEDIA_PACKAGE_V2_WATERMARKING_SETTINGS, {_sN: _wSa}),
-        (MEDIA_PACKAGE_V2_CAPTION_LANGUAGE_SETTING, {_sN: _cLS}),
-    ),
-)
-
-MEDIA_PACKAGE_GROUP_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPGS,
-    0,
-    (_D, _MVGS),
-    (
-        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
-        (MEDIA_PACKAGE_V2_GROUP_SETTINGS, {_sN: _mVGS}),
-    ),
-)
-
-SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL: StaticSchema = (
-    14,
-    n0,
-    _SGAOTC,
-    0,
-    (_PASSTHROUGH, _UCC),
-    ((-1, {_sV: _PASSTHROUGH}), (-1, {_sV: _UCC})),
 )

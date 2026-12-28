@@ -7,22 +7,24 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
+_N = "Name"
+_n = "name"
+_AD = "AdditionalDestinations"
 _D = "Destination"
 _sO = "smithy.api#clientOptional"
 _de = "destination"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _NONE = "NONE"
 _UC = "USE_CONFIGURED"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
-_N = "Name"
-_n = "name"
+_P = "Profile"
+_p = "profile"
+_AUTO = "AUTO"
 _Ar = "Arn"
 _ar = "arn"
-_Id = "Id"
-_id = "id"
 _St = "State"
 _st = "state"
 _PP = "PasswordParam"
@@ -31,7 +33,7 @@ _Us = "Username"
 _us = "username"
 _FIXED = "FIXED"
 _INCLUDE = "INCLUDE"
-_AUTO = "AUTO"
+_PASSTHROUGH = "PASSTHROUGH"
 _H = "Height"
 _h = "height"
 _W = "Width"
@@ -42,31 +44,20 @@ _P_________ = "PIPELINE_0"
 _P__________ = "PIPELINE_1"
 _Ur = "Url"
 _ur = "url"
-_CF = "CREATE_FAILED"
-_IDLE = "IDLE"
 _DELETED = "DELETED"
-_UF = "UPDATE_FAILED"
 _Ta = "Tags"
 _k = "key"
 _va = "value"
 _ta = "tags"
 _CEV = "ChannelEngineVersion"
 _cEV = "channelEngineVersion"
-_DF_ = "DELETE_FAILED"
 _ACTIVE = "ACTIVE"
 _Ci = "Cidr"
 _ci = "cidr"
 _Ga = "Gateway"
 _ga = "gateway"
-_IU = "IN_USE"
-_SSd = "SdiSource"
-_READY = "READY"
 _AZN = "AvailabilityZoneName"
 _aZN = "availabilityZoneName"
-_Ty = "Type"
-_ty = "type"
-_Inp = "Inputs"
-_in = "inputs"
 _OTf = "OfferingType"
 _CCu = "CurrencyCode"
 _cCu = "currencyCode"
@@ -88,6 +79,10 @@ _rSe = "resourceSpecification"
 _UPs = "UsagePrice"
 _uP = "usagePrice"
 _DROP = "DROP"
+_NIB = "NielsenId3Behavior"
+_nIB = "nielsenId3Behavior"
+_KB = "KlvBehavior"
+_kB = "klvBehavior"
 _MCROCM = "MediaConnectRouterOutputConnectionMap"
 _SS_ = "SELF_SIGNED"
 _VA = "VERIFY_AUTHENTICITY"
@@ -98,16 +93,47 @@ _cRIo = "connectionRetryInterval"
 _NRu = "NumRetries"
 _nRu = "numRetries"
 _AGS = "ArchiveGroupSettings"
+_STct = "Scte35Type"
 _SWS = "SCTE_35_WITHOUT_SEGMENTATION"
 _PRIV = "PRIV"
 _TDRL = "TDRL"
+_ADAD = "AdditionalDestinationsAlternateDestinations"
+_aDAD = "additionalDestinationsAlternateDestinations"
+_ADl = "AlternateDestination"
+_aD = "alternateDestination"
+_CP = "CustomProfile"
+_cP = "customProfile"
+_Li = "License"
+_lic = "license"
+_OIp = "OperatorId"
+_oIp = "operatorId"
+_PPo = "PolyPeriod"
+_pPo = "polyPeriod"
+_WIL = "WatermarkIdLength"
+_wIL = "watermarkIdLength"
+_VPm = "VmaskProfile"
+_vPm = "vmaskProfile"
 _CIGS = "CmafIngestGroupSettings"
+_sTct = "scte35Type"
+_SLe = "SegmentLength"
+_sL = "segmentLength"
+_SLU = "SegmentLengthUnits"
+_sLU = "segmentLengthUnits"
 _SDM = "SendDelayMs"
 _sDM = "sendDelayMs"
+_IB = "Id3Behavior"
+_iB = "id3Behavior"
+_CLMa = "CaptionLanguageMappings"
+_cLM = "captionLanguageMappings"
 _TMIF = "TimedMetadataId3Frame"
 _tMIF = "timedMetadataId3Frame"
 _TMIP = "TimedMetadataId3Period"
 _tMIP = "timedMetadataId3Period"
+_TMPi = "TimedMetadataPassthrough"
+_tMPi = "timedMetadataPassthrough"
+_aDd = "additionalDestinations"
+_WSa = "WatermarkingSettings"
+_wSa = "watermarkingSettings"
 _FCGS = "FrameCaptureGroupSettings"
 _FDi = "FilecacheDuration"
 _fD = "filecacheDuration"
@@ -120,6 +146,8 @@ _USD = "USE_SEGMENT_DURATION"
 _HGS = "HlsGroupSettings"
 _AM = "AdMarkers"
 _aM = "adMarkers"
+_CLS = "CaptionLanguageSetting"
+_cLS = "captionLanguageSetting"
 _ILA = "InputLossAction"
 _iLA = "inputLossAction"
 _Mo = "Mode"
@@ -127,7 +155,15 @@ _mo = "mode"
 _SMegm = "SegmentationMode"
 _sMegm = "segmentationMode"
 _MCRGS = "MediaConnectRouterGroupSettings"
+_MPVAWIS = "MediaPackageV2AbWatermarkerIrdetoSettings"
+_MPVWS = "MediaPackageV2WatermarkingSettings"
+_mPVAWIS = "mediaPackageV2AbWatermarkerIrdetoSettings"
+_MPVGS = "MediaPackageV2GroupSettings"
 _MPGS = "MediaPackageGroupSettings"
+_MVGS = "MediapackageV2GroupSettings"
+_mVGS = "mediapackageV2GroupSettings"
+_SGAOTC = "SmoothGroupAudioOnlyTimecodeControl"
+_UCC = "USE_CONFIGURED_CLOCK"
 _SGCM = "SmoothGroupCertificateMode"
 _SGEIM = "SmoothGroupEventIdMode"
 _NEI = "NO_EVENT_ID"
@@ -373,7 +409,7 @@ _IX = "ImageX"
 _iX = "imageX"
 _IY = "ImageY"
 _iY = "imageY"
-_La = "Layer"
+_Lay = "Layer"
 _la = "layer"
 _Op = "Opacity"
 _op = "opacity"
@@ -433,39 +469,78 @@ _SASS = "ScheduleActionStartSettings"
 _fMSASS = "fixedModeScheduleActionStartSettings"
 _fMSASSo = "followModeScheduleActionStartSettings"
 _iMSASS = "immediateModeScheduleActionStartSettings"
-_SAc = "ScheduleAction"
-_ANc = "ActionName"
-_aN = "actionName"
-_sAS = "scheduleActionSettings"
-_sASS = "scheduleActionStartSettings"
-_lOSA = "__listOfScheduleAction"
-_SSMdi = "SdiSourceMode"
-_QUADRANT = "QUADRANT"
-_INTERLEAVE = "INTERLEAVE"
-_SSSd = "SdiSourceState"
-_SST = "SdiSourceType"
-_SINGLE = "SINGLE"
-_QUAD = "QUAD"
-_SSSdi = "SdiSourceSummary"
-_lOSSS = "__listOfSdiSourceSummary"
-_sPAMSM = "__stringPatternArnMedialiveSignalMap"
-_SMMDS = "SignalMapMonitorDeploymentStatus"
-_ND = "NOT_DEPLOYED"
-_DRDC = "DRY_RUN_DEPLOYMENT_COMPLETE"
-_DRDF = "DRY_RUN_DEPLOYMENT_FAILED"
-_DRDIP = "DRY_RUN_DEPLOYMENT_IN_PROGRESS"
-_DC = "DEPLOYMENT_COMPLETE"
-_DF___ = "DEPLOYMENT_FAILED"
-_DIP = "DEPLOYMENT_IN_PROGRESS"
-_DC_ = "DELETE_COMPLETE"
-_DIP_ = "DELETE_IN_PROGRESS"
-_SMS = "SignalMapStatus"
-_CIP = "CREATE_IN_PROGRESS"
-_CC_ = "CREATE_COMPLETE"
-_UIP = "UPDATE_IN_PROGRESS"
-_UC__ = "UPDATE_COMPLETE"
-_UR = "UPDATE_REVERTED"
-_NR_ = "NOT_READY"
+
+MEDIA_PACKAGE_V2_AB_WATERMARKER_IRDETO_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPVAWIS,
+    0,
+    (_ADAD, _ADl, _CP, _Li, _OIp, _PPo, _P, _WIL, _VPm),
+    (
+        (lambda: schemas.LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
+        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _aD, _sm: None}),
+        (lambda: schemas.AB_WATERMARKING_CUSTOM_PROFILE, {_sN: _cP}),
+        (lambda: schemas.STRING, {_sN: _lic}),
+        (lambda: schemas.INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1_MAX1000, {_sN: _pPo}),
+        (lambda: schemas.AB_WATERMARKING_PROFILE, {_sO: None, _sN: _p, _sm: None}),
+        (lambda: schemas.AB_WATERMARKER_ID_LENGTH, {_sN: _wIL}),
+        (lambda: schemas.AB_WATERMARKING_VMASK_PROFILE, {_sN: _vPm}),
+    ),
+)
+
+MEDIA_PACKAGE_V2_WATERMARKING_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPVWS,
+    0,
+    (_MPVAWIS,),
+    ((MEDIA_PACKAGE_V2_AB_WATERMARKER_IRDETO_SETTINGS, {_sN: _mPVAWIS}),),
+)
+
+MEDIA_PACKAGE_V2_GROUP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPVGS,
+    0,
+    (_CLMa, _IB, _KB, _NIB, _STct, _SLe, _SLU, _TMIF, _TMIP, _TMPi, _AD, _WSa, _CLS),
+    (
+        (lambda: schemas.LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
+        (lambda: schemas.CMAF_ID3_BEHAVIOR, {_sN: _iB}),
+        (lambda: schemas.CMAF_KLV_BEHAVIOR, {_sN: _kB}),
+        (lambda: schemas.CMAF_NIELSEN_ID3_BEHAVIOR, {_sN: _nIB}),
+        (lambda: schemas.SCTE35_TYPE, {_sN: _sTct}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _sL}),
+        (lambda: schemas.CMAF_INGEST_SEGMENT_LENGTH_UNITS, {_sN: _sLU}),
+        (lambda: schemas.CMAF_TIMED_METADATA_ID3_FRAME, {_sN: _tMIF}),
+        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
+        (lambda: schemas.CMAF_TIMED_METADATA_PASSTHROUGH, {_sN: _tMPi}),
+        (lambda: schemas.LIST_OF_MEDIA_PACKAGE_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
+        (MEDIA_PACKAGE_V2_WATERMARKING_SETTINGS, {_sN: _wSa}),
+        (lambda: schemas.MEDIA_PACKAGE_V2_CAPTION_LANGUAGE_SETTING, {_sN: _cLS}),
+    ),
+)
+
+MEDIA_PACKAGE_GROUP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MPGS,
+    0,
+    (_D, _MVGS),
+    (
+        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
+        (MEDIA_PACKAGE_V2_GROUP_SETTINGS, {_sN: _mVGS}),
+    ),
+)
+
+SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL: StaticSchema = (
+    14,
+    n0,
+    _SGAOTC,
+    0,
+    (_PASSTHROUGH, _UCC),
+    ((-1, {_sV: _PASSTHROUGH}), (-1, {_sV: _UCC})),
+)
 
 SMOOTH_GROUP_CERTIFICATE_MODE: StaticSchema = (
     14,
@@ -567,7 +642,7 @@ MS_SMOOTH_GROUP_SETTINGS: StaticSchema = (
     ),
     (
         (lambda: schemas.STRING, {_sN: _aPI}),
-        (lambda: schemas.SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL, {_sN: _aOTC}),
+        (SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL, {_sN: _aOTC}),
         (SMOOTH_GROUP_CERTIFICATE_MODE, {_sN: _cMe}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
@@ -714,7 +789,7 @@ OUTPUT_GROUP_SETTINGS: StaticSchema = (
         (lambda: schemas.ARCHIVE_GROUP_SETTINGS, {_sN: _aGS}),
         (lambda: schemas.FRAME_CAPTURE_GROUP_SETTINGS, {_sN: _fCGS}),
         (lambda: schemas.HLS_GROUP_SETTINGS, {_sN: _hGS}),
-        (lambda: schemas.MEDIA_PACKAGE_GROUP_SETTINGS, {_sN: _mPGS}),
+        (MEDIA_PACKAGE_GROUP_SETTINGS, {_sN: _mPGS}),
         (MS_SMOOTH_GROUP_SETTINGS, {_sN: _mSGS}),
         (MULTIPLEX_GROUP_SETTINGS, {_sN: _mGS}),
         (RTMP_GROUP_SETTINGS, {_sN: _rGS}),
@@ -1253,7 +1328,7 @@ STATIC_IMAGE_ACTIVATE_SCHEDULE_ACTION_SETTINGS: StaticSchema = (
     n0,
     _SIASAS,
     0,
-    (_Du, _FIa, _FOa, _H, _Im, _IX, _IY, _La, _Op, _W),
+    (_Du, _FIa, _FOa, _H, _Im, _IX, _IY, _Lay, _Op, _W),
     (
         (lambda: schemas.INTEGER_MIN0, {_sN: _du}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _fIa}),
@@ -1273,7 +1348,7 @@ STATIC_IMAGE_DEACTIVATE_SCHEDULE_ACTION_SETTINGS: StaticSchema = (
     n0,
     _SIDSAS,
     0,
-    (_FOa, _La),
+    (_FOa, _Lay),
     (
         (lambda: schemas.INTEGER_MIN0, {_sN: _fOa}),
         (lambda: schemas.INTEGER_MIN0_MAX7, {_sN: _la}),
@@ -1285,7 +1360,7 @@ STATIC_IMAGE_OUTPUT_ACTIVATE_SCHEDULE_ACTION_SETTINGS: StaticSchema = (
     n0,
     _SIOASAS,
     0,
-    (_Du, _FIa, _FOa, _H, _Im, _IX, _IY, _La, _Op, _ONu, _W),
+    (_Du, _FIa, _FOa, _H, _Im, _IX, _IY, _Lay, _Op, _ONu, _W),
     (
         (lambda: schemas.INTEGER_MIN0, {_sN: _du}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _fIa}),
@@ -1306,7 +1381,7 @@ STATIC_IMAGE_OUTPUT_DEACTIVATE_SCHEDULE_ACTION_SETTINGS: StaticSchema = (
     n0,
     _SIODSAS,
     0,
-    (_FOa, _La, _ONu),
+    (_FOa, _Lay, _ONu),
     (
         (lambda: schemas.INTEGER_MIN0, {_sN: _fOa}),
         (lambda: schemas.INTEGER_MIN0_MAX7, {_sN: _la}),
@@ -1410,138 +1485,5 @@ SCHEDULE_ACTION_START_SETTINGS: StaticSchema = (
         (FIXED_MODE_SCHEDULE_ACTION_START_SETTINGS, {_sN: _fMSASS}),
         (FOLLOW_MODE_SCHEDULE_ACTION_START_SETTINGS, {_sN: _fMSASSo}),
         (IMMEDIATE_MODE_SCHEDULE_ACTION_START_SETTINGS, {_sN: _iMSASS}),
-    ),
-)
-
-SCHEDULE_ACTION: StaticSchema = (
-    18,
-    n0,
-    _SAc,
-    0,
-    (_ANc, _SAS, _SASS),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sN: _aN, _sm: None}),
-        (SCHEDULE_ACTION_SETTINGS, {_sO: None, _sN: _sAS, _sm: None}),
-        (SCHEDULE_ACTION_START_SETTINGS, {_sO: None, _sN: _sASS, _sm: None}),
-    ),
-)
-
-LIST_OF_SCHEDULE_ACTION: StaticSchema = (
-    16,
-    n0,
-    _lOSA,
-    0,
-    (_m,),
-    ((SCHEDULE_ACTION, 0),),
-)
-
-SDI_SOURCE_MODE: StaticSchema = (
-    14,
-    n0,
-    _SSMdi,
-    0,
-    (_QUADRANT, _INTERLEAVE),
-    ((-1, {_sV: _QUADRANT}), (-1, {_sV: _INTERLEAVE})),
-)
-
-SDI_SOURCE_STATE: StaticSchema = (
-    14,
-    n0,
-    _SSSd,
-    0,
-    (_IDLE, _IU, _DELETED),
-    ((-1, {_sV: _IDLE}), (-1, {_sV: _IU}), (-1, {_sV: _DELETED})),
-)
-
-SDI_SOURCE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _SST,
-    0,
-    (_SINGLE, _QUAD),
-    ((-1, {_sV: _SINGLE}), (-1, {_sV: _QUAD})),
-)
-
-SDI_SOURCE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _SSSdi,
-    0,
-    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
-        (SDI_SOURCE_MODE, {_sN: _mo}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (SDI_SOURCE_STATE, {_sN: _st}),
-        (SDI_SOURCE_TYPE, {_sN: _ty}),
-    ),
-)
-
-LIST_OF_SDI_SOURCE_SUMMARY: StaticSchema = (
-    16,
-    n0,
-    _lOSSS,
-    0,
-    (_m,),
-    ((SDI_SOURCE_SUMMARY, 0),),
-)
-
-STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP: StaticSchema = (3, n0, _sPAMSM, 0)
-
-SIGNAL_MAP_MONITOR_DEPLOYMENT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SMMDS,
-    0,
-    (_ND, _DRDC, _DRDF, _DRDIP, _DC, _DF___, _DIP, _DC_, _DF_, _DIP_),
-    (
-        (-1, {_sV: _ND}),
-        (-1, {_sV: _DRDC}),
-        (-1, {_sV: _DRDF}),
-        (-1, {_sV: _DRDIP}),
-        (-1, {_sV: _DC}),
-        (-1, {_sV: _DF___}),
-        (-1, {_sV: _DIP}),
-        (-1, {_sV: _DC_}),
-        (-1, {_sV: _DF_}),
-        (-1, {_sV: _DIP_}),
-    ),
-)
-
-SIGNAL_MAP_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SMS,
-    0,
-    (_CIP, _CC_, _CF, _UIP, _UC__, _UR, _UF, _READY, _NR_),
-    (
-        (-1, {_sV: _CIP}),
-        (-1, {_sV: _CC_}),
-        (-1, {_sV: _CF}),
-        (-1, {_sV: _UIP}),
-        (-1, {_sV: _UC__}),
-        (-1, {_sV: _UR}),
-        (-1, {_sV: _UF}),
-        (-1, {_sV: _READY}),
-        (-1, {_sV: _NR_}),
-    ),
-)
-
-SDI_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _SSd,
-    0,
-    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
-        (SDI_SOURCE_MODE, {_sN: _mo}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (SDI_SOURCE_STATE, {_sN: _st}),
-        (SDI_SOURCE_TYPE, {_sN: _ty}),
     ),
 )

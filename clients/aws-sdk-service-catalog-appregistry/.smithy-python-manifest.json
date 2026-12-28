@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "6b7f5ef3f55d602d740ed50b9f907075ee2b05370683954355033c589090b6d5",
+    "pyproject.toml": "24fa1bceea8f211f586186d33ea33e4ddcf5ad2d3f82c21e1f51d4b830a86624",
+    "src/aws_sdk_service_catalog_appregistry/__init__.py": "f3d8605508aaf8f647703d88c7064a578e279c45e2e7108b3160d006133413e6",
+    "src/aws_sdk_service_catalog_appregistry/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_service_catalog_appregistry/_private/endpoints.py": "cd83166c061b7bb82c1167eeb338f086b9ef7dca9d24f82e998bc5202d7ca1c1",
+    "src/aws_sdk_service_catalog_appregistry/_private/schemas.py": "1a7952e753da2e2a5ae8946c52794d129c6ab14b55f9346f554efdc3cbc94e28",
+    "src/aws_sdk_service_catalog_appregistry/_private/schemas_0.py": "f31cc23ea2c712f4c8a17b7af686da0232ceeee28094063e1b686e33740eab8a",
+    "src/aws_sdk_service_catalog_appregistry/_private/schemas_1.py": "f105995418031644494943d9dbb08f3594b923b86958a2eee5c2a63980417752",
+    "src/aws_sdk_service_catalog_appregistry/aio/__init__.py": "1d1524e7ac5dbb75c95856b379ff4ae4609727b602e15fc9801656ff47cb704f",
+    "src/aws_sdk_service_catalog_appregistry/aio/client.py": "372e1b53c2ea6460d838b58415687c0add8e6bc74c502578cfbddbefe569e9dd",
+    "src/aws_sdk_service_catalog_appregistry/aio/config.py": "59dc51b5c9d91be81d90ed804037a49000f4fa6681e2491dc40330b289c7893a",
+    "src/aws_sdk_service_catalog_appregistry/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_service_catalog_appregistry/client.py": "597df3b3ca4d39dcc8f70930f1fac27ff62097da20b1dbab730c33ee22e6c699",
+    "src/aws_sdk_service_catalog_appregistry/config.py": "381e28a07ae4ebb5be9e461acad214a880189d948bf105436f2d84c2060c8318",
+    "src/aws_sdk_service_catalog_appregistry/models.py": "6bc3a56d92771934312789c27d0c63d334c6b2d1233e2cf38a52e81d781ed084",
+    "src/aws_sdk_service_catalog_appregistry/models.pyi": "0a149c7e2bb486912486a6c9c69308fcc103430c049b0ad2c85c4a5bc227c673",
+    "src/aws_sdk_service_catalog_appregistry/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "286297f9b949736bf28cc9c3ef7f9fb9c36f602c6eddf2f5992c5f8d8faaf8d6",
+    "tests/test_endpoints.py": "9ffd8dccab5f0c948dd06cad5d7c3a8a57ccd59cad826aa8f4e5bd54c2847213",
+    "tests/test_model_conformance.py": "a7e33d3d2a58988e73d4ba6876c2ee6382e96ac99be4c1cb8f492ba0dd21b211",
+    "tests/test_restjson_protocol.py": "f3d4206887c2209f1b8f2fd6aea9c18fe97ea820def0802800345202f41384fc"
+  },
+  "version": 1
+}

@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "f6c1fed384dc66da5d0308ff375edd85c25e37a8061244a9f72c805019a48d6f",
+    "pyproject.toml": "e515887d197ec6d233894d076f45a4a8f89c10a808f1c30382f2c41fdc43e076",
+    "src/aws_sdk_geo_maps/__init__.py": "f30cc6bef3a7f26ce945ed6a6bd3fa8dc33c01ef4481ef2091f79105e5c933ca",
+    "src/aws_sdk_geo_maps/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_geo_maps/_private/endpoints.py": "11026602755e0038cf030db65960b051fd91ab10b45976ac1d66cd6929af2b6d",
+    "src/aws_sdk_geo_maps/_private/schemas.py": "ea50a472966f47b3a8ae7f1e454e69ec12ea98adc088dfab076d50c477d0427e",
+    "src/aws_sdk_geo_maps/aio/__init__.py": "21c1f9e964b11d0116fe462100006c5a298265ef7de8007a312e36a4c2e724aa",
+    "src/aws_sdk_geo_maps/aio/client.py": "07f69aa654496185d72d41758cd54da48b01c1fe1a7a2e4abe5d3181becf4d13",
+    "src/aws_sdk_geo_maps/aio/config.py": "5ba1c4f56abcc29d68834a76b22b9cbba860a2d4d1778eea874faa12e29f1b8b",
+    "src/aws_sdk_geo_maps/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_geo_maps/client.py": "dad5eea059e106dd87b3692704c6da273e63ab9595ee74c7ccc678583e9e865e",
+    "src/aws_sdk_geo_maps/config.py": "6e83ed622d80b9162cf80d23b417c8ce340d085fc96ec7644ca5c67a6aa451dd",
+    "src/aws_sdk_geo_maps/models.py": "5b5a6592cf18ee3b1e1ba5de1b5b323cbc9720bed8b98f44ffcd16171ac442f6",
+    "src/aws_sdk_geo_maps/models.pyi": "1bcf89b915c3aaabecc0c8865e458d3dd537d184758e1798f7b975e5ba2bd69c",
+    "src/aws_sdk_geo_maps/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "0d44c303a2c238100d74429385b4e9f532d59a229d8e0d3a3346039b6adf69b7",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "6d38c9f88f16420a107afa8104729f1feb1d53ef7c1754676c4a84d5c8e1b38a",
+    "tests/smoke/test_smoke.py": "fd56fd1e9b1ecb1152ee94f2d322fd115d2a0b7350aac6795ae85311270268a1",
+    "tests/test_endpoints.py": "14f341cd8fc2887ecd2cef0a452987b37e098fe6ed03352af3d2a73769aa7284",
+    "tests/test_model_conformance.py": "4b3f5c20ba1bf982a2a6505097cd615e1a9d05168dc8262f87d6d28e769339d7",
+    "tests/test_restjson_protocol.py": "5f6bc6423a7048cd4df89fc5fcc742b6f55bdc48f302b4e5d8c4c109d0a11c45"
+  },
+  "version": 1
+}

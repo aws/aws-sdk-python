@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "98ceef67521890002562068cb69605daea2551eb98083081fed22d8bb930dfdf",
+    "pyproject.toml": "c085b3d18f3e6d52caadb073ce3fc5b9cf9c4a8b7cd0cc956040374e1b19d5b4",
+    "src/aws_sdk_eventbridgev2/__init__.py": "f1bff1f6c12e5694ab9918568a0b7f39f5fa2082b73e83e93c3f798678c9b5c4",
+    "src/aws_sdk_eventbridgev2/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_eventbridgev2/_private/endpoints.py": "00c537c5cb58fd94dfee382ba6029d97c3fcf1feeca95dfbf6d7a9f710c59e34",
+    "src/aws_sdk_eventbridgev2/_private/schemas.py": "ffcf066120ea157c0750f20d4f2b00db8d52457f0bd7c86f9cef4ae559387676",
+    "src/aws_sdk_eventbridgev2/_private/schemas_0.py": "aee611cdf80679fd3f7a368a1e096241d1e622d6ee9d234246d317702ebb444d",
+    "src/aws_sdk_eventbridgev2/_private/schemas_1.py": "6b26031aab5b5146be43c701ade8065ce2adec55da6dbe43786aacd908b43e09",
+    "src/aws_sdk_eventbridgev2/_private/schemas_2.py": "71834f9722a4faae0bdfd92750b42246eb06629ffcbf16f7d31dbadc9bf2c840",
+    "src/aws_sdk_eventbridgev2/aio/__init__.py": "4dbc5d4544579897bc26e41f20bede3e5897bf953f19b6e40deaa27097af0460",
+    "src/aws_sdk_eventbridgev2/aio/client.py": "497571c6e01dec2aba4d50a91958a14bb9b87e197ac68f080a8d182dbc93dd3c",
+    "src/aws_sdk_eventbridgev2/aio/config.py": "d532af24a87584fa5c2c3d86f8152985a01fd0ffac486a65da6e529ede25d758",
+    "src/aws_sdk_eventbridgev2/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_eventbridgev2/client.py": "96de7a6b5becaa599fbc8f0bb7f06771796c915d87e6b591c754b24abf0faaf0",
+    "src/aws_sdk_eventbridgev2/config.py": "63a1d637ac2bc3ecd9eb63109c3b6e9bbdbeb76ad501e3ad48fef2188e3e7dde",
+    "src/aws_sdk_eventbridgev2/models.py": "5cf632eba753cbdb0f3ff1b3f5c830a9dbb8c2c579d7093270ce93b3945ff882",
+    "src/aws_sdk_eventbridgev2/models.pyi": "e349e0ac2b477a1f47fd0264037c445be65a24452185ceb43e1151eb029758a3",
+    "src/aws_sdk_eventbridgev2/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "3114c5c9ebaf88c1fcd516af4c32fecd563a71e3ab0e2876700498894b54f81a",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "120251f65ba8e01215c6b44d4547bff40ac442fc96e973dbc9ac280d0a0825e2",
+    "tests/smoke/test_smoke.py": "18e667dfa12e3b311a0a1eb7cd2c65658caf1b4e6c3f9716d115a69e234b5bde",
+    "tests/test_endpoints.py": "ba00649e0b2ee65103617f3c1eac068837eb14b6bd27589daf937616584aa703",
+    "tests/test_model_conformance.py": "ad57c3081057812ea8bda8432728b062d808ce0bde8321c2d261879b7e59a4cc",
+    "tests/test_rpcv2cbor_protocol.py": "1f96593f3b751335779cb822d6c719078000b4eee98dc5aac4e16baa843408a5"
+  },
+  "version": 1
+}

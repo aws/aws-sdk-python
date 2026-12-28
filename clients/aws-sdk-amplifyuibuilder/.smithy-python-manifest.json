@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "4bfe8b85ecd9492a24917002062cc6bd13a3cd19f8bc4f538c328257e152b72c",
+    "pyproject.toml": "3e9f3b2fd32eb2d2c53c779dfcb41f7b8e6d5ed2d41615979c45d84c0ade958d",
+    "src/aws_sdk_amplifyuibuilder/__init__.py": "5c0353352129f3a12e6c2157216126fff26552b097492a1da0a893f20ddb4ae6",
+    "src/aws_sdk_amplifyuibuilder/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_amplifyuibuilder/_private/endpoints.py": "612cf45a5938151fa8de141028075aff65bbb8f278de64dde11883e004c827da",
+    "src/aws_sdk_amplifyuibuilder/_private/schemas.py": "5b75f6f7cebeedc61df4300f923e9055b33af2f26b069c46680f734e2e0b5b26",
+    "src/aws_sdk_amplifyuibuilder/_private/schemas_0.py": "4145351c13c799e53cefed4734618f4993ab936ca473b7e9db59c126494bd609",
+    "src/aws_sdk_amplifyuibuilder/_private/schemas_1.py": "a07431c1d09499cadc5086d2e2a085fda8b9032267b21c9d54236ca2f9476765",
+    "src/aws_sdk_amplifyuibuilder/_private/schemas_2.py": "d13afbc22cf5e996947fd0681ed98913e170c625a49ef9841ba072e579914a44",
+    "src/aws_sdk_amplifyuibuilder/aio/__init__.py": "27464c6460d5c39f12190d80fb6a98b511da7439a3308ed3b7368d61b94f8d24",
+    "src/aws_sdk_amplifyuibuilder/aio/client.py": "30b1c3dd1f153fe062a54e19638365b8baac0c97ec28af7bf8b7e0ead274d0a8",
+    "src/aws_sdk_amplifyuibuilder/aio/config.py": "d805dd88e612ca97e6415edceff8120d26e9783a8b2a6635bbc8b7b58487a9a7",
+    "src/aws_sdk_amplifyuibuilder/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_amplifyuibuilder/client.py": "1f1f61ab34049baa9fbafab4071d0cf95459b333c453d22e4215c50e472c1d3c",
+    "src/aws_sdk_amplifyuibuilder/config.py": "00253780e93ec7cc7096e605c38866046f31c0ae98c9e94729a2038da251741c",
+    "src/aws_sdk_amplifyuibuilder/models.py": "f38bb6eab073b9694b6d08c7885358ed9e5ff0de662abdb986636bd02ae96bd7",
+    "src/aws_sdk_amplifyuibuilder/models.pyi": "8f1e9bc296534c426889fef3a2ca7fbf7b9f12ce600d2cb53868033ef128ad67",
+    "src/aws_sdk_amplifyuibuilder/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "8e61363f3b59b386f20afd5d7d8e31a17dea8c0144df51ef0c5d4c10e93d9fff",
+    "tests/test_endpoints.py": "06cbc4c14aa4041222af356c6562712dfec024d38a8137c2d57da60a67dceda0",
+    "tests/test_model_conformance.py": "d06be9c2e00d7a5ef5280a07b3218aae3b0356813c639d553d893609361c0779",
+    "tests/test_restjson_protocol.py": "09343269e2731e113c3a977ed750d14d3be69e895138ade99994b96c080a6e95"
+  },
+  "version": 1
+}

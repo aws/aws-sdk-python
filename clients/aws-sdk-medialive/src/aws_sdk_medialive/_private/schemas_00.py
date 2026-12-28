@@ -110,9 +110,28 @@ _sMMPA = "__stringMin7Max11PatternAws097"
 _ls_ = "__listOf__stringMin7Max11PatternAws097"
 _sPS = "__stringPatternS"
 _ls__ = "__listOf__stringPatternS"
+_ABM = "Ac4BitstreamMode"
+_CM = "COMPLETE_MAIN"
+_sV = "smithy.api#enumValue"
+_EMERGENCY = "EMERGENCY"
+_ACM = "Ac4CodingMode"
+_CM_ = "CODING_MODE_2_0"
+_CM__ = "CODING_MODE_5_1"
+_CM___ = "CODING_MODE_5_1_4"
+_AB = "Ac4Bed"
+_BM = "BitstreamMode"
+_sN = "smithy.api#jsonName"
+_bM = "bitstreamMode"
+_CMo = "CodingMode"
+_cM = "codingMode"
+_AP = "Ac4Presentation"
+_B = "Bed"
+_be = "bed"
+_N = "Name"
+_n = "name"
+_lOAP = "__listOfAc4Presentation"
 _OLR = "OutputLocationRef"
 _DRI = "DestinationRefId"
-_sN = "smithy.api#jsonName"
 _dRI = "destinationRefId"
 _AD = "AdditionalDestinations"
 _D = "Destination"
@@ -126,7 +145,7 @@ _g = "gain"
 _IC = "InputChannel"
 _iC = "inputChannel"
 _lOICL = "__listOfInputChannelLevel"
-_ACM = "AudioChannelMapping"
+_ACMu = "AudioChannelMapping"
 _ICLn = "InputChannelLevels"
 _iCL = "inputChannelLevels"
 _OC = "OutputChannel"
@@ -134,11 +153,9 @@ _oC = "outputChannel"
 _lOACM = "__listOfAudioChannelMapping"
 _DRA = "DashRoleAudio"
 _ALTERNATE = "ALTERNATE"
-_sV = "smithy.api#enumValue"
 _COMMENTARY = "COMMENTARY"
 _DESCRIPTION = "DESCRIPTION"
 _DUB = "DUB"
-_EMERGENCY = "EMERGENCY"
 _EAI = "ENHANCED_AUDIO_INTELLIGIBILITY"
 _EAI_ = "ENHANCED-AUDIO-INTELLIGIBILITY"
 _KARAOKE = "KARAOKE"
@@ -221,14 +238,12 @@ _AWS = "AudioWatermarkSettings"
 _nWS = "nielsenWatermarksSettings"
 _ACMa = "AacCodingMode"
 _ARM = "AD_RECEIVER_MIX"
-_CM = "CODING_MODE_1_0"
-_CM_ = "CODING_MODE_1_1"
-_CM__ = "CODING_MODE_2_0"
-_CM___ = "CODING_MODE_5_1"
+_CM____ = "CODING_MODE_1_0"
+_CM_____ = "CODING_MODE_1_1"
 _AIT = "AacInputType"
 _BMA = "BROADCASTER_MIXED_AD"
 _NORMAL = "NORMAL"
-_AP = "AacProfile"
+_APa = "AacProfile"
 _HEV = "HEV1"
 _HEV_ = "HEV2"
 _LC = "LC"
@@ -246,10 +261,8 @@ _LOW = "LOW"
 _MH = "MEDIUM_HIGH"
 _ML = "MEDIUM_LOW"
 _ASa = "AacSettings"
-_B = "Bitrate"
+_Bi = "Bitrate"
 _bi = "bitrate"
-_CMo = "CodingMode"
-_cM = "codingMode"
 _IT = "InputType"
 _iT = "inputType"
 _P = "Profile"
@@ -266,8 +279,7 @@ _VQ = "VbrQuality"
 _vQ = "vbrQuality"
 _AAC = "Ac3AttenuationControl"
 _AD_ = "ATTENUATE_3_DB"
-_ABM = "Ac3BitstreamMode"
-_CM____ = "COMPLETE_MAIN"
+_ABMc = "Ac3BitstreamMode"
 _DIALOGUE = "DIALOGUE"
 _MAE = "MUSIC_AND_EFFECTS"
 _VI = "VISUALLY_IMPAIRED"
@@ -279,8 +291,6 @@ _FS = "FILM_STANDARD"
 _ALF = "Ac3LfeFilter"
 _AMC = "Ac3MetadataControl"
 _ASc = "Ac3Settings"
-_BM = "BitstreamMode"
-_bM = "bitstreamMode"
 _Di = "Dialnorm"
 _di = "dialnorm"
 _DP = "DrcProfile"
@@ -291,15 +301,69 @@ _MC = "MetadataControl"
 _mC = "metadataControl"
 _ACt = "AttenuationControl"
 _aCt = "attenuationControl"
-_EACM = "Eac3AtmosCodingMode"
-_CM_____ = "CODING_MODE_5_1_4"
-_CM______ = "CODING_MODE_7_1_4"
-_CM_______ = "CODING_MODE_9_1_6"
-_EADL = "Eac3AtmosDrcLine"
+_ADPc = "Ac4DrcProfile"
+_AUTO = "AUTO"
 _FL = "FILM_LIGHT"
 _ML_ = "MUSIC_LIGHT"
 _MS = "MUSIC_STANDARD"
 _SPEECH = "SPEECH"
+_AHDG = "Ac4HeightDownmixGain"
+_G_ = "GAIN_0_0"
+_GM = "GAIN_MINUS_12_0"
+_GM_ = "GAIN_MINUS_1_5"
+_GM__ = "GAIN_MINUS_3_0"
+_GM___ = "GAIN_MINUS_4_5"
+_GM____ = "GAIN_MINUS_6_0"
+_GM_____ = "GAIN_MINUS_9_0"
+_GMI = "GAIN_MINUS_INF"
+_AHDT = "Ac4HeightDownmixTarget"
+_FRONT = "FRONT"
+_FAS = "FRONT_AND_SURROUND"
+_SURROUND = "SURROUND"
+_ACML = "Ac4CenterMixLevel"
+_L = "LEVEL_0_0"
+_LM = "LEVEL_MINUS_1_5"
+_LM_ = "LEVEL_MINUS_3_0"
+_LM__ = "LEVEL_MINUS_4_5"
+_LM___ = "LEVEL_MINUS_6_0"
+_LP = "LEVEL_PLUS_1_5"
+_LP_ = "LEVEL_PLUS_3_0"
+_ASML = "Ac4SurroundMixLevel"
+_LMI = "LEVEL_MINUS_INF"
+_ASD = "Ac4StereoDownmix"
+_LR = "LO_RO"
+_LR_ = "LT_RT"
+_ASce = "Ac4Settings"
+_DEMG = "DialogueEnhancementMaxGain"
+_dEMG = "dialogueEnhancementMaxGain"
+_DRCFPT = "DynamicRangeCompressionFlatPanelTv"
+_dRCFPT = "dynamicRangeCompressionFlatPanelTv"
+_DRCHT = "DynamicRangeCompressionHomeTheater"
+_dRCHT = "dynamicRangeCompressionHomeTheater"
+_DRCPH = "DynamicRangeCompressionPortableHeadphones"
+_dRCPH = "dynamicRangeCompressionPortableHeadphones"
+_DRCPS = "DynamicRangeCompressionPortableSpeakers"
+_dRCPS = "dynamicRangeCompressionPortableSpeakers"
+_HDG = "HeightDownmixGain"
+_hDG = "heightDownmixGain"
+_HDT = "HeightDownmixTarget"
+_hDT = "heightDownmixTarget"
+_LRCML = "LoRoCenterMixLevel"
+_lRCML = "loRoCenterMixLevel"
+_LRSML = "LoRoSurroundMixLevel"
+_lRSML = "loRoSurroundMixLevel"
+_LRCMLt = "LtRtCenterMixLevel"
+_lRCMLt = "ltRtCenterMixLevel"
+_LRSMLt = "LtRtSurroundMixLevel"
+_lRSMLt = "ltRtSurroundMixLevel"
+_Pr = "Presentations"
+_pr = "presentations"
+_SD = "StereoDownmix"
+_sD = "stereoDownmix"
+_EACM = "Eac3AtmosCodingMode"
+_CM______ = "CODING_MODE_7_1_4"
+_CM_______ = "CODING_MODE_9_1_6"
+_EADL = "Eac3AtmosDrcLine"
 _EADR = "Eac3AtmosDrcRf"
 _EAS = "Eac3AtmosSettings"
 _DL = "DrcLine"
@@ -327,64 +391,10 @@ _NP = "NO_PASSTHROUGH"
 _WP = "WHEN_POSSIBLE"
 _EPCa = "Eac3PhaseControl"
 _NS = "NO_SHIFT"
-_SD = "SHIFT_90_DEGREES"
+_SD_ = "SHIFT_90_DEGREES"
 _ESD = "Eac3StereoDownmix"
 _DPL = "DPL2"
-_LR = "LO_RO"
-_LR_ = "LT_RT"
 _NI = "NOT_INDICATED"
-_ESEM = "Eac3SurroundExMode"
-_ESM = "Eac3SurroundMode"
-_ES = "Eac3Settings"
-_DF = "DcFilter"
-_dF = "dcFilter"
-_LCf = "LfeControl"
-_lC = "lfeControl"
-_LRCML = "LoRoCenterMixLevel"
-_lRCML = "loRoCenterMixLevel"
-_LRSML = "LoRoSurroundMixLevel"
-_lRSML = "loRoSurroundMixLevel"
-_LRCMLt = "LtRtCenterMixLevel"
-_lRCMLt = "ltRtCenterMixLevel"
-_LRSMLt = "LtRtSurroundMixLevel"
-_lRSMLt = "ltRtSurroundMixLevel"
-_PCa = "PassthroughControl"
-_pCa = "passthroughControl"
-_PCh = "PhaseControl"
-_pCh = "phaseControl"
-_SDt = "StereoDownmix"
-_sD = "stereoDownmix"
-_SEM = "SurroundExMode"
-_sEM = "surroundExMode"
-_SM = "SurroundMode"
-_sM = "surroundMode"
-_MCM = "Mp2CodingMode"
-_MSp = "Mp2Settings"
-_PTS = "PassThroughSettings"
-_WCM = "WavCodingMode"
-_CM_________ = "CODING_MODE_4_0"
-_CM__________ = "CODING_MODE_8_0"
-_WS = "WavSettings"
-_BD = "BitDepth"
-_bD = "bitDepth"
-_ACS = "AudioCodecSettings"
-_aS = "aacSettings"
-_aSc = "ac3Settings"
-_eAS = "eac3AtmosSettings"
-_eS = "eac3Settings"
-_mS = "mp2Settings"
-_pTS = "passThroughSettings"
-_wS = "wavSettings"
-_DDA = "DvbDashAccessibility"
-_DVI = "DVBDASH_1_VISUALLY_IMPAIRED"
-_DHOH = "DVBDASH_2_HARD_OF_HEARING"
-_DSC = "DVBDASH_3_SUPPLEMENTAL_COMMENTARY"
-_DDC = "DVBDASH_4_DIRECTORS_COMMENTARY"
-_DEN = "DVBDASH_5_EDUCATIONAL_NOTES"
-_DMP = "DVBDASH_6_MAIN_PROGRAM"
-_DCF = "DVBDASH_7_CLEAN_FEED"
-_sMMtr = "__stringMin1Max35"
-_ADLCC = "AudioDescriptionLanguageCodeControl"
 
 BOOLEAN: StaticSchema = (2, n0, _b, 0)
 
@@ -709,6 +719,51 @@ LIST_OF_STRING_PATTERN_S: StaticSchema = (
     ((STRING_PATTERN_S, 0),),
 )
 
+AC4_BITSTREAM_MODE: StaticSchema = (
+    14,
+    n0,
+    _ABM,
+    0,
+    (_CM, _EMERGENCY),
+    ((-1, {_sV: _CM}), (-1, {_sV: _EMERGENCY})),
+)
+
+AC4_CODING_MODE: StaticSchema = (
+    14,
+    n0,
+    _ACM,
+    0,
+    (_CM_, _CM__, _CM___),
+    ((-1, {_sV: _CM_}), (-1, {_sV: _CM__}), (-1, {_sV: _CM___})),
+)
+
+AC4_BED: StaticSchema = (
+    18,
+    n0,
+    _AB,
+    0,
+    (_BM, _CMo),
+    ((AC4_BITSTREAM_MODE, {_sN: _bM}), (AC4_CODING_MODE, {_sN: _cM})),
+)
+
+AC4_PRESENTATION: StaticSchema = (
+    18,
+    n0,
+    _AP,
+    0,
+    (_B, _N),
+    ((AC4_BED, {_sN: _be}), (STRING, {_sN: _n})),
+)
+
+LIST_OF_AC4_PRESENTATION: StaticSchema = (
+    16,
+    n0,
+    _lOAP,
+    0,
+    (_m,),
+    ((AC4_PRESENTATION, 0),),
+)
+
 OUTPUT_LOCATION_REF: StaticSchema = (18, n0, _OLR, 0, (_DRI,), ((STRING, {_sN: _dRI}),))
 
 ADDITIONAL_DESTINATIONS: StaticSchema = (
@@ -753,7 +808,7 @@ LIST_OF_INPUT_CHANNEL_LEVEL: StaticSchema = (
 AUDIO_CHANNEL_MAPPING: StaticSchema = (
     18,
     n0,
-    _ACM,
+    _ACMu,
     0,
     (_ICLn, _OC),
     (
@@ -978,13 +1033,13 @@ AAC_CODING_MODE: StaticSchema = (
     n0,
     _ACMa,
     0,
-    (_ARM, _CM, _CM_, _CM__, _CM___),
+    (_ARM, _CM____, _CM_____, _CM_, _CM__),
     (
         (-1, {_sV: _ARM}),
-        (-1, {_sV: _CM}),
+        (-1, {_sV: _CM____}),
+        (-1, {_sV: _CM_____}),
         (-1, {_sV: _CM_}),
         (-1, {_sV: _CM__}),
-        (-1, {_sV: _CM___}),
     ),
 )
 
@@ -1000,7 +1055,7 @@ AAC_INPUT_TYPE: StaticSchema = (
 AAC_PROFILE: StaticSchema = (
     14,
     n0,
-    _AP,
+    _APa,
     0,
     (_HEV, _HEV_, _LC),
     ((-1, {_sV: _HEV}), (-1, {_sV: _HEV_}), (-1, {_sV: _LC})),
@@ -1047,7 +1102,7 @@ AAC_SETTINGS: StaticSchema = (
     n0,
     _ASa,
     0,
-    (_B, _CMo, _IT, _P, _RCM, _RF, _SR, _Sp, _VQ),
+    (_Bi, _CMo, _IT, _P, _RCM, _RF, _SR, _Sp, _VQ),
     (
         (DOUBLE, {_sN: _bi}),
         (AAC_CODING_MODE, {_sN: _cM}),
@@ -1073,12 +1128,12 @@ AC3_ATTENUATION_CONTROL: StaticSchema = (
 AC3_BITSTREAM_MODE: StaticSchema = (
     14,
     n0,
-    _ABM,
+    _ABMc,
     0,
-    (_COMMENTARY, _CM____, _DIALOGUE, _EMERGENCY, _HI, _MAE, _VI, _VO),
+    (_COMMENTARY, _CM, _DIALOGUE, _EMERGENCY, _HI, _MAE, _VI, _VO),
     (
         (-1, {_sV: _COMMENTARY}),
-        (-1, {_sV: _CM____}),
+        (-1, {_sV: _CM}),
         (-1, {_sV: _DIALOGUE}),
         (-1, {_sV: _EMERGENCY}),
         (-1, {_sV: _HI}),
@@ -1093,8 +1148,8 @@ AC3_CODING_MODE: StaticSchema = (
     n0,
     _ACMc,
     0,
-    (_CM, _CM_, _CM__, _CML),
-    ((-1, {_sV: _CM}), (-1, {_sV: _CM_}), (-1, {_sV: _CM__}), (-1, {_sV: _CML})),
+    (_CM____, _CM_____, _CM_, _CML),
+    ((-1, {_sV: _CM____}), (-1, {_sV: _CM_____}), (-1, {_sV: _CM_}), (-1, {_sV: _CML})),
 )
 
 AC3_DRC_PROFILE: StaticSchema = (
@@ -1129,7 +1184,7 @@ AC3_SETTINGS: StaticSchema = (
     n0,
     _ASc,
     0,
-    (_B, _BM, _CMo, _Di, _DP, _LF, _MC, _ACt),
+    (_Bi, _BM, _CMo, _Di, _DP, _LF, _MC, _ACt),
     (
         (DOUBLE, {_sN: _bi}),
         (AC3_BITSTREAM_MODE, {_sN: _bM}),
@@ -1142,13 +1197,146 @@ AC3_SETTINGS: StaticSchema = (
     ),
 )
 
+AC4_DRC_PROFILE: StaticSchema = (
+    14,
+    n0,
+    _ADPc,
+    0,
+    (_AUTO, _FL, _FS, _ML_, _MS, _NONE, _SPEECH),
+    (
+        (-1, {_sV: _AUTO}),
+        (-1, {_sV: _FL}),
+        (-1, {_sV: _FS}),
+        (-1, {_sV: _ML_}),
+        (-1, {_sV: _MS}),
+        (-1, {_sV: _NONE}),
+        (-1, {_sV: _SPEECH}),
+    ),
+)
+
+AC4_HEIGHT_DOWNMIX_GAIN: StaticSchema = (
+    14,
+    n0,
+    _AHDG,
+    0,
+    (_AUTO, _G_, _GM, _GM_, _GM__, _GM___, _GM____, _GM_____, _GMI),
+    (
+        (-1, {_sV: _AUTO}),
+        (-1, {_sV: _G_}),
+        (-1, {_sV: _GM}),
+        (-1, {_sV: _GM_}),
+        (-1, {_sV: _GM__}),
+        (-1, {_sV: _GM___}),
+        (-1, {_sV: _GM____}),
+        (-1, {_sV: _GM_____}),
+        (-1, {_sV: _GMI}),
+    ),
+)
+
+AC4_HEIGHT_DOWNMIX_TARGET: StaticSchema = (
+    14,
+    n0,
+    _AHDT,
+    0,
+    (_AUTO, _FRONT, _FAS, _SURROUND),
+    (
+        (-1, {_sV: _AUTO}),
+        (-1, {_sV: _FRONT}),
+        (-1, {_sV: _FAS}),
+        (-1, {_sV: _SURROUND}),
+    ),
+)
+
+AC4_CENTER_MIX_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _ACML,
+    0,
+    (_AUTO, _L, _LM, _LM_, _LM__, _LM___, _LP, _LP_),
+    (
+        (-1, {_sV: _AUTO}),
+        (-1, {_sV: _L}),
+        (-1, {_sV: _LM}),
+        (-1, {_sV: _LM_}),
+        (-1, {_sV: _LM__}),
+        (-1, {_sV: _LM___}),
+        (-1, {_sV: _LP}),
+        (-1, {_sV: _LP_}),
+    ),
+)
+
+AC4_SURROUND_MIX_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _ASML,
+    0,
+    (_AUTO, _L, _LM, _LM_, _LM__, _LM___, _LMI),
+    (
+        (-1, {_sV: _AUTO}),
+        (-1, {_sV: _L}),
+        (-1, {_sV: _LM}),
+        (-1, {_sV: _LM_}),
+        (-1, {_sV: _LM__}),
+        (-1, {_sV: _LM___}),
+        (-1, {_sV: _LMI}),
+    ),
+)
+
+AC4_STEREO_DOWNMIX: StaticSchema = (
+    14,
+    n0,
+    _ASD,
+    0,
+    (_AUTO, _LR, _LR_),
+    ((-1, {_sV: _AUTO}), (-1, {_sV: _LR}), (-1, {_sV: _LR_})),
+)
+
+AC4_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ASce,
+    0,
+    (
+        _Bi,
+        _DEMG,
+        _DRCFPT,
+        _DRCHT,
+        _DRCPH,
+        _DRCPS,
+        _HDG,
+        _HDT,
+        _LRCML,
+        _LRSML,
+        _LRCMLt,
+        _LRSMLt,
+        _Pr,
+        _SD,
+    ),
+    (
+        (DOUBLE, {_sN: _bi}),
+        (DOUBLE, {_sN: _dEMG}),
+        (AC4_DRC_PROFILE, {_sN: _dRCFPT}),
+        (AC4_DRC_PROFILE, {_sN: _dRCHT}),
+        (AC4_DRC_PROFILE, {_sN: _dRCPH}),
+        (AC4_DRC_PROFILE, {_sN: _dRCPS}),
+        (AC4_HEIGHT_DOWNMIX_GAIN, {_sN: _hDG}),
+        (AC4_HEIGHT_DOWNMIX_TARGET, {_sN: _hDT}),
+        (AC4_CENTER_MIX_LEVEL, {_sN: _lRCML}),
+        (AC4_SURROUND_MIX_LEVEL, {_sN: _lRSML}),
+        (AC4_CENTER_MIX_LEVEL, {_sN: _lRCMLt}),
+        (AC4_SURROUND_MIX_LEVEL, {_sN: _lRSMLt}),
+        (LIST_OF_AC4_PRESENTATION, {_sN: _pr}),
+        (AC4_STEREO_DOWNMIX, {_sN: _sD}),
+    ),
+)
+
 EAC3_ATMOS_CODING_MODE: StaticSchema = (
     14,
     n0,
     _EACM,
     0,
-    (_CM_____, _CM______, _CM_______),
-    ((-1, {_sV: _CM_____}), (-1, {_sV: _CM______}), (-1, {_sV: _CM_______})),
+    (_CM___, _CM______, _CM_______),
+    ((-1, {_sV: _CM___}), (-1, {_sV: _CM______}), (-1, {_sV: _CM_______})),
 )
 
 EAC3_ATMOS_DRC_LINE: StaticSchema = (
@@ -1188,7 +1376,7 @@ EAC3_ATMOS_SETTINGS: StaticSchema = (
     n0,
     _EAS,
     0,
-    (_B, _CMo, _Di, _DL, _DR, _HT, _ST),
+    (_Bi, _CMo, _Di, _DL, _DR, _HT, _ST),
     (
         (DOUBLE, {_sN: _bi}),
         (EAC3_ATMOS_CODING_MODE, {_sN: _cM}),
@@ -1214,10 +1402,10 @@ EAC3_BITSTREAM_MODE: StaticSchema = (
     n0,
     _EBM,
     0,
-    (_COMMENTARY, _CM____, _EMERGENCY, _HI, _VI),
+    (_COMMENTARY, _CM, _EMERGENCY, _HI, _VI),
     (
         (-1, {_sV: _COMMENTARY}),
-        (-1, {_sV: _CM____}),
+        (-1, {_sV: _CM}),
         (-1, {_sV: _EMERGENCY}),
         (-1, {_sV: _HI}),
         (-1, {_sV: _VI}),
@@ -1229,8 +1417,8 @@ EAC3_CODING_MODE: StaticSchema = (
     n0,
     _ECM,
     0,
-    (_CM, _CM__, _CM________),
-    ((-1, {_sV: _CM}), (-1, {_sV: _CM__}), (-1, {_sV: _CM________})),
+    (_CM____, _CM_, _CM________),
+    ((-1, {_sV: _CM____}), (-1, {_sV: _CM_}), (-1, {_sV: _CM________})),
 )
 
 EAC3_DC_FILTER: StaticSchema = (
@@ -1315,8 +1503,8 @@ EAC3_PHASE_CONTROL: StaticSchema = (
     n0,
     _EPCa,
     0,
-    (_NS, _SD),
-    ((-1, {_sV: _NS}), (-1, {_sV: _SD})),
+    (_NS, _SD_),
+    ((-1, {_sV: _NS}), (-1, {_sV: _SD_})),
 )
 
 EAC3_STEREO_DOWNMIX: StaticSchema = (
@@ -1326,161 +1514,4 @@ EAC3_STEREO_DOWNMIX: StaticSchema = (
     0,
     (_DPL, _LR, _LR_, _NI),
     ((-1, {_sV: _DPL}), (-1, {_sV: _LR}), (-1, {_sV: _LR_}), (-1, {_sV: _NI})),
-)
-
-EAC3_SURROUND_EX_MODE: StaticSchema = (
-    14,
-    n0,
-    _ESEM,
-    0,
-    (_DISABLED, _ENABLED, _NI),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED}), (-1, {_sV: _NI})),
-)
-
-EAC3_SURROUND_MODE: StaticSchema = (
-    14,
-    n0,
-    _ESM,
-    0,
-    (_DISABLED, _ENABLED, _NI),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED}), (-1, {_sV: _NI})),
-)
-
-EAC3_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _ES,
-    0,
-    (
-        _ACt,
-        _B,
-        _BM,
-        _CMo,
-        _DF,
-        _Di,
-        _DL,
-        _DR,
-        _LCf,
-        _LF,
-        _LRCML,
-        _LRSML,
-        _LRCMLt,
-        _LRSMLt,
-        _MC,
-        _PCa,
-        _PCh,
-        _SDt,
-        _SEM,
-        _SM,
-    ),
-    (
-        (EAC3_ATTENUATION_CONTROL, {_sN: _aCt}),
-        (DOUBLE, {_sN: _bi}),
-        (EAC3_BITSTREAM_MODE, {_sN: _bM}),
-        (EAC3_CODING_MODE, {_sN: _cM}),
-        (EAC3_DC_FILTER, {_sN: _dF}),
-        (INTEGER_MIN1_MAX31, {_sN: _di}),
-        (EAC3_DRC_LINE, {_sN: _dL}),
-        (EAC3_DRC_RF, {_sN: _dR}),
-        (EAC3_LFE_CONTROL, {_sN: _lC}),
-        (EAC3_LFE_FILTER, {_sN: _lF}),
-        (DOUBLE, {_sN: _lRCML}),
-        (DOUBLE, {_sN: _lRSML}),
-        (DOUBLE, {_sN: _lRCMLt}),
-        (DOUBLE, {_sN: _lRSMLt}),
-        (EAC3_METADATA_CONTROL, {_sN: _mC}),
-        (EAC3_PASSTHROUGH_CONTROL, {_sN: _pCa}),
-        (EAC3_PHASE_CONTROL, {_sN: _pCh}),
-        (EAC3_STEREO_DOWNMIX, {_sN: _sD}),
-        (EAC3_SURROUND_EX_MODE, {_sN: _sEM}),
-        (EAC3_SURROUND_MODE, {_sN: _sM}),
-    ),
-)
-
-MP2_CODING_MODE: StaticSchema = (
-    14,
-    n0,
-    _MCM,
-    0,
-    (_CM, _CM__),
-    ((-1, {_sV: _CM}), (-1, {_sV: _CM__})),
-)
-
-MP2_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MSp,
-    0,
-    (_B, _CMo, _SR),
-    ((DOUBLE, {_sN: _bi}), (MP2_CODING_MODE, {_sN: _cM}), (DOUBLE, {_sN: _sR})),
-)
-
-PASS_THROUGH_SETTINGS: StaticSchema = (18, n0, _PTS, 0)
-
-WAV_CODING_MODE: StaticSchema = (
-    14,
-    n0,
-    _WCM,
-    0,
-    (_CM, _CM__, _CM_________, _CM__________),
-    (
-        (-1, {_sV: _CM}),
-        (-1, {_sV: _CM__}),
-        (-1, {_sV: _CM_________}),
-        (-1, {_sV: _CM__________}),
-    ),
-)
-
-WAV_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _WS,
-    0,
-    (_BD, _CMo, _SR),
-    ((DOUBLE, {_sN: _bD}), (WAV_CODING_MODE, {_sN: _cM}), (DOUBLE, {_sN: _sR})),
-)
-
-AUDIO_CODEC_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _ACS,
-    0,
-    (_ASa, _ASc, _EAS, _ES, _MSp, _PTS, _WS),
-    (
-        (AAC_SETTINGS, {_sN: _aS}),
-        (AC3_SETTINGS, {_sN: _aSc}),
-        (EAC3_ATMOS_SETTINGS, {_sN: _eAS}),
-        (EAC3_SETTINGS, {_sN: _eS}),
-        (MP2_SETTINGS, {_sN: _mS}),
-        (PASS_THROUGH_SETTINGS, {_sN: _pTS}),
-        (WAV_SETTINGS, {_sN: _wS}),
-    ),
-)
-
-DVB_DASH_ACCESSIBILITY: StaticSchema = (
-    14,
-    n0,
-    _DDA,
-    0,
-    (_DVI, _DHOH, _DSC, _DDC, _DEN, _DMP, _DCF),
-    (
-        (-1, {_sV: _DVI}),
-        (-1, {_sV: _DHOH}),
-        (-1, {_sV: _DSC}),
-        (-1, {_sV: _DDC}),
-        (-1, {_sV: _DEN}),
-        (-1, {_sV: _DMP}),
-        (-1, {_sV: _DCF}),
-    ),
-)
-
-STRING_MIN1_MAX35: StaticSchema = (3, n0, _sMMtr, 0)
-
-AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL: StaticSchema = (
-    14,
-    n0,
-    _ADLCC,
-    0,
-    (_FI, _UC),
-    ((-1, {_sV: _FI}), (-1, {_sV: _UC})),
 )

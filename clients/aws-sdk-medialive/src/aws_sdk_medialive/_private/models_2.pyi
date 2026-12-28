@@ -14,10 +14,6 @@ from ..models import (
     AbWatermarkingCustomProfileDict,
     AbWatermarkingVmaskProfile,
     AbWatermarkingVmaskProfileDict,
-    ArchiveGroupSettings,
-    ArchiveGroupSettingsDict,
-    ArchiveOutputSettings,
-    ArchiveOutputSettingsDict,
     AudioSelector,
     AudioSelectorDict,
     CaptionLanguageMapping,
@@ -30,64 +26,42 @@ from ..models import (
     CloudWatchAlarmTemplateGroupSummary,
     CloudWatchAlarmTemplateSummary,
     ClusterAlert,
-    CmafIngestGroupSettings,
-    CmafIngestGroupSettingsDict,
-    CmafIngestOutputSettings,
-    CmafIngestOutputSettingsDict,
     DescribeChannelPlacementGroupSummary,
     DescribeClusterSummary,
     DescribeNetworkSummary,
     DescribeNodeSummary,
-    DisabledLockingSettings,
-    DisabledLockingSettingsDict,
     DvbNitSettings,
     DvbNitSettingsDict,
     DvbSdtSettings,
     DvbSdtSettingsDict,
     DvbTdtSettings,
     DvbTdtSettingsDict,
-    EpochLockingSettings,
-    EpochLockingSettingsDict,
     EventBridgeRuleTemplateGroupSummary,
     EventBridgeRuleTemplateSummary,
     FollowerChannelSettings,
     FollowerChannelSettingsDict,
-    FrameCaptureGroupSettings,
-    FrameCaptureGroupSettingsDict,
-    FrameCaptureOutputSettings,
-    FrameCaptureOutputSettingsDict,
-    HlsGroupSettings,
-    HlsGroupSettingsDict,
     HlsInputSettings,
     HlsInputSettingsDict,
-    HlsOutputSettings,
-    HlsOutputSettingsDict,
     HtmlMotionGraphicsSettings,
     HtmlMotionGraphicsSettingsDict,
     Input,
     InputClippingSettings,
     InputClippingSettingsDict,
-    PipelineLockingSettings,
-    PipelineLockingSettingsDict,
-    PipelinePauseStateSettings,
-    PipelinePauseStateSettingsDict,
+    OutputGroupSettings,
+    OutputGroupSettingsDict,
+    OutputLocationRef,
+    OutputLocationRefDict,
+    OutputSettings,
+    OutputSettingsDict,
     PrimaryChannelSettings,
     PrimaryChannelSettingsDict,
     Reservation,
     ReservationResourceSpecification,
-    RtmpGroupSettings,
-    RtmpGroupSettingsDict,
-    RtmpOutputSettings,
-    RtmpOutputSettingsDict,
     SdiSourceSummary,
     ServiceError,
     SignalMapSummary,
-    SrtGroupSettings,
-    SrtGroupSettingsDict,
     SrtOutputDestinationSettings,
     SrtOutputDestinationSettingsDict,
-    SrtOutputSettings,
-    SrtOutputSettingsDict,
     StaticKeySettings,
     StaticKeySettingsDict,
     TemporalFilterSettings,
@@ -95,14 +69,280 @@ from ..models import (
     TimecodeBurninSettings,
     TimecodeBurninSettingsDict,
     TransferringInputDeviceSummary,
-    UdpGroupSettings,
-    UdpGroupSettingsDict,
-    UdpOutputSettings,
-    UdpOutputSettingsDict,
     VideoSelector,
     VideoSelectorDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class InputDestination(_SerdeShape):
+    """The settings for a PUSH type input."""
+
+    ip: str | None = ...
+    """
+    The system-generated static IP address of endpoint. It remains fixed for
+    the lifetime of the input.
+    """
+    port: str | None = ...
+    """The port number for the input."""
+    url: str | None = ...
+    """This represents the endpoint that the customer stream will be pushed to."""
+    vpc: InputDestinationVpc | None = ...
+    """The properties for a VPC type input destination."""
+    network: str | None = ...
+    """The ID of the attached network."""
+    network_routes: list[InputDestinationRoute] | None = ...
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+
+@dataclass(kw_only=True)
+class InputDestinationRequest(_SerdeShape):
+    """Endpoint settings for a PUSH type input."""
+
+    stream_name: str | None = ...
+    """A unique name for the location the RTMP stream is being pushed to."""
+    network: str | None = ...
+    """
+    If the push input has an input location of ON-PREM, ID the ID of the
+    attached network.
+    """
+    network_routes: list[InputRequestDestinationRoute] | None = ...
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+    static_ip_address: str | None = ...
+    """
+    If the push input has an input location of ON-PREM it's optional to
+    specify what the ip address of the input is going to be on the customer
+    local network.
+    """
+
+class InputDestinationRequestDict(TypedDict, total=False):
+    """Dictionary form of `InputDestinationRequest`."""
+
+    stream_name: str | None
+    """A unique name for the location the RTMP stream is being pushed to."""
+    network: str | None
+    """
+    If the push input has an input location of ON-PREM, ID the ID of the
+    attached network.
+    """
+    network_routes: (
+        Sequence[InputRequestDestinationRoute | InputRequestDestinationRouteDict] | None
+    )
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+    static_ip_address: str | None
+    """
+    If the push input has an input location of ON-PREM it's optional to
+    specify what the ip address of the input is going to be on the customer
+    local network.
+    """
+
+@dataclass(kw_only=True)
+class InputDestinationRoute(_SerdeShape):
+    """A network route configuration."""
+
+    cidr: str | None = ...
+    """The CIDR of the route."""
+    gateway: str | None = ...
+    """An optional gateway for the route."""
+
+@dataclass(kw_only=True)
+class InputDestinationVpc(_SerdeShape):
+    """The properties for a VPC type input destination."""
+
+    availability_zone: str | None = ...
+    """The availability zone of the Input destination."""
+    network_interface_id: str | None = ...
+    """The network interface ID of the Input destination in the VPC."""
+
+class InputDeviceActiveInput(UnknownEnumMixin, StrEnum):
+    """The source at the input device that is currently active."""
+
+    HDMI = "HDMI"
+    SDI = "SDI"
+
+class InputDeviceCodec(UnknownEnumMixin, StrEnum):
+    """The codec to use on the video that the device produces."""
+
+    HEVC = "HEVC"
+    AVC = "AVC"
+
+@dataclass(kw_only=True)
+class InputDeviceConfigurableAudioChannelPairConfig(_SerdeShape):
+    """
+    One audio configuration that specifies the format for one audio pair
+    that the device produces as output.
+    """
+
+    id: int | None = ...
+    """The ID for one audio pair configuration, a value from 1 to 8."""
+    profile: str | None = ...
+    """
+    The profile to set for one audio pair configuration. Choose an
+    enumeration value. Each value describes one audio configuration using
+    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
+    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
+    case the device won't produce audio for this pair.
+    """
+
+class InputDeviceConfigurableAudioChannelPairConfigDict(TypedDict, total=False):
+    """Dictionary form of `InputDeviceConfigurableAudioChannelPairConfig`."""
+
+    id: int | None
+    """The ID for one audio pair configuration, a value from 1 to 8."""
+    profile: str | None
+    """
+    The profile to set for one audio pair configuration. Choose an
+    enumeration value. Each value describes one audio configuration using
+    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
+    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
+    case the device won't produce audio for this pair.
+    """
+
+class InputDeviceConfigurableAudioChannelPairProfile(UnknownEnumMixin, StrEnum):
+    """
+    Property of InputDeviceConfigurableAudioChannelPairConfig, which
+    configures one audio channel that the device produces.
+    """
+
+    DISABLED = "DISABLED"
+    VBR_AAC_HHE_16000 = "VBR-AAC_HHE-16000"
+    VBR_AAC_HE_64000 = "VBR-AAC_HE-64000"
+    VBR_AAC_LC_128000 = "VBR-AAC_LC-128000"
+    CBR_AAC_HQ_192000 = "CBR-AAC_HQ-192000"
+    CBR_AAC_HQ_256000 = "CBR-AAC_HQ-256000"
+    CBR_AAC_HQ_384000 = "CBR-AAC_HQ-384000"
+    CBR_AAC_HQ_512000 = "CBR-AAC_HQ-512000"
+
+@dataclass(kw_only=True)
+class InputDeviceConfigurableSettings(_SerdeShape):
+    """Configurable settings for the input device."""
+
+    configured_input: str | None = ...
+    """
+    The input source that you want to use. If the device has a source
+    connected to only one of its input ports, or if you don't care which
+    source the device sends, specify Auto. If the device has sources
+    connected to both its input ports, and you want to use a specific
+    source, specify the source.
+    """
+    max_bitrate: int | None = ...
+    """
+    The maximum bitrate in bits per second. Set a value here to throttle the
+    bitrate of the source video.
+    """
+    latency_ms: int | None = ...
+    """The Link device's buffer size (latency) in milliseconds (ms)."""
+    codec: str | None = ...
+    """
+    Choose the codec for the video that the device produces. Only UHD
+    devices can specify this parameter.
+    """
+    mediaconnect_settings: InputDeviceMediaConnectConfigurableSettings | None = ...
+    """
+    To attach this device to a MediaConnect flow, specify these parameters.
+    To detach an existing flow, enter {} for the value of
+    mediaconnectSettings. Only UHD devices can specify this parameter.
+    """
+    audio_channel_pairs: (
+        list[InputDeviceConfigurableAudioChannelPairConfig] | None
+    ) = ...
+    """
+    An array of eight audio configurations, one for each audio pair in the
+    source. Set up each audio configuration either to exclude the pair, or
+    to format it and include it in the output from the device. This
+    parameter applies only to UHD devices, and only when the device is
+    configured as the source for a MediaConnect flow. For an HD device, you
+    configure the audio by setting up audio selectors in the channel
+    configuration.
+    """
+    input_resolution: str | None = ...
+    """
+    Choose the resolution of the Link device's source (HD or UHD). Make
+    sure the resolution matches the current source from the device. This
+    value determines MediaLive resource allocation and billing for this
+    input. Only UHD devices can specify this parameter.
+    """
+
+class InputDeviceConfigurableSettingsDict(TypedDict, total=False):
+    """Dictionary form of `InputDeviceConfigurableSettings`."""
+
+    configured_input: str | None
+    """
+    The input source that you want to use. If the device has a source
+    connected to only one of its input ports, or if you don't care which
+    source the device sends, specify Auto. If the device has sources
+    connected to both its input ports, and you want to use a specific
+    source, specify the source.
+    """
+    max_bitrate: int | None
+    """
+    The maximum bitrate in bits per second. Set a value here to throttle the
+    bitrate of the source video.
+    """
+    latency_ms: int | None
+    """The Link device's buffer size (latency) in milliseconds (ms)."""
+    codec: str | None
+    """
+    Choose the codec for the video that the device produces. Only UHD
+    devices can specify this parameter.
+    """
+    mediaconnect_settings: (
+        InputDeviceMediaConnectConfigurableSettings
+        | InputDeviceMediaConnectConfigurableSettingsDict
+        | None
+    )
+    """
+    To attach this device to a MediaConnect flow, specify these parameters.
+    To detach an existing flow, enter {} for the value of
+    mediaconnectSettings. Only UHD devices can specify this parameter.
+    """
+    audio_channel_pairs: (
+        Sequence[
+            InputDeviceConfigurableAudioChannelPairConfig
+            | InputDeviceConfigurableAudioChannelPairConfigDict
+        ]
+        | None
+    )
+    """
+    An array of eight audio configurations, one for each audio pair in the
+    source. Set up each audio configuration either to exclude the pair, or
+    to format it and include it in the output from the device. This
+    parameter applies only to UHD devices, and only when the device is
+    configured as the source for a MediaConnect flow. For an HD device, you
+    configure the audio by setting up audio selectors in the channel
+    configuration.
+    """
+    input_resolution: str | None
+    """
+    Choose the resolution of the Link device's source (HD or UHD). Make
+    sure the resolution matches the current source from the device. This
+    value determines MediaLive resource allocation and billing for this
+    input. Only UHD devices can specify this parameter.
+    """
+
+class InputDeviceConfiguredInput(UnknownEnumMixin, StrEnum):
+    """The source to activate (use) from the input device."""
+
+    AUTO = "AUTO"
+    HDMI = "HDMI"
+    SDI = "SDI"
+
+class InputDeviceConnectionState(UnknownEnumMixin, StrEnum):
+    """The state of the connection between the input device and AWS."""
+
+    DISCONNECTED = "DISCONNECTED"
+    CONNECTED = "CONNECTED"
 
 @dataclass(kw_only=True)
 class InputDeviceHdSettings(_SerdeShape):
@@ -6298,268 +6538,3 @@ class OutputGroupDict(TypedDict, total=False):
     """Settings associated with the output group."""
     outputs: Sequence[Output | OutputDict] | None
     """Placeholder documentation for __listOfOutput"""
-
-@dataclass(kw_only=True)
-class OutputGroupSettings(_SerdeShape):
-    """Output Group Settings"""
-
-    archive_group_settings: ArchiveGroupSettings | None = ...
-    """Archive Group Settings"""
-    frame_capture_group_settings: FrameCaptureGroupSettings | None = ...
-    """Frame Capture Group Settings"""
-    hls_group_settings: HlsGroupSettings | None = ...
-    """Hls Group Settings"""
-    media_package_group_settings: MediaPackageGroupSettings | None = ...
-    """Media Package Group Settings"""
-    ms_smooth_group_settings: MsSmoothGroupSettings | None = ...
-    """Ms Smooth Group Settings"""
-    multiplex_group_settings: MultiplexGroupSettings | None = ...
-    """Multiplex Group Settings"""
-    rtmp_group_settings: RtmpGroupSettings | None = ...
-    """Rtmp Group Settings"""
-    udp_group_settings: UdpGroupSettings | None = ...
-    """Udp Group Settings"""
-    cmaf_ingest_group_settings: CmafIngestGroupSettings | None = ...
-    """Cmaf Ingest Group Settings"""
-    srt_group_settings: SrtGroupSettings | None = ...
-    """Srt Group Settings"""
-    media_connect_router_group_settings: MediaConnectRouterGroupSettings | None = ...
-    """Media Connect Router Group Settings"""
-
-class OutputGroupSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputGroupSettings`."""
-
-    archive_group_settings: ArchiveGroupSettings | ArchiveGroupSettingsDict | None
-    """Archive Group Settings"""
-    frame_capture_group_settings: (
-        FrameCaptureGroupSettings | FrameCaptureGroupSettingsDict | None
-    )
-    """Frame Capture Group Settings"""
-    hls_group_settings: HlsGroupSettings | HlsGroupSettingsDict | None
-    """Hls Group Settings"""
-    media_package_group_settings: (
-        MediaPackageGroupSettings | MediaPackageGroupSettingsDict | None
-    )
-    """Media Package Group Settings"""
-    ms_smooth_group_settings: MsSmoothGroupSettings | MsSmoothGroupSettingsDict | None
-    """Ms Smooth Group Settings"""
-    multiplex_group_settings: MultiplexGroupSettings | MultiplexGroupSettingsDict | None
-    """Multiplex Group Settings"""
-    rtmp_group_settings: RtmpGroupSettings | RtmpGroupSettingsDict | None
-    """Rtmp Group Settings"""
-    udp_group_settings: UdpGroupSettings | UdpGroupSettingsDict | None
-    """Udp Group Settings"""
-    cmaf_ingest_group_settings: (
-        CmafIngestGroupSettings | CmafIngestGroupSettingsDict | None
-    )
-    """Cmaf Ingest Group Settings"""
-    srt_group_settings: SrtGroupSettings | SrtGroupSettingsDict | None
-    """Srt Group Settings"""
-    media_connect_router_group_settings: (
-        MediaConnectRouterGroupSettings | MediaConnectRouterGroupSettingsDict | None
-    )
-    """Media Connect Router Group Settings"""
-
-@dataclass(kw_only=True)
-class OutputLocationRef(_SerdeShape):
-    """Reference to an OutputDestination ID defined in the channel"""
-
-    destination_ref_id: str | None = ...
-    """Placeholder documentation for __string"""
-
-class OutputLocationRefDict(TypedDict, total=False):
-    """Dictionary form of `OutputLocationRef`."""
-
-    destination_ref_id: str | None
-    """Placeholder documentation for __string"""
-
-@dataclass(kw_only=True)
-class OutputLockingSettings(_SerdeShape):
-    """Output Locking Settings"""
-
-    epoch_locking_settings: EpochLockingSettings | None = ...
-    """Epoch Locking Settings"""
-    pipeline_locking_settings: PipelineLockingSettings | None = ...
-    """Pipeline Locking Settings"""
-    disabled_locking_settings: DisabledLockingSettings | None = ...
-    """Disabled Locking Settings"""
-
-class OutputLockingSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputLockingSettings`."""
-
-    epoch_locking_settings: EpochLockingSettings | EpochLockingSettingsDict | None
-    """Epoch Locking Settings"""
-    pipeline_locking_settings: (
-        PipelineLockingSettings | PipelineLockingSettingsDict | None
-    )
-    """Pipeline Locking Settings"""
-    disabled_locking_settings: (
-        DisabledLockingSettings | DisabledLockingSettingsDict | None
-    )
-    """Disabled Locking Settings"""
-
-@dataclass(kw_only=True)
-class OutputSettings(_SerdeShape):
-    """Output Settings"""
-
-    archive_output_settings: ArchiveOutputSettings | None = ...
-    """Archive Output Settings"""
-    frame_capture_output_settings: FrameCaptureOutputSettings | None = ...
-    """Frame Capture Output Settings"""
-    hls_output_settings: HlsOutputSettings | None = ...
-    """Hls Output Settings"""
-    media_package_output_settings: MediaPackageOutputSettings | None = ...
-    """Media Package Output Settings"""
-    ms_smooth_output_settings: MsSmoothOutputSettings | None = ...
-    """Ms Smooth Output Settings"""
-    multiplex_output_settings: MultiplexOutputSettings | None = ...
-    """Multiplex Output Settings"""
-    rtmp_output_settings: RtmpOutputSettings | None = ...
-    """Rtmp Output Settings"""
-    udp_output_settings: UdpOutputSettings | None = ...
-    """Udp Output Settings"""
-    cmaf_ingest_output_settings: CmafIngestOutputSettings | None = ...
-    """Cmaf Ingest Output Settings"""
-    srt_output_settings: SrtOutputSettings | None = ...
-    """Srt Output Settings"""
-    media_connect_router_output_settings: MediaConnectRouterOutputSettings | None = ...
-    """Media Connect Router Output Settings"""
-
-class OutputSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputSettings`."""
-
-    archive_output_settings: ArchiveOutputSettings | ArchiveOutputSettingsDict | None
-    """Archive Output Settings"""
-    frame_capture_output_settings: (
-        FrameCaptureOutputSettings | FrameCaptureOutputSettingsDict | None
-    )
-    """Frame Capture Output Settings"""
-    hls_output_settings: HlsOutputSettings | HlsOutputSettingsDict | None
-    """Hls Output Settings"""
-    media_package_output_settings: (
-        MediaPackageOutputSettings | MediaPackageOutputSettingsDict | None
-    )
-    """Media Package Output Settings"""
-    ms_smooth_output_settings: (
-        MsSmoothOutputSettings | MsSmoothOutputSettingsDict | None
-    )
-    """Ms Smooth Output Settings"""
-    multiplex_output_settings: (
-        MultiplexOutputSettings | MultiplexOutputSettingsDict | None
-    )
-    """Multiplex Output Settings"""
-    rtmp_output_settings: RtmpOutputSettings | RtmpOutputSettingsDict | None
-    """Rtmp Output Settings"""
-    udp_output_settings: UdpOutputSettings | UdpOutputSettingsDict | None
-    """Udp Output Settings"""
-    cmaf_ingest_output_settings: (
-        CmafIngestOutputSettings | CmafIngestOutputSettingsDict | None
-    )
-    """Cmaf Ingest Output Settings"""
-    srt_output_settings: SrtOutputSettings | SrtOutputSettingsDict | None
-    """Srt Output Settings"""
-    media_connect_router_output_settings: (
-        MediaConnectRouterOutputSettings | MediaConnectRouterOutputSettingsDict | None
-    )
-    """Media Connect Router Output Settings"""
-
-class OutputUsage(UnknownEnumMixin, StrEnum):
-    """Output Usage"""
-
-    MULTIVIEW_EQUAL_SIZE_VIEW = "MULTIVIEW_EQUAL_SIZE_VIEW"
-    MULTIVIEW_PRIMARY_VIEW = "MULTIVIEW_PRIMARY_VIEW"
-    MULTIVIEW_SECONDARY_VIEW = "MULTIVIEW_SECONDARY_VIEW"
-
-@dataclass(kw_only=True)
-class PassThroughSettings(_SerdeShape):
-    """Pass Through Settings"""
-
-class PassThroughSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PassThroughSettings`."""
-
-@dataclass(kw_only=True)
-class PauseStateScheduleActionSettings(_SerdeShape):
-    """Settings for the action to set pause state of a channel."""
-
-    pipelines: list[PipelinePauseStateSettings] | None = ...
-    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
-
-class PauseStateScheduleActionSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PauseStateScheduleActionSettings`."""
-
-    pipelines: (
-        Sequence[PipelinePauseStateSettings | PipelinePauseStateSettingsDict] | None
-    )
-    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
-
-@dataclass(kw_only=True)
-class PerceptualFilterSettings(_SerdeShape):
-    """Perceptual Filter Settings"""
-
-    strength: str | None = ...
-    """
-    Selects the perceptual noise filter strength. Strength 1 (perceptual
-    lite) is the recommended default and adds approximately 30% of an AVC
-    encode of compute on the highest rendition. Strength 2 adds
-    approximately 60% of an AVC encode of compute and can introduce slight
-    softening on noisy content.
-    """
-
-class PerceptualFilterSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PerceptualFilterSettings`."""
-
-    strength: str | None
-    """
-    Selects the perceptual noise filter strength. Strength 1 (perceptual
-    lite) is the recommended default and adds approximately 30% of an AVC
-    encode of compute on the highest rendition. Strength 2 adds
-    approximately 60% of an AVC encode of compute and can introduce slight
-    softening on noisy content.
-    """
-
-class PerceptualFilterStrength(UnknownEnumMixin, StrEnum):
-    """Perceptual Filter Strength"""
-
-    STRENGTH_1 = "STRENGTH_1"
-    STRENGTH_2 = "STRENGTH_2"
-
-@dataclass(kw_only=True)
-class PipelineDetail(_SerdeShape):
-    """Runtime details of a pipeline when a channel is running."""
-
-    active_input_attachment_name: str | None = ...
-    """
-    The name of the active input attachment currently being ingested by this
-    pipeline.
-    """
-    active_input_switch_action_name: str | None = ...
-    """
-    The name of the input switch schedule action that occurred most recently
-    and that resulted in the switch to the current input attachment for this
-    pipeline.
-    """
-    active_motion_graphics_action_name: str | None = ...
-    """
-    The name of the motion graphics activate action that occurred most
-    recently and that resulted in the current graphics URI for this
-    pipeline.
-    """
-    active_motion_graphics_uri: str | None = ...
-    """The current URI being used for HTML5 motion graphics for this pipeline."""
-    pipeline_id: str | None = ...
-    """Pipeline ID"""
-    channel_engine_version: ChannelEngineVersionResponse | None = ...
-    """Current engine version of the encoder for this pipeline."""
-    media_connect_router_output_connection_map: (
-        dict[str, MediaConnectRouterOutputConnection] | None
-    ) = ...
-    """
-    A map of output names to the MediaConnect Router connection for this
-    pipeline. Only present for channels with MediaConnect Router outputs.
-    """
-
-class PipelineId(UnknownEnumMixin, StrEnum):
-    """Pipeline ID"""
-
-    PIPELINE_0 = "PIPELINE_0"
-    PIPELINE_1 = "PIPELINE_1"

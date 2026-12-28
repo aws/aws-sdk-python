@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "9feee798ed95c16f22e11f33acb66e42a8b3b8f6ce36d6065bdc7fcc20be0986",
+    "pyproject.toml": "a4cd6e5431f575b85a887928e05d491579ae17803c31249a280243ed8a17ac13",
+    "src/aws_sdk_ivs_realtime/__init__.py": "c18e6d864bc25a45e28ca68f143b510a1fbc0e08967b5045da94afac435b0f61",
+    "src/aws_sdk_ivs_realtime/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_ivs_realtime/_private/endpoints.py": "288c4bb94431d03fbbf621edca482d9311215f3902b60b2eecd4701b749dcebf",
+    "src/aws_sdk_ivs_realtime/_private/schemas.py": "8d21cd079bade7423cdb813197f948877a6c729450bb13f645aa633a12573730",
+    "src/aws_sdk_ivs_realtime/_private/schemas_0.py": "56fa45c7c5d60ba649d1101876969f159ffba2e52cffa7ede326d813368f00a1",
+    "src/aws_sdk_ivs_realtime/_private/schemas_1.py": "6abd80f157b3c98b20139a4948eedb1ea2af1d24b8e74e844b66db018953687b",
+    "src/aws_sdk_ivs_realtime/_private/schemas_2.py": "e6e638886bec42305c423ce0685836176b3beed0d12702af67414e848441d7b0",
+    "src/aws_sdk_ivs_realtime/aio/__init__.py": "518dc1ed4ff32de9e91d8bf2be7d986980f8bba510114b2d0cd33baa04372647",
+    "src/aws_sdk_ivs_realtime/aio/client.py": "f8855394363ebd9f316c1763b37ac7d222a1844b2517b56503e93830314c25e8",
+    "src/aws_sdk_ivs_realtime/aio/config.py": "1418e994f35b029025a106f686bbb4db6f7726a63bfdf453c0dacd4c32342907",
+    "src/aws_sdk_ivs_realtime/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_ivs_realtime/client.py": "adfb8c0ffea0f6caea57d61500d80e0580d0554368f35bbebe4ab78467528fdc",
+    "src/aws_sdk_ivs_realtime/config.py": "dd44f3bab533cf9cc52fcb46cddc09386d741e07fd6670f7a204fd7c6cb1901c",
+    "src/aws_sdk_ivs_realtime/models.py": "d50e4bb70eedc95a1f403536b0f33c6d66d2d14886ea7f7fa5e18de3a128b1e0",
+    "src/aws_sdk_ivs_realtime/models.pyi": "b84d57956d618d623b542e14f1f1fa5721c84ba1f33a4bc1d0150f4a10135fba",
+    "src/aws_sdk_ivs_realtime/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "c66281d3c1aba293342635bd551e8060a016a0bb87c2f5a8a6d98aaf51c45e06",
+    "tests/test_endpoints.py": "2fee3d45eaa5edf5625d6f15a5ccc880679888d4a245c693536c085b1d915927",
+    "tests/test_model_conformance.py": "fe43dbefe64e987c9671b2f628d777dfa521ac667a2a424bd30f90b74ce40141",
+    "tests/test_restjson_protocol.py": "9a2ff2563d7608bae9d2e69d9c336783d0e9179870c9d955dc7cf149eb87fb1d"
+  },
+  "version": 1
+}

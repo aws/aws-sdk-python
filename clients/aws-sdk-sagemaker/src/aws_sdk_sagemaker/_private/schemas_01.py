@@ -63,6 +63,14 @@ _MM___ = "ML_M5_12XLARGE"
 _mlmxlarg = "ml.m5.12xlarge"
 _MM_____ = "ML_M5_24XLARGE"
 _mlmxlarge_ = "ml.m5.24xlarge"
+_MTM = "ML_T3_MEDIUM"
+_mltm = "ml.t3.medium"
+_MTL = "ML_T3_LARGE"
+_mltl = "ml.t3.large"
+_MTX = "ML_T3_XLARGE"
+_mltx = "ml.t3.xlarge"
+_MT__ = "ML_T3_2XLARGE"
+_mltxl = "ml.t3.2xlarge"
 _MGX_ = "ML_G6_XLARGE"
 _mlgxlarge__ = "ml.g6.xlarge"
 _MG_______ = "ML_G6_2XLARGE"
@@ -1235,6 +1243,10 @@ PRODUCTION_VARIANT_INSTANCE_TYPE: StaticSchema = (
         _MTL_,
         _MTX_,
         _MT_____,
+        _MTM,
+        _MTL,
+        _MTX,
+        _MT__,
         _MMX_______,
         _MM______________________________________________,
         _MM_______________________________________________,
@@ -1514,6 +1526,10 @@ PRODUCTION_VARIANT_INSTANCE_TYPE: StaticSchema = (
         (-1, {_sV: _mltla}),
         (-1, {_sV: _mltxla}),
         (-1, {_sV: _mltxlar}),
+        (-1, {_sV: _mltm}),
+        (-1, {_sV: _mltl}),
+        (-1, {_sV: _mltx}),
+        (-1, {_sV: _mltxl}),
         (-1, {_sV: _mlmxlarge__}),
         (-1, {_sV: _mlmxlarge___}),
         (-1, {_sV: _mlmxlarge____}),

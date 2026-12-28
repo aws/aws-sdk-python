@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "116dbf698a6105cb80df01bd806461cee4082063f85b9fd6a21f22af6916cbf1",
+    "pyproject.toml": "0c276e853b7877f95cef011de62ca97a1af71411047fb4a1b35172a63ccdc7c5",
+    "src/aws_sdk_timestream_influxdb/__init__.py": "33711bcc874bfc12d329a0f09d6e0d9f956958851820b20bd66ae954e0c28815",
+    "src/aws_sdk_timestream_influxdb/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_timestream_influxdb/_private/endpoints.py": "7a83607f5961f93658b4429719c57e10cd32edd4ea8397435505a0c259710643",
+    "src/aws_sdk_timestream_influxdb/_private/schemas.py": "a42fd8e15d34191def992570b3ce28e9e1761856d1134625a5b08daf8ec714da",
+    "src/aws_sdk_timestream_influxdb/_private/schemas_0.py": "dfd55f8e0dd7de7ced66f649db310c63bbdf73afd34b54b152080f3ce87cb86f",
+    "src/aws_sdk_timestream_influxdb/_private/schemas_1.py": "72a59ffc0a0906f7b495a905b94d488073b1d3ff0ff91e6175d2ac36af1b8b4f",
+    "src/aws_sdk_timestream_influxdb/aio/__init__.py": "43d43670a5ed05454e7cc25e6c202b2c84e925219225e403fdcce3adaba7db9c",
+    "src/aws_sdk_timestream_influxdb/aio/client.py": "fa49c5832e2e5ecd2e17660c74b8de289c9e2835ec0473207a7a8f6b520ecab6",
+    "src/aws_sdk_timestream_influxdb/aio/config.py": "111b4d0ec758f1fc90375a8ffb75178fff05cf503bb017689b23db178c4d0fb4",
+    "src/aws_sdk_timestream_influxdb/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_timestream_influxdb/client.py": "677924655c3a55d1c8e076b816c3408d7b93ea721e6947daa7f5dcea8204d120",
+    "src/aws_sdk_timestream_influxdb/config.py": "6f227702e7f9886c82c3bf6af1b8da2d89e308508d200c34dde6d3e536f229a6",
+    "src/aws_sdk_timestream_influxdb/models.py": "e6f51e58fd7d9f6477a2ec0d37e342eb056ac8d79bf8d7faf1da1acc150444d9",
+    "src/aws_sdk_timestream_influxdb/models.pyi": "f99b988a534e97623f639515941fd608949efab828fdc7639dcacef2a065c3e7",
+    "src/aws_sdk_timestream_influxdb/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "48d8e8035d78437c5203d6c483bede128544b05627326ee5146d8c70e2e88c5e",
+    "tests/test_awsjson10_protocol.py": "ccd2e16479dafe15d56b26f6ea4040c8a717b3f46859b068b9704f13faa9e0f3",
+    "tests/test_endpoints.py": "e194be5cf02a22069c11c23f054faf7cdbf06bb1f7251400eab51604cf09cf2e",
+    "tests/test_model_conformance.py": "03ac2bd80d3a84c6619e985245cff62714902958c078f6969ab5590198bd2e45"
+  },
+  "version": 1
+}

@@ -9,10 +9,10 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _sN = "smithy.api#jsonName"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _N = "Name"
 _n = "name"
+_sO = "smithy.api#clientOptional"
+_sm = "smithy.api#required"
 _Ch = "Channels"
 _ch = "channels"
 _Ar = "Arn"
@@ -170,6 +170,11 @@ _MPSul = "MultiplexProgramSettings"
 _mPSu = "multiplexProgramSettings"
 _PIM = "PacketIdentifiersMap"
 _pIM = "packetIdentifiersMap"
+_CNI = "CreateNetworkInput"
+_cCNR = "com.amazonaws.medialive#CreateNetworkRequest"
+_CNO = "CreateNetworkOutput"
+_cCNRo = "com.amazonaws.medialive#CreateNetworkResponse"
+_CNr = "CreateNetwork"
 _CNIr = "CreateNodeInput"
 _cCNRom = "com.amazonaws.medialive#CreateNodeRequest"
 _CNOr = "CreateNodeOutput"
@@ -336,11 +341,60 @@ _cDCPGRom = "com.amazonaws.medialive#DescribeChannelPlacementGroupRequest"
 _DCPGOe = "DescribeChannelPlacementGroupOutput"
 _cDCPGRoma = "com.amazonaws.medialive#DescribeChannelPlacementGroupResponse"
 _DCPGe = "DescribeChannelPlacementGroup"
-_DCIesc = "DescribeClusterInput"
-_cDCRomamaz = "com.amazonaws.medialive#DescribeClusterRequest"
-_DCOesc = "DescribeClusterOutput"
-_cDCRomamazo = "com.amazonaws.medialive#DescribeClusterResponse"
-_DCesc = "DescribeCluster"
+
+CREATE_NETWORK_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CNI,
+    {_sSIm: _cCNR, _smi: None},
+    (_IPpo, _N, _RIeq, _Rou, _Ta),
+    (
+        (lambda: schemas.LIST_OF_IP_POOL_CREATE_REQUEST, {_sN: _iPp}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.STRING, {_sN: _rIeq, _sTm: None}),
+        (lambda: schemas.LIST_OF_ROUTE_CREATE_REQUEST, {_sN: _ro}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+    ),
+)
+
+CREATE_NETWORK_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CNO,
+    {_sSIm: _cCNRo, _smit: None},
+    (_Ar, _ACI, _Id, _IPpo, _N, _Rou, _St),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aCI}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_IP_POOL, {_sN: _iPp}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_ROUTE, {_sN: _ro}),
+        (lambda: schemas.NETWORK_STATE, {_sN: _st}),
+    ),
+)
+
+CREATE_NETWORK: StaticOperationSchema = (
+    23,
+    n0,
+    _CNr,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/prod/networks", "code": 201}
+        )
+    },
+    CREATE_NETWORK_INPUT,
+    CREATE_NETWORK_OUTPUT,
+    (
+        lambda: schemas.BAD_GATEWAY_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 CREATE_NODE_INPUT: StaticSchema = (
     18,
@@ -2157,171 +2211,6 @@ DESCRIBE_CHANNEL_PLACEMENT_GROUP: StaticOperationSchema = (
     },
     DESCRIBE_CHANNEL_PLACEMENT_GROUP_INPUT,
     DESCRIBE_CHANNEL_PLACEMENT_GROUP_OUTPUT,
-    (
-        lambda: schemas.BAD_GATEWAY_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-DESCRIBE_CLUSTER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCIesc,
-    {_sSIm: _cDCRomamaz, _smi: None},
-    (_CIl,),
-    ((lambda: schemas.STRING, 9),),
-)
-
-DESCRIBE_CLUSTER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCOesc,
-    {_sSIm: _cDCRomamazo, _smit: None},
-    (_Ar, _CIha, _CTlu, _Id, _IRA, _N, _NSe, _St),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _cIha}),
-        (lambda: schemas.CLUSTER_TYPE, {_sN: _cTlu}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.STRING, {_sN: _iRA}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.CLUSTER_NETWORK_SETTINGS, {_sN: _nS}),
-        (lambda: schemas.CLUSTER_STATE, {_sN: _st}),
-    ),
-)
-
-DESCRIBE_CLUSTER: StaticOperationSchema = (
-    23,
-    n0,
-    _DCesc,
-    {
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/prod/clusters/{ClusterId}", "code": 200}
-        ),
-        _smithyw: MappingProxyType(
-            {
-                "ClusterCreated": MappingProxyType(
-                    {
-                        "documentation": "Wait until a cluster has been created",
-                        "acceptors": (
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "ACTIVE",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "CREATING",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {"errorType": "InternalServerErrorException"}
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "failure",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "CREATE_FAILED",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                        ),
-                        "minDelay": 3,
-                    }
-                ),
-                "ClusterDeleted": MappingProxyType(
-                    {
-                        "documentation": "Wait until a cluster has been deleted",
-                        "acceptors": (
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "DELETED",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "DELETING",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {"errorType": "InternalServerErrorException"}
-                                    ),
-                                }
-                            ),
-                        ),
-                        "minDelay": 5,
-                    }
-                ),
-            }
-        ),
-    },
-    DESCRIBE_CLUSTER_INPUT,
-    DESCRIBE_CLUSTER_OUTPUT,
     (
         lambda: schemas.BAD_GATEWAY_EXCEPTION,
         lambda: schemas.BAD_REQUEST_EXCEPTION,

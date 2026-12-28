@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "7225e3790de6e015ac6a5c953f92dc4aa4c59a30dd0fdcb1a25bbccbbd4eb5b7",
+    "pyproject.toml": "de7e12bb97b852900bf29d0a4db8aa73133d69479a22b78dfc5f76232263cb66",
+    "src/aws_sdk_opensearchserverless/__init__.py": "06b1fb51ab5b559b14572d2ebc899486a601b9f35a639ce692be132984722684",
+    "src/aws_sdk_opensearchserverless/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_opensearchserverless/_private/endpoints.py": "f7d7ab25ce582c7007625fa2b6c153d4d7fa2df79bdf48dd762b1ee8d5a63641",
+    "src/aws_sdk_opensearchserverless/_private/schemas.py": "d767bf65b9c53c8ef7c2b90fb3d034fb043b7ec25f4c800e286ea34f4dca5483",
+    "src/aws_sdk_opensearchserverless/_private/schemas_0.py": "1c3dcc05a538f6c89b0f2d39ca1a04bfd48201da5f65d055a961c7fa07555748",
+    "src/aws_sdk_opensearchserverless/_private/schemas_1.py": "5f39b20d51beb8435d6b3b5356ff2522872982af9a9bc1519e9ab5528832162d",
+    "src/aws_sdk_opensearchserverless/_private/schemas_2.py": "8e76968f0560b4baf5bdd24f37955aac97ecb49d9d9f4b8879b70d154440f7bf",
+    "src/aws_sdk_opensearchserverless/_private/schemas_3.py": "62993cc8cfb8a8837c4ff73f6e9561e4d8e4160b26a2d1401ca4fbca92200d15",
+    "src/aws_sdk_opensearchserverless/aio/__init__.py": "479b3d97959f42066457637ed6f41dd594343287d2e32a8e8b8951e13cb40a12",
+    "src/aws_sdk_opensearchserverless/aio/client.py": "ee94cf38eb28a2298ae34880abaf68dc422d46321148f28e3c75f01bdc6d48e3",
+    "src/aws_sdk_opensearchserverless/aio/config.py": "b72e454f9e1125a8a5fff2a977a55a7baa584f270df938e737e1ab0586e2c0b9",
+    "src/aws_sdk_opensearchserverless/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_opensearchserverless/client.py": "55f2d9c682b1878c8ca88f19a1767e5351e9d766e51cc3f4d208f655b85e1e80",
+    "src/aws_sdk_opensearchserverless/config.py": "8ffa6f240db1d94162bc015a7f5b22ef59aab92e7bd847c852f0c065a4704589",
+    "src/aws_sdk_opensearchserverless/models.py": "f24fa444fc76fdc67e21fb9cef852428438c5dadcdf0578c5fde446764b122f6",
+    "src/aws_sdk_opensearchserverless/models.pyi": "af2514a632b5c0c8fd71be883f1ef8abb7e8bf75e51cf09e686680812cc7d566",
+    "src/aws_sdk_opensearchserverless/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "9d7649737f538957d101a35da8cd09852b361e38475b4fa87209b40b500cb644",
+    "tests/test_awsjson10_protocol.py": "e73c6844b915286ad025a99a6956864bb3f66aa14d8a5b8fa0a6676891c6885d",
+    "tests/test_endpoints.py": "be3172154df5ab5bd8d4e5534e07d4be777026876eec46c8546a0979f5744faa",
+    "tests/test_model_conformance.py": "85b00246994252048937a656ce3504593b9d87ca14030bc33c52711610b58157"
+  },
+  "version": 1
+}

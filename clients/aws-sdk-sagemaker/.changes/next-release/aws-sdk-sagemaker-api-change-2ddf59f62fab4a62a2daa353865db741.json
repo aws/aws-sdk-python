@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "This release adds t3 instance types for SageMaker inference endpoints."
+}

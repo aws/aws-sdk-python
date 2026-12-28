@@ -515,14 +515,10 @@ _cATCRo = "com.amazonaws.sagemaker#AssociateTrialComponentResponse"
 _ATC = "AssociateTrialComponent"
 _AIs = "AssociationInfo"
 _AIL = "AssociationInfoList"
-_AMu = "AuthMode"
-_SSO = "SSO"
-_IAM = "IAM"
 _MMV = "MajorMinorVersion"
 _Up = "Updating"
 _SEVSIG = "SpaceEbsVolumeSizeInGb"
 _LU = "LandingUri"
-_SSOUI = "SingleSignOnUserIdentifier"
 _UF_ = "Update_Failed"
 _DF___ = "Delete_Failed"
 _UPSs = "UserProfileStatus"
@@ -1357,22 +1353,11 @@ ASSOCIATION_INFO_LIST: StaticSchema = (
     ((ASSOCIATION_INFO, 0),),
 )
 
-AUTH_MODE: StaticSchema = (
-    14,
-    n0,
-    _AMu,
-    0,
-    (_SSO, _IAM),
-    ((-1, {_sV: _SSO}), (-1, {_sV: _IAM})),
-)
-
 MAJOR_MINOR_VERSION: StaticSchema = (3, n0, _MMV, 0)
 
 SPACE_EBS_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _SEVSIG, 0)
 
 LANDING_URI: StaticSchema = (3, n0, _LU, 0)
-
-SINGLE_SIGN_ON_USER_IDENTIFIER: StaticSchema = (3, n0, _SSOUI, 0)
 
 USER_PROFILE_STATUS: StaticSchema = (
     14,

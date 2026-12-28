@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "76abdd633a1e9f6841b0642bd9caf1f532bb44f6c18dd350c0a6d46b6af7a7c8",
+    "pyproject.toml": "32c08b5830eaac519a988c1631a296ed40d5160d62df200e84b63d16bf876ca0",
+    "src/aws_sdk_frauddetector/__init__.py": "29302f049542e41a63135f3c47252b2b1aad51cf91c2e6b5accc500bfaa49b7a",
+    "src/aws_sdk_frauddetector/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_frauddetector/_private/endpoints.py": "100eed168a266552a882a3a41b2c58e09ffb9bb337d2261e40734d000def7cef",
+    "src/aws_sdk_frauddetector/_private/schemas.py": "f9630a3be095495ee81c7080b50c4a545b6a74f1098896be6f111c8dae9ee0b2",
+    "src/aws_sdk_frauddetector/_private/schemas_0.py": "78ee658acc9986e1e7e41f9ed19f9970f3f37760686e540e59a211d92e42e2ee",
+    "src/aws_sdk_frauddetector/_private/schemas_1.py": "f7dabb7d6bfacf1ac7a8d71ab98646397ba437a15b47ccd02bfb32903df4905e",
+    "src/aws_sdk_frauddetector/_private/schemas_2.py": "1b16ab1a2ac247f8c57f1ed0ff6868b06a60798766c48add7436c44385623e10",
+    "src/aws_sdk_frauddetector/_private/schemas_3.py": "2d9a030f11fd8deef514a8eed845ed699dd826aba8b8f944bb6eb3cf1851e889",
+    "src/aws_sdk_frauddetector/_private/schemas_4.py": "5db36de7462ed26aa6aaee9da4fea0f91acfbe1ba63a6f04d875996d368e04fc",
+    "src/aws_sdk_frauddetector/aio/__init__.py": "e8f666ece8a6eee456e8c0ae86f66b9cdb958ba9d4440e2b4b1322626986939c",
+    "src/aws_sdk_frauddetector/aio/client.py": "1531f0581ec248e96f58bce816fcd53f3142b45d6b3d68bfb9c8b324e2756f38",
+    "src/aws_sdk_frauddetector/aio/config.py": "f8a6732130b85b7530b857b9241b51d7ad6afd0ba47f179a394608860584d508",
+    "src/aws_sdk_frauddetector/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_frauddetector/client.py": "3ee1ee2443ae654b80c9640fc1fdc8a2491118a8a644cb077125d30fae57f225",
+    "src/aws_sdk_frauddetector/config.py": "86de362d87097178ef364524e2f3281e2cd77d9e48423a8e135216deb40f12c0",
+    "src/aws_sdk_frauddetector/models.py": "365408e30148669e4c88c557544de4847893fc0f42941675668df892c87a3e9b",
+    "src/aws_sdk_frauddetector/models.pyi": "4174deaa695ef31d17b958ee55e30dc5ae9039de3dc379b491ca12407271cd6e",
+    "src/aws_sdk_frauddetector/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "0bd137ecbb1f76c5f679518960a946d0f5923ef61907321a816115b66fdd9c97",
+    "tests/test_awsjson11_protocol.py": "41f27546f2d77cf48e5156686c1195ab2920ff620a55ea8d4ae5500befc93659",
+    "tests/test_endpoints.py": "8fd9c52143aaf8bcff0e2cbf95a09cba959d220bcf51f6fdbac3a46aa038320d",
+    "tests/test_model_conformance.py": "991a996a31cafb7cf2e39d9998841665374584475ccfffbe7296d5050a1585a5"
+  },
+  "version": 1
+}

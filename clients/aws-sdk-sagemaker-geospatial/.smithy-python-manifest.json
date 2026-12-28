@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "17a20511193cd946bcfd7b5b73fa021c55aa870f7c26e12ac97f945e8414e55c",
+    "pyproject.toml": "367b016c628fa7295fd1d9c57bb69e98c994a98a31b15021886834b874316b23",
+    "src/aws_sdk_sagemaker_geospatial/__init__.py": "f3371ff63d50cde42fd5e910e5ca7a9149461d09c74bb974be39c14f75b9be8c",
+    "src/aws_sdk_sagemaker_geospatial/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_sagemaker_geospatial/_private/endpoints.py": "1fd753dda760781dbe16831c6171ab5e051b677d469b2528978b5e24a6825310",
+    "src/aws_sdk_sagemaker_geospatial/_private/schemas.py": "1402c117c7afcbcaffbfb0c512188ed0710bc53bbe6fbd2aa640e6fc4d08d13a",
+    "src/aws_sdk_sagemaker_geospatial/_private/schemas_0.py": "48df5c4b06aa1afdd1a90fb71a13cb3a8c25e9bc55c421484d725d68fbd724cb",
+    "src/aws_sdk_sagemaker_geospatial/_private/schemas_1.py": "190dfbe65b7c469d8c843c72fc579413437c59513ee954213e2d0eb1bdd5d407",
+    "src/aws_sdk_sagemaker_geospatial/aio/__init__.py": "785c671c3124ff695da58546df96099a124352a63bdbaea5b069423c38ffc87c",
+    "src/aws_sdk_sagemaker_geospatial/aio/client.py": "8529ec82dc26398db704fce5adf208f48073d65ae4c953bd31ee88b8b299cff9",
+    "src/aws_sdk_sagemaker_geospatial/aio/config.py": "e57e4a7b9e99a2fccc05cefe9c3193d2efb18f78c440abd3e18b4504fed3643f",
+    "src/aws_sdk_sagemaker_geospatial/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_sagemaker_geospatial/client.py": "9d8073142b2528c5c930cbb108ea2aef9084725bba85daf07d0b39a7f8c76f77",
+    "src/aws_sdk_sagemaker_geospatial/config.py": "d6abcf4efab7280e044e808df4d10041584be41380674ed0ffdc63402cc537f0",
+    "src/aws_sdk_sagemaker_geospatial/models.py": "f19bdc33165c9216e8107bf3b03f8eaa28b15e5b1629c1ab1057e33e5e4b15b5",
+    "src/aws_sdk_sagemaker_geospatial/models.pyi": "9a7b81b7a3177f5f24ba592dce602e43a455d4bccd39100935365a9b7f1071cc",
+    "src/aws_sdk_sagemaker_geospatial/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "e27d6681d82fd6d595e5c6d94bdbc705c2c55f6de85cad8cb899d040cd5f64b4",
+    "tests/test_endpoints.py": "fbe547fc404e1edb62cbd7f8656cc0880f632d99e08e98afa71ccc9aaae46445",
+    "tests/test_model_conformance.py": "8ee61ae186b6abd73af6cb322caf7e7e4fec5a99ec7f837650b6ab4fb727999c",
+    "tests/test_restjson_protocol.py": "94057dd5319cff8056a98f549ac52ea96aadc541a857c89babd59598c95b96d8"
+  },
+  "version": 1
+}

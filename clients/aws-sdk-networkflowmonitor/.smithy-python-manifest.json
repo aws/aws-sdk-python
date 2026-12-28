@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "4ad9448c486e99f6f29e60d8c7ec5eadf2df3d0cb83d640fb2d203331c55c41f",
+    "pyproject.toml": "b892a701fea7622275fd8022a15954d06b1c0e901bf62749e2ac096f38a11e72",
+    "src/aws_sdk_networkflowmonitor/__init__.py": "6d1aff6600d0a44f7da3223541a497f397e1cd24fcf2986229abfbeb6c641b57",
+    "src/aws_sdk_networkflowmonitor/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_networkflowmonitor/_private/endpoints.py": "f40f44735f0870a5bb79587b0afc717053c9d9f9fbe4e4de3051cf184b0b5559",
+    "src/aws_sdk_networkflowmonitor/_private/schemas.py": "67b68e17b5b855f94637b1f3706cbd26b07e9588be9919aaad69af0353dd5eec",
+    "src/aws_sdk_networkflowmonitor/_private/schemas_0.py": "c9fd958e93bf87147032cc0bb8efc13f1bbcc2bb8fbec8e52a39e7d0647eb96d",
+    "src/aws_sdk_networkflowmonitor/_private/schemas_1.py": "142c3b4c8855c2ed17aa731bf7993cd8871bc5ede061fb795754ff0e1f8e3a39",
+    "src/aws_sdk_networkflowmonitor/aio/__init__.py": "305f6b66a244fe613396106cbb39de4efcd09cc4e576a28527345c3d612d996b",
+    "src/aws_sdk_networkflowmonitor/aio/client.py": "8085058bfc168b05676c97138d8478418c1eea368ba5e3d2138f501a1f9c9c0b",
+    "src/aws_sdk_networkflowmonitor/aio/config.py": "ea375dfe06dfee35d07a7b93d41535505e3ee8474470fa191bffdc0fa8b20958",
+    "src/aws_sdk_networkflowmonitor/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_networkflowmonitor/client.py": "cd2ff95cef305baa586e5bc37192b2e90986b5b64a6d1560a34fe024ac2a716a",
+    "src/aws_sdk_networkflowmonitor/config.py": "50edc35c1734dc4dde698aaf08183d91c1984f0282d32d1ee665d268016e7907",
+    "src/aws_sdk_networkflowmonitor/models.py": "13900169365319242b500160b94b1a71ae66fca146f5506f52e91afe7fe0f72b",
+    "src/aws_sdk_networkflowmonitor/models.pyi": "b250109673fe4797b49bd9bcd1fb693640196b7b812a8759549b10e583f5d1f6",
+    "src/aws_sdk_networkflowmonitor/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "eb57a13753e9a23813fe5c037ad763b4cea5885d83b1d786705f8e220e25a954",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "ccab0bb97869bb1a4ff45bb1fb6ad58e190500f805e36714cf5b78308b521126",
+    "tests/smoke/test_smoke.py": "f468aba3be9b29e33a60b5f3b52abfc4adc9e4e017c95c83183d12d30893915e",
+    "tests/test_endpoints.py": "f810a144d2cebb5e7c13953cdd4e16b972bedb4e67b6656a7ffa4fde4ab37b95",
+    "tests/test_model_conformance.py": "25efdb2c93f81c8711514b2d1ef50b3abf173537a4f0ce4dbead0856ff06e2a0",
+    "tests/test_restjson_protocol.py": "947d707f80a9e685c73073c099d6c299ff048690ae864f2ff0038979320155d5"
+  },
+  "version": 1
+}

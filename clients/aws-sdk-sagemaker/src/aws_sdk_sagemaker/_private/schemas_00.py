@@ -697,6 +697,7 @@ _HPTJN = "HyperParameterTuningJobName"
 _HPTJA = "HyperParameterTuningJobArn"
 _SMIVAag = "SageMakerImageVersionAliases"
 _RJN = "RecommendationJobName"
+_MA = "ModelArn"
 
 INTEGER: StaticSchema = (7, n0, _I, 0)
 
@@ -1738,3 +1739,5 @@ SAGE_MAKER_IMAGE_VERSION_ALIASES: StaticSchema = (
 TASK_COUNT: StaticSchema = (7, n0, _TCas, 0)
 
 RECOMMENDATION_JOB_NAME: StaticSchema = (3, n0, _RJN, 0)
+
+MODEL_ARN: StaticSchema = (3, n0, _MA, 0)

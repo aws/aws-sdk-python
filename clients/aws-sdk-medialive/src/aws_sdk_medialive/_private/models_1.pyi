@@ -11,6 +11,7 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AccountConfiguration,
     AudioDescription,
     AudioDescriptionDict,
     AudioFeedInput,
@@ -35,14 +36,16 @@ from ..models import (
     CaptionDescriptionDict,
     CaptionLanguageMapping,
     CaptionLanguageMappingDict,
+    CdiInputSpecification,
+    ChannelEgressEndpoint,
+    ChannelEngineVersionResponse,
     ClusterNetworkSettings,
     ColorCorrectionSettings,
     ColorCorrectionSettingsDict,
     ColorSpacePassthroughSettings,
     ColorSpacePassthroughSettingsDict,
+    InputDestination,
     InputDeviceHdSettings,
-    InputDeviceMediaConnectConfigurableSettings,
-    InputDeviceMediaConnectConfigurableSettingsDict,
     InputDeviceNetworkSettings,
     InputDeviceSettings,
     InputDeviceUhdSettings,
@@ -52,15 +55,16 @@ from ..models import (
     InputLossBehaviorDict,
     InputLossFailoverSettings,
     InputLossFailoverSettingsDict,
-    InputRequestDestinationRoute,
-    InputRequestDestinationRouteDict,
     InputSettings,
     InputSettingsDict,
     InputSource,
+    InputSpecification,
     InputWhitelistRule,
     IpPool,
+    JpegXsInputSpecification,
     KeyProviderSettings,
     KeyProviderSettingsDict,
+    MaintenanceStatus,
     MediaConnectFlow,
     MediaResource,
     MonitorDeployment,
@@ -77,6 +81,7 @@ from ..models import (
     NodeInterfaceMapping,
     NoneFilterSettings,
     NoneFilterSettingsDict,
+    OutputDestination,
     OutputGroup,
     OutputGroupDict,
     OutputLocationRef,
@@ -85,6 +90,7 @@ from ..models import (
     OutputLockingSettingsDict,
     PerceptualFilterSettings,
     PerceptualFilterSettingsDict,
+    PipelineDetail,
     Rec601Settings,
     Rec601SettingsDict,
     Rec709Settings,
@@ -119,8 +125,237 @@ from ..models import (
     VideoBlackFailoverSettingsDict,
     VideoDescription,
     VideoDescriptionDict,
+    VpcOutputSettingsDescription,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DeleteSignalMapInput(_SerdeShape):
+    """Placeholder documentation for DeleteSignalMapRequest"""
+
+    identifier: str | None = ...
+    """A signal map's identifier. Can be either be its id or current name."""
+
+class DeleteSignalMapInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteSignalMapInput`."""
+
+    identifier: Required[str]
+    """A signal map's identifier. Can be either be its id or current name."""
+
+@dataclass(kw_only=True)
+class DeleteSignalMapOutput(_SerdeShape):
+    """Dataclass for DeleteSignalMapOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteTagsInput(_SerdeShape):
+    """Placeholder documentation for DeleteTagsRequest"""
+
+    resource_arn: str | None = ...
+    """Placeholder documentation for __string"""
+    tag_keys: list[str] | None = ...
+    """An array of tag keys to delete"""
+
+class DeleteTagsInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteTagsInput`."""
+
+    resource_arn: Required[str]
+    """Placeholder documentation for __string"""
+    tag_keys: Sequence[str] | None
+    """An array of tag keys to delete"""
+
+@dataclass(kw_only=True)
+class DeleteTagsOutput(_SerdeShape):
+    """Dataclass for DeleteTagsOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeAccountConfigurationInput(_SerdeShape):
+    """Placeholder documentation for DescribeAccountConfigurationRequest"""
+
+class DescribeAccountConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeAccountConfigurationInput`."""
+
+@dataclass(kw_only=True)
+class DescribeAccountConfigurationOutput(_SerdeShape):
+    """Placeholder documentation for DescribeAccountConfigurationResponse"""
+
+    account_configuration: AccountConfiguration | None = ...
+    """Placeholder documentation for AccountConfiguration"""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeAnywhereSettings(_SerdeShape):
+    """Elemental anywhere settings"""
+
+    channel_placement_group_id: str | None = ...
+    """The ID of the channel placement group for the channel."""
+    cluster_id: str | None = ...
+    """The ID of the cluster for the channel."""
+
+@dataclass(kw_only=True)
+class DescribeChannelInput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelRequest"""
+
+    channel_id: str | None = ...
+    """channel ID"""
+
+class DescribeChannelInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeChannelInput`."""
+
+    channel_id: Required[str]
+    """channel ID"""
+
+@dataclass(kw_only=True)
+class DescribeChannelOutput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelResponse"""
+
+    arn: str | None = ...
+    """The unique arn of the channel."""
+    cdi_input_specification: CdiInputSpecification | None = ...
+    """Specification of CDI inputs for this channel"""
+    channel_class: str | None = ...
+    """
+    The class for this channel. STANDARD for a channel with two pipelines or
+    SINGLE_PIPELINE for a channel with one pipeline.
+    """
+    destinations: list[OutputDestination] | None = ...
+    """
+    A list of destinations of the channel. For UDP outputs, there is one
+    destination per output. For other types (HLS, for example), there is one
+    destination per packager.
+    """
+    egress_endpoints: list[ChannelEgressEndpoint] | None = ...
+    """The endpoints where outgoing connections initiate from"""
+    encoder_settings: EncoderSettings | None = ...
+    """Encoder Settings"""
+    id: str | None = ...
+    """The unique id of the channel."""
+    input_attachments: list[InputAttachment] | None = ...
+    """List of input attachments for channel."""
+    input_specification: InputSpecification | None = ...
+    """Specification of network and file inputs for this channel"""
+    log_level: str | None = ...
+    """The log level being written to CloudWatch Logs."""
+    maintenance: MaintenanceStatus | None = ...
+    """Maintenance settings for this channel."""
+    name: str | None = ...
+    """The name of the channel. (user-mutable)"""
+    pipeline_details: list[PipelineDetail] | None = ...
+    """Runtime details for the pipelines of a running channel."""
+    pipelines_running_count: int | None = ...
+    """The number of currently healthy pipelines."""
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the role assumed when running the
+    Channel.
+    """
+    state: str | None = ...
+    """Placeholder documentation for ChannelState"""
+    tags: dict[str, str] | None = ...
+    """A collection of key-value pairs."""
+    vpc: VpcOutputSettingsDescription | None = ...
+    """Settings for VPC output"""
+    anywhere_settings: DescribeAnywhereSettings | None = ...
+    """Anywhere settings for this channel."""
+    channel_engine_version: ChannelEngineVersionResponse | None = ...
+    """Requested engine version for this channel."""
+    linked_channel_settings: DescribeLinkedChannelSettings | None = ...
+    """Linked Channel Settings for this channel."""
+    channel_security_groups: list[str] | None = ...
+    """A list of IDs for all the Input Security Groups attached to the channel."""
+    inference_settings: DescribeInferenceSettings | None = ...
+    """
+    Include this setting to include Elemental Inference features in this
+    channel.
+    """
+    jpeg_xs_input_specification: JpegXsInputSpecification | None = ...
+    """
+    Specification of the JPEG XS (TR-07) input for this channel. This field
+    is present only on a channel that ingests JPEG XS video in an MPEG-2
+    transport stream. Such a channel uses this specification instead of
+    inputSpecification, and every input attached to it is a MEDIACONNECT or
+    MEDIACONNECT_ROUTER input.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeChannelPlacementGroupInput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelPlacementGroupRequest"""
+
+    channel_placement_group_id: str | None = ...
+    """The ID of the channel placement group."""
+    cluster_id: str | None = ...
+    """The ID of the cluster."""
+
+class DescribeChannelPlacementGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeChannelPlacementGroupInput`."""
+
+    channel_placement_group_id: Required[str]
+    """The ID of the channel placement group."""
+    cluster_id: Required[str]
+    """The ID of the cluster."""
+
+@dataclass(kw_only=True)
+class DescribeChannelPlacementGroupOutput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelPlacementGroupResponse"""
+
+    arn: str | None = ...
+    """
+    The ARN of this ChannelPlacementGroup. It is automatically assigned when
+    the ChannelPlacementGroup is created.
+    """
+    channels: list[str] | None = ...
+    """Used in ListChannelPlacementGroupsResult"""
+    cluster_id: str | None = ...
+    """The ID of the Cluster that the Node belongs to."""
+    id: str | None = ...
+    """
+    The ID of the ChannelPlacementGroup. Unique in the AWS account. The ID
+    is the resource-id portion of the ARN.
+    """
+    name: str | None = ...
+    """The name that you specified for the ChannelPlacementGroup."""
+    nodes: list[str] | None = ...
+    """
+    An array with one item, which is the single Node that is associated with
+    the ChannelPlacementGroup.
+    """
+    state: str | None = ...
+    """The current state of the ChannelPlacementGroup."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class DescribeChannelPlacementGroupSummary(_SerdeShape):
@@ -6609,273 +6844,3 @@ class InputDenoiseFilter(UnknownEnumMixin, StrEnum):
 
     DISABLED = "DISABLED"
     ENABLED = "ENABLED"
-
-@dataclass(kw_only=True)
-class InputDestination(_SerdeShape):
-    """The settings for a PUSH type input."""
-
-    ip: str | None = ...
-    """
-    The system-generated static IP address of endpoint. It remains fixed for
-    the lifetime of the input.
-    """
-    port: str | None = ...
-    """The port number for the input."""
-    url: str | None = ...
-    """This represents the endpoint that the customer stream will be pushed to."""
-    vpc: InputDestinationVpc | None = ...
-    """The properties for a VPC type input destination."""
-    network: str | None = ...
-    """The ID of the attached network."""
-    network_routes: list[InputDestinationRoute] | None = ...
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-
-@dataclass(kw_only=True)
-class InputDestinationRequest(_SerdeShape):
-    """Endpoint settings for a PUSH type input."""
-
-    stream_name: str | None = ...
-    """A unique name for the location the RTMP stream is being pushed to."""
-    network: str | None = ...
-    """
-    If the push input has an input location of ON-PREM, ID the ID of the
-    attached network.
-    """
-    network_routes: list[InputRequestDestinationRoute] | None = ...
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-    static_ip_address: str | None = ...
-    """
-    If the push input has an input location of ON-PREM it's optional to
-    specify what the ip address of the input is going to be on the customer
-    local network.
-    """
-
-class InputDestinationRequestDict(TypedDict, total=False):
-    """Dictionary form of `InputDestinationRequest`."""
-
-    stream_name: str | None
-    """A unique name for the location the RTMP stream is being pushed to."""
-    network: str | None
-    """
-    If the push input has an input location of ON-PREM, ID the ID of the
-    attached network.
-    """
-    network_routes: (
-        Sequence[InputRequestDestinationRoute | InputRequestDestinationRouteDict] | None
-    )
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-    static_ip_address: str | None
-    """
-    If the push input has an input location of ON-PREM it's optional to
-    specify what the ip address of the input is going to be on the customer
-    local network.
-    """
-
-@dataclass(kw_only=True)
-class InputDestinationRoute(_SerdeShape):
-    """A network route configuration."""
-
-    cidr: str | None = ...
-    """The CIDR of the route."""
-    gateway: str | None = ...
-    """An optional gateway for the route."""
-
-@dataclass(kw_only=True)
-class InputDestinationVpc(_SerdeShape):
-    """The properties for a VPC type input destination."""
-
-    availability_zone: str | None = ...
-    """The availability zone of the Input destination."""
-    network_interface_id: str | None = ...
-    """The network interface ID of the Input destination in the VPC."""
-
-class InputDeviceActiveInput(UnknownEnumMixin, StrEnum):
-    """The source at the input device that is currently active."""
-
-    HDMI = "HDMI"
-    SDI = "SDI"
-
-class InputDeviceCodec(UnknownEnumMixin, StrEnum):
-    """The codec to use on the video that the device produces."""
-
-    HEVC = "HEVC"
-    AVC = "AVC"
-
-@dataclass(kw_only=True)
-class InputDeviceConfigurableAudioChannelPairConfig(_SerdeShape):
-    """
-    One audio configuration that specifies the format for one audio pair
-    that the device produces as output.
-    """
-
-    id: int | None = ...
-    """The ID for one audio pair configuration, a value from 1 to 8."""
-    profile: str | None = ...
-    """
-    The profile to set for one audio pair configuration. Choose an
-    enumeration value. Each value describes one audio configuration using
-    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
-    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
-    case the device won't produce audio for this pair.
-    """
-
-class InputDeviceConfigurableAudioChannelPairConfigDict(TypedDict, total=False):
-    """Dictionary form of `InputDeviceConfigurableAudioChannelPairConfig`."""
-
-    id: int | None
-    """The ID for one audio pair configuration, a value from 1 to 8."""
-    profile: str | None
-    """
-    The profile to set for one audio pair configuration. Choose an
-    enumeration value. Each value describes one audio configuration using
-    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
-    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
-    case the device won't produce audio for this pair.
-    """
-
-class InputDeviceConfigurableAudioChannelPairProfile(UnknownEnumMixin, StrEnum):
-    """
-    Property of InputDeviceConfigurableAudioChannelPairConfig, which
-    configures one audio channel that the device produces.
-    """
-
-    DISABLED = "DISABLED"
-    VBR_AAC_HHE_16000 = "VBR-AAC_HHE-16000"
-    VBR_AAC_HE_64000 = "VBR-AAC_HE-64000"
-    VBR_AAC_LC_128000 = "VBR-AAC_LC-128000"
-    CBR_AAC_HQ_192000 = "CBR-AAC_HQ-192000"
-    CBR_AAC_HQ_256000 = "CBR-AAC_HQ-256000"
-    CBR_AAC_HQ_384000 = "CBR-AAC_HQ-384000"
-    CBR_AAC_HQ_512000 = "CBR-AAC_HQ-512000"
-
-@dataclass(kw_only=True)
-class InputDeviceConfigurableSettings(_SerdeShape):
-    """Configurable settings for the input device."""
-
-    configured_input: str | None = ...
-    """
-    The input source that you want to use. If the device has a source
-    connected to only one of its input ports, or if you don't care which
-    source the device sends, specify Auto. If the device has sources
-    connected to both its input ports, and you want to use a specific
-    source, specify the source.
-    """
-    max_bitrate: int | None = ...
-    """
-    The maximum bitrate in bits per second. Set a value here to throttle the
-    bitrate of the source video.
-    """
-    latency_ms: int | None = ...
-    """The Link device's buffer size (latency) in milliseconds (ms)."""
-    codec: str | None = ...
-    """
-    Choose the codec for the video that the device produces. Only UHD
-    devices can specify this parameter.
-    """
-    mediaconnect_settings: InputDeviceMediaConnectConfigurableSettings | None = ...
-    """
-    To attach this device to a MediaConnect flow, specify these parameters.
-    To detach an existing flow, enter {} for the value of
-    mediaconnectSettings. Only UHD devices can specify this parameter.
-    """
-    audio_channel_pairs: (
-        list[InputDeviceConfigurableAudioChannelPairConfig] | None
-    ) = ...
-    """
-    An array of eight audio configurations, one for each audio pair in the
-    source. Set up each audio configuration either to exclude the pair, or
-    to format it and include it in the output from the device. This
-    parameter applies only to UHD devices, and only when the device is
-    configured as the source for a MediaConnect flow. For an HD device, you
-    configure the audio by setting up audio selectors in the channel
-    configuration.
-    """
-    input_resolution: str | None = ...
-    """
-    Choose the resolution of the Link device's source (HD or UHD). Make
-    sure the resolution matches the current source from the device. This
-    value determines MediaLive resource allocation and billing for this
-    input. Only UHD devices can specify this parameter.
-    """
-
-class InputDeviceConfigurableSettingsDict(TypedDict, total=False):
-    """Dictionary form of `InputDeviceConfigurableSettings`."""
-
-    configured_input: str | None
-    """
-    The input source that you want to use. If the device has a source
-    connected to only one of its input ports, or if you don't care which
-    source the device sends, specify Auto. If the device has sources
-    connected to both its input ports, and you want to use a specific
-    source, specify the source.
-    """
-    max_bitrate: int | None
-    """
-    The maximum bitrate in bits per second. Set a value here to throttle the
-    bitrate of the source video.
-    """
-    latency_ms: int | None
-    """The Link device's buffer size (latency) in milliseconds (ms)."""
-    codec: str | None
-    """
-    Choose the codec for the video that the device produces. Only UHD
-    devices can specify this parameter.
-    """
-    mediaconnect_settings: (
-        InputDeviceMediaConnectConfigurableSettings
-        | InputDeviceMediaConnectConfigurableSettingsDict
-        | None
-    )
-    """
-    To attach this device to a MediaConnect flow, specify these parameters.
-    To detach an existing flow, enter {} for the value of
-    mediaconnectSettings. Only UHD devices can specify this parameter.
-    """
-    audio_channel_pairs: (
-        Sequence[
-            InputDeviceConfigurableAudioChannelPairConfig
-            | InputDeviceConfigurableAudioChannelPairConfigDict
-        ]
-        | None
-    )
-    """
-    An array of eight audio configurations, one for each audio pair in the
-    source. Set up each audio configuration either to exclude the pair, or
-    to format it and include it in the output from the device. This
-    parameter applies only to UHD devices, and only when the device is
-    configured as the source for a MediaConnect flow. For an HD device, you
-    configure the audio by setting up audio selectors in the channel
-    configuration.
-    """
-    input_resolution: str | None
-    """
-    Choose the resolution of the Link device's source (HD or UHD). Make
-    sure the resolution matches the current source from the device. This
-    value determines MediaLive resource allocation and billing for this
-    input. Only UHD devices can specify this parameter.
-    """
-
-class InputDeviceConfiguredInput(UnknownEnumMixin, StrEnum):
-    """The source to activate (use) from the input device."""
-
-    AUTO = "AUTO"
-    HDMI = "HDMI"
-    SDI = "SDI"
-
-class InputDeviceConnectionState(UnknownEnumMixin, StrEnum):
-    """The state of the connection between the input device and AWS."""
-
-    DISCONNECTED = "DISCONNECTED"
-    CONNECTED = "CONNECTED"

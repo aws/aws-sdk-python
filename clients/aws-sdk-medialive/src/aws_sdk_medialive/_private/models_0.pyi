@@ -10,6 +10,7 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    DescribeAnywhereSettings,
     DescribeInferenceSettings,
     DescribeLinkedChannelSettings,
     DvbSubDestinationSettings,
@@ -700,6 +701,247 @@ class Ac3SettingsDict(TypedDict, total=False):
     the coding mode parameter is CODING_MODE_3_2_LFE.
     """
 
+@dataclass(kw_only=True)
+class Ac4Bed(_SerdeShape):
+    """
+    The bed of an AC-4 presentation: the channel-based audio the program is
+    built on. Its coding mode sets the number and arrangement of channels,
+    and its bitstream mode indicates the audio service the program carries.
+    """
+
+    bitstream_mode: str | None = ...
+    """
+    The bitstream mode, which indicates the audio service the program
+    carries, such as a complete main program.
+    """
+    coding_mode: str | None = ...
+    """AC-4 coding mode. Determines the number of output channels."""
+
+class Ac4BedDict(TypedDict, total=False):
+    """Dictionary form of `Ac4Bed`."""
+
+    bitstream_mode: str | None
+    """
+    The bitstream mode, which indicates the audio service the program
+    carries, such as a complete main program.
+    """
+    coding_mode: str | None
+    """AC-4 coding mode. Determines the number of output channels."""
+
+class Ac4BitstreamMode(UnknownEnumMixin, StrEnum):
+    """Ac4 Bitstream Mode"""
+
+    COMPLETE_MAIN = "COMPLETE_MAIN"
+    EMERGENCY = "EMERGENCY"
+
+class Ac4CenterMixLevel(UnknownEnumMixin, StrEnum):
+    """Ac4 Center Mix Level"""
+
+    AUTO = "AUTO"
+    LEVEL_0_0 = "LEVEL_0_0"
+    LEVEL_MINUS_1_5 = "LEVEL_MINUS_1_5"
+    LEVEL_MINUS_3_0 = "LEVEL_MINUS_3_0"
+    LEVEL_MINUS_4_5 = "LEVEL_MINUS_4_5"
+    LEVEL_MINUS_6_0 = "LEVEL_MINUS_6_0"
+    LEVEL_PLUS_1_5 = "LEVEL_PLUS_1_5"
+    LEVEL_PLUS_3_0 = "LEVEL_PLUS_3_0"
+
+class Ac4CodingMode(UnknownEnumMixin, StrEnum):
+    """Ac4 Coding Mode"""
+
+    CODING_MODE_2_0 = "CODING_MODE_2_0"
+    CODING_MODE_5_1 = "CODING_MODE_5_1"
+    CODING_MODE_5_1_4 = "CODING_MODE_5_1_4"
+
+class Ac4DrcProfile(UnknownEnumMixin, StrEnum):
+    """Ac4 Drc Profile"""
+
+    AUTO = "AUTO"
+    FILM_LIGHT = "FILM_LIGHT"
+    FILM_STANDARD = "FILM_STANDARD"
+    MUSIC_LIGHT = "MUSIC_LIGHT"
+    MUSIC_STANDARD = "MUSIC_STANDARD"
+    NONE = "NONE"
+    SPEECH = "SPEECH"
+
+class Ac4HeightDownmixGain(UnknownEnumMixin, StrEnum):
+    """Ac4 Height Downmix Gain"""
+
+    AUTO = "AUTO"
+    GAIN_0_0 = "GAIN_0_0"
+    GAIN_MINUS_12_0 = "GAIN_MINUS_12_0"
+    GAIN_MINUS_1_5 = "GAIN_MINUS_1_5"
+    GAIN_MINUS_3_0 = "GAIN_MINUS_3_0"
+    GAIN_MINUS_4_5 = "GAIN_MINUS_4_5"
+    GAIN_MINUS_6_0 = "GAIN_MINUS_6_0"
+    GAIN_MINUS_9_0 = "GAIN_MINUS_9_0"
+    GAIN_MINUS_INF = "GAIN_MINUS_INF"
+
+class Ac4HeightDownmixTarget(UnknownEnumMixin, StrEnum):
+    """Ac4 Height Downmix Target"""
+
+    AUTO = "AUTO"
+    FRONT = "FRONT"
+    FRONT_AND_SURROUND = "FRONT_AND_SURROUND"
+    SURROUND = "SURROUND"
+
+@dataclass(kw_only=True)
+class Ac4Presentation(_SerdeShape):
+    """
+    A single AC-4 presentation: a complete audio program that a playback
+    device renders, built on a bed.
+    """
+
+    bed: Ac4Bed | None = ...
+    """The bed (channel program) this presentation selects for playback."""
+    name: str | None = ...
+    """The presentation name."""
+
+class Ac4PresentationDict(TypedDict, total=False):
+    """Dictionary form of `Ac4Presentation`."""
+
+    bed: Ac4Bed | Ac4BedDict | None
+    """The bed (channel program) this presentation selects for playback."""
+    name: str | None
+    """The presentation name."""
+
+@dataclass(kw_only=True)
+class Ac4Settings(_SerdeShape):
+    """Ac4 Settings"""
+
+    bitrate: float | None = ...
+    """
+    Average bitrate in bits/second. A single bitrate is shared across all
+    presentations and must be valid for each presentation's coding mode.
+    Leave blank to use the default bitrate for your configuration.
+    """
+    dialogue_enhancement_max_gain: float | None = ...
+    """Maximum gain that a decoder may apply for dialogue enhancement, in dB."""
+    dynamic_range_compression_flat_panel_tv: str | None = ...
+    """
+    Dolby dynamic range compression profile presented to flat-panel-TV
+    playback devices.
+    """
+    dynamic_range_compression_home_theater: str | None = ...
+    """
+    Dolby dynamic range compression profile presented to home-theater
+    playback devices.
+    """
+    dynamic_range_compression_portable_headphones: str | None = ...
+    """
+    Dolby dynamic range compression profile presented to portable-headphone
+    playback devices.
+    """
+    dynamic_range_compression_portable_speakers: str | None = ...
+    """
+    Dolby dynamic range compression profile presented to portable-speaker
+    playback devices.
+    """
+    height_downmix_gain: str | None = ...
+    """
+    Attenuation applied to the height channels when they are folded down, in
+    dB.
+    """
+    height_downmix_target: str | None = ...
+    """
+    Selects which channels the height content is folded into when
+    downmixing.
+    """
+    lo_ro_center_mix_level: str | None = ...
+    """Left only/Right only center mix level, in dB."""
+    lo_ro_surround_mix_level: str | None = ...
+    """Left only/Right only surround mix level, in dB."""
+    lt_rt_center_mix_level: str | None = ...
+    """Left total/Right total center mix level, in dB."""
+    lt_rt_surround_mix_level: str | None = ...
+    """Left total/Right total surround mix level, in dB."""
+    presentations: list[Ac4Presentation] | None = ...
+    """
+    The AC-4 presentations. A presentation is the complete audio program
+    that playback devices render; it is built on a bed, the program's
+    channel-based audio whose coding mode determines the number and
+    arrangement of channels. Exactly one presentation is supported.
+    """
+    stereo_downmix: str | None = ...
+    """Preferred stereo downmix mode."""
+
+class Ac4SettingsDict(TypedDict, total=False):
+    """Dictionary form of `Ac4Settings`."""
+
+    bitrate: float | None
+    """
+    Average bitrate in bits/second. A single bitrate is shared across all
+    presentations and must be valid for each presentation's coding mode.
+    Leave blank to use the default bitrate for your configuration.
+    """
+    dialogue_enhancement_max_gain: float | None
+    """Maximum gain that a decoder may apply for dialogue enhancement, in dB."""
+    dynamic_range_compression_flat_panel_tv: str | None
+    """
+    Dolby dynamic range compression profile presented to flat-panel-TV
+    playback devices.
+    """
+    dynamic_range_compression_home_theater: str | None
+    """
+    Dolby dynamic range compression profile presented to home-theater
+    playback devices.
+    """
+    dynamic_range_compression_portable_headphones: str | None
+    """
+    Dolby dynamic range compression profile presented to portable-headphone
+    playback devices.
+    """
+    dynamic_range_compression_portable_speakers: str | None
+    """
+    Dolby dynamic range compression profile presented to portable-speaker
+    playback devices.
+    """
+    height_downmix_gain: str | None
+    """
+    Attenuation applied to the height channels when they are folded down, in
+    dB.
+    """
+    height_downmix_target: str | None
+    """
+    Selects which channels the height content is folded into when
+    downmixing.
+    """
+    lo_ro_center_mix_level: str | None
+    """Left only/Right only center mix level, in dB."""
+    lo_ro_surround_mix_level: str | None
+    """Left only/Right only surround mix level, in dB."""
+    lt_rt_center_mix_level: str | None
+    """Left total/Right total center mix level, in dB."""
+    lt_rt_surround_mix_level: str | None
+    """Left total/Right total surround mix level, in dB."""
+    presentations: Sequence[Ac4Presentation | Ac4PresentationDict] | None
+    """
+    The AC-4 presentations. A presentation is the complete audio program
+    that playback devices render; it is built on a bed, the program's
+    channel-based audio whose coding mode determines the number and
+    arrangement of channels. Exactly one presentation is supported.
+    """
+    stereo_downmix: str | None
+    """Preferred stereo downmix mode."""
+
+class Ac4StereoDownmix(UnknownEnumMixin, StrEnum):
+    """Ac4 Stereo Downmix"""
+
+    AUTO = "AUTO"
+    LO_RO = "LO_RO"
+    LT_RT = "LT_RT"
+
+class Ac4SurroundMixLevel(UnknownEnumMixin, StrEnum):
+    """Ac4 Surround Mix Level"""
+
+    AUTO = "AUTO"
+    LEVEL_0_0 = "LEVEL_0_0"
+    LEVEL_MINUS_1_5 = "LEVEL_MINUS_1_5"
+    LEVEL_MINUS_3_0 = "LEVEL_MINUS_3_0"
+    LEVEL_MINUS_4_5 = "LEVEL_MINUS_4_5"
+    LEVEL_MINUS_6_0 = "LEVEL_MINUS_6_0"
+    LEVEL_MINUS_INF = "LEVEL_MINUS_INF"
+
 class AcceptHeader(UnknownEnumMixin, StrEnum):
     """The HTTP Accept header. Indicates the requested type fothe thumbnail."""
 
@@ -994,6 +1236,8 @@ class AudioCodecSettings(_SerdeShape):
     """Pass Through Settings"""
     wav_settings: WavSettings | None = ...
     """Wav Settings"""
+    ac4_settings: Ac4Settings | None = ...
+    """Ac4 Settings"""
 
 class AudioCodecSettingsDict(TypedDict, total=False):
     """Dictionary form of `AudioCodecSettings`."""
@@ -1012,6 +1256,8 @@ class AudioCodecSettingsDict(TypedDict, total=False):
     """Pass Through Settings"""
     wav_settings: WavSettings | WavSettingsDict | None
     """Wav Settings"""
+    ac4_settings: Ac4Settings | Ac4SettingsDict | None
+    """Ac4 Settings"""
 
 @dataclass(kw_only=True)
 class AudioDescription(_SerdeShape):
@@ -4560,6 +4806,12 @@ class CmafIngestOutputSettings(_SerdeShape):
     String concatenated to the end of the destination filename. Required for
     multiple outputs of the same type.
     """
+    switching_set_id: str | None = ...
+    """
+    Identifies the switching set (alternative encodings of the same content)
+    that this output belongs to. Outputs that share an ID must conform to
+    the CMAF switching set constraints.
+    """
 
 class CmafIngestOutputSettingsDict(TypedDict, total=False):
     """Dictionary form of `CmafIngestOutputSettings`."""
@@ -4568,6 +4820,12 @@ class CmafIngestOutputSettingsDict(TypedDict, total=False):
     """
     String concatenated to the end of the destination filename. Required for
     multiple outputs of the same type.
+    """
+    switching_set_id: str | None
+    """
+    Identifies the switching set (alternative encodings of the same content)
+    that this output belongs to. Outputs that share an ID must conform to
+    the CMAF switching set constraints.
     """
 
 class CmafIngestSegmentLengthUnits(UnknownEnumMixin, StrEnum):
@@ -7144,234 +7402,6 @@ class DeleteSdiSourceOutput(_SerdeShape):
 
     sdi_source: SdiSource | None = ...
     """Settings for the SDI source."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteSignalMapInput(_SerdeShape):
-    """Placeholder documentation for DeleteSignalMapRequest"""
-
-    identifier: str | None = ...
-    """A signal map's identifier. Can be either be its id or current name."""
-
-class DeleteSignalMapInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteSignalMapInput`."""
-
-    identifier: Required[str]
-    """A signal map's identifier. Can be either be its id or current name."""
-
-@dataclass(kw_only=True)
-class DeleteSignalMapOutput(_SerdeShape):
-    """Dataclass for DeleteSignalMapOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteTagsInput(_SerdeShape):
-    """Placeholder documentation for DeleteTagsRequest"""
-
-    resource_arn: str | None = ...
-    """Placeholder documentation for __string"""
-    tag_keys: list[str] | None = ...
-    """An array of tag keys to delete"""
-
-class DeleteTagsInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteTagsInput`."""
-
-    resource_arn: Required[str]
-    """Placeholder documentation for __string"""
-    tag_keys: Sequence[str] | None
-    """An array of tag keys to delete"""
-
-@dataclass(kw_only=True)
-class DeleteTagsOutput(_SerdeShape):
-    """Dataclass for DeleteTagsOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeAccountConfigurationInput(_SerdeShape):
-    """Placeholder documentation for DescribeAccountConfigurationRequest"""
-
-class DescribeAccountConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeAccountConfigurationInput`."""
-
-@dataclass(kw_only=True)
-class DescribeAccountConfigurationOutput(_SerdeShape):
-    """Placeholder documentation for DescribeAccountConfigurationResponse"""
-
-    account_configuration: AccountConfiguration | None = ...
-    """Placeholder documentation for AccountConfiguration"""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeAnywhereSettings(_SerdeShape):
-    """Elemental anywhere settings"""
-
-    channel_placement_group_id: str | None = ...
-    """The ID of the channel placement group for the channel."""
-    cluster_id: str | None = ...
-    """The ID of the cluster for the channel."""
-
-@dataclass(kw_only=True)
-class DescribeChannelInput(_SerdeShape):
-    """Placeholder documentation for DescribeChannelRequest"""
-
-    channel_id: str | None = ...
-    """channel ID"""
-
-class DescribeChannelInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeChannelInput`."""
-
-    channel_id: Required[str]
-    """channel ID"""
-
-@dataclass(kw_only=True)
-class DescribeChannelOutput(_SerdeShape):
-    """Placeholder documentation for DescribeChannelResponse"""
-
-    arn: str | None = ...
-    """The unique arn of the channel."""
-    cdi_input_specification: CdiInputSpecification | None = ...
-    """Specification of CDI inputs for this channel"""
-    channel_class: str | None = ...
-    """
-    The class for this channel. STANDARD for a channel with two pipelines or
-    SINGLE_PIPELINE for a channel with one pipeline.
-    """
-    destinations: list[OutputDestination] | None = ...
-    """
-    A list of destinations of the channel. For UDP outputs, there is one
-    destination per output. For other types (HLS, for example), there is one
-    destination per packager.
-    """
-    egress_endpoints: list[ChannelEgressEndpoint] | None = ...
-    """The endpoints where outgoing connections initiate from"""
-    encoder_settings: EncoderSettings | None = ...
-    """Encoder Settings"""
-    id: str | None = ...
-    """The unique id of the channel."""
-    input_attachments: list[InputAttachment] | None = ...
-    """List of input attachments for channel."""
-    input_specification: InputSpecification | None = ...
-    """Specification of network and file inputs for this channel"""
-    log_level: str | None = ...
-    """The log level being written to CloudWatch Logs."""
-    maintenance: MaintenanceStatus | None = ...
-    """Maintenance settings for this channel."""
-    name: str | None = ...
-    """The name of the channel. (user-mutable)"""
-    pipeline_details: list[PipelineDetail] | None = ...
-    """Runtime details for the pipelines of a running channel."""
-    pipelines_running_count: int | None = ...
-    """The number of currently healthy pipelines."""
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the role assumed when running the
-    Channel.
-    """
-    state: str | None = ...
-    """Placeholder documentation for ChannelState"""
-    tags: dict[str, str] | None = ...
-    """A collection of key-value pairs."""
-    vpc: VpcOutputSettingsDescription | None = ...
-    """Settings for VPC output"""
-    anywhere_settings: DescribeAnywhereSettings | None = ...
-    """Anywhere settings for this channel."""
-    channel_engine_version: ChannelEngineVersionResponse | None = ...
-    """Requested engine version for this channel."""
-    linked_channel_settings: DescribeLinkedChannelSettings | None = ...
-    """Linked Channel Settings for this channel."""
-    channel_security_groups: list[str] | None = ...
-    """A list of IDs for all the Input Security Groups attached to the channel."""
-    inference_settings: DescribeInferenceSettings | None = ...
-    """
-    Include this setting to include Elemental Inference features in this
-    channel.
-    """
-    jpeg_xs_input_specification: JpegXsInputSpecification | None = ...
-    """
-    Specification of the JPEG XS (TR-07) input for this channel. This field
-    is present only on a channel that ingests JPEG XS video in an MPEG-2
-    transport stream. Such a channel uses this specification instead of
-    inputSpecification, and every input attached to it is a MEDIACONNECT or
-    MEDIACONNECT_ROUTER input.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeChannelPlacementGroupInput(_SerdeShape):
-    """Placeholder documentation for DescribeChannelPlacementGroupRequest"""
-
-    channel_placement_group_id: str | None = ...
-    """The ID of the channel placement group."""
-    cluster_id: str | None = ...
-    """The ID of the cluster."""
-
-class DescribeChannelPlacementGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeChannelPlacementGroupInput`."""
-
-    channel_placement_group_id: Required[str]
-    """The ID of the channel placement group."""
-    cluster_id: Required[str]
-    """The ID of the cluster."""
-
-@dataclass(kw_only=True)
-class DescribeChannelPlacementGroupOutput(_SerdeShape):
-    """Placeholder documentation for DescribeChannelPlacementGroupResponse"""
-
-    arn: str | None = ...
-    """
-    The ARN of this ChannelPlacementGroup. It is automatically assigned when
-    the ChannelPlacementGroup is created.
-    """
-    channels: list[str] | None = ...
-    """Used in ListChannelPlacementGroupsResult"""
-    cluster_id: str | None = ...
-    """The ID of the Cluster that the Node belongs to."""
-    id: str | None = ...
-    """
-    The ID of the ChannelPlacementGroup. Unique in the AWS account. The ID
-    is the resource-id portion of the ARN.
-    """
-    name: str | None = ...
-    """The name that you specified for the ChannelPlacementGroup."""
-    nodes: list[str] | None = ...
-    """
-    An array with one item, which is the single Node that is associated with
-    the ChannelPlacementGroup.
-    """
-    state: str | None = ...
-    """The current state of the ChannelPlacementGroup."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

@@ -7,12 +7,14 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
+_N = "Name"
+_n = "name"
 _D = "Destination"
 _sO = "smithy.api#clientOptional"
 _de = "destination"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _NONE = "NONE"
 _UC = "USE_CONFIGURED"
 _DISABLED = "DISABLED"
@@ -21,11 +23,12 @@ _HEV = "HEV1"
 _CBR = "CBR"
 _VBR = "VBR"
 _MPEG = "MPEG2"
-_B = "Bitrate"
+_Bi = "Bitrate"
 _bi = "bitrate"
+_AUTO = "AUTO"
 _NP = "NO_PASSTHROUGH"
-_N = "Name"
-_n = "name"
+_Ch = "Channels"
+_ch = "channels"
 _Ar = "Arn"
 _ar = "arn"
 _Id = "Id"
@@ -41,7 +44,6 @@ _us = "username"
 _EXCLUDE = "EXCLUDE"
 _INCLUDE = "INCLUDE"
 _PASSTHROUGH = "PASSTHROUGH"
-_AUTO = "AUTO"
 _SET = "SET"
 _CLEARED = "CLEARED"
 _ATl = "AlertType"
@@ -54,7 +56,7 @@ _STe = "SetTimestamp"
 _sTe = "setTimestamp"
 _SI = "SourceIp"
 _sI = "sourceIp"
-_SD_ = "SD"
+_SD__ = "SD"
 _HD = "HD"
 _FHD = "FHD"
 _UHD = "UHD"
@@ -92,6 +94,7 @@ _RECOVERING = "RECOVERING"
 _STOPPING = "STOPPING"
 _DELETING = "DELETING"
 _DELETED = "DELETED"
+_UPDATING = "UPDATING"
 _Ta = "Tags"
 _AZ = "AvailabilityZones"
 _aZ = "availabilityZones"
@@ -103,18 +106,59 @@ _LINo = "LogicalInterfaceName"
 _lINo = "logicalInterfaceName"
 _NIe = "NetworkId"
 _nIe = "networkId"
+_NSe = "NetworkSettings"
+_nS = "networkSettings"
 _Ci = "Cidr"
 _ci = "cidr"
+_IU = "IN_USE"
 _NIM = "NetworkInterfaceMode"
 _nIM = "networkInterfaceMode"
 _PIN = "PhysicalInterfaceName"
 _pIN = "physicalInterfaceName"
+_CSon = "ConnectionState"
+_cSon = "connectionState"
+_AZv = "AvailabilityZone"
+_aZv = "availabilityZone"
 _FAl = "FlowArn"
 _fAl = "flowArn"
 _SSI = "SecondarySourceIp"
 _sSI = "secondarySourceIp"
 _SU = "SecondaryUrl"
 _sU = "secondaryUrl"
+_Ty = "Type"
+_ty = "type"
+_DSSSe = "DeviceSettingsSyncState"
+_DUS = "DeviceUpdateStatus"
+_IDSnp = "InputDeviceSummary"
+_dSSSe = "deviceSettingsSyncState"
+_dUS = "deviceUpdateStatus"
+_HDS = "HdDeviceSettings"
+_hDS = "hdDeviceSettings"
+_MAa = "MacAddress"
+_mAa = "macAddress"
+_SNe = "SerialNumber"
+_sNe = "serialNumber"
+_UDS = "UhdDeviceSettings"
+_uDS = "uhdDeviceSettings"
+_MIA = "MedialiveInputArns"
+_mIA = "medialiveInputArns"
+_OT = "OutputType"
+_oT = "outputType"
+_lOIDSi = "__listOfInputDeviceSummary"
+_ISGS = "InputSecurityGroupState"
+_IWR = "InputWhitelistRule"
+_lOIWR = "__listOfInputWhitelistRule"
+_ISG = "InputSecurityGroup"
+_Inp = "Inputs"
+_in = "inputs"
+_WR = "WhitelistRules"
+_wR = "whitelistRules"
+_lOISG = "__listOfInputSecurityGroup"
+_ISR = "InputSourceRequest"
+_lOISR = "__listOfInputSourceRequest"
+_IWRC = "InputWhitelistRuleCidr"
+_lOIWRC = "__listOfInputWhitelistRuleCidr"
+_IMCR = "InterfaceMappingCreateRequest"
 _lOIMCR = "__listOfInterfaceMappingCreateRequest"
 _IMUR = "InterfaceMappingUpdateRequest"
 _lOIMUR = "__listOfInterfaceMappingUpdateRequest"
@@ -379,7 +423,10 @@ _Ex = "Extension"
 _ex = "extension"
 _NM = "NameModifier"
 _nM = "nameModifier"
+_sMtringa = "__stringMax256"
 _CIOS = "CmafIngestOutputSettings"
+_SSIw = "SwitchingSetId"
+_sSIw = "switchingSetId"
 _FCOS = "FrameCaptureOutputSettings"
 _HHPT = "HlsH265PackagingType"
 _HVC = "HVC1"
@@ -418,46 +465,165 @@ _KB = "KlvBehavior"
 _kB = "klvBehavior"
 _SHS = "StandardHlsSettings"
 _mSue = "m3u8Settings"
-_HSl = "HlsSettings"
-_aOHS = "audioOnlyHlsSettings"
-_fHS = "fmp4HlsSettings"
-_fCHS = "frameCaptureHlsSettings"
-_sHS = "standardHlsSettings"
-_HOS = "HlsOutputSettings"
-_HPT = "H265PackagingType"
-_hPT = "h265PackagingType"
-_hSl = "hlsSettings"
-_SMeg = "SegmentModifier"
-_sMeg = "segmentModifier"
-_MCROCM = "MediaConnectRouterOutputConnectionMap"
-_Pip = "Pipeline0"
-_pip = "pipeline0"
-_Pipe = "Pipeline1"
-_pipe = "pipeline1"
-_MCRCS = "MediaConnectRouterContainerSettings"
-_MCROS = "MediaConnectRouterOutputSettings"
-_CRI = "ConnectedRouterInputs"
-_cRI = "connectedRouterInputs"
-_HAS = "HlsAutoSelect"
-_NO = "NO"
-_OMIT = "OMIT"
-_YES = "YES"
-_HDl = "HlsDefault"
-_OU = "OutputUsage"
-_MESV = "MULTIVIEW_EQUAL_SIZE_VIEW"
-_MPV = "MULTIVIEW_PRIMARY_VIEW"
-_MSV = "MULTIVIEW_SECONDARY_VIEW"
-_lOOU = "__listOfOutputUsage"
-_MPVDS = "MediaPackageV2DestinationSettings"
-_hAS = "hlsAutoSelect"
-_hD = "hlsDefault"
-_oU = "outputUsage"
-_MPOS = "MediaPackageOutputSettings"
-_mPVDS = "mediaPackageV2DestinationSettings"
-_MVBDM = "MaximumVideoBufferDelayMilliseconds"
-_mVBDM = "maximumVideoBufferDelayMilliseconds"
-_TSRB = "TransportStreamReservedBitrate"
-_tSRB = "transportStreamReservedBitrate"
+
+INPUT_DEVICE_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _IDSnp,
+    0,
+    (
+        _Ar,
+        _CSon,
+        _DSSSe,
+        _DUS,
+        _HDS,
+        _Id,
+        _MAa,
+        _N,
+        _NSe,
+        _SNe,
+        _Ty,
+        _UDS,
+        _Ta,
+        _AZv,
+        _MIA,
+        _OT,
+    ),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.INPUT_DEVICE_CONNECTION_STATE, {_sN: _cSon}),
+        (lambda: schemas.DEVICE_SETTINGS_SYNC_STATE, {_sN: _dSSSe}),
+        (lambda: schemas.DEVICE_UPDATE_STATUS, {_sN: _dUS}),
+        (lambda: schemas.INPUT_DEVICE_HD_SETTINGS, {_sN: _hDS}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _mAa}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.INPUT_DEVICE_NETWORK_SETTINGS, {_sN: _nS}),
+        (lambda: schemas.STRING, {_sN: _sNe}),
+        (lambda: schemas.INPUT_DEVICE_TYPE, {_sN: _ty}),
+        (lambda: schemas.INPUT_DEVICE_UHD_SETTINGS, {_sN: _uDS}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+        (lambda: schemas.STRING, {_sN: _aZv}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _mIA}),
+        (lambda: schemas.INPUT_DEVICE_OUTPUT_TYPE, {_sN: _oT}),
+    ),
+)
+
+LIST_OF_INPUT_DEVICE_SUMMARY: StaticSchema = (
+    16,
+    n0,
+    _lOIDSi,
+    0,
+    (_m,),
+    ((INPUT_DEVICE_SUMMARY, 0),),
+)
+
+INPUT_SECURITY_GROUP_STATE: StaticSchema = (
+    14,
+    n0,
+    _ISGS,
+    0,
+    (_IDLE, _IU, _UPDATING, _DELETED),
+    (
+        (-1, {_sV: _IDLE}),
+        (-1, {_sV: _IU}),
+        (-1, {_sV: _UPDATING}),
+        (-1, {_sV: _DELETED}),
+    ),
+)
+
+INPUT_WHITELIST_RULE: StaticSchema = (
+    18,
+    n0,
+    _IWR,
+    0,
+    (_Ci,),
+    ((lambda: schemas.STRING, {_sN: _ci}),),
+)
+
+LIST_OF_INPUT_WHITELIST_RULE: StaticSchema = (
+    16,
+    n0,
+    _lOIWR,
+    0,
+    (_m,),
+    ((INPUT_WHITELIST_RULE, 0),),
+)
+
+INPUT_SECURITY_GROUP: StaticSchema = (
+    18,
+    n0,
+    _ISG,
+    0,
+    (_Ar, _Id, _Inp, _St, _Ta, _WR, _Ch),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
+        (INPUT_SECURITY_GROUP_STATE, {_sN: _st}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+        (LIST_OF_INPUT_WHITELIST_RULE, {_sN: _wR}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _ch}),
+    ),
+)
+
+LIST_OF_INPUT_SECURITY_GROUP: StaticSchema = (
+    16,
+    n0,
+    _lOISG,
+    0,
+    (_m,),
+    ((INPUT_SECURITY_GROUP, 0),),
+)
+
+INPUT_SOURCE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _ISR,
+    0,
+    (_PP, _Ur, _Us),
+    (
+        (lambda: schemas.STRING, {_sN: _pP}),
+        (lambda: schemas.STRING, {_sN: _ur}),
+        (lambda: schemas.STRING, {_sN: _us}),
+    ),
+)
+
+LIST_OF_INPUT_SOURCE_REQUEST: StaticSchema = (
+    16,
+    n0,
+    _lOISR,
+    0,
+    (_m,),
+    ((INPUT_SOURCE_REQUEST, 0),),
+)
+
+INPUT_WHITELIST_RULE_CIDR: StaticSchema = (
+    18,
+    n0,
+    _IWRC,
+    0,
+    (_Ci,),
+    ((lambda: schemas.STRING, {_sN: _ci}),),
+)
+
+LIST_OF_INPUT_WHITELIST_RULE_CIDR: StaticSchema = (
+    16,
+    n0,
+    _lOIWRC,
+    0,
+    (_m,),
+    ((INPUT_WHITELIST_RULE_CIDR, 0),),
+)
+
+INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _IMCR,
+    0,
+    (_LINo, _NIe),
+    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
+)
 
 LIST_OF_INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
     16,
@@ -465,7 +631,7 @@ LIST_OF_INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
     _lOIMCR,
     0,
     (_m,),
-    ((lambda: schemas.INTERFACE_MAPPING_CREATE_REQUEST, 0),),
+    ((INTERFACE_MAPPING_CREATE_REQUEST, 0),),
 )
 
 INTERFACE_MAPPING_UPDATE_REQUEST: StaticSchema = (
@@ -913,8 +1079,8 @@ RESERVATION_RESOLUTION: StaticSchema = (
     n0,
     _RR,
     0,
-    (_SD_, _HD, _FHD, _UHD),
-    ((-1, {_sV: _SD_}), (-1, {_sV: _HD}), (-1, {_sV: _FHD}), (-1, {_sV: _UHD})),
+    (_SD__, _HD, _FHD, _UHD),
+    ((-1, {_sV: _SD__}), (-1, {_sV: _HD}), (-1, {_sV: _FHD}), (-1, {_sV: _UHD})),
 )
 
 RESERVATION_RESOURCE_TYPE: StaticSchema = (
@@ -1229,7 +1395,7 @@ M2TS_SETTINGS: StaticSchema = (
         _AFPP,
         _APud,
         _AST,
-        _B,
+        _Bi,
         _BMu,
         _CDc,
         _DNSv,
@@ -1346,13 +1512,15 @@ ARCHIVE_OUTPUT_SETTINGS: StaticSchema = (
     ),
 )
 
+STRING_MAX256: StaticSchema = (3, n0, _sMtringa, 0)
+
 CMAF_INGEST_OUTPUT_SETTINGS: StaticSchema = (
     18,
     n0,
     _CIOS,
     0,
-    (_NM,),
-    ((lambda: schemas.STRING, {_sN: _nM}),),
+    (_NM, _SSIw),
+    ((lambda: schemas.STRING, {_sN: _nM}), (STRING_MAX256, {_sN: _sSIw})),
 )
 
 FRAME_CAPTURE_OUTPUT_SETTINGS: StaticSchema = (
@@ -1541,134 +1709,5 @@ STANDARD_HLS_SETTINGS: StaticSchema = (
     (
         (lambda: schemas.STRING, {_sN: _aRS}),
         (M3U8_SETTINGS, {_sO: None, _sN: _mSue, _sm: None}),
-    ),
-)
-
-HLS_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _HSl,
-    0,
-    (_AOHS, _FHS, _FCHS, _SHS),
-    (
-        (AUDIO_ONLY_HLS_SETTINGS, {_sN: _aOHS}),
-        (FMP4_HLS_SETTINGS, {_sN: _fHS}),
-        (FRAME_CAPTURE_HLS_SETTINGS, {_sN: _fCHS}),
-        (STANDARD_HLS_SETTINGS, {_sN: _sHS}),
-    ),
-)
-
-HLS_OUTPUT_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _HOS,
-    0,
-    (_HPT, _HSl, _NM, _SMeg),
-    (
-        (HLS_H265_PACKAGING_TYPE, {_sN: _hPT}),
-        (HLS_SETTINGS, {_sO: None, _sN: _hSl, _sm: None}),
-        (lambda: schemas.STRING_MIN1, {_sN: _nM}),
-        (lambda: schemas.STRING, {_sN: _sMeg}),
-    ),
-)
-
-MEDIA_CONNECT_ROUTER_OUTPUT_CONNECTION_MAP: StaticSchema = (
-    18,
-    n0,
-    _MCROCM,
-    0,
-    (_Pip, _Pipe),
-    ((lambda: schemas.STRING, {_sN: _pip}), (lambda: schemas.STRING, {_sN: _pipe})),
-)
-
-MEDIA_CONNECT_ROUTER_CONTAINER_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MCRCS,
-    0,
-    (_MSt,),
-    ((M2TS_SETTINGS, {_sN: _mSt}),),
-)
-
-MEDIA_CONNECT_ROUTER_OUTPUT_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MCROS,
-    0,
-    (_CRI, _CSont, _D),
-    (
-        (MEDIA_CONNECT_ROUTER_OUTPUT_CONNECTION_MAP, {_sN: _cRI}),
-        (MEDIA_CONNECT_ROUTER_CONTAINER_SETTINGS, {_sO: None, _sN: _cSont, _sm: None}),
-        (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
-    ),
-)
-
-HLS_AUTO_SELECT: StaticSchema = (
-    14,
-    n0,
-    _HAS,
-    0,
-    (_NO, _OMIT, _YES),
-    ((-1, {_sV: _NO}), (-1, {_sV: _OMIT}), (-1, {_sV: _YES})),
-)
-
-HLS_DEFAULT: StaticSchema = (
-    14,
-    n0,
-    _HDl,
-    0,
-    (_NO, _OMIT, _YES),
-    ((-1, {_sV: _NO}), (-1, {_sV: _OMIT}), (-1, {_sV: _YES})),
-)
-
-OUTPUT_USAGE: StaticSchema = (
-    14,
-    n0,
-    _OU,
-    0,
-    (_MESV, _MPV, _MSV),
-    ((-1, {_sV: _MESV}), (-1, {_sV: _MPV}), (-1, {_sV: _MSV})),
-)
-
-LIST_OF_OUTPUT_USAGE: StaticSchema = (16, n0, _lOOU, 0, (_m,), ((OUTPUT_USAGE, 0),))
-
-MEDIA_PACKAGE_V2_DESTINATION_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPVDS,
-    0,
-    (_AGI, _ARS, _HAS, _HDl, _OU),
-    (
-        (lambda: schemas.STRING, {_sN: _aGI}),
-        (lambda: schemas.STRING, {_sN: _aRS}),
-        (HLS_AUTO_SELECT, {_sN: _hAS}),
-        (HLS_DEFAULT, {_sN: _hD}),
-        (LIST_OF_OUTPUT_USAGE, {_sN: _oU}),
-    ),
-)
-
-MEDIA_PACKAGE_OUTPUT_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MPOS,
-    0,
-    (_MPVDS,),
-    ((MEDIA_PACKAGE_V2_DESTINATION_SETTINGS, {_sN: _mPVDS}),),
-)
-
-MULTIPLEX_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MSu,
-    0,
-    (_MVBDM, _TSB, _TSI, _TSRB),
-    (
-        (lambda: schemas.INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
-        (
-            lambda: schemas.INTEGER_MIN1000000_MAX100000000,
-            {_sO: None, _sN: _tSB, _sm: None},
-        ),
-        (lambda: schemas.INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
-        (lambda: schemas.INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
     ),
 )

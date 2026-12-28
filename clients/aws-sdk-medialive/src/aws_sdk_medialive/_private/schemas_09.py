@@ -8,14 +8,17 @@ from . import schemas
 
 
 n0 = "com.amazonaws.medialive"
-_sN = "smithy.api#jsonName"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
-_A = "Algorithm"
-_a = "algorithm"
+_sN = "smithy.api#jsonName"
 _N = "Name"
 _n = "name"
+_sO = "smithy.api#clientOptional"
+_sm = "smithy.api#required"
+_A = "Algorithm"
+_a = "algorithm"
+_DISABLED = "DISABLED"
+_ENABLED = "ENABLED"
+_AUTO = "AUTO"
 _Ch = "Channels"
 _ch = "channels"
 _GI = "GroupId"
@@ -149,12 +152,6 @@ _IRA = "InstanceRoleArn"
 _iRA = "instanceRoleArn"
 _NSe = "NetworkSettings"
 _nS = "networkSettings"
-_ACI = "AssociatedClusterIds"
-_aCI = "associatedClusterIds"
-_IPpo = "IpPools"
-_iPp = "ipPools"
-_Rou = "Routes"
-_ro = "routes"
 _ETv = "EventType"
 _eTv = "eventType"
 _INL = "InputNetworkLocation"
@@ -227,14 +224,28 @@ _sSIm = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
-_AB = "AvailBlanking"
+_ABv = "AvailBlanking"
 _ACv = "AvailConfiguration"
 _BSl = "BlackoutSlate"
 _CCS = "ColorCorrectionSettings"
 _FAe = "FeatureActivations"
 _GC = "GlobalConfiguration"
+_MGI = "MotionGraphicsInsertion"
+_HMGS = "HtmlMotionGraphicsSettings"
+_MGSo = "MotionGraphicsSettings"
+_hMGS = "htmlMotionGraphicsSettings"
 _MGC = "MotionGraphicsConfiguration"
+_mGI = "motionGraphicsInsertion"
+_mGSo = "motionGraphicsSettings"
+_MGOo = "MotionGraphicsOverlays"
+_mGO = "motionGraphicsOverlays"
+_NPTITS = "NielsenPcmToId3TaggingState"
 _NCi = "NielsenConfiguration"
+_DIi = "DistributorId"
+_dI = "distributorId"
+_NPTIT = "NielsenPcmToId3Tagging"
+_nPTIT = "nielsenPcmToId3Tagging"
+_TSh = "ThumbnailState"
 _TCh = "ThumbnailConfiguration"
 _TCS = "TimecodeConfigSource"
 _SYSTEMCLOCK = "SYSTEMCLOCK"
@@ -392,11 +403,69 @@ _CMPO = "CreateMultiplexProgramOutput"
 _cCMPRo = "com.amazonaws.medialive#CreateMultiplexProgramResponse"
 _mP = "multiplexProgram"
 _CMP = "CreateMultiplexProgram"
-_CNI = "CreateNetworkInput"
-_cCNR = "com.amazonaws.medialive#CreateNetworkRequest"
-_CNO = "CreateNetworkOutput"
-_cCNRo = "com.amazonaws.medialive#CreateNetworkResponse"
-_CNr = "CreateNetwork"
+
+HTML_MOTION_GRAPHICS_SETTINGS: StaticSchema = (18, n0, _HMGS, 0)
+
+MOTION_GRAPHICS_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MGSo,
+    0,
+    (_HMGS,),
+    ((HTML_MOTION_GRAPHICS_SETTINGS, {_sN: _hMGS}),),
+)
+
+MOTION_GRAPHICS_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MGC,
+    0,
+    (_MGI, _MGSo, _MGOo),
+    (
+        (lambda: schemas.MOTION_GRAPHICS_INSERTION, {_sN: _mGI}),
+        (MOTION_GRAPHICS_SETTINGS, {_sO: None, _sN: _mGSo, _sm: None}),
+        (lambda: schemas.LIST_OF_MOTION_GRAPHICS_OVERLAY, {_sN: _mGO}),
+    ),
+)
+
+NIELSEN_PCM_TO_ID3_TAGGING_STATE: StaticSchema = (
+    14,
+    n0,
+    _NPTITS,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+NIELSEN_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _NCi,
+    0,
+    (_DIi, _NPTIT),
+    (
+        (lambda: schemas.STRING, {_sN: _dI}),
+        (NIELSEN_PCM_TO_ID3_TAGGING_STATE, {_sN: _nPTIT}),
+    ),
+)
+
+THUMBNAIL_STATE: StaticSchema = (
+    14,
+    n0,
+    _TSh,
+    0,
+    (_AUTO, _DISABLED),
+    ((-1, {_sV: _AUTO}), (-1, {_sV: _DISABLED})),
+)
+
+THUMBNAIL_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _TCh,
+    0,
+    (_St,),
+    ((THUMBNAIL_STATE, {_sO: None, _sN: _st, _sm: None}),),
+)
 
 TIMECODE_CONFIG_SOURCE: StaticSchema = (
     14,
@@ -426,7 +495,7 @@ ENCODER_SETTINGS: StaticSchema = (
     0,
     (
         _ADud,
-        _AB,
+        _ABv,
         _ACv,
         _BSl,
         _CDap,
@@ -448,12 +517,12 @@ ENCODER_SETTINGS: StaticSchema = (
         (lambda: schemas.LIST_OF_CAPTION_DESCRIPTION, {_sN: _cDap}),
         (lambda: schemas.FEATURE_ACTIVATIONS, {_sN: _fAe}),
         (lambda: schemas.GLOBAL_CONFIGURATION, {_sN: _gC}),
-        (lambda: schemas.MOTION_GRAPHICS_CONFIGURATION, {_sN: _mGC}),
-        (lambda: schemas.NIELSEN_CONFIGURATION, {_sN: _nC}),
+        (MOTION_GRAPHICS_CONFIGURATION, {_sN: _mGC}),
+        (NIELSEN_CONFIGURATION, {_sN: _nC}),
         (lambda: schemas.LIST_OF_OUTPUT_GROUP, {_sO: None, _sN: _oG, _sm: None}),
         (TIMECODE_CONFIG, {_sO: None, _sN: _tCi, _sm: None}),
         (lambda: schemas.LIST_OF_VIDEO_DESCRIPTION, {_sO: None, _sN: _vD, _sm: None}),
-        (lambda: schemas.THUMBNAIL_CONFIGURATION, {_sN: _tCh}),
+        (THUMBNAIL_CONFIGURATION, {_sN: _tCh}),
         (lambda: schemas.COLOR_CORRECTION_SETTINGS, {_sN: _cCS}),
     ),
 )
@@ -1565,59 +1634,5 @@ MULTIPLEX_PROGRAM: StaticSchema = (
         (MULTIPLEX_PROGRAM_PACKET_IDENTIFIERS_MAP, {_sN: _pIM}),
         (lambda: schemas.LIST_OF_MULTIPLEX_PROGRAM_PIPELINE_DETAIL, {_sN: _pDi}),
         (lambda: schemas.STRING, {_sN: _pNr}),
-    ),
-)
-
-CREATE_NETWORK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CNI,
-    {_sSIm: _cCNR, _smi: None},
-    (_IPpo, _N, _RIeq, _Rou, _Ta),
-    (
-        (lambda: schemas.LIST_OF_IP_POOL_CREATE_REQUEST, {_sN: _iPp}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.STRING, {_sN: _rIeq, _sTm: None}),
-        (lambda: schemas.LIST_OF_ROUTE_CREATE_REQUEST, {_sN: _ro}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-    ),
-)
-
-CREATE_NETWORK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CNO,
-    {_sSIm: _cCNRo, _smit: None},
-    (_Ar, _ACI, _Id, _IPpo, _N, _Rou, _St),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _aCI}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_IP_POOL, {_sN: _iPp}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.LIST_OF_ROUTE, {_sN: _ro}),
-        (lambda: schemas.NETWORK_STATE, {_sN: _st}),
-    ),
-)
-
-CREATE_NETWORK: StaticOperationSchema = (
-    23,
-    n0,
-    _CNr,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/prod/networks", "code": 201}
-        )
-    },
-    CREATE_NETWORK_INPUT,
-    CREATE_NETWORK_OUTPUT,
-    (
-        lambda: schemas.BAD_GATEWAY_EXCEPTION,
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )
