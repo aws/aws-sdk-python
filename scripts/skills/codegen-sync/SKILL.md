@@ -113,28 +113,17 @@ Each fragment is a `type` and a one-line `description` written for the customer.
 the description with a link to the smithy-python range only if it helps locate the
 change.
 
-```json
-{
-  "type": "enhancement",
-  "description": "Retry errors with a known throttling or transient error code."
-}
-```
-
-Save the fragments in a scratch directory, named `<type>-codegen-sync-<topic>-<commit>.json`
-with the full target commit hash, for example
-`enhancement-codegen-sync-retries-c0102363b952a390f7aca8f9201ae1e3ab5ab21c.json`. Then
-copy each one into the `.changes/next-release/` folder of each client it applies to,
-prefixing the file name with the client name. This example copies a fragment to every
+Create fragments with `scripts/changelog/new-entry.py`, which validates the type and
+writes `.changes/next-release/<client>-<type>-<uuid>.json` in the named package. Run it
+once for each client the change applies to. This example writes one fragment to every
 client, so skip the clients it does not apply to:
 
 ```
 for client in clients/*/; do
   name=$(basename "$client")
   [ "$name" = aws-sdk-python ] && continue
-  mkdir -p "$client/.changes/next-release"
-  for f in <scratch>/*.json; do
-    cp "$f" "$client/.changes/next-release/$name-$(basename "$f")"
-  done
+  python3 scripts/changelog/new-entry.py -t enhancement -p "$name" \
+    -d "Retry errors with a known throttling or transient error code."
 done
 ```
 
