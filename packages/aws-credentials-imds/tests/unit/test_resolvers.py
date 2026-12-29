@@ -15,7 +15,7 @@ from aws_credentials_imds._imds import _IMDSRequestError
 from aws_credentials_imds.client import IMDSConfig
 from aws_credentials_imds.resolvers import IMDSCredentialsResolver
 from smithy_core.exceptions import SmithyIdentityError
-from smithy_http import Fields
+from smithy_http import Fields, HTTPRequest
 
 ISO8601 = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -76,7 +76,8 @@ def test_resolver_uses_configured_profile_name() -> None:
 
     # No profile lookup call when profile name is configured
     imds_client.get.assert_called_once_with(
-        path="/latest/meta-data/iam/security-credentials/configured-profile"
+        path="/latest/meta-data/iam/security-credentials/configured-profile",
+        headers={"X-amzn-extended": "1"},
     )
 
 
@@ -382,3 +383,98 @@ def test_resolver_strips_whitespace_from_profile_listing(listing: str) -> None:
     resolver.get_identity(properties={})
 
     assert _paths(imds_client) == [_LISTING, f"{_LISTING}test-profile"]
+
+
+_EXTENDED_HEADER = "X-amzn-extended"
+
+
+def _resolver_over_http(
+    *bodies: str, config: IMDSConfig | None = None
+) -> tuple[IMDSCredentialsResolver, Mock]:
+    """Return a resolver whose real IMDS client sends through a mock HTTP client.
+
+    The first reply answers the token request, and ``bodies`` answer the metadata
+    requests in order.
+    """
+    http_client = Mock()
+    http_client.send.side_effect = _ok_responses(
+        b"token", *(body.encode() for body in bodies)
+    )
+    return IMDSCredentialsResolver(http_client, config or IMDSConfig()), http_client
+
+
+def _sent(http_client: Mock) -> list[HTTPRequest]:
+    return [call.kwargs["request"] for call in http_client.send.call_args_list]
+
+
+def test_resolver_sends_extended_header_only_on_credentials_get() -> None:
+    resolver, http_client = _resolver_over_http("test-profile", json.dumps(_CREDS))
+
+    resolver.get_identity(properties={})
+
+    token_put, listing_get, credentials_get = _sent(http_client)
+    assert token_put.method == "PUT"
+    assert listing_get.destination.path == _LISTING
+    assert credentials_get.destination.path == f"{_LISTING}test-profile"
+    assert _EXTENDED_HEADER not in token_put.fields
+    assert _EXTENDED_HEADER not in listing_get.fields
+    assert credentials_get.fields[_EXTENDED_HEADER].values == ["1"]
+
+
+# An IMDS credentials document that includes AccountId. Its expiration has passed,
+# so each resolution fetches again instead of returning cached credentials.
+_EXTENDED_CREDENTIALS = {
+    "Code": "Success",
+    "LastUpdated": "2026-08-19T18:00:00Z",
+    "Type": "AWS-HMAC",
+    "AccessKeyId": "ASIAIOSFODNN7EXAMPLE",
+    "SecretAccessKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+    "Token": "AQoEXAMPLEH4aoAH0gNCAPyJxz4BlCFFxWNE1OPTgk5TthT+FvwqnKw...(truncated)",
+    "Expiration": "2026-08-19T19:00:00Z",
+}
+
+
+def test_resolver_returns_credentials_with_account_id() -> None:
+    """Credentials include the account ID that IMDS returns."""
+    document = json.dumps(
+        {
+            **_EXTENDED_CREDENTIALS,
+            "UnexpectedElement1": {"Name": "ignore-me-1"},
+            "AccountId": "123456789012",
+        }
+    )
+    resolver, http_client = _resolver_over_http("my-profile-0001", document, document)
+
+    outcomes = [resolver.get_identity(properties={}) for _ in range(2)]
+
+    assert [c.account_id for c in outcomes] == ["123456789012", "123456789012"]
+    gets = [r for r in _sent(http_client) if r.method == "GET"]
+    assert [r.destination.path for r in gets] == [
+        _LISTING,
+        f"{_LISTING}my-profile-0001",
+        f"{_LISTING}my-profile-0001",
+    ]
+    for credentials_get in gets[1:]:
+        assert credentials_get.fields[_EXTENDED_HEADER].values == ["1"]
+
+
+def test_resolver_returns_credentials_when_account_id_is_unavailable() -> None:
+    """Credentials resolve without an account ID when IMDS omits it."""
+    document = json.dumps(
+        {**_EXTENDED_CREDENTIALS, "UnexpectedElement4": {"Name": "ignore-me-4"}}
+    )
+    resolver, http_client = _resolver_over_http("my-profile-0004", document, document)
+
+    outcomes = [resolver.get_identity(properties={}) for _ in range(2)]
+
+    for credentials in outcomes:
+        assert credentials.access_key_id == "ASIAIOSFODNN7EXAMPLE"
+        assert credentials.account_id is None
+    gets = [r for r in _sent(http_client) if r.method == "GET"]
+    assert [r.destination.path for r in gets] == [
+        _LISTING,
+        f"{_LISTING}my-profile-0004",
+        f"{_LISTING}my-profile-0004",
+    ]
+    for credentials_get in gets[1:]:
+        assert credentials_get.fields[_EXTENDED_HEADER].values == ["1"]
