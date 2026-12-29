@@ -166,7 +166,7 @@ alignment-fragments: ## Writes the alignment fragment that lets clients without 
 	for p in clients/*; do \
 		[ $$(basename $$p) = aws-sdk-python ] && continue; \
 		ls $$p/.changes/next-release/*.json >/dev/null 2>&1 && continue; \
-		python3 scripts/changelog/new-entry.py -t alignment -p $$(basename $$p) \
+		uv run --no-project --python $(PYTHON_VERSION) python scripts/changelog/new-entry.py -t alignment -p $$(basename $$p) \
 			-d "Aligned with the $$minor release of the AWS SDK clients."; \
 	done
 

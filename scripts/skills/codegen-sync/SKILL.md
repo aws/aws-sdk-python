@@ -14,9 +14,11 @@ to rely on the same set of upstream (smithy-python) dependencies.
 - Adjacent checkout of smithy-python.
     - `./smithy-python` # codegen upstream
     - `./aws-sdk-python` # this repo
-- `uv` and `git`. `make clients` builds the generator from the pinned commit in a
-  temporary git worktree of the adjacent checkout, so its branch and working tree do not
-  matter. Fetch it first so the target commit is present.
+- `uv` and `git`. Fetch smithy-python so the target commit is present. `make clients`
+  ignores its branch, but step 1 needs the target commit checked out.
+- In a worktree of this repo, `../smithy-python` does not resolve. Export
+  `SMITHY_PYTHON=<absolute path to smithy-python>`; the Makefile and the commands below
+  use it.
 
 ## Steps
 
@@ -33,8 +35,9 @@ it a good candidate. It may be followed by administrative commits like "merge ma
 If the latest commit is not a release and changes runtime code under
 `packages/`, the generated clients may require runtime versions that are not published,
 so it is likely not an appropriate target. If the target commit of smithy-python reports
-pending publishes via `make what-will-release` (run in smithy-python root), then it is likely
-not a good candidate for the pointer bump. Stop here if that is the case.
+pending publishes via `make what-will-release`, run in smithy-python with the target commit
+checked out, then it is likely not a good candidate for the pointer bump. Stop here if that
+is the case.
 
 Confirm the `smithy-*` versions that the release commit declares are on PyPI before
 continuing, because the regenerated clients will declare dependencies on them.
@@ -90,7 +93,7 @@ Update tests and internal APIs if any breakages are detected here.
 Survey the smithy-python commits in the range from `previous_commit` to `commit`:
 
 ```
-git -C ../smithy-python log --oneline <previous_commit>..<commit>
+git -C "$SMITHY_PYTHON" log --oneline <previous_commit>..<commit>
 ```
 
 Pick out the changes that a customer of the generated clients can observe, and write
@@ -124,11 +127,14 @@ clients it does not apply to:
 for client in clients/*/; do
   name=$(basename "$client")
   [ "$name" = aws-sdk-python ] && continue
-  python3 scripts/changelog/new-entry.py -t enhancement -p "$name" \
-    --id codegen-sync-retries-<commit> \
-    -d "Retry errors with a known throttling or transient error code."
+  uv run --no-project --python 3.12 python scripts/changelog/new-entry.py \
+    -t enhancement -p "$name" --id codegen-sync-retries-<commit> \
+    -d 'Retry errors with a known throttling or transient error code.'
 done
 ```
+
+Single-quote `-d`: the shell runs backticks inside double quotes. Rerunning with the same
+`--id` and a different `-t` replaces the earlier file.
 
 Then add the baseline entry that links the whole range. Write its text into
 `CODEGEN_SYNC_CHANGELOG.md` in the repo root, which is ignored by git, and run:
@@ -142,13 +148,19 @@ This writes a fragment into each client's `.changes/next-release/`. A client who
 a minor bump. Any other client gets an `enhancement`, which is a patch bump. The command
 refuses an empty `CODEGEN_SYNC_CHANGELOG.md`, or one older than 8 hours.
 
-Dependency pin moves get a `dependency` fragment, for example "Bump `smithy-core` from
-`~=0.13.0` to `~=0.14.0`." Packages under `packages/` are not covered by the commands
-above. If their pins moved in step 5, add a `dependency` entry for each with
-`scripts/changelog/new-entry.py`.
+`make fragments` does not write `dependency` fragments, and no check fails without them.
+Write one per moved `smithy-*` pin, for each client and each `packages/` package from
+step 5, with one `--id` per dependency. A shared id keeps only the last:
 
-Check the result with `make wwr`: the bump level it plans for each client and package
-must match the fragment types you wrote.
+```
+uv run --no-project --python 3.12 python scripts/changelog/new-entry.py \
+  -t dependency -p aws-sdk-s3 --id codegen-sync-smithy-core-<commit> \
+  -d 'Bump `smithy-core` from `~=0.13.0` to `~=0.14.0`.'
+```
+
+Check the result with `make wwr`. Each planned bump must be at least the level of its
+fragments. Lockstep releases and dependency ranges can raise it: a `feature` in one
+client makes the release a minor.
 
 ### 7. Commit codegen diff
 
@@ -185,6 +197,7 @@ place.
 make static-analysis
 make test-unit
 make test-functional
+make docs-install
 make docs
 ```
 

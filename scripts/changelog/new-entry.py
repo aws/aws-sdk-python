@@ -14,6 +14,15 @@ from pathlib import Path
 from utils import get_package_changes_dir
 
 PROJECT_ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+CHANGE_TYPES = (
+    "feature",
+    "enhancement",
+    "bugfix",
+    "breaking",
+    "dependency",
+    "api-change",
+    "alignment",
+)
 
 
 def setup_changes_directories(package_name: str) -> Path:
@@ -44,6 +53,12 @@ def create_change_entry(
     }
 
     entry_file = next_release_dir / filename
+    if entry_id:
+        # A rerun can change the type, which would otherwise leave both files behind.
+        for other in CHANGE_TYPES:
+            stale = next_release_dir / f"{package_name}-{other}-{entry_id}.json"
+            if stale != entry_file:
+                stale.unlink(missing_ok=True)
     with open(entry_file, "w") as f:
         json.dump(entry_data, f, indent=2)
 
@@ -89,16 +104,7 @@ def main():
         "-t",
         "--type",
         # TODO: Prompt the user for confirmation before allowing the 'breaking' or `feature` options.
-        choices=(
-            "feature",
-            "enhancement",
-            "bugfix",
-            "breaking",
-            "dependency",
-            "api-change",
-            "alignment",
-            "summary",
-        ),
+        choices=(*CHANGE_TYPES, "summary"),
         required=True,
         help="Type of change (use 'summary' for release overview)",
     )
