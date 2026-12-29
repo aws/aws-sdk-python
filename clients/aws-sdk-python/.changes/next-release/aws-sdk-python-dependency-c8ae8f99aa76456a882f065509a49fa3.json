@@ -1,4 +1,0 @@
-{
-  "type": "dependency",
-  "description": "Add support for the `aws-sdk-kinesis-video-archived-media` client."
-}

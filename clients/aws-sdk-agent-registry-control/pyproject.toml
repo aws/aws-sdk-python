@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-agent-registry-control"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Agent Registry Control"
 readme = "README.md"
 requires-python = ">=3.12"

@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-simpledbv2"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Amazon SimpleDB v2"
 readme = "README.md"
 requires-python = ">=3.12"

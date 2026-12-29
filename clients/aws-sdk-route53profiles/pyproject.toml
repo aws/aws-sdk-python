@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-route53profiles"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Route 53 Profiles"
 readme = "README.md"
 requires-python = ">=3.12"

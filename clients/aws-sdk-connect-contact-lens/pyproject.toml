@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-connect-contact-lens"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Amazon Connect Contact Lens"
 readme = "README.md"
 requires-python = ">=3.12"

@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-mediapackagev2"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for AWS Elemental MediaPackage v2"
 readme = "README.md"
 requires-python = ">=3.12"

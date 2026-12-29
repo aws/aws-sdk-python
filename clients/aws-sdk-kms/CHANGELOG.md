@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.16.0
+
+### API Changes
+* This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm.
+
+### Features
+* Codegen sync for [smithy-python 5bbc59d..3a04a52](https://github.com/smithy-lang/smithy-python/compare/5bbc59d5f6f31e904bac744dc9af2bf324afec5d...3a04a522017af839f8cc913a12372521c1a3c467): Regenerate client code from smithy-python's Python runtime code generator
+
+### Dependencies
+* Bump `smithy-aws-core` from `~=0.18.0` to `~=0.19.0`.
+* Bump `smithy-core` from `~=0.15.0` to `~=0.16.0`.
+* Bump `smithy-http` from `~=0.12.0` to `~=0.13.0`.
+
 ## v0.15.0
 
 ### Breaking Changes

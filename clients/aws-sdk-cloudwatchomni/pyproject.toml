@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-cloudwatchomni"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for CloudWatch Omni"
 readme = "README.md"
 requires-python = ">=3.12"

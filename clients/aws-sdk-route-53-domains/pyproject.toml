@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-route-53-domains"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Amazon Route 53 Domains"
 readme = "README.md"
 requires-python = ">=3.12"

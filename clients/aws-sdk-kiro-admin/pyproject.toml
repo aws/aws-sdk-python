@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-kiro-admin"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Kiro Admin"
 readme = "README.md"
 requires-python = ">=3.12"

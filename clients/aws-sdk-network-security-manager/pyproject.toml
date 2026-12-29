@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-network-security-manager"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for AWS Network Security Manager Customer API"
 readme = "README.md"
 requires-python = ">=3.12"

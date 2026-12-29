@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.16.0
+
+### API Changes
+* Add nlb to IpamPolicyResourceType.
+* Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System.
+* Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+
+### Breaking Changes
+* `aws_sdk_ec2.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `Scope` instead of `scope`. This affects `scope`.
+
+### Features
+* Codegen sync for [smithy-python 5bbc59d..3a04a52](https://github.com/smithy-lang/smithy-python/compare/5bbc59d5f6f31e904bac744dc9af2bf324afec5d...3a04a522017af839f8cc913a12372521c1a3c467): Regenerate client code from smithy-python's Python runtime code generator
+
+### Dependencies
+* Bump `smithy-aws-core` from `~=0.18.0` to `~=0.19.0`.
+* Bump `smithy-http` from `~=0.12.0` to `~=0.13.0`.
+* Bump `smithy-core` from `~=0.15.0` to `~=0.16.0`.
+
 ## v0.15.0
 
 ### API Changes

@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-pinpoint-sms-voice"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Amazon Pinpoint SMS and Voice Service"
 readme = "README.md"
 requires-python = ">=3.12"

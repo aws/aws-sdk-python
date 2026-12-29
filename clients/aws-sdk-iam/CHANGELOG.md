@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.16.0
+
+### API Changes
+* Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+
+### Breaking Changes
+* `aws_sdk_iam.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `AssertionEncryptionModeType` instead of `assertionEncryptionModeType`. This affects `assertionEncryptionModeType`, `assignmentStatusType`, `encodingType`, `globalEndpointTokenVersion`, `jobStatusType`, `managedByTypeType`, `parameterTypeType`, `permissionCheckResultType`, `permissionCheckStatusType`, `policyOwnerEntityType`, `policyScopeType`, `policyType`, `sortKeyType`, `stateType`, `statusType`, `summaryKeyType`, `summaryStateType`, `workloadIdentityOutboundSignerDeletionStatusType`, `workloadIdentityOutboundSignerStatusType`, `workloadIdentityOutboundSignerTypeType`, `workloadIdentityProviderSchemeType`, and `workloadIdentityProviderScopeType`.
+
+### Features
+* Codegen sync for [smithy-python 5bbc59d..3a04a52](https://github.com/smithy-lang/smithy-python/compare/5bbc59d5f6f31e904bac744dc9af2bf324afec5d...3a04a522017af839f8cc913a12372521c1a3c467): Regenerate client code from smithy-python's Python runtime code generator
+
+### Dependencies
+* Bump `smithy-http` from `~=0.12.0` to `~=0.13.0`.
+* Bump `smithy-core` from `~=0.15.0` to `~=0.16.0`.
+* Bump `smithy-aws-core` from `~=0.18.0` to `~=0.19.0`.
+
 ## v0.15.0
 
 ### Breaking Changes

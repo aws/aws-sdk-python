@@ -1,4 +1,0 @@
-{
-  "type": "api-change",
-  "description": "Adding Lambda MicroVM as a new compute Option in AWS CodeBuild"
-}

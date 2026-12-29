@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-pca-connector-scep"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Private CA Connector for SCEP"
 readme = "README.md"
 requires-python = ">=3.12"

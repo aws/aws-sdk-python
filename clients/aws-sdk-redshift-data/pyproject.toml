@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-redshift-data"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for Redshift Data API Service"
 readme = "README.md"
 requires-python = ">=3.12"

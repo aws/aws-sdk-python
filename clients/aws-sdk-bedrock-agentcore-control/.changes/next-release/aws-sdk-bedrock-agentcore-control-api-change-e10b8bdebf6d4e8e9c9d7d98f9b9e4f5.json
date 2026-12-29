@@ -1,4 +1,0 @@
-{
-  "type": "api-change",
-  "description": "You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value."
-}

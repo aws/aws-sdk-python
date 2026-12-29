@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-bcm-pricing-calculator"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for AWS Billing and Cost Management Pricing Calculator"
 readme = "README.md"
 requires-python = ">=3.12"

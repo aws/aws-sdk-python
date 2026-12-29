@@ -2,7 +2,7 @@
 
 [project]
 name = "aws-sdk-shield"
-version = "0.15.0"
+version = "0.16.0"
 description = "Python client for AWS Shield"
 readme = "README.md"
 requires-python = ">=3.12"
