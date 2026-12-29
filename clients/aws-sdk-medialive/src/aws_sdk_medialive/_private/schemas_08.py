@@ -9,10 +9,12 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
+_N = "Name"
+_n = "name"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _MAIN = "MAIN"
 _NONE = "NONE"
 _DISABLED = "DISABLED"
@@ -20,16 +22,15 @@ _ENABLED = "ENABLED"
 _CBR = "CBR"
 _HIGH = "HIGH"
 _LOW = "LOW"
-_B = "Bitrate"
+_Bi = "Bitrate"
 _bi = "bitrate"
 _P = "Profile"
 _p = "profile"
 _RCM = "RateControlMode"
 _rCM = "rateControlMode"
+_AUTO = "AUTO"
 _CSo = "CodecSettings"
 _cSo = "codecSettings"
-_N = "Name"
-_n = "name"
 _M = "Message"
 _me = "message"
 _St = "State"
@@ -40,7 +41,6 @@ _Us = "Username"
 _us = "username"
 _FIXED = "FIXED"
 _PASSTHROUGH = "PASSTHROUGH"
-_AUTO = "AUTO"
 _OFF = "OFF"
 _H = "Height"
 _h = "height"
@@ -151,6 +151,26 @@ _SLu = "SubgopLength"
 _sLu = "subgopLength"
 _MQ = "MinQp"
 _mQ = "minQp"
+_HFAl = "H265FlickerAq"
+_HGBRo = "H265GopBReference"
+_HGSUo = "H265GopSizeUnits"
+_HLe = "H265Level"
+_HL_________________ = "H265_LEVEL_1"
+_HL__________________ = "H265_LEVEL_2"
+_HL___________________ = "H265_LEVEL_2_1"
+_HL____________________ = "H265_LEVEL_3"
+_HL_____________________ = "H265_LEVEL_3_1"
+_HL______________________ = "H265_LEVEL_4"
+_HL_______________________ = "H265_LEVEL_4_1"
+_HL________________________ = "H265_LEVEL_5"
+_HL_________________________ = "H265_LEVEL_5_1"
+_HL__________________________ = "H265_LEVEL_5_2"
+_HL___________________________ = "H265_LEVEL_6"
+_HL____________________________ = "H265_LEVEL_6_1"
+_HL_____________________________ = "H265_LEVEL_6_2"
+_HLA_ = "H265_LEVEL_AUTO"
+_HLARCo = "H265LookAheadRateControl"
+_HMOPB = "H265MvOverPictureBoundaries"
 _HMTP = "H265MvTemporalPredictor"
 _HPr = "H265Profile"
 _M__ = "MAIN_10BIT"
@@ -229,7 +249,6 @@ _Bor = "Border"
 _bor = "border"
 _lOVD = "__listOfVideoDescription"
 _lo = "__long"
-_sMtringax_ = "__stringMax256"
 _sMMtringinax = "__stringMin1Max2048"
 _sMMPSt = "__stringMin1Max256PatternS"
 _sMMtringinax_ = "__stringMin34Max34"
@@ -268,7 +287,7 @@ _ACc = "AccountConfiguration"
 _KKI = "KmsKeyId"
 _kKI = "kmsKeyId"
 _ABS = "AvailBlankingState"
-_AB = "AvailBlanking"
+_ABv = "AvailBlanking"
 _ABI = "AvailBlankingImage"
 _aBI = "availBlankingImage"
 _Es = "Esam"
@@ -410,22 +429,6 @@ _SLFI = "SupportLowFramerateInputs"
 _sLFI = "supportLowFramerateInputs"
 _oLS = "outputLockingSettings"
 _MGI = "MotionGraphicsInsertion"
-_HMGS = "HtmlMotionGraphicsSettings"
-_MGSo = "MotionGraphicsSettings"
-_hMGS = "htmlMotionGraphicsSettings"
-_MGC = "MotionGraphicsConfiguration"
-_mGI = "motionGraphicsInsertion"
-_mGSo = "motionGraphicsSettings"
-_MGOo = "MotionGraphicsOverlays"
-_mGO = "motionGraphicsOverlays"
-_NPTITS = "NielsenPcmToId3TaggingState"
-_NCi = "NielsenConfiguration"
-_DIi = "DistributorId"
-_dI = "distributorId"
-_NPTIT = "NielsenPcmToId3Tagging"
-_nPTIT = "nielsenPcmToId3Tagging"
-_TSh = "ThumbnailState"
-_TCh = "ThumbnailConfiguration"
 
 CHANNEL_PLACEMENT_GROUP_STATE: StaticSchema = (
     14,
@@ -442,6 +445,90 @@ CHANNEL_PLACEMENT_GROUP_STATE: StaticSchema = (
         (-1, {_sV: _DELETED}),
         (-1, {_sV: _UNASSIGNING}),
     ),
+)
+
+H265_FLICKER_AQ: StaticSchema = (
+    14,
+    n0,
+    _HFAl,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+H265_GOP_B_REFERENCE: StaticSchema = (
+    14,
+    n0,
+    _HGBRo,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+H265_GOP_SIZE_UNITS: StaticSchema = (
+    14,
+    n0,
+    _HGSUo,
+    0,
+    (_FRAMES, _SECONDS),
+    ((-1, {_sV: _FRAMES}), (-1, {_sV: _SECONDS})),
+)
+
+H265_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _HLe,
+    0,
+    (
+        _HL_________________,
+        _HL__________________,
+        _HL___________________,
+        _HL____________________,
+        _HL_____________________,
+        _HL______________________,
+        _HL_______________________,
+        _HL________________________,
+        _HL_________________________,
+        _HL__________________________,
+        _HL___________________________,
+        _HL____________________________,
+        _HL_____________________________,
+        _HLA_,
+    ),
+    (
+        (-1, {_sV: _HL_________________}),
+        (-1, {_sV: _HL__________________}),
+        (-1, {_sV: _HL___________________}),
+        (-1, {_sV: _HL____________________}),
+        (-1, {_sV: _HL_____________________}),
+        (-1, {_sV: _HL______________________}),
+        (-1, {_sV: _HL_______________________}),
+        (-1, {_sV: _HL________________________}),
+        (-1, {_sV: _HL_________________________}),
+        (-1, {_sV: _HL__________________________}),
+        (-1, {_sV: _HL___________________________}),
+        (-1, {_sV: _HL____________________________}),
+        (-1, {_sV: _HL_____________________________}),
+        (-1, {_sV: _HLA_}),
+    ),
+)
+
+H265_LOOK_AHEAD_RATE_CONTROL: StaticSchema = (
+    14,
+    n0,
+    _HLARCo,
+    0,
+    (_HIGH, _LOW, _MEDIUM),
+    ((-1, {_sV: _HIGH}), (-1, {_sV: _LOW}), (-1, {_sV: _MEDIUM})),
+)
+
+H265_MV_OVER_PICTURE_BOUNDARIES: StaticSchema = (
+    14,
+    n0,
+    _HMOPB,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )
 
 H265_MV_TEMPORAL_PREDICTOR: StaticSchema = (
@@ -543,7 +630,7 @@ H265_SETTINGS: StaticSchema = (
         _AQ,
         _ASf,
         _ATF,
-        _B,
+        _Bi,
         _BSu,
         _CMol,
         _CSSo,
@@ -593,14 +680,14 @@ H265_SETTINGS: StaticSchema = (
         (lambda: schemas.H265_COLOR_SPACE_SETTINGS, {_sN: _cSS}),
         (lambda: schemas.H265_FILTER_SETTINGS, {_sN: _fSil}),
         (lambda: schemas.FIXED_AFD, {_sN: _fAi}),
-        (lambda: schemas.H265_FLICKER_AQ, {_sN: _fAli}),
+        (H265_FLICKER_AQ, {_sN: _fAli}),
         (lambda: schemas.INTEGER_MIN1_MAX3003, {_sO: None, _sN: _fDr, _sm: None}),
         (lambda: schemas.INTEGER_MIN1, {_sO: None, _sN: _fN, _sm: None}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _gCC}),
         (lambda: schemas.DOUBLE, {_sN: _gS}),
-        (lambda: schemas.H265_GOP_SIZE_UNITS, {_sN: _gSU}),
-        (lambda: schemas.H265_LEVEL, {_sN: _le}),
-        (lambda: schemas.H265_LOOK_AHEAD_RATE_CONTROL, {_sN: _lARC}),
+        (H265_GOP_SIZE_UNITS, {_sN: _gSU}),
+        (H265_LEVEL, {_sN: _le}),
+        (H265_LOOK_AHEAD_RATE_CONTROL, {_sN: _lARC}),
         (lambda: schemas.INTEGER_MIN100000_MAX40000000, {_sN: _mBa}),
         (lambda: schemas.INTEGER_MIN0_MAX30, {_sN: _mIIi}),
         (lambda: schemas.INTEGER_MIN1, {_sN: _pD}),
@@ -614,7 +701,7 @@ H265_SETTINGS: StaticSchema = (
         (H265_TIER, {_sN: _tie}),
         (H265_TIMECODE_INSERTION_BEHAVIOR, {_sN: _tIi}),
         (lambda: schemas.TIMECODE_BURNIN_SETTINGS, {_sN: _tBS}),
-        (lambda: schemas.H265_MV_OVER_PICTURE_BOUNDARIES, {_sN: _mOPB}),
+        (H265_MV_OVER_PICTURE_BOUNDARIES, {_sN: _mOPB}),
         (H265_MV_TEMPORAL_PREDICTOR, {_sN: _mTP}),
         (lambda: schemas.INTEGER_MIN64_MAX2160, {_sN: _tH}),
         (H265_TILE_PADDING, {_sN: _tPi}),
@@ -622,7 +709,7 @@ H265_SETTINGS: StaticSchema = (
         (H265_TREEBLOCK_SIZE, {_sN: _tSr}),
         (lambda: schemas.INTEGER_MIN1_MAX51, {_sN: _mQ}),
         (lambda: schemas.H265_DEBLOCKING, {_sN: _deb}),
-        (lambda: schemas.H265_GOP_B_REFERENCE, {_sN: _gBR}),
+        (H265_GOP_B_REFERENCE, {_sN: _gBR}),
         (lambda: schemas.INTEGER_MIN0_MAX3, {_sN: _gNBF}),
         (lambda: schemas.INTEGER_MIN0_MAX40000000, {_sN: _mBi}),
         (H265_SUB_GOP_LENGTH, {_sN: _sLu}),
@@ -839,8 +926,6 @@ LIST_OF_VIDEO_DESCRIPTION: StaticSchema = (
 
 LONG: StaticSchema = (8, n0, _lo, 0)
 
-STRING_MAX256: StaticSchema = (3, n0, _sMtringax_, 0)
-
 STRING_MIN1_MAX2048: StaticSchema = (3, n0, _sMMtringinax, 0)
 
 STRING_MIN1_MAX256_PATTERN_S: StaticSchema = (3, n0, _sMMPSt, 0)
@@ -1013,7 +1098,7 @@ AVAIL_BLANKING_STATE: StaticSchema = (
 AVAIL_BLANKING: StaticSchema = (
     18,
     n0,
-    _AB,
+    _ABv,
     0,
     (_ABI, _St),
     ((lambda: schemas.INPUT_LOCATION, {_sN: _aBI}), (AVAIL_BLANKING_STATE, {_sN: _st})),
@@ -1026,12 +1111,12 @@ ESAM: StaticSchema = (
     0,
     (_API, _AAO, _PP, _PE, _Us, _ZI),
     (
-        (STRING_MAX256, {_sO: None, _sN: _aPI, _sm: None}),
+        (lambda: schemas.STRING_MAX256, {_sO: None, _sN: _aPI, _sm: None}),
         (lambda: schemas.INTEGER_MIN_NEGATIVE1000_MAX1000, {_sN: _aAO}),
         (lambda: schemas.STRING, {_sN: _pP}),
         (lambda: schemas.STRING_MAX2048, {_sO: None, _sN: _pE, _sm: None}),
         (lambda: schemas.STRING, {_sN: _us}),
-        (STRING_MAX256, {_sN: _zI}),
+        (lambda: schemas.STRING_MAX256, {_sN: _zI}),
     ),
 )
 
@@ -1607,67 +1692,4 @@ MOTION_GRAPHICS_INSERTION: StaticSchema = (
     0,
     (_DISABLED, _ENABLED),
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-HTML_MOTION_GRAPHICS_SETTINGS: StaticSchema = (18, n0, _HMGS, 0)
-
-MOTION_GRAPHICS_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MGSo,
-    0,
-    (_HMGS,),
-    ((HTML_MOTION_GRAPHICS_SETTINGS, {_sN: _hMGS}),),
-)
-
-MOTION_GRAPHICS_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MGC,
-    0,
-    (_MGI, _MGSo, _MGOo),
-    (
-        (MOTION_GRAPHICS_INSERTION, {_sN: _mGI}),
-        (MOTION_GRAPHICS_SETTINGS, {_sO: None, _sN: _mGSo, _sm: None}),
-        (lambda: schemas.LIST_OF_MOTION_GRAPHICS_OVERLAY, {_sN: _mGO}),
-    ),
-)
-
-NIELSEN_PCM_TO_ID3_TAGGING_STATE: StaticSchema = (
-    14,
-    n0,
-    _NPTITS,
-    0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-NIELSEN_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _NCi,
-    0,
-    (_DIi, _NPTIT),
-    (
-        (lambda: schemas.STRING, {_sN: _dI}),
-        (NIELSEN_PCM_TO_ID3_TAGGING_STATE, {_sN: _nPTIT}),
-    ),
-)
-
-THUMBNAIL_STATE: StaticSchema = (
-    14,
-    n0,
-    _TSh,
-    0,
-    (_AUTO, _DISABLED),
-    ((-1, {_sV: _AUTO}), (-1, {_sV: _DISABLED})),
-)
-
-THUMBNAIL_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _TCh,
-    0,
-    (_St,),
-    ((THUMBNAIL_STATE, {_sO: None, _sN: _st, _sm: None}),),
 )

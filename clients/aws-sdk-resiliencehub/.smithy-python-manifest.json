@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "53a47a4ec15b9b2f5ab8ba9d7b2d829335e529298d610e9fbb5e5bdc25964316",
+    "pyproject.toml": "1fec555657def7ce2946a598a40327c887e18469862e9261ff17f4602c73284f",
+    "src/aws_sdk_resiliencehub/__init__.py": "7a3c6c3977286844354896e758157a8060ae5245f342427703650a5c9fde4c83",
+    "src/aws_sdk_resiliencehub/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_resiliencehub/_private/endpoints.py": "120162d6270820d0e041c1557a815771596e5e0b9854b625d7b5e4d8d09baef3",
+    "src/aws_sdk_resiliencehub/_private/schemas.py": "ec89b13c4983581dad5671d3f8b8965783441d688d20160076235ad2643d8e96",
+    "src/aws_sdk_resiliencehub/_private/schemas_0.py": "3aa12b9f9ef3a17f5079f57e1aa5ec59d4b33bed9db5023e5bb9b0ab61dfc03b",
+    "src/aws_sdk_resiliencehub/_private/schemas_1.py": "d008156a48ea3dd7626d9ab9f2f26b0f7d3f512b466c069fb6eb202173948c85",
+    "src/aws_sdk_resiliencehub/_private/schemas_2.py": "faacd4c302a34d91567ba2b2dc4ad4f07d39181364f13243cdcffb0303b86375",
+    "src/aws_sdk_resiliencehub/_private/schemas_3.py": "f36aa2c3066138f568764cb59867c9845342972b24147707b50e7b530b5941bc",
+    "src/aws_sdk_resiliencehub/aio/__init__.py": "448a557ef23ed94c7e9ab36d3a450ed71e9930bd5c1d21dbd740495829897000",
+    "src/aws_sdk_resiliencehub/aio/client.py": "2b049105fffce5245f4fcb7dd7f1210f502786415e49d403fa3ebf3e704bb383",
+    "src/aws_sdk_resiliencehub/aio/config.py": "c85a96574053b24b1ee985d2dc301d479a8acda4e3f122393a2ceb1015af2764",
+    "src/aws_sdk_resiliencehub/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_resiliencehub/client.py": "5fa931b4d452bbba00d1bf439ecd8bfa566c21730a71824b1e2463b8f38ec31a",
+    "src/aws_sdk_resiliencehub/config.py": "8b7dcab25cb4c8eb624e1765be18668b05b427c68adf0b3d689648bd19099ba7",
+    "src/aws_sdk_resiliencehub/models.py": "75d65b5679c5916f434de9c59b526ef4101bdfb4e5cf55c50d957fd5e9db1536",
+    "src/aws_sdk_resiliencehub/models.pyi": "1d0ae5b5835a54c599111c3f86ad8670aa4be4b37a3a874a34b897e3e7ce046b",
+    "src/aws_sdk_resiliencehub/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "c30596375113e9d4202eaa62783aa48c20504febb3703152bfcb7acce3e632a1",
+    "tests/test_endpoints.py": "1ccb81116009926aa7273af48739115885706e217584840920cde4d16b00e5eb",
+    "tests/test_model_conformance.py": "1bf7b7678b49dfa97db02937229afbaf530190978dedc9f6afa5406c0c4c4d05",
+    "tests/test_restjson_protocol.py": "be3cedf803e3bedc80ae68d582aa305289d77780f89c4c36e5a8153195d1deb1"
+  },
+  "version": 1
+}

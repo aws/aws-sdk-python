@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "bd53dfb7c0535ec3033d03a04cd4f1fdb7052b00a9385a47d83db933d42ff684",
+    "pyproject.toml": "6cdf21d9624e416e93ecdc4c029c4d3ad93ed6f7760b4b37c9382ac8ddac0312",
+    "src/aws_sdk_managedblockchain/__init__.py": "95e5f0a03c74e3629dd816b80d1e807dc69b40efd4425cb82e16f30cc8c9d750",
+    "src/aws_sdk_managedblockchain/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_managedblockchain/_private/endpoints.py": "82cec775dab4044e5a20fe7f6adfd67351ce849a9446f9ef0e77bfea6cb024db",
+    "src/aws_sdk_managedblockchain/_private/schemas.py": "8c2f22b3d931e6fe727885548003b615d8cfe718a7c38d2c1966e0803a8bb08e",
+    "src/aws_sdk_managedblockchain/_private/schemas_0.py": "5a2dca7846f11712164c5c360c429c188f310dd39d391378ac8ce6aa88bd06b3",
+    "src/aws_sdk_managedblockchain/_private/schemas_1.py": "ac5583ee4d39288a4c2a849544852952c2477b8c40e978751193a457a3d2fe72",
+    "src/aws_sdk_managedblockchain/aio/__init__.py": "21ef995808a2d02f4143e63342f2c88195c076495100f9f6dbe70121bf0c2283",
+    "src/aws_sdk_managedblockchain/aio/client.py": "2fa5a52625f331f8d77999367ddac7741cda7d55198ef7f4280aba1900db934e",
+    "src/aws_sdk_managedblockchain/aio/config.py": "1d6168909bbf7d202bf433e63c1563f75a84797a467d834c38504660f6125039",
+    "src/aws_sdk_managedblockchain/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_managedblockchain/client.py": "43fce7e54885b3492282bea0c59d986b0c8b727275aeb5290c4f286ef6e3e477",
+    "src/aws_sdk_managedblockchain/config.py": "19040f1266430bca2267933c2d4334e078c8176b2d58baeed65486fd73b403f1",
+    "src/aws_sdk_managedblockchain/models.py": "8f78e0ec972754fa609a1b1d7164615982a0b277569322934847577a28e1b426",
+    "src/aws_sdk_managedblockchain/models.pyi": "af8b06cf30b4b6df634edcefec57c00d3dbd54b82ca825284696f0ca4fb0082f",
+    "src/aws_sdk_managedblockchain/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "226619d0bd5a76277093f86ce376cb514fa12cf4997708cc947bc85610447789",
+    "tests/test_endpoints.py": "6dcf75a25599ff718b8b98e6a6c7c4e68fa0aeebf4825ece69e7bd0fce0567bd",
+    "tests/test_model_conformance.py": "d99c939d4b0553eb978a8b50391679c9993dc0e6760724fe30a539f4c45bfdde",
+    "tests/test_restjson_protocol.py": "788cbbc5cc1f296c9ee8d4d81c3947abde6df3b28519f83fed23532f23e9f180"
+  },
+  "version": 1
+}

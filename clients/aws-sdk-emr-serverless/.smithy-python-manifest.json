@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "8737f078b162d016391d8dd6799cccddd95c315d5f7a654298be5caa43d991ea",
+    "pyproject.toml": "1cdff4c283e7e7ff2a23be8ba2d5273551128c9c6371b80695d00fc3e83e9e16",
+    "src/aws_sdk_emr_serverless/__init__.py": "df5589bd487e3cd46d731e3f2a3eb3ff21e28b2da17d8767cc03a879369c49d1",
+    "src/aws_sdk_emr_serverless/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_emr_serverless/_private/endpoints.py": "119e3afb3aafea05bb9bbb6bdb64d3cdb02399da3693044e55997ad1be58bc7c",
+    "src/aws_sdk_emr_serverless/_private/schemas.py": "4add94cda5d8ad0397a7113fda51fd18183fb1675efdcf9394cb00b8e45160dc",
+    "src/aws_sdk_emr_serverless/_private/schemas_0.py": "a4f3934462d6beb809d233a28e4717a7303c106327abad861775882e565565e4",
+    "src/aws_sdk_emr_serverless/_private/schemas_1.py": "e2d822a1067450e9e49f3080fbff32f56326a4c3dd320774c47b2a5a1411fa2b",
+    "src/aws_sdk_emr_serverless/aio/__init__.py": "e8813b444bdcdc32ece0bdaedd8202b0da2c99529345d464dab714e03121d37b",
+    "src/aws_sdk_emr_serverless/aio/client.py": "2d71933b7b190a7066fd53d9fad719152a7c92445183ced88dcb57c804823a54",
+    "src/aws_sdk_emr_serverless/aio/config.py": "d389c1947ec1b9f02cdf045f7389d27ab8111ff02f9ddde2f4e96d388caed325",
+    "src/aws_sdk_emr_serverless/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_emr_serverless/client.py": "2bc5456882d7b4a0cf5030377fec9f1956bc96458f7335523ce4caabaacffa84",
+    "src/aws_sdk_emr_serverless/config.py": "badbb71a9082471162fb652047877c7741df6807f39a5f89696559f1c1b4fac9",
+    "src/aws_sdk_emr_serverless/models.py": "f7d58f5e38880a8ce0a9e0e9e86fcfffa36cece4078440501fe001de27337d8e",
+    "src/aws_sdk_emr_serverless/models.pyi": "ddf5b11d3e1791cea78c3b2181dd68e77d41d393577a8e889ffd81ea55db9aa3",
+    "src/aws_sdk_emr_serverless/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "ef4351c0f9683d340384abd2338f19a4440d9358ef5d4ea58f0dd3649f3d5e0b",
+    "tests/test_endpoints.py": "f061868f79fdd9c15cb637efdf590e59563b8f0e6d922e21f007056987e78042",
+    "tests/test_model_conformance.py": "683b313c4ca5615c1482437b486c4073fa3cb346f0e3136a77472972982d4210",
+    "tests/test_restjson_protocol.py": "b46ef3ea8eacff92ada8d7413a92df0b9fc4a5a23decb8c0df0fec66fe558dbf"
+  },
+  "version": 1
+}

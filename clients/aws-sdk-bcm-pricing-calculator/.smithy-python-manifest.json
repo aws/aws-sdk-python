@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "063c8e60a5f5d27673b745b4ecd6a7bbd40ec9198e96b5dbc083bf48f8e759b9",
+    "pyproject.toml": "e8fd951cd0ba70bd87bcfafac872b80fd3bf478d457490966ad8487306daec6d",
+    "src/aws_sdk_bcm_pricing_calculator/__init__.py": "6db9ddcb3e3a38d8a92d3b4fab82153ef3c5cf8c5e0835ff5bc058fa1dc7aa91",
+    "src/aws_sdk_bcm_pricing_calculator/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_bcm_pricing_calculator/_private/endpoints.py": "b6434a3d4c7b0d57366156f87f834d6d0fbf5130ae3b43bd940f863ecb56139c",
+    "src/aws_sdk_bcm_pricing_calculator/_private/schemas.py": "b104a4d02114f20af91389dfcbbf120e6576d4a8bfc879a063919e93eec1a96a",
+    "src/aws_sdk_bcm_pricing_calculator/_private/schemas_0.py": "9dbf1d86ccb6755eefeade3d4f9c6094f831a52f139db7ddc979bce3dc270fb3",
+    "src/aws_sdk_bcm_pricing_calculator/_private/schemas_1.py": "8c453e9af6809b56015dacc643617ade82867ac3fe26da1ab72540c3223b9e44",
+    "src/aws_sdk_bcm_pricing_calculator/_private/schemas_2.py": "3a8ba1f98b2faac695ef1f82099ad1684f5cfc74d02c952795f95b4f5b3efe6e",
+    "src/aws_sdk_bcm_pricing_calculator/aio/__init__.py": "3254fdb638c4fbe6f3f38133c2b68ee13d85e49e7f4b6a07ab4a42e907a14942",
+    "src/aws_sdk_bcm_pricing_calculator/aio/client.py": "e0ee5b16848a24bc299e54c36424120834656bdb32393f6fc0fc77451f93cc6b",
+    "src/aws_sdk_bcm_pricing_calculator/aio/config.py": "f314d4a39f395c061971052b526e4680c9303dea745b0d6d65988676d5473a51",
+    "src/aws_sdk_bcm_pricing_calculator/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_bcm_pricing_calculator/client.py": "1c628e3988b9c2ef8c0ba7181970f7735b4dd1ead07cfa516d74745953966c07",
+    "src/aws_sdk_bcm_pricing_calculator/config.py": "b9fba01a911f9600f1f5ea77747db59e80dee1579b09018d71532ccd367840d2",
+    "src/aws_sdk_bcm_pricing_calculator/models.py": "3d9f042519fe300d3a8af0533a10e8668c38dfb4db8a9d92e4087f3d8e6406b0",
+    "src/aws_sdk_bcm_pricing_calculator/models.pyi": "218a38a910867fb7537c72777a0d5f11813311ca65193b19a384c29e50b562fe",
+    "src/aws_sdk_bcm_pricing_calculator/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "c8b6aa7821392b6ecd1a04f2720dcca78a514d87133fc02c8b00313b3d75633b",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "b8abb38483c281f72863cece4353ae7b00e0e276631059832ac79525aa781831",
+    "tests/smoke/test_smoke.py": "a80ec5a4c2ef19f807d7d967a0fc8a00f040b5b901de8a6e84e82df685a7597e",
+    "tests/test_awsjson10_protocol.py": "097d9ea3c1d2a2a877e0d12eafde475f29183f43a44522abdd26bf526b99a888",
+    "tests/test_endpoints.py": "b1e7c4dda1e61b14549f3ddb2b97c55b17c83339b424040e7fe670434614bf86",
+    "tests/test_model_conformance.py": "be75dc2ea9bf14498c683fdd0d8b09cc801b7c8f7b41a567de95ced132ae0b71"
+  },
+  "version": 1
+}

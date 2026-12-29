@@ -75,6 +75,8 @@ _Del = "Deleting"
 _ADlg = "AlgorithmDescription"
 _ODC = "OutputDataConfig"
 _IGn = "InstanceGroups"
+_ACCn = "AnnotationConsolidationConfig"
+_ACLA = "AnnotationConsolidationLambdaArn"
 _AAp = "AppArn"
 _ANp = "AppName"
 _ATp = "AppType"
@@ -369,6 +371,15 @@ _RB_ = "ROLLING_BACK"
 _IS__ = "IN_SERVICE"
 _SSc = "ScheduleStatus"
 _EPD = "EndpointPolicyDocument"
+
+ANNOTATION_CONSOLIDATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _ACCn,
+    0,
+    (_ACLA,),
+    ((lambda: schemas.LAMBDA_FUNCTION_ARN, {_sO: None, _s: None}),),
+)
 
 AUTO_ROLLBACK_CONFIG: StaticSchema = (
     18,

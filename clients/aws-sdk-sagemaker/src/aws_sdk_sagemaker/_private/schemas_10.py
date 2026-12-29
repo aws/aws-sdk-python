@@ -13,6 +13,8 @@ _s = "smithy.api#required"
 _IC = "InstanceCount"
 _IT = "InstanceType"
 _me = "member"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _S = "Status"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
@@ -23,6 +25,8 @@ _STOPPING = "STOPPING"
 _STOPPED = "STOPPED"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
+_E = "Enabled"
+_D = "Disabled"
 _SCALING = "SCALING"
 _Sc = "Scaling"
 _k = "key"
@@ -46,8 +50,13 @@ _TPAr = "TrainingPlanArns"
 _IS = "InService"
 _AICNp = "AppImageConfigName"
 _ALM = "AppLifecycleManagement"
+_UPA = "UserProfileArn"
+_ARA = "AssumableRoleArns"
 _Cat = "Catalog"
 _CNl = "ClusterName"
+_AMu = "AuthMode"
+_SSO = "SSO"
+_IAM = "IAM"
 _Set = "Set"
 _Mo = "Mode"
 _STARTING = "STARTING"
@@ -55,6 +64,9 @@ _ASCENDING = "ASCENDING"
 _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
+_AMHEFS = "AutoMountHomeEFS"
+_DAD = "DEFAULT_AS_DOMAIN"
+_DADe = "DefaultAsDomain"
 _AZv = "AvailabilityZone"
 _AZI = "AvailabilityZoneId"
 _SUy = "SystemUpdating"
@@ -358,6 +370,34 @@ _CTD = "CompilationTargetDevice"
 _CTPO = "CompilationTargetPlatformOs"
 _CTPA = "CompilationTargetPlatformArch"
 _CTPAo = "CompilationTargetPlatformAccelerator"
+_SSOUI = "SingleSignOnUserIdentifier"
+
+ASSUMABLE_ROLE_ARNS: StaticSchema = (
+    16,
+    n0,
+    _ARA,
+    0,
+    (_me,),
+    ((lambda: schemas.ROLE_ARN, 0),),
+)
+
+AUTH_MODE: StaticSchema = (
+    14,
+    n0,
+    _AMu,
+    0,
+    (_SSO, _IAM),
+    ((-1, {_sV: _SSO}), (-1, {_sV: _IAM})),
+)
+
+AUTO_MOUNT_HOME_EFS: StaticSchema = (
+    14,
+    n0,
+    _AMHEFS,
+    0,
+    (_ENABLED, _DISABLED, _DAD),
+    ((-1, {_sV: _E}), (-1, {_sV: _D}), (-1, {_sV: _DADe})),
+)
 
 BRANCH: StaticSchema = (3, n0, _Br, 0)
 
@@ -1382,3 +1422,7 @@ COMPILATION_JOB_SUMMARY: StaticSchema = (
         (COMPILATION_JOB_STATUS, {_sO: None, _s: None}),
     ),
 )
+
+SINGLE_SIGN_ON_USER_IDENTIFIER: StaticSchema = (3, n0, _SSOUI, 0)
+
+USER_PROFILE_ARN: StaticSchema = (3, n0, _UPA, 0)

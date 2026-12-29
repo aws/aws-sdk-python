@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "dc5f8e716b1cb5a1b3d791f243bbfadfdac2dbcc1c230c31403597911540596d",
+    "pyproject.toml": "03a49af7e4200212d51429508feb8a6fc4301f094e2ecae6d4ea680d342f5696",
+    "src/aws_sdk_migrationhuborchestrator/__init__.py": "f847fa1a436e80955881bd914753221b1b29f06ed1100b31251e4bb0c8fc6948",
+    "src/aws_sdk_migrationhuborchestrator/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_migrationhuborchestrator/_private/endpoints.py": "c0a7ed475acefce8084c0c5de0c80e8e094e9310ebdc0bbc7266d0ade672b363",
+    "src/aws_sdk_migrationhuborchestrator/_private/schemas.py": "c0baaec855ffa07f1313da7c294e937570b40167765be4f6e102f1842d88b324",
+    "src/aws_sdk_migrationhuborchestrator/_private/schemas_0.py": "871b3a47514e5533e41dca40b19eb450fe361a797845496627261c7f3fb23f5a",
+    "src/aws_sdk_migrationhuborchestrator/_private/schemas_1.py": "75a8727ec542df871a1e563d3e87c4c9d7ad167a3ffe1f42f4b246fd82508980",
+    "src/aws_sdk_migrationhuborchestrator/aio/__init__.py": "ddb1ddcb9a3df50ea40f2adf615a3d008e89687675d270a3f4ae94668df07579",
+    "src/aws_sdk_migrationhuborchestrator/aio/client.py": "26420c9e066173b9657205f316888b12e0f2950f2f6416cd926c9f272c83a26f",
+    "src/aws_sdk_migrationhuborchestrator/aio/config.py": "86c98cf29f233ea876df38cd8b64dbd0089dc885ea41aca9266f35e3a9413a3e",
+    "src/aws_sdk_migrationhuborchestrator/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_migrationhuborchestrator/client.py": "1a29891e8d3883ad6c492ec0b4cb33eca4ae29b34f729cecd692d797fd81b7da",
+    "src/aws_sdk_migrationhuborchestrator/config.py": "d02f9306ce227b8dd79c98a53692052a5b83cfb0472942c30903e08d099fbaeb",
+    "src/aws_sdk_migrationhuborchestrator/models.py": "140163b2d92f88bdf0b8358e5be435cf6ebc97f20faf7db1d2b4a76bc58490fe",
+    "src/aws_sdk_migrationhuborchestrator/models.pyi": "bc2b657e0fbdcb103cdcb3747ddabcfc05090c41c1fb2b4f93056a8bbd71d34f",
+    "src/aws_sdk_migrationhuborchestrator/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "9fbfb8f42c42fa9501ec5ee95db2c84e98d4d8ec8026ad982cb934a0b76012d9",
+    "tests/test_endpoints.py": "079654a6e0508714461f7bb95f0f55af5a951ea176e5e1fcdc017a086e575b0f",
+    "tests/test_model_conformance.py": "2ab667968d018cffc8e7d3b2a35db3e9ea1a254adec0f8909ae3ff625b3eeb1f",
+    "tests/test_restjson_protocol.py": "de3179f122b9810dd960cb63acc78471a1f9f1bc7df7a78a7033a019ba86e52b"
+  },
+  "version": 1
+}

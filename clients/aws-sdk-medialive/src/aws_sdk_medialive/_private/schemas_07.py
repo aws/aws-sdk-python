@@ -7,10 +7,12 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
+_N = "Name"
+_n = "name"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _MAIN = "MAIN"
 _NONE = "NONE"
 _A = "Algorithm"
@@ -21,28 +23,28 @@ _CBR = "CBR"
 _VBR = "VBR"
 _HIGH = "HIGH"
 _LOW = "LOW"
-_B = "Bitrate"
+_Bi = "Bitrate"
 _bi = "bitrate"
 _P = "Profile"
 _p = "profile"
 _RCM = "RateControlMode"
 _rCM = "rateControlMode"
+_AUTO = "AUTO"
 _BD = "BitDepth"
 _bD = "bitDepth"
-_N = "Name"
-_n = "name"
 _Ar = "Arn"
 _ar = "arn"
 _Id = "Id"
 _id = "id"
 _M = "Message"
 _me = "message"
+_St = "State"
+_st = "state"
 _FIXED = "FIXED"
 _FSo = "FontSize"
 _fS = "fontSize"
 _Po = "Position"
 _po = "position"
-_AUTO = "AUTO"
 _OFF = "OFF"
 _PI = "PipelineId"
 _pI = "pipelineId"
@@ -53,6 +55,10 @@ _HS = "Hdr10Settings"
 _hS = "hdr10Settings"
 _CSSo = "ColorSpaceSettings"
 _cSS = "colorSpaceSettings"
+_CF = "CREATE_FAILED"
+_IDLE = "IDLE"
+_DELETED = "DELETED"
+_UF = "UPDATE_FAILED"
 _Ta = "Tags"
 _ta = "tags"
 _CAr = "CreatedAt"
@@ -61,6 +67,10 @@ _Des = "Description"
 _desc = "description"
 _MA = "ModifiedAt"
 _mA = "modifiedAt"
+_DF_ = "DELETE_FAILED"
+_IU = "IN_USE"
+_SSd = "SdiSource"
+_READY = "READY"
 _DYNAMIC = "DYNAMIC"
 _PSA = "PassphraseSecretArn"
 _pSA = "passphraseSecretArn"
@@ -72,12 +82,16 @@ _SLA = "SrtListenerAddress"
 _sLA = "srtListenerAddress"
 _SLP = "SrtListenerPort"
 _sLP = "srtListenerPort"
+_Ty = "Type"
+_ty = "type"
 _INTERLACED = "INTERLACED"
 _PROGRESSIVE = "PROGRESSIVE"
 _MBa = "MaxBitrate"
 _mBa = "maxBitrate"
 _STc = "ScanType"
 _sTc = "scanType"
+_Inp = "Inputs"
+_in = "inputs"
 _MULTIPLEX = "MULTIPLEX"
 _OMIT = "OMIT"
 _MILLISECONDS = "MILLISECONDS"
@@ -88,6 +102,43 @@ _MEDIUM = "MEDIUM"
 _Str = "Strength"
 _str = "strength"
 _INSERT = "INSERT"
+_Mo = "Mode"
+_mo = "mode"
+_SAS = "ScheduleActionSettings"
+_SASS = "ScheduleActionStartSettings"
+_SAc = "ScheduleAction"
+_ANc = "ActionName"
+_aN = "actionName"
+_sAS = "scheduleActionSettings"
+_sASS = "scheduleActionStartSettings"
+_lOSA = "__listOfScheduleAction"
+_SSMdi = "SdiSourceMode"
+_QUADRANT = "QUADRANT"
+_INTERLEAVE = "INTERLEAVE"
+_SSSd = "SdiSourceState"
+_SST = "SdiSourceType"
+_SINGLE = "SINGLE"
+_QUAD = "QUAD"
+_SSSdi = "SdiSourceSummary"
+_lOSSS = "__listOfSdiSourceSummary"
+_sPAMSM = "__stringPatternArnMedialiveSignalMap"
+_SMMDS = "SignalMapMonitorDeploymentStatus"
+_ND = "NOT_DEPLOYED"
+_DRDC = "DRY_RUN_DEPLOYMENT_COMPLETE"
+_DRDF = "DRY_RUN_DEPLOYMENT_FAILED"
+_DRDIP = "DRY_RUN_DEPLOYMENT_IN_PROGRESS"
+_DC = "DEPLOYMENT_COMPLETE"
+_DF___ = "DEPLOYMENT_FAILED"
+_DIP = "DEPLOYMENT_IN_PROGRESS"
+_DC_ = "DELETE_COMPLETE"
+_DIP_ = "DELETE_IN_PROGRESS"
+_SMS = "SignalMapStatus"
+_CIP = "CREATE_IN_PROGRESS"
+_CC_ = "CREATE_COMPLETE"
+_UIP = "UPDATE_IN_PROGRESS"
+_UC__ = "UPDATE_COMPLETE"
+_UR = "UPDATE_REVERTED"
+_NR_ = "NOT_READY"
 _SMSi = "SignalMapSummary"
 _MDS = "MonitorDeploymentStatus"
 _mDS = "monitorDeploymentStatus"
@@ -202,8 +253,8 @@ _TC_ = "TOP_CENTER"
 _TL_ = "TOP_LEFT"
 _TR = "TOP_RIGHT"
 _TBS = "TimecodeBurninSettings"
-_Pre = "Prefix"
-_pre = "prefix"
+_Pref = "Prefix"
+_pref = "prefix"
 _ATIB = "Av1TimecodeInsertionBehavior"
 _MO = "METADATA_OBU"
 _ASv = "Av1Settings"
@@ -381,26 +432,125 @@ _dVS = "dolbyVision81Settings"
 _dVSo = "dolbyVision84Settings"
 _HDe = "H265Deblocking"
 _HFSi = "H265FilterSettings"
-_HFAl = "H265FlickerAq"
-_HGBRo = "H265GopBReference"
-_HGSUo = "H265GopSizeUnits"
-_HLe = "H265Level"
-_HL_________________ = "H265_LEVEL_1"
-_HL__________________ = "H265_LEVEL_2"
-_HL___________________ = "H265_LEVEL_2_1"
-_HL____________________ = "H265_LEVEL_3"
-_HL_____________________ = "H265_LEVEL_3_1"
-_HL______________________ = "H265_LEVEL_4"
-_HL_______________________ = "H265_LEVEL_4_1"
-_HL________________________ = "H265_LEVEL_5"
-_HL_________________________ = "H265_LEVEL_5_1"
-_HL__________________________ = "H265_LEVEL_5_2"
-_HL___________________________ = "H265_LEVEL_6"
-_HL____________________________ = "H265_LEVEL_6_1"
-_HL_____________________________ = "H265_LEVEL_6_2"
-_HLA_ = "H265_LEVEL_AUTO"
-_HLARCo = "H265LookAheadRateControl"
-_HMOPB = "H265MvOverPictureBoundaries"
+
+SCHEDULE_ACTION: StaticSchema = (
+    18,
+    n0,
+    _SAc,
+    0,
+    (_ANc, _SAS, _SASS),
+    (
+        (lambda: schemas.STRING, {_sO: None, _sN: _aN, _sm: None}),
+        (lambda: schemas.SCHEDULE_ACTION_SETTINGS, {_sO: None, _sN: _sAS, _sm: None}),
+        (
+            lambda: schemas.SCHEDULE_ACTION_START_SETTINGS,
+            {_sO: None, _sN: _sASS, _sm: None},
+        ),
+    ),
+)
+
+LIST_OF_SCHEDULE_ACTION: StaticSchema = (
+    16,
+    n0,
+    _lOSA,
+    0,
+    (_m,),
+    ((SCHEDULE_ACTION, 0),),
+)
+
+SDI_SOURCE_MODE: StaticSchema = (
+    14,
+    n0,
+    _SSMdi,
+    0,
+    (_QUADRANT, _INTERLEAVE),
+    ((-1, {_sV: _QUADRANT}), (-1, {_sV: _INTERLEAVE})),
+)
+
+SDI_SOURCE_STATE: StaticSchema = (
+    14,
+    n0,
+    _SSSd,
+    0,
+    (_IDLE, _IU, _DELETED),
+    ((-1, {_sV: _IDLE}), (-1, {_sV: _IU}), (-1, {_sV: _DELETED})),
+)
+
+SDI_SOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SST,
+    0,
+    (_SINGLE, _QUAD),
+    ((-1, {_sV: _SINGLE}), (-1, {_sV: _QUAD})),
+)
+
+SDI_SOURCE_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _SSSdi,
+    0,
+    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
+        (SDI_SOURCE_MODE, {_sN: _mo}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (SDI_SOURCE_STATE, {_sN: _st}),
+        (SDI_SOURCE_TYPE, {_sN: _ty}),
+    ),
+)
+
+LIST_OF_SDI_SOURCE_SUMMARY: StaticSchema = (
+    16,
+    n0,
+    _lOSSS,
+    0,
+    (_m,),
+    ((SDI_SOURCE_SUMMARY, 0),),
+)
+
+STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP: StaticSchema = (3, n0, _sPAMSM, 0)
+
+SIGNAL_MAP_MONITOR_DEPLOYMENT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SMMDS,
+    0,
+    (_ND, _DRDC, _DRDF, _DRDIP, _DC, _DF___, _DIP, _DC_, _DF_, _DIP_),
+    (
+        (-1, {_sV: _ND}),
+        (-1, {_sV: _DRDC}),
+        (-1, {_sV: _DRDF}),
+        (-1, {_sV: _DRDIP}),
+        (-1, {_sV: _DC}),
+        (-1, {_sV: _DF___}),
+        (-1, {_sV: _DIP}),
+        (-1, {_sV: _DC_}),
+        (-1, {_sV: _DF_}),
+        (-1, {_sV: _DIP_}),
+    ),
+)
+
+SIGNAL_MAP_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SMS,
+    0,
+    (_CIP, _CC_, _CF, _UIP, _UC__, _UR, _UF, _READY, _NR_),
+    (
+        (-1, {_sV: _CIP}),
+        (-1, {_sV: _CC_}),
+        (-1, {_sV: _CF}),
+        (-1, {_sV: _UIP}),
+        (-1, {_sV: _UC__}),
+        (-1, {_sV: _UR}),
+        (-1, {_sV: _UF}),
+        (-1, {_sV: _READY}),
+        (-1, {_sV: _NR_}),
+    ),
+)
 
 SIGNAL_MAP_SUMMARY: StaticSchema = (
     18,
@@ -409,10 +559,7 @@ SIGNAL_MAP_SUMMARY: StaticSchema = (
     0,
     (_Ar, _CAr, _Des, _Id, _MA, _MDS, _N, _Stat, _Ta),
     (
-        (
-            lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP,
-            {_sO: None, _sN: _ar, _sm: None},
-        ),
+        (STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP, {_sO: None, _sN: _ar, _sm: None}),
         (lambda: schemas.TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
         (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
         (
@@ -420,12 +567,9 @@ SIGNAL_MAP_SUMMARY: StaticSchema = (
             {_sO: None, _sN: _id, _sm: None},
         ),
         (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
-        (
-            lambda: schemas.SIGNAL_MAP_MONITOR_DEPLOYMENT_STATUS,
-            {_sO: None, _sN: _mDS, _sm: None},
-        ),
+        (SIGNAL_MAP_MONITOR_DEPLOYMENT_STATUS, {_sO: None, _sN: _mDS, _sm: None}),
         (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
-        (lambda: schemas.SIGNAL_MAP_STATUS, {_sO: None, _sN: _stat, _sm: None}),
+        (SIGNAL_MAP_STATUS, {_sO: None, _sN: _stat, _sm: None}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
     ),
 )
@@ -802,11 +946,11 @@ TIMECODE_BURNIN_SETTINGS: StaticSchema = (
     n0,
     _TBS,
     0,
-    (_FSo, _Po, _Pre),
+    (_FSo, _Po, _Pref),
     (
         (TIMECODE_BURNIN_FONT_SIZE, {_sO: None, _sN: _fS, _sm: None}),
         (TIMECODE_BURNIN_POSITION, {_sO: None, _sN: _po, _sm: None}),
-        (lambda: schemas.STRING_MAX255, {_sN: _pre}),
+        (lambda: schemas.STRING_MAX255, {_sN: _pref}),
     ),
 )
 
@@ -842,7 +986,7 @@ AV1_SETTINGS: StaticSchema = (
         _QQL,
         _SCDc,
         _TBS,
-        _B,
+        _Bi,
         _RCM,
         _MBi,
         _SAp,
@@ -1294,7 +1438,7 @@ H264_SETTINGS: StaticSchema = (
     (
         _AQ,
         _ASf,
-        _B,
+        _Bi,
         _BFP,
         _BSu,
         _CMol,
@@ -1467,86 +1611,19 @@ H265_FILTER_SETTINGS: StaticSchema = (
     ),
 )
 
-H265_FLICKER_AQ: StaticSchema = (
-    14,
+SDI_SOURCE: StaticSchema = (
+    18,
     n0,
-    _HFAl,
+    _SSd,
     0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-H265_GOP_B_REFERENCE: StaticSchema = (
-    14,
-    n0,
-    _HGBRo,
-    0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-H265_GOP_SIZE_UNITS: StaticSchema = (
-    14,
-    n0,
-    _HGSUo,
-    0,
-    (_FRAMES, _SECONDS),
-    ((-1, {_sV: _FRAMES}), (-1, {_sV: _SECONDS})),
-)
-
-H265_LEVEL: StaticSchema = (
-    14,
-    n0,
-    _HLe,
-    0,
+    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
     (
-        _HL_________________,
-        _HL__________________,
-        _HL___________________,
-        _HL____________________,
-        _HL_____________________,
-        _HL______________________,
-        _HL_______________________,
-        _HL________________________,
-        _HL_________________________,
-        _HL__________________________,
-        _HL___________________________,
-        _HL____________________________,
-        _HL_____________________________,
-        _HLA_,
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
+        (SDI_SOURCE_MODE, {_sN: _mo}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (SDI_SOURCE_STATE, {_sN: _st}),
+        (SDI_SOURCE_TYPE, {_sN: _ty}),
     ),
-    (
-        (-1, {_sV: _HL_________________}),
-        (-1, {_sV: _HL__________________}),
-        (-1, {_sV: _HL___________________}),
-        (-1, {_sV: _HL____________________}),
-        (-1, {_sV: _HL_____________________}),
-        (-1, {_sV: _HL______________________}),
-        (-1, {_sV: _HL_______________________}),
-        (-1, {_sV: _HL________________________}),
-        (-1, {_sV: _HL_________________________}),
-        (-1, {_sV: _HL__________________________}),
-        (-1, {_sV: _HL___________________________}),
-        (-1, {_sV: _HL____________________________}),
-        (-1, {_sV: _HL_____________________________}),
-        (-1, {_sV: _HLA_}),
-    ),
-)
-
-H265_LOOK_AHEAD_RATE_CONTROL: StaticSchema = (
-    14,
-    n0,
-    _HLARCo,
-    0,
-    (_HIGH, _LOW, _MEDIUM),
-    ((-1, {_sV: _HIGH}), (-1, {_sV: _LOW}), (-1, {_sV: _MEDIUM})),
-)
-
-H265_MV_OVER_PICTURE_BOUNDARIES: StaticSchema = (
-    14,
-    n0,
-    _HMOPB,
-    0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )

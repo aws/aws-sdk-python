@@ -1,0 +1,27 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "4bdf2ff22f2d65ad9db7f95b5f9333b707d73e496130e4d32be9c1eac9ca245d",
+    "pyproject.toml": "6380b7e0a7937aa33f7757068e658c81858a8b731b447d4897173881a5788454",
+    "src/aws_sdk_license_manager_linux_subscriptions/__init__.py": "197d1ab0076050cb821f451186f64af921152a66052959f5490b5d4b37a331e8",
+    "src/aws_sdk_license_manager_linux_subscriptions/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_license_manager_linux_subscriptions/_private/endpoints.py": "a7172750b7bda62f84fc83dd8cd3391184151307fae03d1b2c3b8602ba26b151",
+    "src/aws_sdk_license_manager_linux_subscriptions/_private/schemas.py": "967c96085cf7b785ea1dea1f8b27f0982ed0e9b75c2e4d3021bee4c178c7248c",
+    "src/aws_sdk_license_manager_linux_subscriptions/aio/__init__.py": "788601a01e07ed12dd6f13a17c727c6f59f4136790e0a65b903cadce413271ad",
+    "src/aws_sdk_license_manager_linux_subscriptions/aio/client.py": "d9a23387a65c7bf8a7fd128b8d5e5247a68aa19f2af52772d189bda1c1aa8e53",
+    "src/aws_sdk_license_manager_linux_subscriptions/aio/config.py": "b286e328dfaa68a42df78f1eb73a91397aa15a32ba2b0250453b0a61f8368f27",
+    "src/aws_sdk_license_manager_linux_subscriptions/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_license_manager_linux_subscriptions/client.py": "cf4d925b8660f0a283db382835d06b92c8c093cde1587d17c75621840b21e38a",
+    "src/aws_sdk_license_manager_linux_subscriptions/config.py": "c345514b73d59ed9b5fcb7fad776a253f50a245cd25a4e6b939cea8cdf372d3d",
+    "src/aws_sdk_license_manager_linux_subscriptions/models.py": "e0185acdb8c16bc80dc1e6d75edd3e58051a5e06b5f9be1fec8caa5e0563c352",
+    "src/aws_sdk_license_manager_linux_subscriptions/models.pyi": "34c5fbae604a58b4957887f695778fcb609cb1f00b8af2e06ce283eb6b908d62",
+    "src/aws_sdk_license_manager_linux_subscriptions/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "1a660d7212297effdbe600b5a58bd85e3ebfb7f53a65853d5f149d7070892d3f",
+    "tests/test_endpoints.py": "a8348fe370ad79b85c59b59f457ace44cbdb4d52eeaaff618bc3a8c01b4cb716",
+    "tests/test_model_conformance.py": "891ac84290d7d6bf18dce1a7efbc314ce75e5210701c0c3e2112c50678563357",
+    "tests/test_restjson_protocol.py": "db67a53f9ed02534aab6a5cace4d94f4f37c30784c9df350be68bb6612841554"
+  },
+  "version": 1
+}

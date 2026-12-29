@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "32387fbb9f3eb9a76695fc1eb668cd06597aae23a6b752021422e16afafa2ca7",
+    "pyproject.toml": "8f7a4db4c324ca9e32cf26d48e9f07d41cb9e649ff257e2ac4dd32cd4ae75a1e",
+    "src/aws_sdk_chime_sdk_messaging/__init__.py": "35a0c8adbbd4dfb7f0cbc312c846193d65315f423457511b7f89d1f085539eee",
+    "src/aws_sdk_chime_sdk_messaging/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_chime_sdk_messaging/_private/endpoints.py": "e143b06f4df87a6f540c1285c61ec70eaea10de00032803e8add7d417fad3db2",
+    "src/aws_sdk_chime_sdk_messaging/_private/schemas.py": "1ca5e5430269397c7fd5ef893e6b2ad37ca3533e76e6cc1605a5ebee498cd531",
+    "src/aws_sdk_chime_sdk_messaging/_private/schemas_0.py": "fbd750cdefe6c666b7fd4c06e256268ff339a57b111c6b0d2c553d39fd203006",
+    "src/aws_sdk_chime_sdk_messaging/_private/schemas_1.py": "4c0fdee542b3322cf0568cbe418cd9f5747e58824bd83862355429d3dad33411",
+    "src/aws_sdk_chime_sdk_messaging/_private/schemas_2.py": "e5ecd96ccf81f5e1147faa3260607fb8ac4815967a93214ea79baff38e41e765",
+    "src/aws_sdk_chime_sdk_messaging/aio/__init__.py": "fa7587b526d1825c703a9ed65974cb942b749ffdc94cb097eae3638c9d058a9d",
+    "src/aws_sdk_chime_sdk_messaging/aio/client.py": "8b84d5b59b569ac0cb76da5c2bd0f7e6845b4e77e388fd14553db7d5df0c2807",
+    "src/aws_sdk_chime_sdk_messaging/aio/config.py": "6a1a605232382bb9c5e01c6b6bce098d3680e3e5c318b2c3f32424bede836e2d",
+    "src/aws_sdk_chime_sdk_messaging/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_chime_sdk_messaging/client.py": "bdfe7428cbc717910fb2f1c4a6a3654223b0bca398dd1062286e7755e03d8f89",
+    "src/aws_sdk_chime_sdk_messaging/config.py": "8cc410a9b5ea2df16ec6c72dbf0f9b86fc4292d59dce2e51f13be2e6170480cb",
+    "src/aws_sdk_chime_sdk_messaging/models.py": "abc2b5765dc2b072abfc186cba1381e53407ff0f7445ef3bf76765600d1711f8",
+    "src/aws_sdk_chime_sdk_messaging/models.pyi": "10568aa6de67ad517a66793cfadf5e98c056f19c35bc441ffa2d90880d155cd5",
+    "src/aws_sdk_chime_sdk_messaging/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "887fd1fa31dee9dfe26de65948e4f4032ebe9d4541ff1565f234f24a0b06f391",
+    "tests/test_endpoints.py": "fd40c2158d88f10b78b89424c571d72ffa9477b32d54b097ae084b21d8282893",
+    "tests/test_model_conformance.py": "4fd0c06b49271c3151617cc55cc4889c6f9333801402d76a3e92bcca7843c75d",
+    "tests/test_restjson_protocol.py": "8c255eb8e02574ed7492093c40bf90a9767910a22d5a75aa26ebe9dfc8e002fd"
+  },
+  "version": 1
+}

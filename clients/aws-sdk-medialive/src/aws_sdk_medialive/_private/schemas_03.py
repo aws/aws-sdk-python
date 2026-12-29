@@ -7,10 +7,12 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
 _sN = "smithy.api#jsonName"
+_N = "Name"
+_n = "name"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
-_sV = "smithy.api#enumValue"
 _NONE = "NONE"
 _A = "Algorithm"
 _a = "algorithm"
@@ -18,8 +20,7 @@ _DISABLED = "DISABLED"
 _IT = "InputType"
 _P = "Profile"
 _p = "profile"
-_N = "Name"
-_n = "name"
+_AUTO = "AUTO"
 _SN = "StreamName"
 _sNt = "streamName"
 _Ch = "Channels"
@@ -36,7 +37,6 @@ _PP = "PasswordParam"
 _pP = "passwordParam"
 _Us = "Username"
 _us = "username"
-_AUTO = "AUTO"
 _H = "Height"
 _h = "height"
 _W = "Width"
@@ -67,6 +67,7 @@ _IR = "InputResolution"
 _Cod = "Codec"
 _cod = "codec"
 _CREATING = "CREATING"
+_CF = "CREATE_FAILED"
 _IDLE = "IDLE"
 _DELETING = "DELETING"
 _DELETED = "DELETED"
@@ -88,18 +89,45 @@ _mA = "modifiedAt"
 _TC = "TemplateCount"
 _tC = "templateCount"
 _MF_ = "MEDIACONNECT_FLOW"
+_lOCC = "__listOfColorCorrection"
+_DF_ = "DELETE_FAILED"
+_DCPGS = "DescribeChannelPlacementGroupSummary"
+_No = "Nodes"
+_no = "nodes"
+_lODCPGS = "__listOfDescribeChannelPlacementGroupSummary"
+_CTlu = "ClusterType"
 _OP = "ON_PREMISES"
+_IM = "InterfaceMapping"
 _LINo = "LogicalInterfaceName"
 _lINo = "logicalInterfaceName"
 _NIe = "NetworkId"
 _nIe = "networkId"
+_lOIM = "__listOfInterfaceMapping"
+_CNS = "ClusterNetworkSettings"
+_DRe = "DefaultRoute"
+_dRe = "defaultRoute"
+_IMn = "InterfaceMappings"
+_iMnter = "interfaceMappings"
+_CSl = "ClusterState"
 _ACTIVE = "ACTIVE"
+_DCS = "DescribeClusterSummary"
+_CIha = "ChannelIds"
+_cIha = "channelIds"
+_cTlu = "clusterType"
+_IRA = "InstanceRoleArn"
+_iRA = "instanceRoleArn"
 _NSe = "NetworkSettings"
 _nS = "networkSettings"
+_lODCS = "__listOfDescribeClusterSummary"
+_IPp = "IpPool"
 _Ci = "Cidr"
 _ci = "cidr"
+_lOIP = "__listOfIpPool"
+_Ro = "Route"
 _Ga = "Gateway"
 _ga = "gateway"
+_lOR = "__listOfRoute"
+_NSet = "NetworkState"
 _IU = "IN_USE"
 _DNS = "DescribeNetworkSummary"
 _ACI = "AssociatedClusterIds"
@@ -373,7 +401,7 @@ _MBa = "MaxBitrate"
 _mBa = "maxBitrate"
 _STc = "ScanType"
 _sTc = "scanType"
-_LM = "LatencyMs"
+_LMa = "LatencyMs"
 _lM = "latencyMs"
 _IDIS = "InputDeviceIpScheme"
 _DHCP = "DHCP"
@@ -402,36 +430,157 @@ _mSe = "mediaconnectSettings"
 _ACP = "AudioChannelPairs"
 _aCP = "audioChannelPairs"
 _iR = "inputResolution"
-_IDSnp = "InputDeviceSummary"
-_dSSSe = "deviceSettingsSyncState"
-_dUS = "deviceUpdateStatus"
-_HDS = "HdDeviceSettings"
-_hDS = "hdDeviceSettings"
-_MAa = "MacAddress"
-_mAa = "macAddress"
-_SNe = "SerialNumber"
-_sNe = "serialNumber"
-_UDS = "UhdDeviceSettings"
-_uDS = "uhdDeviceSettings"
-_MIA = "MedialiveInputArns"
-_mIA = "medialiveInputArns"
-_OT = "OutputType"
-_oT = "outputType"
-_lOIDSi = "__listOfInputDeviceSummary"
-_ISGS = "InputSecurityGroupState"
-_IWR = "InputWhitelistRule"
-_lOIWR = "__listOfInputWhitelistRule"
-_ISG = "InputSecurityGroup"
-_Inp = "Inputs"
-_in = "inputs"
-_WR = "WhitelistRules"
-_wR = "whitelistRules"
-_lOISG = "__listOfInputSecurityGroup"
-_ISR = "InputSourceRequest"
-_lOISR = "__listOfInputSourceRequest"
-_IWRC = "InputWhitelistRuleCidr"
-_lOIWRC = "__listOfInputWhitelistRuleCidr"
-_IMCR = "InterfaceMappingCreateRequest"
+
+LIST_OF_COLOR_CORRECTION: StaticSchema = (
+    16,
+    n0,
+    _lOCC,
+    0,
+    (_m,),
+    ((lambda: schemas.COLOR_CORRECTION, 0),),
+)
+
+DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _DCPGS,
+    0,
+    (_Ar, _Ch, _CIl, _Id, _N, _No, _St),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _ch}),
+        (lambda: schemas.STRING, {_sN: _cIl}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _no}),
+        (lambda: schemas.CHANNEL_PLACEMENT_GROUP_STATE, {_sN: _st}),
+    ),
+)
+
+LIST_OF_DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY: StaticSchema = (
+    16,
+    n0,
+    _lODCPGS,
+    0,
+    (_m,),
+    ((DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY, 0),),
+)
+
+CLUSTER_TYPE: StaticSchema = (14, n0, _CTlu, 0, (_OP,), ((-1, {_sV: _OP}),))
+
+INTERFACE_MAPPING: StaticSchema = (
+    18,
+    n0,
+    _IM,
+    0,
+    (_LINo, _NIe),
+    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
+)
+
+LIST_OF_INTERFACE_MAPPING: StaticSchema = (
+    16,
+    n0,
+    _lOIM,
+    0,
+    (_m,),
+    ((INTERFACE_MAPPING, 0),),
+)
+
+CLUSTER_NETWORK_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _CNS,
+    0,
+    (_DRe, _IMn),
+    (
+        (lambda: schemas.STRING, {_sN: _dRe}),
+        (LIST_OF_INTERFACE_MAPPING, {_sN: _iMnter}),
+    ),
+)
+
+CLUSTER_STATE: StaticSchema = (
+    14,
+    n0,
+    _CSl,
+    0,
+    (_CREATING, _CF, _ACTIVE, _DELETING, _DF_, _DELETED),
+    (
+        (-1, {_sV: _CREATING}),
+        (-1, {_sV: _CF}),
+        (-1, {_sV: _ACTIVE}),
+        (-1, {_sV: _DELETING}),
+        (-1, {_sV: _DF_}),
+        (-1, {_sV: _DELETED}),
+    ),
+)
+
+DESCRIBE_CLUSTER_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _DCS,
+    0,
+    (_Ar, _CIha, _CTlu, _Id, _IRA, _N, _NSe, _St),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cIha}),
+        (CLUSTER_TYPE, {_sN: _cTlu}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _iRA}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (CLUSTER_NETWORK_SETTINGS, {_sN: _nS}),
+        (CLUSTER_STATE, {_sN: _st}),
+    ),
+)
+
+LIST_OF_DESCRIBE_CLUSTER_SUMMARY: StaticSchema = (
+    16,
+    n0,
+    _lODCS,
+    0,
+    (_m,),
+    ((DESCRIBE_CLUSTER_SUMMARY, 0),),
+)
+
+IP_POOL: StaticSchema = (
+    18,
+    n0,
+    _IPp,
+    0,
+    (_Ci,),
+    ((lambda: schemas.STRING, {_sN: _ci}),),
+)
+
+LIST_OF_IP_POOL: StaticSchema = (16, n0, _lOIP, 0, (_m,), ((IP_POOL, 0),))
+
+ROUTE: StaticSchema = (
+    18,
+    n0,
+    _Ro,
+    0,
+    (_Ci, _Ga),
+    ((lambda: schemas.STRING, {_sN: _ci}), (lambda: schemas.STRING, {_sN: _ga})),
+)
+
+LIST_OF_ROUTE: StaticSchema = (16, n0, _lOR, 0, (_m,), ((ROUTE, 0),))
+
+NETWORK_STATE: StaticSchema = (
+    14,
+    n0,
+    _NSet,
+    0,
+    (_CREATING, _CF, _ACTIVE, _DELETING, _IDLE, _IU, _UPDATING, _DF_, _DELETED),
+    (
+        (-1, {_sV: _CREATING}),
+        (-1, {_sV: _CF}),
+        (-1, {_sV: _ACTIVE}),
+        (-1, {_sV: _DELETING}),
+        (-1, {_sV: _IDLE}),
+        (-1, {_sV: _IU}),
+        (-1, {_sV: _UPDATING}),
+        (-1, {_sV: _DF_}),
+        (-1, {_sV: _DELETED}),
+    ),
+)
 
 DESCRIBE_NETWORK_SUMMARY: StaticSchema = (
     18,
@@ -443,10 +592,10 @@ DESCRIBE_NETWORK_SUMMARY: StaticSchema = (
         (lambda: schemas.STRING, {_sN: _ar}),
         (lambda: schemas.LIST_OF_STRING, {_sN: _aCI}),
         (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_IP_POOL, {_sN: _iPp}),
+        (LIST_OF_IP_POOL, {_sN: _iPp}),
         (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.LIST_OF_ROUTE, {_sN: _ro}),
-        (lambda: schemas.NETWORK_STATE, {_sN: _st}),
+        (LIST_OF_ROUTE, {_sN: _ro}),
+        (NETWORK_STATE, {_sN: _st}),
     ),
 )
 
@@ -1381,7 +1530,7 @@ INPUT_DEVICE_HD_SETTINGS: StaticSchema = (
     n0,
     _IDHS,
     0,
-    (_AI, _CIo, _DSe, _Fr, _H, _MBa, _STc, _W, _LM),
+    (_AI, _CIo, _DSe, _Fr, _H, _MBa, _STc, _W, _LMa),
     (
         (INPUT_DEVICE_ACTIVE_INPUT, {_sN: _aI}),
         (INPUT_DEVICE_CONFIGURED_INPUT, {_sN: _cIo}),
@@ -1504,7 +1653,7 @@ INPUT_DEVICE_UHD_SETTINGS: StaticSchema = (
     n0,
     _IDUS,
     0,
-    (_AI, _CIo, _DSe, _Fr, _H, _MBa, _STc, _W, _LM, _Cod, _MSe, _ACP, _IR),
+    (_AI, _CIo, _DSe, _Fr, _H, _MBa, _STc, _W, _LMa, _Cod, _MSe, _ACP, _IR),
     (
         (INPUT_DEVICE_ACTIVE_INPUT, {_sN: _aI}),
         (INPUT_DEVICE_CONFIGURED_INPUT, {_sN: _cIo}),
@@ -1520,163 +1669,4 @@ INPUT_DEVICE_UHD_SETTINGS: StaticSchema = (
         (LIST_OF_INPUT_DEVICE_UHD_AUDIO_CHANNEL_PAIR_CONFIG, {_sN: _aCP}),
         (lambda: schemas.STRING, {_sN: _iR}),
     ),
-)
-
-INPUT_DEVICE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _IDSnp,
-    0,
-    (
-        _Ar,
-        _CSon,
-        _DSSSe,
-        _DUS,
-        _HDS,
-        _Id,
-        _MAa,
-        _N,
-        _NSe,
-        _SNe,
-        _Ty,
-        _UDS,
-        _Ta,
-        _AZv,
-        _MIA,
-        _OT,
-    ),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (INPUT_DEVICE_CONNECTION_STATE, {_sN: _cSon}),
-        (DEVICE_SETTINGS_SYNC_STATE, {_sN: _dSSSe}),
-        (DEVICE_UPDATE_STATUS, {_sN: _dUS}),
-        (INPUT_DEVICE_HD_SETTINGS, {_sN: _hDS}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.STRING, {_sN: _mAa}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (INPUT_DEVICE_NETWORK_SETTINGS, {_sN: _nS}),
-        (lambda: schemas.STRING, {_sN: _sNe}),
-        (INPUT_DEVICE_TYPE, {_sN: _ty}),
-        (INPUT_DEVICE_UHD_SETTINGS, {_sN: _uDS}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.STRING, {_sN: _aZv}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _mIA}),
-        (INPUT_DEVICE_OUTPUT_TYPE, {_sN: _oT}),
-    ),
-)
-
-LIST_OF_INPUT_DEVICE_SUMMARY: StaticSchema = (
-    16,
-    n0,
-    _lOIDSi,
-    0,
-    (_m,),
-    ((INPUT_DEVICE_SUMMARY, 0),),
-)
-
-INPUT_SECURITY_GROUP_STATE: StaticSchema = (
-    14,
-    n0,
-    _ISGS,
-    0,
-    (_IDLE, _IU, _UPDATING, _DELETED),
-    (
-        (-1, {_sV: _IDLE}),
-        (-1, {_sV: _IU}),
-        (-1, {_sV: _UPDATING}),
-        (-1, {_sV: _DELETED}),
-    ),
-)
-
-INPUT_WHITELIST_RULE: StaticSchema = (
-    18,
-    n0,
-    _IWR,
-    0,
-    (_Ci,),
-    ((lambda: schemas.STRING, {_sN: _ci}),),
-)
-
-LIST_OF_INPUT_WHITELIST_RULE: StaticSchema = (
-    16,
-    n0,
-    _lOIWR,
-    0,
-    (_m,),
-    ((INPUT_WHITELIST_RULE, 0),),
-)
-
-INPUT_SECURITY_GROUP: StaticSchema = (
-    18,
-    n0,
-    _ISG,
-    0,
-    (_Ar, _Id, _Inp, _St, _Ta, _WR, _Ch),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
-        (INPUT_SECURITY_GROUP_STATE, {_sN: _st}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-        (LIST_OF_INPUT_WHITELIST_RULE, {_sN: _wR}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _ch}),
-    ),
-)
-
-LIST_OF_INPUT_SECURITY_GROUP: StaticSchema = (
-    16,
-    n0,
-    _lOISG,
-    0,
-    (_m,),
-    ((INPUT_SECURITY_GROUP, 0),),
-)
-
-INPUT_SOURCE_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _ISR,
-    0,
-    (_PP, _Ur, _Us),
-    (
-        (lambda: schemas.STRING, {_sN: _pP}),
-        (lambda: schemas.STRING, {_sN: _ur}),
-        (lambda: schemas.STRING, {_sN: _us}),
-    ),
-)
-
-LIST_OF_INPUT_SOURCE_REQUEST: StaticSchema = (
-    16,
-    n0,
-    _lOISR,
-    0,
-    (_m,),
-    ((INPUT_SOURCE_REQUEST, 0),),
-)
-
-INPUT_WHITELIST_RULE_CIDR: StaticSchema = (
-    18,
-    n0,
-    _IWRC,
-    0,
-    (_Ci,),
-    ((lambda: schemas.STRING, {_sN: _ci}),),
-)
-
-LIST_OF_INPUT_WHITELIST_RULE_CIDR: StaticSchema = (
-    16,
-    n0,
-    _lOIWRC,
-    0,
-    (_m,),
-    ((INPUT_WHITELIST_RULE_CIDR, 0),),
-)
-
-INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _IMCR,
-    0,
-    (_LINo, _NIe),
-    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
 )

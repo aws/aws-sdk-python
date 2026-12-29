@@ -7,25 +7,108 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
+_sV = "smithy.api#enumValue"
+_EMERGENCY = "EMERGENCY"
+_CM_ = "CODING_MODE_2_0"
+_BM = "BitstreamMode"
 _sN = "smithy.api#jsonName"
+_bM = "bitstreamMode"
+_CMo = "CodingMode"
+_cM = "codingMode"
+_N = "Name"
+_n = "name"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
 _ALTERNATE = "ALTERNATE"
-_sV = "smithy.api#enumValue"
 _COMMENTARY = "COMMENTARY"
 _DESCRIPTION = "DESCRIPTION"
 _DUB = "DUB"
-_EMERGENCY = "EMERGENCY"
 _KARAOKE = "KARAOKE"
 _MAIN = "MAIN"
 _SUPPLEMENTARY = "SUPPLEMENTARY"
 _NONE = "NONE"
 _ANS = "AudioNormalizationSettings"
 _AT = "AudioType"
+_FI = "FOLLOW_INPUT"
 _UC = "USE_CONFIGURED"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
+_CM____ = "CODING_MODE_1_0"
+_ASa = "AacSettings"
+_Bi = "Bitrate"
+_bi = "bitrate"
+_SR = "SampleRate"
+_sR = "sampleRate"
+_ASc = "Ac3Settings"
+_Di = "Dialnorm"
+_di = "dialnorm"
+_LF = "LfeFilter"
+_lF = "lfeFilter"
+_MC = "MetadataControl"
+_mC = "metadataControl"
+_ACt = "AttenuationControl"
+_aCt = "attenuationControl"
+_AUTO = "AUTO"
+_ASce = "Ac4Settings"
+_LRCML = "LoRoCenterMixLevel"
+_lRCML = "loRoCenterMixLevel"
+_LRSML = "LoRoSurroundMixLevel"
+_lRSML = "loRoSurroundMixLevel"
+_LRCMLt = "LtRtCenterMixLevel"
+_lRCMLt = "ltRtCenterMixLevel"
+_LRSMLt = "LtRtSurroundMixLevel"
+_lRSMLt = "ltRtSurroundMixLevel"
+_SD = "StereoDownmix"
+_sD = "stereoDownmix"
+_EAS = "Eac3AtmosSettings"
+_DL = "DrcLine"
+_dL = "drcLine"
+_DR = "DrcRf"
+_dR = "drcRf"
+_NI = "NOT_INDICATED"
+_ESEM = "Eac3SurroundExMode"
+_ESM = "Eac3SurroundMode"
+_ES = "Eac3Settings"
+_DF = "DcFilter"
+_dF = "dcFilter"
+_LCf = "LfeControl"
+_lC = "lfeControl"
+_PCa = "PassthroughControl"
+_pCa = "passthroughControl"
+_PCh = "PhaseControl"
+_pCh = "phaseControl"
+_SEM = "SurroundExMode"
+_sEM = "surroundExMode"
+_SM = "SurroundMode"
+_sM = "surroundMode"
+_MCM = "Mp2CodingMode"
+_MSp = "Mp2Settings"
+_PTS = "PassThroughSettings"
+_WCM = "WavCodingMode"
+_CM_________ = "CODING_MODE_4_0"
+_CM__________ = "CODING_MODE_8_0"
+_WS = "WavSettings"
+_BD = "BitDepth"
+_bD = "bitDepth"
+_ACS = "AudioCodecSettings"
+_aS = "aacSettings"
+_aSc = "ac3Settings"
+_eAS = "eac3AtmosSettings"
+_eS = "eac3Settings"
+_mS = "mp2Settings"
+_pTS = "passThroughSettings"
+_wS = "wavSettings"
+_aSce = "ac4Settings"
 _DDA = "DvbDashAccessibility"
+_DVI = "DVBDASH_1_VISUALLY_IMPAIRED"
+_DHOH = "DVBDASH_2_HARD_OF_HEARING"
+_DSC = "DVBDASH_3_SUPPLEMENTAL_COMMENTARY"
+_DDC = "DVBDASH_4_DIRECTORS_COMMENTARY"
+_DEN = "DVBDASH_5_EDUCATIONAL_NOTES"
+_DMP = "DVBDASH_6_MAIN_PROGRAM"
+_DCF = "DVBDASH_7_CLEAN_FEED"
+_sMMtr = "__stringMin1Max35"
+_ADLCC = "AudioDescriptionLanguageCodeControl"
 _sMt = "__stringMax255"
 _RS = "RemixSettings"
 _CMh = "ChannelMappings"
@@ -49,8 +132,6 @@ _LCa = "LanguageCode"
 _lCa = "languageCode"
 _LCC = "LanguageCodeControl"
 _lCC = "languageCodeControl"
-_N = "Name"
-_n = "name"
 _rS = "remixSettings"
 _SN = "StreamName"
 _sNt = "streamName"
@@ -89,7 +170,7 @@ _Pi = "Pid"
 _pi = "pid"
 _PSr = "PremixSettings"
 _pSr = "premixSettings"
-_lOAP = "__listOfAudioPid"
+_lOAPi = "__listOfAudioPid"
 _sMtr = "__stringMin1"
 _AHRS = "AudioHlsRenditionSelection"
 _GI = "GroupId"
@@ -316,7 +397,6 @@ _oL = "ocrLanguage"
 _ECT = "EmbeddedConvert608To708"
 _UPCONVERT = "UPCONVERT"
 _ESDm = "EmbeddedScte20Detection"
-_AUTO = "AUTO"
 _OFF = "OFF"
 _ESS = "EmbeddedSourceSettings"
 _CT = "Convert608To708"
@@ -352,63 +432,181 @@ _OR = "OutputRectangle"
 _oR = "outputRectangle"
 _PN = "PageNumber"
 _pN = "pageNumber"
-_WSS = "WebvttSourceSettings"
-_CSS = "CaptionSelectorSettings"
-_aSS = "ancillarySourceSettings"
-_aSSr = "aribSourceSettings"
-_dSSS = "dvbSubSourceSettings"
-_eSS = "embeddedSourceSettings"
-_sSS = "scte20SourceSettings"
-_sSSc = "scte27SourceSettings"
-_tSS = "teletextSourceSettings"
-_sSSS = "smartSubtitleSourceSettings"
-_wSS = "webvttSourceSettings"
-_CSa = "CaptionSelector"
-_lOCS = "__listOfCaptionSelector"
-_tI = "__timestampIso8601"
-_sF = "smithy.api#timestampFormat"
-_dt = "date-time"
-_CAS = "ChannelAlertState"
-_SET = "SET"
-_CLEARED = "CLEARED"
-_CAh = "ChannelAlert"
-_ATl = "AlertType"
-_aTl = "alertType"
-_CTl = "ClearedTimestamp"
-_cTl = "clearedTimestamp"
-_PI = "PipelineId"
-_pI = "pipelineId"
-_STe = "SetTimestamp"
-_sTe = "setTimestamp"
-_lOCA = "__listOfChannelAlert"
-_CEE = "ChannelEgressEndpoint"
-_SI = "SourceIp"
-_sI = "sourceIp"
-_lOCEE = "__listOfChannelEgressEndpoint"
-_CEVR = "ChannelEngineVersionResponse"
-_ED = "ExpirationDate"
-_eD = "expirationDate"
-_V = "Version"
-_v = "version"
-_lOCEVR = "__listOfChannelEngineVersionResponse"
-_CPITR = "ChannelPipelineIdToRestart"
-_P_________ = "PIPELINE_0"
-_P__________ = "PIPELINE_1"
-_lOCPITR = "__listOfChannelPipelineIdToRestart"
-_DAS = "DescribeAnywhereSettings"
-_CPGI = "ChannelPlacementGroupId"
-_cPGI = "channelPlacementGroupId"
-_CIl = "ClusterId"
-_cIl = "clusterId"
-_CIR = "CdiInputResolution"
-_SD_ = "SD"
-_HD = "HD"
-_FHD = "FHD"
-_UHD = "UHD"
-_CIS = "CdiInputSpecification"
-_Re = "Resolution"
-_r = "resolution"
-_sMMPAt = "__stringMin1Max2048PatternArn"
+_MSu = "MultiplexSettings"
+_TSB = "TransportStreamBitrate"
+_tSB = "transportStreamBitrate"
+_TSI = "TransportStreamId"
+_tSI = "transportStreamId"
+_MVBDM = "MaximumVideoBufferDelayMilliseconds"
+_mVBDM = "maximumVideoBufferDelayMilliseconds"
+_TSRB = "TransportStreamReservedBitrate"
+_tSRB = "transportStreamReservedBitrate"
+
+EAC3_SURROUND_EX_MODE: StaticSchema = (
+    14,
+    n0,
+    _ESEM,
+    0,
+    (_DISABLED, _ENABLED, _NI),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED}), (-1, {_sV: _NI})),
+)
+
+EAC3_SURROUND_MODE: StaticSchema = (
+    14,
+    n0,
+    _ESM,
+    0,
+    (_DISABLED, _ENABLED, _NI),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED}), (-1, {_sV: _NI})),
+)
+
+EAC3_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ES,
+    0,
+    (
+        _ACt,
+        _Bi,
+        _BM,
+        _CMo,
+        _DF,
+        _Di,
+        _DL,
+        _DR,
+        _LCf,
+        _LF,
+        _LRCML,
+        _LRSML,
+        _LRCMLt,
+        _LRSMLt,
+        _MC,
+        _PCa,
+        _PCh,
+        _SD,
+        _SEM,
+        _SM,
+    ),
+    (
+        (lambda: schemas.EAC3_ATTENUATION_CONTROL, {_sN: _aCt}),
+        (lambda: schemas.DOUBLE, {_sN: _bi}),
+        (lambda: schemas.EAC3_BITSTREAM_MODE, {_sN: _bM}),
+        (lambda: schemas.EAC3_CODING_MODE, {_sN: _cM}),
+        (lambda: schemas.EAC3_DC_FILTER, {_sN: _dF}),
+        (lambda: schemas.INTEGER_MIN1_MAX31, {_sN: _di}),
+        (lambda: schemas.EAC3_DRC_LINE, {_sN: _dL}),
+        (lambda: schemas.EAC3_DRC_RF, {_sN: _dR}),
+        (lambda: schemas.EAC3_LFE_CONTROL, {_sN: _lC}),
+        (lambda: schemas.EAC3_LFE_FILTER, {_sN: _lF}),
+        (lambda: schemas.DOUBLE, {_sN: _lRCML}),
+        (lambda: schemas.DOUBLE, {_sN: _lRSML}),
+        (lambda: schemas.DOUBLE, {_sN: _lRCMLt}),
+        (lambda: schemas.DOUBLE, {_sN: _lRSMLt}),
+        (lambda: schemas.EAC3_METADATA_CONTROL, {_sN: _mC}),
+        (lambda: schemas.EAC3_PASSTHROUGH_CONTROL, {_sN: _pCa}),
+        (lambda: schemas.EAC3_PHASE_CONTROL, {_sN: _pCh}),
+        (lambda: schemas.EAC3_STEREO_DOWNMIX, {_sN: _sD}),
+        (EAC3_SURROUND_EX_MODE, {_sN: _sEM}),
+        (EAC3_SURROUND_MODE, {_sN: _sM}),
+    ),
+)
+
+MP2_CODING_MODE: StaticSchema = (
+    14,
+    n0,
+    _MCM,
+    0,
+    (_CM____, _CM_),
+    ((-1, {_sV: _CM____}), (-1, {_sV: _CM_})),
+)
+
+MP2_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MSp,
+    0,
+    (_Bi, _CMo, _SR),
+    (
+        (lambda: schemas.DOUBLE, {_sN: _bi}),
+        (MP2_CODING_MODE, {_sN: _cM}),
+        (lambda: schemas.DOUBLE, {_sN: _sR}),
+    ),
+)
+
+PASS_THROUGH_SETTINGS: StaticSchema = (18, n0, _PTS, 0)
+
+WAV_CODING_MODE: StaticSchema = (
+    14,
+    n0,
+    _WCM,
+    0,
+    (_CM____, _CM_, _CM_________, _CM__________),
+    (
+        (-1, {_sV: _CM____}),
+        (-1, {_sV: _CM_}),
+        (-1, {_sV: _CM_________}),
+        (-1, {_sV: _CM__________}),
+    ),
+)
+
+WAV_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _WS,
+    0,
+    (_BD, _CMo, _SR),
+    (
+        (lambda: schemas.DOUBLE, {_sN: _bD}),
+        (WAV_CODING_MODE, {_sN: _cM}),
+        (lambda: schemas.DOUBLE, {_sN: _sR}),
+    ),
+)
+
+AUDIO_CODEC_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ACS,
+    0,
+    (_ASa, _ASc, _EAS, _ES, _MSp, _PTS, _WS, _ASce),
+    (
+        (lambda: schemas.AAC_SETTINGS, {_sN: _aS}),
+        (lambda: schemas.AC3_SETTINGS, {_sN: _aSc}),
+        (lambda: schemas.EAC3_ATMOS_SETTINGS, {_sN: _eAS}),
+        (EAC3_SETTINGS, {_sN: _eS}),
+        (MP2_SETTINGS, {_sN: _mS}),
+        (PASS_THROUGH_SETTINGS, {_sN: _pTS}),
+        (WAV_SETTINGS, {_sN: _wS}),
+        (lambda: schemas.AC4_SETTINGS, {_sN: _aSce}),
+    ),
+)
+
+DVB_DASH_ACCESSIBILITY: StaticSchema = (
+    14,
+    n0,
+    _DDA,
+    0,
+    (_DVI, _DHOH, _DSC, _DDC, _DEN, _DMP, _DCF),
+    (
+        (-1, {_sV: _DVI}),
+        (-1, {_sV: _DHOH}),
+        (-1, {_sV: _DSC}),
+        (-1, {_sV: _DDC}),
+        (-1, {_sV: _DEN}),
+        (-1, {_sV: _DMP}),
+        (-1, {_sV: _DCF}),
+    ),
+)
+
+STRING_MIN1_MAX35: StaticSchema = (3, n0, _sMMtr, 0)
+
+AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL: StaticSchema = (
+    14,
+    n0,
+    _ADLCC,
+    0,
+    (_FI, _UC),
+    ((-1, {_sV: _FI}), (-1, {_sV: _UC})),
+)
 
 STRING_MAX255: StaticSchema = (3, n0, _sMt, 0)
 
@@ -440,14 +638,14 @@ AUDIO_DESCRIPTION: StaticSchema = (
         (lambda: schemas.AUDIO_TYPE, {_sN: _aT}),
         (lambda: schemas.AUDIO_DESCRIPTION_AUDIO_TYPE_CONTROL, {_sN: _aTC}),
         (lambda: schemas.AUDIO_WATERMARK_SETTINGS, {_sN: _aWS}),
-        (lambda: schemas.AUDIO_CODEC_SETTINGS, {_sN: _cSo}),
-        (lambda: schemas.STRING_MIN1_MAX35, {_sN: _lCa}),
-        (lambda: schemas.AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL, {_sN: _lCC}),
+        (AUDIO_CODEC_SETTINGS, {_sN: _cSo}),
+        (STRING_MIN1_MAX35, {_sN: _lCa}),
+        (AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL, {_sN: _lCC}),
         (STRING_MAX255, {_sO: None, _sN: _n, _sm: None}),
         (REMIX_SETTINGS, {_sN: _rS}),
         (lambda: schemas.STRING, {_sN: _sNt}),
         (lambda: schemas.LIST_OF_DASH_ROLE_AUDIO, {_sN: _aDR}),
-        (lambda: schemas.DVB_DASH_ACCESSIBILITY, {_sN: _dDA}),
+        (DVB_DASH_ACCESSIBILITY, {_sN: _dDA}),
         (lambda: schemas.INTEGER_MIN0_MAX3, {_sN: _aDAT}),
     ),
 )
@@ -534,7 +732,7 @@ AUDIO_PID: StaticSchema = (
     ),
 )
 
-LIST_OF_AUDIO_PID: StaticSchema = (16, n0, _lOAP, 0, (_m,), ((AUDIO_PID, 0),))
+LIST_OF_AUDIO_PID: StaticSchema = (16, n0, _lOAPi, 0, (_m,), ((AUDIO_PID, 0),))
 
 STRING_MIN1: StaticSchema = (3, n0, _sMtr, 0)
 
@@ -1193,7 +1391,7 @@ CAPTION_DESCRIPTION: StaticSchema = (
         (lambda: schemas.STRING, {_sN: _lD}),
         (lambda: schemas.STRING, {_sO: None, _sN: _n, _sm: None}),
         (LIST_OF_DASH_ROLE_CAPTION, {_sN: _cDR}),
-        (lambda: schemas.DVB_DASH_ACCESSIBILITY, {_sN: _dDA}),
+        (DVB_DASH_ACCESSIBILITY, {_sN: _dDA}),
     ),
 )
 
@@ -1388,165 +1586,19 @@ TELETEXT_SOURCE_SETTINGS: StaticSchema = (
     ((CAPTION_RECTANGLE, {_sN: _oR}), (lambda: schemas.STRING, {_sN: _pN})),
 )
 
-WEBVTT_SOURCE_SETTINGS: StaticSchema = (
+MULTIPLEX_SETTINGS: StaticSchema = (
     18,
     n0,
-    _WSS,
+    _MSu,
     0,
-    (_GI, _N),
-    ((STRING_MIN1, {_sN: _gI}), (STRING_MIN1, {_sN: _n})),
-)
-
-CAPTION_SELECTOR_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _CSS,
-    0,
-    (_ASSn, _ASSr, _DSSS, _ESS, _SSS, _SSSc, _TSS, _SSSS, _WSS),
+    (_MVBDM, _TSB, _TSI, _TSRB),
     (
-        (ANCILLARY_SOURCE_SETTINGS, {_sN: _aSS}),
-        (ARIB_SOURCE_SETTINGS, {_sN: _aSSr}),
-        (DVB_SUB_SOURCE_SETTINGS, {_sN: _dSSS}),
-        (EMBEDDED_SOURCE_SETTINGS, {_sN: _eSS}),
-        (SCTE20_SOURCE_SETTINGS, {_sN: _sSS}),
-        (SCTE27_SOURCE_SETTINGS, {_sN: _sSSc}),
-        (TELETEXT_SOURCE_SETTINGS, {_sN: _tSS}),
-        (SMART_SUBTITLE_SOURCE_SETTINGS, {_sN: _sSSS}),
-        (WEBVTT_SOURCE_SETTINGS, {_sN: _wSS}),
+        (lambda: schemas.INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
+        (
+            lambda: schemas.INTEGER_MIN1000000_MAX100000000,
+            {_sO: None, _sN: _tSB, _sm: None},
+        ),
+        (lambda: schemas.INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
+        (lambda: schemas.INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
     ),
 )
-
-CAPTION_SELECTOR: StaticSchema = (
-    18,
-    n0,
-    _CSa,
-    0,
-    (_LCa, _N, _SS),
-    (
-        (lambda: schemas.STRING, {_sN: _lCa}),
-        (STRING_MIN1, {_sO: None, _sN: _n, _sm: None}),
-        (CAPTION_SELECTOR_SETTINGS, {_sN: _sS}),
-    ),
-)
-
-LIST_OF_CAPTION_SELECTOR: StaticSchema = (
-    16,
-    n0,
-    _lOCS,
-    0,
-    (_m,),
-    ((CAPTION_SELECTOR, 0),),
-)
-
-TIMESTAMP_ISO8601: StaticSchema = (4, n0, _tI, {_sF: _dt})
-
-CHANNEL_ALERT_STATE: StaticSchema = (
-    14,
-    n0,
-    _CAS,
-    0,
-    (_SET, _CLEARED),
-    ((-1, {_sV: _SET}), (-1, {_sV: _CLEARED})),
-)
-
-CHANNEL_ALERT: StaticSchema = (
-    18,
-    n0,
-    _CAh,
-    0,
-    (_ATl, _CTl, _Id, _M, _PI, _STe, _St),
-    (
-        (lambda: schemas.STRING, {_sN: _aTl}),
-        (TIMESTAMP_ISO8601, {_sN: _cTl}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.STRING, {_sN: _me}),
-        (lambda: schemas.STRING, {_sN: _pI}),
-        (TIMESTAMP_ISO8601, {_sN: _sTe}),
-        (CHANNEL_ALERT_STATE, {_sN: _st}),
-    ),
-)
-
-LIST_OF_CHANNEL_ALERT: StaticSchema = (16, n0, _lOCA, 0, (_m,), ((CHANNEL_ALERT, 0),))
-
-CHANNEL_EGRESS_ENDPOINT: StaticSchema = (
-    18,
-    n0,
-    _CEE,
-    0,
-    (_SI,),
-    ((lambda: schemas.STRING, {_sN: _sI}),),
-)
-
-LIST_OF_CHANNEL_EGRESS_ENDPOINT: StaticSchema = (
-    16,
-    n0,
-    _lOCEE,
-    0,
-    (_m,),
-    ((CHANNEL_EGRESS_ENDPOINT, 0),),
-)
-
-CHANNEL_ENGINE_VERSION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _CEVR,
-    0,
-    (_ED, _V),
-    ((TIMESTAMP_ISO8601, {_sN: _eD}), (lambda: schemas.STRING, {_sN: _v})),
-)
-
-LIST_OF_CHANNEL_ENGINE_VERSION_RESPONSE: StaticSchema = (
-    16,
-    n0,
-    _lOCEVR,
-    0,
-    (_m,),
-    ((CHANNEL_ENGINE_VERSION_RESPONSE, 0),),
-)
-
-CHANNEL_PIPELINE_ID_TO_RESTART: StaticSchema = (
-    14,
-    n0,
-    _CPITR,
-    0,
-    (_P_________, _P__________),
-    ((-1, {_sV: _P_________}), (-1, {_sV: _P__________})),
-)
-
-LIST_OF_CHANNEL_PIPELINE_ID_TO_RESTART: StaticSchema = (
-    16,
-    n0,
-    _lOCPITR,
-    0,
-    (_m,),
-    ((CHANNEL_PIPELINE_ID_TO_RESTART, 0),),
-)
-
-DESCRIBE_ANYWHERE_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _DAS,
-    0,
-    (_CPGI, _CIl),
-    ((lambda: schemas.STRING, {_sN: _cPGI}), (lambda: schemas.STRING, {_sN: _cIl})),
-)
-
-CDI_INPUT_RESOLUTION: StaticSchema = (
-    14,
-    n0,
-    _CIR,
-    0,
-    (_SD_, _HD, _FHD, _UHD),
-    ((-1, {_sV: _SD_}), (-1, {_sV: _HD}), (-1, {_sV: _FHD}), (-1, {_sV: _UHD})),
-)
-
-CDI_INPUT_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _CIS,
-    0,
-    (_Re,),
-    ((CDI_INPUT_RESOLUTION, {_sN: _r}),),
-)
-
-STRING_MIN1_MAX2048_PATTERN_ARN: StaticSchema = (3, n0, _sMMPAt, 0)

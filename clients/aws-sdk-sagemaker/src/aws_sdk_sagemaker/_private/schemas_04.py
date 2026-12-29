@@ -565,12 +565,6 @@ _VP = "ValidationProfiles"
 _AOl = "AliasOperations"
 _Ad = "Add"
 _Rem = "Remove"
-_DSU = "DestinationS3Uri"
-_LP = "LocalPath"
-_BDCC = "BatchDataCaptureConfig"
-_GII = "GenerateInferenceId"
-_CCh = "CheckpointConfig"
-_COo = "CompilerOptions"
 
 TRAINING_INSTANCE_TYPE: StaticSchema = (
     14,
@@ -1342,30 +1336,3 @@ ALIAS_OPERATIONS: StaticSchema = (
         (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
     ),
 )
-
-BATCH_DATA_CAPTURE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _BDCC,
-    0,
-    (_DSU, _KKI, _GII),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CHECKPOINT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CCh,
-    0,
-    (_SUr, _LP),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.DIRECTORY_PATH, 0),
-    ),
-)
-
-COMPILER_OPTIONS: StaticSchema = (3, n0, _COo, 0)

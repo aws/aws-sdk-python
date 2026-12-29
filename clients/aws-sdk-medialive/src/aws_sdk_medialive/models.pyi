@@ -33,6 +33,20 @@ from ._private.models_0 import (
     Ac3MetadataControl as Ac3MetadataControl,
     Ac3Settings as Ac3Settings,
     Ac3SettingsDict as Ac3SettingsDict,
+    Ac4Bed as Ac4Bed,
+    Ac4BedDict as Ac4BedDict,
+    Ac4BitstreamMode as Ac4BitstreamMode,
+    Ac4CenterMixLevel as Ac4CenterMixLevel,
+    Ac4CodingMode as Ac4CodingMode,
+    Ac4DrcProfile as Ac4DrcProfile,
+    Ac4HeightDownmixGain as Ac4HeightDownmixGain,
+    Ac4HeightDownmixTarget as Ac4HeightDownmixTarget,
+    Ac4Presentation as Ac4Presentation,
+    Ac4PresentationDict as Ac4PresentationDict,
+    Ac4Settings as Ac4Settings,
+    Ac4SettingsDict as Ac4SettingsDict,
+    Ac4StereoDownmix as Ac4StereoDownmix,
+    Ac4SurroundMixLevel as Ac4SurroundMixLevel,
     AcceptHeader as AcceptHeader,
     AcceptInputDeviceTransferInput as AcceptInputDeviceTransferInput,
     AcceptInputDeviceTransferInputDict as AcceptInputDeviceTransferInputDict,
@@ -352,6 +366,9 @@ from ._private.models_0 import (
     DeleteSdiSourceInput as DeleteSdiSourceInput,
     DeleteSdiSourceInputDict as DeleteSdiSourceInputDict,
     DeleteSdiSourceOutput as DeleteSdiSourceOutput,
+)
+
+from ._private.models_1 import (
     DeleteSignalMapInput as DeleteSignalMapInput,
     DeleteSignalMapInputDict as DeleteSignalMapInputDict,
     DeleteSignalMapOutput as DeleteSignalMapOutput,
@@ -368,9 +385,6 @@ from ._private.models_0 import (
     DescribeChannelPlacementGroupInput as DescribeChannelPlacementGroupInput,
     DescribeChannelPlacementGroupInputDict as DescribeChannelPlacementGroupInputDict,
     DescribeChannelPlacementGroupOutput as DescribeChannelPlacementGroupOutput,
-)
-
-from ._private.models_1 import (
     DescribeChannelPlacementGroupSummary as DescribeChannelPlacementGroupSummary,
     DescribeClusterInput as DescribeClusterInput,
     DescribeClusterInputDict as DescribeClusterInputDict,
@@ -690,6 +704,9 @@ from ._private.models_1 import (
     InputCodec as InputCodec,
     InputDeblockFilter as InputDeblockFilter,
     InputDenoiseFilter as InputDenoiseFilter,
+)
+
+from ._private.models_2 import (
     InputDestination as InputDestination,
     InputDestinationRequest as InputDestinationRequest,
     InputDestinationRequestDict as InputDestinationRequestDict,
@@ -704,9 +721,6 @@ from ._private.models_1 import (
     InputDeviceConfigurableSettingsDict as InputDeviceConfigurableSettingsDict,
     InputDeviceConfiguredInput as InputDeviceConfiguredInput,
     InputDeviceConnectionState as InputDeviceConnectionState,
-)
-
-from ._private.models_2 import (
     InputDeviceHdSettings as InputDeviceHdSettings,
     InputDeviceIpScheme as InputDeviceIpScheme,
     InputDeviceMediaConnectConfigurableSettings as InputDeviceMediaConnectConfigurableSettings,
@@ -1050,6 +1064,9 @@ from ._private.models_2 import (
     OutputDestinationSettingsDict as OutputDestinationSettingsDict,
     OutputGroup as OutputGroup,
     OutputGroupDict as OutputGroupDict,
+)
+
+from ._private.models_3 import (
     OutputGroupSettings as OutputGroupSettings,
     OutputGroupSettingsDict as OutputGroupSettingsDict,
     OutputLocationRef as OutputLocationRef,
@@ -1068,9 +1085,6 @@ from ._private.models_2 import (
     PerceptualFilterStrength as PerceptualFilterStrength,
     PipelineDetail as PipelineDetail,
     PipelineId as PipelineId,
-)
-
-from ._private.models_3 import (
     PipelineLockingMethod as PipelineLockingMethod,
     PipelineLockingSettings as PipelineLockingSettings,
     PipelineLockingSettingsDict as PipelineLockingSettingsDict,
@@ -1443,6 +1457,17 @@ __all__ = [
     "Ac3LfeFilter",
     "Ac3MetadataControl",
     "Ac3Settings",
+    "Ac4Bed",
+    "Ac4BitstreamMode",
+    "Ac4CenterMixLevel",
+    "Ac4CodingMode",
+    "Ac4DrcProfile",
+    "Ac4HeightDownmixGain",
+    "Ac4HeightDownmixTarget",
+    "Ac4Presentation",
+    "Ac4Settings",
+    "Ac4StereoDownmix",
+    "Ac4SurroundMixLevel",
     "AcceptHeader",
     "AcceptInputDeviceTransferInput",
     "AcceptInputDeviceTransferOutput",

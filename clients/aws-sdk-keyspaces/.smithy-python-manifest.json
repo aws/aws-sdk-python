@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "a23f65fcbf24983af7767dbbd506b83cf1ad326d13f586f15e5e5ea98e57dad8",
+    "pyproject.toml": "2da1da20d1f861a59e00b5561070b42cf7409bdaf11c010bede432af133df235",
+    "src/aws_sdk_keyspaces/__init__.py": "91aa14e3b2333ea9bc3d8b55702ccb577871d203f03b72dcd5ade7a00455d53d",
+    "src/aws_sdk_keyspaces/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_keyspaces/_private/endpoints.py": "37ee8a517f8caf12760f2d2a90b9ce9bfe72ef8c479b78067e22e80d4691028f",
+    "src/aws_sdk_keyspaces/_private/schemas.py": "0782cdc3a823e5f22b331587824fdb6b27172acc23492757d03a364e1bc5e209",
+    "src/aws_sdk_keyspaces/_private/schemas_0.py": "43199348f7a26212d00b688a7027bd10c2684b13ff77a94988de0e353a4f8a4d",
+    "src/aws_sdk_keyspaces/_private/schemas_1.py": "89f4cf55c7bffb792e3a2519c4de16f5c6f1e394adf19516b2e551a494fb95bd",
+    "src/aws_sdk_keyspaces/aio/__init__.py": "2aba69735b5a0e5d9df4b91a66c029d8bd05024b0e70e82c4a736788d5efeca3",
+    "src/aws_sdk_keyspaces/aio/client.py": "845f01092dc607352a24dd73321a9972a8061369c83d84e259fa2241385ed6dd",
+    "src/aws_sdk_keyspaces/aio/config.py": "659f13f3ff6a6b65eee00f713ff28f1bb8708365ea984bfa97c61e77138a048f",
+    "src/aws_sdk_keyspaces/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_keyspaces/client.py": "83b28c582df348af0ca0c6f21aa39435dbe33396ede672012466ecf001640c5b",
+    "src/aws_sdk_keyspaces/config.py": "fdfe7079f4b4130a09bd92c80683c1fad1bcb29a2cdd88d51d5a58c11cff21dc",
+    "src/aws_sdk_keyspaces/models.py": "8914a6e3c65f9b9c48286e7ae243783830aab34815b8f969254fb9b3d01cab27",
+    "src/aws_sdk_keyspaces/models.pyi": "d712f0390d95562a2a2f56a4e43be2608d69160590fdd27d75e20a33b159548c",
+    "src/aws_sdk_keyspaces/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "7715306f7dcceb0b18b439cc3611f0d579f9b0db7e2eae7f7380ff492daf2a9d",
+    "tests/test_awsjson10_protocol.py": "816f487b3b0ce6936ce0cd161e7679a9b76ac3435f8e88282b71a4f9596571a7",
+    "tests/test_endpoints.py": "191817c2018fb992a08e1e658b86a4bdee9eeddba24d9c5f8b92263bd7cb816a",
+    "tests/test_model_conformance.py": "72ac570bdaa9947d2ef197334ecc7a4eb1627829b9463f61d32f8c0e5b64a011"
+  },
+  "version": 1
+}

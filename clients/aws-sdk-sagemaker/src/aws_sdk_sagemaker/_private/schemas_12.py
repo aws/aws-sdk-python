@@ -573,6 +573,8 @@ _MEJI = "ModelExplainabilityJobInput"
 _MAo = "ModelArtifacts"
 _SMA = "S3ModelArtifacts"
 
+COMPILER_OPTIONS: StaticSchema = (3, n0, _COo, 0)
+
 CREATE_CODE_REPOSITORY_INPUT: StaticSchema = (
     18,
     n0,
@@ -673,7 +675,7 @@ OUTPUT_CONFIG: StaticSchema = (
         (lambda: schemas.S3_URI, {_sO: None, _s: None}),
         (lambda: schemas.TARGET_DEVICE, 0),
         (TARGET_PLATFORM, 0),
-        (lambda: schemas.COMPILER_OPTIONS, 0),
+        (COMPILER_OPTIONS, 0),
         (lambda: schemas.KMS_KEY_ID, 0),
     ),
 )

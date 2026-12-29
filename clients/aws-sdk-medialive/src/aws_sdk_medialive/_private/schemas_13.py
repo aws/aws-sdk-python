@@ -9,12 +9,12 @@ from . import schemas
 
 n0 = "com.amazonaws.medialive"
 _m = "member"
-_sN = "smithy.api#jsonName"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
+_sN = "smithy.api#jsonName"
 _N = "Name"
 _n = "name"
+_sO = "smithy.api#clientOptional"
+_sm = "smithy.api#required"
 _Ch = "Channels"
 _ch = "channels"
 _GI = "GroupId"
@@ -181,8 +181,12 @@ _RSen = "RenewalSettings"
 _Res = "Reservation"
 _rSen = "renewalSettings"
 _RIes = "ReservationId"
+_Stat = "Status"
+_stat = "status"
 _TCI = "TargetCustomerId"
 _tCI = "targetCustomerId"
+_EMr = "ErrorMessage"
+_eMr = "errorMessage"
 _sSIm = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _IDI = "InputDeviceId"
@@ -212,11 +216,40 @@ _MPSul = "MultiplexProgramSettings"
 _mPSu = "multiplexProgramSettings"
 _MP = "MultiplexProgram"
 _mP = "multiplexProgram"
+_CWATGI = "CloudWatchAlarmTemplateGroupIdentifiers"
+_cWATGI = "cloudWatchAlarmTemplateGroupIdentifiers"
+_DEPA = "DiscoveryEntryPointArn"
+_dEPA = "discoveryEntryPointArn"
+_EBRTGI = "EventBridgeRuleTemplateGroupIdentifiers"
+_eBRTGI = "eventBridgeRuleTemplateGroupIdentifiers"
+_FMRM = "FailedMediaResourceMap"
+_MRMe = "MediaResourceMap"
+_MDo = "MonitorDeployment"
+_CWATGIl = "CloudWatchAlarmTemplateGroupIds"
+_cWATGIl = "cloudWatchAlarmTemplateGroupIds"
+_EBRTGIv = "EventBridgeRuleTemplateGroupIds"
+_eBRTGIv = "eventBridgeRuleTemplateGroupIds"
+_fMRM = "failedMediaResourceMap"
+_LDA = "LastDiscoveredAt"
+_lDA = "lastDiscoveredAt"
+_LSMD = "LastSuccessfulMonitorDeployment"
+_lSMD = "lastSuccessfulMonitorDeployment"
+_mRM = "mediaResourceMap"
+_MCPD = "MonitorChangesPendingDeployment"
+_mCPD = "monitorChangesPendingDeployment"
+_mDo = "monitorDeployment"
 _Ide = "Identifier"
 _ISGIn = "InputSecurityGroupId"
 _SSId = "SdiSourceId"
 _aCc = "accountConfiguration"
 _reser = "reservation"
+_SUSMI = "StartUpdateSignalMapInput"
+_cSUSMR = "com.amazonaws.medialive#StartUpdateSignalMapRequest"
+_FRo = "ForceRediscovery"
+_fRo = "forceRediscovery"
+_SUSMO = "StartUpdateSignalMapOutput"
+_cSUSMRo = "com.amazonaws.medialive#StartUpdateSignalMapResponse"
+_SUSM = "StartUpdateSignalMap"
 _SCIto = "StopChannelInput"
 _cSCRom = "com.amazonaws.medialive#StopChannelRequest"
 _SCOt = "StopChannelOutput"
@@ -350,6 +383,91 @@ _USS = "UpdateSdiSource"
 _MLe = "MediaLive"
 _aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+START_UPDATE_SIGNAL_MAP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SUSMI,
+    {_sSIm: _cSUSMR, _smi: None},
+    (_CWATGI, _Des, _DEPA, _EBRTGI, _FRo, _Ide, _N),
+    (
+        (lambda: schemas.LIST_OF_STRING_PATTERN_S, {_sN: _cWATGI}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _dEPA}),
+        (lambda: schemas.LIST_OF_STRING_PATTERN_S, {_sN: _eBRTGI}),
+        (lambda: schemas.BOOLEAN, {_sN: _fRo}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+    ),
+)
+
+START_UPDATE_SIGNAL_MAP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SUSMO,
+    {_sSIm: _cSUSMRo, _smit: None},
+    (
+        _Ar,
+        _CWATGIl,
+        _CAr,
+        _Des,
+        _DEPA,
+        _EMr,
+        _EBRTGIv,
+        _FMRM,
+        _Id,
+        _LDA,
+        _LSMD,
+        _MRMe,
+        _MA,
+        _MCPD,
+        _MDo,
+        _N,
+        _Stat,
+        _Ta,
+    ),
+    (
+        (lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _cWATGIl}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _dEPA}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _eMr}),
+        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _eBRTGIv}),
+        (lambda: schemas.FAILED_MEDIA_RESOURCE_MAP, {_sN: _fMRM}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lDA}),
+        (lambda: schemas.SUCCESSFUL_MONITOR_DEPLOYMENT, {_sN: _lSMD}),
+        (lambda: schemas.MEDIA_RESOURCE_MAP, {_sN: _mRM}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.BOOLEAN, {_sN: _mCPD}),
+        (lambda: schemas.MONITOR_DEPLOYMENT, {_sN: _mDo}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.SIGNAL_MAP_STATUS, {_sN: _stat}),
+        (lambda: schemas.TAG_MAP, {_sN: _ta}),
+    ),
+)
+
+START_UPDATE_SIGNAL_MAP: StaticOperationSchema = (
+    23,
+    n0,
+    _SUSM,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PATCH", "uri": "/prod/signal-maps/{Identifier}", "code": 202}
+        )
+    },
+    START_UPDATE_SIGNAL_MAP_INPUT,
+    START_UPDATE_SIGNAL_MAP_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 STOP_CHANNEL_INPUT: StaticSchema = (
     18,

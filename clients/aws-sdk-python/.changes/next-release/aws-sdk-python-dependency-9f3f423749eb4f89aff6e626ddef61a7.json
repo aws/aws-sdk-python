@@ -1,0 +1,4 @@
+{
+  "type": "dependency",
+  "description": "Add support for the `aws-sdk-resource-explorer-2` client."
+}

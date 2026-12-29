@@ -14,6 +14,10 @@ from ..models import (
     AccountConfigurationDict,
     AnywhereSettings,
     AnywhereSettingsDict,
+    ArchiveGroupSettings,
+    ArchiveGroupSettingsDict,
+    ArchiveOutputSettings,
+    ArchiveOutputSettingsDict,
     AudioChannelMapping,
     AudioChannelMappingDict,
     Av1Settings,
@@ -30,11 +34,19 @@ from ..models import (
     ClusterNetworkSettings,
     ClusterNetworkSettingsUpdateRequest,
     ClusterNetworkSettingsUpdateRequestDict,
+    CmafIngestGroupSettings,
+    CmafIngestGroupSettingsDict,
+    CmafIngestOutputSettings,
+    CmafIngestOutputSettingsDict,
     DescribeAnywhereSettings,
     DescribeInferenceSettings,
     DescribeLinkedChannelSettings,
+    DisabledLockingSettings,
+    DisabledLockingSettingsDict,
     EncoderSettings,
     EncoderSettingsDict,
+    EpochLockingSettings,
+    EpochLockingSettingsDict,
     EventBridgeRuleTemplateTarget,
     EventBridgeRuleTemplateTargetDict,
     FecOutputSettings,
@@ -43,6 +55,10 @@ from ..models import (
     FixedModeScheduleActionStartSettingsDict,
     FollowModeScheduleActionStartSettings,
     FollowModeScheduleActionStartSettingsDict,
+    FrameCaptureGroupSettings,
+    FrameCaptureGroupSettingsDict,
+    FrameCaptureOutputSettings,
+    FrameCaptureOutputSettingsDict,
     FrameCaptureSettings,
     FrameCaptureSettingsDict,
     H264Settings,
@@ -51,8 +67,12 @@ from ..models import (
     H265SettingsDict,
     Hdr10Settings,
     Hdr10SettingsDict,
+    HlsGroupSettings,
+    HlsGroupSettingsDict,
     HlsId3SegmentTaggingScheduleActionSettings,
     HlsId3SegmentTaggingScheduleActionSettingsDict,
+    HlsOutputSettings,
+    HlsOutputSettingsDict,
     HlsTimedMetadataScheduleActionSettings,
     HlsTimedMetadataScheduleActionSettingsDict,
     Id3SegmentTaggingScheduleActionSettings,
@@ -104,6 +124,15 @@ from ..models import (
     MaintenanceUpdateSettingsDict,
     MediaConnectFlowRequest,
     MediaConnectFlowRequestDict,
+    MediaConnectRouterGroupSettings,
+    MediaConnectRouterGroupSettingsDict,
+    MediaConnectRouterOutputConnection,
+    MediaConnectRouterOutputSettings,
+    MediaConnectRouterOutputSettingsDict,
+    MediaPackageGroupSettings,
+    MediaPackageGroupSettingsDict,
+    MediaPackageOutputSettings,
+    MediaPackageOutputSettingsDict,
     MediaResource,
     MonitorDeployment,
     MotionGraphicsActivateScheduleActionSettings,
@@ -112,10 +141,18 @@ from ..models import (
     MotionGraphicsDeactivateScheduleActionSettingsDict,
     Mpeg2Settings,
     Mpeg2SettingsDict,
+    MsSmoothGroupSettings,
+    MsSmoothGroupSettingsDict,
+    MsSmoothOutputSettings,
+    MsSmoothOutputSettingsDict,
     MulticastSettingsUpdateRequest,
     MulticastSettingsUpdateRequestDict,
     Multiplex,
+    MultiplexGroupSettings,
+    MultiplexGroupSettingsDict,
     MultiplexOutputDestination,
+    MultiplexOutputSettings,
+    MultiplexOutputSettingsDict,
     MultiplexProgram,
     MultiplexProgramPacketIdentifiersMap,
     MultiplexProgramPacketIdentifiersMapDict,
@@ -126,14 +163,274 @@ from ..models import (
     NodeInterfaceMapping,
     OutputDestination,
     OutputDestinationDict,
-    OutputLocationRef,
-    OutputLocationRefDict,
-    PauseStateScheduleActionSettings,
-    PauseStateScheduleActionSettingsDict,
-    PipelineDetail,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class OutputGroupSettings(_SerdeShape):
+    """Output Group Settings"""
+
+    archive_group_settings: ArchiveGroupSettings | None = ...
+    """Archive Group Settings"""
+    frame_capture_group_settings: FrameCaptureGroupSettings | None = ...
+    """Frame Capture Group Settings"""
+    hls_group_settings: HlsGroupSettings | None = ...
+    """Hls Group Settings"""
+    media_package_group_settings: MediaPackageGroupSettings | None = ...
+    """Media Package Group Settings"""
+    ms_smooth_group_settings: MsSmoothGroupSettings | None = ...
+    """Ms Smooth Group Settings"""
+    multiplex_group_settings: MultiplexGroupSettings | None = ...
+    """Multiplex Group Settings"""
+    rtmp_group_settings: RtmpGroupSettings | None = ...
+    """Rtmp Group Settings"""
+    udp_group_settings: UdpGroupSettings | None = ...
+    """Udp Group Settings"""
+    cmaf_ingest_group_settings: CmafIngestGroupSettings | None = ...
+    """Cmaf Ingest Group Settings"""
+    srt_group_settings: SrtGroupSettings | None = ...
+    """Srt Group Settings"""
+    media_connect_router_group_settings: MediaConnectRouterGroupSettings | None = ...
+    """Media Connect Router Group Settings"""
+
+class OutputGroupSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputGroupSettings`."""
+
+    archive_group_settings: ArchiveGroupSettings | ArchiveGroupSettingsDict | None
+    """Archive Group Settings"""
+    frame_capture_group_settings: (
+        FrameCaptureGroupSettings | FrameCaptureGroupSettingsDict | None
+    )
+    """Frame Capture Group Settings"""
+    hls_group_settings: HlsGroupSettings | HlsGroupSettingsDict | None
+    """Hls Group Settings"""
+    media_package_group_settings: (
+        MediaPackageGroupSettings | MediaPackageGroupSettingsDict | None
+    )
+    """Media Package Group Settings"""
+    ms_smooth_group_settings: MsSmoothGroupSettings | MsSmoothGroupSettingsDict | None
+    """Ms Smooth Group Settings"""
+    multiplex_group_settings: MultiplexGroupSettings | MultiplexGroupSettingsDict | None
+    """Multiplex Group Settings"""
+    rtmp_group_settings: RtmpGroupSettings | RtmpGroupSettingsDict | None
+    """Rtmp Group Settings"""
+    udp_group_settings: UdpGroupSettings | UdpGroupSettingsDict | None
+    """Udp Group Settings"""
+    cmaf_ingest_group_settings: (
+        CmafIngestGroupSettings | CmafIngestGroupSettingsDict | None
+    )
+    """Cmaf Ingest Group Settings"""
+    srt_group_settings: SrtGroupSettings | SrtGroupSettingsDict | None
+    """Srt Group Settings"""
+    media_connect_router_group_settings: (
+        MediaConnectRouterGroupSettings | MediaConnectRouterGroupSettingsDict | None
+    )
+    """Media Connect Router Group Settings"""
+
+@dataclass(kw_only=True)
+class OutputLocationRef(_SerdeShape):
+    """Reference to an OutputDestination ID defined in the channel"""
+
+    destination_ref_id: str | None = ...
+    """Placeholder documentation for __string"""
+
+class OutputLocationRefDict(TypedDict, total=False):
+    """Dictionary form of `OutputLocationRef`."""
+
+    destination_ref_id: str | None
+    """Placeholder documentation for __string"""
+
+@dataclass(kw_only=True)
+class OutputLockingSettings(_SerdeShape):
+    """Output Locking Settings"""
+
+    epoch_locking_settings: EpochLockingSettings | None = ...
+    """Epoch Locking Settings"""
+    pipeline_locking_settings: PipelineLockingSettings | None = ...
+    """Pipeline Locking Settings"""
+    disabled_locking_settings: DisabledLockingSettings | None = ...
+    """Disabled Locking Settings"""
+
+class OutputLockingSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputLockingSettings`."""
+
+    epoch_locking_settings: EpochLockingSettings | EpochLockingSettingsDict | None
+    """Epoch Locking Settings"""
+    pipeline_locking_settings: (
+        PipelineLockingSettings | PipelineLockingSettingsDict | None
+    )
+    """Pipeline Locking Settings"""
+    disabled_locking_settings: (
+        DisabledLockingSettings | DisabledLockingSettingsDict | None
+    )
+    """Disabled Locking Settings"""
+
+@dataclass(kw_only=True)
+class OutputSettings(_SerdeShape):
+    """Output Settings"""
+
+    archive_output_settings: ArchiveOutputSettings | None = ...
+    """Archive Output Settings"""
+    frame_capture_output_settings: FrameCaptureOutputSettings | None = ...
+    """Frame Capture Output Settings"""
+    hls_output_settings: HlsOutputSettings | None = ...
+    """Hls Output Settings"""
+    media_package_output_settings: MediaPackageOutputSettings | None = ...
+    """Media Package Output Settings"""
+    ms_smooth_output_settings: MsSmoothOutputSettings | None = ...
+    """Ms Smooth Output Settings"""
+    multiplex_output_settings: MultiplexOutputSettings | None = ...
+    """Multiplex Output Settings"""
+    rtmp_output_settings: RtmpOutputSettings | None = ...
+    """Rtmp Output Settings"""
+    udp_output_settings: UdpOutputSettings | None = ...
+    """Udp Output Settings"""
+    cmaf_ingest_output_settings: CmafIngestOutputSettings | None = ...
+    """Cmaf Ingest Output Settings"""
+    srt_output_settings: SrtOutputSettings | None = ...
+    """Srt Output Settings"""
+    media_connect_router_output_settings: MediaConnectRouterOutputSettings | None = ...
+    """Media Connect Router Output Settings"""
+
+class OutputSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputSettings`."""
+
+    archive_output_settings: ArchiveOutputSettings | ArchiveOutputSettingsDict | None
+    """Archive Output Settings"""
+    frame_capture_output_settings: (
+        FrameCaptureOutputSettings | FrameCaptureOutputSettingsDict | None
+    )
+    """Frame Capture Output Settings"""
+    hls_output_settings: HlsOutputSettings | HlsOutputSettingsDict | None
+    """Hls Output Settings"""
+    media_package_output_settings: (
+        MediaPackageOutputSettings | MediaPackageOutputSettingsDict | None
+    )
+    """Media Package Output Settings"""
+    ms_smooth_output_settings: (
+        MsSmoothOutputSettings | MsSmoothOutputSettingsDict | None
+    )
+    """Ms Smooth Output Settings"""
+    multiplex_output_settings: (
+        MultiplexOutputSettings | MultiplexOutputSettingsDict | None
+    )
+    """Multiplex Output Settings"""
+    rtmp_output_settings: RtmpOutputSettings | RtmpOutputSettingsDict | None
+    """Rtmp Output Settings"""
+    udp_output_settings: UdpOutputSettings | UdpOutputSettingsDict | None
+    """Udp Output Settings"""
+    cmaf_ingest_output_settings: (
+        CmafIngestOutputSettings | CmafIngestOutputSettingsDict | None
+    )
+    """Cmaf Ingest Output Settings"""
+    srt_output_settings: SrtOutputSettings | SrtOutputSettingsDict | None
+    """Srt Output Settings"""
+    media_connect_router_output_settings: (
+        MediaConnectRouterOutputSettings | MediaConnectRouterOutputSettingsDict | None
+    )
+    """Media Connect Router Output Settings"""
+
+class OutputUsage(UnknownEnumMixin, StrEnum):
+    """Output Usage"""
+
+    MULTIVIEW_EQUAL_SIZE_VIEW = "MULTIVIEW_EQUAL_SIZE_VIEW"
+    MULTIVIEW_PRIMARY_VIEW = "MULTIVIEW_PRIMARY_VIEW"
+    MULTIVIEW_SECONDARY_VIEW = "MULTIVIEW_SECONDARY_VIEW"
+
+@dataclass(kw_only=True)
+class PassThroughSettings(_SerdeShape):
+    """Pass Through Settings"""
+
+class PassThroughSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PassThroughSettings`."""
+
+@dataclass(kw_only=True)
+class PauseStateScheduleActionSettings(_SerdeShape):
+    """Settings for the action to set pause state of a channel."""
+
+    pipelines: list[PipelinePauseStateSettings] | None = ...
+    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
+
+class PauseStateScheduleActionSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PauseStateScheduleActionSettings`."""
+
+    pipelines: (
+        Sequence[PipelinePauseStateSettings | PipelinePauseStateSettingsDict] | None
+    )
+    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
+
+@dataclass(kw_only=True)
+class PerceptualFilterSettings(_SerdeShape):
+    """Perceptual Filter Settings"""
+
+    strength: str | None = ...
+    """
+    Selects the perceptual noise filter strength. Strength 1 (perceptual
+    lite) is the recommended default and adds approximately 30% of an AVC
+    encode of compute on the highest rendition. Strength 2 adds
+    approximately 60% of an AVC encode of compute and can introduce slight
+    softening on noisy content.
+    """
+
+class PerceptualFilterSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PerceptualFilterSettings`."""
+
+    strength: str | None
+    """
+    Selects the perceptual noise filter strength. Strength 1 (perceptual
+    lite) is the recommended default and adds approximately 30% of an AVC
+    encode of compute on the highest rendition. Strength 2 adds
+    approximately 60% of an AVC encode of compute and can introduce slight
+    softening on noisy content.
+    """
+
+class PerceptualFilterStrength(UnknownEnumMixin, StrEnum):
+    """Perceptual Filter Strength"""
+
+    STRENGTH_1 = "STRENGTH_1"
+    STRENGTH_2 = "STRENGTH_2"
+
+@dataclass(kw_only=True)
+class PipelineDetail(_SerdeShape):
+    """Runtime details of a pipeline when a channel is running."""
+
+    active_input_attachment_name: str | None = ...
+    """
+    The name of the active input attachment currently being ingested by this
+    pipeline.
+    """
+    active_input_switch_action_name: str | None = ...
+    """
+    The name of the input switch schedule action that occurred most recently
+    and that resulted in the switch to the current input attachment for this
+    pipeline.
+    """
+    active_motion_graphics_action_name: str | None = ...
+    """
+    The name of the motion graphics activate action that occurred most
+    recently and that resulted in the current graphics URI for this
+    pipeline.
+    """
+    active_motion_graphics_uri: str | None = ...
+    """The current URI being used for HTML5 motion graphics for this pipeline."""
+    pipeline_id: str | None = ...
+    """Pipeline ID"""
+    channel_engine_version: ChannelEngineVersionResponse | None = ...
+    """Current engine version of the encoder for this pipeline."""
+    media_connect_router_output_connection_map: (
+        dict[str, MediaConnectRouterOutputConnection] | None
+    ) = ...
+    """
+    A map of output names to the MediaConnect Router connection for this
+    pipeline. Only present for channels with MediaConnect Router outputs.
+    """
+
+class PipelineId(UnknownEnumMixin, StrEnum):
+    """Pipeline ID"""
+
+    PIPELINE_0 = "PIPELINE_0"
+    PIPELINE_1 = "PIPELINE_1"
 
 class PipelineLockingMethod(UnknownEnumMixin, StrEnum):
     """Pipeline Locking Method"""

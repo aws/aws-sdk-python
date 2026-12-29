@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "a615a076f43448e77046f0661297c382ed8641b3c8ccb6ec95f6abb9cc3a3c4f",
+    "pyproject.toml": "5fb828027aea564916c428306d930ff39a6ee6afa96f539c7133d48964894e53",
+    "src/aws_sdk_route53_recovery_readiness/__init__.py": "6683e6e6711cdb2f8a505908b0c88f006b40341692331a8363657ed9116eff93",
+    "src/aws_sdk_route53_recovery_readiness/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_route53_recovery_readiness/_private/endpoints.py": "d37efa48e0ae08d2a55313e305a09eac97a13aa1495678afb8e383b178d06898",
+    "src/aws_sdk_route53_recovery_readiness/_private/schemas.py": "b56a0bab48744cc56c7c1c9d038fc29912c5297e606e164cd2630adb428f03a7",
+    "src/aws_sdk_route53_recovery_readiness/_private/schemas_0.py": "fab307ceafb87796dc60731494e44432aceed3027572dd040bf9dff3dcdc9553",
+    "src/aws_sdk_route53_recovery_readiness/_private/schemas_1.py": "6a88f564c8a3885ff70cc20a83fa906c3e3ce2eacbee25d74871c0e7c556c505",
+    "src/aws_sdk_route53_recovery_readiness/aio/__init__.py": "d43330f0e98f8af4dede235e796c35a528b98ef40fa44e861c767ce05ab27c97",
+    "src/aws_sdk_route53_recovery_readiness/aio/client.py": "ad73fe693fdc0ced406b1da483a67101f02cd2f0975824240a6e740da435a69e",
+    "src/aws_sdk_route53_recovery_readiness/aio/config.py": "e232618a24dca39c08f787d1f2b913e01e1b13d80cdba0f8b7b58862e6e67e68",
+    "src/aws_sdk_route53_recovery_readiness/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_route53_recovery_readiness/client.py": "0c2b279874293f4b3218c7f4131f233d48b961f50cd7f0c18da4c5e75ac3daae",
+    "src/aws_sdk_route53_recovery_readiness/config.py": "7b51b96cf3d6f0b43a6022ec0328ddd1ed6ab2bb7a020467d2c7adf9076a74b5",
+    "src/aws_sdk_route53_recovery_readiness/models.py": "c52f04bb6982d20c389d56aa98bb4b118ad9b9c28ab7f682817051b31cee40c9",
+    "src/aws_sdk_route53_recovery_readiness/models.pyi": "6271c8de9c19996f9843aca05cf0fe2ff875f8b5bd69d8b9341179bc854d1872",
+    "src/aws_sdk_route53_recovery_readiness/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "d19f77decf651c8aa01abf029bb45cba1937a6b9d0d5951e30e01dc4d6860814",
+    "tests/test_endpoints.py": "6ebcb649d7d0c9df91396bb3f2e39e87196b67aed3989e540f8083bd97b113eb",
+    "tests/test_model_conformance.py": "14eee5316187bb6acaac580ba9eb435ff01cfbe8d37e6d7b2c2200354ffb00cc",
+    "tests/test_restjson_protocol.py": "90a00a54999ab4321bbee27dd7a3edfb6af3433c9f05888647a1b003ef95217e"
+  },
+  "version": 1
+}

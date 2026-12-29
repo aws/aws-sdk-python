@@ -8,12 +8,12 @@ from . import schemas
 
 
 n0 = "com.amazonaws.medialive"
-_sN = "smithy.api#jsonName"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
+_sN = "smithy.api#jsonName"
 _N = "Name"
 _n = "name"
+_sO = "smithy.api#clientOptional"
+_sm = "smithy.api#required"
 _Ar = "Arn"
 _ar = "arn"
 _Id = "Id"
@@ -136,12 +136,8 @@ _GIr = "GroupIdentifier"
 _gIr = "groupIdentifier"
 _ISGn = "InputSecurityGroups"
 _iSG = "inputSecurityGroups"
-_CWATGI = "CloudWatchAlarmTemplateGroupIdentifiers"
-_cWATGI = "cloudWatchAlarmTemplateGroupIdentifiers"
 _DEPA = "DiscoveryEntryPointArn"
 _dEPA = "discoveryEntryPointArn"
-_EBRTGI = "EventBridgeRuleTemplateGroupIdentifiers"
-_eBRTGI = "eventBridgeRuleTemplateGroupIdentifiers"
 _FMRM = "FailedMediaResourceMap"
 _MRMe = "MediaResourceMap"
 _MDo = "MonitorDeployment"
@@ -171,6 +167,13 @@ _Ale = "Alerts"
 _ale = "alerts"
 _SMI = "SignalMapIdentifier"
 _sMI = "signalMapIdentifier"
+_LCIi = "ListClustersInput"
+_cLCRom = "com.amazonaws.medialive#ListClustersRequest"
+_LCOi = "ListClustersOutput"
+_cLCRoma = "com.amazonaws.medialive#ListClustersResponse"
+_Cl = "Clusters"
+_clu = "clusters"
+_LCis = "ListClusters"
 _LEBRTGI = "ListEventBridgeRuleTemplateGroupsInput"
 _cLEBRTGR = "com.amazonaws.medialive#ListEventBridgeRuleTemplateGroupsRequest"
 _LEBRTGO = "ListEventBridgeRuleTemplateGroupsOutput"
@@ -212,7 +215,7 @@ _cLMAR = "com.amazonaws.medialive#ListMultiplexAlertsRequest"
 _LMAO = "ListMultiplexAlertsOutput"
 _cLMARo = "com.amazonaws.medialive#ListMultiplexAlertsResponse"
 _LMA = "ListMultiplexAlerts"
-_LMI = "ListMultiplexesInput"
+_LMIi = "ListMultiplexesInput"
 _cLMR = "com.amazonaws.medialive#ListMultiplexesRequest"
 _LMO = "ListMultiplexesOutput"
 _cLMRo = "com.amazonaws.medialive#ListMultiplexesResponse"
@@ -340,13 +343,48 @@ _cSMR = "com.amazonaws.medialive#StartMultiplexRequest"
 _SMO = "StartMultiplexOutput"
 _cSMRo = "com.amazonaws.medialive#StartMultiplexResponse"
 _SMt = "StartMultiplex"
-_SUSMI = "StartUpdateSignalMapInput"
-_cSUSMR = "com.amazonaws.medialive#StartUpdateSignalMapRequest"
-_FRo = "ForceRediscovery"
-_fRo = "forceRediscovery"
-_SUSMO = "StartUpdateSignalMapOutput"
-_cSUSMRo = "com.amazonaws.medialive#StartUpdateSignalMapResponse"
-_SUSM = "StartUpdateSignalMap"
+
+LIST_CLUSTERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LCIi,
+    {_sSIm: _cLCRom, _smi: None},
+    (_MRa, _NT),
+    ((lambda: schemas.MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
+)
+
+LIST_CLUSTERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LCOi,
+    {_sSIm: _cLCRoma, _smit: None},
+    (_Cl, _NT),
+    (
+        (lambda: schemas.LIST_OF_DESCRIBE_CLUSTER_SUMMARY, {_sN: _clu}),
+        (lambda: schemas.STRING, {_sN: _nT}),
+    ),
+)
+
+LIST_CLUSTERS: StaticOperationSchema = (
+    23,
+    n0,
+    _LCis,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/prod/clusters", "code": 200}
+        )
+    },
+    LIST_CLUSTERS_INPUT,
+    LIST_CLUSTERS_OUTPUT,
+    (
+        lambda: schemas.BAD_GATEWAY_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS_INPUT: StaticSchema = (
     18,
@@ -667,7 +705,7 @@ LIST_MULTIPLEX_ALERTS: StaticOperationSchema = (
 LIST_MULTIPLEXES_INPUT: StaticSchema = (
     18,
     n0,
-    _LMI,
+    _LMIi,
     {_sSIm: _cLMR, _smi: None},
     (_MRa, _NT),
     ((lambda: schemas.MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
@@ -1758,91 +1796,6 @@ START_MULTIPLEX: StaticOperationSchema = (
         lambda: schemas.CONFLICT_EXCEPTION,
         lambda: schemas.FORBIDDEN_EXCEPTION,
         lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-START_UPDATE_SIGNAL_MAP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SUSMI,
-    {_sSIm: _cSUSMR, _smi: None},
-    (_CWATGI, _Des, _DEPA, _EBRTGI, _FRo, _Ide, _N),
-    (
-        (lambda: schemas.LIST_OF_STRING_PATTERN_S, {_sN: _cWATGI}),
-        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _dEPA}),
-        (lambda: schemas.LIST_OF_STRING_PATTERN_S, {_sN: _eBRTGI}),
-        (lambda: schemas.BOOLEAN, {_sN: _fRo}),
-        (lambda: schemas.STRING, 9),
-        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
-    ),
-)
-
-START_UPDATE_SIGNAL_MAP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SUSMO,
-    {_sSIm: _cSUSMRo, _smit: None},
-    (
-        _Ar,
-        _CWATGIl,
-        _CAr,
-        _Des,
-        _DEPA,
-        _EMr,
-        _EBRTGIv,
-        _FMRM,
-        _Id,
-        _LDA,
-        _LSMD,
-        _MRMe,
-        _MA,
-        _MCPD,
-        _MDo,
-        _N,
-        _Stat,
-        _Ta,
-    ),
-    (
-        (lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP, {_sN: _ar}),
-        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _cWATGIl}),
-        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _dEPA}),
-        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _eMr}),
-        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _eBRTGIv}),
-        (lambda: schemas.FAILED_MEDIA_RESOURCE_MAP, {_sN: _fMRM}),
-        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lDA}),
-        (lambda: schemas.SUCCESSFUL_MONITOR_DEPLOYMENT, {_sN: _lSMD}),
-        (lambda: schemas.MEDIA_RESOURCE_MAP, {_sN: _mRM}),
-        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.BOOLEAN, {_sN: _mCPD}),
-        (lambda: schemas.MONITOR_DEPLOYMENT, {_sN: _mDo}),
-        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
-        (lambda: schemas.SIGNAL_MAP_STATUS, {_sN: _stat}),
-        (lambda: schemas.TAG_MAP, {_sN: _ta}),
-    ),
-)
-
-START_UPDATE_SIGNAL_MAP: StaticOperationSchema = (
-    23,
-    n0,
-    _SUSM,
-    {
-        _smithy: MappingProxyType(
-            {"method": "PATCH", "uri": "/prod/signal-maps/{Identifier}", "code": 202}
-        )
-    },
-    START_UPDATE_SIGNAL_MAP_INPUT,
-    START_UPDATE_SIGNAL_MAP_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
         lambda: schemas.NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,

@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "612e32d75b8413bc68c7ce73045a0aac5ba5e3dfe7c169bbd8fd46f175a71a01",
+    "pyproject.toml": "ccd3fe40b50aee679bc2831504c49cd5eaae9f77d1bfaa742fe3fca6eef478f3",
+    "src/aws_sdk_kinesis_video/__init__.py": "3ec237e4224ff48e495a9217f1254b4a727b79ab271635c7474ed939a72c4b33",
+    "src/aws_sdk_kinesis_video/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_kinesis_video/_private/endpoints.py": "a4ba6bc9ae35539995d59711926c835460de65963c9d09571b12cd2282fcce76",
+    "src/aws_sdk_kinesis_video/_private/schemas.py": "9d62b1b9dd3be8f2138e4921cb7e2c6c8a364d2c7f93c2c1ebed54c35347035a",
+    "src/aws_sdk_kinesis_video/_private/schemas_0.py": "439739484504add22a82fa22702d9e0e859c15e8350c17277bf3f20ecf422f76",
+    "src/aws_sdk_kinesis_video/_private/schemas_1.py": "9a77b199bf96cfd4af74b7099b1846a61466c46f1200e65a30c03f3d9241e88d",
+    "src/aws_sdk_kinesis_video/_private/schemas_2.py": "b18f47196deb0130321afad485c550d1de60122fa9f4b5e23875201d7c5c4ac6",
+    "src/aws_sdk_kinesis_video/aio/__init__.py": "81c981b722078d7b53da96c36f517b146d10717e1888d94857888f21fbd7a063",
+    "src/aws_sdk_kinesis_video/aio/client.py": "90d0c74fcd8707588e3c4ccd1e2a806dbc633153bbc435db35439973394cfc66",
+    "src/aws_sdk_kinesis_video/aio/config.py": "bd47461852b04c09985866f43748329d3e03b483eae74fce9660ad64d325cd8c",
+    "src/aws_sdk_kinesis_video/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_kinesis_video/client.py": "371b6726b5fbdec9c8d5899d347c796bd8221367bbb75aef3de4015e4c717bd4",
+    "src/aws_sdk_kinesis_video/config.py": "779f6ef339e472847158defaa2afe6272be01542276568647dcdfdaa9484569f",
+    "src/aws_sdk_kinesis_video/models.py": "160442231f953f16aea5b4caf9d0c2a1399c1caeb65d58ee3b452bcd93bf48e6",
+    "src/aws_sdk_kinesis_video/models.pyi": "ebda13ff0427002a8f98a5e3d97f39406b9674a084194ee35cd09b4432cbbcef",
+    "src/aws_sdk_kinesis_video/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "6182bdaf02f873e02695c7712aec0f171e579e9ac704b04314b8fb0c3bac6578",
+    "tests/test_endpoints.py": "a866a66e5411872d3100d72479e6dc77170ce0e9b423c96bb84e91de47e23370",
+    "tests/test_model_conformance.py": "15a57861f5859e85c659832d468bdbfdd49793f6800f62a8d4ecce4a46e8449d",
+    "tests/test_restjson_protocol.py": "54f460ef606a2b470d5f70edc0c925a58dfea864f6d26526a87750585263d064"
+  },
+  "version": 1
+}
