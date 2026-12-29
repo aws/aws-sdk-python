@@ -8,20 +8,16 @@ from . import schemas
 
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
-_sm = "smithy.api#required"
 _k = "key"
 _v = "value"
 _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
-_smit = "smithy.api#sensitive"
 _ex = "examples"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _dI = "datasetId"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
@@ -261,6 +257,12 @@ _pe = "period"
 _RCat = "RateConfigs"
 _DVi = "DimensionValue"
 _Di = "Dimensions"
+_LEi = "LimitEntry"
+_di = "dimensions"
+_req = "requests"
+_tok = "tokens"
+_conn = "connections"
+_TD = "TargetDescription"
 
 DELETE_DATASET_EXAMPLES_INPUT: StaticSchema = (
     18,
@@ -1352,3 +1354,14 @@ DIMENSIONS: StaticSchema = (
     (_k, _v),
     ((DIMENSION_KEY, 0), (DIMENSION_VALUE, 0)),
 )
+
+LIMIT_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _LEi,
+    0,
+    (_di, _req, _tok, _conn),
+    ((DIMENSIONS, 1), (RATE_CONFIGS, 0), (RATE_CONFIGS, 0), (RATE_CONFIGS, 0)),
+)
+
+TARGET_DESCRIPTION: StaticSchema = (3, n0, _TD, 4)

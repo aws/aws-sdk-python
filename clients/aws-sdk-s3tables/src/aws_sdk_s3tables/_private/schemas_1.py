@@ -12,13 +12,12 @@ _sV = "smithy.api#enumValue"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _tARN = "tableARN"
-_smi = "smithy.api#required"
 _sQ = "smithy.api#httpQuery"
+_smi = "smithy.api#required"
 _smit = "smithy.api#output"
 _smith = "smithy.api#http"
 _me = "member"
 _tBARN = "tableBucketARN"
-_sL = "smithy.api#httpLabel"
 _n = "namespace"
 _na = "name"
 _k = "key"
@@ -309,7 +308,7 @@ GET_CHANNEL_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.TABLE_ARN,
-            {_sP: MappingProxyType({"name": "TableResourceArn"}), _sQ: _tA, _smi: None},
+            {_sQ: _tA, _sP: MappingProxyType({"name": "TableResourceArn"}), _smi: None},
         ),
         (lambda: schemas.CHANNEL_ID, {_smithy: _def, _sQ: _cI}),
     ),
@@ -334,11 +333,11 @@ GET_CHANNEL: StaticOperationSchema = (
     n0,
     _GC,
     {
-        _sCP: MappingProxyType(
-            {"IsPutRowsEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"uri": "/tables/channel", "method": "GET", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"IsPutRowsEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_CHANNEL_INPUT,

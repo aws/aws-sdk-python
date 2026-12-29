@@ -52,10 +52,6 @@ _RV = "ReleaseVersion"
 _EIv = "EventId"
 _WAA = "WebAclArn"
 _STt = "StartTime"
-_ETn = "EndTime"
-_IAS = "IpAddressString"
-_CSo = "CountryString"
-_TFS = "TlsFingerprintString"
 _EACv = "EventActorChange"
 _CIl = "ClientIp"
 _TFl = "TlsFingerprint"
@@ -164,8 +160,6 @@ _RSB = "RankingSortBy"
 _REVENUE = "REVENUE"
 _PERCENTAGE = "PERCENTAGE"
 _SOo = "SortOrder"
-_ASC = "ASC"
-_DESC = "DESC"
 _RST = "RankingStatisticType"
 _TSBR = "TOP_SOURCES_BY_REVENUE"
 _TPBR = "TOP_PATHS_BY_REVENUE"
@@ -237,21 +231,19 @@ _cGSRR = "com.amazonaws.wafv2#GetSampledRequestsRequest"
 _RMN = "RuleMetricName"
 _MI = "MaxItems"
 _PSop = "PopulationSize"
+_FRa = "FailureReason"
+_TM_ = "TOKEN_MISSING"
+_TE = "TOKEN_EXPIRED"
+_TI = "TOKEN_INVALID"
+_TDM = "TOKEN_DOMAIN_MISMATCH"
 _GSRO = "GetSampledRequestsOutput"
 _cGSRRo = "com.amazonaws.wafv2#GetSampledRequestsResponse"
 _SRa = "SampledRequests"
 _GSR = "GetSampledRequests"
-_PLa = "PaginationLimit"
 _RGul = "RuleGroup"
 _GRGO = "GetRuleGroupOutput"
 _cGRGRo = "com.amazonaws.wafv2#GetRuleGroupResponse"
 _GRG = "GetRuleGroup"
-
-IP_ADDRESS_STRING: StaticSchema = (3, n0, _IAS, 0)
-
-COUNTRY_STRING: StaticSchema = (3, n0, _CSo, 0)
-
-TLS_FINGERPRINT_STRING: StaticSchema = (3, n0, _TFS, 0)
 
 EVENT_ACTOR_CHANGE: StaticSchema = (
     18,
@@ -261,11 +253,11 @@ EVENT_ACTOR_CHANGE: StaticSchema = (
     (_CTh, _CIl, _TFl, _As, _AOs, _Cou),
     (
         (lambda: schemas.TIMESTAMP, 0),
-        (IP_ADDRESS_STRING, 0),
-        (TLS_FINGERPRINT_STRING, 0),
+        (lambda: schemas.IP_ADDRESS_STRING, 0),
+        (lambda: schemas.TLS_FINGERPRINT_STRING, 0),
         (lambda: schemas.ASN_STRING, 0),
         (lambda: schemas.ASN_ORGANIZATION_STRING, 0),
-        (COUNTRY_STRING, 0),
+        (lambda: schemas.COUNTRY_STRING, 0),
     ),
 )
 
@@ -304,11 +296,11 @@ EVENT_ACTOR_DETAIL_SUMMARY: StaticSchema = (
     (_EAI, _CIl, _TFl, _As, _AOs, _Cou, _AFu, _CAr),
     (
         (lambda: schemas.ENTITY_ID, 1),
-        (IP_ADDRESS_STRING, 0),
-        (TLS_FINGERPRINT_STRING, 0),
+        (lambda: schemas.IP_ADDRESS_STRING, 0),
+        (lambda: schemas.TLS_FINGERPRINT_STRING, 0),
         (lambda: schemas.ASN_STRING, 0),
         (lambda: schemas.ASN_ORGANIZATION_STRING, 0),
-        (COUNTRY_STRING, 0),
+        (lambda: schemas.COUNTRY_STRING, 0),
         (lambda: schemas.AUTH_FINGERPRINT_STRING, 0),
         (lambda: schemas.TIMESTAMP, 0),
     ),
@@ -844,15 +836,6 @@ RANKING_SORT_BY: StaticSchema = (
     ((-1, {_sV: _REVENUE}), (-1, {_sV: _PERCENTAGE}), (-1, {_sV: _NAME})),
 )
 
-SORT_ORDER: StaticSchema = (
-    14,
-    n0,
-    _SOo,
-    0,
-    (_ASC, _DESC),
-    ((-1, {_sV: _ASC}), (-1, {_sV: _DESC})),
-)
-
 RANKING_STATISTIC_TYPE: StaticSchema = (
     14,
     n0,
@@ -860,15 +843,6 @@ RANKING_STATISTIC_TYPE: StaticSchema = (
     0,
     (_TSBR, _TPBR),
     ((-1, {_sV: _TSBR}), (-1, {_sV: _TPBR})),
-)
-
-TIME_WINDOW: StaticSchema = (
-    18,
-    n0,
-    _TWi,
-    0,
-    (_STt, _ETn),
-    ((lambda: schemas.TIMESTAMP, 1), (lambda: schemas.TIMESTAMP, 1)),
 )
 
 GET_REVENUE_STATISTICS_INPUT: StaticSchema = (
@@ -879,7 +853,7 @@ GET_REVENUE_STATISTICS_INPUT: StaticSchema = (
     (_STta, _TWi, _S, _Cu, _GBr, _Filt, _NMe, _Li, _SBo, _SOo),
     (
         (RANKING_STATISTIC_TYPE, 1),
-        (TIME_WINDOW, 1),
+        (lambda: schemas.TIME_WINDOW, 1),
         (lambda: schemas.SCOPE, 1),
         (CURRENCY, 1),
         (GROUP_BY_TYPE, 0),
@@ -887,7 +861,7 @@ GET_REVENUE_STATISTICS_INPUT: StaticSchema = (
         (NEXT_MARKER, 0),
         (PATH_STATISTICS_LIMIT, 0),
         (RANKING_SORT_BY, 0),
-        (SORT_ORDER, 0),
+        (lambda: schemas.SORT_ORDER, 0),
     ),
 )
 
@@ -989,7 +963,7 @@ GET_REVENUE_STATISTICS_SUMMARY_INPUT: StaticSchema = (
     {_sSI: _cGRSSR, _smi: None},
     (_TWi, _S, _Cu, _Filt),
     (
-        (TIME_WINDOW, 1),
+        (lambda: schemas.TIME_WINDOW, 1),
         (lambda: schemas.SCOPE, 1),
         (CURRENCY, 1),
         (MONETIZATION_FILTER_LIST, 0),
@@ -1069,7 +1043,7 @@ GET_REVENUE_STATISTICS_TIME_SERIES_INPUT: StaticSchema = (
     (_STta, _TWi, _S, _Int, _Cu, _GBr, _Filt, _Li, _NMe),
     (
         (TIME_SERIES_STATISTIC_TYPE, 1),
-        (TIME_WINDOW, 1),
+        (lambda: schemas.TIME_WINDOW, 1),
         (lambda: schemas.SCOPE, 1),
         (INTERVAL_TYPE, 1),
         (CURRENCY, 1),
@@ -1173,7 +1147,7 @@ GET_SAMPLED_REQUESTS_INPUT: StaticSchema = (
         (lambda: schemas.RESOURCE_ARN, 1),
         (lambda: schemas.METRIC_NAME, 1),
         (lambda: schemas.SCOPE, 1),
-        (TIME_WINDOW, 1),
+        (lambda: schemas.TIME_WINDOW, 1),
         (LIST_MAX_ITEMS, 1),
     ),
 )
@@ -1187,7 +1161,7 @@ GET_SAMPLED_REQUESTS_OUTPUT: StaticSchema = (
     (
         (lambda: schemas.SAMPLED_HTTP_REQUESTS, 0),
         (lambda: POPULATION_SIZE, {_sm: 0}),
-        (TIME_WINDOW, 0),
+        (lambda: schemas.TIME_WINDOW, 0),
     ),
 )
 
@@ -1207,4 +1181,11 @@ GET_SAMPLED_REQUESTS: StaticOperationSchema = (
 
 POPULATION_SIZE: StaticSchema = (8, n0, _PSop, {_sm: 0})
 
-PAGINATION_LIMIT: StaticSchema = (7, n0, _PLa, 0)
+FAILURE_REASON: StaticSchema = (
+    14,
+    n0,
+    _FRa,
+    0,
+    (_TM_, _TE, _TI, _TDM),
+    ((-1, {_sV: _TM_}), (-1, {_sV: _TE}), (-1, {_sV: _TI}), (-1, {_sV: _TDM})),
+)

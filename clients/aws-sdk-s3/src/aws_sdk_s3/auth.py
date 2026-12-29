@@ -15,7 +15,10 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "WriteGetObjectResponse":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.s3#WriteGetObjectResponse"
+        ):
             if (option := _generate_sigv4_option(auth_parameters)) is not None:
                 auth_options.append(option)
 

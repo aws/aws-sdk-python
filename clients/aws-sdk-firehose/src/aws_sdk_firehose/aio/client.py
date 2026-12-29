@@ -90,9 +90,8 @@ class AsyncFirehoseClient(AsyncAwsClient[AsyncFirehoseConfig]):
         Firehose stream, use DescribeDeliveryStream.
 
         If the status of a Firehose stream is `CREATING_FAILED`, this status
-        doesn't change, and you can't invoke `CreateDeliveryStream` again on
-        it. However, you can invoke the DeleteDeliveryStream operation to delete
-        it.
+        doesn't change, and you can't invoke `CreateDeliveryStream` again on it.
+        However, you can invoke the DeleteDeliveryStream operation to delete it.
 
         A Firehose stream can be configured to receive records directly from
         providers using PutRecord or PutRecordBatch, or it can be configured to
@@ -136,12 +135,10 @@ class AsyncFirehoseClient(AsyncAwsClient[AsyncFirehoseConfig]):
           `COPY` syntax to load data into an Amazon Redshift table. This is
           specified in the `RedshiftDestinationConfiguration.S3Configuration`
           parameter.
-
         - The compression formats `SNAPPY` or `ZIP` cannot be specified in
           `RedshiftDestinationConfiguration.S3Configuration` because the Amazon
           Redshift `COPY` operation that reads from the S3 bucket doesn't
           support these compression formats.
-
         - We strongly recommend that you use the user name and password you
           provide exclusively with Firehose, and that the permissions for the
           account are restricted for Amazon Redshift `INSERT` permissions.
@@ -456,9 +453,9 @@ class AsyncFirehoseClient(AsyncAwsClient[AsyncFirehoseConfig]):
         the data is no longer available.
 
         Warning:
-            Don't concatenate two or more base64 strings to form the data fields of
-            your records. Instead, concatenate the raw data, then perform base64
-            encoding.
+            Don't concatenate two or more base64 strings to form the data fields
+            of your records. Instead, concatenate the raw data, then perform
+            base64 encoding.
 
         Args:
             plugins:
@@ -580,9 +577,9 @@ class AsyncFirehoseClient(AsyncAwsClient[AsyncFirehoseConfig]):
         the data is no longer available.
 
         Warning:
-            Don't concatenate two or more base64 strings to form the data fields of
-            your records. Instead, concatenate the raw data, then perform base64
-            encoding.
+            Don't concatenate two or more base64 strings to form the data fields
+            of your records. Instead, concatenate the raw data, then perform
+            base64 encoding.
 
         Args:
             plugins:

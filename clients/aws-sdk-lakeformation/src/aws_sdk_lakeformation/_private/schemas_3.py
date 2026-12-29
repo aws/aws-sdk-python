@@ -51,9 +51,6 @@ _LUB = "LastUpdatedBy"
 _QI = "QueryId"
 _smithya = "smithy.api#endpoint"
 _CS = "CredentialsScope"
-_READ = "READ"
-_READWRITE = "READWRITE"
-_PSat = "PathString"
 _PSL = "PathStringList"
 _GTDLCI = "GetTemporaryDataLocationCredentialsInput"
 _cGTDLCR = "com.amazonaws.lakeformation#GetTemporaryDataLocationCredentialsRequest"
@@ -105,7 +102,6 @@ _GTGTC = "GetTemporaryGlueTableCredentials"
 _GWURRQIS = "GetWorkUnitResultsRequestQueryIdString"
 _GWURRWUIL = "GetWorkUnitResultsRequestWorkUnitIdLong"
 _SGWURRWUTS = "SyntheticGetWorkUnitResultsRequestWorkUnitTokenString"
-_smithyapi = "smithy.api#sensitive"
 _GWURI = "GetWorkUnitResultsInput"
 _cGWURR = "com.amazonaws.lakeformation#GetWorkUnitResultsRequest"
 _WUI = "WorkUnitId"
@@ -216,18 +212,14 @@ _cLRLSPRo = "com.amazonaws.lakeformation#ListRLSPoliciesResponse"
 _RLSPo = "RLSPolicies"
 _LRLSP = "ListRLSPolicies"
 
-CREDENTIALS_SCOPE: StaticSchema = (
-    14,
+PATH_STRING_LIST: StaticSchema = (
+    16,
     n0,
-    _CS,
+    _PSL,
     0,
-    (_READ, _READWRITE),
-    ((-1, {_sV: _READ}), (-1, {_sV: _READWRITE})),
+    (_m,),
+    ((lambda: schemas.PATH_STRING, 0),),
 )
-
-PATH_STRING: StaticSchema = (3, n0, _PSat, 0)
-
-PATH_STRING_LIST: StaticSchema = (16, n0, _PSL, 0, (_m,), ((PATH_STRING, 0),))
 
 GET_TEMPORARY_DATA_LOCATION_CREDENTIALS_INPUT: StaticSchema = (
     18,
@@ -239,7 +231,7 @@ GET_TEMPORARY_DATA_LOCATION_CREDENTIALS_INPUT: StaticSchema = (
         (lambda: schemas.CREDENTIAL_TIMEOUT_DURATION_SECOND_INTEGER, 0),
         (lambda: schemas.AUDIT_CONTEXT, 0),
         (PATH_STRING_LIST, 0),
-        (CREDENTIALS_SCOPE, 0),
+        (lambda: schemas.CREDENTIALS_SCOPE, 0),
     ),
 )
 
@@ -249,7 +241,11 @@ GET_TEMPORARY_DATA_LOCATION_CREDENTIALS_OUTPUT: StaticSchema = (
     _GTDLCO,
     {_sSI: _cGTDLCRo, _smith: None},
     (_Cr, _ADL, _CS),
-    ((lambda: TEMPORARY_CREDENTIALS, 0), (PATH_STRING_LIST, 0), (CREDENTIALS_SCOPE, 0)),
+    (
+        (lambda: TEMPORARY_CREDENTIALS, 0),
+        (PATH_STRING_LIST, 0),
+        (lambda: schemas.CREDENTIALS_SCOPE, 0),
+    ),
 )
 
 GET_TEMPORARY_DATA_LOCATION_CREDENTIALS: StaticOperationSchema = (
@@ -464,7 +460,7 @@ GET_TEMPORARY_GLUE_TABLE_CREDENTIALS_INPUT: StaticSchema = (
         (lambda: schemas.CREDENTIAL_TIMEOUT_DURATION_SECOND_INTEGER, 0),
         (lambda: schemas.AUDIT_CONTEXT, 0),
         (PERMISSION_TYPE_LIST, 0),
-        (PATH_STRING, 0),
+        (lambda: schemas.PATH_STRING, 0),
         (QUERY_SESSION_CONTEXT, 0),
     ),
 )

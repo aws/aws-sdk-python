@@ -67,10 +67,6 @@ _RCeq = "RequestCount"
 _Pat = "Path"
 _Pe = "Percentage"
 _FRa = "FailureReason"
-_TM_ = "TOKEN_MISSING"
-_TE = "TOKEN_EXPIRED"
-_TI = "TOKEN_INVALID"
-_TDM = "TOKEN_DOMAIN_MISMATCH"
 _STol = "SolveTimestamp"
 _CRa = "CaptchaResponse"
 _CRh = "ChallengeResponse"
@@ -234,15 +230,6 @@ _cGWACLRo = "com.amazonaws.wafv2#GetWebACLResponse"
 _GWACL = "GetWebACL"
 _GWACLFR = "GetWebACLForResource"
 
-FAILURE_REASON: StaticSchema = (
-    14,
-    n0,
-    _FRa,
-    0,
-    (_TM_, _TE, _TI, _TDM),
-    ((-1, {_sV: _TM_}), (-1, {_sV: _TE}), (-1, {_sV: _TI}), (-1, {_sV: _TDM})),
-)
-
 RESPONSE_CODE: StaticSchema = (7, n0, _RCe, 0)
 
 SOLVE_TIMESTAMP: StaticSchema = (8, n0, _STol, 0)
@@ -253,7 +240,7 @@ CAPTCHA_RESPONSE: StaticSchema = (
     _CRa,
     0,
     (_RCe, _STol, _FRa),
-    ((RESPONSE_CODE, 0), (SOLVE_TIMESTAMP, 0), (FAILURE_REASON, 0)),
+    ((RESPONSE_CODE, 0), (SOLVE_TIMESTAMP, 0), (lambda: schemas.FAILURE_REASON, 0)),
 )
 
 CHALLENGE_RESPONSE: StaticSchema = (
@@ -262,7 +249,7 @@ CHALLENGE_RESPONSE: StaticSchema = (
     _CRh,
     0,
     (_RCe, _STol, _FRa),
-    ((RESPONSE_CODE, 0), (SOLVE_TIMESTAMP, 0), (FAILURE_REASON, 0)),
+    ((RESPONSE_CODE, 0), (SOLVE_TIMESTAMP, 0), (lambda: schemas.FAILURE_REASON, 0)),
 )
 
 IP_STRING: StaticSchema = (3, n0, _IPSt, 0)
@@ -1182,7 +1169,7 @@ LIST_RESOURCES_FOR_WEB_ACL_OUTPUT: StaticSchema = (
     _LRFWACLO,
     {_sSI: _cLRFWACLRo, _smit: None},
     (_RAe,),
-    ((lambda: schemas.RESOURCE_ARNS, 0),),
+    ((lambda: RESOURCE_ARNS, 0),),
 )
 
 LIST_RESOURCES_FOR_WEB_ACL: StaticOperationSchema = (
@@ -1198,4 +1185,13 @@ LIST_RESOURCES_FOR_WEB_ACL: StaticOperationSchema = (
         lambda: schemas.WAF_INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.WAF_NONEXISTENT_ITEM_EXCEPTION,
     ),
+)
+
+RESOURCE_ARNS: StaticSchema = (
+    16,
+    n0,
+    _RAe,
+    0,
+    (_m,),
+    ((lambda: schemas.RESOURCE_ARN, 0),),
 )

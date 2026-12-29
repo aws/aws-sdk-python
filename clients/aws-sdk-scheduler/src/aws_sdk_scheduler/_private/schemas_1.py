@@ -15,7 +15,6 @@ _M = "Message"
 _sm = "smithy.api#required"
 _smi = "smithy.api#input"
 _RA = "ResourceArn"
-_sL = "smithy.api#httpLabel"
 _m = "member"
 _smit = "smithy.api#output"
 _Ta = "Tags"
@@ -30,8 +29,19 @@ _N = "Name"
 _SE = "ScheduleExpression"
 _SET = "ScheduleExpressionTimezone"
 _SD = "StartDate"
+_DLC = "DeadLetterConfig"
 _A = "Arn"
+_EP = "EcsParameters"
+_EBP = "EventBridgeParameters"
+_EBPEVP = "EventBridgePutEventsV2Parameters"
+_EBPREP = "EventBridgePutRawEventsParameters"
+_KP = "KinesisParameters"
+_RP = "RetryPolicy"
+_RAo = "RoleArn"
+_SMPPa = "SageMakerPipelineParameters"
+_SP = "SqsParameters"
 _Tar = "Target"
+_I = "Input"
 _CSI = "CreateScheduleInput"
 _GN = "GroupName"
 _St = "State"
@@ -92,9 +102,30 @@ _TKa = "TagKeys"
 _URO = "UntagResourceOutput"
 _UR = "UntagResource"
 _AWSCS = "AWSChronosService"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+TARGET: StaticSchema = (
+    18,
+    n0,
+    _Tar,
+    0,
+    (_A, _RAo, _DLC, _RP, _I, _EP, _EBP, _EBPEVP, _EBPREP, _KP, _SMPPa, _SP),
+    (
+        (lambda: schemas.TARGET_ARN, 1),
+        (lambda: schemas.ROLE_ARN, 1),
+        (lambda: schemas.DEAD_LETTER_CONFIG, 0),
+        (lambda: schemas.RETRY_POLICY, 0),
+        (lambda: schemas.TARGET_INPUT, 0),
+        (lambda: schemas.ECS_PARAMETERS, 0),
+        (lambda: schemas.EVENT_BRIDGE_PARAMETERS, 0),
+        (lambda: schemas.EVENT_BRIDGE_PUT_EVENTS_V2_PARAMETERS, 0),
+        (lambda: schemas.EVENT_BRIDGE_PUT_RAW_EVENTS_PARAMETERS, 0),
+        (lambda: schemas.KINESIS_PARAMETERS, 0),
+        (lambda: schemas.SAGE_MAKER_PIPELINE_PARAMETERS, 0),
+        (lambda: schemas.SQS_PARAMETERS, 0),
+    ),
+)
 
 CREATE_SCHEDULE_INPUT: StaticSchema = (
     18,
@@ -112,7 +143,7 @@ CREATE_SCHEDULE_INPUT: StaticSchema = (
         (lambda: schemas.SCHEDULE_EXPRESSION_TIMEZONE, 0),
         (lambda: schemas.SCHEDULE_STATE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.TARGET, 1),
+        (TARGET, 1),
         (lambda: schemas.FLEXIBLE_TIME_WINDOW, 1),
         (lambda: schemas.CLIENT_TOKEN, 2),
         (lambda: schemas.ACTION_AFTER_COMPLETION, 0),
@@ -224,7 +255,7 @@ GET_SCHEDULE_OUTPUT: StaticSchema = (
         (lambda: CREATION_DATE, 0),
         (lambda: LAST_MODIFICATION_DATE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.TARGET, 0),
+        (TARGET, 0),
         (lambda: schemas.FLEXIBLE_TIME_WINDOW, 0),
         (lambda: schemas.ACTION_AFTER_COMPLETION, 0),
     ),
@@ -343,7 +374,7 @@ UPDATE_SCHEDULE_INPUT: StaticSchema = (
         (lambda: schemas.SCHEDULE_EXPRESSION_TIMEZONE, 0),
         (lambda: schemas.SCHEDULE_STATE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.TARGET, 1),
+        (TARGET, 1),
         (lambda: schemas.FLEXIBLE_TIME_WINDOW, 1),
         (lambda: schemas.CLIENT_TOKEN, 2),
         (lambda: schemas.ACTION_AFTER_COMPLETION, 0),
@@ -638,8 +669,7 @@ AWS_CHRONOS_SERVICE: StaticSchema = (
     n0,
     _AWSCS,
     {
-        _a: MappingProxyType({"name": "scheduler"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Scheduler",
                 "arnNamespace": "scheduler",

@@ -109,8 +109,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CREATE_REPOSITORY_OUTPUT",
         "CREATE_REPOSITORY",
         "REPOSITORY",
-        "INVALID_TAG_PARAMETER_EXCEPTION",
-        "TOO_MANY_TAGS_EXCEPTION",
         "DATE",
         "EVALUATION_TIMESTAMP",
         "LIFECYCLE_POLICY_TEXT",
@@ -125,7 +123,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "PART_SIZE",
     ),
     (
+        "INVALID_TAG_PARAMETER_EXCEPTION",
         "REPOSITORY_ALREADY_EXISTS_EXCEPTION",
+        "TOO_MANY_TAGS_EXCEPTION",
         "RCT_APPLIED_FOR",
         "RCT_APPLIED_FOR_LIST",
         "REPOSITORY_TEMPLATE_DESCRIPTION",

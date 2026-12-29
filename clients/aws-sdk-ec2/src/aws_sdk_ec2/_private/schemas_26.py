@@ -11,6 +11,7 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_vp = "vpc"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -21,7 +22,6 @@ _p = "pending"
 _ac = "accepted"
 _smit = "smithy.api#output"
 _CRI = "CapacityReservationId"
-_IC = "InstanceCount"
 _CVEI = "ClientVpnEndpointId"
 _re = "rejected"
 _cVEI = "clientVpnEndpointId"
@@ -74,9 +74,6 @@ _CRFI = "CapacityReservationFleetId"
 _CRFIa = "CapacityReservationFleetIds"
 _cRFI = "capacityReservationFleetId"
 _can = "cancelled"
-_iC = "instanceCount"
-_CC = "CurrencyCode"
-_cC = "currencyCode"
 _CD = "CreateDate"
 _cD = "createDate"
 _CTr = "CreateTime"
@@ -121,32 +118,17 @@ _Ins = "Instances"
 _GS = "GroupSet"
 _gS = "groupSet"
 _revo = "revoked"
+_NTe = "NetworkType"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _id_ = "insufficient-data"
 _ok = "ok"
 _imp = "impaired"
-_ZT = "ZoneType"
-_zT = "zoneType"
-_UF = "UpfrontFee"
-_uF = "upfrontFee"
 _UTl = "UltraserverType"
-_UC = "UltraserverCount"
-_CBDH = "CapacityBlockDurationHours"
-_cBDH = "capacityBlockDurationHours"
-_CBDM = "CapacityBlockDurationMinutes"
-_cBDM = "capacityBlockDurationMinutes"
-_CBOSS = "CapacityBlockOfferingSegmentSet"
-_CBO = "CapacityBlockOffering"
-_CBOI = "CapacityBlockOfferingId"
-_cBOI = "capacityBlockOfferingId"
 _uTl = "ultraserverType"
-_uC = "ultraserverCount"
-_CBOSa = "CapacityBlockOfferingSegments"
-_cBOSS = "capacityBlockOfferingSegmentSet"
 _CBOSap = "CapacityBlockOfferingSet"
 _CBIa = "CapacityBlockIds"
 _DCBMR = "DescribeCapacityBlocksMaxResults"
@@ -308,7 +290,7 @@ _DCGes = "DescribeCarrierGateways"
 _DCLIMR = "DescribeClassicLinkInstancesMaxResults"
 _DCLII = "DescribeClassicLinkInstancesInput"
 _cDCLIR = "com.amazonaws.ec2#DescribeClassicLinkInstancesRequest"
-_mR = "maxResults"
+_mRa = "maxResults"
 _CLI = "ClassicLinkInstance"
 _CLIL = "ClassicLinkInstanceList"
 _DCLIO = "DescribeClassicLinkInstancesOutput"
@@ -371,56 +353,22 @@ _cDCVCRo = "com.amazonaws.ec2#DescribeClientVpnConnectionsResult"
 _Conn = "Connections"
 _conn = "connections"
 _DCVC = "DescribeClientVpnConnections"
-
-CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
-    16,
-    n0,
-    _CBOSS,
-    0,
-    (_me,),
-    ((lambda: schemas.CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
-)
-
-CAPACITY_BLOCK_OFFERING: StaticSchema = (
-    18,
-    n0,
-    _CBO,
-    0,
-    (
-        _CBOI,
-        _IT,
-        _AZ,
-        _IC,
-        _SDt,
-        _ED,
-        _CBDH,
-        _UF,
-        _CC,
-        _Ten,
-        _UTl,
-        _UC,
-        _CBDM,
-        _ZT,
-        _CBOSa,
-    ),
-    (
-        (lambda: schemas.OFFERING_ID, {_aQN: _CBOI, _sN: _cBOI}),
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
-        (lambda: schemas.STRING, {_aQN: _UTl, _sN: _uTl}),
-        (lambda: schemas.BOXED_INTEGER, {_aQN: _UC, _sN: _uC}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-        (CAPACITY_BLOCK_OFFERING_SEGMENT_SET, {_aQN: _CBOSS, _sN: _cBOSS}),
-    ),
-)
+_CVEIL = "ClientVpnEndpointIdList"
+_DCVEMR = "DescribeClientVpnEndpointMaxResults"
+_DCVEIe = "DescribeClientVpnEndpointsInput"
+_cDCVERom = "com.amazonaws.ec2#DescribeClientVpnEndpointsRequest"
+_CVEIl = "ClientVpnEndpointIds"
+_ANT = "AssociatedNetworkType"
+_ATN = "AssociatedTargetNetwork"
+_NIet = "NetworkId"
+_nIe = "networkId"
+_nTe = "networkType"
+_CVEl = "ClientVpnEndpoint"
+_DCVEOe = "DescribeClientVpnEndpointsOutput"
+_cDCVERoma = "com.amazonaws.ec2#DescribeClientVpnEndpointsResult"
+_CVEli = "ClientVpnEndpoints"
+_cVE = "clientVpnEndpoint"
+_DCVEe = "DescribeClientVpnEndpoints"
 
 CAPACITY_BLOCK_OFFERING_SET: StaticSchema = (
     16,
@@ -428,7 +376,7 @@ CAPACITY_BLOCK_OFFERING_SET: StaticSchema = (
     _CBOSap,
     0,
     (_me,),
-    ((CAPACITY_BLOCK_OFFERING, {_sN: _i}),),
+    ((lambda: schemas.CAPACITY_BLOCK_OFFERING, {_sN: _i}),),
 )
 
 CAPACITY_BLOCK_IDS: StaticSchema = (
@@ -447,7 +395,7 @@ DESCRIBE_CAPACITY_BLOCKS_INPUT: StaticSchema = (
     n0,
     _DCBI,
     {_sSI: _cDCBR, _sm: None},
-    (_CBIa, _NTex, _MR, _Fil, _DR),
+    (_CBIa, _NTex, _MRa, _Fil, _DR),
     (
         (CAPACITY_BLOCK_IDS, {_sN: _CBI}),
         (lambda: schemas.STRING, 0),
@@ -533,7 +481,7 @@ DESCRIBE_CAPACITY_BLOCK_STATUS_INPUT: StaticSchema = (
     n0,
     _DCBSI,
     {_sSI: _cDCBSR, _sm: None},
-    (_CBIa, _NTex, _MR, _Fil, _DR),
+    (_CBIa, _NTex, _MRa, _Fil, _DR),
     (
         (CAPACITY_BLOCK_IDS, {_sN: _CBI}),
         (lambda: schemas.STRING, 0),
@@ -643,7 +591,7 @@ DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_INPUT: StaticSchema = (
     n0,
     _DCMDEIe,
     {_sSI: _cDCMDERom, _sm: None},
-    (_CMDEIa, _MR, _NTex, _DR, _Fil),
+    (_CMDEIa, _MRa, _NTex, _DR, _Fil),
     (
         (CAPACITY_MANAGER_DATA_EXPORT_ID_SET, {_sN: _CMDEI}),
         (DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_REQUEST_MAX_RESULTS, 0),
@@ -738,7 +686,7 @@ DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_INPUT: StaticSchema = (
     n0,
     _DCRBRI,
     {_sSI: _cDCRBRR, _sm: None},
-    (_CRIa, _Ro, _NTex, _MR, _Fil, _DR),
+    (_CRIa, _Ro, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
         (CALLER_ROLE, {_sO: None, _smi: None}),
@@ -851,7 +799,7 @@ DESCRIBE_CAPACITY_RESERVATION_CANCELLATION_QUOTES_INPUT: StaticSchema = (
     n0,
     _DCRCQI,
     {_sSI: _cDCRCQR, _sm: None},
-    (_CRCQIa, _MR, _NTex, _DR, _Fil),
+    (_CRCQIa, _MRa, _NTex, _DR, _Fil),
     (
         (CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID_SET, {_sN: _CRCQI}),
         (DESCRIBE_CAPACITY_RESERVATION_CANCELLATION_QUOTES_REQUEST_MAX_RESULTS, 0),
@@ -916,7 +864,7 @@ DESCRIBE_CAPACITY_RESERVATION_DATE_CHANGE_QUOTES_INPUT: StaticSchema = (
     n0,
     _DCRDCQI,
     {_sSI: _cDCRDCQR, _sm: None},
-    (_CRMQIa, _MR, _NTex, _DR, _Fil),
+    (_CRMQIa, _MRa, _NTex, _DR, _Fil),
     (
         (CAPACITY_RESERVATION_MODIFICATION_QUOTE_ID_SET, {_sN: _CRMQI}),
         (DESCRIBE_CAPACITY_RESERVATION_DATE_CHANGE_QUOTES_REQUEST_MAX_RESULTS, 0),
@@ -967,7 +915,7 @@ DESCRIBE_CAPACITY_RESERVATION_FLEETS_INPUT: StaticSchema = (
     n0,
     _DCRFI,
     {_sSI: _cDCRFR, _sm: None},
-    (_CRFIa, _NTex, _MR, _Fil, _DR),
+    (_CRFIa, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.CAPACITY_RESERVATION_FLEET_ID_SET, {_sN: _CRFI}),
         (lambda: schemas.STRING, 0),
@@ -1056,7 +1004,7 @@ DESCRIBE_CAPACITY_RESERVATIONS_INPUT: StaticSchema = (
     n0,
     _DCRI,
     {_sSI: _cDCRR, _sm: None},
-    (_CRIa, _NTex, _MR, _Fil, _DR),
+    (_CRIa, _NTex, _MRa, _Fil, _DR),
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
         (lambda: schemas.STRING, 0),
@@ -1104,7 +1052,7 @@ DESCRIBE_CAPACITY_RESERVATION_TOPOLOGY_INPUT: StaticSchema = (
     n0,
     _DCRTI,
     {_sSI: _cDCRTR, _sm: None},
-    (_DR, _NTex, _MR, _CRIa, _Fil),
+    (_DR, _NTex, _MRa, _CRIa, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -1188,7 +1136,7 @@ DESCRIBE_CARRIER_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DCGIes,
     {_sSI: _cDCGRoma, _sm: None},
-    (_CGIa, _Fil, _MR, _NTex, _DR),
+    (_CGIa, _Fil, _MRa, _NTex, _DR),
     (
         (CARRIER_GATEWAY_ID_SET, {_sN: _CGI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1236,13 +1184,13 @@ DESCRIBE_CLASSIC_LINK_INSTANCES_INPUT: StaticSchema = (
     n0,
     _DCLII,
     {_sSI: _cDCLIR, _sm: None},
-    (_DR, _IIn, _Fil, _NTex, _MR),
+    (_DR, _IIn, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (DESCRIBE_CLASSIC_LINK_INSTANCES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (DESCRIBE_CLASSIC_LINK_INSTANCES_MAX_RESULTS, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 
@@ -1298,7 +1246,7 @@ DESCRIBE_CLIENT_VPN_AUTHORIZATION_RULES_INPUT: StaticSchema = (
     n0,
     _DCVARI,
     {_sSI: _cDCVARR, _sm: None},
-    (_CVEI, _DR, _NTex, _Fil, _MR),
+    (_CVEI, _DR, _NTex, _Fil, _MRa),
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1362,7 +1310,7 @@ DESCRIBE_CLIENT_VPN_CONNECTIONS_INPUT: StaticSchema = (
     n0,
     _DCVCI,
     {_sSI: _cDCVCR, _sm: None},
-    (_CVEI, _Fil, _NTex, _MR, _DR),
+    (_CVEI, _Fil, _NTex, _MRa, _DR),
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1465,4 +1413,66 @@ CLIENT_VPN_CONNECTION_SET: StaticSchema = (
     0,
     (_me,),
     ((CLIENT_VPN_CONNECTION, {_sN: _i}),),
+)
+
+CLIENT_VPN_ENDPOINT_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _CVEIL,
+    0,
+    (_me,),
+    ((lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sN: _i}),),
+)
+
+DESCRIBE_CLIENT_VPN_ENDPOINT_MAX_RESULTS: StaticSchema = (7, n0, _DCVEMR, 0)
+
+DESCRIBE_CLIENT_VPN_ENDPOINTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCVEIe,
+    {_sSI: _cDCVERom, _sm: None},
+    (_CVEIl, _MRa, _NTex, _Fil, _DR),
+    (
+        (CLIENT_VPN_ENDPOINT_ID_LIST, {_sN: _CVEI}),
+        (DESCRIBE_CLIENT_VPN_ENDPOINT_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_CLIENT_VPN_ENDPOINTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCVEOe,
+    {_sSI: _cDCVERoma, _smit: None},
+    (_CVEli, _NTex),
+    (
+        (lambda: schemas.ENDPOINT_SET, {_aQN: _CVEl, _sN: _cVE}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_CLIENT_VPN_ENDPOINTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DCVEe,
+    0,
+    DESCRIBE_CLIENT_VPN_ENDPOINTS_INPUT,
+    DESCRIBE_CLIENT_VPN_ENDPOINTS_OUTPUT,
+    (),
+)
+
+ASSOCIATED_NETWORK_TYPE: StaticSchema = (14, n0, _ANT, 0, (_vp,), ((-1, {_sV: _vp}),))
+
+ASSOCIATED_TARGET_NETWORK: StaticSchema = (
+    18,
+    n0,
+    _ATN,
+    0,
+    (_NIet, _NTe),
+    (
+        (lambda: schemas.STRING, {_aQN: _NIet, _sN: _nIe}),
+        (ASSOCIATED_NETWORK_TYPE, {_aQN: _NTe, _sN: _nTe}),
+    ),
 )

@@ -339,11 +339,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Access Grants instance. The location can be one of the following:
 
         - The default S3 location `s3://`
-
-        - A bucket - `S3://``<bucket-name>`{=html}
-
-        - A bucket and prefix -
-          `S3://``<bucket-name>`{=html}`/``<prefix>`{=html}
+        - A bucket - `S3://<bucket-name>`
+        - A bucket and prefix - `S3://<bucket-name>/<prefix>`
 
         When you register a location, you must include the IAM role that has
         permission to manage the S3 location that you are registering. Give S3
@@ -416,9 +413,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             S3 on Outposts only supports VPC-style access points.
 
-            For more information, see [Accessing Amazon S3 on Outposts using virtual
-            private cloud (VPC) only access
-            points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html)
+            For more information, see [Accessing Amazon S3 on Outposts using
+            virtual private cloud (VPC) only access
+        points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html)
             in the *Amazon S3 User Guide*.
 
         All Amazon S3 on Outposts REST API requests for this action require an
@@ -433,13 +430,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `CreateAccessPoint`:
 
-        - [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
-
-        - [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
-
-        - [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
-
-        - [ListAccessPointsForDirectoryBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForDirectoryBuckets.html)
+        -
+        [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
+        -
+        [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
+        -
+        [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
+        -
+        [ListAccessPointsForDirectoryBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForDirectoryBuckets.html)
 
         Args:
             plugins:
@@ -491,11 +489,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `CreateAccessPointForObjectLambda`:
 
-        - [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
-
-        - [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
-
-        - [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
+        -
+        [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
+        -
+        [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
+        -
+        [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
 
         Args:
             plugins:
@@ -541,7 +540,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This action creates an Amazon S3 on Outposts bucket. To create an S3
             bucket, see [Create
-            Bucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        Bucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
             in the *Amazon S3 API Reference*.
 
         Creates a new Outposts bucket. By creating the bucket, you become the
@@ -557,7 +556,6 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         S3 on Outposts buckets support:
 
         - Tags
-
         - LifecycleConfigurations for deleting expired objects
 
         For a complete list of restrictions and Amazon S3 feature limitations on
@@ -573,15 +571,16 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to `CreateBucket` for Amazon S3 on
         Outposts:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [GetBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html)
-
-        - [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
-
-        - [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [GetBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html)
+        -
+        [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
+        -
+        [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -634,20 +633,21 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         :   For information about permissions required to use the Batch
             Operations, see [Granting permissions for S3 Batch
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html)
             in the *Amazon S3 User Guide*.
 
         Related actions include:
 
-        - [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
-
-        - [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
-
-        - [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
-
-        - [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
-
-        - [JobOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_JobOperation.html)
+        -
+        [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
+        -
+        [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
+        -
+        [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
+        -
+        [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
+        -
+        [JobOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_JobOperation.html)
 
         Args:
             plugins:
@@ -711,13 +711,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `CreateMultiRegionAccessPoint`:
 
-        - [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
-
-        - [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
-
-        - [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
-
-        - [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
+        -
+        [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
+        -
+        [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
+        -
+        [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
+        -
+        [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
 
         Args:
             plugins:
@@ -763,13 +764,13 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Amazon Web Services account ID. An S3 Storage Lens group is a custom
         grouping of objects based on prefix, suffix, object tags, object size,
         object age, or a combination of these filters. For each Storage Lens
-        group that you've created, you can also optionally add Amazon Web
+        group that you’ve created, you can also optionally add Amazon Web
         Services resource tags. For more information about S3 Storage Lens
         groups, see [Working with S3 Storage Lens
         groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-overview.html).
 
         To use this operation, you must have the permission to perform the
-        `s3:CreateStorageLensGroup` action. If you're trying to create a Storage
+        `s3:CreateStorageLensGroup` action. If you’re trying to create a Storage
         Lens group with Amazon Web Services resource tags, you must also have
         permission to perform the `s3:TagResource` action. For more information
         about the required Storage Lens Groups permissions, see [Setting account
@@ -1045,11 +1046,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteAccessPoint`:
 
-        - [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
-
-        - [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
-
-        - [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
+        -
+        [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
+        -
+        [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
+        -
+        [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
 
         Args:
             plugins:
@@ -1098,11 +1100,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteAccessPointForObjectLambda`:
 
-        - [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
-
-        - [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
-
-        - [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
+        -
+        [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
+        -
+        [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
+        -
+        [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
 
         Args:
             plugins:
@@ -1160,9 +1163,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteAccessPointPolicy`:
 
-        - [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
-
-        - [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html)
+        -
+        [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
+        -
+        [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -1212,9 +1216,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `DeleteAccessPointPolicyForObjectLambda`:
 
-        - [GetAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html)
-
-        - [PutAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html)
+        -
+        [GetAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html)
+        -
+        [PutAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html)
 
         Args:
             plugins:
@@ -1312,7 +1317,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This action deletes an Amazon S3 on Outposts bucket. To delete an S3
             bucket, see
-            [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
             in the *Amazon S3 API Reference*.
 
         Deletes the Amazon S3 on Outposts bucket. All objects (including all
@@ -1334,11 +1339,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         **Related Resources**
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html)
-
-        - [GetBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html)
+        -
+        [GetBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Args:
             plugins:
@@ -1383,7 +1389,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This action deletes an Amazon S3 on Outposts bucket's lifecycle
             configuration. To delete an S3 bucket's lifecycle configuration, see
-            [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
+        [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
             in the *Amazon S3 API Reference*.
 
         Deletes the lifecycle configuration from the specified Outposts bucket.
@@ -1416,9 +1422,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
-
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
 
         Args:
             plugins:
@@ -1462,9 +1469,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> DeleteBucketPolicyOutput:
         """
         Note:
-            This action deletes an Amazon S3 on Outposts bucket policy. To delete an
-            S3 bucket policy, see
-            [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html)
+            This action deletes an Amazon S3 on Outposts bucket policy. To
+            delete an S3 bucket policy, see
+        [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html)
             in the *Amazon S3 API Reference*.
 
         This implementation of the DELETE action uses the policy subresource to
@@ -1479,8 +1486,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         If you don't have `DeleteBucketPolicy` permissions, Amazon S3 returns a
         `403 Access Denied` error. If you have the correct permissions, but
-        you're not using an identity that belongs to the bucket owner's
-        account, Amazon S3 returns a `405 Method Not Allowed` error.
+        you're not using an identity that belongs to the bucket owner's account,
+        Amazon S3 returns a `405 Method Not Allowed` error.
 
         Warning:
             As a security precaution, the root user of the Amazon Web Services
@@ -1504,9 +1511,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteBucketPolicy`:
 
-        - [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html)
-
-        - [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html)
+        -
+        [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html)
+        -
+        [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html)
 
         Args:
             plugins:
@@ -1550,8 +1558,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         """
         Note:
             This operation deletes an Amazon S3 on Outposts bucket's replication
-            configuration. To delete an S3 bucket's replication configuration, see
-            [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
+            configuration. To delete an S3 bucket's replication configuration,
+            see
+        [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
             in the *Amazon S3 API Reference*.
 
         Deletes the replication configuration from the specified S3 on Outposts
@@ -1568,11 +1577,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             It can take a while to propagate `PUT` or `DELETE` requests for a
-            replication configuration to all S3 on Outposts systems. Therefore, the
-            replication configuration that's returned by a `GET` request soon after
-            a `PUT` or `DELETE` request might return a more recent result than
-            what's on the Outpost. If an Outpost is offline, the delay in updating
-            the replication configuration on that Outpost can be significant.
+            replication configuration to all S3 on Outposts systems. Therefore,
+            the replication configuration that's returned by a `GET` request
+            soon after a `PUT` or `DELETE` request might return a more recent
+            result than what's on the Outpost. If an Outpost is offline, the
+            delay in updating the replication configuration on that Outpost can
+            be significant.
 
         All Amazon S3 on Outposts REST API requests for this action require an
         additional parameter of `x-amz-outpost-id` to be passed with the
@@ -1591,9 +1601,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following operations are related to `DeleteBucketReplication`:
 
-        - [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html)
-
-        - [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html)
+        -
+        [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html)
+        -
+        [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html)
 
         Args:
             plugins:
@@ -1636,9 +1647,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> DeleteBucketTaggingOutput:
         """
         Note:
-            This action deletes an Amazon S3 on Outposts bucket's tags. To delete
-            an S3 bucket tags, see
-            [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
+            This action deletes an Amazon S3 on Outposts bucket's tags. To
+            delete an S3 bucket tags, see
+        [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
             in the *Amazon S3 API Reference*.
 
         Deletes the tags from the Outposts bucket. For more information, see
@@ -1662,9 +1673,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteBucketTagging`:
 
-        - [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html)
-
-        - [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html)
+        -
+        [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html)
+        -
+        [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html)
 
         Args:
             plugins:
@@ -1712,16 +1724,17 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         :   To use the `DeleteJobTagging` operation, you must have permission to
             perform the `s3:DeleteJobTagging` action. For more information, see
             [Controlling access and labeling jobs using
-            tags](https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags)
+        tags](https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags)
             in the *Amazon S3 User Guide*.
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [GetJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html)
-
-        - [PutJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [GetJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html)
+        -
+        [PutJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html)
 
         Args:
             plugins:
@@ -1783,13 +1796,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `DeleteMultiRegionAccessPoint`:
 
-        - [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
-
-        - [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
-
-        - [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
-
-        - [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
+        -
+        [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
+        -
+        [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
+        -
+        [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
+        -
+        [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
 
         Args:
             plugins:
@@ -1836,7 +1850,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Removes the `PublicAccessBlock` configuration for an Amazon Web Services
         account. This operation might be restricted when the account is managed
-        by organization-level Block Public Access policies. You'll get an Access
+        by organization-level Block Public Access policies. You’ll get an Access
         Denied (403) error when the account is managed by organization-level
         Block Public Access policies. Organization-level policies override
         account-level settings, preventing direct account-level modifications.
@@ -1845,9 +1859,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html)
-
-        - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html)
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html)
+        -
+        [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html)
 
         Args:
             plugins:
@@ -1900,9 +1915,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             To use this action, you must have permission to perform the
-            `s3:DeleteStorageLensConfiguration` action. For more information, see
-            [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+            `s3:DeleteStorageLensConfiguration` action. For more information,
+            see [Setting permissions to use Amazon S3 Storage
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -1956,9 +1971,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             To use this action, you must have permission to perform the
-            `s3:DeleteStorageLensConfigurationTagging` action. For more information,
-            see [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+            `s3:DeleteStorageLensConfigurationTagging` action. For more
+            information, see [Setting permissions to use Amazon S3 Storage
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -2066,13 +2081,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
-
-        - [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
-
-        - [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
+        -
+        [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
+        -
+        [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
 
         Args:
             plugins:
@@ -2126,13 +2142,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetMultiRegionAccessPoint`:
 
-        - [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
-
-        - [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
-
-        - [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
-
-        - [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
+        -
+        [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
+        -
+        [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
+        -
+        [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
+        -
+        [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
 
         Args:
             plugins:
@@ -2292,9 +2309,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             this operation.
 
         Note:
-            `GetAccessGrantsInstance` is not supported for cross-account access. You
-            can only call the API from the account that owns the S3 Access Grants
-            instance.
+            `GetAccessGrantsInstance` is not supported for cross-account access.
+            You can only call the API from the account that owns the S3 Access
+            Grants instance.
 
         Args:
             plugins:
@@ -2502,11 +2519,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetAccessPoint`:
 
-        - [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
-
-        - [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
-
-        - [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
+        -
+        [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
+        -
+        [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
+        -
+        [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html)
 
         Args:
             plugins:
@@ -2556,7 +2574,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `GetAccessPointConfigurationForObjectLambda`:
 
-        - [PutAccessPointConfigurationForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointConfigurationForObjectLambda.html)
+        -
+        [PutAccessPointConfigurationForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointConfigurationForObjectLambda.html)
 
         Args:
             plugins:
@@ -2608,11 +2627,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetAccessPointForObjectLambda`:
 
-        - [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
-
-        - [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
-
-        - [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
+        -
+        [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
+        -
+        [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
+        -
+        [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html)
 
         Args:
             plugins:
@@ -2661,9 +2681,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetAccessPointPolicy`:
 
-        - [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
-
-        - [DeleteAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html)
+        -
+        [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html)
+        -
+        [DeleteAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -2713,9 +2734,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `GetAccessPointPolicyForObjectLambda`:
 
-        - [DeleteAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html)
-
-        - [PutAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html)
+        -
+        [DeleteAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html)
+        -
+        [PutAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html)
 
         Args:
             plugins:
@@ -2932,11 +2954,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         [Examples](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html#API_control_GetBucket_Examples)
         section.
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html)
 
         Args:
             plugins:
@@ -2981,7 +3004,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This action gets an Amazon S3 on Outposts bucket's lifecycle
             configuration. To get an S3 bucket's lifecycle configuration, see
-            [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
             in the *Amazon S3 API Reference*.
 
         Returns the lifecycle configuration information set on the Outposts
@@ -3015,16 +3038,15 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         - Error code: `NoSuchLifecycleConfiguration`
 
           - Description: The lifecycle configuration does not exist.
-
           - HTTP Status Code: 404 Not Found
-
           - SOAP Fault Code Prefix: Client
 
         The following actions are related to `GetBucketLifecycleConfiguration`:
 
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
-
-        - [DeleteBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
+        -
+        [DeleteBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html)
 
         Args:
             plugins:
@@ -3068,9 +3090,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> GetBucketPolicyOutput:
         """
         Note:
-            This action gets a bucket policy for an Amazon S3 on Outposts bucket. To
-            get a policy for an S3 bucket, see
-            [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html)
+            This action gets a bucket policy for an Amazon S3 on Outposts
+            bucket. To get a policy for an S3 bucket, see
+        [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html)
             in the *Amazon S3 API Reference*.
 
         Returns the policy of a specified Outposts bucket. For more information,
@@ -3086,8 +3108,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Only users from Outposts bucket owner account with the right permissions
         can perform actions on an Outposts bucket. If you don't have
         `s3-outposts:GetBucketPolicy` permissions or you're not using an
-        identity that belongs to the bucket owner's account, Amazon S3 returns
-        a `403 Access Denied` error.
+        identity that belongs to the bucket owner's account, Amazon S3 returns a
+        `403 Access Denied` error.
 
         Warning:
             As a security precaution, the root user of the Amazon Web Services
@@ -3111,11 +3133,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetBucketPolicy`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html)
-
-        - [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html)
+        -
+        [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html)
 
         Args:
             plugins:
@@ -3160,7 +3183,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This operation gets an Amazon S3 on Outposts bucket's replication
             configuration. To get an S3 bucket's replication configuration, see
-            [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
+        [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
             in the *Amazon S3 API Reference*.
 
         Returns the replication configuration of an S3 on Outposts bucket. For
@@ -3173,11 +3196,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             It can take a while to propagate `PUT` or `DELETE` requests for a
-            replication configuration to all S3 on Outposts systems. Therefore, the
-            replication configuration that's returned by a `GET` request soon after
-            a `PUT` or `DELETE` request might return a more recent result than
-            what's on the Outpost. If an Outpost is offline, the delay in updating
-            the replication configuration on that Outpost can be significant.
+            replication configuration to all S3 on Outposts systems. Therefore,
+            the replication configuration that's returned by a `GET` request
+            soon after a `PUT` or `DELETE` request might return a more recent
+            result than what's on the Outpost. If an Outpost is offline, the
+            delay in updating the replication configuration on that Outpost can
+            be significant.
 
         This action requires permissions for the
         `s3-outposts:GetReplicationConfiguration` action. The Outposts bucket
@@ -3209,9 +3233,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following operations are related to `GetBucketReplication`:
 
-        - [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html)
-
-        - [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html)
+        -
+        [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html)
+        -
+        [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html)
 
         Args:
             plugins:
@@ -3253,9 +3278,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> GetBucketTaggingOutput:
         """
         Note:
-            This action gets an Amazon S3 on Outposts bucket's tags. To get an S3
-            bucket tags, see
-            [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
+            This action gets an Amazon S3 on Outposts bucket's tags. To get an
+            S3 bucket tags, see
+        [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
             in the *Amazon S3 API Reference*.
 
         Returns the tag set associated with the Outposts bucket. For more
@@ -3285,9 +3310,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetBucketTagging`:
 
-        - [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html)
-
-        - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html)
+        -
+        [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html)
+        -
+        [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html)
 
         Args:
             plugins:
@@ -3330,9 +3356,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> GetBucketVersioningOutput:
         """
         Note:
-            This operation returns the versioning state for S3 on Outposts buckets
-            only. To return the versioning state for an S3 bucket, see
-            [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html)
+            This operation returns the versioning state for S3 on Outposts
+            buckets only. To return the versioning state for an S3 bucket, see
+        [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html)
             in the *Amazon S3 API Reference*.
 
         Returns the versioning state for an S3 on Outposts bucket. With S3
@@ -3360,11 +3386,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following operations are related to `GetBucketVersioning` for S3 on
         Outposts.
 
-        - [PutBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketVersioning.html)
-
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
-
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
+        -
+        [PutBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketVersioning.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
 
         Args:
             plugins:
@@ -3417,13 +3444,13 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         S3 Access Grants considers every identity in a request when it matches
         grants. It matches grants for the IAM role used for the session, the
-        directory user, and the user's groups. For users who sign in through
-        IAM federation, it also matches grants for the user's attributes. A
-        user's grants can use the user's name or IAM Identity Center ID, and
-        S3 Access Grants matches both. A group's grants can use the group's
-        display name or ID, and S3 Access Grants matches both. Group grants and
-        grants that use an IAM Identity Center ID match federated users only
-        when your IAM identity provider is configured for [group-based
+        directory user, and the user's groups. For users who sign in through IAM
+        federation, it also matches grants for the user's attributes. A user's
+        grants can use the user's name or IAM Identity Center ID, and S3 Access
+        Grants matches both. A group's grants can use the group's display name
+        or ID, and S3 Access Grants matches both. Group grants and grants that
+        use an IAM Identity Center ID match federated users only when your IAM
+        identity provider is configured for [group-based
         access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
 
         If more than one grant matches, S3 Access Grants returns credentials for
@@ -3499,16 +3526,17 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         :   To use the `GetJobTagging` operation, you must have permission to
             perform the `s3:GetJobTagging` action. For more information, see
             [Controlling access and labeling jobs using
-            tags](https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags)
+        tags](https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags)
             in the *Amazon S3 User Guide*.
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [PutJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html)
-
-        - [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [PutJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html)
+        -
+        [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
 
         Args:
             plugins:
@@ -3564,13 +3592,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetMultiRegionAccessPoint`:
 
-        - [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
-
-        - [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
-
-        - [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
-
-        - [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
+        -
+        [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
+        -
+        [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
+        -
+        [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
+        -
+        [ListMultiRegionAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html)
 
         Args:
             plugins:
@@ -3626,9 +3655,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `GetMultiRegionAccessPointPolicy`:
 
-        - [GetMultiRegionAccessPointPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html)
-
-        - [PutMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html)
+        -
+        [GetMultiRegionAccessPointPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html)
+        -
+        [PutMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -3687,9 +3717,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `GetMultiRegionAccessPointPolicyStatus`:
 
-        - [GetMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html)
-
-        - [PutMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html)
+        -
+        [GetMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html)
+        -
+        [PutMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -3744,13 +3775,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Services Regions:
 
         - `us-east-1`
-
         - `us-west-2`
-
         - `ap-southeast-2`
-
         - `ap-northeast-1`
-
         - `eu-west-1`
 
         Args:
@@ -3806,9 +3833,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html)
-
-        - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html)
+        -
+        [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html)
+        -
+        [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html)
 
         Args:
             plugins:
@@ -3865,7 +3893,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             To use this action, you must have permission to perform the
             `s3:GetStorageLensConfiguration` action. For more information, see
             [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -3919,9 +3947,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             To use this action, you must have permission to perform the
-            `s3:GetStorageLensConfigurationTagging` action. For more information,
-            see [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+            `s3:GetStorageLensConfigurationTagging` action. For more
+            information, see [Setting permissions to use Amazon S3 Storage
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -4366,11 +4394,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `ListAccessPoints`:
 
-        - [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
-
-        - [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
-
-        - [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
+        -
+        [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
+        -
+        [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html)
+        -
+        [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html)
 
         Args:
             plugins:
@@ -4608,11 +4637,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `ListAccessPointsForObjectLambda`:
 
-        - [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
-
-        - [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
-
-        - [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
+        -
+        [CreateAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html)
+        -
+        [DeleteAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html)
+        -
+        [GetAccessPointForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html)
 
         Args:
             plugins:
@@ -4758,8 +4788,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Some sessions come from IAM federation or from an IAM Identity Center
         instance that uses the simplified experience for trusted identity
-        propagation. The results for these sessions don't include grants with
-        an application ARN, because those grants don't match them. For these
+        propagation. The results for these sessions don't include grants with an
+        application ARN, because those grants don't match them. For these
         sessions, the `AllowedByApplication` filter doesn't change the results.
 
         Permissions
@@ -4887,13 +4917,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
-
-        - [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
-
-        - [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
+        -
+        [UpdateJobPriority](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html)
+        -
+        [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
 
         Args:
             plugins:
@@ -5010,13 +5041,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `ListMultiRegionAccessPoint`:
 
-        - [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
-
-        - [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
-
-        - [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
-
-        - [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
+        -
+        [CreateMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
+        -
+        [DeleteMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html)
+        -
+        [DescribeMultiRegionAccessPointOperation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html)
+        -
+        [GetMultiRegionAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html)
 
         Args:
             plugins:
@@ -5250,7 +5282,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             To use this action, you must have permission to perform the
             `s3:ListStorageLensConfigurations` action. For more information, see
             [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -5474,25 +5506,21 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         help you organize, track costs for, and control access to resources.
 
         Note:
-            This operation is only supported for the following Amazon S3 resources:
+            This operation is only supported for the following Amazon S3
+            resources:
 
             - [General purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
             - [Access Points for directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
             - [Access Points for general purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
             - [Directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
             - [S3 Storage Lens
-            groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
-
+        groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
             - [S3 Access Grants instances, registered locations, and
-            grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
+        grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
 
         Permissions
 
@@ -5507,13 +5535,13 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             For more information about directory buckets policies and
             permissions, see [Identity and Access Management (IAM) for S3
             Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         For information about S3 Tagging errors, see [List of Amazon S3 Tagging
         error
@@ -5616,7 +5644,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `PutAccessPointConfigurationForObjectLambda`:
 
-        - [GetAccessPointConfigurationForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointConfigurationForObjectLambda.html)
+        -
+        [GetAccessPointConfigurationForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointConfigurationForObjectLambda.html)
 
         Args:
             plugins:
@@ -5676,9 +5705,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `PutAccessPointPolicy`:
 
-        - [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html)
-
-        - [DeleteAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html)
+        -
+        [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html)
+        -
+        [DeleteAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html)
 
         Args:
             plugins:
@@ -5731,9 +5761,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following actions are related to
         `PutAccessPointPolicyForObjectLambda`:
 
-        - [DeleteAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html)
-
-        - [GetAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html)
+        -
+        [DeleteAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html)
+        -
+        [GetAccessPointPolicyForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html)
 
         Args:
             plugins:
@@ -5832,9 +5863,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> PutBucketLifecycleConfigurationOutput:
         """
         Note:
-            This action puts a lifecycle configuration to an Amazon S3 on Outposts
-            bucket. To put a lifecycle configuration to an S3 bucket, see
-            [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+            This action puts a lifecycle configuration to an Amazon S3 on
+            Outposts bucket. To put a lifecycle configuration to an S3 bucket,
+            see
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
             in the *Amazon S3 API Reference*.
 
         Creates a new lifecycle configuration for the S3 on Outposts bucket or
@@ -5854,9 +5886,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `PutBucketLifecycleConfiguration`:
 
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
-
-        - [DeleteBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
+        -
+        [DeleteBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html)
 
         Args:
             plugins:
@@ -5900,9 +5933,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> PutBucketPolicyOutput:
         """
         Note:
-            This action puts a bucket policy to an Amazon S3 on Outposts bucket. To
-            put a policy on an S3 bucket, see
-            [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html)
+            This action puts a bucket policy to an Amazon S3 on Outposts bucket.
+            To put a policy on an S3 bucket, see
+        [PutBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html)
             in the *Amazon S3 API Reference*.
 
         Applies an Amazon S3 bucket policy to an Outposts bucket. For more
@@ -5918,8 +5951,8 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         If you don't have `PutBucketPolicy` permissions, Amazon S3 returns a
         `403 Access Denied` error. If you have the correct permissions, but
-        you're not using an identity that belongs to the bucket owner's
-        account, Amazon S3 returns a `405 Method Not Allowed` error.
+        you're not using an identity that belongs to the bucket owner's account,
+        Amazon S3 returns a `405 Method Not Allowed` error.
 
         Warning:
             As a security precaution, the root user of the Amazon Web Services
@@ -5943,9 +5976,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `PutBucketPolicy`:
 
-        - [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html)
-
-        - [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html)
+        -
+        [GetBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html)
+        -
+        [DeleteBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html)
 
         Args:
             plugins:
@@ -5989,8 +6023,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         """
         Note:
             This action creates an Amazon S3 on Outposts bucket's replication
-            configuration. To create an S3 bucket's replication configuration, see
-            [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
+            configuration. To create an S3 bucket's replication configuration,
+            see
+        [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
             in the *Amazon S3 API Reference*.
 
         Creates a replication configuration or replaces an existing one. For
@@ -6001,21 +6036,20 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             It can take a while to propagate `PUT` or `DELETE` requests for a
-            replication configuration to all S3 on Outposts systems. Therefore, the
-            replication configuration that's returned by a `GET` request soon after
-            a `PUT` or `DELETE` request might return a more recent result than
-            what's on the Outpost. If an Outpost is offline, the delay in updating
-            the replication configuration on that Outpost can be significant.
+            replication configuration to all S3 on Outposts systems. Therefore,
+            the replication configuration that's returned by a `GET` request
+            soon after a `PUT` or `DELETE` request might return a more recent
+            result than what's on the Outpost. If an Outpost is offline, the
+            delay in updating the replication configuration on that Outpost can
+            be significant.
 
         Specify the replication configuration in the request body. In the
         replication configuration, you provide the following information:
 
         - The name of the destination bucket or buckets where you want S3 on
           Outposts to replicate objects
-
         - The Identity and Access Management (IAM) role that S3 on Outposts can
           assume to replicate objects on your behalf
-
         - Other relevant information, such as replication rules
 
         A replication configuration must include at least one rule and can
@@ -6062,10 +6096,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             To perform this operation, the user or role must also have the
-            `iam:CreateRole` and `iam:PassRole` permissions. For more information,
-            see [Granting a user permissions to pass a role to an Amazon Web
-            Services
-            service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html).
+            `iam:CreateRole` and `iam:PassRole` permissions. For more
+            information, see [Granting a user permissions to pass a role to an
+            Amazon Web Services
+        service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html).
 
         All Amazon S3 on Outposts REST API requests for this action require an
         additional parameter of `x-amz-outpost-id` to be passed with the
@@ -6079,9 +6113,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following operations are related to `PutBucketReplication`:
 
-        - [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html)
-
-        - [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html)
+        -
+        [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html)
+        -
+        [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html)
 
         Args:
             plugins:
@@ -6123,9 +6158,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
     ) -> PutBucketTaggingOutput:
         """
         Note:
-            This action puts tags on an Amazon S3 on Outposts bucket. To put tags on
-            an S3 bucket, see
-            [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
+            This action puts tags on an Amazon S3 on Outposts bucket. To put
+            tags on an S3 bucket, see
+        [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
             in the *Amazon S3 API Reference*.
 
         Sets the tags for an S3 on Outposts bucket. For more information, see
@@ -6144,10 +6179,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         tagging](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html).
 
         Note:
-            Within a bucket, if you add a tag that has the same key as an existing
-            tag, the new value overwrites the old value. For more information, see
-            [Using cost allocation in Amazon S3 bucket
-            tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html).
+            Within a bucket, if you add a tag that has the same key as an
+            existing tag, the new value overwrites the old value. For more
+            information, see [Using cost allocation in Amazon S3 bucket
+        tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html).
 
         To use this action, you must have permissions to perform the
         `s3-outposts:PutBucketTagging` action. The Outposts bucket owner has
@@ -6165,9 +6200,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
           - Description: The tag provided was not a valid tag. This error can
             occur if the tag did not pass input validation. For information
             about tag restrictions, see [User-Defined Tag
-            Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html)
+        Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html)
             and [Amazon Web Services-Generated Cost Allocation Tag
-            Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tag-restrictions.html).
+        Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tag-restrictions.html).
 
         - Error code: `MalformedXMLError`
 
@@ -6195,9 +6230,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `PutBucketTagging`:
 
-        - [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html)
-
-        - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html)
+        -
+        [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html)
+        -
+        [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html)
 
         Args:
             plugins:
@@ -6242,7 +6278,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         Note:
             This operation sets the versioning state for S3 on Outposts buckets
             only. To set the versioning state for an S3 bucket, see
-            [PutBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)
+        [PutBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)
             in the *Amazon S3 API Reference*.
 
         Sets the versioning state for an S3 on Outposts bucket. With S3
@@ -6253,7 +6289,6 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         - **Enabled** - Enables versioning for the objects in the bucket. All
           objects added to the bucket receive a unique version ID.
-
         - **Suspended** - Suspends versioning for the objects in the bucket. All
           objects added to the bucket receive the version ID `null`.
 
@@ -6292,11 +6327,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         The following operations are related to `PutBucketVersioning` for S3 on
         Outposts.
 
-        - [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketVersioning.html)
-
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
-
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
+        -
+        [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketVersioning.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html)
 
         Args:
             plugins:
@@ -6352,32 +6388,29 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            - If you send this request with an empty tag set, Amazon S3 deletes the
-            existing tag set on the Batch Operations job. If you use this method,
-            you are charged for a Tier 1 Request (PUT). For more information, see
-            [Amazon S3 pricing](http://aws.amazon.com/s3/pricing/).
+            - If you send this request with an empty tag set, Amazon S3 deletes
+              the existing tag set on the Batch Operations job. If you use this
+              method, you are charged for a Tier 1 Request (PUT). For more
+              information, see [Amazon S3
+              pricing](http://aws.amazon.com/s3/pricing/).
 
             - For deleting existing tags for your Batch Operations job, a
-            [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
-            request is preferred because it achieves the same result without
-            incurring charges.
+        [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
+              request is preferred because it achieves the same result without
+              incurring charges.
 
             - A few things to consider about using tags:
 
-            - Amazon S3 limits the maximum number of tags to 50 tags per job.
-
-            - You can associate up to 50 tags with a job as long as they have
-            unique tag keys.
-
-            - A tag key can be up to 128 Unicode characters in length, and tag
-            values can be up to 256 Unicode characters in length.
-
-            - The key and values are case sensitive.
-
-            - For tagging-related restrictions related to characters and
-            encodings, see [User-Defined Tag
-            Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html)
-            in the *Billing and Cost Management User Guide*.
+              - Amazon S3 limits the maximum number of tags to 50 tags per job.
+              - You can associate up to 50 tags with a job as long as they have
+                unique tag keys.
+              - A tag key can be up to 128 Unicode characters in length, and tag
+                values can be up to 256 Unicode characters in length.
+              - The key and values are case sensitive.
+              - For tagging-related restrictions related to characters and
+                encodings, see [User-Defined Tag
+        Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html)
+                in the *Billing and Cost Management User Guide*.
 
         Permissions
 
@@ -6386,11 +6419,12 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [GetJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html)
-
-        - [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [GetJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html)
+        -
+        [DeleteJobTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html)
 
         Args:
             plugins:
@@ -6448,9 +6482,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         The following actions are related to `PutMultiRegionAccessPointPolicy`:
 
-        - [GetMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html)
-
-        - [GetMultiRegionAccessPointPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html)
+        -
+        [GetMultiRegionAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html)
+        -
+        [GetMultiRegionAccessPointPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html)
 
         Args:
             plugins:
@@ -6510,9 +6545,10 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html)
-
-        - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html)
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html)
+        -
+        [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html)
 
         Args:
             plugins:
@@ -6569,7 +6605,7 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             To use this action, you must have permission to perform the
             `s3:PutStorageLensConfiguration` action. For more information, see
             [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -6623,9 +6659,9 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Note:
             To use this action, you must have permission to perform the
-            `s3:PutStorageLensConfigurationTagging` action. For more information,
-            see [Setting permissions to use Amazon S3 Storage
-            Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
+            `s3:PutStorageLensConfigurationTagging` action. For more
+            information, see [Setting permissions to use Amazon S3 Storage
+        Lens](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html)
             in the *Amazon S3 User Guide*.
 
         Args:
@@ -6684,25 +6720,21 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         When the routing configuration is changed, any in-progress operations
         (uploads, copies, deletes, and so on) to formerly active Regions will
         continue to run to their final completion state (success or failure).
-        The routing configurations of any Regions that aren't specified remain
+        The routing configurations of any Regions that aren’t specified remain
         unchanged.
 
         Note:
-            Updated routing configurations might not be immediately applied. It can
-            take up to 2 minutes for your changes to take effect.
+            Updated routing configurations might not be immediately applied. It
+            can take up to 2 minutes for your changes to take effect.
 
         To submit routing control changes and failover requests, use the Amazon
         S3 failover control infrastructure endpoints in these five Amazon Web
         Services Regions:
 
         - `us-east-1`
-
         - `us-west-2`
-
         - `ap-southeast-2`
-
         - `ap-northeast-1`
-
         - `eu-west-1`
 
         Args:
@@ -6753,25 +6785,21 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         each S3 resource.
 
         Note:
-            This operation is only supported for the following Amazon S3 resource:
+            This operation is only supported for the following Amazon S3
+            resource:
 
             - [General purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
             - [Access Points for directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
             - [Access Points for general purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
             - [Directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
             - [S3 Storage Lens
-            groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
-
+        groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
             - [S3 Access Grants instances, registered locations, or
-            grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
+        grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
 
         Permissions
 
@@ -6785,13 +6813,13 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             permission to use this operation. For more information about
             directory buckets policies and permissions, see [Identity and Access
             Management (IAM) for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         For information about S3 Tagging errors, see [List of Amazon S3 Tagging
         error
@@ -6840,25 +6868,21 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
         resource. You can pass one or more tag keys.
 
         Note:
-            This operation is only supported for the following Amazon S3 resources:
+            This operation is only supported for the following Amazon S3
+            resources:
 
             - [General purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html)
             - [Access Points for directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html)
             - [Access Points for general purpose
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html)
             - [Directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
-
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html)
             - [S3 Storage Lens
-            groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
-
+        groups](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html)
             - [S3 Access Grants instances, registered locations, and
-            grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
+        grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html).
 
         Permissions
 
@@ -6872,13 +6896,13 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
             permission to use this operation. For more information about
             directory buckets policies and permissions, see [Identity and Access
             Management (IAM) for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         For information about S3 Tagging errors, see [List of Amazon S3 Tagging
         error
@@ -6987,13 +7011,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
-
-        - [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
-
-        - [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
+        -
+        [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
+        -
+        [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
 
         Args:
             plugins:
@@ -7047,13 +7072,14 @@ class S3ControlClient(AwsClient[S3ControlConfig]):
 
         Related actions include:
 
-        - [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
-
-        - [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
-
-        - [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
-
-        - [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
+        -
+        [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html)
+        -
+        [ListJobs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html)
+        -
+        [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html)
+        -
+        [UpdateJobStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html)
 
         Args:
             plugins:

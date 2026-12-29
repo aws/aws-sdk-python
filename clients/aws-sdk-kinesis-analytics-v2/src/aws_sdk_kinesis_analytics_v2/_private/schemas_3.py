@@ -7,7 +7,6 @@ from . import schemas
 
 n0 = "com.amazonaws.kinesisanalyticsv2"
 _AN = "ApplicationName"
-_s = "smithy.api#required"
 _CT = "ConditionalToken"
 _AVI = "ApplicationVersionId"
 _sSI = "smithy.synthetic#originalShapeId"

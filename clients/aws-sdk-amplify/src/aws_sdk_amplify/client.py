@@ -147,7 +147,7 @@ class AmplifyClient(AwsClient[AmplifyConfig]):
 
         This API is available only to Amplify Gen 1 applications where the
         backend is created using Amplify Studio or the Amplify command line
-        interface (CLI). This API isn't available to Amplify Gen 2 applications.
+        interface (CLI). This API isn’t available to Amplify Gen 2 applications.
         When you deploy an application with Amplify Gen 2, you provision the
         app's backend infrastructure using Typescript code.
 
@@ -407,7 +407,7 @@ class AmplifyClient(AwsClient[AmplifyConfig]):
 
         This API is available only to Amplify Gen 1 applications where the
         backend is created using Amplify Studio or the Amplify command line
-        interface (CLI). This API isn't available to Amplify Gen 2 applications.
+        interface (CLI). This API isn’t available to Amplify Gen 2 applications.
         When you deploy an application with Amplify Gen 2, you provision the
         app's backend infrastructure using Typescript code.
 
@@ -744,7 +744,7 @@ class AmplifyClient(AwsClient[AmplifyConfig]):
 
         This API is available only to Amplify Gen 1 applications where the
         backend is created using Amplify Studio or the Amplify command line
-        interface (CLI). This API isn't available to Amplify Gen 2 applications.
+        interface (CLI). This API isn’t available to Amplify Gen 2 applications.
         When you deploy an application with Amplify Gen 2, you provision the
         app's backend infrastructure using Typescript code.
 
@@ -1064,7 +1064,9 @@ class AmplifyClient(AwsClient[AmplifyConfig]):
         For more information about Amplify testing support, see [Setting up
         end-to-end Cypress tests for your Amplify
         application](https://docs.aws.amazon.com/amplify/latest/userguide/running-tests.html)
-        in the *Amplify Hosting User Guide*.
+        in the
+
+        *Amplify Hosting User Guide*.
 
         Args:
             plugins:
@@ -1110,7 +1112,7 @@ class AmplifyClient(AwsClient[AmplifyConfig]):
 
         This API is available only to Amplify Gen 1 applications where the
         backend is created using Amplify Studio or the Amplify command line
-        interface (CLI). This API isn't available to Amplify Gen 2 applications.
+        interface (CLI). This API isn’t available to Amplify Gen 2 applications.
         When you deploy an application with Amplify Gen 2, you provision the
         app's backend infrastructure using Typescript code.
 

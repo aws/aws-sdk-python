@@ -18,11 +18,9 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _PI = "ProfileId"
 _DN = "DomainName"
-_sL = "smithy.api#httpLabel"
 _smit = "smithy.api#output"
 _smith = "smithy.api#http"
 _A = "Address"
-_smithy = "smithy.api#sensitive"
 _Ad = "Address1"
 _Add = "Address2"
 _Addr = "Address3"
@@ -270,8 +268,7 @@ _UROp = "UpdateRecommenderOutput"
 _cURRoma = "com.amazonaws.customerprofiles#UpdateRecommenderResponse"
 _URp = "UpdateRecommender"
 _C_ = "CustomerProfiles_20200815"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 MERGE_PROFILES_INPUT: StaticSchema = (
@@ -1494,8 +1491,7 @@ CUSTOMER_PROFILES_20200815: StaticSchema = (
     n0,
     _C_,
     {
-        _a: MappingProxyType({"name": "profile"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Customer Profiles",
                 "arnNamespace": "profile",

@@ -315,8 +315,8 @@ ObjectLambdaContentTransformationDict = Union[
     ObjectLambdaContentTransformationAwsLambdaDict
 ]
 """
-Dictionary form of `ObjectLambdaContentTransformation`, setting
-exactly one variant.
+Dictionary form of `ObjectLambdaContentTransformation`, setting exactly
+one variant.
 """
 
 @dataclass(kw_only=True)
@@ -391,12 +391,11 @@ class PolicyStatus(_SerdeShape):
     Indicates whether this access point policy is public. For more
     information about how Amazon S3 evaluates policies to determine whether
     they are public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
 
     is_public: bool | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class PrefixLevel(_SerdeShape):
@@ -418,7 +417,6 @@ class PrefixLevelStorageMetrics(_SerdeShape):
     is_enabled: bool | None = ...
     """A container for whether prefix-level storage metrics are enabled."""
     selection_criteria: SelectionCriteria | None = ...
-    """"""
 
 class PrefixLevelStorageMetricsDict(TypedDict, total=False):
     """Dictionary form of `PrefixLevelStorageMetrics`."""
@@ -426,7 +424,6 @@ class PrefixLevelStorageMetricsDict(TypedDict, total=False):
     is_enabled: bool | None
     """A container for whether prefix-level storage metrics are enabled."""
     selection_criteria: SelectionCriteria | SelectionCriteriaDict | None
-    """"""
 
 class Privilege(UnknownEnumMixin, StrEnum):
     MINIMAL = "Minimal"
@@ -454,7 +451,7 @@ class PublicAccessBlockConfiguration(_SerdeShape):
     Amazon S3 account. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
 
     This data type is not supported for Amazon S3 on Outposts.
@@ -468,9 +465,7 @@ class PublicAccessBlockConfiguration(_SerdeShape):
 
     - `PutBucketAcl` and `PutObjectAcl` calls fail if the specified ACL is
       public.
-
     - PUT Object calls fail if the request includes a public ACL.
-
     - PUT Bucket calls fail if the request includes a public ACL.
 
     Enabling this setting doesn't affect existing policies or ACLs.
@@ -526,9 +521,7 @@ class PublicAccessBlockConfigurationDict(TypedDict, total=False):
 
     - `PutBucketAcl` and `PutObjectAcl` calls fail if the specified ACL is
       public.
-
     - PUT Object calls fail if the request includes a public ACL.
-
     - PUT Bucket calls fail if the request includes a public ACL.
 
     Enabling this setting doesn't affect existing policies or ACLs.
@@ -731,7 +724,7 @@ class PutAccessPointPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -768,7 +761,7 @@ class PutAccessPointPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -892,7 +885,7 @@ class PutBucketPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -925,7 +918,7 @@ class PutBucketPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -971,7 +964,7 @@ class PutBucketReplicationInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -979,7 +972,6 @@ class PutBucketReplicationInput(_SerdeShape):
     The value must be URL encoded.
     """
     replication_configuration: ReplicationConfiguration | None = ...
-    """"""
 
 class PutBucketReplicationInputDict(TypedDict, total=False):
     """Dictionary form of `PutBucketReplicationInput`."""
@@ -996,7 +988,7 @@ class PutBucketReplicationInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1006,7 +998,6 @@ class PutBucketReplicationInputDict(TypedDict, total=False):
     replication_configuration: Required[
         ReplicationConfiguration | ReplicationConfigurationDict
     ]
-    """"""
 
 @dataclass(kw_only=True)
 class PutBucketReplicationOutput(_SerdeShape):
@@ -1036,7 +1027,7 @@ class PutBucketTaggingInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1044,7 +1035,6 @@ class PutBucketTaggingInput(_SerdeShape):
     The value must be URL encoded.
     """
     tagging: Tagging | None = ...
-    """"""
 
 class PutBucketTaggingInputDict(TypedDict, total=False):
     """Dictionary form of `PutBucketTaggingInput`."""
@@ -1061,7 +1051,7 @@ class PutBucketTaggingInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1069,7 +1059,6 @@ class PutBucketTaggingInputDict(TypedDict, total=False):
     The value must be URL encoded.
     """
     tagging: Required[Tagging | TaggingDict]
-    """"""
 
 @dataclass(kw_only=True)
 class PutBucketTaggingOutput(_SerdeShape):
@@ -1093,8 +1082,8 @@ class PutBucketVersioningInput(_SerdeShape):
     """The S3 on Outposts bucket to set the versioning state for."""
     mfa: str | None = ...
     """
-    The concatenation of the authentication device's serial number, a
-    space, and the value that is displayed on your authentication device.
+    The concatenation of the authentication device's serial number, a space,
+    and the value that is displayed on your authentication device.
     """
     versioning_configuration: VersioningConfiguration | None = ...
     """The root-level tag for the `VersioningConfiguration` parameters."""
@@ -1108,8 +1097,8 @@ class PutBucketVersioningInputDict(TypedDict, total=False):
     """The S3 on Outposts bucket to set the versioning state for."""
     mfa: str | None
     """
-    The concatenation of the authentication device's serial number, a
-    space, and the value that is displayed on your authentication device.
+    The concatenation of the authentication device's serial number, a space,
+    and the value that is displayed on your authentication device.
     """
     versioning_configuration: Required[
         VersioningConfiguration | VersioningConfigurationDict
@@ -1398,8 +1387,8 @@ class Region(_SerdeShape):
     """The name of the associated bucket for the Region."""
     bucket_account_id: str | None = ...
     """
-    The Amazon Web Services account ID that owns the Amazon S3 bucket
-    that's associated with this Multi-Region Access Point.
+    The Amazon Web Services account ID that owns the Amazon S3 bucket that's
+    associated with this Multi-Region Access Point.
     """
 
 class RegionDict(TypedDict, total=False):
@@ -1409,8 +1398,8 @@ class RegionDict(TypedDict, total=False):
     """The name of the associated bucket for the Region."""
     bucket_account_id: str | None
     """
-    The Amazon Web Services account ID that owns the Amazon S3 bucket
-    that's associated with this Multi-Region Access Point.
+    The Amazon Web Services account ID that owns the Amazon S3 bucket that's
+    associated with this Multi-Region Access Point.
     """
 
 @dataclass(kw_only=True)
@@ -1418,11 +1407,9 @@ class RegionalBucket(_SerdeShape):
     """The container for the regional bucket."""
 
     bucket: str
-    """"""
     bucket_arn: str | None = ...
     """The Amazon Resource Name (ARN) for the regional bucket."""
     public_access_block_enabled: bool | None = ...
-    """"""
     creation_date: datetime
     """The creation date of the regional bucket"""
     outpost_id: str | None = ...
@@ -1441,8 +1428,8 @@ class RegionReport(_SerdeShape):
     """The name of the Region."""
     bucket_account_id: str | None = ...
     """
-    The Amazon Web Services account ID that owns the Amazon S3 bucket
-    that's associated with this Multi-Region Access Point.
+    The Amazon Web Services account ID that owns the Amazon S3 bucket that's
+    associated with this Multi-Region Access Point.
     """
 
 @dataclass(kw_only=True)
@@ -1460,9 +1447,9 @@ class ReplicaModifications(_SerdeShape):
     this element and set the `Status` of this element to `Enabled`.
 
     Note:
-        You must enable replica modification sync on the source and destination
-        buckets to replicate replica metadata changes between the source and the
-        replicas.
+        You must enable replica modification sync on the source and
+        destination buckets to replicate replica metadata changes between
+        the source and the replicas.
     """
 
     status: str
@@ -1559,7 +1546,7 @@ class ReplicationRule(_SerdeShape):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     filter: ReplicationRuleFilter | None = ...
@@ -1637,7 +1624,7 @@ class ReplicationRuleDict(TypedDict, total=False):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     filter: ReplicationRuleFilter | ReplicationRuleFilterDict | None
@@ -1704,7 +1691,6 @@ class ReplicationRuleAndOperator(_SerdeShape):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` element.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` element.
     """
@@ -1745,7 +1731,7 @@ class ReplicationRuleFilter(_SerdeShape):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     tag: S3Tag | None = ...
@@ -1758,7 +1744,6 @@ class ReplicationRuleFilter(_SerdeShape):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` element.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` element.
     """
@@ -1775,7 +1760,7 @@ class ReplicationRuleFilterDict(TypedDict, total=False):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     tag: S3Tag | S3TagDict | None
@@ -1788,7 +1773,6 @@ class ReplicationRuleFilterDict(TypedDict, total=False):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` element.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` element.
     """
@@ -1882,37 +1866,29 @@ class RequestedJobStatus(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class S3AccessControlList(_SerdeShape):
-    """"""
+    """Dataclass for S3AccessControlList structure."""
 
     owner: S3ObjectOwner
-    """"""
     grants: list[S3Grant] | None = ...
-    """"""
 
 class S3AccessControlListDict(TypedDict, total=False):
     """Dictionary form of `S3AccessControlList`."""
 
     owner: Required[S3ObjectOwner | S3ObjectOwnerDict]
-    """"""
     grants: Sequence[S3Grant | S3GrantDict] | None
-    """"""
 
 @dataclass(kw_only=True)
 class S3AccessControlPolicy(_SerdeShape):
-    """"""
+    """Dataclass for S3AccessControlPolicy structure."""
 
     access_control_list: S3AccessControlList | None = ...
-    """"""
     canned_access_control_list: str | None = ...
-    """"""
 
 class S3AccessControlPolicyDict(TypedDict, total=False):
     """Dictionary form of `S3AccessControlPolicy`."""
 
     access_control_list: S3AccessControlList | S3AccessControlListDict | None
-    """"""
     canned_access_control_list: str | None
-    """"""
 
 class S3AnnotationDirective(UnknownEnumMixin, StrEnum):
     COPY = "COPY"
@@ -1926,7 +1902,6 @@ class S3BucketDestination(_SerdeShape):
     """
 
     format: str
-    """"""
     output_schema_version: str
     """The schema version of the export file."""
     account_id: str
@@ -1938,7 +1913,9 @@ class S3BucketDestination(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the bucket. This property is read-only
     and follows the following format:
-    ` arn:aws:s3:`*`us-east-1`*`:`*`example-account-id`*`:bucket/`*`your-destination-bucket-name`*` `
+    `
+    arn:aws:s3:us-east-1:example-account-id:bucket/your-destination-bucket-name
+    `
     """
     prefix: str | None = ...
     """
@@ -1955,7 +1932,6 @@ class S3BucketDestinationDict(TypedDict, total=False):
     """Dictionary form of `S3BucketDestination`."""
 
     format: Required[str]
-    """"""
     output_schema_version: Required[str]
     """The schema version of the export file."""
     account_id: Required[str]
@@ -1967,7 +1943,9 @@ class S3BucketDestinationDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the bucket. This property is read-only
     and follows the following format:
-    ` arn:aws:s3:`*`us-east-1`*`:`*`example-account-id`*`:bucket/`*`your-destination-bucket-name`*` `
+    `
+    arn:aws:s3:us-east-1:example-account-id:bucket/your-destination-bucket-name
+    `
     """
     prefix: str | None
     """
@@ -2065,16 +2043,16 @@ class S3CopyObjectOperation(_SerdeShape):
     - **Directory buckets** - For example, to copy objects to a directory
       bucket named `destinationBucket` in the Availability Zone identified
       by the AZ ID `usw2-az1`, set the `TargetResource` property to
-      `arn:aws:s3express:`*`region`*`:`*`account_id`*`:/bucket/`*`destination_bucket_base_name`*`--`*`usw2-az1`*`--x-s3`.
+    `arn:aws:s3express:region:account_id:/bucket/destination_bucket_base_name--usw2-az1--x-s3`.
       A directory bucket as a destination bucket can be in Availability Zone
       or Local Zone.
 
       Note:
-        Copying objects across different Amazon Web Services Regions isn't
-        supported when the source or destination bucket is in Amazon Web
-        Services Local Zones. The source and destination buckets must have the
-        same parent Amazon Web Services Region. Otherwise, you get an HTTP
-        `400 Bad Request` error with the error code `InvalidRequest`.
+          Copying objects across different Amazon Web Services Regions isn't
+          supported when the source or destination bucket is in Amazon Web
+          Services Local Zones. The source and destination buckets must have
+          the same parent Amazon Web Services Region. Otherwise, you get an
+          HTTP `400 Bad Request` error with the error code `InvalidRequest`.
     """
     canned_access_control_list: str | None = ...
     """
@@ -2087,12 +2065,11 @@ class S3CopyObjectOperation(_SerdeShape):
         This functionality is not supported by directory buckets.
     """
     metadata_directive: str | None = ...
-    """"""
     annotation_directive: str | None = ...
     """
     Specifies whether the Batch Operations copy job copies object
-    annotations from the source object or skips them. If this property
-    isn't specified, `COPY` is the default behavior.
+    annotations from the source object or skips them. If this property isn't
+    specified, `COPY` is the default behavior.
 
     Valid Values: `COPY | EXCLUDE`
 
@@ -2100,7 +2077,6 @@ class S3CopyObjectOperation(_SerdeShape):
         This functionality is not supported by directory buckets.
     """
     modified_since_constraint: datetime | None = ...
-    """"""
     new_object_metadata: S3ObjectMetadata | None = ...
     """
     If you don't provide this parameter, Amazon S3 copies all the metadata
@@ -2115,10 +2091,11 @@ class S3CopyObjectOperation(_SerdeShape):
     source objects are copied to destination objects by default.
 
     Note:
-        **Directory buckets** - Tags aren't supported by directory buckets. If
-        your source objects have tags and your destination bucket is a directory
-        bucket, specify an empty tag set in the `NewObjectTagging` field to
-        prevent copying the source object tags to the directory bucket.
+        **Directory buckets** - Tags aren't supported by directory buckets.
+        If your source objects have tags and your destination bucket is a
+        directory bucket, specify an empty tag set in the `NewObjectTagging`
+        field to prevent copying the source object tags to the directory
+        bucket.
     """
     redirect_location: str | None = ...
     """
@@ -2141,11 +2118,10 @@ class S3CopyObjectOperation(_SerdeShape):
     operation.
 
     Note:
-        **Directory buckets** - This functionality is not supported by directory
-        buckets.
+        **Directory buckets** - This functionality is not supported by
+        directory buckets.
     """
     un_modified_since_constraint: datetime | None = ...
-    """"""
     sse_aws_kms_key_id: str | None = ...
     """
     Specifies the KMS key ID (Key ID, Key ARN, or Key Alias) to use for
@@ -2154,27 +2130,28 @@ class S3CopyObjectOperation(_SerdeShape):
     ID.
 
     Note:
-        **Directory buckets** - If you specify `SSEAlgorithm` with `KMS`, you
-        must specify the ` SSEAwsKmsKeyId` parameter with the ID (Key ID or Key
-        ARN) of the KMS symmetric encryption customer managed key to use.
-        Otherwise, you get an HTTP `400 Bad Request` error. The key alias format
-        of the KMS key isn't supported. To encrypt new object copies in a
-        directory bucket with SSE-KMS, you must specify SSE-KMS as the directory
-        bucket's default encryption configuration with a KMS key (specifically,
-        a [customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
+        **Directory buckets** - If you specify `SSEAlgorithm` with `KMS`,
+        you must specify the ` SSEAwsKmsKeyId` parameter with the ID (Key ID
+        or Key ARN) of the KMS symmetric encryption customer managed key to
+        use. Otherwise, you get an HTTP `400 Bad Request` error. The key
+        alias format of the KMS key isn't supported. To encrypt new object
+        copies in a directory bucket with SSE-KMS, you must specify SSE-KMS
+        as the directory bucket's default encryption configuration with a
+        KMS key (specifically, a [customer managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
         The [Amazon Web Services managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-        (`aws/s3`) isn't supported. Your SSE-KMS configuration can only support
-        1 [customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        per directory bucket for the lifetime of the bucket. After you specify a
-        customer managed key for SSE-KMS as the bucket default encryption, you
-        can't override the customer managed key for the bucket's SSE-KMS
-        configuration. Then, when you specify server-side encryption settings
-        for new object copies with SSE-KMS, you must make sure the encryption
-        key is the same customer managed key that you specified for the
-        directory bucket's default encryption configuration.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
+        (`aws/s3`) isn't supported. Your SSE-KMS configuration can only
+        support 1 [customer managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+        per directory bucket for the lifetime of the bucket. After you
+        specify a customer managed key for SSE-KMS as the bucket default
+        encryption, you can't override the customer managed key for the
+        bucket's SSE-KMS configuration. Then, when you specify server-side
+        encryption settings for new object copies with SSE-KMS, you must
+        make sure the encryption key is the same customer managed key that
+        you specified for the directory bucket's default encryption
+        configuration.
     """
     target_key_prefix: str | None = ...
     """
@@ -2213,17 +2190,18 @@ class S3CopyObjectOperation(_SerdeShape):
     (SSE-KMS). Setting this header to `true` causes Amazon S3 to use an S3
     Bucket Key for object encryption with SSE-KMS.
 
-    Specifying this header with an *Copy* action doesn't affect
+    Specifying this header with an *Copy* action doesn’t affect
     *bucket-level* settings for S3 Bucket Key.
 
     Note:
-        **Directory buckets** - S3 Bucket Keys aren't supported, when you copy
-        SSE-KMS encrypted objects from general purpose buckets to directory
-        buckets, from directory buckets to general purpose buckets, or between
-        directory buckets, through [the Copy operation in Batch
-        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops).
-        In this case, Amazon S3 makes a call to KMS every time a copy request is
-        made for a KMS-encrypted object.
+        **Directory buckets** - S3 Bucket Keys aren't supported, when you
+        copy SSE-KMS encrypted objects from general purpose buckets to
+        directory buckets, from directory buckets to general purpose
+        buckets, or between directory buckets, through [the Copy operation
+        in Batch
+    Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops).
+        In this case, Amazon S3 makes a call to KMS every time a copy
+        request is made for a KMS-encrypted object.
     """
     checksum_algorithm: str | None = ...
     """
@@ -2266,16 +2244,16 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
     - **Directory buckets** - For example, to copy objects to a directory
       bucket named `destinationBucket` in the Availability Zone identified
       by the AZ ID `usw2-az1`, set the `TargetResource` property to
-      `arn:aws:s3express:`*`region`*`:`*`account_id`*`:/bucket/`*`destination_bucket_base_name`*`--`*`usw2-az1`*`--x-s3`.
+    `arn:aws:s3express:region:account_id:/bucket/destination_bucket_base_name--usw2-az1--x-s3`.
       A directory bucket as a destination bucket can be in Availability Zone
       or Local Zone.
 
       Note:
-        Copying objects across different Amazon Web Services Regions isn't
-        supported when the source or destination bucket is in Amazon Web
-        Services Local Zones. The source and destination buckets must have the
-        same parent Amazon Web Services Region. Otherwise, you get an HTTP
-        `400 Bad Request` error with the error code `InvalidRequest`.
+          Copying objects across different Amazon Web Services Regions isn't
+          supported when the source or destination bucket is in Amazon Web
+          Services Local Zones. The source and destination buckets must have
+          the same parent Amazon Web Services Region. Otherwise, you get an
+          HTTP `400 Bad Request` error with the error code `InvalidRequest`.
     """
     canned_access_control_list: str | None
     """
@@ -2288,12 +2266,11 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
         This functionality is not supported by directory buckets.
     """
     metadata_directive: str | None
-    """"""
     annotation_directive: str | None
     """
     Specifies whether the Batch Operations copy job copies object
-    annotations from the source object or skips them. If this property
-    isn't specified, `COPY` is the default behavior.
+    annotations from the source object or skips them. If this property isn't
+    specified, `COPY` is the default behavior.
 
     Valid Values: `COPY | EXCLUDE`
 
@@ -2301,7 +2278,6 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
         This functionality is not supported by directory buckets.
     """
     modified_since_constraint: datetime | None
-    """"""
     new_object_metadata: S3ObjectMetadata | S3ObjectMetadataDict | None
     """
     If you don't provide this parameter, Amazon S3 copies all the metadata
@@ -2316,10 +2292,11 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
     source objects are copied to destination objects by default.
 
     Note:
-        **Directory buckets** - Tags aren't supported by directory buckets. If
-        your source objects have tags and your destination bucket is a directory
-        bucket, specify an empty tag set in the `NewObjectTagging` field to
-        prevent copying the source object tags to the directory bucket.
+        **Directory buckets** - Tags aren't supported by directory buckets.
+        If your source objects have tags and your destination bucket is a
+        directory bucket, specify an empty tag set in the `NewObjectTagging`
+        field to prevent copying the source object tags to the directory
+        bucket.
     """
     redirect_location: str | None
     """
@@ -2342,11 +2319,10 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
     operation.
 
     Note:
-        **Directory buckets** - This functionality is not supported by directory
-        buckets.
+        **Directory buckets** - This functionality is not supported by
+        directory buckets.
     """
     un_modified_since_constraint: datetime | None
-    """"""
     sse_aws_kms_key_id: str | None
     """
     Specifies the KMS key ID (Key ID, Key ARN, or Key Alias) to use for
@@ -2355,27 +2331,28 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
     ID.
 
     Note:
-        **Directory buckets** - If you specify `SSEAlgorithm` with `KMS`, you
-        must specify the ` SSEAwsKmsKeyId` parameter with the ID (Key ID or Key
-        ARN) of the KMS symmetric encryption customer managed key to use.
-        Otherwise, you get an HTTP `400 Bad Request` error. The key alias format
-        of the KMS key isn't supported. To encrypt new object copies in a
-        directory bucket with SSE-KMS, you must specify SSE-KMS as the directory
-        bucket's default encryption configuration with a KMS key (specifically,
-        a [customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
+        **Directory buckets** - If you specify `SSEAlgorithm` with `KMS`,
+        you must specify the ` SSEAwsKmsKeyId` parameter with the ID (Key ID
+        or Key ARN) of the KMS symmetric encryption customer managed key to
+        use. Otherwise, you get an HTTP `400 Bad Request` error. The key
+        alias format of the KMS key isn't supported. To encrypt new object
+        copies in a directory bucket with SSE-KMS, you must specify SSE-KMS
+        as the directory bucket's default encryption configuration with a
+        KMS key (specifically, a [customer managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
         The [Amazon Web Services managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-        (`aws/s3`) isn't supported. Your SSE-KMS configuration can only support
-        1 [customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        per directory bucket for the lifetime of the bucket. After you specify a
-        customer managed key for SSE-KMS as the bucket default encryption, you
-        can't override the customer managed key for the bucket's SSE-KMS
-        configuration. Then, when you specify server-side encryption settings
-        for new object copies with SSE-KMS, you must make sure the encryption
-        key is the same customer managed key that you specified for the
-        directory bucket's default encryption configuration.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
+        (`aws/s3`) isn't supported. Your SSE-KMS configuration can only
+        support 1 [customer managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+        per directory bucket for the lifetime of the bucket. After you
+        specify a customer managed key for SSE-KMS as the bucket default
+        encryption, you can't override the customer managed key for the
+        bucket's SSE-KMS configuration. Then, when you specify server-side
+        encryption settings for new object copies with SSE-KMS, you must
+        make sure the encryption key is the same customer managed key that
+        you specified for the directory bucket's default encryption
+        configuration.
     """
     target_key_prefix: str | None
     """
@@ -2414,17 +2391,18 @@ class S3CopyObjectOperationDict(TypedDict, total=False):
     (SSE-KMS). Setting this header to `true` causes Amazon S3 to use an S3
     Bucket Key for object encryption with SSE-KMS.
 
-    Specifying this header with an *Copy* action doesn't affect
+    Specifying this header with an *Copy* action doesn’t affect
     *bucket-level* settings for S3 Bucket Key.
 
     Note:
-        **Directory buckets** - S3 Bucket Keys aren't supported, when you copy
-        SSE-KMS encrypted objects from general purpose buckets to directory
-        buckets, from directory buckets to general purpose buckets, or between
-        directory buckets, through [the Copy operation in Batch
-        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops).
-        In this case, Amazon S3 makes a call to KMS every time a copy request is
-        made for a KMS-encrypted object.
+        **Directory buckets** - S3 Bucket Keys aren't supported, when you
+        copy SSE-KMS encrypted objects from general purpose buckets to
+        directory buckets, from directory buckets to general purpose
+        buckets, or between directory buckets, through [the Copy operation
+        in Batch
+    Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops).
+        In this case, Amazon S3 makes a call to KMS every time a copy
+        request is made for a KMS-encrypted object.
     """
     checksum_algorithm: str | None
     """
@@ -2489,41 +2467,31 @@ class S3GlacierJobTier(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class S3Grant(_SerdeShape):
-    """"""
+    """Dataclass for S3Grant structure."""
 
     grantee: S3Grantee | None = ...
-    """"""
     permission: str | None = ...
-    """"""
 
 class S3GrantDict(TypedDict, total=False):
     """Dictionary form of `S3Grant`."""
 
     grantee: S3Grantee | S3GranteeDict | None
-    """"""
     permission: str | None
-    """"""
 
 @dataclass(kw_only=True)
 class S3Grantee(_SerdeShape):
-    """"""
+    """Dataclass for S3Grantee structure."""
 
     type_identifier: str | None = ...
-    """"""
     identifier: str | None = ...
-    """"""
     display_name: str | None = ...
-    """"""
 
 class S3GranteeDict(TypedDict, total=False):
     """Dictionary form of `S3Grantee`."""
 
     type_identifier: str | None
-    """"""
     identifier: str | None
-    """"""
     display_name: str | None
-    """"""
 
 class S3GranteeTypeIdentifier(UnknownEnumMixin, StrEnum):
     CANONICAL = "id"
@@ -2839,26 +2807,19 @@ class S3ObjectLockRetentionMode(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class S3ObjectMetadata(_SerdeShape):
-    """"""
+    """Dataclass for S3ObjectMetadata structure."""
 
     cache_control: str | None = ...
-    """"""
     content_disposition: str | None = ...
-    """"""
     content_encoding: str | None = ...
-    """"""
     content_language: str | None = ...
-    """"""
     user_metadata: dict[str, str] | None = ...
-    """"""
     content_length: int | None = ...
     """*This member has been deprecated.*"""
     content_md5: str | None = ...
     """*This member has been deprecated.*"""
     content_type: str | None = ...
-    """"""
     http_expires_date: datetime | None = ...
-    """"""
     requester_charged: bool | None = ...
     """*This member has been deprecated.*"""
     sse_algorithm: str | None = ...
@@ -2882,23 +2843,16 @@ class S3ObjectMetadataDict(TypedDict, total=False):
     """Dictionary form of `S3ObjectMetadata`."""
 
     cache_control: str | None
-    """"""
     content_disposition: str | None
-    """"""
     content_encoding: str | None
-    """"""
     content_language: str | None
-    """"""
     user_metadata: Mapping[str, str] | None
-    """"""
     content_length: int | None
     """*This member has been deprecated.*"""
     content_md5: str | None
     """*This member has been deprecated.*"""
     content_type: str | None
-    """"""
     http_expires_date: datetime | None
-    """"""
     requester_charged: bool | None
     """*This member has been deprecated.*"""
     sse_algorithm: str | None
@@ -2920,20 +2874,16 @@ class S3ObjectMetadataDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class S3ObjectOwner(_SerdeShape):
-    """"""
+    """Dataclass for S3ObjectOwner structure."""
 
     id: str | None = ...
-    """"""
     display_name: str | None = ...
-    """"""
 
 class S3ObjectOwnerDict(TypedDict, total=False):
     """Dictionary form of `S3ObjectOwner`."""
 
     id: str | None
-    """"""
     display_name: str | None
-    """"""
 
 class S3Permission(UnknownEnumMixin, StrEnum):
     FULL_CONTROL = "FULL_CONTROL"
@@ -3031,13 +2981,11 @@ class S3SetObjectAclOperation(_SerdeShape):
     """
 
     access_control_policy: S3AccessControlPolicy | None = ...
-    """"""
 
 class S3SetObjectAclOperationDict(TypedDict, total=False):
     """Dictionary form of `S3SetObjectAclOperation`."""
 
     access_control_policy: S3AccessControlPolicy | S3AccessControlPolicyDict | None
-    """"""
 
 @dataclass(kw_only=True)
 class S3SetObjectLegalHoldOperation(_SerdeShape):
@@ -3126,13 +3074,11 @@ class S3SetObjectTaggingOperation(_SerdeShape):
     """
 
     tag_set: list[S3Tag] | None = ...
-    """"""
 
 class S3SetObjectTaggingOperationDict(TypedDict, total=False):
     """Dictionary form of `S3SetObjectTaggingOperation`."""
 
     tag_set: Sequence[S3Tag | S3TagDict] | None
-    """"""
 
 class S3SSEAlgorithm(UnknownEnumMixin, StrEnum):
     AES256 = "AES256"
@@ -3271,7 +3217,7 @@ class ScopePermission(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class SelectionCriteria(_SerdeShape):
-    """"""
+    """Dataclass for SelectionCriteria structure."""
 
     delimiter: str | None = ...
     """A container for the delimiter of the selection criteria being used."""
@@ -3328,9 +3274,9 @@ class SourceSelectionCriteria(_SerdeShape):
     this element and set the `Status` of this element to `Enabled`.
 
     Note:
-        You must enable replica modification sync on the source and destination
-        buckets to replicate replica metadata changes between the source and the
-        replicas.
+        You must enable replica modification sync on the source and
+        destination buckets to replicate replica metadata changes between
+        the source and the replicas.
     """
 
 class SourceSelectionCriteriaDict(TypedDict, total=False):
@@ -3362,9 +3308,9 @@ class SourceSelectionCriteriaDict(TypedDict, total=False):
     this element and set the `Status` of this element to `Enabled`.
 
     Note:
-        You must enable replica modification sync on the source and destination
-        buckets to replicate replica metadata changes between the source and the
-        replicas.
+        You must enable replica modification sync on the source and
+        destination buckets to replicate replica metadata changes between
+        the source and the replicas.
     """
 
 @dataclass(kw_only=True)
@@ -3379,13 +3325,15 @@ class SSECFilterDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class SSEKMS(_SerdeShape):
-    """"""
+    """Dataclass for SSEKMS structure."""
 
     key_id: str
     """
     A container for the ARN of the SSE-KMS encryption. This property is
     read-only and follows the following format:
-    ` arn:aws:kms:`*`us-east-1`*`:`*`example-account-id`*`:key/`*`example-9a73-4afc-8d29-8f5900cef44e`*` `
+    `
+    arn:aws:kms:us-east-1:example-account-id:key/example-9a73-4afc-8d29-8f5900cef44e
+    `
     """
 
 class SSEKMSDict(TypedDict, total=False):
@@ -3395,7 +3343,9 @@ class SSEKMSDict(TypedDict, total=False):
     """
     A container for the ARN of the SSE-KMS encryption. This property is
     read-only and follows the following format:
-    ` arn:aws:kms:`*`us-east-1`*`:`*`example-account-id`*`:key/`*`example-9a73-4afc-8d29-8f5900cef44e`*` `
+    `
+    arn:aws:kms:us-east-1:example-account-id:key/example-9a73-4afc-8d29-8f5900cef44e
+    `
     """
 
 @dataclass(kw_only=True)
@@ -3497,7 +3447,7 @@ class SSEKMSFilterDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class SSES3(_SerdeShape):
-    """"""
+    """Dataclass for SSES3 structure."""
 
 class SSES3Dict(TypedDict, total=False):
     """Dictionary form of `SSES3`."""
@@ -3531,7 +3481,9 @@ class StorageLensAwsOrg(_SerdeShape):
     A container for the Amazon Resource Name (ARN) of the Amazon Web
     Services organization. This property is read-only and follows the
     following format:
-    ` arn:aws:organizations:`*`us-east-1`*`:`*`example-account-id`*`:organization/`*`o-ex2l495dck`*` `
+    `
+    arn:aws:organizations:us-east-1:example-account-id:organization/o-ex2l495dck
+    `
     """
 
 class StorageLensAwsOrgDict(TypedDict, total=False):
@@ -3542,7 +3494,9 @@ class StorageLensAwsOrgDict(TypedDict, total=False):
     A container for the Amazon Resource Name (ARN) of the Amazon Web
     Services organization. This property is read-only and follows the
     following format:
-    ` arn:aws:organizations:`*`us-east-1`*`:`*`example-account-id`*`:organization/`*`o-ex2l495dck`*` `
+    `
+    arn:aws:organizations:us-east-1:example-account-id:organization/o-ex2l495dck
+    `
     """
 
 @dataclass(kw_only=True)
@@ -3559,14 +3513,14 @@ class StorageLensConfiguration(_SerdeShape):
     include: Include | None = ...
     """
     A container for what is included in this configuration. This container
-    can only be valid if there is no `Exclude` container submitted, and
-    it's not empty.
+    can only be valid if there is no `Exclude` container submitted, and it's
+    not empty.
     """
     exclude: Exclude | None = ...
     """
     A container for what is excluded in this configuration. This container
-    can only be valid if there is no `Include` container submitted, and
-    it's not empty.
+    can only be valid if there is no `Include` container submitted, and it's
+    not empty.
     """
     data_export: StorageLensDataExport | None = ...
     """
@@ -3595,7 +3549,9 @@ class StorageLensConfiguration(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
     This property is read-only and follows the following format:
-    ` arn:aws:s3:`*`us-east-1`*`:`*`example-account-id`*`:storage-lens/`*`your-dashboard-name`*` `
+    `
+    arn:aws:s3:us-east-1:example-account-id:storage-lens/your-dashboard-name
+    `
     """
     prefix_delimiter: str | None = ...
     """
@@ -3606,14 +3562,12 @@ class StorageLensConfiguration(_SerdeShape):
 
     Note:
         - If either a prefix delimiter or existing delimiter is undefined,
-        Amazon S3 uses the delimiter that's defined.
-
-        - If both the prefix delimiter and existing delimiter are undefined, S3
-        uses `/` as the default delimiter.
-
+          Amazon S3 uses the delimiter that’s defined.
+        - If both the prefix delimiter and existing delimiter are undefined,
+          S3 uses `/` as the default delimiter.
         - When custom delimiters are used, both the prefix delimiter and
-        existing delimiter must specify the same special character. Otherwise,
-        your request results in an error.
+          existing delimiter must specify the same special character.
+          Otherwise, your request results in an error.
     """
     int_access_tiers: IntAccessTiers | None = ...
     """
@@ -3634,14 +3588,14 @@ class StorageLensConfigurationDict(TypedDict, total=False):
     include: Include | IncludeDict | None
     """
     A container for what is included in this configuration. This container
-    can only be valid if there is no `Exclude` container submitted, and
-    it's not empty.
+    can only be valid if there is no `Exclude` container submitted, and it's
+    not empty.
     """
     exclude: Exclude | ExcludeDict | None
     """
     A container for what is excluded in this configuration. This container
-    can only be valid if there is no `Include` container submitted, and
-    it's not empty.
+    can only be valid if there is no `Include` container submitted, and it's
+    not empty.
     """
     data_export: StorageLensDataExport | StorageLensDataExportDict | None
     """
@@ -3678,7 +3632,9 @@ class StorageLensConfigurationDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
     This property is read-only and follows the following format:
-    ` arn:aws:s3:`*`us-east-1`*`:`*`example-account-id`*`:storage-lens/`*`your-dashboard-name`*` `
+    `
+    arn:aws:s3:us-east-1:example-account-id:storage-lens/your-dashboard-name
+    `
     """
     prefix_delimiter: str | None
     """
@@ -3689,14 +3645,12 @@ class StorageLensConfigurationDict(TypedDict, total=False):
 
     Note:
         - If either a prefix delimiter or existing delimiter is undefined,
-        Amazon S3 uses the delimiter that's defined.
-
-        - If both the prefix delimiter and existing delimiter are undefined, S3
-        uses `/` as the default delimiter.
-
+          Amazon S3 uses the delimiter that’s defined.
+        - If both the prefix delimiter and existing delimiter are undefined,
+          S3 uses `/` as the default delimiter.
         - When custom delimiters are used, both the prefix delimiter and
-        existing delimiter must specify the same special character. Otherwise,
-        your request results in an error.
+          existing delimiter must specify the same special character.
+          Otherwise, your request results in an error.
     """
     int_access_tiers: IntAccessTiers | IntAccessTiersDict | None
     """
@@ -3873,17 +3827,13 @@ class StorageLensDataExportEncryption(_SerdeShape):
     """A container for the encryption of the S3 Storage Lens metrics exports."""
 
     sses3: SSES3 | None = ...
-    """"""
     ssekms: SSEKMS | None = ...
-    """"""
 
 class StorageLensDataExportEncryptionDict(TypedDict, total=False):
     """Dictionary form of `StorageLensDataExportEncryption`."""
 
     sses3: SSES3 | SSES3Dict | None
-    """"""
     ssekms: SSEKMS | SSEKMSDict | None
-    """"""
 
 @dataclass(kw_only=True)
 class StorageLensExpandedPrefixesDataExport(_SerdeShape):
@@ -4253,20 +4203,16 @@ class StorageLensTableDestinationDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class StorageLensTag(_SerdeShape):
-    """"""
+    """Dataclass for StorageLensTag structure."""
 
     key: str
-    """"""
     value: str
-    """"""
 
 class StorageLensTagDict(TypedDict, total=False):
     """Dictionary form of `StorageLensTag`."""
 
     key: Required[str]
-    """"""
     value: Required[str]
-    """"""
 
 @dataclass(kw_only=True)
 class SubmitMultiRegionAccessPointRoutesInput(_SerdeShape):
@@ -4330,7 +4276,7 @@ class Tag(_SerdeShape):
     """
     The key of the key-value pair of a tag added to your Amazon Web Services
     resource. A tag key can be up to 128 Unicode characters in length and is
-    case-sensitive. System created tags that begin with `aws:` aren't
+    case-sensitive. System created tags that begin with `aws:` aren’t
     supported.
     """
     value: str
@@ -4347,7 +4293,7 @@ class TagDict(TypedDict, total=False):
     """
     The key of the key-value pair of a tag added to your Amazon Web Services
     resource. A tag key can be up to 128 Unicode characters in length and is
-    case-sensitive. System created tags that begin with `aws:` aren't
+    case-sensitive. System created tags that begin with `aws:` aren’t
     supported.
     """
     value: Required[str]
@@ -4359,7 +4305,7 @@ class TagDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class Tagging(_SerdeShape):
-    """"""
+    """Dataclass for Tagging structure."""
 
     tag_set: list[S3Tag]
     """A collection for a set of tags."""
@@ -4425,7 +4371,7 @@ class TagResourceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class TooManyRequestsException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for TooManyRequestsException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -4632,9 +4578,8 @@ class UpdateAccessGrantsLocationOutput(_SerdeShape):
     """
     The S3 URI path of the location that you are updating. You cannot update
     the scope of the registered location. The location scope can be the
-    default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}.
+    default S3 location `s3://`, the S3 path to a bucket `s3://<bucket>`, or
+    the S3 path to a bucket and prefix `s3://<bucket>/<prefix>`.
     """
     iam_role_arn: str | None = ...
     """

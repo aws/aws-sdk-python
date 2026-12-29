@@ -13,7 +13,6 @@ _aRL = "autoRetryLimit"
 _me = "member"
 _sm = "smithy.api#input"
 _i = "ids"
-_smi = "smithy.api#required"
 _id = "id"
 _smit = "smithy.api#output"
 _sR = "serviceRole"
@@ -24,6 +23,7 @@ _smith = "smithy.api#default"
 _st = "status"
 _cT = "computeType"
 _n = "name"
+_ALM = "ARM_LAMBDA_MICROVM"
 _cC = "computeConfiguration"
 _f = "fleet"
 _re = "resource"
@@ -248,10 +248,9 @@ _rS = "rotateSecret"
 _UWO = "UpdateWebhookOutput"
 _UW = "UpdateWebhook"
 _C = "CodeBuild_20161006"
-_aw = "aws.auth#sigv4"
-_sCm = "smithy.protocols#rpcv2Cbor"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
+_sCm = "smithy.protocols#rpcv2Cbor"
 
 LANGUAGE_TYPE: StaticSchema = (
     14,
@@ -296,8 +295,14 @@ PLATFORM_TYPE: StaticSchema = (
     n0,
     _PT,
     0,
-    (_DEBIAN, _AL, _UBUNTU, _WS_),
-    ((-1, {_sV: _DEBIAN}), (-1, {_sV: _AL}), (-1, {_sV: _UBUNTU}), (-1, {_sV: _WS_})),
+    (_DEBIAN, _AL, _UBUNTU, _WS_, _ALM),
+    (
+        (-1, {_sV: _DEBIAN}),
+        (-1, {_sV: _AL}),
+        (-1, {_sV: _UBUNTU}),
+        (-1, {_sV: _WS_}),
+        (-1, {_sV: _ALM}),
+    ),
 )
 
 ENVIRONMENT_PLATFORM: StaticSchema = (
@@ -1475,10 +1480,7 @@ CODE_BUILD_20161006: StaticSchema = (
     n0,
     _C,
     {
-        _aw: MappingProxyType({"name": "codebuild"}),
-        _sCm: None,
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "CodeBuild",
                 "arnNamespace": "codebuild",
@@ -1487,5 +1489,7 @@ CODE_BUILD_20161006: StaticSchema = (
                 "endpointPrefix": "codebuild",
             }
         ),
+        _a_: None,
+        _sCm: None,
     },
 )

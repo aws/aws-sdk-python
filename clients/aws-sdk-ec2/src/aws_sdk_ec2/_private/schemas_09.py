@@ -75,7 +75,6 @@ _op = "optional"
 _IF = "InstanceFamily"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _ASll = "AllocationStrategy"
 _LP = "LOWEST_PRICE"
 _DIVERSIFIED = "DIVERSIFIED"
@@ -535,7 +534,7 @@ CREATE_DHCP_OPTIONS_INPUT: StaticSchema = (
     {_sSI: _cCDOR, _sm: None},
     (_DCh, _TSa, _DR),
     (
-        (NEW_DHCP_CONFIGURATION_LIST, {_aQN: _DChc, _sN: _dCh, _sO: None, _smi: None}),
+        (NEW_DHCP_CONFIGURATION_LIST, {_aQN: _DChc, _sO: None, _sN: _dCh, _smi: None}),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),

@@ -227,6 +227,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DELETE_BUCKET_TAGGING",
         "DATE",
         "DAYS",
+        "OBJECT_LOCK_RETENTION",
         "INVALID_REQUEST",
     ),
     (
@@ -351,12 +352,12 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LIFECYCLE_EXPIRATION",
         "OBJECT_SIZE_GREATER_THAN_BYTES",
         "OBJECT_SIZE_LESS_THAN_BYTES",
+        "LIFECYCLE_RULE_AND_OPERATOR",
         "REPLICATION_STATUS",
         "IS_TRUNCATED",
         "INITIATOR",
     ),
     (
-        "LIFECYCLE_RULE_AND_OPERATOR",
         "LIFECYCLE_RULE_FILTER",
         "VERSION_COUNT",
         "NONCURRENT_VERSION_EXPIRATION",
@@ -470,11 +471,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "EXISTING_OBJECT_REPLICATION",
         "REPLICATION_PREFIX_LIST",
         "REPLICATION_RULE_OR_OPERATOR",
-    ),
-    (
         "REPLICATION_RULE_NOT_OPERATOR",
         "REPLICATION_RULE_AND_OPERATOR",
         "REPLICATION_RULE_FILTER",
+    ),
+    (
         "PRIORITY",
         "REPLICA_MODIFICATIONS_STATUS",
         "REPLICA_MODIFICATIONS",
@@ -570,13 +571,12 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DEFAULT_RETENTION",
         "OBJECT_LOCK_RULE",
         "OBJECT_LOCK_CONFIGURATION",
-        "OBJECT_LOCK_RETENTION",
-    ),
-    (
-        "S3_REGIONAL_OR_S3_EXPRESS_BUCKET_ARN_STRING",
         "GET_OBJECT_RETENTION_INPUT",
         "GET_OBJECT_RETENTION_OUTPUT",
         "GET_OBJECT_RETENTION",
+    ),
+    (
+        "S3_REGIONAL_OR_S3_EXPRESS_BUCKET_ARN_STRING",
         "GET_OBJECT_TAGGING_INPUT",
         "GET_OBJECT_TAGGING_OUTPUT",
         "GET_OBJECT_TAGGING",
@@ -658,12 +658,12 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "ANNOTATION_COUNT",
         "CHECKSUM_ALGORITHM_LIST",
         "ANNOTATION_ENTRY",
-    ),
-    (
         "ANNOTATION_LIST",
         "MARKER",
         "MAX_KEYS",
         "OPTIONAL_OBJECT_ATTRIBUTES",
+    ),
+    (
         "OPTIONAL_OBJECT_ATTRIBUTES_LIST",
         "LIST_OBJECTS_INPUT",
         "LIST_OBJECTS_OUTPUT",
@@ -819,9 +819,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GLACIER_JOB_PARAMETERS",
         "KMS_CONTEXT",
         "ENCRYPTION",
-        "LOCATION_PREFIX",
     ),
     (
+        "LOCATION_PREFIX",
         "METADATA_ENTRY",
         "USER_METADATA",
         "S3_LOCATION",

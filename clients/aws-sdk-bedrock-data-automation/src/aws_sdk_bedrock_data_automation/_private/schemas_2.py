@@ -10,8 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockdataautomation"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sV = "smithy.api#enumValue"
 _IP = "IN_PROGRESS"
 _smit = "smithy.api#output"
@@ -28,7 +26,6 @@ _t = "tags"
 _DOCUMENT = "DOCUMENT"
 _bS = "blueprintStage"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _cTr = "creationTime"
 _lMT = "lastModifiedTime"
 _bV = "blueprintVersion"
@@ -57,7 +54,6 @@ _TRANSCRIPT = "TRANSCRIPT"
 _typ = "types"
 _ca = "category"
 _IAB = "IAB"
-_ASGFTu = "AudioStandardGenerativeFieldTypes"
 _ASGF = "AudioStandardGenerativeField"
 _ASOC = "AudioStandardOutputConfiguration"
 _e = "extraction"
@@ -199,18 +195,8 @@ _URO = "UntagResourceOutput"
 _cURRo = "com.amazonaws.bedrockdataautomation#UntagResourceResponse"
 _UR = "UntagResource"
 _ABKBTS = "AmazonBedrockKeystoneBuildTimeService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-
-AUDIO_STANDARD_GENERATIVE_FIELD_TYPES: StaticSchema = (
-    16,
-    n0,
-    _ASGFTu,
-    0,
-    (_me,),
-    ((lambda: schemas.AUDIO_STANDARD_GENERATIVE_FIELD_TYPE, 0),),
-)
 
 AUDIO_STANDARD_GENERATIVE_FIELD: StaticSchema = (
     18,
@@ -218,7 +204,10 @@ AUDIO_STANDARD_GENERATIVE_FIELD: StaticSchema = (
     _ASGF,
     0,
     (_stat, _typ),
-    ((lambda: schemas.STATE, 1), (AUDIO_STANDARD_GENERATIVE_FIELD_TYPES, 0)),
+    (
+        (lambda: schemas.STATE, 1),
+        (lambda: schemas.AUDIO_STANDARD_GENERATIVE_FIELD_TYPES, 0),
+    ),
 )
 
 AUDIO_STANDARD_OUTPUT_CONFIGURATION: StaticSchema = (
@@ -1114,8 +1103,7 @@ AMAZON_BEDROCK_KEYSTONE_BUILD_TIME_SERVICE: StaticSchema = (
     n0,
     _ABKBTS,
     {
-        _aw: MappingProxyType({"name": "bedrock"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock Data Automation",
                 "arnNamespace": "bedrock",

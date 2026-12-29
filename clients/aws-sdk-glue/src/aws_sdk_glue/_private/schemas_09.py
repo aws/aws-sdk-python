@@ -10,6 +10,7 @@ _k = "key"
 _v = "value"
 _NP = "NotificationProperty"
 _T = "Timeout"
+_A = "Action"
 _SC = "SecurityConfiguration"
 _m = "member"
 _sV = "smithy.api#enumValue"
@@ -19,11 +20,13 @@ _D = "Description"
 _V = "Value"
 _smit = "smithy.api#default"
 _S = "Schema"
+_Ta = "Table"
 _DISABLED = "DISABLED"
 _FAILED = "FAILED"
 _St = "Status"
 _EM = "ErrorMessage"
 _PROVISIONING = "PROVISIONING"
+_E = "Error"
 _Id = "Id"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
@@ -38,29 +41,32 @@ _SIc = "SchemaId"
 _SAc = "SchemaArn"
 _RN = "RegistryName"
 _SVI = "SchemaVersionId"
+_SD = "StorageDescriptor"
 _Lo = "Location"
 _PIa = "PartitionInput"
+_LAT = "LastAccessTime"
+_LATa = "LastAnalyzedTime"
 _CI = "CatalogId"
 _DN = "DatabaseName"
 _TN = "TableName"
+_VIe = "VersionId"
 _COr = "CreatedOn"
 _Ro = "Role"
+_Sta = "State"
 _READY = "READY"
 _STOPPING = "STOPPING"
 _COom = "CompletedOn"
 _Tag = "Tags"
-_NONE = "NONE"
 _ET = "ExecutionTime"
 _TIMEOUT = "TIMEOUT"
 _NOW = "NumberOfWorkers"
 _WT = "WorkerType"
 _GV = "GlueVersion"
 _CTrea = "CreatedTimestamp"
+_PKa = "PartitionKeys"
 _STRUCT = "STRUCT"
 _Ke = "Keys"
 _So = "Source"
-_JSON = "JSON"
-_AVRO = "AVRO"
 _PVy = "PythonVersion"
 _Conn = "Connections"
 _ECx = "ExecutionClass"
@@ -69,7 +75,7 @@ _JM = "JobMode"
 _MW = "MaintenanceWindow"
 _MR = "MaxRetries"
 _SCD = "SourceControlDetails"
-_DELETING = "DELETING"
+_Ow = "Owner"
 _SIo = "SourceId"
 _JRQE = "JobRunQueuingEnabled"
 _ACl = "AllocatedCapacity"
@@ -80,16 +86,16 @@ _NT = "NodeType"
 _TIr = "TransformId"
 _ROe = "RequestOrigin"
 _DFa = "DataFormat"
-_PROTOBUF = "PROTOBUF"
-_SDSc = "SchemaDefinitionString"
 _SDc = "SchemaDefinition"
+_Ret = "Retention"
 _PYTHON = "PYTHON"
 _GTlu = "GlueTables"
+_TTa = "TargetTable"
 _KKI = "KmsKeyId"
+_CTreat = "CreateTime"
 _RAes = "ResourceArn"
 _STC = "SourceTableConfig"
 _Fie = "Fields"
-_FULL = "FULL"
 _TTC = "TargetTableConfig"
 _PSa = "PartitionSpec"
 _CITPI = "CreateIntegrationTablePropertiesInput"
@@ -140,19 +146,10 @@ _cCRR = "com.amazonaws.glue#CreateRegistryResponse"
 _RAeg = "RegistryArn"
 _CR = "CreateRegistry"
 _Compat = "Compatibility"
-_BACKWARD = "BACKWARD"
-_BA = "BACKWARD_ALL"
-_FORWARD = "FORWARD"
-_FA_ = "FORWARD_ALL"
-_FA__ = "FULL_ALL"
 _RIeg = "RegistryId"
 _CSIr = "CreateSchemaInput"
-_SCNc = "SchemaCheckpointNumber"
 _SSch = "SchemaStatus"
-_AVAILABLE = "AVAILABLE"
-_PENDING = "PENDING"
 _SVS = "SchemaVersionStatus"
-_FAILURE = "FAILURE"
 _CSOr = "CreateSchemaOutput"
 _cCSRom = "com.amazonaws.glue#CreateSchemaResponse"
 _SCc = "SchemaCheckpoint"
@@ -214,6 +211,7 @@ _cCSRomama = "com.amazonaws.glue#CreateSessionRequest"
 _Comm = "Command"
 _ITd = "IdleTimeout"
 _DA = "DefaultArguments"
+_DVo = "DoubleValue"
 _SSe = "SessionStatus"
 _Ses = "Session"
 _Prog = "Progress"
@@ -260,24 +258,33 @@ _WO = "WriteOrder"
 _Prop = "Properties"
 _MO = "MetadataOperation"
 _CREATE = "CREATE"
-_RSeg = "RegistryStatus"
+_FT = "FederatedTable"
+_VOT = "ViewOriginalText"
+_VET = "ViewExpandedText"
+_TTab = "TableType"
+_VDi = "ViewDefinition"
+_UTp = "UpdateTime"
+_OSLr = "OrchestrationStringList"
+_SDtat = "StatusDetails"
+_ITM = "IcebergTableMetadata"
+_RLSP = "RLSProperties"
+_IRWLF = "IsRegisteredWithLakeFormation"
+_RCeq = "RequestedChange"
+_VVi = "ViewValidations"
+_CBre = "CreatedBy"
+_IMDV = "IsMultiDialectView"
+_IMV = "IsMaterializedView"
+_TSa = "TableStatus"
+_RBeq = "RequestedBy"
+_UBpda = "UpdatedBy"
+_RTeq = "RequestTime"
+_Det = "Details"
 _CGCNo = "CodeGenConfigurationNodes"
 _CJI = "CreateJobInput"
 _cCJRo = "com.amazonaws.glue#CreateJobRequest"
 _LUogr = "LogUri"
 _NOA = "NonOverridableArguments"
 _CJ = "CreateJob"
-
-DATA_FORMAT: StaticSchema = (
-    14,
-    n0,
-    _DFa,
-    0,
-    (_AVRO, _JSON, _PROTOBUF),
-    ((-1, {_sV: _AVRO}), (-1, {_sV: _JSON}), (-1, {_sV: _PROTOBUF})),
-)
-
-SCHEMA_DEFINITION_STRING: StaticSchema = (3, n0, _SDSc, 0)
 
 CREATE_INTEGRATION_TABLE_PROPERTIES_INPUT: StaticSchema = (
     18,
@@ -645,36 +652,6 @@ CREATE_REGISTRY: StaticOperationSchema = (
     ),
 )
 
-COMPATIBILITY: StaticSchema = (
-    14,
-    n0,
-    _Compat,
-    0,
-    (_NONE, _DISABLED, _BACKWARD, _BA, _FORWARD, _FA_, _FULL, _FA__),
-    (
-        (-1, {_sV: _NONE}),
-        (-1, {_sV: _DISABLED}),
-        (-1, {_sV: _BACKWARD}),
-        (-1, {_sV: _BA}),
-        (-1, {_sV: _FORWARD}),
-        (-1, {_sV: _FA_}),
-        (-1, {_sV: _FULL}),
-        (-1, {_sV: _FA__}),
-    ),
-)
-
-REGISTRY_ID: StaticSchema = (
-    18,
-    n0,
-    _RIeg,
-    0,
-    (_RN, _RAeg),
-    (
-        (lambda: schemas.SCHEMA_REGISTRY_NAME_STRING, 0),
-        (lambda: schemas.GLUE_RESOURCE_ARN, 0),
-    ),
-)
-
 CREATE_SCHEMA_INPUT: StaticSchema = (
     18,
     n0,
@@ -682,13 +659,13 @@ CREATE_SCHEMA_INPUT: StaticSchema = (
     {_smith: None},
     (_RIeg, _SN, _DFa, _Compat, _D, _Tag, _SDc),
     (
-        (REGISTRY_ID, 0),
+        (lambda: schemas.REGISTRY_ID, 0),
         (lambda: schemas.SCHEMA_REGISTRY_NAME_STRING, 1),
-        (DATA_FORMAT, 1),
-        (COMPATIBILITY, 0),
+        (lambda: schemas.DATA_FORMAT, 1),
+        (lambda: schemas.COMPATIBILITY, 0),
         (lambda: schemas.DESCRIPTION_STRING, 0),
         (lambda: schemas.TAGS_MAP, 0),
-        (SCHEMA_DEFINITION_STRING, 0),
+        (lambda: schemas.SCHEMA_DEFINITION_STRING, 0),
     ),
 )
 
@@ -719,15 +696,15 @@ CREATE_SCHEMA_OUTPUT: StaticSchema = (
         (lambda: schemas.SCHEMA_REGISTRY_NAME_STRING, 0),
         (lambda: schemas.GLUE_RESOURCE_ARN, 0),
         (lambda: schemas.DESCRIPTION_STRING, 0),
-        (DATA_FORMAT, 0),
-        (COMPATIBILITY, 0),
-        (lambda: SCHEMA_CHECKPOINT_NUMBER, 0),
+        (lambda: schemas.DATA_FORMAT, 0),
+        (lambda: schemas.COMPATIBILITY, 0),
+        (lambda: schemas.SCHEMA_CHECKPOINT_NUMBER, 0),
         (lambda: schemas.VERSION_LONG_NUMBER, 0),
         (lambda: schemas.VERSION_LONG_NUMBER, 0),
-        (lambda: SCHEMA_STATUS, 0),
+        (lambda: schemas.SCHEMA_STATUS, 0),
         (lambda: schemas.TAGS_MAP, 0),
         (lambda: schemas.SCHEMA_VERSION_ID_STRING, 0),
-        (lambda: SCHEMA_VERSION_STATUS, 0),
+        (lambda: schemas.SCHEMA_VERSION_STATUS, 0),
     ),
 )
 
@@ -746,31 +723,6 @@ CREATE_SCHEMA: StaticOperationSchema = (
         lambda: schemas.INTERNAL_SERVICE_EXCEPTION,
         lambda: schemas.INVALID_INPUT_EXCEPTION,
         lambda: schemas.RESOURCE_NUMBER_LIMIT_EXCEEDED_EXCEPTION,
-    ),
-)
-
-SCHEMA_CHECKPOINT_NUMBER: StaticSchema = (8, n0, _SCNc, 0)
-
-SCHEMA_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SSch,
-    0,
-    (_AVAILABLE, _PENDING, _DELETING),
-    ((-1, {_sV: _AVAILABLE}), (-1, {_sV: _PENDING}), (-1, {_sV: _DELETING})),
-)
-
-SCHEMA_VERSION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SVS,
-    0,
-    (_AVAILABLE, _PENDING, _FAILURE, _DELETING),
-    (
-        (-1, {_sV: _AVAILABLE}),
-        (-1, {_sV: _PENDING}),
-        (-1, {_sV: _FAILURE}),
-        (-1, {_sV: _DELETING}),
     ),
 )
 
@@ -1099,6 +1051,8 @@ CREATE_SESSION: StaticOperationSchema = (
 
 IDLE_TIMEOUT: StaticSchema = (7, n0, _ITd, 0)
 
+DOUBLE_VALUE: StaticSchema = (10, n0, _DVo, {_smit: 0})
+
 SESSION_STATUS: StaticSchema = (
     14,
     n0,
@@ -1153,7 +1107,7 @@ SESSION: StaticSchema = (
         (SESSION_COMMAND, 0),
         (ORCHESTRATION_ARGUMENTS_MAP, 0),
         (lambda: schemas.CONNECTIONS_LIST, 0),
-        (lambda: schemas.DOUBLE_VALUE, {_smit: 0}),
+        (DOUBLE_VALUE, {_smit: 0}),
         (lambda: schemas.NULLABLE_DOUBLE, 0),
         (lambda: schemas.NAME_STRING, 0),
         (lambda: schemas.GLUE_VERSION_STRING, 0),
@@ -1334,11 +1288,103 @@ CREATE_ICEBERG_TABLE_INPUT: StaticSchema = (
 
 METADATA_OPERATION: StaticSchema = (14, n0, _MO, 0, (_CREATE,), ((-1, {_sV: _CREATE}),))
 
-REGISTRY_STATUS: StaticSchema = (
-    14,
+ORCHESTRATION_STRING_LIST: StaticSchema = (
+    16,
     n0,
-    _RSeg,
+    _OSLr,
     0,
-    (_AVAILABLE, _DELETING),
-    ((-1, {_sV: _AVAILABLE}), (-1, {_sV: _DELETING})),
+    (_m,),
+    ((lambda: schemas.GENERIC_STRING, 0),),
+)
+
+STATUS_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _SDtat,
+    0,
+    (_RCeq, _VVi),
+    ((lambda: TABLE, 0), (lambda: schemas.VIEW_VALIDATION_LIST, 0)),
+)
+
+TABLE: StaticSchema = (
+    18,
+    n0,
+    _Ta,
+    0,
+    (
+        _N,
+        _DN,
+        _D,
+        _Ow,
+        _CTreat,
+        _UTp,
+        _LAT,
+        _LATa,
+        _Ret,
+        _SD,
+        _PKa,
+        _VOT,
+        _VET,
+        _TTab,
+        _Par,
+        _CBre,
+        _IRWLF,
+        _TTa,
+        _CI,
+        _VIe,
+        _FT,
+        _VDi,
+        _IMDV,
+        _IMV,
+        _ITM,
+        _St,
+        _RLSP,
+    ),
+    (
+        (lambda: schemas.NAME_STRING, 1),
+        (lambda: schemas.NAME_STRING, 0),
+        (lambda: schemas.DESCRIPTION_STRING, 0),
+        (lambda: schemas.NAME_STRING, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.NON_NEGATIVE_INTEGER, {_smit: 0}),
+        (lambda: schemas.STORAGE_DESCRIPTOR, 0),
+        (lambda: schemas.COLUMN_LIST, 0),
+        (lambda: schemas.VIEW_TEXT_STRING, 0),
+        (lambda: schemas.VIEW_TEXT_STRING, 0),
+        (lambda: schemas.TABLE_TYPE_STRING, 0),
+        (lambda: schemas.PARAMETERS_MAP, 0),
+        (lambda: schemas.NAME_STRING, 0),
+        (lambda: schemas.BOOLEAN, {_smit: False}),
+        (lambda: schemas.TABLE_IDENTIFIER, 0),
+        (lambda: schemas.CATALOG_ID_STRING, 0),
+        (lambda: schemas.VERSION_STRING, 0),
+        (lambda: schemas.FEDERATED_TABLE, 0),
+        (lambda: schemas.VIEW_DEFINITION, 0),
+        (lambda: schemas.NULLABLE_BOOLEAN, 0),
+        (lambda: schemas.NULLABLE_BOOLEAN, 0),
+        (lambda: schemas.ICEBERG_TABLE_METADATA, 0),
+        (lambda: TABLE_STATUS, 0),
+        (lambda: schemas.RLS_PROPERTIES, 0),
+    ),
+)
+
+TABLE_STATUS: StaticSchema = (
+    18,
+    n0,
+    _TSa,
+    0,
+    (_RBeq, _UBpda, _RTeq, _UTp, _A, _Sta, _E, _Det),
+    (
+        (lambda: schemas.NAME_STRING, 0),
+        (lambda: schemas.NAME_STRING, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.RESOURCE_ACTION, 0),
+        (lambda: schemas.RESOURCE_STATE, 0),
+        (lambda: schemas.ERROR_DETAIL, 0),
+        (STATUS_DETAILS, 0),
+    ),
 )

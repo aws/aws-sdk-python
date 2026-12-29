@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from .models import (
         AddLayerVersionPermissionOutput,
         AddPermissionOutput,
+        CancelDurableExecutionJobOutput,
         CheckpointDurableExecutionOutput,
         CreateAliasOutput,
         CreateCapacityProviderOutput,
@@ -56,6 +57,7 @@ if TYPE_CHECKING:
         GetCapacityProviderOutput,
         GetCodeSigningConfigOutput,
         GetDurableExecutionHistoryOutput,
+        GetDurableExecutionJobOutput,
         GetDurableExecutionOutput,
         GetDurableExecutionStateOutput,
         GetEventSourceMappingOutput,
@@ -80,6 +82,7 @@ if TYPE_CHECKING:
         ListAliasesOutput,
         ListCapacityProvidersOutput,
         ListCodeSigningConfigsOutput,
+        ListDurableExecutionJobsOutput,
         ListDurableExecutionsByFunctionOutput,
         ListEventSourceMappingsOutput,
         ListFunctionEventInvokeConfigsOutput,
@@ -110,6 +113,7 @@ if TYPE_CHECKING:
         SendDurableExecutionCallbackHeartbeatOutput,
         SendDurableExecutionCallbackSuccessOutput,
         StopDurableExecutionOutput,
+        StopDurableExecutionsByFunctionOutput,
         TagResourceOutput,
         UntagResourceOutput,
         UpdateAliasOutput,
@@ -182,15 +186,12 @@ class LambdaClient(AwsClient[LambdaConfig]):
     - Microsoft Windows versions that have updates from January 2005 or
       later installed contain at least one of the required CAs in their
       trust list.
-
     - Mac OS X 10.4 with Java for Mac OS X 10.4 Release 5 (February 2007),
       Mac OS X 10.5 (October 2007), and later versions contain at least one
       of the required CAs in their trust list.
-
     - Red Hat Enterprise Linux 5 (March 2007), 6, and 7 and CentOS 5, 6, and
       7 all contain at least one of the required CAs in their default
       trusted CA list.
-
     - Java 1.4.2_12 (May 2006), 5 Update 2 (March 2005), and all later
       versions, including Java 6 (December 2006), 7, and 8, contain at least
       one of the required CAs in their default trusted CA list.
@@ -200,9 +201,7 @@ class LambdaClient(AwsClient[LambdaConfig]):
     your client machines support any of the following CAs:
 
     - Amazon Root CA 1
-
     - Starfield Services Root Certificate Authority - G2
-
     - Starfield Class 2 Certification Authority
 
     Root certificates from the first two authorities are available from
@@ -329,6 +328,60 @@ class LambdaClient(AwsClient[LambdaConfig]):
         return self._invoke(
             self._select_input(_models.ADD_PERMISSION, args, kwargs),
             _models.ADD_PERMISSION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def cancel_durable_execution_job(
+        self,
+        request: _models.CancelDurableExecutionJobInput
+        | _models.CancelDurableExecutionJobInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CancelDurableExecutionJobOutput: ...
+
+    @_overload
+    def cancel_durable_execution_job(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CancelDurableExecutionJobInputDict],
+    ) -> CancelDurableExecutionJobOutput:
+        """
+        Cancels a job. The job status changes to `CANCELLING`, and then to
+        `CANCELLED`. If the job finishes before Lambda processes the
+        cancellation, its status changes to `COMPLETED`, `FAILED`, or
+        `TIMED_OUT` instead. Executions that the job already stopped stay
+        stopped.
+
+        If the job status is already `CANCELLING` or `CANCELLED`, this operation
+        returns a successful response with the current status. If the job
+        already finished with the status `COMPLETED`, `FAILED`, or `TIMED_OUT`,
+        this operation returns a `ResourceConflictException`.
+
+        For more information, see [Cancelling a
+        job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CancelDurableExecutionJobOutput`.
+        """
+
+    def cancel_durable_execution_job(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CancelDurableExecutionJobOutput:
+        return self._invoke(
+            self._select_input(_models.CANCEL_DURABLE_EXECUTION_JOB, args, kwargs),
+            _models.CANCEL_DURABLE_EXECUTION_JOB,
             [],
             plugins,
         )
@@ -548,74 +601,59 @@ class LambdaClient(AwsClient[LambdaConfig]):
         following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
         - [Amazon
           MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html)
-
         - [Apache
           Kafka](https://docs.aws.amazon.com/lambda/latest/dg/kafka-smaa.html)
-
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
 
         The following error handling options are available for stream sources
         (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):
 
-        - `BisectBatchOnFunctionError` -- If the function returns an error,
-          split the batch in two and retry.
-
-        - `MaximumRecordAgeInSeconds` -- Discard records older than the
-          specified age. The default value is infinite (-1). When set to
-          infinite (-1), failed records are retried until the record expires
-
-        - `MaximumRetryAttempts` -- Discard records after the specified number
-          of retries. The default value is infinite (-1). When set to infinite
+        - `BisectBatchOnFunctionError` – If the function returns an error, split
+          the batch in two and retry.
+        - `MaximumRecordAgeInSeconds` – Discard records older than the specified
+          age. The default value is infinite (-1). When set to infinite (-1),
+          failed records are retried until the record expires
+        - `MaximumRetryAttempts` – Discard records after the specified number of
+          retries. The default value is infinite (-1). When set to infinite
           (-1), failed records are retried until the record expires.
-
-        - `OnFailure` -- Send discarded records to an Amazon SQS queue, Amazon
+        - `OnFailure` – Send discarded records to an Amazon SQS queue, Amazon
           SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see
           [Adding a
-          destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
+        destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
 
         The following option is available only for DynamoDB and Kinesis event
         sources:
 
-        - `ParallelizationFactor` -- Process multiple batches from each shard
+        - `ParallelizationFactor` – Process multiple batches from each shard
           concurrently.
 
         For information about which configuration parameters apply to each event
         source, see the following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
         - [Amazon
-          MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
-
+        MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
         - [Apache
-          Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
-
+        Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
 
         Args:
             plugins:
@@ -816,6 +854,12 @@ class LambdaClient(AwsClient[LambdaConfig]):
         based on attributes with ABAC
         authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html).
         To add a version to the layer, use PublishLayerVersion.
+
+        If the layer name has versions but no layer resource, those versions
+        become versions of the new layer. Lambda uses the layer's tags for ABAC
+        on requests for those versions. The versions and their permissions don't
+        change. If a layer with this name already exists, `CreateLayer` returns
+        `ResourceConflictException`.
 
         The layer's `State` is `Pending` until the layer is ready. Use GetLayer
         to check when the `State` is `Active`.
@@ -1091,8 +1135,8 @@ class LambdaClient(AwsClient[LambdaConfig]):
         DeleteAlias.
 
         Note:
-            A deleted Lambda function cannot be recovered. Ensure that you specify
-            the correct function name and version before deleting.
+            A deleted Lambda function cannot be recovered. Ensure that you
+            specify the correct function name and version before deleting.
 
         To delete Lambda event source mappings that invoke a function, use
         DeleteEventSourceMapping. For Amazon Web Services services and resources
@@ -1273,9 +1317,9 @@ class LambdaClient(AwsClient[LambdaConfig]):
         **kwargs: _Unpack[_models.DeleteFunctionUrlConfigInputDict],
     ) -> DeleteFunctionUrlConfigOutput:
         """
-        Deletes a Lambda function URL. When you delete a function URL, you
-        can't recover it. Creating a new function URL results in a different
-        URL address.
+        Deletes a Lambda function URL. When you delete a function URL, you can't
+        recover it. Creating a new function URL results in a different URL
+        address.
 
         Args:
             plugins:
@@ -1322,9 +1366,10 @@ class LambdaClient(AwsClient[LambdaConfig]):
         each version and the tags of the layer.
 
         The layer enters the `Deleting` state and might not be deleted
-        immediately. You can't recover a deleted layer. If the layer name has
-        versions but no layer resource, `DeleteLayer` returns
-        `ResourceNotFoundException`.
+        immediately. You can't recover a deleted layer. After you delete a
+        layer, it can take several minutes before you can create a layer with
+        the same name. If the layer name has versions but no layer resource,
+        `DeleteLayer` returns `ResourceNotFoundException`.
 
         Args:
             plugins:
@@ -1807,6 +1852,54 @@ class LambdaClient(AwsClient[LambdaConfig]):
             output_token=("next_marker",),
             items=("events",),
             stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def get_durable_execution_job(
+        self,
+        request: _models.GetDurableExecutionJobInput
+        | _models.GetDurableExecutionJobInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetDurableExecutionJobOutput: ...
+
+    @_overload
+    def get_durable_execution_job(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetDurableExecutionJobInputDict],
+    ) -> GetDurableExecutionJobOutput:
+        """
+        Returns details about a job, including its status. For a
+        `StopDurableExecutionsByFunction` job, the response also includes the
+        filters that you specified and how many executions the job has stopped.
+        Lambda keeps a job for at least 90 days after it finishes.
+
+        For more information, see [Tracking
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetDurableExecutionJobOutput`.
+        """
+
+    def get_durable_execution_job(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetDurableExecutionJobOutput:
+        return self._invoke(
+            self._select_input(_models.GET_DURABLE_EXECUTION_JOB, args, kwargs),
+            _models.GET_DURABLE_EXECUTION_JOB,
+            [],
+            plugins,
         )
 
     @_overload
@@ -2843,8 +2936,8 @@ class LambdaClient(AwsClient[LambdaConfig]):
         **kwargs: _Unpack[_models.GetLayerInputDict],
     ) -> _models.GetLayerOutput | None:
         """
-        Waits for the layer's State to be Active. This waiter uses GetLayer
-        API. This should be used after new layer creation.
+        Waits for the layer's State to be Active. This waiter uses GetLayer API.
+        This should be used after new layer creation.
 
         Polls `get_layer` until the LayerActive waiter succeeds or fails.
 
@@ -3248,12 +3341,12 @@ class LambdaClient(AwsClient[LambdaConfig]):
         **kwargs: _Unpack[_models.GetRuntimeManagementConfigInputDict],
     ) -> GetRuntimeManagementConfigOutput:
         """
-        Retrieves the runtime management configuration for a function's
-        version. If the runtime update mode is **Manual**, this includes the ARN
-        of the runtime version and the runtime update mode. If the runtime
-        update mode is **Auto** or **Function update**, this includes the
-        runtime update mode and `null` is returned for the ARN. For more
-        information, see [Runtime
+        Retrieves the runtime management configuration for a function's version.
+        If the runtime update mode is **Manual**, this includes the ARN of the
+        runtime version and the runtime update mode. If the runtime update mode
+        is **Auto** or **Function update**, this includes the runtime update
+        mode and `null` is returned for the ARN. For more information, see
+        [Runtime
         updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html).
 
         Args:
@@ -3400,10 +3493,11 @@ class LambdaClient(AwsClient[LambdaConfig]):
         Note:
             The payload limit is 256KB. For larger payloads, for up to 1MB, use
             Invoke.
+
         Note:
-            If you do use the InvokeAsync action, note that it doesn't support the
-            use of X-Ray active tracing. Trace ID is not propagated to the function,
-            even if X-Ray active tracing is turned on.
+            If you do use the InvokeAsync action, note that it doesn't support
+            the use of X-Ray active tracing. Trace ID is not propagated to the
+            function, even if X-Ray active tracing is turned on.
 
         Args:
             plugins:
@@ -3808,6 +3902,128 @@ class LambdaClient(AwsClient[LambdaConfig]):
         )
 
     @_overload
+    def list_durable_execution_jobs(
+        self,
+        request: _models.ListDurableExecutionJobsInput
+        | _models.ListDurableExecutionJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListDurableExecutionJobsOutput: ...
+
+    @_overload
+    def list_durable_execution_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListDurableExecutionJobsInputDict],
+    ) -> ListDurableExecutionJobsOutput:
+        """
+        Returns the jobs for a Lambda durable function, newest first. You can
+        filter the results by job status, job type, and whether the job is a dry
+        run.
+
+        If you specify a version in `FunctionName` or `Qualifier`, this
+        operation returns only the jobs that you started for that version, not
+        jobs that cover all versions. If you don't specify a version, this
+        operation returns every job for the function. A job that you just
+        started might not appear right away. To get a job by ID, call
+        `GetDurableExecutionJob`.
+
+        For more information, see [Tracking
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListDurableExecutionJobsOutput`.
+        """
+
+    def list_durable_execution_jobs(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListDurableExecutionJobsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_DURABLE_EXECUTION_JOBS, args, kwargs),
+            _models.LIST_DURABLE_EXECUTION_JOBS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_durable_execution_jobs(
+        self,
+        request: _models.ListDurableExecutionJobsInput
+        | _models.ListDurableExecutionJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]: ...
+
+    @_overload
+    def paginate_list_durable_execution_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDurableExecutionJobsInputDict],
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]:
+        """
+        Iterates the pages of the ListDurableExecutionJobs operation.
+
+        Takes the same request as `list_durable_execution_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDurableExecutionJobsOutput` pages.
+        """
+
+    def paginate_list_durable_execution_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionJobsOutput, _models.DurableExecutionJob
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DURABLE_EXECUTION_JOBS, args, kwargs),
+                _models.LIST_DURABLE_EXECUTION_JOBS,
+            ),
+            self.list_durable_execution_jobs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("jobs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_durable_executions_by_function(
         self,
         request: _models.ListDurableExecutionsByFunctionInput
@@ -4182,9 +4398,9 @@ class LambdaClient(AwsClient[LambdaConfig]):
         Note:
             The `ListFunctions` operation returns a subset of the
             FunctionConfiguration fields. To get the additional fields (State,
-            StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason,
-            LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or
-            version, use GetFunction.
+            StateReasonCode, StateReason, LastUpdateStatus,
+            LastUpdateStatusReason, LastUpdateStatusReasonCode,
+            RuntimeVersionConfig) for a function or version, use GetFunction.
 
         Args:
             plugins:
@@ -5595,9 +5811,9 @@ class LambdaClient(AwsClient[LambdaConfig]):
         a function, function version, or function alias).
 
         Warning:
-            This operation replaces any existing policy on the Lambda resource. If
-            you previously added permissions using the AddPermission operation, the
-            new policy overwrites those permissions.
+            This operation replaces any existing policy on the Lambda resource.
+            If you previously added permissions using the AddPermission
+            operation, the new policy overwrites those permissions.
 
         Args:
             plugins:
@@ -5990,6 +6206,82 @@ class LambdaClient(AwsClient[LambdaConfig]):
         )
 
     @_overload
+    def stop_durable_executions_by_function(
+        self,
+        request: _models.StopDurableExecutionsByFunctionInput
+        | _models.StopDurableExecutionsByFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StopDurableExecutionsByFunctionOutput: ...
+
+    @_overload
+    def stop_durable_executions_by_function(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StopDurableExecutionsByFunctionInputDict],
+    ) -> StopDurableExecutionsByFunctionOutput:
+        """
+        Starts a [durable execution
+        job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html)
+        that stops the durable executions of a Lambda durable function that
+        match the filters. Stopped executions change to `STOPPED` and can't be
+        resumed. You get a job ID back right away. To track the job, call
+        `GetDurableExecutionJob`, and to stop it, call
+        `CancelDurableExecutionJob`.
+
+        To use this operation, you must also have permission for
+        `lambda:StopDurableExecution` on the function's durable executions,
+        because the job stops each execution by calling `StopDurableExecution`
+        as you. If a stop request is denied or fails with an error that can't be
+        retried, the job fails, and `FailureReason` says why. Executions that
+        the job already stopped stay stopped. For more information, see
+        [Permissions for durable execution
+        jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions).
+
+        The job can miss an execution that changes status while the job runs, or
+        one that started shortly before the job and isn't listed yet. If
+        matching executions remain after the job finishes, start another job.
+
+        A function version can have one active job (status `IN_PROGRESS` or
+        `CANCELLING`), and a job that covers all versions blocks every other job
+        for the function. A conflicting request returns a
+        `ResourceConflictException`. An account can have up to 5 active jobs in
+        each Amazon Web Services Region. Beyond that, this operation returns a
+        `TooManyRequestsException` with the reason `ConcurrentJobLimitExceeded`.
+        Wait for a job to finish, or cancel one, before you start another. For
+        more information, see [Stop job
+        limits](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits).
+
+        For more information, see [Stopping executions in
+        bulk](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StopDurableExecutionsByFunctionOutput`.
+        """
+
+    def stop_durable_executions_by_function(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StopDurableExecutionsByFunctionOutput:
+        return self._invoke(
+            self._select_input(
+                _models.STOP_DURABLE_EXECUTIONS_BY_FUNCTION, args, kwargs
+            ),
+            _models.STOP_DURABLE_EXECUTIONS_BY_FUNCTION,
+            [],
+            plugins,
+        )
+
+    @_overload
     def tag_resource(
         self,
         request: _models.TagResourceInput | _models.TagResourceInputDict,
@@ -6231,74 +6523,59 @@ class LambdaClient(AwsClient[LambdaConfig]):
         following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
         - [Amazon
           MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html)
-
         - [Apache
           Kafka](https://docs.aws.amazon.com/lambda/latest/dg/kafka-smaa.html)
-
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
 
         The following error handling options are available for stream sources
         (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):
 
-        - `BisectBatchOnFunctionError` -- If the function returns an error,
-          split the batch in two and retry.
-
-        - `MaximumRecordAgeInSeconds` -- Discard records older than the
-          specified age. The default value is infinite (-1). When set to
-          infinite (-1), failed records are retried until the record expires
-
-        - `MaximumRetryAttempts` -- Discard records after the specified number
-          of retries. The default value is infinite (-1). When set to infinite
+        - `BisectBatchOnFunctionError` – If the function returns an error, split
+          the batch in two and retry.
+        - `MaximumRecordAgeInSeconds` – Discard records older than the specified
+          age. The default value is infinite (-1). When set to infinite (-1),
+          failed records are retried until the record expires
+        - `MaximumRetryAttempts` – Discard records after the specified number of
+          retries. The default value is infinite (-1). When set to infinite
           (-1), failed records are retried until the record expires.
-
-        - `OnFailure` -- Send discarded records to an Amazon SQS queue, Amazon
+        - `OnFailure` – Send discarded records to an Amazon SQS queue, Amazon
           SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see
           [Adding a
-          destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
+        destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
 
         The following option is available only for DynamoDB and Kinesis event
         sources:
 
-        - `ParallelizationFactor` -- Process multiple batches from each shard
+        - `ParallelizationFactor` – Process multiple batches from each shard
           concurrently.
 
         For information about which configuration parameters apply to each event
         source, see the following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
         - [Amazon
-          MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
-
+        MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
         - [Apache
-          Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
-
+        Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
 
         Args:
             plugins:
@@ -6362,9 +6639,10 @@ class LambdaClient(AwsClient[LambdaConfig]):
         modify the code of a published version, only the unpublished version.
 
         Note:
-            For a function defined as a container image, Lambda resolves the image
-            tag to an image digest. In Amazon ECR, if you update the image tag to a
-            new image, Lambda does not automatically update the function.
+            For a function defined as a container image, Lambda resolves the
+            image tag to an image digest. In Amazon ECR, if you update the image
+            tag to a new image, Lambda does not automatically update the
+            function.
 
         Args:
             plugins:
@@ -6557,8 +6835,8 @@ class LambdaClient(AwsClient[LambdaConfig]):
         """
         Updates the description of an [Lambda
         layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
-        resource. The layer must be in the `Active` state. To change the
-        layer's tags, use TagResource.
+        resource. The layer must be in the `Active` state. To change the layer's
+        tags, use TagResource.
 
         The layer's `LastUpdateStatus` is `InProgress` until the update
         finishes. Use GetLayer to check when the `LastUpdateStatus` is

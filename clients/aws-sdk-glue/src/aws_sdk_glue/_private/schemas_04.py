@@ -12,7 +12,6 @@ _A = "Action"
 _m = "member"
 _sV = "smithy.api#enumValue"
 _AO = "AdditionalOptions"
-_smi = "smithy.api#required"
 _N = "Name"
 _I = "Inputs"
 _V = "Value"
@@ -298,6 +297,7 @@ _SDDT = "S3DeltaDirectTarget"
 _Compr = "Compression"
 _NTP = "NumberTargetPartitions"
 _For = "Format"
+_SDS = "S3DeltaSource"
 
 FILTER_OPERATION: StaticSchema = (
     14,
@@ -1292,5 +1292,20 @@ S3_DELTA_DIRECT_TARGET: StaticSchema = (
         (lambda: schemas.ADDITIONAL_OPTIONS, 0),
         (DIRECT_SCHEMA_CHANGE_POLICY, 0),
         (lambda: schemas.AUTO_DATA_QUALITY, 0),
+    ),
+)
+
+S3_DELTA_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _SDS,
+    0,
+    (_N, _Path, _ADO, _AO, _OS),
+    (
+        (lambda: schemas.NODE_NAME, 1),
+        (lambda: schemas.ENCLOSED_IN_STRING_PROPERTIES, 1),
+        (lambda: schemas.ADDITIONAL_OPTIONS, 0),
+        (S3_DIRECT_SOURCE_ADDITIONAL_OPTIONS, 0),
+        (lambda: schemas.GLUE_SCHEMAS, 0),
     ),
 )

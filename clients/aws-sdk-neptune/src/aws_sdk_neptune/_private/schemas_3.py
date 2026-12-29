@@ -14,10 +14,10 @@ _DBCI = "DBClusterIdentifier"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _SN = "SubscriptionName"
 _SI = "SourceIdentifier"
@@ -1415,11 +1415,11 @@ INVALID_DB_SECURITY_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSGSFn,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSecurityGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

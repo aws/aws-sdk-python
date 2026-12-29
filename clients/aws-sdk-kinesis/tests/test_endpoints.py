@@ -16,15 +16,6 @@ from smithy_test.aio import check_client_case_async
 
 from aws_sdk_kinesis.aio.client import AsyncKinesisClient
 from aws_sdk_kinesis.aio.config import AsyncKinesisConfig
-from aws_sdk_kinesis.models import (
-    AcknowledgeQueueRecordsRequestEntry,
-    ChannelStreamConfiguration,
-    MinimumThroughputBillingCommitmentInput,
-    QueueAttributes,
-    QueueStreamConfiguration,
-    RecordConfiguration,
-    UpdateQueueRecordsVisibilityRequestEntry,
-)
 
 
 # Endpoint tests from the endpointTests trait of com.amazonaws.kinesis#Kinesis_20131202.
@@ -4148,9 +4139,9 @@ CLIENT_CASES = [
         },
         AsyncKinesisClient.get_shard_iterator,
         {
-            "stream_name": "test-stream",
             "shard_id": "shardId-000000000001",
             "shard_iterator_type": "LATEST",
+            "stream_name": "test-stream",
         },
         {
             "endpoint": {
@@ -4201,8 +4192,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_dualstack_endpoint": True},
         AsyncKinesisClient.tag_resource,
         {
-            "tags": {"key1": "value1"},
             "resource_arn": "arn:aws:kinesis:us-west-2:123456789012:queue/myQueueId",
+            "tags": {"key1": "value1"},
         },
         {
             "endpoint": {
@@ -4432,11 +4423,7 @@ CLIENT_CASES = [
             "account_id_endpoint_mode": "preferred",
         },
         AsyncKinesisClient.update_account_settings,
-        {
-            "minimum_throughput_billing_commitment": MinimumThroughputBillingCommitmentInput(
-                status="ENABLED"
-            )
-        },
+        {"minimum_throughput_billing_commitment": {"status": "ENABLED"}},
         {
             "endpoint": {
                 "url": "https://123456789012.control-kinesis.us-east-1.amazonaws.com",
@@ -4459,11 +4446,7 @@ CLIENT_CASES = [
             "use_fips_endpoint": True,
         },
         AsyncKinesisClient.update_account_settings,
-        {
-            "minimum_throughput_billing_commitment": MinimumThroughputBillingCommitmentInput(
-                status="ENABLED"
-            )
-        },
+        {"minimum_throughput_billing_commitment": {"status": "ENABLED"}},
         {
             "endpoint": {
                 "url": "https://123456789012.control-kinesis-fips.us-east-1.amazonaws.com",
@@ -4553,11 +4536,7 @@ CLIENT_CASES = [
             "account_id_endpoint_mode": "disabled",
         },
         AsyncKinesisClient.update_account_settings,
-        {
-            "minimum_throughput_billing_commitment": MinimumThroughputBillingCommitmentInput(
-                status="ENABLED"
-            )
-        },
+        {"minimum_throughput_billing_commitment": {"status": "ENABLED"}},
         {"endpoint": {"url": "https://kinesis.us-east-1.amazonaws.com"}},
         id="UpdateAccountSettings: account id endpoint mode disabled falls back to regional endpoint",
     ),
@@ -4633,10 +4612,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {
@@ -4665,10 +4644,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {
@@ -4697,10 +4676,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {
@@ -4730,10 +4709,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {
@@ -4761,10 +4740,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis.us-east-1.amazonaws.com"}},
@@ -4788,10 +4767,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis-fips.us-east-1.amazonaws.com"}},
@@ -4815,10 +4794,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis.us-east-1.api.aws"}},
@@ -4843,10 +4822,10 @@ CLIENT_CASES = [
             "channel_name": "test-channel",
             "service_execution_role_arn": "arn:aws:iam::123456789012:role/test-role",
             "stream_configuration_list": [
-                ChannelStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
-                    record_configuration=RecordConfiguration(record_format_type="JSON"),
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream",
+                    "record_configuration": {"record_format_type": "JSON"},
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis-fips.us-east-1.api.aws"}},
@@ -4931,7 +4910,7 @@ CLIENT_CASES = [
         AsyncKinesisClient.update_queue,
         {
             "queue_arn": "arn:aws:kinesis:us-east-1:123456789012:queue/myQueueId",
-            "queue_attributes": QueueAttributes(visibility_timeout_seconds=30),
+            "queue_attributes": {"visibility_timeout_seconds": 30},
         },
         {
             "endpoint": {
@@ -4967,7 +4946,7 @@ CLIENT_CASES = [
         AsyncKinesisClient.acknowledge_queue_records,
         {
             "queue_arn": "arn:aws:kinesis:us-east-1:123456789012:queue/abc123def456",
-            "entries": [AcknowledgeQueueRecordsRequestEntry(receipt_handle="handle1")],
+            "entries": [{"receipt_handle": "handle1"}],
         },
         {
             "endpoint": {
@@ -4982,9 +4961,7 @@ CLIENT_CASES = [
         {
             "queue_arn": "arn:aws:kinesis:us-west-2:123456789012:queue/abc123def456",
             "entries": [
-                UpdateQueueRecordsVisibilityRequestEntry(
-                    receipt_handle="handle1", visibility_timeout_seconds=30
-                )
+                {"receipt_handle": "handle1", "visibility_timeout_seconds": 30}
             ],
         },
         {
@@ -5010,9 +4987,9 @@ CLIENT_CASES = [
         {
             "queue_name": "test-queue",
             "stream_configuration_list": [
-                QueueStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
+                }
             ],
         },
         {
@@ -5062,9 +5039,9 @@ CLIENT_CASES = [
         {
             "queue_name": "test-queue",
             "stream_configuration_list": [
-                QueueStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis-queues.us-east-1.amazonaws.com"}},
@@ -5105,9 +5082,9 @@ CLIENT_CASES = [
         {
             "queue_name": "test-queue",
             "stream_configuration_list": [
-                QueueStreamConfiguration(
-                    stream_arn="arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
-                )
+                {
+                    "stream_arn": "arn:aws:kinesis:us-east-1:123456789012:stream/test-stream"
+                }
             ],
         },
         {"endpoint": {"url": "https://kinesis-queues.us-east-1.api.aws"}},

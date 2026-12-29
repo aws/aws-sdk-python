@@ -21,11 +21,9 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _PI = "ProfileId"
 _DN = "DomainName"
-_sL = "smithy.api#httpLabel"
 _smit = "smithy.api#output"
 _smith = "smithy.api#http"
 _A = "Address"
-_smithy = "smithy.api#sensitive"
 _INCLUSIVE = "INCLUSIVE"
 _EXCLUSIVE = "EXCLUSIVE"
 _CONTAINS = "CONTAINS"
@@ -42,7 +40,6 @@ _ET_ = "EQUAL_TO"
 _NET = "NOT_EQUAL_TO"
 _k = "key"
 _v = "value"
-_F = "Filter"
 _De = "Description"
 _St = "Status"
 _IP = "IN_PROGRESS"
@@ -58,6 +55,8 @@ _ON = "ON"
 _GTOE = "GREATER_THAN_OR_EQUAL"
 _LTOE = "LESS_THAN_OR_EQUAL"
 _EQUAL = "EQUAL"
+_VL = "ValueList"
+_FAD = "FilterAttributeDimension"
 _AM = "AttributeMap"
 _AMM = "AttributeMatchingModel"
 _OTO = "ONE_TO_ONE"
@@ -272,7 +271,6 @@ _FG = "FilterGroup"
 _Di = "Dimensions"
 _GL = "GroupList"
 _Inc = "Include"
-_Gr = "Groups"
 _sSTens = "sensitiveString1To2000000"
 _LTa = "LayoutType"
 _PE = "PROFILE_EXPLORER"
@@ -287,16 +285,31 @@ _sSTensit = "sensitiveString1To10000"
 _RVN = "RecommenderVersionName"
 _TA = "TagArn"
 
+VALUE_LIST: StaticSchema = (
+    16,
+    n0,
+    _VL,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING1_TO255, 0),),
+)
+
+FILTER_ATTRIBUTE_DIMENSION: StaticSchema = (
+    18,
+    n0,
+    _FAD,
+    0,
+    (_DT, _V),
+    ((lambda: schemas.FILTER_DIMENSION_TYPE, 1), (VALUE_LIST, 1)),
+)
+
 ATTRIBUTE_MAP: StaticSchema = (
     17,
     n0,
     _AM,
     0,
     (_k, _v),
-    (
-        (lambda: schemas.ATTRIBUTE_NAME, 0),
-        (lambda: schemas.FILTER_ATTRIBUTE_DIMENSION, 0),
-    ),
+    ((lambda: schemas.ATTRIBUTE_NAME, 0), (FILTER_ATTRIBUTE_DIMENSION, 0)),
 )
 
 ATTRIBUTE_MATCHING_MODEL: StaticSchema = (
@@ -1315,8 +1328,6 @@ INCLUDE: StaticSchema = (
     (_ALL, _ANY, _NONE),
     ((-1, {_sV: _ALL}), (-1, {_sV: _ANY}), (-1, {_sV: _NONE})),
 )
-
-FILTER: StaticSchema = (18, n0, _F, 0, (_Inc, _Gr), ((INCLUDE, 1), (GROUP_LIST, 1)))
 
 SENSITIVE_STRING1_TO2000000: StaticSchema = (3, n0, _sSTens, 4)
 

@@ -304,10 +304,8 @@ class AgentAction(UnknownEnumMixin, StrEnum):
     The type of agent action.
 
     - COMPUTER_VISION - Allows agents to take screenshots of the desktop.
-
     - COMPUTER_INPUT - Allows agents to click, type, and scroll on the
       desktop. Requires COMPUTER_VISION to also be enabled.
-
     - FORWARD_MCP_TOOLS - Allows agents to interact with applications and
       the desktop operating system through direct MCP calls rather than
       using computer use tools. Forwards MCP tools configured on the
@@ -538,7 +536,7 @@ class ApplicationConfig(_SerdeShape):
     The absolute path to the executable file that launches the application.
     This is a required field that can be 1-32767 characters to support
     Windows extended file paths. Use escaped file path strings like
-    \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe\".
+    "C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe".
     """
     absolute_icon_path: str | None = ...
     """
@@ -558,7 +556,7 @@ class ApplicationConfig(_SerdeShape):
     """
     The working directory to use when launching the application. This field
     is optional and can be 0-32767 characters. Use escaped file path strings
-    like \"C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory\".
+    like "C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory".
     """
     launch_parameters: str | None = ...
     """
@@ -588,7 +586,7 @@ class ApplicationConfigDict(TypedDict, total=False):
     The absolute path to the executable file that launches the application.
     This is a required field that can be 1-32767 characters to support
     Windows extended file paths. Use escaped file path strings like
-    \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe\".
+    "C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe".
     """
     absolute_icon_path: str | None
     """
@@ -608,7 +606,7 @@ class ApplicationConfigDict(TypedDict, total=False):
     """
     The working directory to use when launching the application. This field
     is optional and can be 0-32767 characters. Use escaped file path strings
-    like \"C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory\".
+    like "C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory".
     """
     launch_parameters: str | None
     """
@@ -638,7 +636,7 @@ class ApplicationSettings(_SerdeShape):
     """
     settings_group: str | None = ...
     """
-    The path prefix for the S3 bucket where users' persistent application
+    The path prefix for the S3 bucket where users’ persistent application
     settings are stored. You can allow the same persistent application
     settings to be used across multiple stacks by specifying the same
     settings group for each stack.
@@ -654,7 +652,7 @@ class ApplicationSettingsDict(TypedDict, total=False):
     """
     settings_group: str | None
     """
-    The path prefix for the S3 bucket where users' persistent application
+    The path prefix for the S3 bucket where users’ persistent application
     settings are stored. You can allow the same persistent application
     settings to be used across multiple stacks by specifying the same
     settings group for each stack.
@@ -671,12 +669,12 @@ class ApplicationSettingsResponse(_SerdeShape):
     """
     settings_group: str | None = ...
     """
-    The path prefix for the S3 bucket where users' persistent application
+    The path prefix for the S3 bucket where users’ persistent application
     settings are stored.
     """
     s3_bucket_name: str | None = ...
     """
-    The S3 bucket where users' persistent application settings are stored.
+    The S3 bucket where users’ persistent application settings are stored.
     When persistent application settings are enabled for the first time for
     an account in an AWS Region, an S3 bucket is created. The bucket is
     unique to the AWS account and the Region.
@@ -830,51 +828,28 @@ class AssociateSoftwareToImageBuilderInput(_SerdeShape):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
 
@@ -891,51 +866,28 @@ class AssociateSoftwareToImageBuilderInputDict(TypedDict, total=False):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
 
@@ -1061,7 +1013,7 @@ class ComputeCapacity(_SerdeShape):
 
     When you create a fleet, you must set either the DesiredSessions or
     DesiredInstances attribute, based on the type of fleet you create. You
-    can't define both attributes or leave both attributes blank.
+    can’t define both attributes or leave both attributes blank.
     """
 
 class ComputeCapacityDict(TypedDict, total=False):
@@ -1076,7 +1028,7 @@ class ComputeCapacityDict(TypedDict, total=False):
 
     When you create a fleet, you must set either the DesiredSessions or
     DesiredInstances attribute, based on the type of fleet you create. You
-    can't define both attributes or leave both attributes blank.
+    can’t define both attributes or leave both attributes blank.
     """
 
 @dataclass(kw_only=True)
@@ -1271,13 +1223,9 @@ class CreateAppBlockBuilderInput(_SerdeShape):
     following instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     vpc_config: VpcConfig | None = ...
@@ -1316,8 +1264,8 @@ class CreateAppBlockBuilderInput(_SerdeShape):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Starting July 8, 2026, app block builders default to IMDSv2 only when
-        this parameter is not explicitly set. To retain IMDSv1 access,
+        Starting July 8, 2026, app block builders default to IMDSv2 only
+        when this parameter is not explicitly set. To retain IMDSv1 access,
         explicitly set this parameter to false.
     """
 
@@ -1359,13 +1307,9 @@ class CreateAppBlockBuilderInputDict(TypedDict, total=False):
     following instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     vpc_config: VpcConfig | VpcConfigDict | None
@@ -1404,8 +1348,8 @@ class CreateAppBlockBuilderInputDict(TypedDict, total=False):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Starting July 8, 2026, app block builders default to IMDSv2 only when
-        this parameter is not explicitly set. To retain IMDSv1 access,
+        Starting July 8, 2026, app block builders default to IMDSv2 only
+        when this parameter is not explicitly set. To retain IMDSv1 access,
         explicitly set this parameter to false.
     """
 
@@ -1845,123 +1789,66 @@ class CreateFleetInput(_SerdeShape):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
 
     The following instance types are available for Elastic fleets:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     fleet_type: str | None = ...
@@ -2060,14 +1947,14 @@ class CreateFleetInput(_SerdeShape):
     value is 0.
 
     Note:
-        If you enable this feature, we recommend that you specify a value that
-        corresponds exactly to a whole number of minutes (for example, 60, 120,
-        and 180). If you don't do this, the value is rounded to the nearest
-        minute. For example, if you specify a value of 70, users are
-        disconnected after 1 minute of inactivity. If you specify a value that
-        is at the midpoint between two different minutes, the value is rounded
-        up. For example, if you specify a value of 90, users are disconnected
-        after 2 minutes of inactivity.
+        If you enable this feature, we recommend that you specify a value
+        that corresponds exactly to a whole number of minutes (for example,
+        60, 120, and 180). If you don't do this, the value is rounded to the
+        nearest minute. For example, if you specify a value of 70, users are
+        disconnected after 1 minute of inactivity. If you specify a value
+        that is at the midpoint between two different minutes, the value is
+        rounded up. For example, if you specify a value of 90, users are
+        disconnected after 2 minutes of inactivity.
     """
     iam_role_arn: str | None = ...
     """
@@ -2125,11 +2012,11 @@ class CreateFleetInput(_SerdeShape):
 
     Note:
         Starting July 8, 2026, resources default to IMDSv2 only when this
-        parameter is not explicitly set, if the fleet uses a compatible image or
-        is an elastic fleet. A compatible image uses a base image or managed
-        image update released on or after January 16, 2024. Elastic fleets
-        always use compatible base images. To retain IMDSv1 access, explicitly
-        set this parameter to false.
+        parameter is not explicitly set, if the fleet uses a compatible
+        image or is an elastic fleet. A compatible image uses a base image
+        or managed image update released on or after January 16, 2024.
+        Elastic fleets always use compatible base images. To retain IMDSv1
+        access, explicitly set this parameter to false.
     """
     root_volume_config: VolumeConfig | None = ...
     """
@@ -2153,123 +2040,66 @@ class CreateFleetInputDict(TypedDict, total=False):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
 
     The following instance types are available for Elastic fleets:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     fleet_type: str | None
@@ -2368,14 +2198,14 @@ class CreateFleetInputDict(TypedDict, total=False):
     value is 0.
 
     Note:
-        If you enable this feature, we recommend that you specify a value that
-        corresponds exactly to a whole number of minutes (for example, 60, 120,
-        and 180). If you don't do this, the value is rounded to the nearest
-        minute. For example, if you specify a value of 70, users are
-        disconnected after 1 minute of inactivity. If you specify a value that
-        is at the midpoint between two different minutes, the value is rounded
-        up. For example, if you specify a value of 90, users are disconnected
-        after 2 minutes of inactivity.
+        If you enable this feature, we recommend that you specify a value
+        that corresponds exactly to a whole number of minutes (for example,
+        60, 120, and 180). If you don't do this, the value is rounded to the
+        nearest minute. For example, if you specify a value of 70, users are
+        disconnected after 1 minute of inactivity. If you specify a value
+        that is at the midpoint between two different minutes, the value is
+        rounded up. For example, if you specify a value of 90, users are
+        disconnected after 2 minutes of inactivity.
     """
     iam_role_arn: str | None
     """
@@ -2433,11 +2263,11 @@ class CreateFleetInputDict(TypedDict, total=False):
 
     Note:
         Starting July 8, 2026, resources default to IMDSv2 only when this
-        parameter is not explicitly set, if the fleet uses a compatible image or
-        is an elastic fleet. A compatible image uses a base image or managed
-        image update released on or after January 16, 2024. Elastic fleets
-        always use compatible base images. To retain IMDSv1 access, explicitly
-        set this parameter to false.
+        parameter is not explicitly set, if the fleet uses a compatible
+        image or is an elastic fleet. A compatible image uses a base image
+        or managed image update released on or after January 16, 2024.
+        Elastic fleets always use compatible base images. To retain IMDSv1
+        access, explicitly set this parameter to false.
     """
     root_volume_config: VolumeConfig | VolumeConfigDict | None
     """
@@ -2476,107 +2306,56 @@ class CreateImageBuilderInput(_SerdeShape):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
     """
     description: str | None = ...
@@ -2651,11 +2430,11 @@ class CreateImageBuilderInput(_SerdeShape):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Starting July 8, 2026, resources created with compatible images default
-        to IMDSv2 only when this parameter is not explicitly set. A compatible
-        image uses a base image or managed image update released on or after
-        January 16, 2024. To retain IMDSv1 access, explicitly set this parameter
-        to false.
+        Starting July 8, 2026, resources created with compatible images
+        default to IMDSv2 only when this parameter is not explicitly set. A
+        compatible image uses a base image or managed image update released
+        on or after January 16, 2024. To retain IMDSv1 access, explicitly
+        set this parameter to false.
     """
     softwares_to_install: list[str] | None = ...
     """
@@ -2665,51 +2444,28 @@ class CreateImageBuilderInput(_SerdeShape):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
     softwares_to_uninstall: list[str] | None = ...
@@ -2720,51 +2476,28 @@ class CreateImageBuilderInput(_SerdeShape):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
     agent_access_config: ImageBuilderAgentAccessConfig | None = ...
@@ -2788,107 +2521,56 @@ class CreateImageBuilderInputDict(TypedDict, total=False):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
     """
     description: str | None
@@ -2963,11 +2645,11 @@ class CreateImageBuilderInputDict(TypedDict, total=False):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Starting July 8, 2026, resources created with compatible images default
-        to IMDSv2 only when this parameter is not explicitly set. A compatible
-        image uses a base image or managed image update released on or after
-        January 16, 2024. To retain IMDSv1 access, explicitly set this parameter
-        to false.
+        Starting July 8, 2026, resources created with compatible images
+        default to IMDSv2 only when this parameter is not explicitly set. A
+        compatible image uses a base image or managed image update released
+        on or after January 16, 2024. To retain IMDSv1 access, explicitly
+        set this parameter to false.
     """
     softwares_to_install: Sequence[str] | None
     """
@@ -2977,51 +2659,28 @@ class CreateImageBuilderInputDict(TypedDict, total=False):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
     softwares_to_uninstall: Sequence[str] | None
@@ -3032,51 +2691,28 @@ class CreateImageBuilderInputDict(TypedDict, total=False):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
     agent_access_config: (
@@ -3805,8 +3441,8 @@ class CreateUserInput(_SerdeShape):
     Note:
         Users' email addresses are case-sensitive. During login, if they
         specify an email address that doesn't use the same capitalization as
-        the email address specified when their user pool account was created, a
-        \"user does not exist\" error message displays.
+        the email address specified when their user pool account was
+        created, a "user does not exist" error message displays.
     """
     message_action: str | None = ...
     """
@@ -3816,9 +3452,9 @@ class CreateUserInput(_SerdeShape):
     name of the user. If the value is null, the email is sent.
 
     Note:
-        The temporary password in the welcome email is valid for only 7 days. If
-        users don't set their passwords within 7 days, you must send them a new
-        welcome email.
+        The temporary password in the welcome email is valid for only 7
+        days. If users don’t set their passwords within 7 days, you must
+        send them a new welcome email.
     """
     first_name: str | None = ...
     """The first name, or given name, of the user."""
@@ -3837,8 +3473,8 @@ class CreateUserInputDict(TypedDict, total=False):
     Note:
         Users' email addresses are case-sensitive. During login, if they
         specify an email address that doesn't use the same capitalization as
-        the email address specified when their user pool account was created, a
-        \"user does not exist\" error message displays.
+        the email address specified when their user pool account was
+        created, a "user does not exist" error message displays.
     """
     message_action: str | None
     """
@@ -3848,9 +3484,9 @@ class CreateUserInputDict(TypedDict, total=False):
     name of the user. If the value is null, the email is sent.
 
     Note:
-        The temporary password in the welcome email is valid for only 7 days. If
-        users don't set their passwords within 7 days, you must send them a new
-        welcome email.
+        The temporary password in the welcome email is valid for only 7
+        days. If users don’t set their passwords within 7 days, you must
+        send them a new welcome email.
     """
     first_name: str | None
     """The first name, or given name, of the user."""
@@ -4948,11 +4584,8 @@ class DescribeSoftwareAssociationsOutput(_SerdeShape):
     including:
 
     - License included application name and version information
-
     - Deployment status (SoftwareDeploymentStatus enum)
-
     - Error details for failed deployments
-
     - Association timestamps
     """
     next_token: str | None = ...
@@ -5412,51 +5045,28 @@ class DisassociateSoftwareFromImageBuilderInput(_SerdeShape):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
 
@@ -5473,51 +5083,28 @@ class DisassociateSoftwareFromImageBuilderInputDict(TypedDict, total=False):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
 
@@ -5615,8 +5202,8 @@ class EnableUserInput(_SerdeShape):
     Note:
         Users' email addresses are case-sensitive. During login, if they
         specify an email address that doesn't use the same capitalization as
-        the email address specified when their user pool account was created, a
-        \"user does not exist\" error message displays.
+        the email address specified when their user pool account was
+        created, a "user does not exist" error message displays.
     """
     authentication_type: str | None = ...
     """The authentication type for the user. You must specify USERPOOL."""
@@ -5631,8 +5218,8 @@ class EnableUserInputDict(TypedDict, total=False):
     Note:
         Users' email addresses are case-sensitive. During login, if they
         specify an email address that doesn't use the same capitalization as
-        the email address specified when their user pool account was created, a
-        \"user does not exist\" error message displays.
+        the email address specified when their user pool account was
+        created, a "user does not exist" error message displays.
     """
     authentication_type: str | None
     """The authentication type for the user. You must specify USERPOOL."""
@@ -5715,17 +5302,11 @@ class EntitlementAttribute(_SerdeShape):
     The following are valid values:
 
     - roles
-
     - department
-
     - organization
-
     - groups
-
     - title
-
     - costCenter
-
     - userType
     """
     value: str | None = ...
@@ -5746,17 +5327,11 @@ class EntitlementAttributeDict(TypedDict, total=False):
     The following are valid values:
 
     - roles
-
     - department
-
     - organization
-
     - groups
-
     - title
-
     - costCenter
-
     - userType
     """
     value: str | None
@@ -5910,107 +5485,56 @@ class Fleet(_SerdeShape):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
     """
     fleet_type: str | None = ...
@@ -6086,14 +5610,14 @@ class Fleet(_SerdeShape):
     value is 0.
 
     Note:
-        If you enable this feature, we recommend that you specify a value that
-        corresponds exactly to a whole number of minutes (for example, 60, 120,
-        and 180). If you don't do this, the value is rounded to the nearest
-        minute. For example, if you specify a value of 70, users are
-        disconnected after 1 minute of inactivity. If you specify a value that
-        is at the midpoint between two different minutes, the value is rounded
-        up. For example, if you specify a value of 90, users are disconnected
-        after 2 minutes of inactivity.
+        If you enable this feature, we recommend that you specify a value
+        that corresponds exactly to a whole number of minutes (for example,
+        60, 120, and 180). If you don't do this, the value is rounded to the
+        nearest minute. For example, if you specify a value of 70, users are
+        disconnected after 1 minute of inactivity. If you specify a value
+        that is at the midpoint between two different minutes, the value is
+        rounded up. For example, if you specify a value of 90, users are
+        disconnected after 2 minutes of inactivity.
     """
     iam_role_arn: str | None = ...
     """
@@ -6338,15 +5862,10 @@ class Image(_SerdeShape):
     following instances families are supported:
 
     - General Purpose
-
     - Compute Optimized
-
     - Memory Optimized
-
     - Graphics G4
-
     - Graphics G5
-
     - Graphics G6
     """
     dynamic_app_providers_enabled: str | None = ...
@@ -6359,8 +5878,8 @@ class Image(_SerdeShape):
     image_type: str | None = ...
     """
     The type of the image. Images created through AMI import have type
-    \"custom\", while WorkSpaces Applications provided images have type
-    \"native\". Custom images support additional instance types including
+    "custom", while WorkSpaces Applications provided images have type
+    "native". Custom images support additional instance types including
     GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated
     instance families.
     """
@@ -6391,107 +5910,56 @@ class ImageBuilder(_SerdeShape):
     are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
     """
     platform: str | None = ...
@@ -6594,7 +6062,6 @@ class ImageBuilderAgentAccessConfig(_SerdeShape):
     The image format for agent screen captures.
 
     - PNG - PNG format.
-
     - JPEG - JPEG format.
     """
     user_control_mode: str | None = ...
@@ -6603,9 +6070,7 @@ class ImageBuilderAgentAccessConfig(_SerdeShape):
     users can interact with agent sessions.
 
     - VIEW_ONLY - Users can view and observe agent actions as they happen.
-
     - VIEW_STOP - Users can view agent actions and stop the agent if needed.
-
     - DISABLED - Users cannot view or stop the agent session.
     """
 
@@ -6639,7 +6104,6 @@ class ImageBuilderAgentAccessConfigDict(TypedDict, total=False):
     The image format for agent screen captures.
 
     - PNG - PNG format.
-
     - JPEG - JPEG format.
     """
     user_control_mode: str | None
@@ -6648,9 +6112,7 @@ class ImageBuilderAgentAccessConfigDict(TypedDict, total=False):
     users can interact with agent sessions.
 
     - VIEW_ONLY - Users can view and observe agent actions as they happen.
-
     - VIEW_STOP - Users can view agent actions and stop the agent if needed.
-
     - DISABLED - Users cannot view or stop the agent session.
     """
 
@@ -6692,7 +6154,6 @@ class ImageBuilderAgentAccessConfigForUpdate(_SerdeShape):
     The image format for agent screen captures.
 
     - PNG - PNG format.
-
     - JPEG - JPEG format.
     """
     user_control_mode: str | None = ...
@@ -6701,9 +6162,7 @@ class ImageBuilderAgentAccessConfigForUpdate(_SerdeShape):
     users can interact with agent sessions.
 
     - VIEW_ONLY - Users can view and observe agent actions as they happen.
-
     - VIEW_STOP - Users can view agent actions and stop the agent if needed.
-
     - DISABLED - Users cannot view or stop the agent session.
     """
 
@@ -6740,7 +6199,6 @@ class ImageBuilderAgentAccessConfigForUpdateDict(TypedDict, total=False):
     The image format for agent screen captures.
 
     - PNG - PNG format.
-
     - JPEG - JPEG format.
     """
     user_control_mode: str | None
@@ -6749,9 +6207,7 @@ class ImageBuilderAgentAccessConfigForUpdateDict(TypedDict, total=False):
     users can interact with agent sessions.
 
     - VIEW_ONLY - Users can view and observe agent actions as they happen.
-
     - VIEW_STOP - Users can view agent actions and stop the agent if needed.
-
     - DISABLED - Users cannot view or stop the agent session.
     """
 
@@ -7237,8 +6693,7 @@ class NetworkOptimizerStatus(UnknownEnumMixin, StrEnum):
     """
     The status of network optimization for a stack. Valid values are ENABLED
     (Always on in the console) and DISABLED (Always off in the console). To
-    use the AWS default, don't specify a network optimization
-    configuration.
+    use the AWS default, don't specify a network optimization configuration.
     """
 
     ENABLED = "ENABLED"
@@ -7283,8 +6738,8 @@ class PreferredProtocol(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class RequestLimitExceededException(ServiceError, _SerdeShape):
     """
-    WorkSpaces Applications can't process the request right now because
-    this operation is being throttled. Try again later.
+    WorkSpaces Applications can't process the request right now because this
+    operation is being throttled. Try again later.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -7392,14 +6847,10 @@ class S3Location(_SerdeShape):
     This is required when used for the following:
 
     - IconS3Location (Actions: CreateApplication and UpdateApplication)
-
     - SessionScriptS3Location (Actions: CreateFleet and UpdateFleet)
-
     - ScriptDetails (Actions: CreateAppBlock)
-
     - SourceS3Location when creating an app block with `CUSTOM`
       PackagingType (Actions: CreateAppBlock)
-
     - SourceS3Location when creating an app block with `APPSTREAM2`
       PackagingType, and using an existing application package (VHD file).
       In this case, `S3Key` refers to the VHD file. If a new application
@@ -7419,14 +6870,10 @@ class S3LocationDict(TypedDict, total=False):
     This is required when used for the following:
 
     - IconS3Location (Actions: CreateApplication and UpdateApplication)
-
     - SessionScriptS3Location (Actions: CreateFleet and UpdateFleet)
-
     - ScriptDetails (Actions: CreateAppBlock)
-
     - SourceS3Location when creating an app block with `CUSTOM`
       PackagingType (Actions: CreateAppBlock)
-
     - SourceS3Location when creating an app block with `APPSTREAM2`
       PackagingType, and using an existing application package (VHD file).
       In this case, `S3Key` refers to the VHD file. If a new application
@@ -7439,7 +6886,6 @@ class ScreenImageFormat(UnknownEnumMixin, StrEnum):
     The image format for agent screen captures.
 
     - PNG - PNG format.
-
     - JPEG - JPEG format.
     """
 
@@ -7591,51 +7037,28 @@ class SoftwareAssociations(_SerdeShape):
     Possible values include the following:
 
     - Microsoft_Office_2021_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2021_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_32Bit
-
     - Microsoft_Office_2024_LTSC_Professional_Plus_64Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2021_LTSC_Professional_64Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_32Bit
-
     - Microsoft_Visio_2024_LTSC_Professional_64Bit
-
     - Microsoft_Project_2021_Professional_32Bit
-
     - Microsoft_Project_2021_Professional_64Bit
-
     - Microsoft_Project_2024_Professional_32Bit
-
     - Microsoft_Project_2024_Professional_64Bit
-
     - Microsoft_Office_2021_LTSC_Standard_32Bit
-
     - Microsoft_Office_2021_LTSC_Standard_64Bit
-
     - Microsoft_Office_2024_LTSC_Standard_32Bit
-
     - Microsoft_Office_2024_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2021_LTSC_Standard_64Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_32Bit
-
     - Microsoft_Visio_2024_LTSC_Standard_64Bit
-
     - Microsoft_Project_2021_Standard_32Bit
-
     - Microsoft_Project_2021_Standard_64Bit
-
     - Microsoft_Project_2024_Standard_32Bit
-
     - Microsoft_Project_2024_Standard_64Bit
     """
     status: str | None = ...
@@ -7723,9 +7146,9 @@ class Stack(_SerdeShape):
     Indicates whether users' cloud storage authentication persists across
     streaming sessions. When this attribute is FORCE_REAUTHENTICATION,
     WorkSpaces Applications removes the stored authentication for the
-    stack's OneDrive and Google Drive connectors when a user's session
-    ends. The user links their cloud storage again on their next session.
-    The default is REUSE_CREDENTIALS.
+    stack's OneDrive and Google Drive connectors when a user's session ends.
+    The user links their cloud storage again on their next session. The
+    default is REUSE_CREDENTIALS.
     """
     network_optimizer_configuration: NetworkOptimizerConfiguration | None = ...
     """
@@ -7739,37 +7162,21 @@ class StackAttribute(UnknownEnumMixin, StrEnum):
     The stack attributes to delete.
 
     - STORAGE_CONNECTORS
-
     - STORAGE_CONNECTOR_HOMEFOLDERS
-
     - STORAGE_CONNECTOR_GOOGLE_DRIVE
-
     - STORAGE_CONNECTOR_ONE_DRIVE
-
     - REDIRECT_URL
-
     - FEEDBACK_URL
-
     - THEME_NAME
-
     - USER_SETTINGS
-
     - EMBED_HOST_DOMAINS
-
     - IAM_ROLE_ARN
-
     - ACCESS_ENDPOINTS
-
     - STREAMING_EXPERIENCE_SETTINGS
-
     - AGENT_ACCESS_CONFIG
-
     - AGENT_ACCESS_CONFIG_KMS_KEY_ARN
-
     - STORAGE_CONNECTOR_AUTHENTICATION
-
     - WEB_AUTHN_REDIRECTION
-
     - NETWORK_OPTIMIZER_CONFIGURATION
     """
 

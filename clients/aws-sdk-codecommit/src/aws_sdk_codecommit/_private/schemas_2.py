@@ -20,7 +20,6 @@ _cD = "creationDate"
 _rI = "revisionId"
 _sm = "smithy.api#default"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _rN = "repositoryName"
 _smith = "smithy.api#output"
 _dCS = "destinationCommitSpecifier"
@@ -42,6 +41,7 @@ _cMo = "commitMessage"
 _kEF = "keepEmptyFolders"
 _dF = "deleteFiles"
 _sFM = "setFileModes"
+_PCDNEE = "ParentCommitDoesNotExistException"
 _PCIOE = "ParentCommitIdOutdatedException"
 _PCIRE = "ParentCommitIdRequiredException"
 _PRE = "PathRequiredException"
@@ -61,7 +61,6 @@ _t = "title"
 _de = "description"
 _ta = "targets"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _PRI = "PullRequestId"
 _PRSE = "PullRequestStatusEnum"
 _OPEN = "OPEN"
@@ -182,9 +181,19 @@ _DCCO = "DeleteCommentContentOutput"
 _comme = "comment"
 _ICIEn = "InvalidCommentIdException"
 _DCC = "DeleteCommentContent"
+_RNAWPRE = "RepositoryNotAssociatedWithPullRequestException"
 _IPRSE = "InvalidPullRequestStatusException"
 
 REACTION_VALUE: StaticSchema = (3, n0, _RV, 0)
+
+PARENT_COMMIT_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _PCDNEE,
+    {_s: _c},
+    (_m,),
+    ((lambda: schemas.MESSAGE, 0),),
+)
 
 PARENT_COMMIT_ID_OUTDATED_EXCEPTION: StaticSchema = (
     18,
@@ -1166,6 +1175,15 @@ INVALID_COMMENT_ID_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ICIEn,
+    {_s: _c},
+    (_m,),
+    ((lambda: schemas.MESSAGE, 0),),
+)
+
+REPOSITORY_NOT_ASSOCIATED_WITH_PULL_REQUEST_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _RNAWPRE,
     {_s: _c},
     (_m,),
     ((lambda: schemas.MESSAGE, 0),),

@@ -14,7 +14,6 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _AM = "AMPLIFY_MANAGED"
 _t = "type"
-_smi = "smithy.api#required"
 _sta = "status"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
@@ -27,14 +26,21 @@ _uT = "updateTime"
 _smith = "smithy.api#output"
 _a = "app"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _eN = "environmentName"
 _bE = "backendEnvironment"
 _br = "branch"
+_CDI = "CreateDeploymentInput"
+_cCDR = "com.amazonaws.amplify#CreateDeploymentRequest"
+_fM = "fileMap"
 _UU = "UploadUrl"
 _FUU = "FileUploadUrls"
 _JI = "JobId"
+_CDO = "CreateDeploymentOutput"
+_cCDRo = "com.amazonaws.amplify#CreateDeploymentResult"
 _jI = "jobId"
+_fUU = "fileUploadUrls"
+_zUU = "zipUploadUrl"
+_CDr = "CreateDeployment"
 _ASDCP = "AutoSubDomainCreationPattern"
 _ASDCPu = "AutoSubDomainCreationPatterns"
 _ASDIAMR = "AutoSubDomainIAMRole"
@@ -208,15 +214,55 @@ _GDA = "GetDomainAssociation"
 _GJI = "GetJobInput"
 _cGJR = "com.amazonaws.amplify#GetJobRequest"
 _AUr = "ArtifactsUrl"
-_Co = "Context"
-_TN = "ThumbnailName"
-_Sc = "Screenshots"
-_SNt = "StepName"
-_TAU = "TestArtifactsUrl"
 _GJO = "GetJobOutput"
 _cGJRo = "com.amazonaws.amplify#GetJobResult"
 _j = "job"
 _GJ = "GetJob"
+
+CREATE_DEPLOYMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDI,
+    {_sSI: _cCDR, _smit: None},
+    (_aI, _bN, _fM),
+    (
+        (lambda: schemas.APP_ID, 9),
+        (lambda: schemas.BRANCH_NAME, 9),
+        (lambda: schemas.FILE_MAP, 0),
+    ),
+)
+
+CREATE_DEPLOYMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDO,
+    {_sSI: _cCDRo, _smith: None},
+    (_jI, _fUU, _zUU),
+    ((lambda: JOB_ID, 0), (lambda: FILE_UPLOAD_URLS, 1), (lambda: UPLOAD_URL, 1)),
+)
+
+CREATE_DEPLOYMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _CDr,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/apps/{appId}/branches/{branchName}/deployments",
+                "code": 200,
+            }
+        )
+    },
+    CREATE_DEPLOYMENT_INPUT,
+    CREATE_DEPLOYMENT_OUTPUT,
+    (
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.UNAUTHORIZED_EXCEPTION,
+    ),
+)
 
 UPLOAD_URL: StaticSchema = (3, n0, _UU, 0)
 
@@ -1093,20 +1139,3 @@ GET_JOB: StaticOperationSchema = (
 )
 
 ARTIFACTS_URL: StaticSchema = (3, n0, _AUr, 0)
-
-CONTEXT: StaticSchema = (3, n0, _Co, 0)
-
-THUMBNAIL_NAME: StaticSchema = (3, n0, _TN, 0)
-
-SCREENSHOTS: StaticSchema = (
-    17,
-    n0,
-    _Sc,
-    0,
-    (_k, _v),
-    ((THUMBNAIL_NAME, 0), (lambda: schemas.THUMBNAIL_URL, 0)),
-)
-
-STEP_NAME: StaticSchema = (3, n0, _SNt, 0)
-
-TEST_ARTIFACTS_URL: StaticSchema = (3, n0, _TAU, 0)

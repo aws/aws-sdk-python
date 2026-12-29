@@ -13,6 +13,220 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "Alias",
+    "AnnotationValue",
+    "AnnotationValueBooleanValue",
+    "AnnotationValueNumberValue",
+    "AnnotationValueStringValue",
+    "AnnotationValueUnknown",
+    "AnomalousService",
+    "AvailabilityZoneDetail",
+    "BATCH_GET_TRACES",
+    "BackendConnectionErrors",
+    "BatchGetTracesInput",
+    "BatchGetTracesOutput",
+    "CANCEL_TRACE_RETRIEVAL",
+    "CREATE_GROUP",
+    "CREATE_SAMPLING_RULE",
+    "CancelTraceRetrievalInput",
+    "CancelTraceRetrievalOutput",
+    "CloudWatchLogsConfiguration",
+    "CreateGroupInput",
+    "CreateGroupOutput",
+    "CreateSamplingRuleInput",
+    "CreateSamplingRuleOutput",
+    "DELETE_GROUP",
+    "DELETE_RESOURCE_POLICY",
+    "DELETE_SAMPLING_RULE",
+    "DeleteGroupInput",
+    "DeleteGroupOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeleteSamplingRuleInput",
+    "DeleteSamplingRuleOutput",
+    "Edge",
+    "EdgeStatistics",
+    "EncryptionConfig",
+    "EncryptionStatus",
+    "EncryptionType",
+    "ErrorRootCause",
+    "ErrorRootCauseEntity",
+    "ErrorRootCauseService",
+    "ErrorStatistics",
+    "FaultRootCause",
+    "FaultRootCauseEntity",
+    "FaultRootCauseService",
+    "FaultStatistics",
+    "ForecastStatistics",
+    "GET_ENCRYPTION_CONFIG",
+    "GET_GROUP",
+    "GET_GROUPS",
+    "GET_INDEXING_RULES",
+    "GET_INSIGHT",
+    "GET_INSIGHT_EVENTS",
+    "GET_INSIGHT_IMPACT_GRAPH",
+    "GET_INSIGHT_SUMMARIES",
+    "GET_RETRIEVED_TRACES_GRAPH",
+    "GET_SAMPLING_RULES",
+    "GET_SAMPLING_STATISTIC_SUMMARIES",
+    "GET_SAMPLING_TARGETS",
+    "GET_SERVICE_GRAPH",
+    "GET_TIME_SERIES_SERVICE_STATISTICS",
+    "GET_TRACE_GRAPH",
+    "GET_TRACE_SEGMENT_DESTINATION",
+    "GET_TRACE_SUMMARIES",
+    "GetEncryptionConfigInput",
+    "GetEncryptionConfigOutput",
+    "GetGroupInput",
+    "GetGroupOutput",
+    "GetGroupsInput",
+    "GetGroupsOutput",
+    "GetIndexingRulesInput",
+    "GetIndexingRulesOutput",
+    "GetInsightEventsInput",
+    "GetInsightEventsOutput",
+    "GetInsightImpactGraphInput",
+    "GetInsightImpactGraphOutput",
+    "GetInsightInput",
+    "GetInsightOutput",
+    "GetInsightSummariesInput",
+    "GetInsightSummariesOutput",
+    "GetRetrievedTracesGraphInput",
+    "GetRetrievedTracesGraphOutput",
+    "GetSamplingRulesInput",
+    "GetSamplingRulesOutput",
+    "GetSamplingStatisticSummariesInput",
+    "GetSamplingStatisticSummariesOutput",
+    "GetSamplingTargetsInput",
+    "GetSamplingTargetsOutput",
+    "GetServiceGraphInput",
+    "GetServiceGraphOutput",
+    "GetTimeSeriesServiceStatisticsInput",
+    "GetTimeSeriesServiceStatisticsOutput",
+    "GetTraceGraphInput",
+    "GetTraceGraphOutput",
+    "GetTraceSegmentDestinationInput",
+    "GetTraceSegmentDestinationOutput",
+    "GetTraceSummariesInput",
+    "GetTraceSummariesOutput",
+    "GraphLink",
+    "Group",
+    "GroupSummary",
+    "HistogramEntry",
+    "Http",
+    "IndexingRule",
+    "IndexingRuleValue",
+    "IndexingRuleValueProbabilistic",
+    "IndexingRuleValueUnknown",
+    "IndexingRuleValueUpdate",
+    "IndexingRuleValueUpdateProbabilistic",
+    "IndexingRuleValueUpdateUnknown",
+    "Insight",
+    "InsightCategory",
+    "InsightEvent",
+    "InsightImpactGraphEdge",
+    "InsightImpactGraphService",
+    "InsightState",
+    "InsightSummary",
+    "InsightsConfiguration",
+    "InstanceIdDetail",
+    "InvalidPolicyRevisionIdException",
+    "InvalidRequestException",
+    "LIST_RESOURCE_POLICIES",
+    "LIST_RETRIEVED_TRACES",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListResourcePoliciesInput",
+    "ListResourcePoliciesOutput",
+    "ListRetrievedTracesInput",
+    "ListRetrievedTracesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LockoutPreventionException",
+    "MalformedPolicyDocumentException",
+    "PUT_ENCRYPTION_CONFIG",
+    "PUT_RESOURCE_POLICY",
+    "PUT_TELEMETRY_RECORDS",
+    "PUT_TRACE_SEGMENTS",
+    "PolicyCountLimitExceededException",
+    "PolicySizeLimitExceededException",
+    "ProbabilisticRuleValue",
+    "ProbabilisticRuleValueUpdate",
+    "PutEncryptionConfigInput",
+    "PutEncryptionConfigOutput",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "PutTelemetryRecordsInput",
+    "PutTelemetryRecordsOutput",
+    "PutTraceSegmentsInput",
+    "PutTraceSegmentsOutput",
+    "RequestImpactStatistics",
+    "ResourceARNDetail",
+    "ResourceNotFoundException",
+    "ResourcePolicy",
+    "ResponseTimeRootCause",
+    "ResponseTimeRootCauseEntity",
+    "ResponseTimeRootCauseService",
+    "RetrievalStatus",
+    "RetrievedService",
+    "RetrievedTrace",
+    "RootCauseException",
+    "RuleLimitExceededException",
+    "START_TRACE_RETRIEVAL",
+    "SamplingBoost",
+    "SamplingBoostStatisticsDocument",
+    "SamplingRateBoost",
+    "SamplingRule",
+    "SamplingRuleRecord",
+    "SamplingRuleUpdate",
+    "SamplingStatisticSummary",
+    "SamplingStatisticsDocument",
+    "SamplingStrategy",
+    "SamplingStrategyName",
+    "SamplingTargetDocument",
+    "Segment",
+    "Service",
+    "ServiceError",
+    "ServiceId",
+    "ServiceStatistics",
+    "Span",
+    "StartTraceRetrievalInput",
+    "StartTraceRetrievalOutput",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TelemetryRecord",
+    "ThrottledException",
+    "TimeRangeType",
+    "TimeSeriesServiceStatistics",
+    "TooManyTagsException",
+    "Trace",
+    "TraceFormatType",
+    "TraceSegmentDestination",
+    "TraceSegmentDestinationStatus",
+    "TraceSummary",
+    "TraceUser",
+    "UNTAG_RESOURCE",
+    "UPDATE_GROUP",
+    "UPDATE_INDEXING_RULE",
+    "UPDATE_SAMPLING_RULE",
+    "UPDATE_TRACE_SEGMENT_DESTINATION",
+    "UnprocessedStatistics",
+    "UnprocessedTraceSegment",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateGroupInput",
+    "UpdateGroupOutput",
+    "UpdateIndexingRuleInput",
+    "UpdateIndexingRuleOutput",
+    "UpdateSamplingRuleInput",
+    "UpdateSamplingRuleOutput",
+    "UpdateTraceSegmentDestinationInput",
+    "UpdateTraceSegmentDestinationOutput",
+    "ValueWithServiceIds",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -88,7 +302,6 @@ class AnomalousService(_SerdeShape):
     """
 
     service_id: ServiceId | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class AvailabilityZoneDetail(_SerdeShape):
@@ -99,36 +312,24 @@ class AvailabilityZoneDetail(_SerdeShape):
 
 @dataclass(kw_only=True)
 class BackendConnectionErrors(_SerdeShape):
-    """"""
+    """Dataclass for BackendConnectionErrors structure."""
 
     timeout_count: int | None = ...
-    """"""
     connection_refused_count: int | None = ...
-    """"""
     http_code4_xx_count: int | None = ...
-    """"""
     http_code5_xx_count: int | None = ...
-    """"""
     unknown_host_count: int | None = ...
-    """"""
     other_count: int | None = ...
-    """"""
 
 class BackendConnectionErrorsDict(TypedDict, total=False):
     """Dictionary form of `BackendConnectionErrors`."""
 
     timeout_count: int | None
-    """"""
     connection_refused_count: int | None
-    """"""
     http_code4_xx_count: int | None
-    """"""
     http_code5_xx_count: int | None
-    """"""
     unknown_host_count: int | None
-    """"""
     other_count: int | None
-    """"""
 
 @dataclass(kw_only=True)
 class BatchGetTracesInput(_SerdeShape):
@@ -257,7 +458,6 @@ class CreateGroupInput(_SerdeShape):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the new group or false to disable insights for the new group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications for the new group. Notifications may only be enabled on
       a group with InsightsEnabled set to true.
@@ -273,16 +473,11 @@ class CreateGroupInput(_SerdeShape):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use.
     """
@@ -303,7 +498,6 @@ class CreateGroupInputDict(TypedDict, total=False):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the new group or false to disable insights for the new group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications for the new group. Notifications may only be enabled on
       a group with InsightsEnabled set to true.
@@ -319,16 +513,11 @@ class CreateGroupInputDict(TypedDict, total=False):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use.
     """
@@ -369,16 +558,11 @@ class CreateSamplingRuleInput(_SerdeShape):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use.
     """
@@ -399,16 +583,11 @@ class CreateSamplingRuleInputDict(TypedDict, total=False):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use.
     """
@@ -1619,7 +1798,6 @@ class Group(_SerdeShape):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the group or false to disable insights for the group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications through Amazon EventBridge for the group.
     """
@@ -1640,7 +1818,6 @@ class GroupSummary(_SerdeShape):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the group or false to disable insights for the group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications. Notifications can only be enabled on a group with
       InsightsEnabled set to true.
@@ -1769,7 +1946,6 @@ class Insight(_SerdeShape):
     group_name: str | None = ...
     """The name of the group that the insight belongs to."""
     root_cause_service_id: ServiceId | None = ...
-    """"""
     categories: list[str] | None = ...
     """The categories that label and describe the type of insight."""
     state: str | None = ...
@@ -1850,15 +2026,12 @@ class InsightImpactGraphService(_SerdeShape):
       resource. For example, AWS::EC2::Instance for an application running
       on Amazon EC2 or AWS::DynamoDB::Table for an Amazon DynamoDB table
       that the application used.
-
     - Amazon Web Services Service - The type of an Amazon Web Services
       service. For example, AWS::DynamoDB for downstream calls to Amazon
       DynamoDB that didn't target a specific table.
-
     - Amazon Web Services Service - The type of an Amazon Web Services
       service. For example, AWS::DynamoDB for downstream calls to Amazon
       DynamoDB that didn't target a specific table.
-
     - remote - A downstream service of indeterminate type.
     """
     name: str | None = ...
@@ -1916,7 +2089,6 @@ class InsightSummary(_SerdeShape):
     group_name: str | None = ...
     """The name of the group that the insight belongs to."""
     root_cause_service_id: ServiceId | None = ...
-    """"""
     categories: list[str] | None = ...
     """Categories The categories that label and describe the type of insight."""
     state: str | None = ...
@@ -2201,14 +2373,12 @@ class PutEncryptionConfigInput(_SerdeShape):
     An Amazon Web Services KMS key in one of the following formats:
 
     - **Alias** - The name of the key. For example, `alias/MyKey`.
-
     - **Key ID** - The KMS key ID of the key. For example,
       `ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`. Amazon Web Services X-Ray
       does not support asymmetric KMS keys.
-
     - **ARN** - The full Amazon Resource Name of the key ID or alias. For
       example,
-      `arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`.
+    `arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`.
       Use this format to specify a key in a different account.
 
     Omit this key if you set `Type` to `NONE`.
@@ -2227,14 +2397,12 @@ class PutEncryptionConfigInputDict(TypedDict, total=False):
     An Amazon Web Services KMS key in one of the following formats:
 
     - **Alias** - The name of the key. For example, `alias/MyKey`.
-
     - **Key ID** - The KMS key ID of the key. For example,
       `ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`. Amazon Web Services X-Ray
       does not support asymmetric KMS keys.
-
     - **ARN** - The full Amazon Resource Name of the key ID or alias. For
       example,
-      `arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`.
+    `arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456`.
       Use this format to specify a key in a different account.
 
     Omit this key if you set `Type` to `NONE`.
@@ -2289,8 +2457,9 @@ class PutResourcePolicyInput(_SerdeShape):
     check.
 
     Warning:
-        Setting this value to true increases the risk that the policy becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the policy
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
     Use this parameter only when you include a policy in the request and you
     intend to prevent the principal that is making the request from making a
@@ -2328,8 +2497,9 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     check.
 
     Warning:
-        Setting this value to true increases the risk that the policy becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the policy
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
     Use this parameter only when you include a policy in the request and you
     intend to prevent the principal that is making the request from making a
@@ -2360,25 +2530,17 @@ class PutTelemetryRecordsInput(_SerdeShape):
     """Dataclass for PutTelemetryRecordsInput structure."""
 
     telemetry_records: list[TelemetryRecord] | None = ...
-    """"""
     ec2_instance_id: str | None = ...
-    """"""
     hostname: str | None = ...
-    """"""
     resource_arn: str | None = ...
-    """"""
 
 class PutTelemetryRecordsInputDict(TypedDict, total=False):
     """Dictionary form of `PutTelemetryRecordsInput`."""
 
     telemetry_records: Required[Sequence[TelemetryRecord | TelemetryRecordDict]]
-    """"""
     ec2_instance_id: str | None
-    """"""
     hostname: str | None
-    """"""
     resource_arn: str | None
-    """"""
 
 @dataclass(kw_only=True)
 class PutTelemetryRecordsOutput(_SerdeShape):
@@ -3062,14 +3224,11 @@ class Service(_SerdeShape):
       resource. For example, `AWS::EC2::Instance` for an application running
       on Amazon EC2 or `AWS::DynamoDB::Table` for an Amazon DynamoDB table
       that the application used.
-
     - Amazon Web Services Service - The type of an Amazon Web Services
       service. For example, `AWS::DynamoDB` for downstream calls to Amazon
       DynamoDB that didn't target a specific table.
-
     - `client` - Represents the clients that sent requests to a root
       service.
-
     - `remote` - A downstream service of indeterminate type.
     """
     state: str | None = ...
@@ -3089,16 +3248,12 @@ class Service(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ServiceId(_SerdeShape):
-    """"""
+    """Dataclass for ServiceId structure."""
 
     name: str | None = ...
-    """"""
     names: list[str] | None = ...
-    """"""
     account_id: str | None = ...
-    """"""
     type: str | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class ServiceStatistics(_SerdeShape):
@@ -3196,9 +3351,7 @@ class Tag(_SerdeShape):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use. You cannot edit or delete system tags.
     """
@@ -3253,16 +3406,11 @@ class TagResourceInput(_SerdeShape):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use. You cannot edit or delete system tags.
     """
@@ -3283,16 +3431,11 @@ class TagResourceInputDict(TypedDict, total=False):
     The following restrictions apply to tags:
 
     - Maximum number of user-applied tags per resource: 50
-
     - Maximum tag key length: 128 Unicode characters
-
     - Maximum tag value length: 256 Unicode characters
-
     - Valid values for key and value: a-z, A-Z, 0-9, space, and the
       following characters: _ . : / = + - and @
-
     - Tag keys and values are case sensitive.
-
     - Don't use `aws:` as a prefix for keys; it's reserved for Amazon Web
       Services use. You cannot edit or delete system tags.
     """
@@ -3311,38 +3454,26 @@ class TagResourceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class TelemetryRecord(_SerdeShape):
-    """"""
+    """Dataclass for TelemetryRecord structure."""
 
     timestamp: datetime
-    """"""
     segments_received_count: int | None = ...
-    """"""
     segments_sent_count: int | None = ...
-    """"""
     segments_spillover_count: int | None = ...
-    """"""
     segments_rejected_count: int | None = ...
-    """"""
     backend_connection_errors: BackendConnectionErrors | None = ...
-    """"""
 
 class TelemetryRecordDict(TypedDict, total=False):
     """Dictionary form of `TelemetryRecord`."""
 
     timestamp: Required[datetime]
-    """"""
     segments_received_count: int | None
-    """"""
     segments_sent_count: int | None
-    """"""
     segments_spillover_count: int | None
-    """"""
     segments_rejected_count: int | None
-    """"""
     backend_connection_errors: (
         BackendConnectionErrors | BackendConnectionErrorsDict | None
     )
-    """"""
 
 @dataclass(kw_only=True)
 class ThrottledException(ServiceError, _SerdeShape):
@@ -3602,7 +3733,6 @@ class UpdateGroupInput(_SerdeShape):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the group or false to disable insights for the group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications for the group. Notifications can only be enabled on a
       group with InsightsEnabled set to true.
@@ -3626,7 +3756,6 @@ class UpdateGroupInputDict(TypedDict, total=False):
 
     - The InsightsEnabled boolean can be set to true to enable insights for
       the group or false to disable insights for the group.
-
     - The NotificationsEnabled boolean can be set to true to enable insights
       notifications for the group. Notifications can only be enabled on a
       group with InsightsEnabled set to true.

@@ -10,10 +10,10 @@ from . import schemas
 n0 = "com.amazonaws.cloudtrail"
 _EM = "ErrorMessage"
 _ADE = "AccessDeniedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AHOIE = "AccountHasOngoingImportException"
 _AI = "AccountId"
@@ -25,7 +25,6 @@ _TK = "TagKey"
 _TV = "TagValue"
 _T = "Tag"
 _K = "Key"
-_sm = "smithy.api#required"
 _V = "Value"
 _TL = "TagsList"
 _m = "member"
@@ -217,11 +216,11 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _ADE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "ResourceAccessDenied", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -232,11 +231,11 @@ ACCOUNT_HAS_ONGOING_IMPORT_EXCEPTION: StaticSchema = (
     n0,
     _AHOIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AccountHasOngoingImport", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -249,9 +248,9 @@ ACCOUNT_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ANFE,
     {
+        _aQE: MappingProxyType({"code": "AccountNotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "AccountNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -262,11 +261,11 @@ ACCOUNT_NOT_REGISTERED_EXCEPTION: StaticSchema = (
     n0,
     _ANRE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AccountNotRegistered", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -277,9 +276,9 @@ ACCOUNT_REGISTERED_EXCEPTION: StaticSchema = (
     n0,
     _ARE,
     {
+        _aQE: MappingProxyType({"code": "AccountRegistered", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "AccountRegistered", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -338,9 +337,9 @@ CHANNEL_ARN_INVALID_EXCEPTION: StaticSchema = (
     n0,
     _CARNIE,
     {
+        _aQE: MappingProxyType({"code": "ChannelARNInvalid", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ChannelARNInvalid", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -351,9 +350,9 @@ CHANNEL_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CNFE,
     {
+        _aQE: MappingProxyType({"code": "ChannelNotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ChannelNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -364,11 +363,11 @@ CLOUD_TRAIL_ARN_INVALID_EXCEPTION: StaticSchema = (
     n0,
     _CTARNIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudTrailARNInvalid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -379,9 +378,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _CE,
     {
+        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
         _s: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -392,11 +391,11 @@ EVENT_DATA_STORE_ARN_INVALID_EXCEPTION: StaticSchema = (
     n0,
     _EDSARNIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreARNInvalid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -407,11 +406,11 @@ EVENT_DATA_STORE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _EDSNFE,
     {
-        _s: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
+        _sE: 404,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -422,11 +421,11 @@ INACTIVE_EVENT_DATA_STORE_EXCEPTION: StaticSchema = (
     n0,
     _IEDSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InactiveEventDataStore", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -437,11 +436,11 @@ INVALID_TAG_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _ITPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidTagParameter", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -452,9 +451,9 @@ INVALID_TRAIL_NAME_EXCEPTION: StaticSchema = (
     n0,
     _ITNE,
     {
+        _aQE: MappingProxyType({"code": "InvalidTrailName", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidTrailName", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -465,11 +464,11 @@ NO_MANAGEMENT_ACCOUNT_SLR_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _NMASLREE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "NoManagementAccountSLRExists", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -480,11 +479,11 @@ NOT_ORGANIZATION_MASTER_ACCOUNT_EXCEPTION: StaticSchema = (
     n0,
     _NOMAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "NotOrganizationMasterAccount", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -495,11 +494,11 @@ OPERATION_NOT_PERMITTED_EXCEPTION: StaticSchema = (
     n0,
     _ONPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "OperationNotPermitted", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -510,9 +509,9 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
+        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -523,11 +522,11 @@ RESOURCE_TYPE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _RTNSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourceTypeNotSupported", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -538,9 +537,9 @@ TAGS_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _TLEE,
     {
+        _aQE: MappingProxyType({"code": "TagsLimitExceeded", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TagsLimitExceeded", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -551,11 +550,11 @@ UNSUPPORTED_OPERATION_EXCEPTION: StaticSchema = (
     n0,
     _UOE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOperation", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -721,9 +720,9 @@ INACTIVE_QUERY_EXCEPTION: StaticSchema = (
     n0,
     _IQE,
     {
+        _aQE: MappingProxyType({"code": "InactiveQuery", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InactiveQuery", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -734,9 +733,9 @@ INVALID_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _IPE,
     {
+        _aQE: MappingProxyType({"code": "InvalidParameter", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidParameter", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -747,9 +746,9 @@ QUERY_ID_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _QINFE,
     {
+        _aQE: MappingProxyType({"code": "QueryIdNotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "QueryIdNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -760,11 +759,11 @@ CANNOT_DELEGATE_MANAGEMENT_ACCOUNT_EXCEPTION: StaticSchema = (
     n0,
     _CDMAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CannotDelegateManagementAccount", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -788,11 +787,11 @@ CHANNEL_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _CAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ChannelAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -803,11 +802,11 @@ CHANNEL_EXISTS_FOR_EDS_EXCEPTION: StaticSchema = (
     n0,
     _CEFEDSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ChannelExistsForEDS", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -818,11 +817,11 @@ CHANNEL_MAX_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CMLEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ChannelMaxLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -906,11 +905,11 @@ INVALID_EVENT_DATA_STORE_CATEGORY_EXCEPTION: StaticSchema = (
     n0,
     _IEDSCE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventDataStoreCategory", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -921,9 +920,9 @@ INVALID_SOURCE_EXCEPTION: StaticSchema = (
     n0,
     _ISE,
     {
+        _aQE: MappingProxyType({"code": "InvalidSource", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSource", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1088,11 +1087,11 @@ INSUFFICIENT_ENCRYPTION_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _IEPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientEncryptionPolicy", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1103,11 +1102,11 @@ INVALID_QUERY_STATEMENT_EXCEPTION: StaticSchema = (
     n0,
     _IQSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidQueryStatement", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1118,11 +1117,11 @@ SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _SQEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ServiceQuotaExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1133,11 +1132,11 @@ CLOUD_TRAIL_ACCESS_NOT_ENABLED_EXCEPTION: StaticSchema = (
     n0,
     _CTANEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudTrailAccessNotEnabled", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1227,9 +1226,9 @@ TRAIL_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TNFE,
     {
+        _aQE: MappingProxyType({"code": "TrailNotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "TrailNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1291,9 +1290,9 @@ INVALID_NEXT_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _INTE,
     {
+        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),

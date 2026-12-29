@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -366,8 +364,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "COPY_BLUEPRINT_STAGE",
     "CREATE_BLUEPRINT",
@@ -397,32 +396,202 @@ _operation_names = (
     "UPDATE_DATA_AUTOMATION_LIBRARY",
     "UPDATE_DATA_AUTOMATION_PROJECT",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "AudioExtractionCategory",
+    "AudioExtractionCategoryType",
+    "AudioExtractionCategoryTypeConfiguration",
+    "AudioGenerativeOutputLanguage",
+    "AudioLanguageConfiguration",
+    "AudioOverrideConfiguration",
+    "AudioStandardExtraction",
+    "AudioStandardGenerativeField",
+    "AudioStandardGenerativeFieldType",
+    "AudioStandardOutputConfiguration",
+    "Blueprint",
+    "BlueprintFilter",
+    "BlueprintItem",
+    "BlueprintOptimizationJobStatus",
+    "BlueprintOptimizationObject",
+    "BlueprintOptimizationOutputConfiguration",
+    "BlueprintOptimizationSample",
+    "BlueprintStage",
+    "BlueprintStageFilter",
+    "BlueprintSummary",
+    "ChannelLabelingConfiguration",
+    "ConflictException",
+    "CopyBlueprintStageInput",
+    "CopyBlueprintStageOutput",
+    "CreateBlueprintInput",
+    "CreateBlueprintOutput",
+    "CreateBlueprintVersionInput",
+    "CreateBlueprintVersionOutput",
+    "CreateDataAutomationLibraryInput",
+    "CreateDataAutomationLibraryOutput",
+    "CreateDataAutomationProjectInput",
+    "CreateDataAutomationProjectOutput",
+    "CustomOutputConfiguration",
+    "DataAutomationLibrary",
+    "DataAutomationLibraryConfiguration",
+    "DataAutomationLibraryEntitySummary",
+    "DataAutomationLibraryEntitySummaryVocabulary",
+    "DataAutomationLibraryEntitySummaryUnknown",
+    "DataAutomationLibraryFilter",
+    "DataAutomationLibraryIngestionJob",
+    "DataAutomationLibraryIngestionJobSummary",
+    "DataAutomationLibraryItem",
+    "DataAutomationLibraryStatus",
+    "DataAutomationLibrarySummary",
+    "DataAutomationProject",
+    "DataAutomationProjectFilter",
+    "DataAutomationProjectStage",
+    "DataAutomationProjectStageFilter",
+    "DataAutomationProjectStatus",
+    "DataAutomationProjectSummary",
+    "DataAutomationProjectType",
+    "DeleteBlueprintInput",
+    "DeleteBlueprintOutput",
+    "DeleteDataAutomationLibraryInput",
+    "DeleteDataAutomationLibraryOutput",
+    "DeleteDataAutomationProjectInput",
+    "DeleteDataAutomationProjectOutput",
+    "DeleteEntitiesInfo",
+    "DesiredModality",
+    "DocumentBoundingBox",
+    "DocumentCustomOutputConfiguration",
+    "DocumentExtractionGranularity",
+    "DocumentExtractionGranularityType",
+    "DocumentOutputAdditionalFileFormat",
+    "DocumentOutputFormat",
+    "DocumentOutputTextFormat",
+    "DocumentOutputTextFormatType",
+    "DocumentOverrideConfiguration",
+    "DocumentStandardExtraction",
+    "DocumentStandardGenerativeField",
+    "DocumentStandardOutputConfiguration",
+    "EncryptionConfiguration",
+    "EntityDetails",
+    "EntityDetailsVocabulary",
+    "EntityDetailsUnknown",
+    "EntityType",
+    "EntityTypeInfo",
+    "EventBridgeConfiguration",
+    "GetBlueprintInput",
+    "GetBlueprintOptimizationStatusInput",
+    "GetBlueprintOptimizationStatusOutput",
+    "GetBlueprintOutput",
+    "GetDataAutomationLibraryEntityInput",
+    "GetDataAutomationLibraryEntityOutput",
+    "GetDataAutomationLibraryIngestionJobInput",
+    "GetDataAutomationLibraryIngestionJobOutput",
+    "GetDataAutomationLibraryInput",
+    "GetDataAutomationLibraryOutput",
+    "GetDataAutomationProjectInput",
+    "GetDataAutomationProjectOutput",
+    "ImageBoundingBox",
+    "ImageExtractionCategory",
+    "ImageExtractionCategoryType",
+    "ImageOverrideConfiguration",
+    "ImageStandardExtraction",
+    "ImageStandardGenerativeField",
+    "ImageStandardGenerativeFieldType",
+    "ImageStandardOutputConfiguration",
+    "InlinePayload",
+    "InlinePayloadUpsertEntitiesInfo",
+    "InlinePayloadDeleteEntitiesInfo",
+    "InlinePayloadUnknown",
+    "InputConfiguration",
+    "InternalServerException",
+    "InvokeBlueprintOptimizationAsyncInput",
+    "InvokeBlueprintOptimizationAsyncOutput",
+    "InvokeDataAutomationLibraryIngestionJobInput",
+    "InvokeDataAutomationLibraryIngestionJobOutput",
+    "Language",
+    "LibraryIngestionJobOperationType",
+    "LibraryIngestionJobStatus",
+    "ListBlueprintsInput",
+    "ListBlueprintsOutput",
+    "ListDataAutomationLibrariesInput",
+    "ListDataAutomationLibrariesOutput",
+    "ListDataAutomationLibraryEntitiesInput",
+    "ListDataAutomationLibraryEntitiesOutput",
+    "ListDataAutomationLibraryIngestionJobsInput",
+    "ListDataAutomationLibraryIngestionJobsOutput",
+    "ListDataAutomationProjectsInput",
+    "ListDataAutomationProjectsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ModalityProcessingConfiguration",
+    "ModalityRoutingConfiguration",
+    "NotificationConfiguration",
+    "OutputConfiguration",
+    "OverrideConfiguration",
+    "Phrase",
+    "PIIEntitiesConfiguration",
+    "PIIEntityType",
+    "PIIRedactionMaskMode",
+    "ResourceNotFoundException",
+    "ResourceOwner",
+    "S3Object",
+    "SensitiveDataConfiguration",
+    "SensitiveDataDetectionMode",
+    "SensitiveDataDetectionScopeType",
+    "ServiceQuotaExceededException",
+    "SpeakerLabelingConfiguration",
+    "SplitterConfiguration",
+    "StandardOutputConfiguration",
+    "State",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "ThrottlingException",
+    "TranscriptConfiguration",
+    "Type",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateBlueprintInput",
+    "UpdateBlueprintOutput",
+    "UpdateDataAutomationLibraryInput",
+    "UpdateDataAutomationLibraryOutput",
+    "UpdateDataAutomationProjectInput",
+    "UpdateDataAutomationProjectOutput",
+    "UpsertEntityInfo",
+    "UpsertEntityInfoVocabulary",
+    "UpsertEntityInfoUnknown",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VideoBoundingBox",
+    "VideoExtractionCategory",
+    "VideoExtractionCategoryType",
+    "VideoOverrideConfiguration",
+    "VideoStandardExtraction",
+    "VideoStandardGenerativeField",
+    "VideoStandardGenerativeFieldType",
+    "VideoStandardOutputConfiguration",
+    "VocabularyEntity",
+    "VocabularyEntityInfo",
+    "VocabularyEntitySummary",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
-_operation_data["GET_BLUEPRINT_OPTIMIZATION_STATUS"] = (
-    "GET_BLUEPRINT_OPTIMIZATION_STATUS",
+_operation_data["COPY_BLUEPRINT_STAGE"] = (
+    "COPY_BLUEPRINT_STAGE",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
@@ -433,8 +602,21 @@ _operation_data["GET_BLUEPRINT_OPTIMIZATION_STATUS"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC"] = (
-    "INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC",
+_operation_data["CREATE_BLUEPRINT"] = (
+    "CREATE_BLUEPRINT",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_BLUEPRINT_VERSION"] = (
+    "CREATE_BLUEPRINT_VERSION",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
@@ -446,8 +628,21 @@ _operation_data["INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_BLUEPRINT"] = (
-    "CREATE_BLUEPRINT",
+_operation_data["CREATE_DATA_AUTOMATION_LIBRARY"] = (
+    "CREATE_DATA_AUTOMATION_LIBRARY",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_DATA_AUTOMATION_PROJECT"] = (
+    "CREATE_DATA_AUTOMATION_PROJECT",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#ConflictException",
@@ -471,6 +666,31 @@ _operation_data["DELETE_BLUEPRINT"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_DATA_AUTOMATION_LIBRARY"] = (
+    "DELETE_DATA_AUTOMATION_LIBRARY",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_DATA_AUTOMATION_PROJECT"] = (
+    "DELETE_DATA_AUTOMATION_PROJECT",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_BLUEPRINT"] = (
     "GET_BLUEPRINT",
     (
@@ -483,112 +703,10 @@ _operation_data["GET_BLUEPRINT"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_BLUEPRINTS"] = (
-    "LIST_BLUEPRINTS",
+_operation_data["GET_BLUEPRINT_OPTIMIZATION_STATUS"] = (
+    "GET_BLUEPRINT_OPTIMIZATION_STATUS",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_BLUEPRINT"] = (
-    "UPDATE_BLUEPRINT",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["COPY_BLUEPRINT_STAGE"] = (
-    "COPY_BLUEPRINT_STAGE",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_BLUEPRINT_VERSION"] = (
-    "CREATE_BLUEPRINT_VERSION",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_DATA_AUTOMATION_LIBRARY_INGESTION_JOB"] = (
-    "GET_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB"] = (
-    "INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_DATA_AUTOMATION_LIBRARY_INGESTION_JOBS"] = (
-    "LIST_DATA_AUTOMATION_LIBRARY_INGESTION_JOBS",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_DATA_AUTOMATION_LIBRARY"] = (
-    "CREATE_DATA_AUTOMATION_LIBRARY",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DATA_AUTOMATION_LIBRARY"] = (
-    "DELETE_DATA_AUTOMATION_LIBRARY",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
         "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
         "com.amazonaws.bedrockdataautomation#ThrottlingException",
@@ -609,22 +727,10 @@ _operation_data["GET_DATA_AUTOMATION_LIBRARY"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_DATA_AUTOMATION_LIBRARIES"] = (
-    "LIST_DATA_AUTOMATION_LIBRARIES",
+_operation_data["GET_DATA_AUTOMATION_LIBRARY_ENTITY"] = (
+    "GET_DATA_AUTOMATION_LIBRARY_ENTITY",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_DATA_AUTOMATION_LIBRARY"] = (
-    "UPDATE_DATA_AUTOMATION_LIBRARY",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
         "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
         "com.amazonaws.bedrockdataautomation#ThrottlingException",
@@ -633,21 +739,8 @@ _operation_data["UPDATE_DATA_AUTOMATION_LIBRARY"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_DATA_AUTOMATION_PROJECT"] = (
-    "CREATE_DATA_AUTOMATION_PROJECT",
-    (
-        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
-        "com.amazonaws.bedrockdataautomation#ConflictException",
-        "com.amazonaws.bedrockdataautomation#InternalServerException",
-        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockdataautomation#ThrottlingException",
-        "com.amazonaws.bedrockdataautomation#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DATA_AUTOMATION_PROJECT"] = (
-    "DELETE_DATA_AUTOMATION_PROJECT",
+_operation_data["GET_DATA_AUTOMATION_LIBRARY_INGESTION_JOB"] = (
+    "GET_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
@@ -670,20 +763,21 @@ _operation_data["GET_DATA_AUTOMATION_PROJECT"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_DATA_AUTOMATION_PROJECTS"] = (
-    "LIST_DATA_AUTOMATION_PROJECTS",
+_operation_data["INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC"] = (
+    "INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
         "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
         "com.amazonaws.bedrockdataautomation#ThrottlingException",
         "com.amazonaws.bedrockdataautomation#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_DATA_AUTOMATION_PROJECT"] = (
-    "UPDATE_DATA_AUTOMATION_PROJECT",
+_operation_data["INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB"] = (
+    "INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#ConflictException",
@@ -696,8 +790,8 @@ _operation_data["UPDATE_DATA_AUTOMATION_PROJECT"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["GET_DATA_AUTOMATION_LIBRARY_ENTITY"] = (
-    "GET_DATA_AUTOMATION_LIBRARY_ENTITY",
+_operation_data["LIST_BLUEPRINTS"] = (
+    "LIST_BLUEPRINTS",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
@@ -708,8 +802,43 @@ _operation_data["GET_DATA_AUTOMATION_LIBRARY_ENTITY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_DATA_AUTOMATION_LIBRARIES"] = (
+    "LIST_DATA_AUTOMATION_LIBRARIES",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_DATA_AUTOMATION_LIBRARY_ENTITIES"] = (
     "LIST_DATA_AUTOMATION_LIBRARY_ENTITIES",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DATA_AUTOMATION_LIBRARY_INGESTION_JOBS"] = (
+    "LIST_DATA_AUTOMATION_LIBRARY_INGESTION_JOBS",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DATA_AUTOMATION_PROJECTS"] = (
+    "LIST_DATA_AUTOMATION_PROJECTS",
     (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
@@ -751,6 +880,46 @@ _operation_data["UNTAG_RESOURCE"] = (
         "com.amazonaws.bedrockdataautomation#AccessDeniedException",
         "com.amazonaws.bedrockdataautomation#InternalServerException",
         "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_BLUEPRINT"] = (
+    "UPDATE_BLUEPRINT",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_DATA_AUTOMATION_LIBRARY"] = (
+    "UPDATE_DATA_AUTOMATION_LIBRARY",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ThrottlingException",
+        "com.amazonaws.bedrockdataautomation#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_DATA_AUTOMATION_PROJECT"] = (
+    "UPDATE_DATA_AUTOMATION_PROJECT",
+    (
+        "com.amazonaws.bedrockdataautomation#AccessDeniedException",
+        "com.amazonaws.bedrockdataautomation#ConflictException",
+        "com.amazonaws.bedrockdataautomation#InternalServerException",
+        "com.amazonaws.bedrockdataautomation#ResourceNotFoundException",
+        "com.amazonaws.bedrockdataautomation#ServiceQuotaExceededException",
         "com.amazonaws.bedrockdataautomation#ThrottlingException",
         "com.amazonaws.bedrockdataautomation#ValidationException",
     ),

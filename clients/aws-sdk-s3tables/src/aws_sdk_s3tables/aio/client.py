@@ -248,27 +248,24 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         :   - You must have the `s3tables:CreateTable` permission to use this
               operation.
-
             - If you use this operation with the optional `metadata` request
               parameter you must have the `s3tables:PutTableData` permission.
-
             - If you use this operation with the optional
               `encryptionConfiguration` request parameter you must have the
               `s3tables:PutTableEncryption` permission.
-
             - If you use this operation with the `storageClassConfiguration`
               request parameter, you must have the
               `s3tables:PutTableStorageClass` permission.
-
             - To create a table with tags, you must have the
               `s3tables:TagResource` permission in addition to
               `s3tables:CreateTable` permission.
 
             Note:
-            Additionally, If you choose SSE-KMS encryption you must grant the S3
-            Tables maintenance principal access to your KMS key. For more
-            information, see [Permissions requirements for S3 Tables SSE-KMS
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
+                Additionally, If you choose SSE-KMS encryption you must grant
+                the S3 Tables maintenance principal access to your KMS key. For
+                more information, see [Permissions requirements for S3 Tables
+                SSE-KMS
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
 
         Args:
             plugins:
@@ -317,15 +314,12 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         :   - You must have the `s3tables:CreateTableBucket` permission to use
               this operation.
-
             - If you use this operation with the optional
               `encryptionConfiguration` parameter you must have the
               `s3tables:PutTableBucketEncryption` permission.
-
             - If you use this operation with the `storageClassConfiguration`
               request parameter, you must have the
               `s3tables:PutTableBucketStorageClass` permission.
-
             - To create a table bucket with tags, you must have the
               `s3tables:TagResource` permission in addition to
               `s3tables:CreateTableBucket` permission.
@@ -430,7 +424,7 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         :   You must have the `s3tables:DeleteStorageLensConfiguration`
             permission to use this operation. For more information, see [Setting
             Amazon S3 Storage Lens for Tables
-            permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
             in the *Amazon Simple Storage Service User Guide*.
 
         Args:
@@ -933,10 +927,8 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         The operation returns the following information about the channel:
 
         - The state of the channel
-
         - The approximate number of rows that the channel has buffered and not
           yet committed to the table
-
         - An error code and a message that describe the error, if an error
           blocks commits
 
@@ -1053,7 +1045,7 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         :   You must have the `s3tables:GetStorageLensConfiguration` permission
             to use this operation. For more information, see [Setting Amazon S3
             Storage Lens for Tables
-            permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
             in the *Amazon Simple Storage Service User Guide*.
 
         Args:
@@ -1595,7 +1587,6 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         :   - You must have the `s3tables:GetTableMaintenanceConfiguration`
               permission to use this operation.
-
             - You must have the `s3tables:GetTableData` permission to use set
               the compaction strategy to `sort` or `zorder`.
 
@@ -2212,7 +2203,7 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         :   You must have the `s3tables:ListStorageLensConfigurations`
             permission to use this operation. For more information, see [Setting
             Amazon S3 Storage Lens for Tables
-            permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
             in the *Amazon Simple Storage Service User Guide*.
 
         Args:
@@ -2679,9 +2670,9 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         you organize, track costs for, and control access to resources.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 
@@ -2735,11 +2726,9 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         - The maximum payload size is 50 MiB (52,428,800 bytes). If the payload
           is larger, the request fails with a `BadRequestException` error.
-
         - The maximum number of rows in a payload is 100,000. If the payload
           contains more rows, the request fails with a `BadRequestException`
           error.
-
         - Only the `default` channel is supported. If you specify any other
           `channelId`, the request fails with a `BadRequestException` error.
 
@@ -2761,11 +2750,8 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
             `s3tables:PutRows` permission.
 
             - `s3tables:GetTableData`
-
             - `s3tables:PutTableData`
-
             - `s3tables:GetTableMetadataLocation`
-
             - `s3tables:UpdateTableMetadataLocation`
 
         Args:
@@ -2830,30 +2816,24 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         :   To use this operation, you must have the following permissions:
 
             - `s3tables:PutStorageLensConfiguration`
-
-            - `s3tables:TagResource` -- Required if you specify `tags`.
-
-            - `s3tables:UntagResource` -- Required if the request removes tags
+            - `s3tables:TagResource` – Required if you specify `tags`.
+            - `s3tables:UntagResource` – Required if the request removes tags
               from an existing configuration.
-
-            - `s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy`
-              -- Required if you enable `storageLensTableDestination`. S3
-              Storage Lens uses them to create the Amazon Web Services managed
-              table bucket `aws-s3` in your account.
-
+            - `s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy` –
+              Required if you enable `storageLensTableDestination`. S3 Storage
+              Lens uses them to create the Amazon Web Services managed table
+              bucket `aws-s3` in your account.
             - `organizations:DescribeOrganization` and
-              `organizations:ListAWSServiceAccessForOrganization` -- Required if
+              `organizations:ListAWSServiceAccessForOrganization` – Required if
               you specify `awsOrg`.
-
-            - `organizations:ListDelegatedAdministrators` -- Required if you
+            - `organizations:ListDelegatedAdministrators` – Required if you
               specify `awsOrg` in a delegated administrator account.
-
-            - `iam:CreateServiceLinkedRole` -- Required if you specify `awsOrg`
+            - `iam:CreateServiceLinkedRole` – Required if you specify `awsOrg`
               and the service-linked role `AWSServiceRoleForS3StorageLens`
               doesn't exist in your account.
 
             For more information, see [Setting Amazon S3 Storage Lens for Tables
-            permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
             in the *Amazon Simple Storage Service User Guide*.
 
         Args:
@@ -2904,11 +2884,11 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
             use this operation.
 
             Note:
-            If you choose SSE-KMS encryption you must grant the S3 Tables
-            maintenance principal access to your KMS key. For more information,
-            see [Permissions requirements for S3 Tables SSE-KMS
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html)
-            in the *Amazon Simple Storage Service User Guide*.
+                If you choose SSE-KMS encryption you must grant the S3 Tables
+                maintenance principal access to your KMS key. For more
+                information, see [Permissions requirements for S3 Tables SSE-KMS
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html)
+                in the *Amazon Simple Storage Service User Guide*.
 
         Args:
             plugins:
@@ -3172,17 +3152,12 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
             - You must also have the following permissions:
 
               - `s3tables:GetTable` permission on the source table.
-
               - `s3tables:ListTables` permission on the bucket containing the
                 table.
-
               - `s3tables:CreateTable` permission for the destination.
-
               - `s3tables:CreateNamespace` permission for the destination.
-
               - `s3tables:GetTableMaintenanceConfig` permission for the source
                 bucket.
-
               - `s3tables:PutTableMaintenanceConfig` permission for the
                 destination bucket.
 
@@ -3449,14 +3424,10 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
               - `s3tables:GetTable` permission on the source table being
                 replicated.
-
               - `s3tables:CreateTable` permission for the destination.
-
               - `s3tables:CreateNamespace` permission for the destination.
-
               - `s3tables:GetTableMaintenanceConfig` permission for the source
                 table.
-
               - `s3tables:PutTableMaintenanceConfig` permission for the
                 destination table.
 
@@ -3581,18 +3552,16 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         :   - You must have the `s3tables:StartTableMigration` permission to use
               this operation.
-
             - You must have the `iam:PassRole` permission on the role that you
               specify in `roleARN`, with a condition that allows passing it to
               `migration.s3tables.amazonaws.com`. Set the
               `iam:AssociatedResourceArn` condition key to the table bucket ARN.
-
             - If `destinationTable` specifies SSE-KMS encryption, you must have
               the `kms:DescribeKey` and `kms:GenerateDataKey` permissions on the
               KMS key. You must also grant the S3 Tables maintenance principal
               access to the key. For more information, see [Permissions
               requirements for S3 Tables SSE-KMS
-              encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
 
         Args:
             plugins:
@@ -3640,12 +3609,12 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         with `GetTableMigration`.
 
         A sync uses the source, destination, and data migration settings of the
-        table's migration, and plans the work and writes its reports in the
-        same way as `StartTableMigration`. You can sync after a start or sync
-        that succeeded, failed, or was cancelled, if an earlier start or sync of
-        the table has a valid plan (`hasValidPlan`). You can't sync a table
-        while a start or sync is in progress for it, and you can sync a table
-        until you call `CompleteTableMigration` for it.
+        table's migration, and plans the work and writes its reports in the same
+        way as `StartTableMigration`. You can sync after a start or sync that
+        succeeded, failed, or was cancelled, if an earlier start or sync of the
+        table has a valid plan (`hasValidPlan`). You can't sync a table while a
+        start or sync is in progress for it, and you can sync a table until you
+        call `CompleteTableMigration` for it.
 
         If you overwrite a source object after an earlier migration migrated it,
         the sync fails. If no earlier start or sync of the table has a valid
@@ -3656,7 +3625,6 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
 
         :   - You must have the `s3tables:SyncTableMigration` permission to use
               this operation.
-
             - You must have the `iam:PassRole` permission on the role that you
               specify in `roleARN`, with a condition that allows passing it to
               `migration.s3tables.amazonaws.com`. Set the
@@ -3707,9 +3675,9 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         your resources. You can add up to 50 tags for each S3 resource.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 
@@ -3760,9 +3728,9 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
         resource. You can pass one or more tag keys.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 
@@ -3811,9 +3779,9 @@ class AsyncS3TablesClient(AsyncAwsClient[AsyncS3TablesConfig]):
     ) -> UpdateTableMetadataLocationOutput:
         """
         Updates the metadata location for a table. The metadata location of a
-        table must be an S3 URI that begins with the table's warehouse
-        location. The metadata location for an Apache Iceberg table must end
-        with `.metadata.json`, or if the metadata file is Gzip-compressed,
+        table must be an S3 URI that begins with the table's warehouse location.
+        The metadata location for an Apache Iceberg table must end with
+        `.metadata.json`, or if the metadata file is Gzip-compressed,
         `.metadata.json.gz`.
 
         Permissions

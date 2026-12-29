@@ -18,7 +18,6 @@ _SC = "SecurityConfiguration"
 _m = "member"
 _sV = "smithy.api#enumValue"
 _AO = "AdditionalOptions"
-_smi = "smithy.api#required"
 _N = "Name"
 _I = "Inputs"
 _V = "Value"
@@ -34,7 +33,6 @@ _IFN = "IterableFormName"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _AIss = "AssetIdentifier"
-_sL = "smithy.api#httpLabel"
 _IIt = "ItemId"
 _smithy = "smithy.api#output"
 _GT = "GlossaryTerms"
@@ -323,7 +321,6 @@ _STANDARD = "STANDARD"
 _OPJS = "OrchestrationPolicyJsonString"
 _OMS = "OrchestrationMessageString"
 _ISSE = "IllegalSessionStateException"
-_DVo = "DoubleValue"
 _BGJO = "BatchGetJobsOutput"
 _cBGJRo = "com.amazonaws.glue#BatchGetJobsResponse"
 _Job = "Jobs"
@@ -1377,5 +1374,3 @@ ILLEGAL_SESSION_STATE_EXCEPTION: StaticSchema = (
     (_M,),
     ((lambda: schemas.MESSAGE_STRING, 0),),
 )
-
-DOUBLE_VALUE: StaticSchema = (10, n0, _DVo, {_smit: 0})

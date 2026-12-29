@@ -6,7 +6,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _T = "Timeout"
@@ -14,7 +13,6 @@ _JN = "JobName"
 _m = "member"
 _sV = "smithy.api#enumValue"
 _AO = "AdditionalOptions"
-_smi = "smithy.api#required"
 _N = "Name"
 _D = "Description"
 _smit = "smithy.api#default"

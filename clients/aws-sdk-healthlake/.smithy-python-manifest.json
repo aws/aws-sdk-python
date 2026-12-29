@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "40d2a0946801307277896c25ee3268abed0bad8a46bf2aeb81f7ffbd4d07315d",
+    "pyproject.toml": "2d9ed4dce9ca9478f130ffaf9344125b9522062e04660f850a6cb8da3d33c898",
+    "src/aws_sdk_healthlake/__init__.py": "4c539b0d4d2cb2e40224d9bcf51225fbc2842563ea625f1843546a96f0c7772d",
+    "src/aws_sdk_healthlake/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_healthlake/_private/endpoints.py": "3e03c6924bbd25e66b617c4d2c46a527cab731f029fc54191822f5af402be92c",
+    "src/aws_sdk_healthlake/_private/schemas.py": "4824d7e04381ba1d3b73c7dfedfbb480c195128db4ce54a980637597608284e6",
+    "src/aws_sdk_healthlake/_private/schemas_0.py": "102ef90d591ca9a21125918a517d0cfeb585086db65d584847e15cc344bf8f72",
+    "src/aws_sdk_healthlake/_private/schemas_1.py": "97c40bd651a16b6f980711b99d9fc05705db5fe2d9677d69879d5291014a45ae",
+    "src/aws_sdk_healthlake/_private/schemas_2.py": "ab33c81a31c996211323087584b04eca3f990c45b6da02b0e7ae1403834fb9e5",
+    "src/aws_sdk_healthlake/aio/__init__.py": "d95f004f8fa35a5b5a2b962a244fabebfc0b00e64d782e95084fc43c9099ab7b",
+    "src/aws_sdk_healthlake/aio/client.py": "9ef18f801111bcf9850662e94674cc3669377042742c46fe6f5d3f96b44928ee",
+    "src/aws_sdk_healthlake/aio/config.py": "8dba40da15f08e7489ca73c40302d90ab237ab69062ba9cee497ec156c186096",
+    "src/aws_sdk_healthlake/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_healthlake/client.py": "f91279ad561551f16017ce77f8f1143a8d7734fe3f6230118379f10258df94a3",
+    "src/aws_sdk_healthlake/config.py": "087a6b308ecc25608dee9e9b362961174db35c835b7afa865f1638461c0b2ec3",
+    "src/aws_sdk_healthlake/models.py": "89158fd1b487236d817dde74a7652a53b34c18275419b7e86edde39bdd039da5",
+    "src/aws_sdk_healthlake/models.pyi": "21aa40b11760c21e2f735132d129a9971ac64a651eb573b7813e949f36fb9557",
+    "src/aws_sdk_healthlake/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "12c53f2675b2170aba4abb77427032d7ca3316d0568985f96e77f66930fcafc1",
+    "tests/test_awsjson10_protocol.py": "1b83f82c6de4a38912fcaf8f308d8c453f5c19e4b0da46cc9bb012cf178fdd4d",
+    "tests/test_endpoints.py": "35de1fa33baed76a3717f96ef3c9f336636b40123e92434ed364847798c9c8d3",
+    "tests/test_model_conformance.py": "aa75ef863920c557b5a3115095242589d316eecf1a20da9e21652d338f3ce3c0"
+  },
+  "version": 1
+}

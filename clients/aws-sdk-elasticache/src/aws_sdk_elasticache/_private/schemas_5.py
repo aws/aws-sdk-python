@@ -20,10 +20,10 @@ _sm = "smithy.api#required"
 _Ta = "Tags"
 _cTLM = "com.amazonaws.elasticache#TagListMessage"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _CSGN = "CacheSecurityGroupName"
 _ECSGN = "EC2SecurityGroupName"
@@ -252,9 +252,8 @@ _TMO = "TestMigrationOutput"
 _cTMR = "com.amazonaws.elasticache#TestMigrationResponse"
 _TMe = "TestMigration"
 _AECV = "AmazonElastiCacheV9"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 AUTH_TOKEN_UPDATE_STRATEGY_TYPE: StaticSchema = (
@@ -452,9 +451,9 @@ SUBNET_IN_USE: StaticSchema = (
     n0,
     _SIU,
     {
+        _aQE: MappingProxyType({"code": "SubnetInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SubnetInUse", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -923,14 +922,14 @@ SERVERLESS_CACHE_ALREADY_UNDER_MIGRATION_FAULT: StaticSchema = (
     n0,
     _SCAUMF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "ServerlessCacheAlreadyUnderMigrationFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -981,11 +980,11 @@ RESERVED_CACHE_NODE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _RCNAEF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedCacheNodeAlreadyExists", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -996,11 +995,11 @@ RESERVED_CACHE_NODE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _RCNQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ReservedCacheNodeQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1132,9 +1131,9 @@ TAG_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _TNFF,
     {
+        _aQE: MappingProxyType({"code": "TagNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "TagNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1183,11 +1182,11 @@ AUTHORIZATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ANFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "AuthorizationNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1236,14 +1235,14 @@ REPLICATION_GROUP_ALREADY_UNDER_MIGRATION_FAULT: StaticSchema = (
     n0,
     _RGAUMF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "ReplicationGroupAlreadyUnderMigrationFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1332,11 +1331,11 @@ API_CALL_RATE_FOR_CUSTOMER_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _APICRFCEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "APICallRateForCustomerExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1347,11 +1346,11 @@ NODE_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _NGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "NodeGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1403,11 +1402,11 @@ TEST_FAILOVER_NOT_AVAILABLE_FAULT: StaticSchema = (
     n0,
     _TFNAF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TestFailoverNotAvailableFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1456,9 +1455,7 @@ AMAZON_ELASTI_CACHE_V9: StaticSchema = (
     n0,
     _AECV,
     {
-        _aw: MappingProxyType({"name": "elasticache"}),
-        _aQ: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "ElastiCache",
                 "arnNamespace": "elasticache",
@@ -1467,6 +1464,7 @@ AMAZON_ELASTI_CACHE_V9: StaticSchema = (
                 "endpointPrefix": "elasticache",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType(
             {"uri": "http://elasticache.amazonaws.com/doc/2015-02-02/"}
         ),

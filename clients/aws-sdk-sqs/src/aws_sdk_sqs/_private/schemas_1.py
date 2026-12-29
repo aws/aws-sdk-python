@@ -14,14 +14,14 @@ _s = "smithy.api#input"
 _QU = "QueueUrl"
 _sm = "smithy.api#required"
 _L = "Label"
-_sN = "smithy.api#xmlName"
 _sF = "smithy.api#xmlFlattened"
+_sN = "smithy.api#xmlName"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _TH = "TaskHandle"
 _smith = "smithy.api#default"
@@ -176,9 +176,8 @@ _TKa = "TagKeys"
 _UQO = "UntagQueueOutput"
 _UQ = "UntagQueue"
 _ASQS = "AmazonSQS"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_0"
-_aw = "aws.api#service"
 _aQC = "aws.protocols#awsQueryCompatible"
 
 NULLABLE_LONG: StaticSchema = (8, n0, _NL, 0)
@@ -231,7 +230,7 @@ LIST_QUEUES_OUTPUT: StaticSchema = (
     {_sSI: _cLQRo, _smi: None},
     (_QUu, _NT),
     (
-        (lambda: schemas.QUEUE_URL_LIST, {_sN: _QU, _sF: None}),
+        (lambda: schemas.QUEUE_URL_LIST, {_sF: None, _sN: _QU}),
         (lambda: schemas.TOKEN, 0),
     ),
 )
@@ -266,7 +265,7 @@ LIST_QUEUE_TAGS_OUTPUT: StaticSchema = (
     _LQTO,
     {_sSI: _cLQTRo, _smi: None},
     (_Ta,),
-    ((lambda: schemas.TAG_MAP, {_sN: _T, _sF: None}),),
+    ((lambda: schemas.TAG_MAP, {_sF: None, _sN: _T}),),
 )
 
 LIST_QUEUE_TAGS: StaticOperationSchema = (
@@ -290,14 +289,14 @@ PURGE_QUEUE_IN_PROGRESS: StaticSchema = (
     n0,
     _PQIP,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.PurgeQueueInProgress",
                 "httpResponseCode": 403,
             }
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -336,11 +335,11 @@ KMS_ACCESS_DENIED: StaticSchema = (
     n0,
     _KAD,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.AccessDeniedException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -351,11 +350,11 @@ KMS_DISABLED: StaticSchema = (
     n0,
     _KD,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.DisabledException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -366,11 +365,11 @@ KMS_INVALID_KEY_USAGE: StaticSchema = (
     n0,
     _KIKU,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.InvalidKeyUsageException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -381,11 +380,11 @@ KMS_INVALID_STATE: StaticSchema = (
     n0,
     _KIS,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.InvalidStateException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -396,11 +395,11 @@ KMS_NOT_FOUND: StaticSchema = (
     n0,
     _KNF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.NotFoundException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -411,9 +410,9 @@ KMS_OPT_IN_REQUIRED: StaticSchema = (
     n0,
     _KOIR,
     {
+        _aQE: MappingProxyType({"code": "KMS.OptInRequired", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "KMS.OptInRequired", "httpResponseCode": 403}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -424,11 +423,11 @@ KMS_THROTTLED: StaticSchema = (
     n0,
     _KT,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMS.ThrottlingException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -482,9 +481,9 @@ RECEIVE_MESSAGE_INPUT: StaticSchema = (
     (_QU, _ANt, _MSANe, _MANe, _MNOM, _VT, _WTS, _RRAI),
     (
         (lambda: schemas.STRING, 1),
-        (lambda: schemas.ATTRIBUTE_NAME_LIST, {_sN: _ANtt, _sF: None}),
-        (MESSAGE_SYSTEM_ATTRIBUTE_LIST, {_sN: _ANtt, _sF: None}),
-        (MESSAGE_ATTRIBUTE_NAME_LIST, {_sN: _MAN, _sF: None}),
+        (lambda: schemas.ATTRIBUTE_NAME_LIST, {_sF: None, _sN: _ANtt}),
+        (MESSAGE_SYSTEM_ATTRIBUTE_LIST, {_sF: None, _sN: _ANtt}),
+        (MESSAGE_ATTRIBUTE_NAME_LIST, {_sF: None, _sN: _MAN}),
         (lambda: schemas.NULLABLE_INTEGER, 0),
         (lambda: schemas.NULLABLE_INTEGER, 0),
         (lambda: schemas.NULLABLE_INTEGER, 0),
@@ -498,7 +497,7 @@ RECEIVE_MESSAGE_OUTPUT: StaticSchema = (
     _RMO,
     {_sSI: _cRMRo, _smi: None},
     (_Me,),
-    ((lambda: MESSAGE_LIST, {_sN: _M, _sF: None}),),
+    ((lambda: MESSAGE_LIST, {_sF: None, _sN: _M}),),
 )
 
 RECEIVE_MESSAGE: StaticOperationSchema = (
@@ -556,8 +555,8 @@ MESSAGE_ATTRIBUTE_VALUE: StaticSchema = (
     (
         (lambda: schemas.STRING, 0),
         (BINARY, 0),
-        (STRING_LIST, {_sN: _SLV, _sF: None}),
-        (BINARY_LIST, {_sN: _BLV, _sF: None}),
+        (STRING_LIST, {_sF: None, _sN: _SLV}),
+        (BINARY_LIST, {_sF: None, _sN: _BLV}),
         (lambda: schemas.STRING, 1),
     ),
 )
@@ -582,9 +581,9 @@ MESSAGE: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
-        (MESSAGE_SYSTEM_ATTRIBUTE_MAP, {_sN: _Att, _sF: None}),
+        (MESSAGE_SYSTEM_ATTRIBUTE_MAP, {_sF: None, _sN: _Att}),
         (lambda: schemas.STRING, 0),
-        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sN: _MAe, _sF: None}),
+        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sF: None, _sN: _MAe}),
     ),
 )
 
@@ -644,8 +643,8 @@ MESSAGE_SYSTEM_ATTRIBUTE_VALUE: StaticSchema = (
     (
         (lambda: schemas.STRING, 0),
         (BINARY, 0),
-        (STRING_LIST, {_sN: _SLV, _sF: None}),
-        (BINARY_LIST, {_sN: _BLV, _sF: None}),
+        (STRING_LIST, {_sF: None, _sN: _SLV}),
+        (BINARY_LIST, {_sF: None, _sN: _BLV}),
         (lambda: schemas.STRING, 1),
     ),
 )
@@ -672,8 +671,8 @@ SEND_MESSAGE_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
         (lambda: schemas.NULLABLE_INTEGER, 0),
-        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sN: _MAe, _sF: None}),
-        (MESSAGE_BODY_SYSTEM_ATTRIBUTE_MAP, {_sN: _MSAe, _sF: None}),
+        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sF: None, _sN: _MAe}),
+        (MESSAGE_BODY_SYSTEM_ATTRIBUTE_MAP, {_sF: None, _sN: _MSAe}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
     ),
@@ -723,14 +722,14 @@ BATCH_REQUEST_TOO_LONG: StaticSchema = (
     n0,
     _BRTL,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.BatchRequestTooLong",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -746,8 +745,8 @@ SEND_MESSAGE_BATCH_REQUEST_ENTRY: StaticSchema = (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
         (lambda: schemas.NULLABLE_INTEGER, 0),
-        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sN: _MAe, _sF: None}),
-        (MESSAGE_BODY_SYSTEM_ATTRIBUTE_MAP, {_sN: _MSAe, _sF: None}),
+        (MESSAGE_BODY_ATTRIBUTE_MAP, {_sF: None, _sN: _MAe}),
+        (MESSAGE_BODY_SYSTEM_ATTRIBUTE_MAP, {_sF: None, _sN: _MSAe}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
     ),
@@ -770,7 +769,7 @@ SEND_MESSAGE_BATCH_INPUT: StaticSchema = (
     (_QU, _E),
     (
         (lambda: schemas.STRING, 1),
-        (SEND_MESSAGE_BATCH_REQUEST_ENTRY_LIST, {_sN: _SMBRE, _sF: None, _sm: None}),
+        (SEND_MESSAGE_BATCH_REQUEST_ENTRY_LIST, {_sF: None, _sN: _SMBRE, _sm: None}),
     ),
 )
 
@@ -783,11 +782,11 @@ SEND_MESSAGE_BATCH_OUTPUT: StaticSchema = (
     (
         (
             lambda: SEND_MESSAGE_BATCH_RESULT_ENTRY_LIST,
-            {_sN: _SMBREe, _sF: None, _sm: None},
+            {_sF: None, _sN: _SMBREe, _sm: None},
         ),
         (
             lambda: schemas.BATCH_RESULT_ERROR_ENTRY_LIST,
-            {_sN: _BREE, _sF: None, _sm: None},
+            {_sF: None, _sN: _BREE, _sm: None},
         ),
     ),
 )
@@ -853,7 +852,7 @@ SET_QUEUE_ATTRIBUTES_INPUT: StaticSchema = (
     (_QU, _At),
     (
         (lambda: schemas.STRING, 1),
-        (lambda: schemas.QUEUE_ATTRIBUTE_MAP, {_sN: _Att, _sF: None, _sm: None}),
+        (lambda: schemas.QUEUE_ATTRIBUTE_MAP, {_sF: None, _sN: _Att, _sm: None}),
     ),
 )
 
@@ -924,7 +923,7 @@ TAG_QUEUE_INPUT: StaticSchema = (
     (_QU, _Ta),
     (
         (lambda: schemas.STRING, 1),
-        (lambda: schemas.TAG_MAP, {_sN: _T, _sF: None, _sm: None}),
+        (lambda: schemas.TAG_MAP, {_sF: None, _sN: _T, _sm: None}),
     ),
 )
 
@@ -954,7 +953,7 @@ UNTAG_QUEUE_INPUT: StaticSchema = (
     _UQI,
     {_sSI: _cUQR, _s: None},
     (_QU, _TKa),
-    ((lambda: schemas.STRING, 1), (TAG_KEY_LIST, {_sN: _TK, _sF: None, _sm: None})),
+    ((lambda: schemas.STRING, 1), (TAG_KEY_LIST, {_sF: None, _sN: _TK, _sm: None})),
 )
 
 UNTAG_QUEUE_OUTPUT: StaticSchema = (18, n0, _UQO, {_sSI: _sU, _smi: None})
@@ -980,9 +979,7 @@ AMAZON_SQS: StaticSchema = (
     n0,
     _ASQS,
     {
-        _a: MappingProxyType({"name": "sqs"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "SQS",
                 "arnNamespace": "sqs",
@@ -991,6 +988,7 @@ AMAZON_SQS: StaticSchema = (
                 "endpointPrefix": "sqs",
             }
         ),
+        _a_: None,
         _aQC: None,
     },
 )

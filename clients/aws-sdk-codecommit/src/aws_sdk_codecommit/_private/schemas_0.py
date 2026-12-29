@@ -76,7 +76,6 @@ _sm = "smithy.api#default"
 _RN = "RepositoryName"
 _AARTWRI = "AssociateApprovalRuleTemplateWithRepositoryInput"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _rN = "repositoryName"
 _AARTWRO = "AssociateApprovalRuleTemplateWithRepositoryOutput"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -208,7 +207,6 @@ _ICE = "InvalidCommitException"
 _ICDLE = "InvalidConflictDetailLevelException"
 _ICRSE = "InvalidConflictResolutionStrategyException"
 _ICTE = "InvalidContinuationTokenException"
-_IMCFE = "InvalidMaxConflictFilesException"
 _BDMC = "BatchDescribeMergeConflicts"
 _RIe = "RepositoryId"
 _KKI = "KmsKeyId"
@@ -795,7 +793,7 @@ BATCH_DESCRIBE_MERGE_CONFLICTS: StaticOperationSchema = (
         lambda: INVALID_CONFLICT_DETAIL_LEVEL_EXCEPTION,
         lambda: INVALID_CONFLICT_RESOLUTION_STRATEGY_EXCEPTION,
         lambda: INVALID_CONTINUATION_TOKEN_EXCEPTION,
-        lambda: INVALID_MAX_CONFLICT_FILES_EXCEPTION,
+        lambda: schemas.INVALID_MAX_CONFLICT_FILES_EXCEPTION,
         lambda: schemas.INVALID_MAX_MERGE_HUNKS_EXCEPTION,
         lambda: schemas.INVALID_MERGE_OPTION_EXCEPTION,
         INVALID_REPOSITORY_NAME_EXCEPTION,
@@ -1025,15 +1023,6 @@ INVALID_CONTINUATION_TOKEN_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ICTE,
-    {_s: _c},
-    (_m,),
-    ((MESSAGE, 0),),
-)
-
-INVALID_MAX_CONFLICT_FILES_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IMCFE,
     {_s: _c},
     (_m,),
     ((MESSAGE, 0),),

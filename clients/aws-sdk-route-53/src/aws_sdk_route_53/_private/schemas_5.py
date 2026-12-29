@@ -15,7 +15,6 @@ _RI = "ResourceId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _I = "Id"
 _C = "Comment"
@@ -77,6 +76,8 @@ _NM = "NextMarker"
 _host = "hostedzoneid"
 _r = "recordname"
 _re = "recordtype"
+_RRSCe = "ResourceRecordSetChange"
+_RRSCes = "ResourceRecordSetChanges"
 _LRRSPI = "ListResourceRecordSetProtectionsInput"
 _cLRRSPR = "com.amazonaws.route53#ListResourceRecordSetProtectionsRequest"
 _SRN = "StartRecordName"
@@ -224,10 +225,18 @@ _UTPIO = "UpdateTrafficPolicyInstanceOutput"
 _cUTPIRo = "com.amazonaws.route53#UpdateTrafficPolicyInstanceResponse"
 _UTPI = "UpdateTrafficPolicyInstance"
 _AWSDV = "AWSDnsV20130401"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _aX = "aws.protocols#restXml"
-_aw = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
+
+RESOURCE_RECORD_SET_CHANGES: StaticSchema = (
+    16,
+    n0,
+    _RRSCes,
+    0,
+    (_me,),
+    ((lambda: schemas.RESOURCE_RECORD_SET_CHANGE, {_sN: _RRSCe}),),
+)
 
 LIST_RESOURCE_RECORD_SET_PROTECTIONS_INPUT: StaticSchema = (
     18,
@@ -1241,9 +1250,7 @@ AWS_DNS_V20130401: StaticSchema = (
     n0,
     _AWSDV,
     {
-        _a: MappingProxyType({"name": "route53"}),
-        _aX: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Route 53",
                 "arnNamespace": "route53",
@@ -1253,6 +1260,7 @@ AWS_DNS_V20130401: StaticSchema = (
                 "endpointPrefix": "route53",
             }
         ),
+        _aX: None,
         _sNm: MappingProxyType(
             {"uri": "https://route53.amazonaws.com/doc/2013-04-01/"}
         ),

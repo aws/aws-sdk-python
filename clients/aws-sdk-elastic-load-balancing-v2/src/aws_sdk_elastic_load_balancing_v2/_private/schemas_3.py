@@ -20,10 +20,10 @@ _LA = "ListenerArn"
 _sm = "smithy.api#input"
 _Ce = "Certificates"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _RA = "ResourceArn"
 _RAe = "ResourceArns"
@@ -268,11 +268,11 @@ TRUST_STORE_ASSOCIATION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TSANFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AssociationNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -328,9 +328,9 @@ TRUST_STORE_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _TSIUE,
     {
+        _aQE: MappingProxyType({"code": "TrustStoreInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TrustStoreInUse", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -388,9 +388,9 @@ INVALID_TARGET_EXCEPTION: StaticSchema = (
     n0,
     _ITE,
     {
+        _aQE: MappingProxyType({"code": "InvalidTarget", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidTarget", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -1274,9 +1274,9 @@ HEALTH_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _HUE,
     {
+        _aQE: MappingProxyType({"code": "HealthUnavailable", "httpResponseCode": 500}),
         _smit: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "HealthUnavailable", "httpResponseCode": 500}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),

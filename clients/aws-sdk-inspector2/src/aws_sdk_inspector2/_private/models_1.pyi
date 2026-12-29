@@ -395,11 +395,9 @@ class ImageLayerAggregation(_SerdeShape):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_account_ids: list[StringFilter] | None = ...
     """The cloud account IDs to aggregate findings for."""
@@ -411,9 +409,7 @@ class ImageLayerAggregation(_SerdeShape):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -421,13 +417,10 @@ class ImageLayerAggregation(_SerdeShape):
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     sort_order: str | None = ...
     """The order to sort results by."""
@@ -447,11 +440,9 @@ class ImageLayerAggregationDict(TypedDict, total=False):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_account_ids: Sequence[StringFilter | StringFilterDict] | None
     """The cloud account IDs to aggregate findings for."""
@@ -463,9 +454,7 @@ class ImageLayerAggregationDict(TypedDict, total=False):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -473,13 +462,10 @@ class ImageLayerAggregationDict(TypedDict, total=False):
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     sort_order: str | None
     """The order to sort results by."""
@@ -509,11 +495,9 @@ class ImageLayerAggregationResponse(_SerdeShape):
     The cloud service provider associated with this image layer aggregation.
     Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_account_id: str | None = ...
     """The cloud account ID for the image layer aggregation."""
@@ -525,9 +509,7 @@ class ImageLayerAggregationResponse(_SerdeShape):
     format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -536,13 +518,10 @@ class ImageLayerAggregationResponse(_SerdeShape):
     The cloud infrastructure partition associated with this image layer
     aggregation. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     severity_counts: SeverityCounts | None = ...
     """An object that represents the count of matched findings per severity."""
@@ -875,8 +854,8 @@ class ListCisScanConfigurationsInput(_SerdeShape):
     """The CIS scan configuration sort order order."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None = ...
     """
@@ -899,8 +878,8 @@ class ListCisScanConfigurationsInputDict(TypedDict, total=False):
     """The CIS scan configuration sort order order."""
     next_token: str | None
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None
     """
@@ -916,8 +895,8 @@ class ListCisScanConfigurationsOutput(_SerdeShape):
     """The CIS scan configuration scan configurations."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -941,8 +920,8 @@ class ListCisScanResultsAggregatedByChecksInput(_SerdeShape):
     """The sort order."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None = ...
     """
@@ -967,8 +946,8 @@ class ListCisScanResultsAggregatedByChecksInputDict(TypedDict, total=False):
     """The sort order."""
     next_token: str | None
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None
     """
@@ -984,8 +963,8 @@ class ListCisScanResultsAggregatedByChecksOutput(_SerdeShape):
     """The check aggregations."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1012,8 +991,8 @@ class ListCisScanResultsAggregatedByTargetResourceInput(_SerdeShape):
     """The sort order."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None = ...
     """
@@ -1038,8 +1017,8 @@ class ListCisScanResultsAggregatedByTargetResourceInputDict(TypedDict, total=Fal
     """The sort order."""
     next_token: str | None
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None
     """
@@ -1058,8 +1037,8 @@ class ListCisScanResultsAggregatedByTargetResourceOutput(_SerdeShape):
     """The resource aggregations."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1138,8 +1117,8 @@ class ListCisScansInput(_SerdeShape):
     """The CIS scans sort order."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None = ...
     """The maximum number of results to be returned."""
@@ -1157,8 +1136,8 @@ class ListCisScansInputDict(TypedDict, total=False):
     """The CIS scans sort order."""
     next_token: str | None
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     max_results: int | None
     """The maximum number of results to be returned."""
@@ -1171,8 +1150,8 @@ class ListCisScansOutput(_SerdeShape):
     """The CIS scans."""
     next_token: str | None = ...
     """
-    The pagination token from a previous request that's used to retrieve
-    the next page of results.
+    The pagination token from a previous request that's used to retrieve the
+    next page of results.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2728,10 +2707,7 @@ class ProviderDetailCreateGcpDict(TypedDict):
 ProviderDetailCreateDict = Union[
     ProviderDetailCreateAzureDict | ProviderDetailCreateGcpDict
 ]
-"""
-Dictionary form of `ProviderDetailCreate`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ProviderDetailCreate`, setting exactly one variant."""
 
 @dataclass
 class ProviderDetailUpdateAzure(_SerdeShape):
@@ -2780,10 +2756,7 @@ class ProviderDetailUpdateGcpDict(TypedDict):
 ProviderDetailUpdateDict = Union[
     ProviderDetailUpdateAzureDict | ProviderDetailUpdateGcpDict
 ]
-"""
-Dictionary form of `ProviderDetailUpdate`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ProviderDetailUpdate`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ProviderFilter(_SerdeShape):
@@ -2882,24 +2855,19 @@ class RepositoryAggregationResponse(_SerdeShape):
     The cloud service provider associated with this repository aggregation.
     Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_partition: str | None = ...
     """
     The cloud infrastructure partition associated with this repository
     aggregation. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_region: str | None = ...
     """
@@ -2907,9 +2875,7 @@ class RepositoryAggregationResponse(_SerdeShape):
     format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -2974,11 +2940,9 @@ class Resource(_SerdeShape):
     """
     The cloud provider of the resource. Valid values:
 
-    - `AWS` -- Amazon Web Services resources.
-
-    - `AZURE` -- Microsoft Azure resources.
-
-    - `GCP` -- Google Cloud Platform (GCP) resources.
+    - `AWS` – Amazon Web Services resources.
+    - `AZURE` – Microsoft Azure resources.
+    - `GCP` – Google Cloud Platform (GCP) resources.
     """
     provider_account_id: str | None = ...
     """
@@ -2986,9 +2950,7 @@ class Resource(_SerdeShape):
     on the cloud provider:
 
     - An Amazon Web Services account ID.
-
     - An Azure subscription ID.
-
     - A Google Cloud Platform (GCP) project ID, such as `my-project`.
     """
     provider_org_id: str | None = ...
@@ -2997,9 +2959,7 @@ class Resource(_SerdeShape):
     depends on the cloud provider:
 
     - An Amazon Web Services Organizations organization ID.
-
     - An Azure tenant ID.
-
     - A numeric Google Cloud Platform (GCP) organization ID.
     """
 
@@ -3063,14 +3023,12 @@ class ResourceFilterCriteria(_SerdeShape):
     """
     The resource types used as resource filter criteria. Valid values:
 
-    - Amazon Web Services -- `AWS_EC2_INSTANCE`, `AWS_ECR_CONTAINER_IMAGE`,
+    - Amazon Web Services – `AWS_EC2_INSTANCE`, `AWS_ECR_CONTAINER_IMAGE`,
       `AWS_LAMBDA_FUNCTION`, or `MACHINE_IMAGE`.
-
-    - Microsoft Azure -- `Microsoft.Compute/virtualMachines`,
+    - Microsoft Azure – `Microsoft.Compute/virtualMachines`,
       `Microsoft.ContainerRegistry/registry/containerImage`, or
       `Microsoft.Web/sites`.
-
-    - Google Cloud Platform (GCP) -- `compute.googleapis.com/Instance`,
+    - Google Cloud Platform (GCP) – `compute.googleapis.com/Instance`,
       `cloudfunctions.googleapis.com/Function`, or
       `artifactregistry.googleapis.com/DockerImage`.
     """
@@ -3094,11 +3052,9 @@ class ResourceFilterCriteria(_SerdeShape):
     """
     The cloud providers used as resource filter criteria. Valid values:
 
-    - `AWS` -- Amazon Web Services resources.
-
-    - `AZURE` -- Microsoft Azure resources.
-
-    - `GCP` -- Google Cloud Platform (GCP) resources.
+    - `AWS` – Amazon Web Services resources.
+    - `AZURE` – Microsoft Azure resources.
+    - `GCP` – Google Cloud Platform (GCP) resources.
     """
     cloud_provider_account_id: list[ResourceStringFilter] | None = ...
     """
@@ -3106,9 +3062,7 @@ class ResourceFilterCriteria(_SerdeShape):
     value format depends on the cloud provider:
 
     - An Amazon Web Services account ID.
-
     - An Azure subscription ID.
-
     - A Google Cloud Platform (GCP) project ID.
     """
     cloud_provider_org_id: list[ResourceStringFilter] | None = ...
@@ -3117,9 +3071,7 @@ class ResourceFilterCriteria(_SerdeShape):
     The value format depends on the cloud provider:
 
     - An Amazon Web Services Organizations organization ID.
-
     - An Azure tenant ID.
-
     - A Google Cloud Platform (GCP) organization ID.
     """
     cloud_provider_region: list[ResourceStringFilter] | None = ...
@@ -3128,9 +3080,7 @@ class ResourceFilterCriteria(_SerdeShape):
     format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -3160,14 +3110,12 @@ class ResourceFilterCriteriaDict(TypedDict, total=False):
     """
     The resource types used as resource filter criteria. Valid values:
 
-    - Amazon Web Services -- `AWS_EC2_INSTANCE`, `AWS_ECR_CONTAINER_IMAGE`,
+    - Amazon Web Services – `AWS_EC2_INSTANCE`, `AWS_ECR_CONTAINER_IMAGE`,
       `AWS_LAMBDA_FUNCTION`, or `MACHINE_IMAGE`.
-
-    - Microsoft Azure -- `Microsoft.Compute/virtualMachines`,
+    - Microsoft Azure – `Microsoft.Compute/virtualMachines`,
       `Microsoft.ContainerRegistry/registry/containerImage`, or
       `Microsoft.Web/sites`.
-
-    - Google Cloud Platform (GCP) -- `compute.googleapis.com/Instance`,
+    - Google Cloud Platform (GCP) – `compute.googleapis.com/Instance`,
       `cloudfunctions.googleapis.com/Function`, or
       `artifactregistry.googleapis.com/DockerImage`.
     """
@@ -3195,11 +3143,9 @@ class ResourceFilterCriteriaDict(TypedDict, total=False):
     """
     The cloud providers used as resource filter criteria. Valid values:
 
-    - `AWS` -- Amazon Web Services resources.
-
-    - `AZURE` -- Microsoft Azure resources.
-
-    - `GCP` -- Google Cloud Platform (GCP) resources.
+    - `AWS` – Amazon Web Services resources.
+    - `AZURE` – Microsoft Azure resources.
+    - `GCP` – Google Cloud Platform (GCP) resources.
     """
     cloud_provider_account_id: (
         Sequence[ResourceStringFilter | ResourceStringFilterDict] | None
@@ -3209,9 +3155,7 @@ class ResourceFilterCriteriaDict(TypedDict, total=False):
     value format depends on the cloud provider:
 
     - An Amazon Web Services account ID.
-
     - An Azure subscription ID.
-
     - A Google Cloud Platform (GCP) project ID.
     """
     cloud_provider_org_id: (
@@ -3222,9 +3166,7 @@ class ResourceFilterCriteriaDict(TypedDict, total=False):
     The value format depends on the cloud provider:
 
     - An Amazon Web Services Organizations organization ID.
-
     - An Azure tenant ID.
-
     - A Google Cloud Platform (GCP) organization ID.
     """
     cloud_provider_region: (
@@ -3235,9 +3177,7 @@ class ResourceFilterCriteriaDict(TypedDict, total=False):
     format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -3568,7 +3508,7 @@ class ScanStatus(_SerdeShape):
 
     `UNMANAGED_EC2_INSTANCE` - The EC2 instance is not managed by SSM,
     please use the following SSM automation to remediate the issue:
-    <https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoot-managed-instance.html>.
+    [https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoot-managed-instance.html](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoot-managed-instance.html).
     Once the instance becomes managed by SSM, Inspector will automatically
     begin scanning this instance.
 
@@ -3585,11 +3525,11 @@ class ScanStatus(_SerdeShape):
     `UNSUPPORTED_OS` - Amazon Inspector does not support this OS,
     architecture, or image manifest type at this time. To see a complete
     list of supported operating systems see:
-    <https://docs.aws.amazon.com/inspector/latest/user/supported.html>.
+    [https://docs.aws.amazon.com/inspector/latest/user/supported.html](https://docs.aws.amazon.com/inspector/latest/user/supported.html).
 
     `UNSUPPORTED_RUNTIME` - The function was not scanned because it has an
     unsupported runtime. To see a complete list of supported runtimes see:
-    <https://docs.aws.amazon.com/inspector/latest/user/supported.html>.
+    [https://docs.aws.amazon.com/inspector/latest/user/supported.html](https://docs.aws.amazon.com/inspector/latest/user/supported.html).
 
     `IMAGE_ARCHIVED` - This image has been archived in Amazon ECR and is no
     longer available for scanning in Amazon Inspector.
@@ -3921,23 +3861,18 @@ class ServerlessFunctionAggregation(_SerdeShape):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_partitions: list[StringFilter] | None = ...
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_regions: list[StringFilter] | None = ...
     """
@@ -3945,9 +3880,7 @@ class ServerlessFunctionAggregation(_SerdeShape):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -3978,23 +3911,18 @@ class ServerlessFunctionAggregationDict(TypedDict, total=False):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_partitions: Sequence[StringFilter | StringFilterDict] | None
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_regions: Sequence[StringFilter | StringFilterDict] | None
     """
@@ -4002,9 +3930,7 @@ class ServerlessFunctionAggregationDict(TypedDict, total=False):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -4034,11 +3960,9 @@ class ServerlessFunctionAggregationResponse(_SerdeShape):
     The cloud service provider associated with this serverless function
     aggregation. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_account_id: str | None = ...
     """The cloud account ID for the serverless function aggregation."""
@@ -4047,13 +3971,10 @@ class ServerlessFunctionAggregationResponse(_SerdeShape):
     The cloud infrastructure partition associated with this serverless
     function aggregation. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_region: str | None = ...
     """
@@ -4061,9 +3982,7 @@ class ServerlessFunctionAggregationResponse(_SerdeShape):
     The value format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -5480,18 +5399,16 @@ class Usage(_SerdeShape):
     """
     The type of scan. Valid values:
 
-    - Amazon Web Services -- `EC2_INSTANCE_HOURS`,
+    - Amazon Web Services – `EC2_INSTANCE_HOURS`,
       `EC2_AGENTLESS_INSTANCE_HOURS`, `EC2_AMI_HOURS`,
       `EC2_AMI_ONE_SHOT_SCAN`, `ECR_INITIAL_SCAN`, `ECR_RESCAN`,
       `LAMBDA_FUNCTION_HOURS`, `LAMBDA_FUNCTION_CODE_HOURS`,
       `CODE_REPOSITORY_SAST`, `CODE_REPOSITORY_IAC`, or
       `CODE_REPOSITORY_SCA`.
-
-    - Microsoft Azure -- `AZURE_VM_AGENT_BASED_INSTANCE_HOURS`,
+    - Microsoft Azure – `AZURE_VM_AGENT_BASED_INSTANCE_HOURS`,
       `AZURE_CONTAINER_IMAGE_INITIAL_SCAN`, `AZURE_CONTAINER_IMAGE_RESCAN`,
       or `AZURE_SERVERLESS_FUNCTION_HOURS`.
-
-    - Google Cloud Platform (GCP) -- `GCP_VM_AGENT_BASED_INSTANCE_HOURS`,
+    - Google Cloud Platform (GCP) – `GCP_VM_AGENT_BASED_INSTANCE_HOURS`,
       `GCP_CONTAINER_IMAGE_INITIAL_SCAN`, `GCP_CONTAINER_IMAGE_RESCAN`, or
       `GCP_CLOUD_RUN_HOURS` (Cloud Run functions).
     """
@@ -5505,11 +5422,9 @@ class Usage(_SerdeShape):
     """
     The cloud provider associated with the usage information. Valid values:
 
-    - `AWS` -- Amazon Web Services resources.
-
-    - `AZURE` -- Microsoft Azure resources.
-
-    - `GCP` -- Google Cloud Platform (GCP) resources.
+    - `AWS` – Amazon Web Services resources.
+    - `AZURE` – Microsoft Azure resources.
+    - `GCP` – Google Cloud Platform (GCP) resources.
     """
 
 @dataclass(kw_only=True)
@@ -5594,23 +5509,18 @@ class VmInstanceAggregation(_SerdeShape):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_partitions: list[StringFilter] | None = ...
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_regions: list[StringFilter] | None = ...
     """
@@ -5618,9 +5528,7 @@ class VmInstanceAggregation(_SerdeShape):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -5651,23 +5559,18 @@ class VmInstanceAggregationDict(TypedDict, total=False):
     """
     The cloud providers to aggregate findings for. Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_partitions: Sequence[StringFilter | StringFilterDict] | None
     """
     The cloud partitions to aggregate findings for. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_regions: Sequence[StringFilter | StringFilterDict] | None
     """
@@ -5675,9 +5578,7 @@ class VmInstanceAggregationDict(TypedDict, total=False):
     the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """
@@ -5704,11 +5605,9 @@ class VmInstanceAggregationResponse(_SerdeShape):
     The cloud service provider associated with this VM instance aggregation.
     Valid values:
 
-    - `AWS` -- Findings from Amazon Web Services resources.
-
-    - `AZURE` -- Findings from Microsoft Azure resources.
-
-    - `GCP` -- Findings from Google Cloud Platform (GCP) resources.
+    - `AWS` – Findings from Amazon Web Services resources.
+    - `AZURE` – Findings from Microsoft Azure resources.
+    - `GCP` – Findings from Google Cloud Platform (GCP) resources.
     """
     cloud_account_id: str | None = ...
     """The cloud account ID for the VM instance aggregation."""
@@ -5717,13 +5616,10 @@ class VmInstanceAggregationResponse(_SerdeShape):
     The cloud infrastructure partition associated with this VM instance
     aggregation. Valid values:
 
-    - `aws` -- Amazon Web Services commercial Regions.
-
-    - `aws-cn` -- Amazon Web Services China Regions.
-
-    - `aws-us-gov` -- Amazon Web Services GovCloud (US) Regions.
-
-    - `AzureCloud` -- Azure commercial Regions.
+    - `aws` – Amazon Web Services commercial Regions.
+    - `aws-cn` – Amazon Web Services China Regions.
+    - `aws-us-gov` – Amazon Web Services GovCloud (US) Regions.
+    - `AzureCloud` – Azure commercial Regions.
     """
     cloud_region: str | None = ...
     """
@@ -5731,9 +5627,7 @@ class VmInstanceAggregationResponse(_SerdeShape):
     format depends on the cloud provider:
 
     - An Amazon Web Services Region, such as `us-east-1`.
-
     - An Azure region, such as `eastus`.
-
     - A Google Cloud Platform (GCP) location, such as the region
       `us-central1` or the zone `us-central1-a`.
     """

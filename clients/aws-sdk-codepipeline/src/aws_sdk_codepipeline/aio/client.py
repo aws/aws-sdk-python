@@ -89,36 +89,26 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
     You can work with pipelines by calling:
 
     - CreatePipeline, which creates a uniquely named pipeline.
-
     - DeletePipeline, which deletes the specified pipeline.
-
     - GetPipeline, which returns information about the pipeline structure
       and pipeline metadata, including the pipeline Amazon Resource Name
       (ARN).
-
     - GetPipelineExecution, which returns information about a specific
       execution of a pipeline.
-
     - GetPipelineState, which returns information about the current state of
       the stages and actions of a pipeline.
-
     - ListActionExecutions, which returns action-level details for past
       executions. The details include full stage and action-level details,
       including individual action duration, status, any errors that occurred
       during the execution, and input and output artifact location details.
-
     - ListPipelines, which gets a summary of all of the pipelines associated
       with your account.
-
     - ListPipelineExecutions, which gets a summary of the most recent
       executions for a pipeline.
-
     - StartPipelineExecution, which runs the most recent revision of an
       artifact through the pipeline.
-
     - StopPipelineExecution, which stops the specified pipeline execution
       from continuing through the pipeline.
-
     - UpdatePipeline, which updates a pipeline with edits or changes to the
       structure of the pipeline.
 
@@ -144,17 +134,11 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
     GetPipelineState. Valid action categories are:
 
     - Source
-
     - Build
-
     - Test
-
     - Deploy
-
     - Approval
-
     - Invoke
-
     - Compute
 
     Pipelines also include *transitions*, which allow the transition of
@@ -165,7 +149,6 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
 
     - DisableStageTransition, which prevents artifacts from transitioning to
       the next stage in a pipeline.
-
     - EnableStageTransition, which enables transition of artifacts between
       stages in a pipeline.
 
@@ -183,13 +166,9 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
 
     - AcknowledgeJob, which confirms whether a job worker has received the
       specified job.
-
     - GetJobDetails, which returns the details of a job.
-
     - PollForJobs, which determines whether there are any jobs to act on.
-
     - PutJobFailureResult, which provides details of a job failure.
-
     - PutJobSuccessResult, which provides details of a job success.
 
     **Third party jobs**, which are instances of an action created by a
@@ -200,16 +179,12 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
 
     - AcknowledgeThirdPartyJob, which confirms whether a job worker has
       received the specified job.
-
     - GetThirdPartyJobDetails, which requests the details of a job for a
       partner action.
-
     - PollForThirdPartyJobs, which determines whether there are any jobs to
       act on.
-
     - PutThirdPartyJobFailureResult, which provides details of a job
       failure.
-
     - PutThirdPartyJobSuccessResult, which provides details of a job
       success.
     """
@@ -371,9 +346,9 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         Creates a pipeline.
 
         Note:
-            In the pipeline structure, you must include either `artifactStore` or
-            `artifactStores` in your pipeline, but you cannot use both. If you
-            create a cross-region action in your pipeline, you must use
+            In the pipeline structure, you must include either `artifactStore`
+            or `artifactStores` in your pipeline, but you cannot use both. If
+            you create a cross-region action in your pipeline, you must use
             `artifactStores`.
 
         Args:
@@ -421,11 +396,11 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         only.
 
         Warning:
-            To re-create a custom action after it has been deleted you must use a
-            string in the version field that has never been used before. This string
-            can be an incremented version number, for example. To restore a deleted
-            custom action, use a JSON file that is identical to the deleted action,
-            including the original string in the version field.
+            To re-create a custom action after it has been deleted you must use
+            a string in the version field that has never been used before. This
+            string can be an incremented version number, for example. To restore
+            a deleted custom action, use a JSON file that is identical to the
+            deleted action, including the original string in the version field.
 
         Args:
             plugins:
@@ -730,10 +705,11 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         Returns information about a job. Used for custom actions only.
 
         Warning:
-            When this API is called, CodePipeline returns temporary credentials for
-            the S3 bucket used to store artifacts for the pipeline, if the action
-            requires access to that S3 bucket for input or output artifacts. This
-            API also returns any secret values defined for the action.
+            When this API is called, CodePipeline returns temporary credentials
+            for the S3 bucket used to store artifacts for the pipeline, if the
+            action requires access to that S3 bucket for input or output
+            artifacts. This API also returns any secret values defined for the
+            action.
 
         Args:
             plugins:
@@ -866,9 +842,9 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         and actions.
 
         Note:
-            Values returned in the `revisionId` and `revisionUrl` fields indicate
-            the source revision information, such as the commit ID, for the current
-            state.
+            Values returned in the `revisionId` and `revisionUrl` fields
+            indicate the source revision information, such as the commit ID, for
+            the current state.
 
         Args:
             plugins:
@@ -914,10 +890,11 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         actions only.
 
         Warning:
-            When this API is called, CodePipeline returns temporary credentials for
-            the S3 bucket used to store artifacts for the pipeline, if the action
-            requires access to that S3 bucket for input or output artifacts. This
-            API also returns any secret values defined for the action.
+            When this API is called, CodePipeline returns temporary credentials
+            for the S3 bucket used to store artifacts for the pipeline, if the
+            action requires access to that S3 bucket for input or output
+            artifacts. This API also returns any secret values defined for the
+            action.
 
         Args:
             plugins:
@@ -1292,9 +1269,9 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         Gets a summary of the most recent executions for a pipeline.
 
         Note:
-            When applying the filter for pipeline executions that have succeeded in
-            the stage, the operation returns all executions in the current pipeline
-            version beginning on February 1, 2024.
+            When applying the filter for pipeline executions that have succeeded
+            in the stage, the operation returns all executions in the current
+            pipeline version beginning on February 1, 2024.
 
         Args:
             plugins:
@@ -1920,15 +1897,16 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
     ) -> PollForJobsOutput:
         """
         Returns information about any jobs for CodePipeline to act on.
-        `PollForJobs` is valid only for action types with \"Custom\" in the
-        owner field. If the action type contains `AWS` or `ThirdParty` in the
-        owner field, the `PollForJobs` action returns an error.
+        `PollForJobs` is valid only for action types with \"Custom\" in the owner
+        field. If the action type contains `AWS` or `ThirdParty` in the owner
+        field, the `PollForJobs` action returns an error.
 
         Warning:
-            When this API is called, CodePipeline returns temporary credentials for
-            the S3 bucket used to store artifacts for the pipeline, if the action
-            requires access to that S3 bucket for input or output artifacts. This
-            API also returns any secret values defined for the action.
+            When this API is called, CodePipeline returns temporary credentials
+            for the S3 bucket used to store artifacts for the pipeline, if the
+            action requires access to that S3 bucket for input or output
+            artifacts. This API also returns any secret values defined for the
+            action.
 
         Args:
             plugins:
@@ -1974,9 +1952,10 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         act on. Used for partner actions only.
 
         Warning:
-            When this API is called, CodePipeline returns temporary credentials for
-            the S3 bucket used to store artifacts for the pipeline, if the action
-            requires access to that S3 bucket for input or output artifacts.
+            When this API is called, CodePipeline returns temporary credentials
+            for the S3 bucket used to store artifacts for the pipeline, if the
+            action requires access to that S3 bucket for input or output
+            artifacts.
 
         Args:
             plugins:
@@ -2287,14 +2266,15 @@ class AsyncCodePipelineClient(AsyncAwsClient[AsyncCodePipelineConfig]):
         the generated webhook URL.
 
         Warning:
-            When creating CodePipeline webhooks, do not use your own credentials or
-            reuse the same secret token across multiple webhooks. For optimal
-            security, generate a unique secret token for each webhook you create.
-            The secret token is an arbitrary string that you provide, which GitHub
-            uses to compute and sign the webhook payloads sent to CodePipeline, for
-            protecting the integrity and authenticity of the webhook payloads. Using
-            your own credentials or reusing the same token across multiple webhooks
-            can lead to security vulnerabilities.
+            When creating CodePipeline webhooks, do not use your own credentials
+            or reuse the same secret token across multiple webhooks. For optimal
+            security, generate a unique secret token for each webhook you
+            create. The secret token is an arbitrary string that you provide,
+            which GitHub uses to compute and sign the webhook payloads sent to
+            CodePipeline, for protecting the integrity and authenticity of the
+            webhook payloads. Using your own credentials or reusing the same
+            token across multiple webhooks can lead to security vulnerabilities.
+
         Note:
             If a secret token was provided, it will be redacted in the response.
 

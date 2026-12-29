@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -1406,8 +1404,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ARCHIVE_PROJECT",
     "BATCH_DELETE_ADVANCED_PROMPT_OPTIMIZATION_JOB",
@@ -1543,35 +1542,824 @@ _operation_names = (
     "UPDATE_PROJECT",
     "UPDATE_PROVISIONED_MODEL_THROUGHPUT",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "AccountEnforcedGuardrailInferenceInputConfiguration",
+    "AccountEnforcedGuardrailOutputConfiguration",
+    "AdvancedPromptOptimizationInputConfig",
+    "AdvancedPromptOptimizationJobStatus",
+    "AdvancedPromptOptimizationJobSummary",
+    "AdvancedPromptOptimizationOutputConfig",
+    "AgreementAvailability",
+    "AgreementStatus",
+    "ApplicationType",
+    "ArchiveProjectInput",
+    "ArchiveProjectOutput",
+    "AttributeType",
+    "AuthorizationStatus",
+    "AutomatedEvaluationConfig",
+    "AutomatedEvaluationCustomMetricConfig",
+    "AutomatedEvaluationCustomMetricSource",
+    "AutomatedEvaluationCustomMetricSourceCustomMetricDefinition",
+    "AutomatedEvaluationCustomMetricSourceUnknown",
+    "AutomatedReasoningCheckFinding",
+    "AutomatedReasoningCheckFindingValid",
+    "AutomatedReasoningCheckFindingInvalid",
+    "AutomatedReasoningCheckFindingSatisfiable",
+    "AutomatedReasoningCheckFindingImpossible",
+    "AutomatedReasoningCheckFindingTranslationAmbiguous",
+    "AutomatedReasoningCheckFindingTooComplex",
+    "AutomatedReasoningCheckFindingNoTranslations",
+    "AutomatedReasoningCheckFindingUnknown",
+    "AutomatedReasoningCheckImpossibleFinding",
+    "AutomatedReasoningCheckInputTextReference",
+    "AutomatedReasoningCheckInvalidFinding",
+    "AutomatedReasoningCheckLogicWarning",
+    "AutomatedReasoningCheckLogicWarningType",
+    "AutomatedReasoningCheckNoTranslationsFinding",
+    "AutomatedReasoningCheckResult",
+    "AutomatedReasoningCheckRule",
+    "AutomatedReasoningCheckSatisfiableFinding",
+    "AutomatedReasoningCheckScenario",
+    "AutomatedReasoningCheckTooComplexFinding",
+    "AutomatedReasoningCheckTranslation",
+    "AutomatedReasoningCheckTranslationAmbiguousFinding",
+    "AutomatedReasoningCheckTranslationOption",
+    "AutomatedReasoningCheckValidFinding",
+    "AutomatedReasoningLogicStatement",
+    "AutomatedReasoningPolicyAddRuleAnnotation",
+    "AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation",
+    "AutomatedReasoningPolicyAddRuleMutation",
+    "AutomatedReasoningPolicyAddTypeAnnotation",
+    "AutomatedReasoningPolicyAddTypeMutation",
+    "AutomatedReasoningPolicyAddTypeValue",
+    "AutomatedReasoningPolicyAddVariableAnnotation",
+    "AutomatedReasoningPolicyAddVariableMutation",
+    "AutomatedReasoningPolicyAnnotatedChunk",
+    "AutomatedReasoningPolicyAnnotatedContent",
+    "AutomatedReasoningPolicyAnnotatedContentLine",
+    "AutomatedReasoningPolicyAnnotatedContentUnknown",
+    "AutomatedReasoningPolicyAnnotatedLine",
+    "AutomatedReasoningPolicyAnnotation",
+    "AutomatedReasoningPolicyAnnotationAddType",
+    "AutomatedReasoningPolicyAnnotationUpdateType",
+    "AutomatedReasoningPolicyAnnotationDeleteType",
+    "AutomatedReasoningPolicyAnnotationAddVariable",
+    "AutomatedReasoningPolicyAnnotationUpdateVariable",
+    "AutomatedReasoningPolicyAnnotationDeleteVariable",
+    "AutomatedReasoningPolicyAnnotationAddRule",
+    "AutomatedReasoningPolicyAnnotationUpdateRule",
+    "AutomatedReasoningPolicyAnnotationDeleteRule",
+    "AutomatedReasoningPolicyAnnotationAddRuleFromNaturalLanguage",
+    "AutomatedReasoningPolicyAnnotationUpdateFromRulesFeedback",
+    "AutomatedReasoningPolicyAnnotationUpdateFromScenarioFeedback",
+    "AutomatedReasoningPolicyAnnotationIngestContent",
+    "AutomatedReasoningPolicyAnnotationUnknown",
+    "AutomatedReasoningPolicyAnnotationStatus",
+    "AutomatedReasoningPolicyAtomicStatement",
+    "AutomatedReasoningPolicyBuildDocumentContentType",
+    "AutomatedReasoningPolicyBuildLog",
+    "AutomatedReasoningPolicyBuildLogEntry",
+    "AutomatedReasoningPolicyBuildMessageType",
+    "AutomatedReasoningPolicyBuildResultAssetManifest",
+    "AutomatedReasoningPolicyBuildResultAssetManifestEntry",
+    "AutomatedReasoningPolicyBuildResultAssets",
+    "AutomatedReasoningPolicyBuildResultAssetsPolicyDefinition",
+    "AutomatedReasoningPolicyBuildResultAssetsQualityReport",
+    "AutomatedReasoningPolicyBuildResultAssetsBuildLog",
+    "AutomatedReasoningPolicyBuildResultAssetsGeneratedTestCases",
+    "AutomatedReasoningPolicyBuildResultAssetsPolicyScenarios",
+    "AutomatedReasoningPolicyBuildResultAssetsAssetManifest",
+    "AutomatedReasoningPolicyBuildResultAssetsDocument",
+    "AutomatedReasoningPolicyBuildResultAssetsFidelityReport",
+    "AutomatedReasoningPolicyBuildResultAssetsUnknown",
+    "AutomatedReasoningPolicyBuildResultAssetType",
+    "AutomatedReasoningPolicyBuildStep",
+    "AutomatedReasoningPolicyBuildStepContext",
+    "AutomatedReasoningPolicyBuildStepContextPlanning",
+    "AutomatedReasoningPolicyBuildStepContextMutation",
+    "AutomatedReasoningPolicyBuildStepContextUnknown",
+    "AutomatedReasoningPolicyBuildStepMessage",
+    "AutomatedReasoningPolicyBuildWorkflowDocument",
+    "AutomatedReasoningPolicyBuildWorkflowRepairContent",
+    "AutomatedReasoningPolicyBuildWorkflowSource",
+    "AutomatedReasoningPolicyBuildWorkflowStatus",
+    "AutomatedReasoningPolicyBuildWorkflowSummary",
+    "AutomatedReasoningPolicyBuildWorkflowType",
+    "AutomatedReasoningPolicyDefinition",
+    "AutomatedReasoningPolicyDefinitionElement",
+    "AutomatedReasoningPolicyDefinitionElementPolicyDefinitionVariable",
+    "AutomatedReasoningPolicyDefinitionElementPolicyDefinitionType",
+    "AutomatedReasoningPolicyDefinitionElementPolicyDefinitionRule",
+    "AutomatedReasoningPolicyDefinitionElementUnknown",
+    "AutomatedReasoningPolicyDefinitionQualityReport",
+    "AutomatedReasoningPolicyDefinitionRule",
+    "AutomatedReasoningPolicyDefinitionType",
+    "AutomatedReasoningPolicyDefinitionTypeValue",
+    "AutomatedReasoningPolicyDefinitionTypeValuePair",
+    "AutomatedReasoningPolicyDefinitionVariable",
+    "AutomatedReasoningPolicyDeleteRuleAnnotation",
+    "AutomatedReasoningPolicyDeleteRuleMutation",
+    "AutomatedReasoningPolicyDeleteTypeAnnotation",
+    "AutomatedReasoningPolicyDeleteTypeMutation",
+    "AutomatedReasoningPolicyDeleteTypeValue",
+    "AutomatedReasoningPolicyDeleteVariableAnnotation",
+    "AutomatedReasoningPolicyDeleteVariableMutation",
+    "AutomatedReasoningPolicyDisjointRuleSet",
+    "AutomatedReasoningPolicyFidelityReport",
+    "AutomatedReasoningPolicyGeneratedTestCase",
+    "AutomatedReasoningPolicyGeneratedTestCases",
+    "AutomatedReasoningPolicyGenerateFidelityReportContent",
+    "AutomatedReasoningPolicyGenerateFidelityReportContentDocuments",
+    "AutomatedReasoningPolicyGenerateFidelityReportContentUnknown",
+    "AutomatedReasoningPolicyIngestContentAnnotation",
+    "AutomatedReasoningPolicyIterativeRefinementContent",
+    "AutomatedReasoningPolicyMutation",
+    "AutomatedReasoningPolicyMutationAddType",
+    "AutomatedReasoningPolicyMutationUpdateType",
+    "AutomatedReasoningPolicyMutationDeleteType",
+    "AutomatedReasoningPolicyMutationAddVariable",
+    "AutomatedReasoningPolicyMutationUpdateVariable",
+    "AutomatedReasoningPolicyMutationDeleteVariable",
+    "AutomatedReasoningPolicyMutationAddRule",
+    "AutomatedReasoningPolicyMutationUpdateRule",
+    "AutomatedReasoningPolicyMutationDeleteRule",
+    "AutomatedReasoningPolicyMutationUnknown",
+    "AutomatedReasoningPolicyPlanning",
+    "AutomatedReasoningPolicyReportSourceDocument",
+    "AutomatedReasoningPolicyRuleReport",
+    "AutomatedReasoningPolicyScenario",
+    "AutomatedReasoningPolicyScenarios",
+    "AutomatedReasoningPolicySourceDocument",
+    "AutomatedReasoningPolicyStatementLocation",
+    "AutomatedReasoningPolicyStatementReference",
+    "AutomatedReasoningPolicySummary",
+    "AutomatedReasoningPolicyTestCase",
+    "AutomatedReasoningPolicyTestResult",
+    "AutomatedReasoningPolicyTestRunResult",
+    "AutomatedReasoningPolicyTestRunStatus",
+    "AutomatedReasoningPolicyTypeValueAnnotation",
+    "AutomatedReasoningPolicyTypeValueAnnotationAddTypeValue",
+    "AutomatedReasoningPolicyTypeValueAnnotationUpdateTypeValue",
+    "AutomatedReasoningPolicyTypeValueAnnotationDeleteTypeValue",
+    "AutomatedReasoningPolicyTypeValueAnnotationUnknown",
+    "AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation",
+    "AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation",
+    "AutomatedReasoningPolicyUpdateRuleAnnotation",
+    "AutomatedReasoningPolicyUpdateRuleMutation",
+    "AutomatedReasoningPolicyUpdateTypeAnnotation",
+    "AutomatedReasoningPolicyUpdateTypeMutation",
+    "AutomatedReasoningPolicyUpdateTypeValue",
+    "AutomatedReasoningPolicyUpdateVariableAnnotation",
+    "AutomatedReasoningPolicyUpdateVariableMutation",
+    "AutomatedReasoningPolicyVariableReport",
+    "AutomatedReasoningPolicyWorkflowTypeContent",
+    "AutomatedReasoningPolicyWorkflowTypeContentDocuments",
+    "AutomatedReasoningPolicyWorkflowTypeContentPolicyRepairAssets",
+    "AutomatedReasoningPolicyWorkflowTypeContentGenerateFidelityReportContent",
+    "AutomatedReasoningPolicyWorkflowTypeContentIterativeRefinementContent",
+    "AutomatedReasoningPolicyWorkflowTypeContentUnknown",
+    "BatchDeleteAdvancedPromptOptimizationJobError",
+    "BatchDeleteAdvancedPromptOptimizationJobInput",
+    "BatchDeleteAdvancedPromptOptimizationJobItem",
+    "BatchDeleteAdvancedPromptOptimizationJobOutput",
+    "BatchDeleteEvaluationJobError",
+    "BatchDeleteEvaluationJobInput",
+    "BatchDeleteEvaluationJobItem",
+    "BatchDeleteEvaluationJobOutput",
+    "BedrockEvaluatorModel",
+    "ByteContentDoc",
+    "CancelAutomatedReasoningPolicyBuildWorkflowInput",
+    "CancelAutomatedReasoningPolicyBuildWorkflowOutput",
+    "CloudWatchConfig",
+    "CommitmentDuration",
+    "ConflictException",
+    "CreateAdvancedPromptOptimizationJobInput",
+    "CreateAdvancedPromptOptimizationJobOutput",
+    "CreateAutomatedReasoningPolicyInput",
+    "CreateAutomatedReasoningPolicyOutput",
+    "CreateAutomatedReasoningPolicyTestCaseInput",
+    "CreateAutomatedReasoningPolicyTestCaseOutput",
+    "CreateAutomatedReasoningPolicyVersionInput",
+    "CreateAutomatedReasoningPolicyVersionOutput",
+    "CreateCustomModelDeploymentInput",
+    "CreateCustomModelDeploymentOutput",
+    "CreateCustomModelInput",
+    "CreateCustomModelOutput",
+    "CreateEvaluationJobInput",
+    "CreateEvaluationJobOutput",
+    "CreateFoundationModelAgreementInput",
+    "CreateFoundationModelAgreementOutput",
+    "CreateGuardrailInput",
+    "CreateGuardrailOutput",
+    "CreateGuardrailVersionInput",
+    "CreateGuardrailVersionOutput",
+    "CreateInferenceProfileInput",
+    "CreateInferenceProfileOutput",
+    "CreateMarketplaceModelEndpointInput",
+    "CreateMarketplaceModelEndpointOutput",
+    "CreateModelCopyJobInput",
+    "CreateModelCopyJobOutput",
+    "CreateModelCustomizationJobInput",
+    "CreateModelCustomizationJobOutput",
+    "CreateModelImportJobInput",
+    "CreateModelImportJobOutput",
+    "CreateModelInvocationJobInput",
+    "CreateModelInvocationJobOutput",
+    "CreateProjectInput",
+    "CreateProjectOutput",
+    "CreatePromptRouterInput",
+    "CreatePromptRouterOutput",
+    "CreateProvisionedModelThroughputInput",
+    "CreateProvisionedModelThroughputOutput",
+    "CustomizationConfig",
+    "CustomizationConfigDistillationConfig",
+    "CustomizationConfigRftConfig",
+    "CustomizationConfigUnknown",
+    "CustomizationType",
+    "CustomMetricBedrockEvaluatorModel",
+    "CustomMetricDefinition",
+    "CustomMetricEvaluatorModelConfig",
+    "CustomModelDataSource",
+    "CustomModelDataSourceModelPackageArnDataSource",
+    "CustomModelDataSourceUnknown",
+    "CustomModelDeploymentStatus",
+    "CustomModelDeploymentSummary",
+    "CustomModelDeploymentUpdateDetails",
+    "CustomModelDeploymentUpdateStatus",
+    "CustomModelSummary",
+    "CustomModelUnits",
+    "DataProcessingDetails",
+    "DataRetentionMode",
+    "DataRetentionStorageConfiguration",
+    "DataRetentionStorageDestination",
+    "DataRetentionStorageModelProvider",
+    "DataRetentionStorageResourceStatus",
+    "DataRetentionStorageScope",
+    "DeleteAccountDataRetentionStorageInput",
+    "DeleteAccountDataRetentionStorageOutput",
+    "DeleteAutomatedReasoningPolicyBuildWorkflowInput",
+    "DeleteAutomatedReasoningPolicyBuildWorkflowOutput",
+    "DeleteAutomatedReasoningPolicyInput",
+    "DeleteAutomatedReasoningPolicyOutput",
+    "DeleteAutomatedReasoningPolicyTestCaseInput",
+    "DeleteAutomatedReasoningPolicyTestCaseOutput",
+    "DeleteCustomModelDeploymentInput",
+    "DeleteCustomModelDeploymentOutput",
+    "DeleteCustomModelInput",
+    "DeleteCustomModelOutput",
+    "DeleteEnforcedGuardrailConfigurationInput",
+    "DeleteEnforcedGuardrailConfigurationOutput",
+    "DeleteFoundationModelAgreementInput",
+    "DeleteFoundationModelAgreementOutput",
+    "DeleteGuardrailInput",
+    "DeleteGuardrailOutput",
+    "DeleteImportedModelInput",
+    "DeleteImportedModelOutput",
+    "DeleteInferenceProfileInput",
+    "DeleteInferenceProfileOutput",
+    "DeleteMarketplaceModelEndpointInput",
+    "DeleteMarketplaceModelEndpointOutput",
+    "DeleteModelInvocationLoggingConfigurationInput",
+    "DeleteModelInvocationLoggingConfigurationOutput",
+    "DeleteOrganizationDataRetentionStorageInput",
+    "DeleteOrganizationDataRetentionStorageOutput",
+    "DeleteProjectDataRetentionStorageInput",
+    "DeleteProjectDataRetentionStorageOutput",
+    "DeletePromptRouterInput",
+    "DeletePromptRouterOutput",
+    "DeleteProvisionedModelThroughputInput",
+    "DeleteProvisionedModelThroughputOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeregisterMarketplaceModelEndpointInput",
+    "DeregisterMarketplaceModelEndpointOutput",
+    "DimensionalPriceRate",
+    "DistillationConfig",
+    "EndpointConfig",
+    "EndpointConfigSageMaker",
+    "EndpointConfigUnknown",
+    "EntitlementAvailability",
+    "EvaluationBedrockModel",
+    "EvaluationConfig",
+    "EvaluationConfigAutomated",
+    "EvaluationConfigHuman",
+    "EvaluationConfigUnknown",
+    "EvaluationDataset",
+    "EvaluationDatasetLocation",
+    "EvaluationDatasetLocationS3Uri",
+    "EvaluationDatasetLocationUnknown",
+    "EvaluationDatasetMetricConfig",
+    "EvaluationInferenceConfig",
+    "EvaluationInferenceConfigModels",
+    "EvaluationInferenceConfigRagConfigs",
+    "EvaluationInferenceConfigUnknown",
+    "EvaluationInferenceConfigSummary",
+    "EvaluationJobStatus",
+    "EvaluationJobType",
+    "EvaluationModelConfig",
+    "EvaluationModelConfigBedrockModel",
+    "EvaluationModelConfigPrecomputedInferenceSource",
+    "EvaluationModelConfigUnknown",
+    "EvaluationModelConfigSummary",
+    "EvaluationOutputDataConfig",
+    "EvaluationPrecomputedInferenceSource",
+    "EvaluationPrecomputedRagSourceConfig",
+    "EvaluationPrecomputedRagSourceConfigRetrieveSourceConfig",
+    "EvaluationPrecomputedRagSourceConfigRetrieveAndGenerateSourceConfig",
+    "EvaluationPrecomputedRagSourceConfigUnknown",
+    "EvaluationPrecomputedRetrieveAndGenerateSourceConfig",
+    "EvaluationPrecomputedRetrieveSourceConfig",
+    "EvaluationRagConfigSummary",
+    "EvaluationSummary",
+    "EvaluationTaskType",
+    "EvaluatorModelConfig",
+    "EvaluatorModelConfigBedrockEvaluatorModels",
+    "EvaluatorModelConfigUnknown",
+    "ExportAutomatedReasoningPolicyVersionInput",
+    "ExportAutomatedReasoningPolicyVersionOutput",
+    "ExternalSource",
+    "ExternalSourcesGenerationConfiguration",
+    "ExternalSourcesRetrieveAndGenerateConfiguration",
+    "ExternalSourceType",
+    "FieldForReranking",
+    "FilterAttribute",
+    "FineTuningJobStatus",
+    "FoundationModelDetails",
+    "FoundationModelLifecycle",
+    "FoundationModelLifecycleStatus",
+    "FoundationModelSummary",
+    "GenerationConfiguration",
+    "GetAccountDataRetentionInput",
+    "GetAccountDataRetentionOutput",
+    "GetAccountDataRetentionStorageInput",
+    "GetAccountDataRetentionStorageOutput",
+    "GetAdvancedPromptOptimizationJobInput",
+    "GetAdvancedPromptOptimizationJobOutput",
+    "GetAutomatedReasoningPolicyAnnotationsInput",
+    "GetAutomatedReasoningPolicyAnnotationsOutput",
+    "GetAutomatedReasoningPolicyBuildWorkflowInput",
+    "GetAutomatedReasoningPolicyBuildWorkflowOutput",
+    "GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInput",
+    "GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput",
+    "GetAutomatedReasoningPolicyInput",
+    "GetAutomatedReasoningPolicyNextScenarioInput",
+    "GetAutomatedReasoningPolicyNextScenarioOutput",
+    "GetAutomatedReasoningPolicyOutput",
+    "GetAutomatedReasoningPolicyTestCaseInput",
+    "GetAutomatedReasoningPolicyTestCaseOutput",
+    "GetAutomatedReasoningPolicyTestResultInput",
+    "GetAutomatedReasoningPolicyTestResultOutput",
+    "GetCustomModelDeploymentInput",
+    "GetCustomModelDeploymentOutput",
+    "GetCustomModelInput",
+    "GetCustomModelOutput",
+    "GetEvaluationJobInput",
+    "GetEvaluationJobOutput",
+    "GetFoundationModelAvailabilityInput",
+    "GetFoundationModelAvailabilityOutput",
+    "GetFoundationModelInput",
+    "GetFoundationModelOutput",
+    "GetGuardrailInput",
+    "GetGuardrailOutput",
+    "GetImportedModelInput",
+    "GetImportedModelOutput",
+    "GetInferenceProfileInput",
+    "GetInferenceProfileOutput",
+    "GetMarketplaceModelEndpointInput",
+    "GetMarketplaceModelEndpointOutput",
+    "GetModelCopyJobInput",
+    "GetModelCopyJobOutput",
+    "GetModelCustomizationJobInput",
+    "GetModelCustomizationJobOutput",
+    "GetModelImportJobInput",
+    "GetModelImportJobOutput",
+    "GetModelInvocationJobInput",
+    "GetModelInvocationJobOutput",
+    "GetModelInvocationLoggingConfigurationInput",
+    "GetModelInvocationLoggingConfigurationOutput",
+    "GetOrganizationDataRetentionStorageInput",
+    "GetOrganizationDataRetentionStorageOutput",
+    "GetProjectDataRetentionStorageInput",
+    "GetProjectDataRetentionStorageOutput",
+    "GetProjectInput",
+    "GetProjectOutput",
+    "GetPromptRouterInput",
+    "GetPromptRouterOutput",
+    "GetProvisionedModelThroughputInput",
+    "GetProvisionedModelThroughputOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetTrustedAccessProgramAccountEnrollmentInput",
+    "GetTrustedAccessProgramAccountEnrollmentOutput",
+    "GetTrustedAccessProgramInput",
+    "GetTrustedAccessProgramOrganizationEnrollmentInput",
+    "GetTrustedAccessProgramOrganizationEnrollmentOutput",
+    "GetTrustedAccessProgramOutput",
+    "GetTrustedAccessProgramProjectEnrollmentInput",
+    "GetTrustedAccessProgramProjectEnrollmentOutput",
+    "GetUseCaseForModelAccessInput",
+    "GetUseCaseForModelAccessOutput",
+    "GraderConfig",
+    "GraderConfigLambdaGrader",
+    "GraderConfigUnknown",
+    "GuardrailAutomatedReasoningPolicy",
+    "GuardrailAutomatedReasoningPolicyConfig",
+    "GuardrailConfiguration",
+    "GuardrailContentFilter",
+    "GuardrailContentFilterAction",
+    "GuardrailContentFilterConfig",
+    "GuardrailContentFiltersTier",
+    "GuardrailContentFiltersTierConfig",
+    "GuardrailContentFiltersTierName",
+    "GuardrailContentFilterType",
+    "GuardrailContentPolicy",
+    "GuardrailContentPolicyConfig",
+    "GuardrailContextualGroundingAction",
+    "GuardrailContextualGroundingFilter",
+    "GuardrailContextualGroundingFilterConfig",
+    "GuardrailContextualGroundingFilterType",
+    "GuardrailContextualGroundingPolicy",
+    "GuardrailContextualGroundingPolicyConfig",
+    "GuardrailContextualGroundingTier",
+    "GuardrailContextualGroundingTierConfig",
+    "GuardrailContextualGroundingTierName",
+    "GuardrailCrossRegionConfig",
+    "GuardrailCrossRegionDetails",
+    "GuardrailFilterStrength",
+    "GuardrailManagedWords",
+    "GuardrailManagedWordsConfig",
+    "GuardrailManagedWordsType",
+    "GuardrailModality",
+    "GuardrailPiiEntity",
+    "GuardrailPiiEntityConfig",
+    "GuardrailPiiEntityType",
+    "GuardrailRegex",
+    "GuardrailRegexConfig",
+    "GuardrailSensitiveInformationAction",
+    "GuardrailSensitiveInformationPolicy",
+    "GuardrailSensitiveInformationPolicyConfig",
+    "GuardrailStatus",
+    "GuardrailSummary",
+    "GuardrailTopic",
+    "GuardrailTopicAction",
+    "GuardrailTopicConfig",
+    "GuardrailTopicPolicy",
+    "GuardrailTopicPolicyConfig",
+    "GuardrailTopicsTier",
+    "GuardrailTopicsTierConfig",
+    "GuardrailTopicsTierName",
+    "GuardrailTopicType",
+    "GuardrailWord",
+    "GuardrailWordAction",
+    "GuardrailWordConfig",
+    "GuardrailWordPolicy",
+    "GuardrailWordPolicyConfig",
+    "HumanEvaluationConfig",
+    "HumanEvaluationCustomMetric",
+    "HumanWorkflowConfig",
+    "ImplicitFilterConfiguration",
+    "ImportedModelSummary",
+    "InferenceConfiguration",
+    "InferenceProfileModel",
+    "InferenceProfileModelSource",
+    "InferenceProfileModelSourceCopyFrom",
+    "InferenceProfileModelSourceUnknown",
+    "InferenceProfileStatus",
+    "InferenceProfileSummary",
+    "InferenceProfileType",
+    "InferenceType",
+    "InputTags",
+    "InternalServerException",
+    "InvocationLogsConfig",
+    "InvocationLogSource",
+    "InvocationLogSourceS3Uri",
+    "InvocationLogSourceUnknown",
+    "JobStatusDetails",
+    "KbInferenceConfig",
+    "KnowledgeBaseConfig",
+    "KnowledgeBaseConfigRetrieveConfig",
+    "KnowledgeBaseConfigRetrieveAndGenerateConfig",
+    "KnowledgeBaseConfigUnknown",
+    "KnowledgeBaseRetrievalConfiguration",
+    "KnowledgeBaseRetrieveAndGenerateConfiguration",
+    "KnowledgeBaseVectorSearchConfiguration",
+    "LambdaGraderConfig",
+    "LegalTerm",
+    "ListAdvancedPromptOptimizationJobsInput",
+    "ListAdvancedPromptOptimizationJobsOutput",
+    "ListAutomatedReasoningPoliciesInput",
+    "ListAutomatedReasoningPoliciesOutput",
+    "ListAutomatedReasoningPolicyBuildWorkflowsInput",
+    "ListAutomatedReasoningPolicyBuildWorkflowsOutput",
+    "ListAutomatedReasoningPolicyTestCasesInput",
+    "ListAutomatedReasoningPolicyTestCasesOutput",
+    "ListAutomatedReasoningPolicyTestResultsInput",
+    "ListAutomatedReasoningPolicyTestResultsOutput",
+    "ListCustomModelDeploymentsInput",
+    "ListCustomModelDeploymentsOutput",
+    "ListCustomModelsInput",
+    "ListCustomModelsOutput",
+    "ListEnforcedGuardrailsConfigurationInput",
+    "ListEnforcedGuardrailsConfigurationOutput",
+    "ListEvaluationJobsInput",
+    "ListEvaluationJobsOutput",
+    "ListFoundationModelAgreementOffersInput",
+    "ListFoundationModelAgreementOffersOutput",
+    "ListFoundationModelsInput",
+    "ListFoundationModelsOutput",
+    "ListGuardrailsInput",
+    "ListGuardrailsOutput",
+    "ListImportedModelsInput",
+    "ListImportedModelsOutput",
+    "ListInferenceProfilesInput",
+    "ListInferenceProfilesOutput",
+    "ListMarketplaceModelEndpointsInput",
+    "ListMarketplaceModelEndpointsOutput",
+    "ListModelCopyJobsInput",
+    "ListModelCopyJobsOutput",
+    "ListModelCustomizationJobsInput",
+    "ListModelCustomizationJobsOutput",
+    "ListModelImportJobsInput",
+    "ListModelImportJobsOutput",
+    "ListModelInvocationJobsInput",
+    "ListModelInvocationJobsOutput",
+    "ListProjectsInput",
+    "ListProjectsOutput",
+    "ListPromptRoutersInput",
+    "ListPromptRoutersOutput",
+    "ListProvisionedModelThroughputsInput",
+    "ListProvisionedModelThroughputsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTrustedAccessProgramsInput",
+    "ListTrustedAccessProgramsOutput",
+    "LoggingConfig",
+    "MarketplaceModelEndpoint",
+    "MarketplaceModelEndpointSummary",
+    "MetadataAttributeSchema",
+    "MetadataConfigurationForReranking",
+    "ModelConfiguration",
+    "ModelCopyJobStatus",
+    "ModelCopyJobSummary",
+    "ModelCustomization",
+    "ModelCustomizationJobStatus",
+    "ModelCustomizationJobSummary",
+    "ModelDataSource",
+    "ModelDataSourceS3DataSource",
+    "ModelDataSourceUnknown",
+    "ModelEnforcement",
+    "ModelImportJobStatus",
+    "ModelImportJobSummary",
+    "ModelInvocationJobInputDataConfig",
+    "ModelInvocationJobInputDataConfigS3InputDataConfig",
+    "ModelInvocationJobInputDataConfigUnknown",
+    "ModelInvocationJobOutputDataConfig",
+    "ModelInvocationJobOutputDataConfigS3OutputDataConfig",
+    "ModelInvocationJobOutputDataConfigUnknown",
+    "ModelInvocationJobS3InputDataConfig",
+    "ModelInvocationJobS3OutputDataConfig",
+    "ModelInvocationJobStatus",
+    "ModelInvocationJobSummary",
+    "ModelInvocationType",
+    "ModelModality",
+    "ModelPackageArnDataSource",
+    "ModelStatus",
+    "Offer",
+    "OfferType",
+    "OrchestrationConfiguration",
+    "OutputDataConfig",
+    "PerformanceConfigLatency",
+    "PerformanceConfiguration",
+    "PricingTerm",
+    "ProjectDataRetention",
+    "ProjectStatus",
+    "ProjectSummary",
+    "PromptRouterStatus",
+    "PromptRouterSummary",
+    "PromptRouterTargetModel",
+    "PromptRouterType",
+    "PromptTemplate",
+    "ProvisionedModelStatus",
+    "ProvisionedModelSummary",
+    "PutAccountDataRetentionInput",
+    "PutAccountDataRetentionOutput",
+    "PutAccountDataRetentionStorageInput",
+    "PutAccountDataRetentionStorageOutput",
+    "PutEnforcedGuardrailConfigurationInput",
+    "PutEnforcedGuardrailConfigurationOutput",
+    "PutModelInvocationLoggingConfigurationInput",
+    "PutModelInvocationLoggingConfigurationOutput",
+    "PutOrganizationDataRetentionStorageInput",
+    "PutOrganizationDataRetentionStorageOutput",
+    "PutProjectDataRetentionStorageInput",
+    "PutProjectDataRetentionStorageOutput",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "PutTrustedAccessProgramAccountEnrollmentInput",
+    "PutTrustedAccessProgramAccountEnrollmentOutput",
+    "PutTrustedAccessProgramOrganizationEnrollmentInput",
+    "PutTrustedAccessProgramOrganizationEnrollmentOutput",
+    "PutTrustedAccessProgramProjectEnrollmentInput",
+    "PutTrustedAccessProgramProjectEnrollmentOutput",
+    "PutUseCaseForModelAccessInput",
+    "PutUseCaseForModelAccessOutput",
+    "QueryTransformationConfiguration",
+    "QueryTransformationType",
+    "RAGConfig",
+    "RAGConfigKnowledgeBaseConfig",
+    "RAGConfigPrecomputedRagSourceConfig",
+    "RAGConfigUnknown",
+    "RatingScaleItem",
+    "RatingScaleItemValue",
+    "RatingScaleItemValueStringValue",
+    "RatingScaleItemValueFloatValue",
+    "RatingScaleItemValueUnknown",
+    "ReasoningEffort",
+    "RegionAvailability",
+    "RegisterMarketplaceModelEndpointInput",
+    "RegisterMarketplaceModelEndpointOutput",
+    "RequestMetadataBaseFilters",
+    "RequestMetadataFilters",
+    "RequestMetadataFiltersEquals",
+    "RequestMetadataFiltersNotEquals",
+    "RequestMetadataFiltersAndAll",
+    "RequestMetadataFiltersOrAll",
+    "RequestMetadataFiltersUnknown",
+    "RerankingMetadataSelectionMode",
+    "RerankingMetadataSelectiveModeConfiguration",
+    "RerankingMetadataSelectiveModeConfigurationFieldsToInclude",
+    "RerankingMetadataSelectiveModeConfigurationFieldsToExclude",
+    "RerankingMetadataSelectiveModeConfigurationUnknown",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "RetrievalFilter",
+    "RetrievalFilterEquals",
+    "RetrievalFilterNotEquals",
+    "RetrievalFilterGreaterThan",
+    "RetrievalFilterGreaterThanOrEquals",
+    "RetrievalFilterLessThan",
+    "RetrievalFilterLessThanOrEquals",
+    "RetrievalFilterIn",
+    "RetrievalFilterNotIn",
+    "RetrievalFilterStartsWith",
+    "RetrievalFilterListContains",
+    "RetrievalFilterStringContains",
+    "RetrievalFilterAndAll",
+    "RetrievalFilterOrAll",
+    "RetrievalFilterUnknown",
+    "RetrieveAndGenerateConfiguration",
+    "RetrieveAndGenerateType",
+    "RetrieveConfig",
+    "RFTConfig",
+    "RFTHyperParameters",
+    "RoutingCriteria",
+    "S3Config",
+    "S3DataSource",
+    "S3InputFormat",
+    "S3ObjectDoc",
+    "SageMakerEndpoint",
+    "SearchType",
+    "SelectiveContentGuarding",
+    "SelectiveGuardingMode",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "SortByProvisionedModels",
+    "SortJobsBy",
+    "SortModelsBy",
+    "SortOrder",
+    "StartAutomatedReasoningPolicyBuildWorkflowInput",
+    "StartAutomatedReasoningPolicyBuildWorkflowOutput",
+    "StartAutomatedReasoningPolicyTestWorkflowInput",
+    "StartAutomatedReasoningPolicyTestWorkflowOutput",
+    "StartTrustedAccessProgramAccountApplicationInput",
+    "StartTrustedAccessProgramAccountApplicationOutput",
+    "StartTrustedAccessProgramOrganizationApplicationInput",
+    "StartTrustedAccessProgramOrganizationApplicationOutput",
+    "StartTrustedAccessProgramProjectApplicationInput",
+    "StartTrustedAccessProgramProjectApplicationOutput",
+    "Status",
+    "StatusDetails",
+    "StopAdvancedPromptOptimizationJobInput",
+    "StopAdvancedPromptOptimizationJobOutput",
+    "StopEvaluationJobInput",
+    "StopEvaluationJobOutput",
+    "StopModelCustomizationJobInput",
+    "StopModelCustomizationJobOutput",
+    "StopModelInvocationJobInput",
+    "StopModelInvocationJobOutput",
+    "SupportTerm",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TeacherModelConfig",
+    "TermDetails",
+    "TextInferenceConfig",
+    "ThrottlingException",
+    "TooManyTagsException",
+    "TrainingDataConfig",
+    "TrainingDetails",
+    "TrainingMetrics",
+    "TrustedAccessProgramApplicationResult",
+    "TrustedAccessProgramApplicationResultProviderHandoff",
+    "TrustedAccessProgramApplicationResultUnknown",
+    "TrustedAccessProgramOptIn",
+    "TrustedAccessProgramProviderHandoff",
+    "TrustedAccessProgramScope",
+    "TrustedAccessProgramStatus",
+    "TrustedAccessProgramSummary",
+    "TrustedAccessResolutionContext",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAutomatedReasoningPolicyAnnotationsInput",
+    "UpdateAutomatedReasoningPolicyAnnotationsOutput",
+    "UpdateAutomatedReasoningPolicyInput",
+    "UpdateAutomatedReasoningPolicyOutput",
+    "UpdateAutomatedReasoningPolicyTestCaseInput",
+    "UpdateAutomatedReasoningPolicyTestCaseOutput",
+    "UpdateCustomModelDeploymentInput",
+    "UpdateCustomModelDeploymentOutput",
+    "UpdateGuardrailInput",
+    "UpdateGuardrailOutput",
+    "UpdateMarketplaceModelEndpointInput",
+    "UpdateMarketplaceModelEndpointOutput",
+    "UpdateProjectInput",
+    "UpdateProjectOutput",
+    "UpdateProvisionedModelThroughputInput",
+    "UpdateProvisionedModelThroughputOutput",
+    "ValidationDataConfig",
+    "ValidationDetails",
+    "ValidationException",
+    "Validator",
+    "ValidatorMetric",
+    "ValidityTerm",
+    "VectorSearchBedrockRerankingConfiguration",
+    "VectorSearchBedrockRerankingModelConfiguration",
+    "VectorSearchRerankingConfiguration",
+    "VectorSearchRerankingConfigurationType",
+    "VpcConfig",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
+
+_operation_data["ARCHIVE_PROJECT"] = (
+    "ARCHIVE_PROJECT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
 
 _operation_data["BATCH_DELETE_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
     "BATCH_DELETE_ADVANCED_PROMPT_OPTIMIZATION_JOB",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["BATCH_DELETE_EVALUATION_JOB"] = (
+    "BATCH_DELETE_EVALUATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CANCEL_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW"] = (
+    "CANCEL_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
         "com.amazonaws.bedrock#ValidationException",
     ),
@@ -1588,76 +2376,6 @@ _operation_data["CREATE_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
         "com.amazonaws.bedrock#ServiceQuotaExceededException",
         "com.amazonaws.bedrock#ThrottlingException",
         "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
-    "GET_ADVANCED_PROMPT_OPTIMIZATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS"] = (
-    "LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["STOP_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
-    "STOP_ADVANCED_PROMPT_OPTIMIZATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_USE_CASE_FOR_MODEL_ACCESS"] = (
-    "GET_USE_CASE_FOR_MODEL_ACCESS",
-    (
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_USE_CASE_FOR_MODEL_ACCESS"] = (
-    "PUT_USE_CASE_FOR_MODEL_ACCESS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CANCEL_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW"] = (
-    "CANCEL_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
         "com.amazonaws.bedrock#ValidationException",
     ),
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
@@ -1707,6 +2425,215 @@ _operation_data["CREATE_AUTOMATED_REASONING_POLICY_VERSION"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
+_operation_data["CREATE_CUSTOM_MODEL"] = (
+    "CREATE_CUSTOM_MODEL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_CUSTOM_MODEL_DEPLOYMENT"] = (
+    "CREATE_CUSTOM_MODEL_DEPLOYMENT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_FOUNDATION_MODEL_AGREEMENT"] = (
+    "CREATE_FOUNDATION_MODEL_AGREEMENT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_GUARDRAIL"] = (
+    "CREATE_GUARDRAIL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_GUARDRAIL_VERSION"] = (
+    "CREATE_GUARDRAIL_VERSION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_INFERENCE_PROFILE"] = (
+    "CREATE_INFERENCE_PROFILE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "CREATE_MARKETPLACE_MODEL_ENDPOINT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_MODEL_COPY_JOB"] = (
+    "CREATE_MODEL_COPY_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_MODEL_CUSTOMIZATION_JOB"] = (
+    "CREATE_MODEL_CUSTOMIZATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_MODEL_IMPORT_JOB"] = (
+    "CREATE_MODEL_IMPORT_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_MODEL_INVOCATION_JOB"] = (
+    "CREATE_MODEL_INVOCATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_PROJECT"] = (
+    "CREATE_PROJECT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_PROMPT_ROUTER"] = (
+    "CREATE_PROMPT_ROUTER",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["CREATE_PROVISIONED_MODEL_THROUGHPUT"] = (
+    "CREATE_PROVISIONED_MODEL_THROUGHPUT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_ACCOUNT_DATA_RETENTION_STORAGE"] = (
+    "DELETE_ACCOUNT_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
 _operation_data["DELETE_AUTOMATED_REASONING_POLICY"] = (
     "DELETE_AUTOMATED_REASONING_POLICY",
     (
@@ -1749,8 +2676,229 @@ _operation_data["DELETE_AUTOMATED_REASONING_POLICY_TEST_CASE"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
+_operation_data["DELETE_CUSTOM_MODEL"] = (
+    "DELETE_CUSTOM_MODEL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_CUSTOM_MODEL_DEPLOYMENT"] = (
+    "DELETE_CUSTOM_MODEL_DEPLOYMENT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_ENFORCED_GUARDRAIL_CONFIGURATION"] = (
+    "DELETE_ENFORCED_GUARDRAIL_CONFIGURATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_FOUNDATION_MODEL_AGREEMENT"] = (
+    "DELETE_FOUNDATION_MODEL_AGREEMENT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_GUARDRAIL"] = (
+    "DELETE_GUARDRAIL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceInUseException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_IMPORTED_MODEL"] = (
+    "DELETE_IMPORTED_MODEL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_INFERENCE_PROFILE"] = (
+    "DELETE_INFERENCE_PROFILE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "DELETE_MARKETPLACE_MODEL_ENDPOINT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
+    "DELETE_MODEL_INVOCATION_LOGGING_CONFIGURATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
+    "DELETE_ORGANIZATION_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_PROJECT_DATA_RETENTION_STORAGE"] = (
+    "DELETE_PROJECT_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_PROMPT_ROUTER"] = (
+    "DELETE_PROMPT_ROUTER",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_PROVISIONED_MODEL_THROUGHPUT"] = (
+    "DELETE_PROVISIONED_MODEL_THROUGHPUT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DELETE_RESOURCE_POLICY"] = (
+    "DELETE_RESOURCE_POLICY",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["DEREGISTER_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "DEREGISTER_MARKETPLACE_MODEL_ENDPOINT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceUnavailableException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
 _operation_data["EXPORT_AUTOMATED_REASONING_POLICY_VERSION"] = (
     "EXPORT_AUTOMATED_REASONING_POLICY_VERSION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["GET_ACCOUNT_DATA_RETENTION"] = (
+    "GET_ACCOUNT_DATA_RETENTION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["GET_ACCOUNT_DATA_RETENTION_STORAGE"] = (
+    "GET_ACCOUNT_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["GET_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
+    "GET_ADVANCED_PROMPT_OPTIMIZATION_JOB",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
@@ -1845,233 +2993,10 @@ _operation_data["GET_AUTOMATED_REASONING_POLICY_TEST_RESULT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_AUTOMATED_REASONING_POLICIES"] = (
-    "LIST_AUTOMATED_REASONING_POLICIES",
+_operation_data["GET_CUSTOM_MODEL"] = (
+    "GET_CUSTOM_MODEL",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS"] = (
-    "LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_AUTOMATED_REASONING_POLICY_TEST_CASES"] = (
-    "LIST_AUTOMATED_REASONING_POLICY_TEST_CASES",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS"] = (
-    "LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["START_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW"] = (
-    "START_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceInUseException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW"] = (
-    "START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceInUseException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_AUTOMATED_REASONING_POLICY"] = (
-    "UPDATE_AUTOMATED_REASONING_POLICY",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_AUTOMATED_REASONING_POLICY_ANNOTATIONS"] = (
-    "UPDATE_AUTOMATED_REASONING_POLICY_ANNOTATIONS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_AUTOMATED_REASONING_POLICY_TEST_CASE"] = (
-    "UPDATE_AUTOMATED_REASONING_POLICY_TEST_CASE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceInUseException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "CREATE_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "DELETE_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DEREGISTER_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "DEREGISTER_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceUnavailableException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "GET_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_MARKETPLACE_MODEL_ENDPOINTS"] = (
-    "LIST_MARKETPLACE_MODEL_ENDPOINTS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["REGISTER_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "REGISTER_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceUnavailableException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_MARKETPLACE_MODEL_ENDPOINT"] = (
-    "UPDATE_MARKETPLACE_MODEL_ENDPOINT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_CUSTOM_MODEL_DEPLOYMENT"] = (
-    "CREATE_CUSTOM_MODEL_DEPLOYMENT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_CUSTOM_MODEL_DEPLOYMENT"] = (
-    "DELETE_CUSTOM_MODEL_DEPLOYMENT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
@@ -2092,19 +3017,8 @@ _operation_data["GET_CUSTOM_MODEL_DEPLOYMENT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_CUSTOM_MODEL_DEPLOYMENTS"] = (
-    "LIST_CUSTOM_MODEL_DEPLOYMENTS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_CUSTOM_MODEL_DEPLOYMENT"] = (
-    "UPDATE_CUSTOM_MODEL_DEPLOYMENT",
+_operation_data["GET_FOUNDATION_MODEL"] = (
+    "GET_FOUNDATION_MODEL",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
@@ -2115,296 +3029,11 @@ _operation_data["UPDATE_CUSTOM_MODEL_DEPLOYMENT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["CREATE_CUSTOM_MODEL"] = (
-    "CREATE_CUSTOM_MODEL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_CUSTOM_MODEL"] = (
-    "DELETE_CUSTOM_MODEL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_CUSTOM_MODEL"] = (
-    "GET_CUSTOM_MODEL",
+_operation_data["GET_FOUNDATION_MODEL_AVAILABILITY"] = (
+    "GET_FOUNDATION_MODEL_AVAILABILITY",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_CUSTOM_MODELS"] = (
-    "LIST_CUSTOM_MODELS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_ACCOUNT_DATA_RETENTION"] = (
-    "GET_ACCOUNT_DATA_RETENTION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_ACCOUNT_DATA_RETENTION"] = (
-    "PUT_ACCOUNT_DATA_RETENTION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_ACCOUNT_DATA_RETENTION_STORAGE"] = (
-    "DELETE_ACCOUNT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
-    "DELETE_ORGANIZATION_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_PROJECT_DATA_RETENTION_STORAGE"] = (
-    "DELETE_PROJECT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_ACCOUNT_DATA_RETENTION_STORAGE"] = (
-    "GET_ACCOUNT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
-    "GET_ORGANIZATION_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_PROJECT_DATA_RETENTION_STORAGE"] = (
-    "GET_PROJECT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_ACCOUNT_DATA_RETENTION_STORAGE"] = (
-    "PUT_ACCOUNT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
-    "PUT_ORGANIZATION_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_PROJECT_DATA_RETENTION_STORAGE"] = (
-    "PUT_PROJECT_DATA_RETENTION_STORAGE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_ENFORCED_GUARDRAIL_CONFIGURATION"] = (
-    "DELETE_ENFORCED_GUARDRAIL_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_ENFORCED_GUARDRAILS_CONFIGURATION"] = (
-    "LIST_ENFORCED_GUARDRAILS_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_ENFORCED_GUARDRAIL_CONFIGURATION"] = (
-    "PUT_ENFORCED_GUARDRAIL_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["BATCH_DELETE_EVALUATION_JOB"] = (
-    "BATCH_DELETE_EVALUATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_EVALUATION_JOBS"] = (
-    "LIST_EVALUATION_JOBS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["STOP_EVALUATION_JOB"] = (
-    "STOP_EVALUATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_GUARDRAIL"] = (
-    "CREATE_GUARDRAIL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_GUARDRAIL_VERSION"] = (
-    "CREATE_GUARDRAIL_VERSION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_GUARDRAIL"] = (
-    "DELETE_GUARDRAIL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceInUseException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
         "com.amazonaws.bedrock#ValidationException",
@@ -2424,52 +3053,10 @@ _operation_data["GET_GUARDRAIL"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_GUARDRAILS"] = (
-    "LIST_GUARDRAILS",
+_operation_data["GET_IMPORTED_MODEL"] = (
+    "GET_IMPORTED_MODEL",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_GUARDRAIL"] = (
-    "UPDATE_GUARDRAIL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_INFERENCE_PROFILE"] = (
-    "CREATE_INFERENCE_PROFILE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_INFERENCE_PROFILE"] = (
-    "DELETE_INFERENCE_PROFILE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
@@ -2490,55 +3077,14 @@ _operation_data["GET_INFERENCE_PROFILE"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_INFERENCE_PROFILES"] = (
-    "LIST_INFERENCE_PROFILES",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
-    "DELETE_MODEL_INVOCATION_LOGGING_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
-    "GET_MODEL_INVOCATION_LOGGING_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
-    "PUT_MODEL_INVOCATION_LOGGING_CONFIGURATION",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_MODEL_COPY_JOB"] = (
-    "CREATE_MODEL_COPY_JOB",
+_operation_data["GET_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "GET_MARKETPLACE_MODEL_ENDPOINT",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
     ),
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
@@ -2555,48 +3101,8 @@ _operation_data["GET_MODEL_COPY_JOB"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_MODEL_COPY_JOBS"] = (
-    "LIST_MODEL_COPY_JOBS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_MODEL_IMPORT_JOB"] = (
-    "CREATE_MODEL_IMPORT_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_IMPORTED_MODEL"] = (
-    "DELETE_IMPORTED_MODEL",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_IMPORTED_MODEL"] = (
-    "GET_IMPORTED_MODEL",
+_operation_data["GET_MODEL_CUSTOMIZATION_JOB"] = (
+    "GET_MODEL_CUSTOMIZATION_JOB",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
@@ -2619,42 +3125,6 @@ _operation_data["GET_MODEL_IMPORT_JOB"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_IMPORTED_MODELS"] = (
-    "LIST_IMPORTED_MODELS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_MODEL_IMPORT_JOBS"] = (
-    "LIST_MODEL_IMPORT_JOBS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_MODEL_INVOCATION_JOB"] = (
-    "CREATE_MODEL_INVOCATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
 _operation_data["GET_MODEL_INVOCATION_JOB"] = (
     "GET_MODEL_INVOCATION_JOB",
     (
@@ -2667,75 +3137,23 @@ _operation_data["GET_MODEL_INVOCATION_JOB"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_MODEL_INVOCATION_JOBS"] = (
-    "LIST_MODEL_INVOCATION_JOBS",
+_operation_data["GET_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
+    "GET_MODEL_INVOCATION_LOGGING_CONFIGURATION",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
     ),
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["STOP_MODEL_INVOCATION_JOB"] = (
-    "STOP_MODEL_INVOCATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_FOUNDATION_MODEL"] = (
-    "GET_FOUNDATION_MODEL",
+_operation_data["GET_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
+    "GET_ORGANIZATION_DATA_RETENTION_STORAGE",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_FOUNDATION_MODELS"] = (
-    "LIST_FOUNDATION_MODELS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["ARCHIVE_PROJECT"] = (
-    "ARCHIVE_PROJECT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_PROJECT"] = (
-    "CREATE_PROJECT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
         "com.amazonaws.bedrock#ValidationException",
     ),
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
@@ -2753,47 +3171,8 @@ _operation_data["GET_PROJECT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_PROJECTS"] = (
-    "LIST_PROJECTS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_PROJECT"] = (
-    "UPDATE_PROJECT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_PROMPT_ROUTER"] = (
-    "CREATE_PROMPT_ROUTER",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_PROMPT_ROUTER"] = (
-    "DELETE_PROMPT_ROUTER",
+_operation_data["GET_PROJECT_DATA_RETENTION_STORAGE"] = (
+    "GET_PROJECT_DATA_RETENTION_STORAGE",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
@@ -2816,81 +3195,8 @@ _operation_data["GET_PROMPT_ROUTER"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
-_operation_data["LIST_PROMPT_ROUTERS"] = (
-    "LIST_PROMPT_ROUTERS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_PROVISIONED_MODEL_THROUGHPUT"] = (
-    "CREATE_PROVISIONED_MODEL_THROUGHPUT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_PROVISIONED_MODEL_THROUGHPUT"] = (
-    "DELETE_PROVISIONED_MODEL_THROUGHPUT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
 _operation_data["GET_PROVISIONED_MODEL_THROUGHPUT"] = (
     "GET_PROVISIONED_MODEL_THROUGHPUT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_PROVISIONED_MODEL_THROUGHPUTS"] = (
-    "LIST_PROVISIONED_MODEL_THROUGHPUTS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UPDATE_PROVISIONED_MODEL_THROUGHPUT"] = (
-    "UPDATE_PROVISIONED_MODEL_THROUGHPUT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_RESOURCE_POLICY"] = (
-    "DELETE_RESOURCE_POLICY",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
@@ -2905,156 +3211,6 @@ _operation_data["GET_RESOURCE_POLICY"] = (
     "GET_RESOURCE_POLICY",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["PUT_RESOURCE_POLICY"] = (
-    "PUT_RESOURCE_POLICY",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_FOUNDATION_MODEL_AGREEMENT"] = (
-    "CREATE_FOUNDATION_MODEL_AGREEMENT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["DELETE_FOUNDATION_MODEL_AGREEMENT"] = (
-    "DELETE_FOUNDATION_MODEL_AGREEMENT",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_FOUNDATION_MODEL_AVAILABILITY"] = (
-    "GET_FOUNDATION_MODEL_AVAILABILITY",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_FOUNDATION_MODEL_AGREEMENT_OFFERS"] = (
-    "LIST_FOUNDATION_MODEL_AGREEMENT_OFFERS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_TAGS_FOR_RESOURCE"] = (
-    "LIST_TAGS_FOR_RESOURCE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["TAG_RESOURCE"] = (
-    "TAG_RESOURCE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["UNTAG_RESOURCE"] = (
-    "UNTAG_RESOURCE",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["CREATE_MODEL_CUSTOMIZATION_JOB"] = (
-    "CREATE_MODEL_CUSTOMIZATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ServiceQuotaExceededException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#TooManyTagsException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["GET_MODEL_CUSTOMIZATION_JOB"] = (
-    "GET_MODEL_CUSTOMIZATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ResourceNotFoundException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["LIST_MODEL_CUSTOMIZATION_JOBS"] = (
-    "LIST_MODEL_CUSTOMIZATION_JOBS",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#InternalServerException",
-        "com.amazonaws.bedrock#ThrottlingException",
-        "com.amazonaws.bedrock#ValidationException",
-    ),
-    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
-)
-
-_operation_data["STOP_MODEL_CUSTOMIZATION_JOB"] = (
-    "STOP_MODEL_CUSTOMIZATION_JOB",
-    (
-        "com.amazonaws.bedrock#AccessDeniedException",
-        "com.amazonaws.bedrock#ConflictException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
         "com.amazonaws.bedrock#ThrottlingException",
@@ -3111,12 +3267,371 @@ _operation_data["GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
+_operation_data["GET_USE_CASE_FOR_MODEL_ACCESS"] = (
+    "GET_USE_CASE_FOR_MODEL_ACCESS",
+    (
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS"] = (
+    "LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_AUTOMATED_REASONING_POLICIES"] = (
+    "LIST_AUTOMATED_REASONING_POLICIES",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS"] = (
+    "LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_AUTOMATED_REASONING_POLICY_TEST_CASES"] = (
+    "LIST_AUTOMATED_REASONING_POLICY_TEST_CASES",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS"] = (
+    "LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_CUSTOM_MODEL_DEPLOYMENTS"] = (
+    "LIST_CUSTOM_MODEL_DEPLOYMENTS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_CUSTOM_MODELS"] = (
+    "LIST_CUSTOM_MODELS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_ENFORCED_GUARDRAILS_CONFIGURATION"] = (
+    "LIST_ENFORCED_GUARDRAILS_CONFIGURATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_EVALUATION_JOBS"] = (
+    "LIST_EVALUATION_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_FOUNDATION_MODEL_AGREEMENT_OFFERS"] = (
+    "LIST_FOUNDATION_MODEL_AGREEMENT_OFFERS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_FOUNDATION_MODELS"] = (
+    "LIST_FOUNDATION_MODELS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_GUARDRAILS"] = (
+    "LIST_GUARDRAILS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_IMPORTED_MODELS"] = (
+    "LIST_IMPORTED_MODELS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_INFERENCE_PROFILES"] = (
+    "LIST_INFERENCE_PROFILES",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_MARKETPLACE_MODEL_ENDPOINTS"] = (
+    "LIST_MARKETPLACE_MODEL_ENDPOINTS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_MODEL_COPY_JOBS"] = (
+    "LIST_MODEL_COPY_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_MODEL_CUSTOMIZATION_JOBS"] = (
+    "LIST_MODEL_CUSTOMIZATION_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_MODEL_IMPORT_JOBS"] = (
+    "LIST_MODEL_IMPORT_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_MODEL_INVOCATION_JOBS"] = (
+    "LIST_MODEL_INVOCATION_JOBS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_PROJECTS"] = (
+    "LIST_PROJECTS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_PROMPT_ROUTERS"] = (
+    "LIST_PROMPT_ROUTERS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_PROVISIONED_MODEL_THROUGHPUTS"] = (
+    "LIST_PROVISIONED_MODEL_THROUGHPUTS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["LIST_TAGS_FOR_RESOURCE"] = (
+    "LIST_TAGS_FOR_RESOURCE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
 _operation_data["LIST_TRUSTED_ACCESS_PROGRAMS"] = (
     "LIST_TRUSTED_ACCESS_PROGRAMS",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_ACCOUNT_DATA_RETENTION"] = (
+    "PUT_ACCOUNT_DATA_RETENTION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_ACCOUNT_DATA_RETENTION_STORAGE"] = (
+    "PUT_ACCOUNT_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_ENFORCED_GUARDRAIL_CONFIGURATION"] = (
+    "PUT_ENFORCED_GUARDRAIL_CONFIGURATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_MODEL_INVOCATION_LOGGING_CONFIGURATION"] = (
+    "PUT_MODEL_INVOCATION_LOGGING_CONFIGURATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_ORGANIZATION_DATA_RETENTION_STORAGE"] = (
+    "PUT_ORGANIZATION_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_PROJECT_DATA_RETENTION_STORAGE"] = (
+    "PUT_PROJECT_DATA_RETENTION_STORAGE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["PUT_RESOURCE_POLICY"] = (
+    "PUT_RESOURCE_POLICY",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
         "com.amazonaws.bedrock#ThrottlingException",
         "com.amazonaws.bedrock#ValidationException",
     ),
@@ -3162,6 +3677,58 @@ _operation_data["PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT"] = (
     ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
 )
 
+_operation_data["PUT_USE_CASE_FOR_MODEL_ACCESS"] = (
+    "PUT_USE_CASE_FOR_MODEL_ACCESS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["REGISTER_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "REGISTER_MARKETPLACE_MODEL_ENDPOINT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceUnavailableException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["START_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW"] = (
+    "START_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceInUseException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW"] = (
+    "START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceInUseException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
 _operation_data["START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION"] = (
     "START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION",
     (
@@ -3188,6 +3755,189 @@ _operation_data["START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION"] = (
 
 _operation_data["START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION"] = (
     "START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["STOP_ADVANCED_PROMPT_OPTIMIZATION_JOB"] = (
+    "STOP_ADVANCED_PROMPT_OPTIMIZATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["STOP_EVALUATION_JOB"] = (
+    "STOP_EVALUATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["STOP_MODEL_CUSTOMIZATION_JOB"] = (
+    "STOP_MODEL_CUSTOMIZATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["STOP_MODEL_INVOCATION_JOB"] = (
+    "STOP_MODEL_INVOCATION_JOB",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["TAG_RESOURCE"] = (
+    "TAG_RESOURCE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UNTAG_RESOURCE"] = (
+    "UNTAG_RESOURCE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_AUTOMATED_REASONING_POLICY"] = (
+    "UPDATE_AUTOMATED_REASONING_POLICY",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#TooManyTagsException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_AUTOMATED_REASONING_POLICY_ANNOTATIONS"] = (
+    "UPDATE_AUTOMATED_REASONING_POLICY_ANNOTATIONS",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_AUTOMATED_REASONING_POLICY_TEST_CASE"] = (
+    "UPDATE_AUTOMATED_REASONING_POLICY_TEST_CASE",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceInUseException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_CUSTOM_MODEL_DEPLOYMENT"] = (
+    "UPDATE_CUSTOM_MODEL_DEPLOYMENT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_GUARDRAIL"] = (
+    "UPDATE_GUARDRAIL",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_MARKETPLACE_MODEL_ENDPOINT"] = (
+    "UPDATE_MARKETPLACE_MODEL_ENDPOINT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ServiceQuotaExceededException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_PROJECT"] = (
+    "UPDATE_PROJECT",
+    (
+        "com.amazonaws.bedrock#AccessDeniedException",
+        "com.amazonaws.bedrock#ConflictException",
+        "com.amazonaws.bedrock#InternalServerException",
+        "com.amazonaws.bedrock#ResourceNotFoundException",
+        "com.amazonaws.bedrock#ThrottlingException",
+        "com.amazonaws.bedrock#ValidationException",
+    ),
+    ("aws.auth#sigv4", "smithy.api#httpBearerAuth"),
+)
+
+_operation_data["UPDATE_PROVISIONED_MODEL_THROUGHPUT"] = (
+    "UPDATE_PROVISIONED_MODEL_THROUGHPUT",
     (
         "com.amazonaws.bedrock#AccessDeniedException",
         "com.amazonaws.bedrock#InternalServerException",

@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -597,8 +595,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CREATE_ACCESS",
     "CREATE_AGREEMENT",
@@ -672,29 +671,332 @@ _operation_names = (
     "UPDATE_WEB_APP",
     "UPDATE_WEB_APP_CUSTOMIZATION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "AgreementStatusType",
+    "As2AsyncMdnConnectorConfig",
+    "As2ConnectorConfig",
+    "As2Transport",
+    "CertificateStatusType",
+    "CertificateType",
+    "CertificateUsageType",
+    "CommunicationMode",
+    "CompressionEnum",
+    "ConflictException",
+    "ConnectorEgressConfig",
+    "ConnectorEgressConfigVpcLattice",
+    "ConnectorEgressConfigUnknown",
+    "ConnectorEgressType",
+    "ConnectorFileTransferResult",
+    "ConnectorsIpAddressType",
+    "ConnectorStatus",
+    "ConnectorVpcLatticeEgressConfig",
+    "CopyStepDetails",
+    "CreateAccessInput",
+    "CreateAccessOutput",
+    "CreateAgreementInput",
+    "CreateAgreementOutput",
+    "CreateConnectorInput",
+    "CreateConnectorOutput",
+    "CreateProfileInput",
+    "CreateProfileOutput",
+    "CreateServerInput",
+    "CreateServerOutput",
+    "CreateUserInput",
+    "CreateUserOutput",
+    "CreateWebAppInput",
+    "CreateWebAppOutput",
+    "CreateWorkflowInput",
+    "CreateWorkflowOutput",
+    "CustomDirectoriesType",
+    "CustomHttpHeader",
+    "CustomStepDetails",
+    "CustomStepStatus",
+    "DecryptStepDetails",
+    "DeleteAccessInput",
+    "DeleteAccessOutput",
+    "DeleteAgreementInput",
+    "DeleteAgreementOutput",
+    "DeleteCertificateInput",
+    "DeleteCertificateOutput",
+    "DeleteConnectorInput",
+    "DeleteConnectorOutput",
+    "DeleteHostKeyInput",
+    "DeleteHostKeyOutput",
+    "DeleteProfileInput",
+    "DeleteProfileOutput",
+    "DeleteServerInput",
+    "DeleteServerOutput",
+    "DeleteSshPublicKeyInput",
+    "DeleteSshPublicKeyOutput",
+    "DeleteStepDetails",
+    "DeleteUserInput",
+    "DeleteUserOutput",
+    "DeleteWebAppCustomizationInput",
+    "DeleteWebAppCustomizationOutput",
+    "DeleteWebAppInput",
+    "DeleteWebAppOutput",
+    "DeleteWorkflowInput",
+    "DeleteWorkflowOutput",
+    "DescribeAccessInput",
+    "DescribeAccessOutput",
+    "DescribeAgreementInput",
+    "DescribeAgreementOutput",
+    "DescribeCertificateInput",
+    "DescribeCertificateOutput",
+    "DescribeConnectorInput",
+    "DescribeConnectorOutput",
+    "DescribedAccess",
+    "DescribedAgreement",
+    "DescribedCertificate",
+    "DescribedConnector",
+    "DescribedConnectorEgressConfig",
+    "DescribedConnectorEgressConfigVpcLattice",
+    "DescribedConnectorEgressConfigUnknown",
+    "DescribedConnectorVpcLatticeEgressConfig",
+    "DescribedExecution",
+    "DescribedHostKey",
+    "DescribedIdentityCenterConfig",
+    "DescribedProfile",
+    "DescribedSecurityPolicy",
+    "DescribedServer",
+    "DescribedUser",
+    "DescribedWebApp",
+    "DescribedWebAppCustomization",
+    "DescribedWebAppEndpointDetails",
+    "DescribedWebAppEndpointDetailsVpc",
+    "DescribedWebAppEndpointDetailsUnknown",
+    "DescribedWebAppIdentityProviderDetails",
+    "DescribedWebAppIdentityProviderDetailsIdentityCenterConfig",
+    "DescribedWebAppIdentityProviderDetailsUnknown",
+    "DescribedWebAppVpcConfig",
+    "DescribedWorkflow",
+    "DescribeExecutionInput",
+    "DescribeExecutionOutput",
+    "DescribeHostKeyInput",
+    "DescribeHostKeyOutput",
+    "DescribeProfileInput",
+    "DescribeProfileOutput",
+    "DescribeSecurityPolicyInput",
+    "DescribeSecurityPolicyOutput",
+    "DescribeServerInput",
+    "DescribeServerOutput",
+    "DescribeUserInput",
+    "DescribeUserOutput",
+    "DescribeWebAppCustomizationInput",
+    "DescribeWebAppCustomizationOutput",
+    "DescribeWebAppInput",
+    "DescribeWebAppOutput",
+    "DescribeWorkflowInput",
+    "DescribeWorkflowOutput",
+    "DirectoryListingOptimization",
+    "Domain",
+    "EfsFileLocation",
+    "EncryptionAlg",
+    "EncryptionType",
+    "EndpointDetails",
+    "EndpointType",
+    "EnforceMessageSigningType",
+    "ExecutionError",
+    "ExecutionErrorType",
+    "ExecutionResults",
+    "ExecutionStatus",
+    "ExecutionStepResult",
+    "FileLocation",
+    "HomeDirectoryMapEntry",
+    "HomeDirectoryType",
+    "HostKeyStorageType",
+    "IdentityCenterConfig",
+    "IdentityProviderDetails",
+    "IdentityProviderType",
+    "ImportCertificateInput",
+    "ImportCertificateOutput",
+    "ImportHostKeyInput",
+    "ImportHostKeyOutput",
+    "ImportSshPublicKeyInput",
+    "ImportSshPublicKeyOutput",
+    "InputFileLocation",
+    "InternalServiceError",
+    "InvalidNextTokenException",
+    "InvalidRequestException",
+    "IpAddressType",
+    "ListAccessesInput",
+    "ListAccessesOutput",
+    "ListAgreementsInput",
+    "ListAgreementsOutput",
+    "ListCertificatesInput",
+    "ListCertificatesOutput",
+    "ListConnectorsInput",
+    "ListConnectorsOutput",
+    "ListedAccess",
+    "ListedAgreement",
+    "ListedCertificate",
+    "ListedConnector",
+    "ListedExecution",
+    "ListedHostKey",
+    "ListedProfile",
+    "ListedServer",
+    "ListedUser",
+    "ListedWebApp",
+    "ListedWorkflow",
+    "ListExecutionsInput",
+    "ListExecutionsOutput",
+    "ListFileTransferResultsInput",
+    "ListFileTransferResultsOutput",
+    "ListHostKeysInput",
+    "ListHostKeysOutput",
+    "ListProfilesInput",
+    "ListProfilesOutput",
+    "ListSecurityPoliciesInput",
+    "ListSecurityPoliciesOutput",
+    "ListServersInput",
+    "ListServersOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListUsersInput",
+    "ListUsersOutput",
+    "ListWebAppsInput",
+    "ListWebAppsOutput",
+    "ListWorkflowsInput",
+    "ListWorkflowsOutput",
+    "LoggingConfiguration",
+    "MapType",
+    "MdnResponse",
+    "MdnSigningAlg",
+    "OverwriteExisting",
+    "PosixProfile",
+    "PreserveContentType",
+    "PreserveFilenameType",
+    "ProfileType",
+    "Protocol",
+    "ProtocolDetails",
+    "ProxyConfig",
+    "ProxyMode",
+    "ResourceExistsException",
+    "ResourceNotFoundException",
+    "S3FileLocation",
+    "S3InputFileLocation",
+    "S3StorageOptions",
+    "S3Tag",
+    "SecurityPolicyProtocol",
+    "SecurityPolicyResourceType",
+    "SendWorkflowStepStateInput",
+    "SendWorkflowStepStateOutput",
+    "ServiceMetadata",
+    "ServiceUnavailableException",
+    "SetStatOption",
+    "SftpAuthenticationMethods",
+    "SftpConnectorConfig",
+    "SftpConnectorConnectionDetails",
+    "SftpPortWithOptions",
+    "SigningAlg",
+    "SshPublicKey",
+    "StartDirectoryListingInput",
+    "StartDirectoryListingOutput",
+    "StartFileTransferInput",
+    "StartFileTransferOutput",
+    "StartRemoteDeleteInput",
+    "StartRemoteDeleteOutput",
+    "StartRemoteMoveInput",
+    "StartRemoteMoveOutput",
+    "StartServerInput",
+    "StartServerOutput",
+    "State",
+    "StopServerInput",
+    "StopServerOutput",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TagStepDetails",
+    "TestConnectionInput",
+    "TestConnectionOutput",
+    "TestIdentityProviderInput",
+    "TestIdentityProviderOutput",
+    "ThrottlingException",
+    "TlsSessionResumptionMode",
+    "TransferTableStatus",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAccessInput",
+    "UpdateAccessOutput",
+    "UpdateAgreementInput",
+    "UpdateAgreementOutput",
+    "UpdateCertificateInput",
+    "UpdateCertificateOutput",
+    "UpdateConnectorEgressConfig",
+    "UpdateConnectorEgressConfigVpcLattice",
+    "UpdateConnectorEgressConfigUnknown",
+    "UpdateConnectorInput",
+    "UpdateConnectorOutput",
+    "UpdateConnectorVpcLatticeEgressConfig",
+    "UpdateHostKeyInput",
+    "UpdateHostKeyOutput",
+    "UpdateProfileInput",
+    "UpdateProfileOutput",
+    "UpdateServerInput",
+    "UpdateServerOutput",
+    "UpdateUserInput",
+    "UpdateUserOutput",
+    "UpdateWebAppCustomizationInput",
+    "UpdateWebAppCustomizationOutput",
+    "UpdateWebAppEndpointDetails",
+    "UpdateWebAppEndpointDetailsVpc",
+    "UpdateWebAppEndpointDetailsUnknown",
+    "UpdateWebAppIdentityCenterConfig",
+    "UpdateWebAppIdentityProviderDetails",
+    "UpdateWebAppIdentityProviderDetailsIdentityCenterConfig",
+    "UpdateWebAppIdentityProviderDetailsUnknown",
+    "UpdateWebAppInput",
+    "UpdateWebAppOutput",
+    "UpdateWebAppVpcConfig",
+    "UserDetails",
+    "WebAppEndpointDetails",
+    "WebAppEndpointDetailsVpc",
+    "WebAppEndpointDetailsUnknown",
+    "WebAppEndpointPolicy",
+    "WebAppEndpointType",
+    "WebAppIdentityProviderDetails",
+    "WebAppIdentityProviderDetailsIdentityCenterConfig",
+    "WebAppIdentityProviderDetailsUnknown",
+    "WebAppUnits",
+    "WebAppUnitsProvisioned",
+    "WebAppUnitsUnknown",
+    "WebAppVpcConfig",
+    "WebAppVpcEndpointIpAddressType",
+    "WorkflowDetail",
+    "WorkflowDetails",
+    "WorkflowStep",
+    "WorkflowStepType",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
+
+_operation_data["CREATE_ACCESS"] = (
+    "CREATE_ACCESS",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceExistsException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
 
 _operation_data["CREATE_AGREEMENT"] = (
     "CREATE_AGREEMENT",
@@ -702,110 +1004,6 @@ _operation_data["CREATE_AGREEMENT"] = (
         "com.amazonaws.transfer#InternalServiceError",
         "com.amazonaws.transfer#InvalidRequestException",
         "com.amazonaws.transfer#ResourceExistsException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-        "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_AGREEMENT"] = (
-    "DELETE_AGREEMENT",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_AGREEMENT"] = (
-    "DESCRIBE_AGREEMENT",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_AGREEMENTS"] = (
-    "LIST_AGREEMENTS",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidNextTokenException",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_AGREEMENT"] = (
-    "UPDATE_AGREEMENT",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceExistsException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-        "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_CERTIFICATE"] = (
-    "DELETE_CERTIFICATE",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_CERTIFICATE"] = (
-    "DESCRIBE_CERTIFICATE",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["IMPORT_CERTIFICATE"] = (
-    "IMPORT_CERTIFICATE",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_CERTIFICATES"] = (
-    "LIST_CERTIFICATES",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidNextTokenException",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CERTIFICATE"] = (
-    "UPDATE_CERTIFICATE",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
         "com.amazonaws.transfer#ResourceNotFoundException",
         "com.amazonaws.transfer#ServiceUnavailableException",
         "com.amazonaws.transfer#ThrottlingException",
@@ -822,65 +1020,6 @@ _operation_data["CREATE_CONNECTOR"] = (
         "com.amazonaws.transfer#ResourceNotFoundException",
         "com.amazonaws.transfer#ServiceUnavailableException",
         "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_CONNECTOR"] = (
-    "DELETE_CONNECTOR",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_CONNECTOR"] = (
-    "DESCRIBE_CONNECTOR",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_CONNECTORS"] = (
-    "LIST_CONNECTORS",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidNextTokenException",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CONNECTOR"] = (
-    "UPDATE_CONNECTOR",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceExistsException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-        "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_ACCESS"] = (
-    "CREATE_ACCESS",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceExistsException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -950,6 +1089,39 @@ _operation_data["CREATE_WORKFLOW"] = (
 
 _operation_data["DELETE_ACCESS"] = (
     "DELETE_ACCESS",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_AGREEMENT"] = (
+    "DELETE_AGREEMENT",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_CERTIFICATE"] = (
+    "DELETE_CERTIFICATE",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_CONNECTOR"] = (
+    "DELETE_CONNECTOR",
     (
         "com.amazonaws.transfer#InternalServiceError",
         "com.amazonaws.transfer#InvalidRequestException",
@@ -1065,6 +1237,39 @@ _operation_data["DESCRIBE_ACCESS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DESCRIBE_AGREEMENT"] = (
+    "DESCRIBE_AGREEMENT",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_CERTIFICATE"] = (
+    "DESCRIBE_CERTIFICATE",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_CONNECTOR"] = (
+    "DESCRIBE_CONNECTOR",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DESCRIBE_EXECUTION"] = (
     "DESCRIBE_EXECUTION",
     (
@@ -1166,6 +1371,17 @@ _operation_data["DESCRIBE_WORKFLOW"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["IMPORT_CERTIFICATE"] = (
+    "IMPORT_CERTIFICATE",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["IMPORT_HOST_KEY"] = (
     "IMPORT_HOST_KEY",
     (
@@ -1194,6 +1410,42 @@ _operation_data["IMPORT_SSH_PUBLIC_KEY"] = (
 
 _operation_data["LIST_ACCESSES"] = (
     "LIST_ACCESSES",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidNextTokenException",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_AGREEMENTS"] = (
+    "LIST_AGREEMENTS",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidNextTokenException",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_CERTIFICATES"] = (
+    "LIST_CERTIFICATES",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidNextTokenException",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_CONNECTORS"] = (
+    "LIST_CONNECTORS",
     (
         "com.amazonaws.transfer#InternalServiceError",
         "com.amazonaws.transfer#InvalidNextTokenException",
@@ -1318,39 +1570,12 @@ _operation_data["LIST_WORKFLOWS"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_PROFILE"] = (
-    "UPDATE_PROFILE",
-    (
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-        "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["SEND_WORKFLOW_STEP_STATE"] = (
     "SEND_WORKFLOW_STEP_STATE",
     (
         "com.amazonaws.transfer#AccessDeniedException",
         "com.amazonaws.transfer#InternalServiceError",
         "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceNotFoundException",
-        "com.amazonaws.transfer#ServiceUnavailableException",
-        "com.amazonaws.transfer#ThrottlingException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_SERVER"] = (
-    "UPDATE_SERVER",
-    (
-        "com.amazonaws.transfer#AccessDeniedException",
-        "com.amazonaws.transfer#ConflictException",
-        "com.amazonaws.transfer#InternalServiceError",
-        "com.amazonaws.transfer#InvalidRequestException",
-        "com.amazonaws.transfer#ResourceExistsException",
         "com.amazonaws.transfer#ResourceNotFoundException",
         "com.amazonaws.transfer#ServiceUnavailableException",
         "com.amazonaws.transfer#ThrottlingException",
@@ -1487,11 +1712,76 @@ _operation_data["UPDATE_ACCESS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["UPDATE_AGREEMENT"] = (
+    "UPDATE_AGREEMENT",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceExistsException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+        "com.amazonaws.transfer#ThrottlingException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CERTIFICATE"] = (
+    "UPDATE_CERTIFICATE",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+        "com.amazonaws.transfer#ThrottlingException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CONNECTOR"] = (
+    "UPDATE_CONNECTOR",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceExistsException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+        "com.amazonaws.transfer#ThrottlingException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UPDATE_HOST_KEY"] = (
     "UPDATE_HOST_KEY",
     (
         "com.amazonaws.transfer#InternalServiceError",
         "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+        "com.amazonaws.transfer#ThrottlingException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_PROFILE"] = (
+    "UPDATE_PROFILE",
+    (
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceNotFoundException",
+        "com.amazonaws.transfer#ServiceUnavailableException",
+        "com.amazonaws.transfer#ThrottlingException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_SERVER"] = (
+    "UPDATE_SERVER",
+    (
+        "com.amazonaws.transfer#AccessDeniedException",
+        "com.amazonaws.transfer#ConflictException",
+        "com.amazonaws.transfer#InternalServiceError",
+        "com.amazonaws.transfer#InvalidRequestException",
+        "com.amazonaws.transfer#ResourceExistsException",
         "com.amazonaws.transfer#ResourceNotFoundException",
         "com.amazonaws.transfer#ServiceUnavailableException",
         "com.amazonaws.transfer#ThrottlingException",
@@ -1511,8 +1801,8 @@ _operation_data["UPDATE_USER"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_WEB_APP_CUSTOMIZATION"] = (
-    "UPDATE_WEB_APP_CUSTOMIZATION",
+_operation_data["UPDATE_WEB_APP"] = (
+    "UPDATE_WEB_APP",
     (
         "com.amazonaws.transfer#AccessDeniedException",
         "com.amazonaws.transfer#ConflictException",
@@ -1524,8 +1814,8 @@ _operation_data["UPDATE_WEB_APP_CUSTOMIZATION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_WEB_APP"] = (
-    "UPDATE_WEB_APP",
+_operation_data["UPDATE_WEB_APP_CUSTOMIZATION"] = (
+    "UPDATE_WEB_APP_CUSTOMIZATION",
     (
         "com.amazonaws.transfer#AccessDeniedException",
         "com.amazonaws.transfer#ConflictException",

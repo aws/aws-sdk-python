@@ -198,13 +198,11 @@ class CreateSessionInput(_SerdeShape):
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -214,7 +212,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -224,7 +221,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -233,7 +229,6 @@ class CreateSessionInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -242,7 +237,6 @@ class CreateSessionInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -251,7 +245,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -260,7 +253,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -269,7 +261,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -278,7 +269,6 @@ class CreateSessionInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -346,13 +336,11 @@ class CreateSessionInputDict(TypedDict, total=False):
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -362,7 +350,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -372,7 +359,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -381,7 +367,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -390,7 +375,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -399,7 +383,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -408,7 +391,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -417,7 +399,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -426,7 +407,6 @@ class CreateSessionInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -888,8 +868,8 @@ class CreateXMLClassifierRequest(_SerdeShape):
     document being parsed. This can't identify a self-closing element
     (closed by `/>`). An empty row element that contains only attributes can
     be parsed as long as it ends with a closing tag (for example,
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is okay, but
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is not).
+    `<row item_a="A" item_b="B"></row>` is okay, but
+    `<row item_a="A" item_b="B" />` is not).
     """
 
 class CreateXMLClassifierRequestDict(TypedDict, total=False):
@@ -905,8 +885,8 @@ class CreateXMLClassifierRequestDict(TypedDict, total=False):
     document being parsed. This can't identify a self-closing element
     (closed by `/>`). An empty row element that contains only attributes can
     be parsed as long as it ends with a closing tag (for example,
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is okay, but
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is not).
+    `<row item_a="A" item_b="B"></row>` is okay, but
+    `<row item_a="A" item_b="B" />` is not).
     """
 
 @dataclass(kw_only=True)
@@ -984,9 +964,9 @@ class CsvClassifier(_SerdeShape):
     """Enables the custom datatype to be configured."""
     custom_datatypes: list[str] | None = ...
     """
-    A list of custom datatypes including \"BINARY\", \"BOOLEAN\", \"DATE\",
-    \"DECIMAL\", \"DOUBLE\", \"FLOAT\", \"INT\", \"LONG\", \"SHORT\",
-    \"STRING\", \"TIMESTAMP\".
+    A list of custom datatypes including "BINARY", "BOOLEAN", "DATE",
+    "DECIMAL", "DOUBLE", "FLOAT", "INT", "LONG", "SHORT", "STRING",
+    "TIMESTAMP".
     """
     serde: str | None = ...
     """
@@ -1527,7 +1507,6 @@ class DataQualityConfigurationV2(_SerdeShape):
     Whether observations are enabled for the run. Valid values are:
 
     - `ALL`
-
     - `NONE`
     """
     observation_mode: str | None = ...
@@ -1535,7 +1514,6 @@ class DataQualityConfigurationV2(_SerdeShape):
     The observation mode for the run. Valid values are:
 
     - `SCHEDULED`
-
     - `FIXED`
     """
 
@@ -1547,7 +1525,6 @@ class DataQualityConfigurationV2Dict(TypedDict, total=False):
     Whether observations are enabled for the run. Valid values are:
 
     - `ALL`
-
     - `NONE`
     """
     observation_mode: str | None
@@ -1555,7 +1532,6 @@ class DataQualityConfigurationV2Dict(TypedDict, total=False):
     The observation mode for the run. Valid values are:
 
     - `SCHEDULED`
-
     - `FIXED`
     """
 
@@ -1650,9 +1626,8 @@ class DataQualityEvaluationConfigAdditionalRunOptions(_SerdeShape):
     custom_log_group_prefix: str | None = ...
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    evaluation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    evaluation run logs are written to `<CustomLogGroupPrefix>/error` and
+    `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
@@ -1703,9 +1678,8 @@ class DataQualityEvaluationConfigAdditionalRunOptionsDict(TypedDict, total=False
     custom_log_group_prefix: str | None
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    evaluation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    evaluation run logs are written to `<CustomLogGroupPrefix>/error` and
+    `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
@@ -1762,7 +1736,6 @@ class DataQualityEvaluationConfigGlueTables(_SerdeShape):
 
     - `pushDownPredicate`: to filter on partitions without having to list
       and read all the files in your dataset.
-
     - `catalogPartitionPredicate`: to use server-side partition pruning
       using partition indexes in the Glue Data Catalog.
     """
@@ -1798,7 +1771,6 @@ class DataQualityEvaluationConfigGlueTablesDict(TypedDict, total=False):
 
     - `pushDownPredicate`: to filter on partitions without having to list
       and read all the files in your dataset.
-
     - `catalogPartitionPredicate`: to use server-side partition pruning
       using partition indexes in the Glue Data Catalog.
     """
@@ -1888,9 +1860,8 @@ class DataQualityEvaluationRunAdditionalRunOptions(_SerdeShape):
     custom_log_group_prefix: str | None = ...
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    evaluation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    evaluation run logs are written to `<CustomLogGroupPrefix>/error` and
+    `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
@@ -1937,9 +1908,8 @@ class DataQualityEvaluationRunAdditionalRunOptionsDict(TypedDict, total=False):
     custom_log_group_prefix: str | None
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    evaluation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    evaluation run logs are written to `<CustomLogGroupPrefix>/error` and
+    `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
@@ -2036,7 +2006,6 @@ class DataQualityGlueTable(_SerdeShape):
 
     - `pushDownPredicate`: to filter on partitions without having to list
       and read all the files in your dataset.
-
     - `catalogPartitionPredicate`: to use server-side partition pruning
       using partition indexes in the Glue Data Catalog.
     """
@@ -2065,7 +2034,6 @@ class DataQualityGlueTableDict(TypedDict, total=False):
 
     - `pushDownPredicate`: to filter on partitions without having to list
       and read all the files in your dataset.
-
     - `catalogPartitionPredicate`: to use server-side partition pruning
       using partition indexes in the Glue Data Catalog.
     """
@@ -2516,22 +2484,23 @@ class DataQualityRuleRecommendationRunAdditionalRunOptions(_SerdeShape):
     custom_log_group_prefix: str | None = ...
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    recommendation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    recommendation run logs are written to `<CustomLogGroupPrefix>/error`
+    and `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
 
 class DataQualityRuleRecommendationRunAdditionalRunOptionsDict(TypedDict, total=False):
-    """Dictionary form of `DataQualityRuleRecommendationRunAdditionalRunOptions`."""
+    """
+    Dictionary form of
+    `DataQualityRuleRecommendationRunAdditionalRunOptions`.
+    """
 
     custom_log_group_prefix: str | None
     """
     A custom prefix for the CloudWatch log group names. When specified,
-    recommendation run logs are written to
-    `<customloggroupprefix>`{=html}`/error` and
-    `<customloggroupprefix>`{=html}`/output` instead of the default
+    recommendation run logs are written to `<CustomLogGroupPrefix>/error`
+    and `<CustomLogGroupPrefix>/output` instead of the default
     `/aws-glue/data-quality/error` and `/aws-glue/data-quality/output` log
     groups.
     """
@@ -2811,36 +2780,24 @@ class DataQualityTargetTableDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DataQualityTelemetry(_SerdeShape):
-    """"""
+    """Dataclass for DataQualityTelemetry structure."""
 
     vcpu_hours: float | None = ...
-    """"""
     flags_enabled: dict[str, str] | None = ...
-    """"""
     library_version: str | None = ...
-    """"""
     spark_version: str | None = ...
-    """"""
     host_runtime_version: str | None = ...
-    """"""
     engine: str | None = ...
-    """"""
 
 class DataQualityTelemetryDict(TypedDict, total=False):
     """Dictionary form of `DataQualityTelemetry`."""
 
     vcpu_hours: float | None
-    """"""
     flags_enabled: Mapping[str, str] | None
-    """"""
     library_version: str | None
-    """"""
     spark_version: str | None
-    """"""
     host_runtime_version: str | None
-    """"""
     engine: str | None
-    """"""
 
 @dataclass(kw_only=True)
 class DataSource(_SerdeShape):
@@ -3734,7 +3691,7 @@ class DeleteIntegrationOutput(_SerdeShape):
     """The ARN of a KMS key used for encrypting the channel."""
     additional_encryption_context: dict[str, str] | None = ...
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information for encryption.
     """
     tags: list[Tag] | None = ...
@@ -3749,17 +3706,11 @@ class DeleteIntegrationOutput(_SerdeShape):
     The possible statuses are:
 
     - CREATING: The integration is being created.
-
     - ACTIVE: The integration creation succeeds.
-
     - MODIFYING: The integration is being modified.
-
     - FAILED: The integration creation fails.
-
     - DELETING: The integration is deleted.
-
     - SYNCING: The integration is synchronizing.
-
     - NEEDS_ATTENTION: The integration needs attention, such as
       synchronization.
     """
@@ -4097,7 +4048,6 @@ class DeleteSchemaVersionsInput(_SerdeShape):
     A version range may be supplied which may be of the format:
 
     - a single version number, 5
-
     - a range, 5-8 : deletes versions 5, 6, 7, 8
     """
 
@@ -4114,7 +4064,6 @@ class DeleteSchemaVersionsInputDict(TypedDict, total=False):
     A version range may be supplied which may be of the format:
 
     - a single version number, 5
-
     - a range, 5-8 : deletes versions 5, 6, 7, 8
     """
 
@@ -4706,8 +4655,8 @@ class DescribeIntegrationsInput(_SerdeShape):
     filters: list[IntegrationFilter] | None = ...
     """
     A list of key and values, to filter down the results. Supported keys are
-    \"Status\", \"IntegrationName\", and \"SourceArn\". IntegrationName is
-    limited to only one value.
+    "Status", "IntegrationName", and "SourceArn". IntegrationName is limited
+    to only one value.
     """
 
 class DescribeIntegrationsInputDict(TypedDict, total=False):
@@ -4725,8 +4674,8 @@ class DescribeIntegrationsInputDict(TypedDict, total=False):
     filters: Sequence[IntegrationFilter | IntegrationFilterDict] | None
     """
     A list of key and values, to filter down the results. Supported keys are
-    \"Status\", \"IntegrationName\", and \"SourceArn\". IntegrationName is
-    limited to only one value.
+    "Status", "IntegrationName", and "SourceArn". IntegrationName is limited
+    to only one value.
     """
 
 @dataclass(kw_only=True)
@@ -4791,11 +4740,9 @@ class DevEndpoint(_SerdeShape):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPU, 16 GB
       of memory, 64 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPU, 32 GB
       of memory, 128 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
@@ -4850,10 +4797,10 @@ class DevEndpoint(_SerdeShape):
     paths separated by a comma.
 
     Note:
-        You can only use pure Python libraries with a `DevEndpoint`. Libraries
-        that rely on C extensions, such as the
-        [pandas](http://pandas.pydata.org/) Python data analysis library, are
-        not currently supported.
+        You can only use pure Python libraries with a `DevEndpoint`.
+        Libraries that rely on C extensions, such as the
+        [pandas](http://pandas.pydata.org/) Python data analysis library,
+        are not currently supported.
     """
     extra_jars_s3_path: str | None = ...
     """
@@ -4885,8 +4832,8 @@ class DevEndpoint(_SerdeShape):
     per client.
 
     Note:
-        If you previously created an endpoint with a public key, you must remove
-        that key to be able to set a list of public keys. Call the
+        If you previously created an endpoint with a public key, you must
+        remove that key to be able to set a list of public keys. Call the
         `UpdateDevEndpoint` API operation with the public key content in the
         `deletePublicKeys` attribute, and the list of new keys in the
         `addPublicKeys` attribute.
@@ -4921,10 +4868,10 @@ class DevEndpointCustomLibraries(_SerdeShape):
     Multiple values must be complete paths separated by a comma.
 
     Note:
-        You can only use pure Python libraries with a `DevEndpoint`. Libraries
-        that rely on C extensions, such as the
-        [pandas](http://pandas.pydata.org/) Python data analysis library, are
-        not currently supported.
+        You can only use pure Python libraries with a `DevEndpoint`.
+        Libraries that rely on C extensions, such as the
+        [pandas](http://pandas.pydata.org/) Python data analysis library,
+        are not currently supported.
     """
     extra_jars_s3_path: str | None = ...
     """
@@ -4945,10 +4892,10 @@ class DevEndpointCustomLibrariesDict(TypedDict, total=False):
     Multiple values must be complete paths separated by a comma.
 
     Note:
-        You can only use pure Python libraries with a `DevEndpoint`. Libraries
-        that rely on C extensions, such as the
-        [pandas](http://pandas.pydata.org/) Python data analysis library, are
-        not currently supported.
+        You can only use pure Python libraries with a `DevEndpoint`.
+        Libraries that rely on C extensions, such as the
+        [pandas](http://pandas.pydata.org/) Python data analysis library,
+        are not currently supported.
     """
     extra_jars_s3_path: str | None
     """
@@ -5388,10 +5335,10 @@ class DropFieldsDict(TypedDict, total=False):
 class DropNullFields(_SerdeShape):
     """
     Specifies a transform that removes columns from the dataset if all
-    values in the column are 'null'. By default, Glue Studio will
-    recognize null objects, but some values such as empty strings, strings
-    that are \"null\", -1 integers or other placeholders such as zeros, are
-    not automatically recognized as nulls.
+    values in the column are 'null'. By default, Glue Studio will recognize
+    null objects, but some values such as empty strings, strings that are
+    "null", -1 integers or other placeholders such as zeros, are not
+    automatically recognized as nulls.
     """
 
     name: str
@@ -6276,7 +6223,7 @@ class Field(_SerdeShape):
     """A parent field name for a nested field."""
     native_data_type: str | None = ...
     """
-    The data type returned by the SaaS API, such as "picklist" or "textarea"
+    The data type returned by the SaaS API, such as “picklist” or “textarea”
     from Salesforce.
     """
     custom_properties: dict[str, str] | None = ...

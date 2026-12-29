@@ -8,7 +8,6 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 n0 = "com.amazonaws.sso"
 _AKT = "AccessKeyType"
 _ATT = "AccessTokenType"
-_s = "smithy.api#sensitive"
 _AIT = "AccountIdType"
 _ANT = "AccountNameType"
 _EAT = "EmailAddressType"
@@ -27,9 +26,9 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cGRCR = "com.amazonaws.sso#GetRoleCredentialsRequest"
 _smi = "smithy.api#input"
 _rN = "roleName"
-_smit = "smithy.api#required"
 _sQ = "smithy.api#httpQuery"
 _rn = "role_name"
+_smit = "smithy.api#required"
 _ai = "account_id"
 _aT = "accessToken"
 _sH = "smithy.api#httpHeader"
@@ -81,8 +80,7 @@ _LO = "LogoutOutput"
 _sU = "smithy.api#Unit"
 _L = "Logout"
 _SWBPS = "SWBPortalService"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 ACCESS_KEY_TYPE: StaticSchema = (3, n0, _AKT, 0)
@@ -331,8 +329,7 @@ SWB_PORTAL_SERVICE: StaticSchema = (
     n0,
     _SWBPS,
     {
-        _a: MappingProxyType({"name": "awsssoportal"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "SSO",
                 "arnNamespace": "awsssoportal",

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "e1d95a17e41c985216e195c28858cffa9ac088c209a777e33b38655699b73fda",
+    "pyproject.toml": "0ce5d281baf831748e907176a5015e7f2c20a2069f999b8d5072dd812c1f0cd8",
+    "src/aws_sdk_amplifybackend/__init__.py": "25347cae52c9db4cf2243726075d664d378e466f93c6dc536baf180f4c9191e6",
+    "src/aws_sdk_amplifybackend/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_amplifybackend/_private/endpoints.py": "5c8d64b0e9169296a8c58b544508fa8372b8d13d9d5f06c3eb6ea678d83d315c",
+    "src/aws_sdk_amplifybackend/_private/schemas.py": "9454d328baa3e8a9982714b96b2b7928f4f86ee278f19ab21fd048f73991eecb",
+    "src/aws_sdk_amplifybackend/_private/schemas_0.py": "7fdc53b66aa01cca3f1e12db97d06ea4fef114dc502ca03e7ea5b1ba8669f1fe",
+    "src/aws_sdk_amplifybackend/_private/schemas_1.py": "f30b02e596772a279aa7aeb1783da376baf34d79df26bcb61b247b1e9c6f7fc0",
+    "src/aws_sdk_amplifybackend/aio/__init__.py": "5ac759735168ba350523b7659db5ac41d91c3ca050a956cdaab5d69d9aa07a7d",
+    "src/aws_sdk_amplifybackend/aio/client.py": "0610beef341788d26b8c95924b14b416d7f5b887cad4945ae3ef22ed98ab6781",
+    "src/aws_sdk_amplifybackend/aio/config.py": "06997bde22378713913c476724c60c1fe2bfef089b043b0aaef40d023ee5c001",
+    "src/aws_sdk_amplifybackend/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_amplifybackend/client.py": "0ff51d8c3929b1bf1bf2730e279c5a4309fe97ff92cae3a187e3c42bdbbf5fe1",
+    "src/aws_sdk_amplifybackend/config.py": "9bfe0c7d935e04ccecaab7003e243343d996f6b815b36ccf4fac1ce25d1b8ae5",
+    "src/aws_sdk_amplifybackend/models.py": "f81d8fb50ae79eb28e91f48712151cecabb828bc39ff78bd4d231a8962d68109",
+    "src/aws_sdk_amplifybackend/models.pyi": "15b7274a0330ec2af4b309d34eb449f9108ab770dd191ad8b074a7a51640c7c5",
+    "src/aws_sdk_amplifybackend/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "0f0aca347a8c04097c7c4bf32e9d11b66b639e1c77cec6b9b4b10d62f45350d4",
+    "tests/test_endpoints.py": "5d0d4277744856087cfd20f53bdcb61055c55e7fae64fd002b990285a6a6c6ba",
+    "tests/test_model_conformance.py": "f49ee6fb9a3413acce11974503b43ff086763828886bb67bebc9d9c164822427",
+    "tests/test_restjson_protocol.py": "89353c1a5226fc800923b1fd68eefc038dcd38773fa3c6888a39306abba05b20"
+  },
+  "version": 1
+}

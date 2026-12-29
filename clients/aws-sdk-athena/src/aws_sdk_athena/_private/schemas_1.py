@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.athena"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _NQI = "NamedQueryId"
 _m = "member"
 _sm = "smithy.api#input"
@@ -26,7 +25,6 @@ _M = "Message"
 _c = "client"
 _smith = "smithy.api#http"
 _SN = "StatementName"
-_sL = "smithy.api#httpLabel"
 _QSu = "QueryStatement"
 _LMT = "LastModifiedTime"
 _k = "key"
@@ -85,7 +83,6 @@ _Er = "Error"
 _IT = "IdempotencyToken"
 _CNQI = "CreateNamedQueryInput"
 _CRT = "ClientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _CNQO = "CreateNamedQueryOutput"
 _CNQ = "CreateNamedQuery"
 _NN = "NotebookName"
@@ -105,7 +102,6 @@ _CPNUI = "CreatePresignedNotebookUrlInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cCPNUR = "com.amazonaws.athena#CreatePresignedNotebookUrlRequest"
 _ATu = "AuthToken"
-_smithya = "smithy.api#sensitive"
 _CPNUO = "CreatePresignedNotebookUrlOutput"
 _cCPNURo = "com.amazonaws.athena#CreatePresignedNotebookUrlResponse"
 _NU = "NotebookUrl"
@@ -218,13 +214,17 @@ _WD = "WorkingDirectory"
 _Res = "Result"
 _GCE = "GetCalculationExecution"
 _CB = "CodeBlock"
-_SITIM = "SessionIdleTimeoutInMinutes"
 _SSes = "SessionState"
 _IDLE = "IDLE"
 _BUSY = "BUSY"
 _TERMINATING = "TERMINATING"
 _TERMINATED = "TERMINATED"
 _DEGRADED = "DEGRADED"
+_SSess = "SessionStatus"
+_SDTt = "StartDateTime"
+_LMDT = "LastModifiedDateTime"
+_EDT = "EndDateTime"
+_ISDT = "IdleSinceDateTime"
 
 CONNECTION_TYPE: StaticSchema = (
     14,
@@ -1133,8 +1133,6 @@ CALCULATION_STATUS: StaticSchema = (
 
 CODE_BLOCK: StaticSchema = (3, n0, _CB, 0)
 
-SESSION_IDLE_TIMEOUT_IN_MINUTES: StaticSchema = (7, n0, _SITIM, 0)
-
 SESSION_STATE: StaticSchema = (
     14,
     n0,
@@ -1150,5 +1148,21 @@ SESSION_STATE: StaticSchema = (
         (-1, {_sV: _TERMINATED}),
         (-1, {_sV: _DEGRADED}),
         (-1, {_sV: _FAILED}),
+    ),
+)
+
+SESSION_STATUS: StaticSchema = (
+    18,
+    n0,
+    _SSess,
+    0,
+    (_SDTt, _LMDT, _EDT, _ISDT, _Sta, _SCR),
+    (
+        (lambda: schemas.DATE, 0),
+        (lambda: schemas.DATE, 0),
+        (lambda: schemas.DATE, 0),
+        (lambda: schemas.DATE, 0),
+        (SESSION_STATE, 0),
+        (lambda: schemas.DESCRIPTION_STRING, 0),
     ),
 )

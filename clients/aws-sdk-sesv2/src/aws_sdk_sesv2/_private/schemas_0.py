@@ -7,7 +7,6 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
 n0 = "com.amazonaws.sesv2"
 _ACEA = "AdditionalContactEmailAddress"
-_s = "smithy.api#sensitive"
 _ACEAd = "AdditionalContactEmailAddresses"
 _m = "member"
 _CL = "ContactLanguage"
@@ -50,7 +49,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cAEICR = "com.amazonaws.sesv2#AssociateEmailIdentityCertificateRequest"
 _smi = "smithy.api#input"
 _EI = "EmailIdentity"
-_smit = "smithy.api#required"
 _FA = "FromAddress"
 _AEICO = "AssociateEmailIdentityCertificateOutput"
 _cAEICRo = "com.amazonaws.sesv2#AssociateEmailIdentityCertificateResponse"
@@ -224,7 +222,6 @@ _CIa = "CampaignId"
 _JI = "JobId"
 _CEJI = "CancelExportJobInput"
 _cCEJR = "com.amazonaws.sesv2#CancelExportJobRequest"
-_sL = "smithy.api#httpLabel"
 _CEJO = "CancelExportJobOutput"
 _cCEJRo = "com.amazonaws.sesv2#CancelExportJobResponse"
 _CEJ = "CancelExportJob"
@@ -254,8 +251,8 @@ _CSFK = "ConfigurationSetFilterKey"
 _CSNC = "CONFIGURATION_SET_NAME_CONTAINS"
 _CSFV = "ConfigurationSetFilterValue"
 _CSF = "ConfigurationSetFilter"
-_CSN = "ConfigurationSetName"
-_CSNL = "ConfigurationSetNameList"
+_CLN = "ContactListName"
+_TNo = "TopicName"
 _CE = "ConflictException"
 
 ADDITIONAL_CONTACT_EMAIL_ADDRESS: StaticSchema = (3, n0, _ACEA, 4)
@@ -484,7 +481,7 @@ ATTACHMENT: StaticSchema = (
 
 ATTACHMENT_LIST: StaticSchema = (16, n0, _AL, 0, (_m,), ((ATTACHMENT, 0),))
 
-ATTRIBUTES_DATA: StaticSchema = (3, n0, _ADt, 0)
+ATTRIBUTES_DATA: StaticSchema = (3, n0, _ADt, 4)
 
 METRIC_DIMENSION_NAME: StaticSchema = (
     14,
@@ -1050,16 +1047,9 @@ CONFIGURATION_SET_FILTER: StaticSchema = (
     ((CONFIGURATION_SET_FILTER_KEY, 0), (CONFIGURATION_SET_FILTER_VALUE, 0)),
 )
 
-CONFIGURATION_SET_NAME: StaticSchema = (3, n0, _CSN, 0)
+CONTACT_LIST_NAME: StaticSchema = (3, n0, _CLN, 0)
 
-CONFIGURATION_SET_NAME_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSNL,
-    0,
-    (_m,),
-    ((CONFIGURATION_SET_NAME, 0),),
-)
+TOPIC_NAME: StaticSchema = (3, n0, _TNo, 0)
 
 CONFLICT_EXCEPTION: StaticSchema = (
     18,

@@ -13,6 +13,301 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ACKNOWLEDGE_DEAD_LETTER_QUEUE_RECORDS",
+    "ACKNOWLEDGE_QUEUE_RECORDS",
+    "ADD_TAGS_TO_STREAM",
+    "AccessDeniedException",
+    "AcknowledgeDeadLetterQueueRecordsErrorEntry",
+    "AcknowledgeDeadLetterQueueRecordsInput",
+    "AcknowledgeDeadLetterQueueRecordsOutput",
+    "AcknowledgeDeadLetterQueueRecordsRequestEntry",
+    "AcknowledgeDeadLetterQueueRecordsResultEntry",
+    "AcknowledgeQueueRecordsErrorEntry",
+    "AcknowledgeQueueRecordsInput",
+    "AcknowledgeQueueRecordsOutput",
+    "AcknowledgeQueueRecordsRequestEntry",
+    "AcknowledgeQueueRecordsResultEntry",
+    "AddTagsToStreamInput",
+    "AddTagsToStreamOutput",
+    "CREATE_CHANNEL",
+    "CREATE_QUEUE",
+    "CREATE_STREAM",
+    "ChannelDescription",
+    "ChannelDestinationType",
+    "ChannelEncryptionConfiguration",
+    "ChannelEncryptionType",
+    "ChannelLoggingConfiguration",
+    "ChannelLoggingUpdateInput",
+    "ChannelStatus",
+    "ChannelStreamConfiguration",
+    "ChannelStreamDescription",
+    "ChannelStreamIdentifier",
+    "ChannelSummary",
+    "ChildShard",
+    "CloudWatchLogs",
+    "CloudWatchLogsUpdateInput",
+    "Consumer",
+    "ConsumerDescription",
+    "ConsumerStatus",
+    "CreateChannelInput",
+    "CreateChannelOutput",
+    "CreateQueueInput",
+    "CreateQueueOutput",
+    "CreateStreamInput",
+    "CreateStreamOutput",
+    "DECREASE_STREAM_RETENTION_PERIOD",
+    "DELETE_CHANNEL",
+    "DELETE_QUEUE",
+    "DELETE_RESOURCE_POLICY",
+    "DELETE_STREAM",
+    "DEREGISTER_STREAM_CONSUMER",
+    "DESCRIBE_ACCOUNT_SETTINGS",
+    "DESCRIBE_CHANNEL",
+    "DESCRIBE_LIMITS",
+    "DESCRIBE_QUEUE",
+    "DESCRIBE_STREAM",
+    "DESCRIBE_STREAM_CONSUMER",
+    "DESCRIBE_STREAM_SUMMARY",
+    "DISABLE_ENHANCED_MONITORING",
+    "DeadLetterConfiguration",
+    "DeadLetterQueueS3Configuration",
+    "DecreaseStreamRetentionPeriodInput",
+    "DecreaseStreamRetentionPeriodOutput",
+    "DeleteChannelInput",
+    "DeleteChannelOutput",
+    "DeleteQueueInput",
+    "DeleteQueueOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeleteStreamInput",
+    "DeleteStreamOutput",
+    "DeregisterStreamConsumerInput",
+    "DeregisterStreamConsumerOutput",
+    "DescribeAccountSettingsInput",
+    "DescribeAccountSettingsOutput",
+    "DescribeChannelInput",
+    "DescribeChannelOutput",
+    "DescribeLimitsInput",
+    "DescribeLimitsOutput",
+    "DescribeQueueInput",
+    "DescribeQueueOutput",
+    "DescribeStreamConsumerInput",
+    "DescribeStreamConsumerOutput",
+    "DescribeStreamInput",
+    "DescribeStreamOutput",
+    "DescribeStreamSummaryInput",
+    "DescribeStreamSummaryOutput",
+    "DisableEnhancedMonitoringInput",
+    "DisableEnhancedMonitoringOutput",
+    "DryRunOperationException",
+    "ENABLE_ENHANCED_MONITORING",
+    "EnableEnhancedMonitoringInput",
+    "EnableEnhancedMonitoringOutput",
+    "EncryptionType",
+    "EnhancedMetrics",
+    "ExpiredIteratorException",
+    "ExpiredNextTokenException",
+    "GET_RECORDS",
+    "GET_RESOURCE_POLICY",
+    "GET_SHARD_ITERATOR",
+    "GetRecordsInput",
+    "GetRecordsOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetShardIteratorInput",
+    "GetShardIteratorOutput",
+    "HashKeyRange",
+    "INCREASE_STREAM_RETENTION_PERIOD",
+    "IncreaseStreamRetentionPeriodInput",
+    "IncreaseStreamRetentionPeriodOutput",
+    "InternalFailureException",
+    "InvalidArgumentException",
+    "KMSAccessDeniedException",
+    "KMSDisabledException",
+    "KMSInvalidStateException",
+    "KMSNotFoundException",
+    "KMSOptInRequired",
+    "KMSThrottlingException",
+    "LIST_CHANNELS",
+    "LIST_QUEUES",
+    "LIST_SHARDS",
+    "LIST_STREAMS",
+    "LIST_STREAM_CONSUMERS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_TAGS_FOR_STREAM",
+    "LimitExceededException",
+    "ListChannelsInput",
+    "ListChannelsOutput",
+    "ListQueuesInput",
+    "ListQueuesOutput",
+    "ListShardsInput",
+    "ListShardsOutput",
+    "ListStreamConsumersInput",
+    "ListStreamConsumersOutput",
+    "ListStreamsInput",
+    "ListStreamsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTagsForStreamInput",
+    "ListTagsForStreamOutput",
+    "MERGE_SHARDS",
+    "MergeShardsInput",
+    "MergeShardsOutput",
+    "MetricsName",
+    "MinimumThroughputBillingCommitmentInput",
+    "MinimumThroughputBillingCommitmentInputStatus",
+    "MinimumThroughputBillingCommitmentOutput",
+    "MinimumThroughputBillingCommitmentOutputStatus",
+    "PUT_RECORD",
+    "PUT_RECORDS",
+    "PUT_RESOURCE_POLICY",
+    "PartitionField",
+    "PartitionSpec",
+    "PartitionTransform",
+    "ProvisionedThroughputExceededException",
+    "PutRecordInput",
+    "PutRecordOutput",
+    "PutRecordsInput",
+    "PutRecordsOutput",
+    "PutRecordsRequestEntry",
+    "PutRecordsResultEntry",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "QueueAttributes",
+    "QueueDescription",
+    "QueueRecord",
+    "QueueStartingPosition",
+    "QueueStartingPositionType",
+    "QueueStatus",
+    "QueueStreamConfiguration",
+    "QueueStreamFilter",
+    "QueueStreamIdentifier",
+    "QueueSummary",
+    "RECEIVE_DEAD_LETTER_QUEUE_RECORDS",
+    "RECEIVE_QUEUE_RECORDS",
+    "REGISTER_STREAM_CONSUMER",
+    "REMOVE_TAGS_FROM_STREAM",
+    "RESTORE_DEAD_LETTER_QUEUE_RECORDS",
+    "ReceiveDeadLetterQueueRecordsInput",
+    "ReceiveDeadLetterQueueRecordsOutput",
+    "ReceiveQueueRecordsInput",
+    "ReceiveQueueRecordsOutput",
+    "Record",
+    "RecordConfiguration",
+    "RecordDistributionStrategy",
+    "RecordFormatType",
+    "RegisterStreamConsumerInput",
+    "RegisterStreamConsumerOutput",
+    "RemoveTagsFromStreamInput",
+    "RemoveTagsFromStreamOutput",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "RestoreDeadLetterQueueRecordsErrorEntry",
+    "RestoreDeadLetterQueueRecordsInput",
+    "RestoreDeadLetterQueueRecordsOutput",
+    "RestoreDeadLetterQueueRecordsRequestEntry",
+    "RestoreDeadLetterQueueRecordsResultEntry",
+    "S3CompressionType",
+    "S3DestinationConfiguration",
+    "S3DestinationDescription",
+    "S3DestinationUpdateInput",
+    "S3StorageClass",
+    "S3StorageConfiguration",
+    "S3TablesCompressionType",
+    "S3TablesConfiguration",
+    "S3TablesDestinationConfiguration",
+    "S3TablesDestinationDescription",
+    "S3TablesDestinationUpdateInput",
+    "SPLIT_SHARD",
+    "START_STREAM_ENCRYPTION",
+    "STOP_STREAM_ENCRYPTION",
+    "SUBSCRIBE_TO_SHARD",
+    "ScalingType",
+    "SequenceNumberRange",
+    "ServiceError",
+    "Shard",
+    "ShardFilter",
+    "ShardFilterType",
+    "ShardIteratorType",
+    "SplitShardInput",
+    "SplitShardOutput",
+    "StartStreamEncryptionInput",
+    "StartStreamEncryptionOutput",
+    "StartingPosition",
+    "StopStreamEncryptionInput",
+    "StopStreamEncryptionOutput",
+    "StreamDescription",
+    "StreamDescriptionSummary",
+    "StreamFilter",
+    "StreamMode",
+    "StreamModeDetails",
+    "StreamStatus",
+    "StreamSummary",
+    "SubscribeToShardEvent",
+    "SubscribeToShardEventStream",
+    "SubscribeToShardEventStreamInternalFailureException",
+    "SubscribeToShardEventStreamKMSAccessDeniedException",
+    "SubscribeToShardEventStreamKMSDisabledException",
+    "SubscribeToShardEventStreamKMSInvalidStateException",
+    "SubscribeToShardEventStreamKMSNotFoundException",
+    "SubscribeToShardEventStreamKMSOptInRequired",
+    "SubscribeToShardEventStreamKMSThrottlingException",
+    "SubscribeToShardEventStreamResourceInUseException",
+    "SubscribeToShardEventStreamResourceNotFoundException",
+    "SubscribeToShardEventStreamSubscribeToShardEvent",
+    "SubscribeToShardEventStreamUnknown",
+    "SubscribeToShardInput",
+    "SubscribeToShardOutput",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetType",
+    "ThrottlingException",
+    "UNTAG_RESOURCE",
+    "UPDATE_ACCOUNT_SETTINGS",
+    "UPDATE_CHANNEL",
+    "UPDATE_DEAD_LETTER_QUEUE_RECORDS_VISIBILITY",
+    "UPDATE_MAX_RECORD_SIZE",
+    "UPDATE_QUEUE",
+    "UPDATE_QUEUE_RECORDS_VISIBILITY",
+    "UPDATE_SHARD_COUNT",
+    "UPDATE_STREAM_MODE",
+    "UPDATE_STREAM_RECORD_DISTRIBUTION_STRATEGY",
+    "UPDATE_STREAM_WARM_THROUGHPUT",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAccountSettingsInput",
+    "UpdateAccountSettingsOutput",
+    "UpdateChannelInput",
+    "UpdateChannelOutput",
+    "UpdateDeadLetterQueueRecordsVisibilityErrorEntry",
+    "UpdateDeadLetterQueueRecordsVisibilityInput",
+    "UpdateDeadLetterQueueRecordsVisibilityOutput",
+    "UpdateDeadLetterQueueRecordsVisibilityRequestEntry",
+    "UpdateDeadLetterQueueRecordsVisibilityResultEntry",
+    "UpdateMaxRecordSizeInput",
+    "UpdateMaxRecordSizeOutput",
+    "UpdateQueueInput",
+    "UpdateQueueOutput",
+    "UpdateQueueRecordsVisibilityErrorEntry",
+    "UpdateQueueRecordsVisibilityInput",
+    "UpdateQueueRecordsVisibilityOutput",
+    "UpdateQueueRecordsVisibilityRequestEntry",
+    "UpdateQueueRecordsVisibilityResultEntry",
+    "UpdateShardCountInput",
+    "UpdateShardCountOutput",
+    "UpdateStreamModeInput",
+    "UpdateStreamModeOutput",
+    "UpdateStreamRecordDistributionStrategyInput",
+    "UpdateStreamRecordDistributionStrategyOutput",
+    "UpdateStreamWarmThroughputInput",
+    "UpdateStreamWarmThroughputOutput",
+    "ValidationException",
+    "WarmThroughputObject",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -272,13 +567,9 @@ class ChannelDescription(_SerdeShape):
     The current status of the channel. Valid values:
 
     - `CREATING` - The channel is being created.
-
     - `ACTIVE` - The channel is ready to deliver records.
-
     - `UPDATING` - The channel configuration is being updated.
-
     - `DELETING` - The channel is being deleted.
-
     - `FAILED` - See `ChannelStatusReason` for the failure cause.
     """
     channel_status_reason: str | None = ...
@@ -444,13 +735,9 @@ class ChannelSummary(_SerdeShape):
     The current status of the channel. Valid values:
 
     - `CREATING` - The channel is being created.
-
     - `ACTIVE` - The channel is ready to deliver records.
-
     - `UPDATING` - The channel configuration is being updated.
-
     - `DELETING` - The channel is being deleted.
-
     - `FAILED` - See `ChannelStatusReason` for the failure cause.
     """
     channel_status_reason: str | None = ...
@@ -462,7 +749,6 @@ class ChannelSummary(_SerdeShape):
     The destination type of the channel. Valid values:
 
     - `S3` - Delivery to a general purpose Amazon S3 bucket.
-
     - `S3_TABLES` - Delivery to streaming tables on Apache Iceberg.
     """
     streams: list[ChannelStreamIdentifier]
@@ -562,12 +848,8 @@ class Consumer(_SerdeShape):
     policies that reference consumer ARNs.
     """
     consumer_status: str
-    """
-    A consumer can't read data while in the `CREATING` or `DELETING`
-    states.
-    """
+    """A consumer can't read data while in the `CREATING` or `DELETING` states."""
     consumer_creation_timestamp: datetime
-    """"""
 
 @dataclass(kw_only=True)
 class ConsumerDescription(_SerdeShape):
@@ -592,12 +874,8 @@ class ConsumerDescription(_SerdeShape):
     policies that reference consumer ARNs.
     """
     consumer_status: str
-    """
-    A consumer can't read data while in the `CREATING` or `DELETING`
-    states.
-    """
+    """A consumer can't read data while in the `CREATING` or `DELETING` states."""
     consumer_creation_timestamp: datetime
-    """"""
     stream_arn: str
     """The ARN of the stream with which you registered the consumer."""
 
@@ -841,12 +1119,11 @@ class CreateStreamInput(_SerdeShape):
     Amazon Kinesis Data Streams distributes records across shards. Specify
     one of the following values:
 
-    - `AUTO` -- Amazon Kinesis Data Streams distributes records evenly
-      across shards and ignores any partition key and `ExplicitHashKey` that
+    - `AUTO` – Amazon Kinesis Data Streams distributes records evenly across
+      shards and ignores any partition key and `ExplicitHashKey` that
       producers supply. Use this value for stateless workloads that do not
       require partition-key ordering.
-
-    - `USER_PARTITION_KEY` -- Producers must supply a partition key, which
+    - `USER_PARTITION_KEY` – Producers must supply a partition key, which
       Amazon Kinesis Data Streams uses to determine shard placement. This is
       the default.
 
@@ -901,12 +1178,11 @@ class CreateStreamInputDict(TypedDict, total=False):
     Amazon Kinesis Data Streams distributes records across shards. Specify
     one of the following values:
 
-    - `AUTO` -- Amazon Kinesis Data Streams distributes records evenly
-      across shards and ignores any partition key and `ExplicitHashKey` that
+    - `AUTO` – Amazon Kinesis Data Streams distributes records evenly across
+      shards and ignores any partition key and `ExplicitHashKey` that
       producers supply. Use this value for stateless workloads that do not
       require partition-key ordering.
-
-    - `USER_PARTITION_KEY` -- Producers must supply a partition key, which
+    - `USER_PARTITION_KEY` – Producers must supply a partition key, which
       Amazon Kinesis Data Streams uses to determine shard placement. This is
       the default.
 
@@ -1557,23 +1833,16 @@ class DisableEnhancedMonitoringInput(_SerdeShape):
     """
     List of shard-level metrics to disable.
 
-    The following are the valid shard-level metrics. The value \"`ALL`\"
+    The following are the valid shard-level metrics. The value "`ALL`"
     disables every metric.
 
     - `IncomingBytes`
-
     - `IncomingRecords`
-
     - `OutgoingBytes`
-
     - `OutgoingRecords`
-
     - `WriteProvisionedThroughputExceeded`
-
     - `ReadProvisionedThroughputExceeded`
-
     - `IteratorAgeMilliseconds`
-
     - `ALL`
 
     For more information, see [Monitoring the Amazon Kinesis Data Streams
@@ -1598,23 +1867,16 @@ class DisableEnhancedMonitoringInputDict(TypedDict, total=False):
     """
     List of shard-level metrics to disable.
 
-    The following are the valid shard-level metrics. The value \"`ALL`\"
+    The following are the valid shard-level metrics. The value "`ALL`"
     disables every metric.
 
     - `IncomingBytes`
-
     - `IncomingRecords`
-
     - `OutgoingBytes`
-
     - `OutgoingRecords`
-
     - `WriteProvisionedThroughputExceeded`
-
     - `ReadProvisionedThroughputExceeded`
-
     - `IteratorAgeMilliseconds`
-
     - `ALL`
 
     For more information, see [Monitoring the Amazon Kinesis Data Streams
@@ -1678,23 +1940,16 @@ class EnableEnhancedMonitoringInput(_SerdeShape):
     """
     List of shard-level metrics to enable.
 
-    The following are the valid shard-level metrics. The value \"`ALL`\"
+    The following are the valid shard-level metrics. The value "`ALL`"
     enables every metric.
 
     - `IncomingBytes`
-
     - `IncomingRecords`
-
     - `OutgoingBytes`
-
     - `OutgoingRecords`
-
     - `WriteProvisionedThroughputExceeded`
-
     - `ReadProvisionedThroughputExceeded`
-
     - `IteratorAgeMilliseconds`
-
     - `ALL`
 
     For more information, see [Monitoring the Amazon Kinesis Data Streams
@@ -1716,23 +1971,16 @@ class EnableEnhancedMonitoringInputDict(TypedDict, total=False):
     """
     List of shard-level metrics to enable.
 
-    The following are the valid shard-level metrics. The value \"`ALL`\"
+    The following are the valid shard-level metrics. The value "`ALL`"
     enables every metric.
 
     - `IncomingBytes`
-
     - `IncomingRecords`
-
     - `OutgoingBytes`
-
     - `OutgoingRecords`
-
     - `WriteProvisionedThroughputExceeded`
-
     - `ReadProvisionedThroughputExceeded`
-
     - `IteratorAgeMilliseconds`
-
     - `ALL`
 
     For more information, see [Monitoring the Amazon Kinesis Data Streams
@@ -1786,23 +2034,16 @@ class EnhancedMetrics(_SerdeShape):
     """
     List of shard-level metrics.
 
-    The following are the valid shard-level metrics. The value \"`ALL`\"
+    The following are the valid shard-level metrics. The value "`ALL`"
     enhances every metric.
 
     - `IncomingBytes`
-
     - `IncomingRecords`
-
     - `OutgoingBytes`
-
     - `OutgoingRecords`
-
     - `WriteProvisionedThroughputExceeded`
-
     - `ReadProvisionedThroughputExceeded`
-
     - `IteratorAgeMilliseconds`
-
     - `ALL`
 
     For more information, see [Monitoring the Amazon Kinesis Data Streams
@@ -1968,17 +2209,13 @@ class GetShardIteratorInput(_SerdeShape):
     - AT_SEQUENCE_NUMBER - Start reading from the position denoted by a
       specific sequence number, provided in the value
       `StartingSequenceNumber`.
-
     - AFTER_SEQUENCE_NUMBER - Start reading right after the position denoted
       by a specific sequence number, provided in the value
       `StartingSequenceNumber`.
-
     - AT_TIMESTAMP - Start reading from the position denoted by a specific
       time stamp, provided in the value `Timestamp`.
-
     - TRIM_HORIZON - Start reading at the last untrimmed record in the shard
       in the system, which is the oldest data record in the shard.
-
     - LATEST - Start reading just after the most recent record in the shard,
       so that you always read the most recent data in the shard.
     """
@@ -2023,17 +2260,13 @@ class GetShardIteratorInputDict(TypedDict, total=False):
     - AT_SEQUENCE_NUMBER - Start reading from the position denoted by a
       specific sequence number, provided in the value
       `StartingSequenceNumber`.
-
     - AFTER_SEQUENCE_NUMBER - Start reading right after the position denoted
       by a specific sequence number, provided in the value
       `StartingSequenceNumber`.
-
     - AT_TIMESTAMP - Start reading from the position denoted by a specific
       time stamp, provided in the value `Timestamp`.
-
     - TRIM_HORIZON - Start reading at the last untrimmed record in the shard
       in the system, which is the oldest data record in the shard.
-
     - LATEST - Start reading just after the most recent record in the shard,
       so that you always read the most recent data in the shard.
     """
@@ -2412,10 +2645,10 @@ class ListShardsInput(_SerdeShape):
     `ListShards` operation.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListShards`, you have 300 seconds to use
-        that value. If you specify an expired token in a call to `ListShards`,
-        you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListShards`, you have 300
+        seconds to use that value. If you specify an expired token in a call
+        to `ListShards`, you get `ExpiredNextTokenException`.
     """
     exclusive_start_shard_id: str | None = ...
     """
@@ -2511,10 +2744,10 @@ class ListShardsInputDict(TypedDict, total=False):
     `ListShards` operation.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListShards`, you have 300 seconds to use
-        that value. If you specify an expired token in a call to `ListShards`,
-        you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListShards`, you have 300
+        seconds to use that value. If you specify an expired token in a call
+        to `ListShards`, you get `ExpiredNextTokenException`.
     """
     exclusive_start_shard_id: str | None
     """
@@ -2587,10 +2820,9 @@ class ListShardsOutput(_SerdeShape):
     shards: list[Shard] | None = ...
     """
     An array of JSON objects. Each object represents one shard and specifies
-    the IDs of the shard, the shard's parent, and the shard that's
-    adjacent to the shard's parent. Each object also contains the starting
-    and ending hash keys and the starting and ending sequence numbers for
-    the shard.
+    the IDs of the shard, the shard's parent, and the shard that's adjacent
+    to the shard's parent. Each object also contains the starting and ending
+    hash keys and the starting and ending sequence numbers for the shard.
     """
     next_token: str | None = ...
     """
@@ -2604,10 +2836,10 @@ class ListShardsOutput(_SerdeShape):
     operation, see ListShardsInput$NextToken.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListShards`, you have 300 seconds to use
-        that value. If you specify an expired token in a call to `ListShards`,
-        you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListShards`, you have 300
+        seconds to use that value. If you specify an expired token in a call
+        to `ListShards`, you get `ExpiredNextTokenException`.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2649,10 +2881,11 @@ class ListStreamConsumersInput(_SerdeShape):
     `ListStreamConsumers` operation to list the next set of consumers.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListStreamConsumers`, you have 300 seconds
-        to use that value. If you specify an expired token in a call to
-        `ListStreamConsumers`, you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListStreamConsumers`, you
+        have 300 seconds to use that value. If you specify an expired token
+        in a call to `ListStreamConsumers`, you get
+        `ExpiredNextTokenException`.
     """
     max_results: int | None = ...
     """
@@ -2668,8 +2901,7 @@ class ListStreamConsumersInput(_SerdeShape):
     this input parameter to specify which of the two streams you want to
     list the consumers for.
 
-    You can't specify this parameter if you specify the NextToken
-    parameter.
+    You can't specify this parameter if you specify the NextToken parameter.
     """
     stream_id: str | None = ...
     """Not Implemented. Reserved for future use."""
@@ -2705,10 +2937,11 @@ class ListStreamConsumersInputDict(TypedDict, total=False):
     `ListStreamConsumers` operation to list the next set of consumers.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListStreamConsumers`, you have 300 seconds
-        to use that value. If you specify an expired token in a call to
-        `ListStreamConsumers`, you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListStreamConsumers`, you
+        have 300 seconds to use that value. If you specify an expired token
+        in a call to `ListStreamConsumers`, you get
+        `ExpiredNextTokenException`.
     """
     max_results: int | None
     """
@@ -2724,8 +2957,7 @@ class ListStreamConsumersInputDict(TypedDict, total=False):
     this input parameter to specify which of the two streams you want to
     list the consumers for.
 
-    You can't specify this parameter if you specify the NextToken
-    parameter.
+    You can't specify this parameter if you specify the NextToken parameter.
     """
     stream_id: str | None
     """Not Implemented. Reserved for future use."""
@@ -2752,10 +2984,11 @@ class ListStreamConsumersOutput(_SerdeShape):
     ListStreamConsumersInput$NextToken.
 
     Warning:
-        Tokens expire after 300 seconds. When you obtain a value for `NextToken`
-        in the response to a call to `ListStreamConsumers`, you have 300 seconds
-        to use that value. If you specify an expired token in a call to
-        `ListStreamConsumers`, you get `ExpiredNextTokenException`.
+        Tokens expire after 300 seconds. When you obtain a value for
+        `NextToken` in the response to a call to `ListStreamConsumers`, you
+        have 300 seconds to use that value. If you specify an expired token
+        in a call to `ListStreamConsumers`, you get
+        `ExpiredNextTokenException`.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2777,7 +3010,6 @@ class ListStreamsInput(_SerdeShape):
     exclusive_start_stream_name: str | None = ...
     """The name of the stream to start the list with."""
     next_token: str | None = ...
-    """"""
 
 class ListStreamsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStreamsInput`."""
@@ -2790,7 +3022,6 @@ class ListStreamsInputDict(TypedDict, total=False):
     exclusive_start_stream_name: str | None
     """The name of the stream to start the list with."""
     next_token: str | None
-    """"""
 
 @dataclass(kw_only=True)
 class ListStreamsOutput(_SerdeShape):
@@ -2804,9 +3035,7 @@ class ListStreamsOutput(_SerdeShape):
     has_more_streams: bool
     """If set to `true`, there are more streams available to list."""
     next_token: str | None = ...
-    """"""
     stream_summaries: list[StreamSummary] | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2986,18 +3215,15 @@ class MinimumThroughputBillingCommitmentInput(_SerdeShape):
 
     Note:
         - Minimum throughput billing commitments provide cost savings on
-        on-demand data streams in exchange for committing to a minimum level
-        of throughput usage.
-
-        - Commitments have a minimum duration of 24 hours that must be honored
-        before they can be disabled.
-
-        - If you attempt to disable a commitment before the minimum commitment
-        period ends, the commitment will be scheduled for automatic disable at
-        the earliest allowed end time.
-
+          on-demand data streams in exchange for committing to a minimum
+          level of throughput usage.
+        - Commitments have a minimum duration of 24 hours that must be
+          honored before they can be disabled.
+        - If you attempt to disable a commitment before the minimum
+          commitment period ends, the commitment will be scheduled for
+          automatic disable at the earliest allowed end time.
         - You can cancel a pending disable by enabling the commitment again
-        before the earliest allowed end time.
+          before the earliest allowed end time.
     """
 
     status: str
@@ -3220,7 +3446,6 @@ class PutRecordOutput(_SerdeShape):
     the following values:
 
     - `NONE`: Do not encrypt the records in the stream.
-
     - `KMS`: Use server-side encryption on the records in the stream using a
       customer-managed Amazon Web Services KMS key.
     """
@@ -3283,7 +3508,6 @@ class PutRecordsOutput(_SerdeShape):
     the following values:
 
     - `NONE`: Do not encrypt the records.
-
     - `KMS`: Use server-side encryption on the records using a
       customer-managed Amazon Web Services KMS key.
     """
@@ -3876,7 +4100,6 @@ class Record(_SerdeShape):
     following values:
 
     - `NONE`: Do not encrypt the records in the stream.
-
     - `KMS`: Use server-side encryption on the records in the stream using a
       customer-managed Amazon Web Services KMS key.
     """
@@ -3891,12 +4114,9 @@ class RecordConfiguration(_SerdeShape):
 
     - `GSR_JSON` - Supported only for streaming table (Amazon S3 Tables)
       destinations.
-
     - `JSON` - Supported for both general purpose Amazon S3 and streaming
       table destinations.
-
     - `STRING` - Supported only for general purpose Amazon S3 destinations.
-
     - `BYTE_ARRAY` - Supported only for general purpose Amazon S3
       destinations.
     """
@@ -3916,12 +4136,9 @@ class RecordConfigurationDict(TypedDict, total=False):
 
     - `GSR_JSON` - Supported only for streaming table (Amazon S3 Tables)
       destinations.
-
     - `JSON` - Supported for both general purpose Amazon S3 and streaming
       table destinations.
-
     - `STRING` - Supported only for general purpose Amazon S3 destinations.
-
     - `BYTE_ARRAY` - Supported only for general purpose Amazon S3
       destinations.
     """
@@ -4270,10 +4487,8 @@ class S3StorageConfiguration(_SerdeShape):
     The Amazon S3 storage class for delivered objects. Valid values:
 
     - `STANDARD` - The default storage class, for frequently accessed data.
-
     - `INTELLIGENT_TIERING` - Automatically moves objects to the most
       cost-effective access tier based on usage patterns.
-
     - `GLACIER_IR` - Low-cost storage for rarely accessed data that requires
       millisecond retrieval.
     """
@@ -4282,9 +4497,7 @@ class S3StorageConfiguration(_SerdeShape):
     The compression applied to delivered objects. Valid values:
 
     - `NONE` - No compression.
-
     - `GZIP` - gzip compression.
-
     - `ZSTD` - Zstandard compression.
     """
 
@@ -4309,10 +4522,8 @@ class S3StorageConfigurationDict(TypedDict, total=False):
     The Amazon S3 storage class for delivered objects. Valid values:
 
     - `STANDARD` - The default storage class, for frequently accessed data.
-
     - `INTELLIGENT_TIERING` - Automatically moves objects to the most
       cost-effective access tier based on usage patterns.
-
     - `GLACIER_IR` - Low-cost storage for rarely accessed data that requires
       millisecond retrieval.
     """
@@ -4321,9 +4532,7 @@ class S3StorageConfigurationDict(TypedDict, total=False):
     The compression applied to delivered objects. Valid values:
 
     - `NONE` - No compression.
-
     - `GZIP` - gzip compression.
-
     - `ZSTD` - Zstandard compression.
     """
 
@@ -4350,9 +4559,7 @@ class S3TablesConfiguration(_SerdeShape):
     The compression applied to Parquet data files. Valid values:
 
     - `NONE` - No compression.
-
     - `ZSTD` - Zstandard compression.
-
     - `SNAPPY` - Snappy compression.
     """
     partition_spec: PartitionSpec | None = ...
@@ -4375,9 +4582,7 @@ class S3TablesConfigurationDict(TypedDict, total=False):
     The compression applied to Parquet data files. Valid values:
 
     - `NONE` - No compression.
-
     - `ZSTD` - Zstandard compression.
-
     - `SNAPPY` - Snappy compression.
     """
     partition_spec: PartitionSpec | PartitionSpecDict | None
@@ -4518,21 +4723,16 @@ class ShardFilter(_SerdeShape):
     - `AFTER_SHARD_ID` - the response includes all the shards, starting with
       the shard whose ID immediately follows the `ShardId` that you
       provided.
-
     - `AT_TRIM_HORIZON` - the response includes all the shards that were
       open at `TRIM_HORIZON`.
-
     - `FROM_TRIM_HORIZON` - (default), the response includes all the shards
       within the retention period of the data stream (trim to tip).
-
     - `AT_LATEST` - the response includes only the currently open shards of
       the data stream.
-
     - `AT_TIMESTAMP` - the response includes all shards whose start
       timestamp is less than or equal to the given timestamp and end
       timestamp is greater than or equal to the given timestamp or still
       open.
-
     - `FROM_TIMESTAMP` - the response incldues all closed shards whose end
       timestamp is greater than or equal to the given timestamp and also all
       open shards. Corrected to `TRIM_HORIZON` of the data stream if
@@ -4565,21 +4765,16 @@ class ShardFilterDict(TypedDict, total=False):
     - `AFTER_SHARD_ID` - the response includes all the shards, starting with
       the shard whose ID immediately follows the `ShardId` that you
       provided.
-
     - `AT_TRIM_HORIZON` - the response includes all the shards that were
       open at `TRIM_HORIZON`.
-
     - `FROM_TRIM_HORIZON` - (default), the response includes all the shards
       within the retention period of the data stream (trim to tip).
-
     - `AT_LATEST` - the response includes only the currently open shards of
       the data stream.
-
     - `AT_TIMESTAMP` - the response includes all shards whose start
       timestamp is less than or equal to the given timestamp and end
       timestamp is greater than or equal to the given timestamp or still
       open.
-
     - `FROM_TIMESTAMP` - the response incldues all closed shards whose end
       timestamp is greater than or equal to the given timestamp and also all
       open shards. Corrected to `TRIM_HORIZON` of the data stream if
@@ -4767,19 +4962,15 @@ class StartStreamEncryptionInput(_SerdeShape):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified Amazon Resource Name (ARN) to either an alias or a key, or an
-    alias name prefixed by \"alias/\".You can also use a master key owned by
+    alias name prefixed by "alias/".You can also use a master key owned by
     Kinesis Data Streams by specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       `arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
     stream_arn: str | None = ...
@@ -4799,19 +4990,15 @@ class StartStreamEncryptionInputDict(TypedDict, total=False):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified Amazon Resource Name (ARN) to either an alias or a key, or an
-    alias name prefixed by \"alias/\".You can also use a master key owned by
+    alias name prefixed by "alias/".You can also use a master key owned by
     Kinesis Data Streams by specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       `arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
     stream_arn: str | None
@@ -4844,19 +5031,15 @@ class StopStreamEncryptionInput(_SerdeShape):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified Amazon Resource Name (ARN) to either an alias or a key, or an
-    alias name prefixed by \"alias/\".You can also use a master key owned by
+    alias name prefixed by "alias/".You can also use a master key owned by
     Kinesis Data Streams by specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       `arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
     stream_arn: str | None = ...
@@ -4876,19 +5059,15 @@ class StopStreamEncryptionInputDict(TypedDict, total=False):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified Amazon Resource Name (ARN) to either an alias or a key, or an
-    alias name prefixed by \"alias/\".You can also use a master key owned by
+    alias name prefixed by "alias/".You can also use a master key owned by
     Kinesis Data Streams by specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       `arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
     stream_arn: str | None
@@ -4923,15 +5102,12 @@ class StreamDescription(_SerdeShape):
 
     - `CREATING` - The stream is being created. Kinesis Data Streams
       immediately returns and sets `StreamStatus` to `CREATING`.
-
     - `DELETING` - The stream is being deleted. The specified stream is in
       the `DELETING` state until Kinesis Data Streams completes the
       deletion.
-
     - `ACTIVE` - The stream exists and is ready for read and write
       operations or deletion. You should perform read and write operations
       only on an `ACTIVE` stream.
-
     - `UPDATING` - Shards in the stream are being merged or split. Read and
       write operations continue to work while the stream is in the
       `UPDATING` state.
@@ -4962,7 +5138,6 @@ class StreamDescription(_SerdeShape):
     be one of the following values:
 
     - `NONE`: Do not encrypt the records in the stream.
-
     - `KMS`: Use server-side encryption on the records in the stream using a
       customer-managed Amazon Web Services KMS key.
     """
@@ -4971,19 +5146,15 @@ class StreamDescription(_SerdeShape):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified ARN to either an alias or a key, or an alias name prefixed by
-    \"alias/\".You can also use a master key owned by Kinesis Data Streams
-    by specifying the alias `aws/kinesis`.
+    "alias/".You can also use a master key owned by Kinesis Data Streams by
+    specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       `arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
 
@@ -5004,15 +5175,12 @@ class StreamDescriptionSummary(_SerdeShape):
 
     - `CREATING` - The stream is being created. Kinesis Data Streams
       immediately returns and sets `StreamStatus` to `CREATING`.
-
     - `DELETING` - The stream is being deleted. The specified stream is in
       the `DELETING` state until Kinesis Data Streams completes the
       deletion.
-
     - `ACTIVE` - The stream exists and is ready for read and write
       operations or deletion. You should perform read and write operations
       only on an `ACTIVE` stream.
-
     - `UPDATING` - Shards in the stream are being merged or split. Read and
       write operations continue to work while the stream is in the
       `UPDATING` state.
@@ -5035,7 +5203,6 @@ class StreamDescriptionSummary(_SerdeShape):
     The encryption type used. This value is one of the following:
 
     - `KMS`
-
     - `NONE`
     """
     key_id: str | None = ...
@@ -5043,19 +5210,15 @@ class StreamDescriptionSummary(_SerdeShape):
     The GUID for the customer-managed Amazon Web Services KMS key to use for
     encryption. This value can be a globally unique identifier, a fully
     specified ARN to either an alias or a key, or an alias name prefixed by
-    \"alias/\".You can also use a master key owned by Kinesis Data Streams
-    by specifying the alias `aws/kinesis`.
+    "alias/".You can also use a master key owned by Kinesis Data Streams by
+    specifying the alias `aws/kinesis`.
 
     - Key ARN example:
-      `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    `arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012`
     - Alias ARN example:
       ` arn:aws:kms:us-east-1:123456789012:alias/MyAliasName`
-
     - Globally unique key ID example: `12345678-1234-1234-1234-123456789012`
-
     - Alias name example: `alias/MyAliasName`
-
     - Master key owned by Kinesis Data Streams: `alias/aws/kinesis`
     """
     open_shard_count: int
@@ -5175,7 +5338,6 @@ class SubscribeToShardEvent(_SerdeShape):
     """
 
     records: list[Record]
-    """"""
     continuation_sequence_number: str
     """
     Use this as `SequenceNumber` in the next call to SubscribeToShard, with
@@ -5932,13 +6094,10 @@ class UpdateShardCountInput(_SerdeShape):
 
     - Set this value to more than double your current shard count for a
       stream.
-
     - Set this value below half your current shard count for a stream.
-
     - Set this value to more than 10000 shards in a stream (the default
       limit for shard count per stream is 10000 per account per region),
       unless you request a limit increase.
-
     - Scale a stream with more than 10000 shards down unless you set this
       value to less than 10000 shards.
     """
@@ -5961,13 +6120,10 @@ class UpdateShardCountInputDict(TypedDict, total=False):
 
     - Set this value to more than double your current shard count for a
       stream.
-
     - Set this value below half your current shard count for a stream.
-
     - Set this value to more than 10000 shards in a stream (the default
       limit for shard count per stream is 10000 per account per region),
       unless you request a limit increase.
-
     - Scale a stream with more than 10000 shards down unless you set this
       value to less than 10000 shards.
     """
@@ -6074,11 +6230,10 @@ class UpdateStreamRecordDistributionStrategyInput(_SerdeShape):
     The record distribution strategy to apply to the stream. Specify one of
     the following values:
 
-    - `AUTO` -- Amazon Kinesis Data Streams distributes records evenly
-      across shards and ignores any partition key and `ExplicitHashKey` that
+    - `AUTO` – Amazon Kinesis Data Streams distributes records evenly across
+      shards and ignores any partition key and `ExplicitHashKey` that
       producers supply.
-
-    - `USER_PARTITION_KEY` -- Producers must supply a partition key, which
+    - `USER_PARTITION_KEY` – Producers must supply a partition key, which
       Amazon Kinesis Data Streams uses to determine shard placement. This is
       the default.
     """
@@ -6095,11 +6250,10 @@ class UpdateStreamRecordDistributionStrategyInputDict(TypedDict, total=False):
     The record distribution strategy to apply to the stream. Specify one of
     the following values:
 
-    - `AUTO` -- Amazon Kinesis Data Streams distributes records evenly
-      across shards and ignores any partition key and `ExplicitHashKey` that
+    - `AUTO` – Amazon Kinesis Data Streams distributes records evenly across
+      shards and ignores any partition key and `ExplicitHashKey` that
       producers supply.
-
-    - `USER_PARTITION_KEY` -- Producers must supply a partition key, which
+    - `USER_PARTITION_KEY` – Producers must supply a partition key, which
       Amazon Kinesis Data Streams uses to determine shard placement. This is
       the default.
     """

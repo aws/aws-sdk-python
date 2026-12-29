@@ -41,19 +41,19 @@ _Id_ = "Id"
 _G = "Gateway"
 _En = "Environment"
 _Tag = "Tags"
-_AIBJA = "AIBenchmarkJobArn"
-_AIBJN = "AIBenchmarkJobName"
 _ETn = "EndTime"
 _VCp = "VpcConfig"
 _MEN = "MlflowExperimentName"
 _End = "Endpoint"
 _IDC = "InputDataConfig"
+_Fil = "Filters"
 _ASl = "AlgorithmSpecification"
-_HP = "HyperParameters"
+_HPy = "HyperParameters"
 _ODC = "OutputDataConfig"
+_SOP = "S3OutputPath"
 _TPA = "TrainingPlanArn"
 _KAPIS = "KeepAlivePeriodInSeconds"
-_RC = "ResourceConfig"
+_RCe = "ResourceConfig"
 _SCt = "StoppingCondition"
 _PVA = "PipelineVersionAlias"
 _TCN = "TrialComponentName"
@@ -81,19 +81,22 @@ _Inp = "Input"
 _Par = "Parameters"
 _CCh = "CheckpointConfig"
 _MPe = "MetadataProperties"
+_PIroj = "ProjectId"
 _Pro = "Properties"
+_ENn = "EndpointName"
 _ENI = "EnableNetworkIsolation"
 _DFN = "DeviceFleetName"
 _sU = "smithy.api#Unit"
 _SNta = "StageName"
 _EDPN = "EdgeDeploymentPlanName"
+_EAn = "EndpointArn"
 _ENxp = "ExperimentName"
 _HTUA = "HumanTaskUiArn"
 _Mode = "Model"
 _MRa = "MaxResults"
 _NTe = "NextToken"
 _UT = "UiTemplate"
-_RSe = "RetryStrategy"
+_RSet = "RetryStrategy"
 _EMST = "EnableManagedSpotTraining"
 _IEA = "InferenceExperimentArn"
 _Tas = "Task"
@@ -109,9 +112,16 @@ _PNi = "PipelineName"
 _CRTl = "ClientRequestToken"
 _ECxp = "ExperimentConfig"
 _RNu = "RunName"
+_SCPD = "ServiceCatalogProvisioningDetails"
+_PNr = "ProjectName"
+_PDr = "ProjectDescription"
+_PAr = "ProjectArn"
 _DHCeb = "DebugHookConfig"
 _DRCe = "DebugRuleConfigurations"
 _MPC = "ModelPackageConfig"
+_DPi = "DisableProfiler"
+_PIIM = "ProfilingIntervalInMilliseconds"
+_PPro = "ProfilingParameters"
 _PCrof = "ProfilerConfig"
 _ERD = "EnableRemoteDebug"
 _TBOC = "TensorBoardOutputConfig"
@@ -136,6 +146,11 @@ _PVI = "PipelineVersionId"
 _PED = "PipelineExecutionDescription"
 _SECe = "SelectiveExecutionConfig"
 _PEDN = "PipelineExecutionDisplayName"
+_PCD = "ProjectConfigDetails"
+_PSro = "ProjectStatus"
+_PTroj = "ProjectType"
+_SCPPD = "ServiceCatalogProvisionedProductDetails"
+_TPDe = "TemplateProviderDetails"
 _RCT = "ReservedCapacityType"
 _USC = "UltraServerCount"
 _UST = "UltraServerType"
@@ -178,7 +193,6 @@ _SOo = "SortOrder"
 _CAreated = "CreatedAfter"
 _CBr = "CreatedBefore"
 _SBo = "SortBy"
-_Filte = "Filters"
 _SEe = "SearchExpression"
 _PJ = "ProcessingJob"
 _TJra = "TransformJob"
@@ -186,6 +200,12 @@ _PPi = "PipelineParameters"
 _STAt = "StartTimeAfter"
 _TCSrial = "TrialComponentSummaries"
 _Paren = "Parents"
+_PCFU = "ProfilerConfigForUpdate"
+_PEPI = "PutEndpointPolicyInput"
+_cPEPR = "com.amazonaws.sagemaker#PutEndpointPolicyRequest"
+_PEPO = "PutEndpointPolicyOutput"
+_cPEPRo = "com.amazonaws.sagemaker#PutEndpointPolicyResponse"
+_PEP = "PutEndpointPolicy"
 _PMPGPI = "PutModelPackageGroupPolicyInput"
 _PMPGPO = "PutModelPackageGroupPolicyOutput"
 _PMPGP = "PutModelPackageGroupPolicy"
@@ -321,22 +341,95 @@ _cSPER = "com.amazonaws.sagemaker#StartPipelineExecutionRequest"
 _SPEO = "StartPipelineExecutionOutput"
 _cSPERo = "com.amazonaws.sagemaker#StartPipelineExecutionResponse"
 _SPE = "StartPipelineExecution"
-_SSI = "StartSessionInput"
-_cSSR = "com.amazonaws.sagemaker#StartSessionRequest"
-_SIe = "SessionId"
-_SUt = "StreamUrl"
-_TVo = "TokenValue"
-_SSOt = "StartSessionOutput"
-_cSSRo = "com.amazonaws.sagemaker#StartSessionResponse"
-_SSta = "StartSession"
-_SAIBJI = "StopAIBenchmarkJobInput"
-_cSAIBJR = "com.amazonaws.sagemaker#StopAIBenchmarkJobRequest"
-_SAIBJO = "StopAIBenchmarkJobOutput"
-_cSAIBJRo = "com.amazonaws.sagemaker#StopAIBenchmarkJobResponse"
-_SAIBJ = "StopAIBenchmarkJob"
 _SIea = "SearchInput"
 _cSRo = "com.amazonaws.sagemaker#SearchRequest"
 _Sea = "Search"
+
+PROFILER_CONFIG_FOR_UPDATE: StaticSchema = (
+    18,
+    n0,
+    _PCFU,
+    0,
+    (_SOP, _PIIM, _PPro, _DPi),
+    (
+        (lambda: schemas.S3_URI, 0),
+        (lambda: schemas.PROFILING_INTERVAL_IN_MILLISECONDS, 0),
+        (lambda: schemas.PROFILING_PARAMETERS, 0),
+        (lambda: schemas.DISABLE_PROFILER, 0),
+    ),
+)
+
+PROJECT: StaticSchema = (
+    18,
+    n0,
+    _Proje,
+    0,
+    (
+        _PAr,
+        _PNr,
+        _PIroj,
+        _PDr,
+        _SCPD,
+        _SCPPD,
+        _PSro,
+        _CB,
+        _CT,
+        _TPDe,
+        _Tag,
+        _LMT,
+        _LMB,
+        _PTroj,
+        _PCD,
+    ),
+    (
+        (lambda: schemas.PROJECT_ARN, 0),
+        (lambda: schemas.PROJECT_ENTITY_NAME, 0),
+        (lambda: schemas.PROJECT_ID, 0),
+        (lambda: schemas.ENTITY_DESCRIPTION, 0),
+        (lambda: schemas.SERVICE_CATALOG_PROVISIONING_DETAILS, 0),
+        (lambda: schemas.SERVICE_CATALOG_PROVISIONED_PRODUCT_DETAILS, 0),
+        (lambda: schemas.PROJECT_STATUS, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TEMPLATE_PROVIDER_DETAIL_LIST, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.PROJECT_TYPE, 0),
+        (lambda: schemas.PROJECT_CONFIG_DETAILS, 0),
+    ),
+)
+
+PUT_ENDPOINT_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PEPI,
+    {_sSI: _cPEPR, _sm: None},
+    (_ENn, _RPes),
+    (
+        (lambda: schemas.ENDPOINT_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.ENDPOINT_POLICY_DOCUMENT, {_sO: None, _s: None}),
+    ),
+)
+
+PUT_ENDPOINT_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PEPO,
+    {_sSI: _cPEPRo, _smi: None},
+    (_EAn,),
+    ((lambda: schemas.ENDPOINT_ARN, 0),),
+)
+
+PUT_ENDPOINT_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _PEP,
+    0,
+    PUT_ENDPOINT_POLICY_INPUT,
+    PUT_ENDPOINT_POLICY_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
 
 PUT_MODEL_PACKAGE_GROUP_POLICY_INPUT: StaticSchema = (
     18,
@@ -428,7 +521,7 @@ QUERY_LINEAGE_INPUT: StaticSchema = (
     n0,
     _QLI,
     {_sSI: _cQLR, _sm: None},
-    (_SAta, _Dire, _IEn, _ISnc, _Filte, _MDax, _MRa, _NTe),
+    (_SAta, _Dire, _IEn, _ISnc, _Fil, _MDax, _MRa, _NTe),
     (
         (QUERY_LINEAGE_START_ARNS, 0),
         (lambda: schemas.DIRECTION, 0),
@@ -761,12 +854,12 @@ TRAINING_JOB: StaticSchema = (
         _TJS,
         _SSe,
         _FR,
-        _HP,
+        _HPy,
         _ASl,
         _RA,
         _IDC,
         _ODC,
-        _RC,
+        _RCe,
         _WPS,
         _VCp,
         _SCt,
@@ -791,7 +884,7 @@ TRAINING_JOB: StaticSchema = (
         _MPC,
         _PCrof,
         _En,
-        _RSe,
+        _RSet,
         _Tag,
     ),
     (
@@ -990,7 +1083,7 @@ SEARCH_RECORD: StaticSchema = (
         (lambda: schemas.PIPELINE_VERSION, 0),
         (lambda: schemas.FEATURE_GROUP, 0),
         (lambda: schemas.FEATURE_METADATA, 0),
-        (lambda: schemas.PROJECT, 0),
+        (PROJECT, 0),
         (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_SEARCH_ENTITY, 0),
         (lambda: schemas.MODEL_CARD, 0),
         (lambda: schemas.MODEL_DASHBOARD_MODEL, 0),
@@ -1414,66 +1507,4 @@ START_PIPELINE_EXECUTION: StaticOperationSchema = (
         lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
         lambda: schemas.RESOURCE_NOT_FOUND,
     ),
-)
-
-START_SESSION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SSI,
-    {_sSI: _cSSR, _sm: None},
-    (_RIeso,),
-    ((RESOURCE_IDENTIFIER, {_sO: None, _s: None}),),
-)
-
-START_SESSION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SSOt,
-    {_sSI: _cSSRo, _smi: None},
-    (_SIe, _SUt, _TVo),
-    ((lambda: SESSION_ID, 0), (lambda: STREAM_URL, 0), (lambda: TOKEN_VALUE, 0)),
-)
-
-START_SESSION: StaticOperationSchema = (
-    23,
-    n0,
-    _SSta,
-    0,
-    START_SESSION_INPUT,
-    START_SESSION_OUTPUT,
-    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-SESSION_ID: StaticSchema = (3, n0, _SIe, 0)
-
-STREAM_URL: StaticSchema = (3, n0, _SUt, 0)
-
-TOKEN_VALUE: StaticSchema = (3, n0, _TVo, 0)
-
-STOP_AI_BENCHMARK_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SAIBJI,
-    {_sSI: _cSAIBJR, _sm: None},
-    (_AIBJN,),
-    ((lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-STOP_AI_BENCHMARK_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SAIBJO,
-    {_sSI: _cSAIBJRo, _smi: None},
-    (_AIBJA,),
-    ((lambda: schemas.AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),),
-)
-
-STOP_AI_BENCHMARK_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _SAIBJ,
-    0,
-    STOP_AI_BENCHMARK_JOB_INPUT,
-    STOP_AI_BENCHMARK_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

@@ -34,7 +34,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _iBVA = "imageBuildVersionArn"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _rI = "requestId"
 _smithy = "smithy.api#http"
@@ -240,7 +239,6 @@ _COLLECTING = "COLLECTING"
 _COMPLETED = "COMPLETED"
 _ABANDONED = "ABANDONED"
 _ISSm = "ImageScanState"
-_VNWB = "VersionNumberWithBuild"
 _GIO = "GetImageOutput"
 _cGIRo = "com.amazonaws.imagebuilder#GetImageResponse"
 _GI = "GetImage"
@@ -1269,6 +1267,7 @@ GET_IMAGE: StaticOperationSchema = (
     n0,
     _GI,
     {
+        _smithy: MappingProxyType({"method": "GET", "uri": "/GetImage", "code": 200}),
         _smithyw: MappingProxyType(
             {
                 "ImageAvailable": MappingProxyType(
@@ -1329,7 +1328,6 @@ GET_IMAGE: StaticOperationSchema = (
                 )
             }
         ),
-        _smithy: MappingProxyType({"method": "GET", "uri": "/GetImage", "code": 200}),
     },
     GET_IMAGE_INPUT,
     GET_IMAGE_OUTPUT,
@@ -1421,5 +1419,3 @@ IMAGE_SCAN_STATE: StaticSchema = (
     (_st, _re),
     ((IMAGE_SCAN_STATUS, 0), (lambda: schemas.NON_EMPTY_STRING, 0)),
 )
-
-VERSION_NUMBER_WITH_BUILD: StaticSchema = (3, n0, _VNWB, 0)

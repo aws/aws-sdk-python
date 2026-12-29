@@ -37,7 +37,6 @@ _sU = "smithy.api#Unit"
 _L = "Logins"
 _CD = "CreationDate"
 _LMD = "LastModifiedDate"
-_smithy = "smithy.api#sensitive"
 _T = "Token"
 _Ro = "Roles"
 _RMol = "RoleMappings"
@@ -126,9 +125,8 @@ _UIPI = "UpdateIdentityPoolInput"
 _UIPO = "UpdateIdentityPoolOutput"
 _UIP = "UpdateIdentityPool"
 _AWSCIS = "AWSCognitoIdentityService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 GET_OPEN_ID_TOKEN_INPUT: StaticSchema = (
@@ -815,9 +813,7 @@ AWS_COGNITO_IDENTITY_SERVICE: StaticSchema = (
     n0,
     _AWSCIS,
     {
-        _a: MappingProxyType({"name": "cognito-identity"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Cognito Identity",
                 "arnNamespace": "cognito-identity",
@@ -826,6 +822,7 @@ AWS_COGNITO_IDENTITY_SERVICE: StaticSchema = (
                 "endpointPrefix": "cognito-identity",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://cognito-identity.amazonaws.com/doc/2014-06-30/"}
         ),

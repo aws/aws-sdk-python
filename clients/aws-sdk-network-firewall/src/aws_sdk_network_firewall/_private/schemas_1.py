@@ -8,7 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.networkfirewall"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _TGAS = "TransitGatewayAttachmentStatus"
 _CREATING = "CREATING"
 _sV = "smithy.api#enumValue"

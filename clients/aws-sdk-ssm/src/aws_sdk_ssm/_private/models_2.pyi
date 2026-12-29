@@ -1030,7 +1030,12 @@ class ParameterMaxVersionLimitExceeded(ServiceError, _SerdeShape):
     the oldest version has a *label* attached to it, Parameter Store won't
     delete the version and instead presents this error message:
 
-    `An error occurred (ParameterMaxVersionLimitExceeded) when calling the PutParameter operation: You attempted to create a new version of `*`parameter-name`*` by calling the PutParameter API with the overwrite flag. Version `*`version-number`*`, the oldest version, can't be deleted because it has a label associated with it. Move the label to another version of the parameter, and try again.`
+    `An error occurred (ParameterMaxVersionLimitExceeded) when calling the
+    PutParameter operation: You attempted to create a new version of
+    parameter-name by calling the PutParameter API with the overwrite flag.
+    Version version-number, the oldest version, can't be deleted because it
+    has a label associated with it. Move the label to another version of the
+    parameter, and try again.`
 
     This safeguard is to prevent parameter versions with mission critical
     labels assigned to them from being deleted. To continue creating new
@@ -1107,9 +1112,9 @@ class ParameterNotFound(ServiceError, _SerdeShape):
     The parameter couldn't be found. Verify the name and try again.
 
     Note:
-        For the `DeleteParameter` and `GetParameter` actions, if the specified
-        parameter doesn't exist, the `ParameterNotFound` exception is *not*
-        recorded in CloudTrail event logs.
+        For the `DeleteParameter` and `GetParameter` actions, if the
+        specified parameter doesn't exist, the `ParameterNotFound` exception
+        is *not* recorded in CloudTrail event logs.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -1453,8 +1458,8 @@ class PatchComplianceData(_SerdeShape):
     that are resolved by the patch.
 
     Note:
-        Currently, CVE ID values are reported only for patches with a status of
-        `Missing` or `Failed`.
+        Currently, CVE ID values are reported only for patches with a status
+        of `Missing` or `Failed`.
     """
 
 class PatchComplianceDataState(UnknownEnumMixin, StrEnum):
@@ -1498,8 +1503,8 @@ class PatchFilter(_SerdeShape):
     The filter values define a matching criterion for the patch property
     indicated by the key. For example, if the filter key is `PRODUCT` and
     the filter values are `["Office 2013", "Office 2016"]`, then the filter
-    accepts all patches where product name is either \"Office 2013\" or
-    \"Office 2016\". The filter values can be exact values for the patch
+    accepts all patches where product name is either "Office 2013" or
+    "Office 2016". The filter values can be exact values for the patch
     property given as a key, or a wildcard (*), which matches all values.
 
     You can view lists of valid values for the patch properties by running
@@ -1599,11 +1604,8 @@ class PatchOrchestratorFilter(_SerdeShape):
     operations that use `PatchOrchestratorFilter` include the following:
 
     - DescribeAvailablePatches
-
     - DescribeInstancePatches
-
     - DescribePatchBaselines
-
     - DescribePatchGroups
     """
 
@@ -1657,12 +1659,12 @@ class PatchRule(_SerdeShape):
     Not supported for Debian Server or Ubuntu Server.
 
     Warning:
-        Use caution when setting this value for Windows Server patch baselines.
-        Because patch updates that are replaced by later updates are removed,
-        setting too broad a value for this parameter can result in crucial
-        patches not being installed. For more information, see the **Windows
-        Server** tab in the topic [How security patches are
-        selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
+        Use caution when setting this value for Windows Server patch
+        baselines. Because patch updates that are replaced by later updates
+        are removed, setting too broad a value for this parameter can result
+        in crucial patches not being installed. For more information, see
+        the **Windows Server** tab in the topic [How security patches are
+    selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     approve_until_date: str | None = ...
@@ -1683,12 +1685,12 @@ class PatchRule(_SerdeShape):
     Not supported for Debian Server or Ubuntu Server.
 
     Warning:
-        Use caution when setting this value for Windows Server patch baselines.
-        Because patch updates that are replaced by later updates are removed,
-        setting too broad a value for this parameter can result in crucial
-        patches not being installed. For more information, see the **Windows
-        Server** tab in the topic [How security patches are
-        selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
+        Use caution when setting this value for Windows Server patch
+        baselines. Because patch updates that are replaced by later updates
+        are removed, setting too broad a value for this parameter can result
+        in crucial patches not being installed. For more information, see
+        the **Windows Server** tab in the topic [How security patches are
+    selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     enable_non_security: bool | None = ...
@@ -1727,12 +1729,12 @@ class PatchRuleDict(TypedDict, total=False):
     Not supported for Debian Server or Ubuntu Server.
 
     Warning:
-        Use caution when setting this value for Windows Server patch baselines.
-        Because patch updates that are replaced by later updates are removed,
-        setting too broad a value for this parameter can result in crucial
-        patches not being installed. For more information, see the **Windows
-        Server** tab in the topic [How security patches are
-        selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
+        Use caution when setting this value for Windows Server patch
+        baselines. Because patch updates that are replaced by later updates
+        are removed, setting too broad a value for this parameter can result
+        in crucial patches not being installed. For more information, see
+        the **Windows Server** tab in the topic [How security patches are
+    selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     approve_until_date: str | None
@@ -1753,12 +1755,12 @@ class PatchRuleDict(TypedDict, total=False):
     Not supported for Debian Server or Ubuntu Server.
 
     Warning:
-        Use caution when setting this value for Windows Server patch baselines.
-        Because patch updates that are replaced by later updates are removed,
-        setting too broad a value for this parameter can result in crucial
-        patches not being installed. For more information, see the **Windows
-        Server** tab in the topic [How security patches are
-        selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
+        Use caution when setting this value for Windows Server patch
+        baselines. Because patch updates that are replaced by later updates
+        are removed, setting too broad a value for this parameter can result
+        in crucial patches not being installed. For more information, see
+        the **Windows Server** tab in the topic [How security patches are
+    selected](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-selecting-patches.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     enable_non_security: bool | None
@@ -1799,9 +1801,8 @@ class PatchSource(_SerdeShape):
     products: list[str]
     """
     The specific operating system versions a patch repository applies to,
-    such as \"Ubuntu16.04\", \"AmazonLinux2016.09\",
-    \"RedhatEnterpriseLinux7.2\" or \"Suse12.7\". For lists of supported
-    product values, see PatchFilter.
+    such as "Ubuntu16.04", "AmazonLinux2016.09", "RedhatEnterpriseLinux7.2"
+    or "Suse12.7". For lists of supported product values, see PatchFilter.
     """
     configuration: str
     """
@@ -1826,7 +1827,8 @@ class PatchSource(_SerdeShape):
 
     `deb http://security.ubuntu.com/ubuntu jammy main`
 
-    `deb https://site.example.com/debian distribution component1 component2 component3`
+    `deb https://site.example.com/debian distribution component1 component2
+    component3`
 
     Repo information for Ubuntu Server repositories must be specifed in a
     single line. For more examples and information, see [jammy (5)
@@ -1844,9 +1846,8 @@ class PatchSourceDict(TypedDict, total=False):
     products: Required[Sequence[str]]
     """
     The specific operating system versions a patch repository applies to,
-    such as \"Ubuntu16.04\", \"AmazonLinux2016.09\",
-    \"RedhatEnterpriseLinux7.2\" or \"Suse12.7\". For lists of supported
-    product values, see PatchFilter.
+    such as "Ubuntu16.04", "AmazonLinux2016.09", "RedhatEnterpriseLinux7.2"
+    or "Suse12.7". For lists of supported product values, see PatchFilter.
     """
     configuration: Required[str]
     """
@@ -1871,7 +1872,8 @@ class PatchSourceDict(TypedDict, total=False):
 
     `deb http://security.ubuntu.com/ubuntu jammy main`
 
-    `deb https://site.example.com/debian distribution component1 component2 component3`
+    `deb https://site.example.com/debian distribution component1 component2
+    component3`
 
     Repo information for Ubuntu Server repositories must be specifed in a
     single line. For more examples and information, see [jammy (5)
@@ -2139,7 +2141,7 @@ class PutParameterInput(_SerdeShape):
 
     - A parameter name must be unique within an Amazon Web Services Region
 
-    - A parameter name can't be prefixed with \"`aws`\" or \"`ssm`\"
+    - A parameter name can't be prefixed with "`aws`" or "`ssm`"
       (case-insensitive).
 
     - Parameter names can include only the following symbols and letters:
@@ -2164,15 +2166,16 @@ class PutParameterInput(_SerdeShape):
 
     Note:
         The reported maximum length of 2048 characters for a parameter name
-        includes 1037 characters that are reserved for internal use by Systems
-        Manager. The maximum length for a parameter name that you specify is
-        1011 characters.
+        includes 1037 characters that are reserved for internal use by
+        Systems Manager. The maximum length for a parameter name that you
+        specify is 1011 characters.
 
-        This count of 1011 characters includes the characters in the ARN that
-        precede the name you specify. This ARN length will vary depending on
-        your partition and Region. For example, the following 45 characters
-        count toward the 1011 character maximum for a parameter created in the
-        US East (Ohio) Region: `arn:aws:ssm:us-east-2:111122223333:parameter/`.
+        This count of 1011 characters includes the characters in the ARN
+        that precede the name you specify. This ARN length will vary
+        depending on your partition and Region. For example, the following
+        45 characters count toward the 1011 character maximum for a
+        parameter created in the US East (Ohio) Region:
+        `arn:aws:ssm:us-east-2:111122223333:parameter/`.
     """
     description: str | None = ...
     """
@@ -2190,15 +2193,16 @@ class PutParameterInput(_SerdeShape):
 
     Note:
         Parameters can't be referenced or nested in the values of other
-        parameters. You can't include values wrapped in double brackets `{{}}`
-        or `{{ssm:`*`parameter-name`*`}}` in a parameter value.
+        parameters. You can't include values wrapped in double brackets
+        `{{}}` or `{{ssm:parameter-name}}` in a parameter value.
     """
     type: str | None = ...
     """
     The type of parameter that you want to create.
 
     Note:
-        `SecureString` isn't currently supported for CloudFormation templates.
+        `SecureString` isn't currently supported for CloudFormation
+        templates.
 
     Items in a `StringList` must be separated by a comma (,). You can't use
     other punctuation or special character to escape items in the list. If
@@ -2206,8 +2210,9 @@ class PutParameterInput(_SerdeShape):
     data type.
 
     Warning:
-        Specifying a parameter type isn't required when updating a parameter.
-        You must specify a parameter type when creating a parameter.
+        Specifying a parameter type isn't required when updating a
+        parameter. You must specify a parameter type when creating a
+        parameter.
     """
     key_id: str | None = ...
     """
@@ -2241,9 +2246,7 @@ class PutParameterInput(_SerdeShape):
     pairs:
 
     - `Key=Resource,Value=S3bucket`
-
     - `Key=OS,Value=Windows`
-
     - `Key=ParameterType,Value=LicenseKey`
 
     Note:
@@ -2312,11 +2315,8 @@ class PutParameterInput(_SerdeShape):
     Options that require an advanced parameter include the following:
 
     - The content size of the parameter is more than 4 KB.
-
     - The parameter uses a parameter policy.
-
     - The parameter uses the `url`, `json`, or `jsonc` data type.
-
     - More than 10,000 parameters already exist in your Amazon Web Services
       account in the current Amazon Web Services Region.
 
@@ -2361,35 +2361,20 @@ class PutParameterInput(_SerdeShape):
     **The following data type values are supported.**
 
     - `text`
-
     - `aws:ec2:image`
-
     - `aws:ssm:integration`
-
     - `aws:region`
-
     - `aws:account:id`
-
     - `boolean`
-
     - `integer`
-
     - `float`
-
     - `binary`
-
     - `hostname`
-
     - `email`
-
     - `ipv4-address`
-
     - `ipv6-address`
-
     - `url`
-
     - `json`
-
     - `jsonc`
 
     For more information about the supported data types, see [Working with
@@ -2399,11 +2384,11 @@ class PutParameterInput(_SerdeShape):
     Note:
         Regardless of a parameter's data type, the Parameter Store API
         operations that retrieve parameters, such as `GetParameter`,
-        `GetParameters`, and `GetParametersByPath`, return the parameter value
-        as a string. For example, if a parameter has the data type `integer` and
-        the value `443`, `GetParameter` returns the value as the string `"443"`.
-        Convert the value to the type your application needs after you retrieve
-        it.
+        `GetParameters`, and `GetParametersByPath`, return the parameter
+        value as a string. For example, if a parameter has the data type
+        `integer` and the value `443`, `GetParameter` returns the value as
+        the string `"443"`. Convert the value to the type your application
+        needs after you retrieve it.
 
     When you create a `String` parameter and specify `aws:ec2:image`, Amazon
     Web Services Systems Manager validates the parameter value is in the
@@ -2411,22 +2396,23 @@ class PutParameterInput(_SerdeShape):
     AMI is available in your Amazon Web Services account.
 
     Note:
-        If the action is successful, the service sends back an HTTP 200 response
-        which indicates a successful `PutParameter` call for all cases except
-        for data type `aws:ec2:image`. If you call `PutParameter` with
-        `aws:ec2:image` data type, a successful HTTP 200 response does not
-        guarantee that your parameter was successfully created or updated. The
-        `aws:ec2:image` value is validated asynchronously, and the
-        `PutParameter` call returns before the validation is complete. If you
-        submit an invalid AMI value, the PutParameter operation will return
-        success, but the asynchronous validation will fail and the parameter
-        will not be created or updated. To monitor whether your `aws:ec2:image`
-        parameters are created successfully, see [Setting up notifications or
-        trigger actions based on Parameter Store
-        events](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-cwe.html).
-        For more information about AMI format validation , see [Native parameter
-        support for Amazon Machine Image
-        IDs](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-ec2-aliases.html).
+        If the action is successful, the service sends back an HTTP 200
+        response which indicates a successful `PutParameter` call for all
+        cases except for data type `aws:ec2:image`. If you call
+        `PutParameter` with `aws:ec2:image` data type, a successful HTTP 200
+        response does not guarantee that your parameter was successfully
+        created or updated. The `aws:ec2:image` value is validated
+        asynchronously, and the `PutParameter` call returns before the
+        validation is complete. If you submit an invalid AMI value, the
+        PutParameter operation will return success, but the asynchronous
+        validation will fail and the parameter will not be created or
+        updated. To monitor whether your `aws:ec2:image` parameters are
+        created successfully, see [Setting up notifications or trigger
+        actions based on Parameter Store
+    events](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-cwe.html).
+        For more information about AMI format validation , see [Native
+        parameter support for Amazon Machine Image
+    IDs](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-ec2-aliases.html).
     """
 
 class PutParameterInputDict(TypedDict, total=False):
@@ -2452,7 +2438,7 @@ class PutParameterInputDict(TypedDict, total=False):
 
     - A parameter name must be unique within an Amazon Web Services Region
 
-    - A parameter name can't be prefixed with \"`aws`\" or \"`ssm`\"
+    - A parameter name can't be prefixed with "`aws`" or "`ssm`"
       (case-insensitive).
 
     - Parameter names can include only the following symbols and letters:
@@ -2477,15 +2463,16 @@ class PutParameterInputDict(TypedDict, total=False):
 
     Note:
         The reported maximum length of 2048 characters for a parameter name
-        includes 1037 characters that are reserved for internal use by Systems
-        Manager. The maximum length for a parameter name that you specify is
-        1011 characters.
+        includes 1037 characters that are reserved for internal use by
+        Systems Manager. The maximum length for a parameter name that you
+        specify is 1011 characters.
 
-        This count of 1011 characters includes the characters in the ARN that
-        precede the name you specify. This ARN length will vary depending on
-        your partition and Region. For example, the following 45 characters
-        count toward the 1011 character maximum for a parameter created in the
-        US East (Ohio) Region: `arn:aws:ssm:us-east-2:111122223333:parameter/`.
+        This count of 1011 characters includes the characters in the ARN
+        that precede the name you specify. This ARN length will vary
+        depending on your partition and Region. For example, the following
+        45 characters count toward the 1011 character maximum for a
+        parameter created in the US East (Ohio) Region:
+        `arn:aws:ssm:us-east-2:111122223333:parameter/`.
     """
     description: str | None
     """
@@ -2503,15 +2490,16 @@ class PutParameterInputDict(TypedDict, total=False):
 
     Note:
         Parameters can't be referenced or nested in the values of other
-        parameters. You can't include values wrapped in double brackets `{{}}`
-        or `{{ssm:`*`parameter-name`*`}}` in a parameter value.
+        parameters. You can't include values wrapped in double brackets
+        `{{}}` or `{{ssm:parameter-name}}` in a parameter value.
     """
     type: str | None
     """
     The type of parameter that you want to create.
 
     Note:
-        `SecureString` isn't currently supported for CloudFormation templates.
+        `SecureString` isn't currently supported for CloudFormation
+        templates.
 
     Items in a `StringList` must be separated by a comma (,). You can't use
     other punctuation or special character to escape items in the list. If
@@ -2519,8 +2507,9 @@ class PutParameterInputDict(TypedDict, total=False):
     data type.
 
     Warning:
-        Specifying a parameter type isn't required when updating a parameter.
-        You must specify a parameter type when creating a parameter.
+        Specifying a parameter type isn't required when updating a
+        parameter. You must specify a parameter type when creating a
+        parameter.
     """
     key_id: str | None
     """
@@ -2554,9 +2543,7 @@ class PutParameterInputDict(TypedDict, total=False):
     pairs:
 
     - `Key=Resource,Value=S3bucket`
-
     - `Key=OS,Value=Windows`
-
     - `Key=ParameterType,Value=LicenseKey`
 
     Note:
@@ -2625,11 +2612,8 @@ class PutParameterInputDict(TypedDict, total=False):
     Options that require an advanced parameter include the following:
 
     - The content size of the parameter is more than 4 KB.
-
     - The parameter uses a parameter policy.
-
     - The parameter uses the `url`, `json`, or `jsonc` data type.
-
     - More than 10,000 parameters already exist in your Amazon Web Services
       account in the current Amazon Web Services Region.
 
@@ -2674,35 +2658,20 @@ class PutParameterInputDict(TypedDict, total=False):
     **The following data type values are supported.**
 
     - `text`
-
     - `aws:ec2:image`
-
     - `aws:ssm:integration`
-
     - `aws:region`
-
     - `aws:account:id`
-
     - `boolean`
-
     - `integer`
-
     - `float`
-
     - `binary`
-
     - `hostname`
-
     - `email`
-
     - `ipv4-address`
-
     - `ipv6-address`
-
     - `url`
-
     - `json`
-
     - `jsonc`
 
     For more information about the supported data types, see [Working with
@@ -2712,11 +2681,11 @@ class PutParameterInputDict(TypedDict, total=False):
     Note:
         Regardless of a parameter's data type, the Parameter Store API
         operations that retrieve parameters, such as `GetParameter`,
-        `GetParameters`, and `GetParametersByPath`, return the parameter value
-        as a string. For example, if a parameter has the data type `integer` and
-        the value `443`, `GetParameter` returns the value as the string `"443"`.
-        Convert the value to the type your application needs after you retrieve
-        it.
+        `GetParameters`, and `GetParametersByPath`, return the parameter
+        value as a string. For example, if a parameter has the data type
+        `integer` and the value `443`, `GetParameter` returns the value as
+        the string `"443"`. Convert the value to the type your application
+        needs after you retrieve it.
 
     When you create a `String` parameter and specify `aws:ec2:image`, Amazon
     Web Services Systems Manager validates the parameter value is in the
@@ -2724,22 +2693,23 @@ class PutParameterInputDict(TypedDict, total=False):
     AMI is available in your Amazon Web Services account.
 
     Note:
-        If the action is successful, the service sends back an HTTP 200 response
-        which indicates a successful `PutParameter` call for all cases except
-        for data type `aws:ec2:image`. If you call `PutParameter` with
-        `aws:ec2:image` data type, a successful HTTP 200 response does not
-        guarantee that your parameter was successfully created or updated. The
-        `aws:ec2:image` value is validated asynchronously, and the
-        `PutParameter` call returns before the validation is complete. If you
-        submit an invalid AMI value, the PutParameter operation will return
-        success, but the asynchronous validation will fail and the parameter
-        will not be created or updated. To monitor whether your `aws:ec2:image`
-        parameters are created successfully, see [Setting up notifications or
-        trigger actions based on Parameter Store
-        events](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-cwe.html).
-        For more information about AMI format validation , see [Native parameter
-        support for Amazon Machine Image
-        IDs](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-ec2-aliases.html).
+        If the action is successful, the service sends back an HTTP 200
+        response which indicates a successful `PutParameter` call for all
+        cases except for data type `aws:ec2:image`. If you call
+        `PutParameter` with `aws:ec2:image` data type, a successful HTTP 200
+        response does not guarantee that your parameter was successfully
+        created or updated. The `aws:ec2:image` value is validated
+        asynchronously, and the `PutParameter` call returns before the
+        validation is complete. If you submit an invalid AMI value, the
+        PutParameter operation will return success, but the asynchronous
+        validation will fail and the parameter will not be created or
+        updated. To monitor whether your `aws:ec2:image` parameters are
+        created successfully, see [Setting up notifications or trigger
+        actions based on Parameter Store
+    events](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-cwe.html).
+        For more information about AMI format validation , see [Native
+        parameter support for Amazon Machine Image
+    IDs](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-ec2-aliases.html).
     """
 
 @dataclass(kw_only=True)
@@ -2854,7 +2824,6 @@ class RegisterDefaultHostManagementConfigurationInput(_SerdeShape):
     this value depends on the permission model:
 
     - If `PermissionModel` is `SELF_MANAGED`, this value is required.
-
     - If `PermissionModel` is `SERVICE_MANAGED`, this value must not be set.
     """
     overwrite: bool | None = ...
@@ -2892,7 +2861,6 @@ class RegisterDefaultHostManagementConfigurationInputDict(TypedDict, total=False
     this value depends on the permission model:
 
     - If `PermissionModel` is `SELF_MANAGED`, this value is required.
-
     - If `PermissionModel` is `SERVICE_MANAGED`, this value must not be set.
     """
     overwrite: bool | None
@@ -3008,39 +2976,40 @@ class RegisterTargetWithMaintenanceWindowInput(_SerdeShape):
     managed nodes to run commands on when the maintenance window runs.
 
     Note:
-        If a single maintenance window task is registered with multiple targets,
-        its task invocations occur sequentially and not in parallel. If your
-        task must run on multiple targets at the same time, register a task for
-        each target individually and assign each task the same priority level.
+        If a single maintenance window task is registered with multiple
+        targets, its task invocations occur sequentially and not in
+        parallel. If your task must run on multiple targets at the same
+        time, register a task for each target individually and assign each
+        task the same priority level.
 
     You can specify targets using managed node IDs, resource group names, or
     tags that have been applied to managed nodes.
 
     **Example 1**: Specify managed node IDs
 
-    `Key=InstanceIds,Values=``<instance-id-1>`{=html}`,``<instance-id-2>`{=html}`,``<instance-id-3>`{=html}
+    `Key=InstanceIds,Values=<instance-id-1>,<instance-id-2>,<instance-id-3>`
 
     **Example 2**: Use tag key-pairs applied to managed nodes
 
-    `Key=tag:``<my-tag-key>`{=html}`,Values=``<my-tag-value-1>`{=html}`,``<my-tag-value-2>`{=html}
+    `Key=tag:<my-tag-key>,Values=<my-tag-value-1>,<my-tag-value-2>`
 
     **Example 3**: Use tag-keys applied to managed nodes
 
-    `Key=tag-key,Values=``<my-tag-key-1>`{=html}`,``<my-tag-key-2>`{=html}
+    `Key=tag-key,Values=<my-tag-key-1>,<my-tag-key-2>`
 
     **Example 4**: Use resource group names
 
-    `Key=resource-groups:Name,Values=``<resource-group-name>`{=html}
+    `Key=resource-groups:Name,Values=<resource-group-name>`
 
     **Example 5**: Use filters for resource group types
 
-    `Key=resource-groups:ResourceTypeFilters,Values=``<resource-type-1>`{=html}`,``<resource-type-2>`{=html}
+    `Key=resource-groups:ResourceTypeFilters,Values=<resource-type-1>,<resource-type-2>`
 
     Note:
-        For `Key=resource-groups:ResourceTypeFilters`, specify resource types in
-        the following format
+        For `Key=resource-groups:ResourceTypeFilters`, specify resource
+        types in the following format
 
-        `Key=resource-groups:ResourceTypeFilters,Values=AWS::EC2::INSTANCE,AWS::EC2::VPC`
+    `Key=resource-groups:ResourceTypeFilters,Values=AWS::EC2::INSTANCE,AWS::EC2::VPC`
 
     For more information about these examples formats, including the best
     use case for each one, see [Examples: Register targets with a
@@ -3078,39 +3047,40 @@ class RegisterTargetWithMaintenanceWindowInputDict(TypedDict, total=False):
     managed nodes to run commands on when the maintenance window runs.
 
     Note:
-        If a single maintenance window task is registered with multiple targets,
-        its task invocations occur sequentially and not in parallel. If your
-        task must run on multiple targets at the same time, register a task for
-        each target individually and assign each task the same priority level.
+        If a single maintenance window task is registered with multiple
+        targets, its task invocations occur sequentially and not in
+        parallel. If your task must run on multiple targets at the same
+        time, register a task for each target individually and assign each
+        task the same priority level.
 
     You can specify targets using managed node IDs, resource group names, or
     tags that have been applied to managed nodes.
 
     **Example 1**: Specify managed node IDs
 
-    `Key=InstanceIds,Values=``<instance-id-1>`{=html}`,``<instance-id-2>`{=html}`,``<instance-id-3>`{=html}
+    `Key=InstanceIds,Values=<instance-id-1>,<instance-id-2>,<instance-id-3>`
 
     **Example 2**: Use tag key-pairs applied to managed nodes
 
-    `Key=tag:``<my-tag-key>`{=html}`,Values=``<my-tag-value-1>`{=html}`,``<my-tag-value-2>`{=html}
+    `Key=tag:<my-tag-key>,Values=<my-tag-value-1>,<my-tag-value-2>`
 
     **Example 3**: Use tag-keys applied to managed nodes
 
-    `Key=tag-key,Values=``<my-tag-key-1>`{=html}`,``<my-tag-key-2>`{=html}
+    `Key=tag-key,Values=<my-tag-key-1>,<my-tag-key-2>`
 
     **Example 4**: Use resource group names
 
-    `Key=resource-groups:Name,Values=``<resource-group-name>`{=html}
+    `Key=resource-groups:Name,Values=<resource-group-name>`
 
     **Example 5**: Use filters for resource group types
 
-    `Key=resource-groups:ResourceTypeFilters,Values=``<resource-type-1>`{=html}`,``<resource-type-2>`{=html}
+    `Key=resource-groups:ResourceTypeFilters,Values=<resource-type-1>,<resource-type-2>`
 
     Note:
-        For `Key=resource-groups:ResourceTypeFilters`, specify resource types in
-        the following format
+        For `Key=resource-groups:ResourceTypeFilters`, specify resource
+        types in the following format
 
-        `Key=resource-groups:ResourceTypeFilters,Values=AWS::EC2::INSTANCE,AWS::EC2::VPC`
+    `Key=resource-groups:ResourceTypeFilters,Values=AWS::EC2::INSTANCE,AWS::EC2::VPC`
 
     For more information about these examples formats, including the best
     use case for each one, see [Examples: Register targets with a
@@ -3163,18 +3133,18 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
         One or more targets must be specified for maintenance window Run
         Command-type tasks. Depending on the task, targets are optional for
         other maintenance window task types (Automation, Lambda, and Step
-        Functions). For more information about running tasks that don't specify
-        targets, see [Registering maintenance window tasks without
-        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+        Functions). For more information about running tasks that don't
+        specify targets, see [Registering maintenance window tasks without
+    targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         in the *Amazon Web Services Systems Manager User Guide*.
 
     Specify managed nodes using the following format:
 
-    `Key=InstanceIds,Values=``<instance-id-1>`{=html}`,``<instance-id-2>`{=html}
+    `Key=InstanceIds,Values=<instance-id-1>,<instance-id-2>`
 
     Specify maintenance window targets using the following format:
 
-    `Key=WindowTargetIds,Values=``<window-target-id-1>`{=html}`,``<window-target-id-2>`{=html}
+    `Key=WindowTargetIds,Values=<window-target-id-1>,<window-target-id-2>`
     """
     task_arn: str | None = ...
     """The ARN of the task to run."""
@@ -3204,11 +3174,11 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
     The parameters that should be passed to the task when it is run.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
     """
     task_invocation_parameters: MaintenanceWindowTaskInvocationParameters | None = ...
     """
@@ -3227,15 +3197,15 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
     The maximum number of targets this task can be run for, in parallel.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     max_errors: str | None = ...
     """
@@ -3243,15 +3213,15 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
     scheduled.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     logging_info: LoggingInfo | None = ...
     """
@@ -3259,12 +3229,12 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
     Service (Amazon S3) bucket to write managed node-level logs to.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None = ...
@@ -3290,7 +3260,6 @@ class RegisterTaskWithMaintenanceWindowInput(_SerdeShape):
       - For Automation, Lambda, Step Functions tasks: When the cutoff time
         is reached, any task invocations that are already running continue,
         but no new task invocations are started.
-
       - For Run Command tasks: When the cutoff time is reached, the system
         sends a CancelCommand operation that attempts to cancel the command
         associated with the task. However, there is no guarantee that the
@@ -3314,18 +3283,18 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
         One or more targets must be specified for maintenance window Run
         Command-type tasks. Depending on the task, targets are optional for
         other maintenance window task types (Automation, Lambda, and Step
-        Functions). For more information about running tasks that don't specify
-        targets, see [Registering maintenance window tasks without
-        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+        Functions). For more information about running tasks that don't
+        specify targets, see [Registering maintenance window tasks without
+    targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         in the *Amazon Web Services Systems Manager User Guide*.
 
     Specify managed nodes using the following format:
 
-    `Key=InstanceIds,Values=``<instance-id-1>`{=html}`,``<instance-id-2>`{=html}
+    `Key=InstanceIds,Values=<instance-id-1>,<instance-id-2>`
 
     Specify maintenance window targets using the following format:
 
-    `Key=WindowTargetIds,Values=``<window-target-id-1>`{=html}`,``<window-target-id-2>`{=html}
+    `Key=WindowTargetIds,Values=<window-target-id-1>,<window-target-id-2>`
     """
     task_arn: Required[str]
     """The ARN of the task to run."""
@@ -3360,11 +3329,11 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
     The parameters that should be passed to the task when it is run.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
     """
     task_invocation_parameters: (
         MaintenanceWindowTaskInvocationParameters
@@ -3387,15 +3356,15 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
     The maximum number of targets this task can be run for, in parallel.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     max_errors: str | None
     """
@@ -3403,15 +3372,15 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
     scheduled.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     logging_info: LoggingInfo | LoggingInfoDict | None
     """
@@ -3419,12 +3388,12 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
     Service (Amazon S3) bucket to write managed node-level logs to.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None
@@ -3450,7 +3419,6 @@ class RegisterTaskWithMaintenanceWindowInputDict(TypedDict, total=False):
       - For Automation, Lambda, Step Functions tasks: When the cutoff time
         is reached, any task invocations that are already running continue,
         but no new task invocations are started.
-
       - For Run Command tasks: When the cutoff time is reached, the system
         sends a CancelCommand operation that attempts to cancel the command
         associated with the task. However, there is no guarantee that the
@@ -3519,8 +3487,9 @@ class RemoveTagsFromResourceInput(_SerdeShape):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. Specify the name of the managed node in the
-        following format: `mi-`*`ID_number`*` `. For example, `mi-1a2b3c4d5e6f`.
+        on-premises managed nodes. Specify the name of the managed node in
+        the following format: `mi-ID_number `. For example,
+        `mi-1a2b3c4d5e6f`.
     """
     resource_id: str | None = ...
     """
@@ -3546,8 +3515,8 @@ class RemoveTagsFromResourceInput(_SerdeShape):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. Specify the name of the managed node in the
-        following format: mi-ID_number. For example, mi-1a2b3c4d5e6f.
+        on-premises managed nodes. Specify the name of the managed node in
+        the following format: mi-ID_number. For example, mi-1a2b3c4d5e6f.
     """
     tag_keys: list[str] | None = ...
     """Tag keys that you want to remove from the specified resource."""
@@ -3561,8 +3530,9 @@ class RemoveTagsFromResourceInputDict(TypedDict, total=False):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. Specify the name of the managed node in the
-        following format: `mi-`*`ID_number`*` `. For example, `mi-1a2b3c4d5e6f`.
+        on-premises managed nodes. Specify the name of the managed node in
+        the following format: `mi-ID_number `. For example,
+        `mi-1a2b3c4d5e6f`.
     """
     resource_id: Required[str]
     """
@@ -3588,8 +3558,8 @@ class RemoveTagsFromResourceInputDict(TypedDict, total=False):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. Specify the name of the managed node in the
-        following format: mi-ID_number. For example, mi-1a2b3c4d5e6f.
+        on-premises managed nodes. Specify the name of the managed node in
+        the following format: mi-ID_number. For example, mi-1a2b3c4d5e6f.
     """
     tag_keys: Required[Sequence[str]]
     """Tag keys that you want to remove from the specified resource."""
@@ -3616,23 +3586,14 @@ class ResetServiceSettingInput(_SerdeShape):
     setting ID can be one of the following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
     """
 
@@ -3645,23 +3606,14 @@ class ResetServiceSettingInputDict(TypedDict, total=False):
     setting ID can be one of the following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
     """
 
@@ -4277,7 +4229,7 @@ class ResumeSessionOutput(_SerdeShape):
     A URL back to SSM Agent on the managed node that the Session Manager
     client uses to send commands and receive output from the managed node.
     Format:
-    `wss://ssmmessages.`**`region`**`.amazonaws.com/v1/data-channel/`**`session-id`**`?stream=(input|output)`.
+    `wss://ssmmessages.region.amazonaws.com/v1/data-channel/session-id?stream=(input|output)`.
 
     **region** represents the Region identifier for an Amazon Web Services
     Region supported by Amazon Web Services Systems Manager, such as
@@ -4322,7 +4274,8 @@ class Runbook(_SerdeShape):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
 
     document_name: str
@@ -4582,22 +4535,22 @@ class SendCommandInput(_SerdeShape):
     in the *Amazon Web Services Systems Manager User Guide*.
 
     Note:
-        If you specify a document name or ARN that hasn't been shared with your
-        account, you receive an `InvalidDocument` error.
+        If you specify a document name or ARN that hasn't been shared with
+        your account, you receive an `InvalidDocument` error.
     """
     document_version: str | None = ...
     """
     The SSM document version to use in the request. You can specify
-    $DEFAULT, $LATEST, or a specific version number. If you run commands
-    by using the Command Line Interface (Amazon Web Services CLI), then you
+    $DEFAULT, $LATEST, or a specific version number. If you run commands by
+    using the Command Line Interface (Amazon Web Services CLI), then you
     must escape the first two options by using a backslash. If you specify a
     version number, then you don't need to use the backslash. For example:
 
-    \\--document-version \"\\$DEFAULT\"
+    --document-version "\\$DEFAULT"
 
-    \\--document-version \"\\$LATEST\"
+    --document-version "\\$LATEST"
 
-    \\--document-version \"3\"
+    --document-version "3"
     """
     document_hash: str | None = ...
     """
@@ -4734,22 +4687,22 @@ class SendCommandInputDict(TypedDict, total=False):
     in the *Amazon Web Services Systems Manager User Guide*.
 
     Note:
-        If you specify a document name or ARN that hasn't been shared with your
-        account, you receive an `InvalidDocument` error.
+        If you specify a document name or ARN that hasn't been shared with
+        your account, you receive an `InvalidDocument` error.
     """
     document_version: str | None
     """
     The SSM document version to use in the request. You can specify
-    $DEFAULT, $LATEST, or a specific version number. If you run commands
-    by using the Command Line Interface (Amazon Web Services CLI), then you
+    $DEFAULT, $LATEST, or a specific version number. If you run commands by
+    using the Command Line Interface (Amazon Web Services CLI), then you
     must escape the first two options by using a backslash. If you specify a
     version number, then you don't need to use the backslash. For example:
 
-    \\--document-version \"\\$DEFAULT\"
+    --document-version "\\$DEFAULT"
 
-    \\--document-version \"\\$LATEST\"
+    --document-version "\\$LATEST"
 
-    \\--document-version \"3\"
+    --document-version "3"
     """
     document_hash: str | None
     """
@@ -4896,9 +4849,9 @@ class ServiceSetting(_SerdeShape):
     service or a feature of a service. For example, if an Amazon Web
     Services service charges money to the account based on feature or
     service usage, then the Amazon Web Services service team might create a
-    default setting of \"false\". This means the user can't use this
-    feature unless they change the setting to \"true\" and intentionally opt
-    in for a paid feature.
+    default setting of "false". This means the user can't use this feature
+    unless they change the setting to "true" and intentionally opt in for a
+    paid feature.
 
     Services map a `SettingId` object to a setting value. Amazon Web
     Services services teams define the default value for a `SettingId`. You
@@ -4929,10 +4882,8 @@ class ServiceSetting(_SerdeShape):
 
     - Default: The current setting uses a default value provisioned by the
       Amazon Web Services service team.
-
     - Customized: The current setting use a custom value specified by the
       customer.
-
     - PendingUpdate: The current setting uses a default or custom value, but
       a setting change request is pending approval.
     """
@@ -4962,7 +4913,7 @@ class Session(_SerdeShape):
     target: str | None = ...
     """The managed node that the Session Manager session connected to."""
     status: str | None = ...
-    """The status of the session. For example, \"Connected\" or \"Terminated\"."""
+    """The status of the session. For example, "Connected" or "Terminated"."""
     start_date: datetime | None = ...
     """The date and time, in ISO-8601 Extended format, when the session began."""
     end_date: datetime | None = ...
@@ -5021,15 +4972,10 @@ class SessionFilter(_SerdeShape):
       with that status. Status values you can specify include:
 
       - Connected
-
       - Connecting
-
       - Disconnected
-
       - Terminated
-
       - Terminating
-
       - Failed
 
     - SessionId: Specify a session ID to return details about the session.
@@ -5062,15 +5008,10 @@ class SessionFilterDict(TypedDict, total=False):
       with that status. Status values you can specify include:
 
       - Connected
-
       - Connecting
-
       - Disconnected
-
       - Terminated
-
       - Terminating
-
       - Failed
 
     - SessionId: Specify a session ID to return details about the session.
@@ -5329,15 +5270,14 @@ class StartAutomationExecutionInput(_SerdeShape):
     following key-value pairs:
 
     - `Key=environment,Value=test`
-
     - `Key=OS,Value=Windows`
 
     Note:
         The `Array Members` maximum value is reported as 1000. This number
         includes capacity reserved for internal operations. When calling the
-        `StartAutomationExecution` action, you can specify a maximum of 5 tags.
-        You can, however, use the AddTagsToResource action to add up to a total
-        of 50 tags to an existing automation configuration.
+        `StartAutomationExecution` action, you can specify a maximum of 5
+        tags. You can, however, use the AddTagsToResource action to add up
+        to a total of 50 tags to an existing automation configuration.
     """
     alarm_configuration: AlarmConfiguration | None = ...
     """The CloudWatch alarm you want to apply to your automation."""
@@ -5445,15 +5385,14 @@ class StartAutomationExecutionInputDict(TypedDict, total=False):
     following key-value pairs:
 
     - `Key=environment,Value=test`
-
     - `Key=OS,Value=Windows`
 
     Note:
         The `Array Members` maximum value is reported as 1000. This number
         includes capacity reserved for internal operations. When calling the
-        `StartAutomationExecution` action, you can specify a maximum of 5 tags.
-        You can, however, use the AddTagsToResource action to add up to a total
-        of 50 tags to an existing automation configuration.
+        `StartAutomationExecution` action, you can specify a maximum of 5
+        tags. You can, however, use the AddTagsToResource action to add up
+        to a total of 50 tags to an existing automation configuration.
     """
     alarm_configuration: AlarmConfiguration | AlarmConfigurationDict | None
     """The CloudWatch alarm you want to apply to your automation."""
@@ -5489,7 +5428,8 @@ class StartChangeRequestExecutionInput(_SerdeShape):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     document_name: str | None = ...
     """
@@ -5526,11 +5466,11 @@ class StartChangeRequestExecutionInput(_SerdeShape):
     change request that bypasses approver review.
 
     Note:
-        Change Calendar restrictions are not bypassed in this scenario. If the
-        state of an associated calendar is `CLOSED`, change freeze approvers
-        must still grant permission for this change request to run. If they
-        don't, the change won't be processed until the calendar state is again
-        `OPEN`.
+        Change Calendar restrictions are not bypassed in this scenario. If
+        the state of an associated calendar is `CLOSED`, change freeze
+        approvers must still grant permission for this change request to
+        run. If they don't, the change won't be processed until the calendar
+        state is again `OPEN`.
     """
     runbooks: list[Runbook] | None = ...
     """
@@ -5539,7 +5479,8 @@ class StartChangeRequestExecutionInput(_SerdeShape):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     tags: list[Tag] | None = ...
     """
@@ -5551,15 +5492,14 @@ class StartChangeRequestExecutionInput(_SerdeShape):
     could specify the following key-value pairs:
 
     - `Key=Environment,Value=Production`
-
     - `Key=Region,Value=us-east-2`
 
     Note:
         The `Array Members` maximum value is reported as 1000. This number
         includes capacity reserved for internal operations. When calling the
         `StartChangeRequestExecution` action, you can specify a maximum of 5
-        tags. You can, however, use the AddTagsToResource action to add up to a
-        total of 50 tags to an existing change request configuration.
+        tags. You can, however, use the AddTagsToResource action to add up
+        to a total of 50 tags to an existing change request configuration.
     """
     scheduled_end_time: datetime | None = ...
     """
@@ -5584,7 +5524,8 @@ class StartChangeRequestExecutionInputDict(TypedDict, total=False):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     document_name: Required[str]
     """
@@ -5621,11 +5562,11 @@ class StartChangeRequestExecutionInputDict(TypedDict, total=False):
     change request that bypasses approver review.
 
     Note:
-        Change Calendar restrictions are not bypassed in this scenario. If the
-        state of an associated calendar is `CLOSED`, change freeze approvers
-        must still grant permission for this change request to run. If they
-        don't, the change won't be processed until the calendar state is again
-        `OPEN`.
+        Change Calendar restrictions are not bypassed in this scenario. If
+        the state of an associated calendar is `CLOSED`, change freeze
+        approvers must still grant permission for this change request to
+        run. If they don't, the change won't be processed until the calendar
+        state is again `OPEN`.
     """
     runbooks: Required[Sequence[Runbook | RunbookDict]]
     """
@@ -5634,7 +5575,8 @@ class StartChangeRequestExecutionInputDict(TypedDict, total=False):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -5646,15 +5588,14 @@ class StartChangeRequestExecutionInputDict(TypedDict, total=False):
     could specify the following key-value pairs:
 
     - `Key=Environment,Value=Production`
-
     - `Key=Region,Value=us-east-2`
 
     Note:
         The `Array Members` maximum value is reported as 1000. This number
         includes capacity reserved for internal operations. When calling the
         `StartChangeRequestExecution` action, you can specify a maximum of 5
-        tags. You can, however, use the AddTagsToResource action to add up to a
-        total of 50 tags to an existing change request configuration.
+        tags. You can, however, use the AddTagsToResource action to add up
+        to a total of 50 tags to an existing change request configuration.
     """
     scheduled_end_time: datetime | None
     """
@@ -5819,7 +5760,7 @@ class StartSessionOutput(_SerdeShape):
     """
     A URL back to SSM Agent on the managed node that the Session Manager
     client uses to send commands and receive output from the node. Format:
-    `wss://ssmmessages.`**`region`**`.amazonaws.com/v1/data-channel/`**`session-id`**`?stream=(input|output)`
+    `wss://ssmmessages.region.amazonaws.com/v1/data-channel/session-id?stream=(input|output)`
 
     **region** represents the Region identifier for an Amazon Web Services
     Region supported by Amazon Web Services Systems Manager, such as
@@ -6052,9 +5993,9 @@ class Target(_SerdeShape):
         One or more targets must be specified for maintenance window Run
         Command-type tasks. Depending on the task, targets are optional for
         other maintenance window task types (Automation, Lambda, and Step
-        Functions). For more information about running tasks that don't specify
-        targets, see [Registering maintenance window tasks without
-        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+        Functions). For more information about running tasks that don't
+        specify targets, see [Registering maintenance window tasks without
+    targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         in the *Amazon Web Services Systems Manager User Guide*.
 
     Supported formats include the following.
@@ -6074,15 +6015,14 @@ class Target(_SerdeShape):
     - To target all instances in the Amazon Web Services Region:
 
       - `Key=AWS::EC2::Instance,Values=*`
-
       - `Key=InstanceIds,Values=*`
 
     - Automation only, to target Microsoft Azure or Google Cloud Platform
       (GCP) resources:
 
       - `Key=CloudConnector,Values=cloud-connector-id`
-
-      - `Key=CloudConnector,Values={"CloudConnectorId":"cloud-connector-id","SsmManagedNodeFilter":"MANAGED","CloudProviderRegions":["eastus"]}`
+      -
+    `Key=CloudConnector,Values={"CloudConnectorId":"cloud-connector-id","SsmManagedNodeFilter":"MANAGED","CloudProviderRegions":["eastus"]}`
 
       Instead of `CloudConnector`, you can use `AzureCloudConnector` or
       `GcpCloudConnector` for a cloud connector to that provider. You must
@@ -6093,11 +6033,9 @@ class Target(_SerdeShape):
 
       - For both providers: `SsmManagedNodeFilter`, which filters VMs by
         whether they are Systems Manager managed nodes.
-
       - For Microsoft Azure: `CloudProviderRegions`, `AzureSubscriptions`,
         `AzureResourceGroups`, `AzureTag`, `AzureVmPowerStates`, and
         `AzureResourceType`.
-
       - For GCP: `Zones`, `GcpProjects`, `IncludesLabels`, `ExcludesLabels`,
         `GcpInstanceStates`, `OsPolicyComplianceFilter`,
         `OsPolicyOrchestratorName`, `OsPolicyOrchestratorId`, and
@@ -6105,7 +6043,7 @@ class Target(_SerdeShape):
 
       For descriptions, valid values, and defaults of these keys, see [Cloud
       Connector target
-      reference](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-cloud-connector-target.html)
+    reference](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-cloud-connector-target.html)
       in the *Amazon Web Services Systems Manager User Guide*.
 
     **For Run Command and Maintenance Windows:**
@@ -6118,7 +6056,8 @@ class Target(_SerdeShape):
 
     - Additionally, Maintenance Windows support targeting resource types:
 
-      - `Key=resource-groups:ResourceTypeFilters,Values=resource-type-1,resource-type-2`
+      -
+    `Key=resource-groups:ResourceTypeFilters,Values=resource-type-1,resource-type-2`
 
     **For State Manager:**
 
@@ -6134,8 +6073,8 @@ class Target(_SerdeShape):
       Azure or Google Cloud Platform (GCP) resources:
 
       - `Key=CloudConnector,Values=cloud-connector-id`
-
-      - `Key=CloudConnector,Values={"CloudConnectorId":"cloud-connector-id","SsmManagedNodeFilter":"UNMANAGED"}`
+      -
+    `Key=CloudConnector,Values={"CloudConnectorId":"cloud-connector-id","SsmManagedNodeFilter":"UNMANAGED"}`
 
       Supported JSON keys: `CloudConnectorId` (required),
       `SsmManagedNodeFilter`, and `CloudProviderRegions`.
@@ -6344,9 +6283,9 @@ class TargetLocationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class TargetNotConnected(ServiceError, _SerdeShape):
     """
-    The specified target managed node for the session isn't fully
-    configured for use with Session Manager. For more information, see
-    [Setting up Session
+    The specified target managed node for the session isn't fully configured
+    for use with Session Manager. For more information, see [Setting up
+    Session
     Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started.html)
     in the *Amazon Web Services Systems Manager User Guide*. This error is
     also returned if you attempt to start a session on a managed node that
@@ -6585,8 +6524,8 @@ class UnsupportedFeatureRequiredException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class UnsupportedInventoryItemContextException(ServiceError, _SerdeShape):
     """
-    The `Context` attribute that you specified for the `InventoryItem`
-    isn't allowed for this inventory type. You can only use the `Context`
+    The `Context` attribute that you specified for the `InventoryItem` isn't
+    allowed for this inventory type. You can only use the `Context`
     attribute with inventory types like `AWS:ComplianceItem`.
     """
 
@@ -6660,9 +6599,9 @@ class UnsupportedParameterType(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class UnsupportedPlatformType(ServiceError, _SerdeShape):
     """
-    The document doesn't support the platform type of the given managed
-    node IDs. For example, you sent an document for a Windows managed node
-    to a Linux node.
+    The document doesn't support the platform type of the given managed node
+    IDs. For example, you sent an document for a Windows managed node to a
+    Linux node.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6691,12 +6630,12 @@ class UpdateAssociationInput(_SerdeShape):
 
     Warning:
         State Manager doesn't support running associations that use a new
-        version of a document if that document is shared from another account.
-        State Manager always runs the `default` version of a document if shared
-        from another account, even though the Systems Manager console shows that
-        a new version was processed. If you want to run an association using a
-        new version of a document shared form another account, you must set the
-        document version to `default`.
+        version of a document if that document is shared from another
+        account. State Manager always runs the `default` version of a
+        document if shared from another account, even though the Systems
+        Manager console shows that a new version was processed. If you want
+        to run an association using a new version of a document shared form
+        another account, you must set the document version to `default`.
     """
     schedule_expression: str | None = ...
     """
@@ -6717,7 +6656,7 @@ class UpdateAssociationInput(_SerdeShape):
     from other Amazon Web Services accounts, you must specify the complete
     SSM document ARN, in the following format:
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:aws:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -6878,11 +6817,9 @@ class UpdateAssociationInput(_SerdeShape):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_UpdateAssociation.html#systemsmanager-UpdateAssociation-request-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is updated, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      updated, but only according to the specified schedule.
     """
     target_maps: list[dict[str, list[str]]] | None = ...
     """
@@ -6909,8 +6846,8 @@ class UpdateAssociationInput(_SerdeShape):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 class UpdateAssociationInputDict(TypedDict, total=False):
@@ -6930,12 +6867,12 @@ class UpdateAssociationInputDict(TypedDict, total=False):
 
     Warning:
         State Manager doesn't support running associations that use a new
-        version of a document if that document is shared from another account.
-        State Manager always runs the `default` version of a document if shared
-        from another account, even though the Systems Manager console shows that
-        a new version was processed. If you want to run an association using a
-        new version of a document shared form another account, you must set the
-        document version to `default`.
+        version of a document if that document is shared from another
+        account. State Manager always runs the `default` version of a
+        document if shared from another account, even though the Systems
+        Manager console shows that a new version was processed. If you want
+        to run an association using a new version of a document shared form
+        another account, you must set the document version to `default`.
     """
     schedule_expression: str | None
     """
@@ -6958,7 +6895,7 @@ class UpdateAssociationInputDict(TypedDict, total=False):
     from other Amazon Web Services accounts, you must specify the complete
     SSM document ARN, in the following format:
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:aws:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -7119,11 +7056,9 @@ class UpdateAssociationInputDict(TypedDict, total=False):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_UpdateAssociation.html#systemsmanager-UpdateAssociation-request-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is updated, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      updated, but only according to the specified schedule.
     """
     target_maps: Sequence[Mapping[str, Sequence[str]]] | None
     """
@@ -7150,8 +7085,8 @@ class UpdateAssociationInputDict(TypedDict, total=False):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 @dataclass(kw_only=True)
@@ -7329,8 +7264,8 @@ class UpdateDocumentInput(_SerdeShape):
 
     Note:
         If you change a document version for a State Manager association,
-        Systems Manager immediately runs the association unless you previously
-        specifed the `apply-only-at-cron-interval` parameter.
+        Systems Manager immediately runs the association unless you
+        previously specifed the `apply-only-at-cron-interval` parameter.
     """
     document_format: str | None = ...
     """
@@ -7345,9 +7280,7 @@ class UpdateDocumentInput(_SerdeShape):
     values include the following:
 
     - `AWS` - The document runs against Amazon Web Services resources.
-
     - `Azure` - The document runs against Microsoft Azure resources.
-
     - `GCP` - The document runs against Google Cloud resources.
 
     If you don't specify a value, the new version uses the cloud providers
@@ -7388,8 +7321,8 @@ class UpdateDocumentInputDict(TypedDict, total=False):
 
     Note:
         If you change a document version for a State Manager association,
-        Systems Manager immediately runs the association unless you previously
-        specifed the `apply-only-at-cron-interval` parameter.
+        Systems Manager immediately runs the association unless you
+        previously specifed the `apply-only-at-cron-interval` parameter.
     """
     document_format: str | None
     """
@@ -7404,9 +7337,7 @@ class UpdateDocumentInputDict(TypedDict, total=False):
     values include the following:
 
     - `AWS` - The document runs against Amazon Web Services resources.
-
     - `Azure` - The document runs against Microsoft Azure resources.
-
     - `GCP` - The document runs against Google Cloud resources.
 
     If you don't specify a value, the new version uses the cloud providers
@@ -7483,8 +7414,8 @@ class UpdateMaintenanceWindowInput(_SerdeShape):
     activation of the maintenance window until the specified future date.
 
     Note:
-        When using a rate schedule, if you provide a start date that occurs in
-        the past, the current date and time are used as the start date.
+        When using a rate schedule, if you provide a start date that occurs
+        in the past, the current date and time are used as the start date.
     """
     end_date: str | None = ...
     """
@@ -7502,9 +7433,9 @@ class UpdateMaintenanceWindowInput(_SerdeShape):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None = ...
     """
@@ -7556,8 +7487,8 @@ class UpdateMaintenanceWindowInputDict(TypedDict, total=False):
     activation of the maintenance window until the specified future date.
 
     Note:
-        When using a rate schedule, if you provide a start date that occurs in
-        the past, the current date and time are used as the start date.
+        When using a rate schedule, if you provide a start date that occurs
+        in the past, the current date and time are used as the start date.
     """
     end_date: str | None
     """
@@ -7575,9 +7506,9 @@ class UpdateMaintenanceWindowInputDict(TypedDict, total=False):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None
     """
@@ -7632,8 +7563,8 @@ class UpdateMaintenanceWindowOutput(_SerdeShape):
     end_date: str | None = ...
     """
     The date and time, in ISO-8601 Extended format, for when the maintenance
-    window is scheduled to become inactive. The maintenance window won't
-    run after this specified time.
+    window is scheduled to become inactive. The maintenance window won't run
+    after this specified time.
     """
     schedule: str | None = ...
     """
@@ -7644,9 +7575,9 @@ class UpdateMaintenanceWindowOutput(_SerdeShape):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None = ...
     """
@@ -7771,9 +7702,9 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
         One or more targets must be specified for maintenance window Run
         Command-type tasks. Depending on the task, targets are optional for
         other maintenance window task types (Automation, Lambda, and Step
-        Functions). For more information about running tasks that don't specify
-        targets, see [Registering maintenance window tasks without
-        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+        Functions). For more information about running tasks that don't
+        specify targets, see [Registering maintenance window tasks without
+    targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     task_arn: str | None = ...
@@ -7802,11 +7733,11 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
     The parameters to modify.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
     The map has the following format:
 
@@ -7820,13 +7751,14 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
     the fields that match the task type. All other fields should be empty.
 
     Warning:
-        When you update a maintenance window task that has options specified in
-        `TaskInvocationParameters`, you must provide again all the
-        `TaskInvocationParameters` values that you want to retain. The values
-        you don't specify again are removed. For example, suppose that when you
-        registered a Run Command task, you specified `TaskInvocationParameters`
-        values for `Comment`, `NotificationConfig`, and `OutputS3BucketName`. If
-        you update the maintenance window task and specify only a different
+        When you update a maintenance window task that has options specified
+        in `TaskInvocationParameters`, you must provide again all the
+        `TaskInvocationParameters` values that you want to retain. The
+        values you don't specify again are removed. For example, suppose
+        that when you registered a Run Command task, you specified
+        `TaskInvocationParameters` values for `Comment`,
+        `NotificationConfig`, and `OutputS3BucketName`. If you update the
+        maintenance window task and specify only a different
         `OutputS3BucketName` value, the values for `Comment` and
         `NotificationConfig` are removed.
     """
@@ -7841,15 +7773,15 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
     the number of targets that are allowed to run this task, in parallel.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     max_errors: str | None = ...
     """
@@ -7857,27 +7789,27 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
     of errors that are allowed before the task stops being scheduled.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     logging_info: LoggingInfo | None = ...
     """
     The new logging location in Amazon S3 to specify.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None = ...
@@ -7903,7 +7835,6 @@ class UpdateMaintenanceWindowTaskInput(_SerdeShape):
       - For Automation, Lambda, Step Functions tasks: When the cutoff time
         is reached, any task invocations that are already running continue,
         but no new task invocations are started.
-
       - For Run Command tasks: When the cutoff time is reached, the system
         sends a CancelCommand operation that attempts to cancel the command
         associated with the task. However, there is no guarantee that the
@@ -7932,9 +7863,9 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
         One or more targets must be specified for maintenance window Run
         Command-type tasks. Depending on the task, targets are optional for
         other maintenance window task types (Automation, Lambda, and Step
-        Functions). For more information about running tasks that don't specify
-        targets, see [Registering maintenance window tasks without
-        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+        Functions). For more information about running tasks that don't
+        specify targets, see [Registering maintenance window tasks without
+    targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
     task_arn: str | None
@@ -7968,11 +7899,11 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
     The parameters to modify.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
     The map has the following format:
 
@@ -7990,13 +7921,14 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
     the fields that match the task type. All other fields should be empty.
 
     Warning:
-        When you update a maintenance window task that has options specified in
-        `TaskInvocationParameters`, you must provide again all the
-        `TaskInvocationParameters` values that you want to retain. The values
-        you don't specify again are removed. For example, suppose that when you
-        registered a Run Command task, you specified `TaskInvocationParameters`
-        values for `Comment`, `NotificationConfig`, and `OutputS3BucketName`. If
-        you update the maintenance window task and specify only a different
+        When you update a maintenance window task that has options specified
+        in `TaskInvocationParameters`, you must provide again all the
+        `TaskInvocationParameters` values that you want to retain. The
+        values you don't specify again are removed. For example, suppose
+        that when you registered a Run Command task, you specified
+        `TaskInvocationParameters` values for `Comment`,
+        `NotificationConfig`, and `OutputS3BucketName`. If you update the
+        maintenance window task and specify only a different
         `OutputS3BucketName` value, the values for `Comment` and
         `NotificationConfig` are removed.
     """
@@ -8011,15 +7943,15 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
     the number of targets that are allowed to run this task, in parallel.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     max_errors: str | None
     """
@@ -8027,27 +7959,27 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
     of errors that are allowed before the task stops being scheduled.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     logging_info: LoggingInfo | LoggingInfoDict | None
     """
     The new logging location in Amazon S3 to specify.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None
@@ -8073,7 +8005,6 @@ class UpdateMaintenanceWindowTaskInputDict(TypedDict, total=False):
       - For Automation, Lambda, Step Functions tasks: When the cutoff time
         is reached, any task invocations that are already running continue,
         but no new task invocations are started.
-
       - For Run Command tasks: When the cutoff time is reached, the system
         sends a CancelCommand operation that attempts to cancel the command
         associated with the task. However, there is no guarantee that the
@@ -8120,11 +8051,11 @@ class UpdateMaintenanceWindowTaskOutput(_SerdeShape):
     The updated parameter values.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
     """
     task_invocation_parameters: MaintenanceWindowTaskInvocationParameters | None = ...
     """The updated parameter values."""
@@ -8139,12 +8070,12 @@ class UpdateMaintenanceWindowTaskOutput(_SerdeShape):
     The updated logging information in Amazon S3.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None = ...
@@ -8482,9 +8413,9 @@ class UpdatePatchBaselineInput(_SerdeShape):
     A set of global filters used to include patches in the baseline.
 
     Warning:
-        The `GlobalFilters` parameter can be configured only by using the CLI or
-        an Amazon Web Services SDK. It can't be configured from the Patch
-        Manager console, and its value isn't displayed in the console.
+        The `GlobalFilters` parameter can be configured only by using the
+        CLI or an Amazon Web Services SDK. It can't be configured from the
+        Patch Manager console, and its value isn't displayed in the console.
     """
     approval_rules: PatchRuleGroup | None = ...
     """A set of rules used to include patches in the baseline."""
@@ -8538,8 +8469,8 @@ class UpdatePatchBaselineInput(_SerdeShape):
     BLOCK
 
     :   **All OSs**: Packages in the rejected patches list, and packages
-        that include them as dependencies, aren't installed by Patch
-        Manager under any circumstances.
+        that include them as dependencies, aren't installed by Patch Manager
+        under any circumstances.
 
         State value assignment for patch compliance:
 
@@ -8547,7 +8478,6 @@ class UpdatePatchBaselineInput(_SerdeShape):
           patches list, or is installed outside of Patch Manager afterward,
           it's considered noncompliant with the patch baseline and its
           status is reported as `INSTALLED_REJECTED`.
-
         - If an update attempts to install a dependency package that is now
           rejected by the baseline, when previous versions of the package
           were not rejected, the package being updated is reported as
@@ -8596,9 +8526,9 @@ class UpdatePatchBaselineInputDict(TypedDict, total=False):
     A set of global filters used to include patches in the baseline.
 
     Warning:
-        The `GlobalFilters` parameter can be configured only by using the CLI or
-        an Amazon Web Services SDK. It can't be configured from the Patch
-        Manager console, and its value isn't displayed in the console.
+        The `GlobalFilters` parameter can be configured only by using the
+        CLI or an Amazon Web Services SDK. It can't be configured from the
+        Patch Manager console, and its value isn't displayed in the console.
     """
     approval_rules: PatchRuleGroup | PatchRuleGroupDict | None
     """A set of rules used to include patches in the baseline."""
@@ -8652,8 +8582,8 @@ class UpdatePatchBaselineInputDict(TypedDict, total=False):
     BLOCK
 
     :   **All OSs**: Packages in the rejected patches list, and packages
-        that include them as dependencies, aren't installed by Patch
-        Manager under any circumstances.
+        that include them as dependencies, aren't installed by Patch Manager
+        under any circumstances.
 
         State value assignment for patch compliance:
 
@@ -8661,7 +8591,6 @@ class UpdatePatchBaselineInputDict(TypedDict, total=False):
           patches list, or is installed outside of Patch Manager afterward,
           it's considered noncompliant with the patch baseline and its
           status is reported as `INSTALLED_REJECTED`.
-
         - If an update attempts to install a dependency package that is now
           rejected by the baseline, when previous versions of the package
           were not rejected, the package being updated is reported as
@@ -8814,31 +8743,22 @@ class UpdateServiceSettingInput(_SerdeShape):
     The setting ID can be one of the following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
 
     Note:
         Permissions to update the
         `/ssm/managed-instance/default-ec2-instance-management-role` setting
         should only be provided to administrators. Implement least privilege
-        access when allowing individuals to configure or modify the Default Host
-        Management Configuration.
+        access when allowing individuals to configure or modify the Default
+        Host Management Configuration.
     """
     setting_value: str | None = ...
     """
@@ -8846,27 +8766,19 @@ class UpdateServiceSettingInput(_SerdeShape):
     specifies the available values for each setting.
 
     - For `/ssm/appmanager/appmanager-enabled`, enter `True` or `False`.
-
     - For `/ssm/automation/customer-script-log-destination`, enter
       `CloudWatch`.
-
     - For `/ssm/automation/customer-script-log-group-name`, enter the name
       of an Amazon CloudWatch Logs log group.
-
     - For `/ssm/documents/console/public-sharing-permission`, enter `Enable`
       or `Disable`.
-
     - For `/ssm/managed-instance/activation-tier`, enter `standard` or
       `advanced`.
-
     - For `/ssm/managed-instance/default-ec2-instance-management-role`,
       enter the name of an IAM role.
-
     - For `/ssm/opsinsights/opscenter`, enter `Enabled` or `Disabled`.
-
     - For `/ssm/parameter-store/default-parameter-tier`, enter `Standard`,
       `Advanced`, or `Intelligent-Tiering`
-
     - For `/ssm/parameter-store/high-throughput-enabled`, enter `true` or
       `false`.
     """
@@ -8882,31 +8794,22 @@ class UpdateServiceSettingInputDict(TypedDict, total=False):
     The setting ID can be one of the following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
 
     Note:
         Permissions to update the
         `/ssm/managed-instance/default-ec2-instance-management-role` setting
         should only be provided to administrators. Implement least privilege
-        access when allowing individuals to configure or modify the Default Host
-        Management Configuration.
+        access when allowing individuals to configure or modify the Default
+        Host Management Configuration.
     """
     setting_value: Required[str]
     """
@@ -8914,27 +8817,19 @@ class UpdateServiceSettingInputDict(TypedDict, total=False):
     specifies the available values for each setting.
 
     - For `/ssm/appmanager/appmanager-enabled`, enter `True` or `False`.
-
     - For `/ssm/automation/customer-script-log-destination`, enter
       `CloudWatch`.
-
     - For `/ssm/automation/customer-script-log-group-name`, enter the name
       of an Amazon CloudWatch Logs log group.
-
     - For `/ssm/documents/console/public-sharing-permission`, enter `Enable`
       or `Disable`.
-
     - For `/ssm/managed-instance/activation-tier`, enter `standard` or
       `advanced`.
-
     - For `/ssm/managed-instance/default-ec2-instance-management-role`,
       enter the name of an IAM role.
-
     - For `/ssm/opsinsights/opscenter`, enter `Enabled` or `Disabled`.
-
     - For `/ssm/parameter-store/default-parameter-tier`, enter `Standard`,
       `Advanced`, or `Intelligent-Tiering`
-
     - For `/ssm/parameter-store/high-throughput-enabled`, enter `true` or
       `false`.
     """

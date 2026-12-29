@@ -12,7 +12,6 @@ from smithy_core.types import UnknownEnumMixin
 from ..models import (
     AccessScopePath,
     AdditionalDetail,
-    AddressAttribute,
     AlternatePathHint,
     AnalysisAclRule,
     AnalysisComponent,
@@ -137,6 +136,55 @@ from ..models import (
     _SerdeShape,
 )
 
+class NatGatewayState(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    FAILED = "failed"
+    AVAILABLE = "available"
+    DELETING = "deleting"
+    DELETED = "deleted"
+
+@dataclass(kw_only=True)
+class NativeApplicationOidcOptions(_SerdeShape):
+    """Describes the OpenID Connect (OIDC) options."""
+
+    public_signing_key_endpoint: str | None = ...
+    """The public signing key endpoint."""
+    issuer: str | None = ...
+    """The OIDC issuer identifier of the IdP."""
+    authorization_endpoint: str | None = ...
+    """The authorization endpoint of the IdP."""
+    token_endpoint: str | None = ...
+    """The token endpoint of the IdP."""
+    user_info_endpoint: str | None = ...
+    """The user info endpoint of the IdP."""
+    client_id: str | None = ...
+    """The OAuth 2.0 client identifier."""
+    scope: str | None = ...
+    """The set of user claims to be requested from the IdP."""
+
+class NestedVirtualizationSpecification(UnknownEnumMixin, StrEnum):
+    ENABLED = "enabled"
+    DISABLED = "disabled"
+
+@dataclass(kw_only=True)
+class NetworkAcl(_SerdeShape):
+    """Describes a network ACL."""
+
+    associations: list[NetworkAclAssociation] | None = ...
+    """Any associations between the network ACL and your subnets"""
+    entries: list[NetworkAclEntry] | None = ...
+    """The entries (rules) in the network ACL."""
+    is_default: bool | None = ...
+    """Indicates whether this is the default network ACL for the VPC."""
+    network_acl_id: str | None = ...
+    """The ID of the network ACL."""
+    tags: list[Tag] | None = ...
+    """Any tags assigned to the network ACL."""
+    vpc_id: str | None = ...
+    """The ID of the VPC for the network ACL."""
+    owner_id: str | None = ...
+    """The ID of the Amazon Web Services account that owns the network ACL."""
+
 @dataclass(kw_only=True)
 class NetworkAclAssociation(_SerdeShape):
     """Describes an association between a network ACL and a subnet."""
@@ -166,7 +214,7 @@ class NetworkAclEntry(_SerdeShape):
     port_range: PortRange | None = ...
     """TCP or UDP protocols: The range of ports the rule applies to."""
     protocol: str | None = ...
-    """The protocol number. A value of \"-1\" means all protocols."""
+    """The protocol number. A value of "-1" means all protocols."""
     rule_action: str | None = ...
     """Indicates whether to allow or deny the traffic that matches the rule."""
     rule_number: int | None = ...
@@ -182,12 +230,12 @@ class NetworkBandwidthGbps(_SerdeShape):
     second (Gbps).
 
     Note:
-        Setting the minimum bandwidth does not guarantee that your instance will
-        achieve the minimum bandwidth. Amazon EC2 will identify instance types
-        that support the specified minimum bandwidth, but the actual bandwidth
-        of your instance might go below the specified minimum at times. For more
-        information, see [Available instance
-        bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
+        Setting the minimum bandwidth does not guarantee that your instance
+        will achieve the minimum bandwidth. Amazon EC2 will identify
+        instance types that support the specified minimum bandwidth, but the
+        actual bandwidth of your instance might go below the specified
+        minimum at times. For more information, see [Available instance
+    bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -223,12 +271,12 @@ class NetworkBandwidthGbpsRequest(_SerdeShape):
     second (Gbps).
 
     Note:
-        Setting the minimum bandwidth does not guarantee that your instance will
-        achieve the minimum bandwidth. Amazon EC2 will identify instance types
-        that support the specified minimum bandwidth, but the actual bandwidth
-        of your instance might go below the specified minimum at times. For more
-        information, see [Available instance
-        bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
+        Setting the minimum bandwidth does not guarantee that your instance
+        will achieve the minimum bandwidth. Amazon EC2 will identify
+        instance types that support the specified minimum bandwidth, but the
+        actual bandwidth of your instance might go below the specified
+        minimum at times. For more information, see [Available instance
+    bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -307,10 +355,8 @@ class NetworkFirewallAssociation(_SerdeShape):
     The status of the firewall for the VPC. Possible values:
 
     - `active`: The firewall inspects traffic for the VPC.
-
     - `disabling`: Amazon Web Services is removing the firewall from the
       VPC.
-
     - `pending`: Amazon Web Services is setting up the firewall for the VPC.
       The firewall might not inspect traffic yet.
     """
@@ -319,7 +365,6 @@ class NetworkFirewallAssociation(_SerdeShape):
     The mode of the firewall. Possible values:
 
     - `enforce`: The firewall applies its policy to traffic.
-
     - `monitor`: The firewall logs traffic that its policy would act on, but
       doesn't block it.
     """
@@ -1077,13 +1122,14 @@ class OnDemandOptions(_SerdeShape):
     to pay.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `maxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `maxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `maxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `maxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -1142,13 +1188,14 @@ class OnDemandOptionsRequest(_SerdeShape):
     to pay.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `MaxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `MaxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `MaxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `MaxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -1208,13 +1255,14 @@ class OnDemandOptionsRequestDict(TypedDict, total=False):
     to pay.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `MaxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `MaxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `MaxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `MaxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -1632,7 +1680,7 @@ class PeeringConnectionOptionsRequest(_SerdeShape):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -1666,7 +1714,7 @@ class PeeringConnectionOptionsRequestDict(TypedDict, total=False):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -1703,33 +1751,26 @@ class PerformanceFactorReference(_SerdeShape):
     The instance family to use as a baseline reference.
 
     Note:
-        Ensure that you specify the correct value for the instance family. The
-        instance family is everything before the period (`.`) in the instance
-        type name. For example, in the instance type `c6i.large`, the instance
-        family is `c6i`, not `c6`. For more information, see [Amazon EC2
-        instance type naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Ensure that you specify the correct value for the instance family.
+        The instance family is everything before the period (`.`) in the
+        instance type name. For example, in the instance type `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance families are *not supported* for performance
     protection:
 
     - `c1`
-
     - `g3` | `g3s`
-
     - `hpc7g`
-
     - `m1` | `m2`
-
     - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
-
     - `p3dn` | `p4d` | `p5`
-
     - `t1`
-
-    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
-      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` | `u-9tb1` |
+      `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
 
     If you enable performance protection by specifying a supported instance
     family, the returned instance types will exclude the above unsupported
@@ -1754,33 +1795,26 @@ class PerformanceFactorReferenceDict(TypedDict, total=False):
     The instance family to use as a baseline reference.
 
     Note:
-        Ensure that you specify the correct value for the instance family. The
-        instance family is everything before the period (`.`) in the instance
-        type name. For example, in the instance type `c6i.large`, the instance
-        family is `c6i`, not `c6`. For more information, see [Amazon EC2
-        instance type naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Ensure that you specify the correct value for the instance family.
+        The instance family is everything before the period (`.`) in the
+        instance type name. For example, in the instance type `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance families are *not supported* for performance
     protection:
 
     - `c1`
-
     - `g3` | `g3s`
-
     - `hpc7g`
-
     - `m1` | `m2`
-
     - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
-
     - `p3dn` | `p4d` | `p5`
-
     - `t1`
-
-    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
-      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` | `u-9tb1` |
+      `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
 
     If you enable performance protection by specifying a supported instance
     family, the returned instance types will exclude the above unsupported
@@ -1814,33 +1848,26 @@ class PerformanceFactorReferenceRequest(_SerdeShape):
     The instance family to use as a baseline reference.
 
     Note:
-        Ensure that you specify the correct value for the instance family. The
-        instance family is everything before the period (`.`) in the instance
-        type name. For example, in the instance type `c6i.large`, the instance
-        family is `c6i`, not `c6`. For more information, see [Amazon EC2
-        instance type naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Ensure that you specify the correct value for the instance family.
+        The instance family is everything before the period (`.`) in the
+        instance type name. For example, in the instance type `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance families are *not supported* for performance
     protection:
 
     - `c1`
-
     - `g3` | `g3s`
-
     - `hpc7g`
-
     - `m1` | `m2`
-
     - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
-
     - `p3dn` | `p4d` | `p5`
-
     - `t1`
-
-    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
-      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` | `u-9tb1` |
+      `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
 
     If you enable performance protection by specifying a supported instance
     family, the returned instance types will exclude the above unsupported
@@ -1865,33 +1892,26 @@ class PerformanceFactorReferenceRequestDict(TypedDict, total=False):
     The instance family to use as a baseline reference.
 
     Note:
-        Ensure that you specify the correct value for the instance family. The
-        instance family is everything before the period (`.`) in the instance
-        type name. For example, in the instance type `c6i.large`, the instance
-        family is `c6i`, not `c6`. For more information, see [Amazon EC2
-        instance type naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Ensure that you specify the correct value for the instance family.
+        The instance family is everything before the period (`.`) in the
+        instance type name. For example, in the instance type `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance families are *not supported* for performance
     protection:
 
     - `c1`
-
     - `g3` | `g3s`
-
     - `hpc7g`
-
     - `m1` | `m2`
-
     - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
-
     - `p3dn` | `p4d` | `p5`
-
     - `t1`
-
-    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
-      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` | `u-9tb1` |
+      `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
 
     If you enable performance protection by specifying a supported instance
     family, the returned instance types will exclude the above unsupported
@@ -2746,14 +2766,12 @@ class ProvisionByoipCidrInput(_SerdeShape):
     following Local Zone network border groups:
 
     - us-east-1-dfw-2
-
     - us-west-2-lax-1
-
     - us-west-2-phx-2
 
     Note:
-        You cannot provision or advertise BYOIPv6 address ranges in Local Zones
-        at this time.
+        You cannot provision or advertise BYOIPv6 address ranges in Local
+        Zones at this time.
     """
 
 class ProvisionByoipCidrInputDict(TypedDict, total=False):
@@ -2808,14 +2826,12 @@ class ProvisionByoipCidrInputDict(TypedDict, total=False):
     following Local Zone network border groups:
 
     - us-east-1-dfw-2
-
     - us-west-2-lax-1
-
     - us-west-2-phx-2
 
     Note:
-        You cannot provision or advertise BYOIPv6 address ranges in Local Zones
-        at this time.
+        You cannot provision or advertise BYOIPv6 address ranges in Local
+        Zones at this time.
     """
 
 @dataclass(kw_only=True)
@@ -2917,9 +2933,9 @@ class ProvisionIpamPoolCidrInput(_SerdeShape):
     """The ID of the IPAM pool to which you want to assign a CIDR."""
     cidr: str | None = ...
     """
-    The CIDR you want to assign to the IPAM pool. Either \"NetmaskLength\"
-    or \"Cidr\" is required. This value will be null if you specify
-    \"NetmaskLength\" and will be filled in during the provisioning process.
+    The CIDR you want to assign to the IPAM pool. Either "NetmaskLength" or
+    "Cidr" is required. This value will be null if you specify
+    "NetmaskLength" and will be filled in during the provisioning process.
     """
     cidr_authorization_context: IpamCidrAuthorizationContext | None = ...
     """
@@ -2929,11 +2945,11 @@ class ProvisionIpamPoolCidrInput(_SerdeShape):
     """
     netmask_length: int | None = ...
     """
-    The netmask length of the CIDR you'd like to provision to a pool. Can
-    be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools
-    and for provisioning CIDRs to pools with source pools. Cannot be used to
-    provision BYOIP CIDRs to top-level pools. Either \"NetmaskLength\" or
-    \"Cidr\" is required.
+    The netmask length of the CIDR you'd like to provision to a pool. Can be
+    used for provisioning Amazon-provided IPv6 CIDRs to top-level pools and
+    for provisioning CIDRs to pools with source pools. Cannot be used to
+    provision BYOIP CIDRs to top-level pools. Either "NetmaskLength" or
+    "Cidr" is required.
     """
     client_token: str | None = ...
     """
@@ -2969,9 +2985,9 @@ class ProvisionIpamPoolCidrInputDict(TypedDict, total=False):
     """The ID of the IPAM pool to which you want to assign a CIDR."""
     cidr: str | None
     """
-    The CIDR you want to assign to the IPAM pool. Either \"NetmaskLength\"
-    or \"Cidr\" is required. This value will be null if you specify
-    \"NetmaskLength\" and will be filled in during the provisioning process.
+    The CIDR you want to assign to the IPAM pool. Either "NetmaskLength" or
+    "Cidr" is required. This value will be null if you specify
+    "NetmaskLength" and will be filled in during the provisioning process.
     """
     cidr_authorization_context: (
         IpamCidrAuthorizationContext | IpamCidrAuthorizationContextDict | None
@@ -2983,11 +2999,11 @@ class ProvisionIpamPoolCidrInputDict(TypedDict, total=False):
     """
     netmask_length: int | None
     """
-    The netmask length of the CIDR you'd like to provision to a pool. Can
-    be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools
-    and for provisioning CIDRs to pools with source pools. Cannot be used to
-    provision BYOIP CIDRs to top-level pools. Either \"NetmaskLength\" or
-    \"Cidr\" is required.
+    The netmask length of the CIDR you'd like to provision to a pool. Can be
+    used for provisioning Amazon-provided IPv6 CIDRs to top-level pools and
+    for provisioning CIDRs to pools with source pools. Cannot be used to
+    provision BYOIP CIDRs to top-level pools. Either "NetmaskLength" or
+    "Cidr" is required.
     """
     client_token: str | None
     """
@@ -3341,8 +3357,8 @@ class PurchaseHostReservationInput(_SerdeShape):
     limit_price: str | None = ...
     """
     The specified limit is checked against the total upfront cost of the
-    reservation (calculated as the offering's upfront cost multiplied by
-    the host count). If the total upfront cost is greater than the specified
+    reservation (calculated as the offering's upfront cost multiplied by the
+    host count). If the total upfront cost is greater than the specified
     price limit, the request fails. This is used to ensure that the purchase
     does not exceed the expected upfront cost of the purchase. At this time,
     the only supported currency is `USD`. For example, to indicate a limit
@@ -3376,8 +3392,8 @@ class PurchaseHostReservationInputDict(TypedDict, total=False):
     limit_price: str | None
     """
     The specified limit is checked against the total upfront cost of the
-    reservation (calculated as the offering's upfront cost multiplied by
-    the host count). If the total upfront cost is greater than the specified
+    reservation (calculated as the offering's upfront cost multiplied by the
+    host count). If the total upfront cost is greater than the specified
     price limit, the request fails. This is used to ensure that the purchase
     does not exceed the expected upfront cost of the purchase. At this time,
     the only supported currency is `USD`. For example, to indicate a limit
@@ -3699,7 +3715,6 @@ class RegisteredInstance(_SerdeShape):
 
     - `full` - The SQL Server High Availability instance is using a full SQL
       Server license.
-
     - `waived` - The SQL Server High Availability instance is waived from
       the SQL Server license.
     """
@@ -3710,13 +3725,10 @@ class RegisteredInstance(_SerdeShape):
 
     - `processing` - The SQL Server High Availability status for the SQL
       Server High Availability instance is being updated.
-
     - `active` - The SQL Server High Availability instance is an active node
       in an SQL Server High Availability cluster.
-
     - `standby` - The SQL Server High Availability instance is a standby
       failover node in an SQL Server High Availability cluster.
-
     - `invalid` - An error occurred due to misconfigured permissions, or
       unable to dertemine SQL Server High Availability status for the SQL
       Server High Availability instance.
@@ -3777,8 +3789,8 @@ class RegisterImageInput(_SerdeShape):
     AMI supports both UEFI and Legacy BIOS.
 
     Note:
-        The operating system contained in the AMI must be configured to support
-        the specified boot mode.
+        The operating system contained in the AMI must be configured to
+        support the specified boot mode.
 
     For more information, see [Instance launch behavior with Amazon EC2 boot
     modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
@@ -3839,8 +3851,8 @@ class RegisterImageInput(_SerdeShape):
     A name for your AMI.
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     description: str | None = ...
     """A description for your AMI."""
@@ -3930,8 +3942,8 @@ class RegisterImageInputDict(TypedDict, total=False):
     AMI supports both UEFI and Legacy BIOS.
 
     Note:
-        The operating system contained in the AMI must be configured to support
-        the specified boot mode.
+        The operating system contained in the AMI must be configured to
+        support the specified boot mode.
 
     For more information, see [Instance launch behavior with Amazon EC2 boot
     modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
@@ -3992,8 +4004,8 @@ class RegisterImageInputDict(TypedDict, total=False):
     A name for your AMI.
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     description: str | None
     """A description for your AMI."""
@@ -4381,7 +4393,10 @@ class RejectTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
     """
 
 class RejectTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `RejectTransitGatewayMulticastDomainAssociationsInput`."""
+    """
+    Dictionary form of
+    `RejectTransitGatewayMulticastDomainAssociationsInput`.
+    """
 
     transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
@@ -4842,19 +4857,16 @@ class RemoveIpamOrganizationalUnitExclusion(_SerdeShape):
     - Example 1
 
       - Path to a child OU:
-        `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
-
+    `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
       - In this example, `o-a1b2c3d4e5` is the organization ID,
         `r-f6g7h8i9j0example` is the root ID , `ou-ghi0-awsccccc` is an OU
         ID, and `ou-jkl0-awsddddd` is a child OU ID.
-
       - IPAM will not manage the IP addresses in accounts in the child OU.
 
     - Example 2
 
       - Path where all child OUs will be part of the exclusion:
         `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/*`
-
       - In this example, IPAM will not manage the IP addresses in accounts
         in the OU (`ou-ghi0-awsccccc`) or in accounts in any OUs that are
         children of the OU.
@@ -4877,19 +4889,16 @@ class RemoveIpamOrganizationalUnitExclusionDict(TypedDict, total=False):
     - Example 1
 
       - Path to a child OU:
-        `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
-
+    `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
       - In this example, `o-a1b2c3d4e5` is the organization ID,
         `r-f6g7h8i9j0example` is the root ID , `ou-ghi0-awsccccc` is an OU
         ID, and `ou-jkl0-awsddddd` is a child OU ID.
-
       - IPAM will not manage the IP addresses in accounts in the child OU.
 
     - Example 2
 
       - Path where all child OUs will be part of the exclusion:
         `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/*`
-
       - In this example, IPAM will not manage the IP addresses in accounts
         in the OU (`ou-ghi0-awsccccc`) or in accounts in any OUs that are
         children of the OU.
@@ -5126,14 +5135,14 @@ class ReplaceNetworkAclEntryInput(_SerdeShape):
     """The rule number of the entry to replace."""
     protocol: str | None = ...
     """
-    The protocol number. A value of \"-1\" means all protocols. If you
-    specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
-    (UDP), or \"1\" (ICMP), traffic on all ports is allowed, regardless of
-    any ports or ICMP types or codes that you specify. If you specify
-    protocol \"58\" (ICMPv6) and specify an IPv4 CIDR block, traffic for all
-    ICMP types and codes allowed, regardless of any that you specify. If you
-    specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
-    must specify an ICMP type and code.
+    The protocol number. A value of "-1" means all protocols. If you specify
+    "-1" or a protocol number other than "6" (TCP), "17" (UDP), or "1"
+    (ICMP), traffic on all ports is allowed, regardless of any ports or ICMP
+    types or codes that you specify. If you specify protocol "58" (ICMPv6)
+    and specify an IPv4 CIDR block, traffic for all ICMP types and codes
+    allowed, regardless of any that you specify. If you specify protocol
+    "58" (ICMPv6) and specify an IPv6 CIDR block, you must specify an ICMP
+    type and code.
     """
     rule_action: str | None = ...
     """Indicates whether to allow or deny the traffic that matches the rule."""
@@ -5180,14 +5189,14 @@ class ReplaceNetworkAclEntryInputDict(TypedDict, total=False):
     """The rule number of the entry to replace."""
     protocol: str | None
     """
-    The protocol number. A value of \"-1\" means all protocols. If you
-    specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
-    (UDP), or \"1\" (ICMP), traffic on all ports is allowed, regardless of
-    any ports or ICMP types or codes that you specify. If you specify
-    protocol \"58\" (ICMPv6) and specify an IPv4 CIDR block, traffic for all
-    ICMP types and codes allowed, regardless of any that you specify. If you
-    specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
-    must specify an ICMP type and code.
+    The protocol number. A value of "-1" means all protocols. If you specify
+    "-1" or a protocol number other than "6" (TCP), "17" (UDP), or "1"
+    (ICMP), traffic on all ports is allowed, regardless of any ports or ICMP
+    types or codes that you specify. If you specify protocol "58" (ICMPv6)
+    and specify an IPv4 CIDR block, traffic for all ICMP types and codes
+    allowed, regardless of any that you specify. If you specify protocol
+    "58" (ICMPv6) and specify an IPv6 CIDR block, you must specify an ICMP
+    type and code.
     """
     rule_action: str | None
     """Indicates whether to allow or deny the traffic that matches the rule."""
@@ -5246,21 +5255,15 @@ class ReplaceRootVolumeTask(_SerdeShape):
     The state of the task. The task can be in one of the following states:
 
     - `pending` - the replacement volume is being created.
-
     - `in-progress` - the original volume is being detached and the
       replacement volume is being attached.
-
     - `succeeded` - the replacement volume has been successfully attached to
       the instance and the instance is available.
-
     - `failing` - the replacement task is in the process of failing.
-
     - `failed` - the replacement task has failed but the original root
       volume is still attached.
-
     - `failing-detached` - the replacement task is in the process of
       failing. The instance might have no root volume attached.
-
     - `failed-detached` - the replacement task has failed and the instance
       has no root volume attached.
     """
@@ -5611,25 +5614,17 @@ class ReportInstanceStatusInput(_SerdeShape):
     The reason codes that describe the health state of your instance.
 
     - `instance-stuck-in-state`: My instance is stuck in a state.
-
     - `unresponsive`: My instance is unresponsive.
-
     - `not-accepting-credentials`: My instance is not accepting my
       credentials.
-
     - `password-not-available`: A password is not available for my instance.
-
     - `performance-network`: My instance is experiencing performance
       problems that I believe are network related.
-
     - `performance-instance-store`: My instance is experiencing performance
       problems that I believe are related to the instance stores.
-
     - `performance-ebs-volume`: My instance is experiencing performance
       problems that I believe are related to an EBS volume.
-
     - `performance-other`: My instance is experiencing performance problems.
-
     - `other`: [explain using the description parameter]
     """
     description: str | None = ...
@@ -5658,25 +5653,17 @@ class ReportInstanceStatusInputDict(TypedDict, total=False):
     The reason codes that describe the health state of your instance.
 
     - `instance-stuck-in-state`: My instance is stuck in a state.
-
     - `unresponsive`: My instance is unresponsive.
-
     - `not-accepting-credentials`: My instance is not accepting my
       credentials.
-
     - `password-not-available`: A password is not available for my instance.
-
     - `performance-network`: My instance is experiencing performance
       problems that I believe are network related.
-
     - `performance-instance-store`: My instance is experiencing performance
       problems that I believe are related to the instance stores.
-
     - `performance-ebs-volume`: My instance is experiencing performance
       problems that I believe are related to an EBS volume.
-
     - `performance-other`: My instance is experiencing performance problems.
-
     - `other`: [explain using the description parameter]
     """
     description: str | None
@@ -5752,7 +5739,8 @@ class RequestLaunchTemplateData(_SerdeShape):
     The information to include in the launch template.
 
     Note:
-        You must specify at least one parameter for the launch template data.
+        You must specify at least one parameter for the launch template
+        data.
     """
 
     kernel_id: str | None = ...
@@ -5760,9 +5748,9 @@ class RequestLaunchTemplateData(_SerdeShape):
     The ID of the kernel.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/linux/al2/ug/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/linux/al2/ug/UserProvidedKernels.html)
         in the *Amazon Linux 2 User Guide*.
     """
     ebs_optimized: bool | None = ...
@@ -5793,24 +5781,20 @@ class RequestLaunchTemplateData(_SerdeShape):
 
     To reference a public parameter:
 
-    - `resolve:ssm:`*`public-parameter`*` `
+    - `resolve:ssm:public-parameter `
 
     To reference a parameter stored in the same account:
 
-    - `resolve:ssm:`*`parameter-name`*` `
-
-    - `resolve:ssm:`*`parameter-name:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-name:label`*` `
+    - `resolve:ssm:parameter-name `
+    - `resolve:ssm:parameter-name:version-number `
+    - `resolve:ssm:parameter-name:label `
 
     To reference a parameter shared from another Amazon Web Services
     account:
 
-    - `resolve:ssm:`*`parameter-ARN`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:label`*` `
+    - `resolve:ssm:parameter-ARN `
+    - `resolve:ssm:parameter-ARN:version-number `
+    - `resolve:ssm:parameter-ARN:label `
 
     For more information, see [Use a Systems Manager parameter instead of an
     AMI
@@ -5818,14 +5802,13 @@ class RequestLaunchTemplateData(_SerdeShape):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        If the launch template will be used for an EC2 Fleet or Spot Fleet, note
-        the following:
+        If the launch template will be used for an EC2 Fleet or Spot Fleet,
+        note the following:
 
-        - Only EC2 Fleets of type `instant` support specifying a Systems Manager
-        parameter.
-
-        - For EC2 Fleets of type `maintain` or `request`, or for Spot Fleets,
-        you must specify the AMI ID.
+        - Only EC2 Fleets of type `instant` support specifying a Systems
+          Manager parameter.
+        - For EC2 Fleets of type `maintain` or `request`, or for Spot
+          Fleets, you must specify the AMI ID.
     """
     instance_type: str | None = ...
     """
@@ -5833,8 +5816,7 @@ class RequestLaunchTemplateData(_SerdeShape):
     types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
     in the *Amazon EC2 User Guide*.
 
-    If you specify `InstanceType`, you can't specify
-    `InstanceRequirements`.
+    If you specify `InstanceType`, you can't specify `InstanceRequirements`.
     """
     key_name: str | None = ...
     """
@@ -5845,8 +5827,8 @@ class RequestLaunchTemplateData(_SerdeShape):
 
     Warning:
         If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
+        unless you choose an AMI that is configured to allow users another
+        way to log in.
     """
     monitoring: LaunchTemplatesMonitoringRequest | None = ...
     """The monitoring for the instance."""
@@ -5857,9 +5839,9 @@ class RequestLaunchTemplateData(_SerdeShape):
     The ID of the RAM disk.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     disable_api_termination: bool | None = ...
@@ -6007,7 +5989,6 @@ class RequestLaunchTemplateData(_SerdeShape):
     - `AllowedInstanceTypes` - The instance types to include in the list.
       All other instance types are ignored, even if they match your
       specified attributes.
-
     - `ExcludedInstanceTypes` - The instance types to exclude from the list,
       even if they match your specified attributes.
 
@@ -6016,13 +5997,13 @@ class RequestLaunchTemplateData(_SerdeShape):
         `InstanceType`.
 
         Attribute-based instance type selection is only supported when using
-        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances. If
-        you plan to use the launch template in the [launch instance
-        wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
+        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances.
+        If you plan to use the launch template in the [launch instance
+    wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
         or with the
-        [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
+    [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
         API or
-        [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
+    [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
         Amazon Web Services CloudFormation resource, you can't specify
         `InstanceRequirements`.
 
@@ -6072,9 +6053,9 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
     The ID of the kernel.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/linux/al2/ug/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/linux/al2/ug/UserProvidedKernels.html)
         in the *Amazon Linux 2 User Guide*.
     """
     ebs_optimized: bool | None
@@ -6117,24 +6098,20 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
 
     To reference a public parameter:
 
-    - `resolve:ssm:`*`public-parameter`*` `
+    - `resolve:ssm:public-parameter `
 
     To reference a parameter stored in the same account:
 
-    - `resolve:ssm:`*`parameter-name`*` `
-
-    - `resolve:ssm:`*`parameter-name:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-name:label`*` `
+    - `resolve:ssm:parameter-name `
+    - `resolve:ssm:parameter-name:version-number `
+    - `resolve:ssm:parameter-name:label `
 
     To reference a parameter shared from another Amazon Web Services
     account:
 
-    - `resolve:ssm:`*`parameter-ARN`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:label`*` `
+    - `resolve:ssm:parameter-ARN `
+    - `resolve:ssm:parameter-ARN:version-number `
+    - `resolve:ssm:parameter-ARN:label `
 
     For more information, see [Use a Systems Manager parameter instead of an
     AMI
@@ -6142,14 +6119,13 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        If the launch template will be used for an EC2 Fleet or Spot Fleet, note
-        the following:
+        If the launch template will be used for an EC2 Fleet or Spot Fleet,
+        note the following:
 
-        - Only EC2 Fleets of type `instant` support specifying a Systems Manager
-        parameter.
-
-        - For EC2 Fleets of type `maintain` or `request`, or for Spot Fleets,
-        you must specify the AMI ID.
+        - Only EC2 Fleets of type `instant` support specifying a Systems
+          Manager parameter.
+        - For EC2 Fleets of type `maintain` or `request`, or for Spot
+          Fleets, you must specify the AMI ID.
     """
     instance_type: str | None
     """
@@ -6157,8 +6133,7 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
     types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
     in the *Amazon EC2 User Guide*.
 
-    If you specify `InstanceType`, you can't specify
-    `InstanceRequirements`.
+    If you specify `InstanceType`, you can't specify `InstanceRequirements`.
     """
     key_name: str | None
     """
@@ -6169,8 +6144,8 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
 
     Warning:
         If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
+        unless you choose an AMI that is configured to allow users another
+        way to log in.
     """
     monitoring: (
         LaunchTemplatesMonitoringRequest | LaunchTemplatesMonitoringRequestDict | None
@@ -6185,9 +6160,9 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
     The ID of the RAM disk.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     disable_api_termination: bool | None
@@ -6377,7 +6352,6 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
     - `AllowedInstanceTypes` - The instance types to include in the list.
       All other instance types are ignored, even if they match your
       specified attributes.
-
     - `ExcludedInstanceTypes` - The instance types to exclude from the list,
       even if they match your specified attributes.
 
@@ -6386,13 +6360,13 @@ class RequestLaunchTemplateDataDict(TypedDict, total=False):
         `InstanceType`.
 
         Attribute-based instance type selection is only supported when using
-        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances. If
-        you plan to use the launch template in the [launch instance
-        wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
+        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances.
+        If you plan to use the launch template in the [launch instance
+    wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
         or with the
-        [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
+    [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
         API or
-        [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
+    [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
         Amazon Web Services CloudFormation resource, you can't specify
         `InstanceRequirements`.
 
@@ -6525,8 +6499,8 @@ class RequestSpotInstancesInput(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     client_token: str | None = ...
     """
@@ -6568,7 +6542,6 @@ class RequestSpotInstancesInput(_SerdeShape):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, the request remains active until all instances
       launch, the request is canceled, or the `ValidUntil` date and time is
       reached. By default, the request is valid for 7 days from the date the
@@ -6643,8 +6616,8 @@ class RequestSpotInstancesInputDict(TypedDict, total=False):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     client_token: str | None
     """
@@ -6686,7 +6659,6 @@ class RequestSpotInstancesInputDict(TypedDict, total=False):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, the request remains active until all instances
       launch, the request is canceled, or the `ValidUntil` date and time is
       reached. By default, the request is valid for 7 days from the date the
@@ -7053,9 +7025,9 @@ class ReservedCapacityFallbackOptions(_SerdeShape):
     """
     Describes the fallback behavior for an EC2 Fleet that uses reserved
     capacity when the reserved capacity is not enough to meet the target
-    capacity. If you don't specify fallback options, EC2 Fleet does not
-    fall back to any other market type after the specified reservation types
-    are exhausted.
+    capacity. If you don't specify fallback options, EC2 Fleet does not fall
+    back to any other market type after the specified reservation types are
+    exhausted.
     """
 
     market_types: list[str] | None = ...
@@ -7071,9 +7043,9 @@ class ReservedCapacityFallbackOptionsRequest(_SerdeShape):
     """
     Describes the fallback behavior for an EC2 Fleet that uses reserved
     capacity when the reserved capacity is not enough to meet the target
-    capacity. If you don't specify fallback options, EC2 Fleet does not
-    fall back to any other market type after the specified reservation types
-    are exhausted.
+    capacity. If you don't specify fallback options, EC2 Fleet does not fall
+    back to any other market type after the specified reservation types are
+    exhausted.
     """
 
     market_types: list[str] | None = ...
@@ -7461,8 +7433,8 @@ class ReservedInstancesOffering(_SerdeShape):
     marketplace: bool | None = ...
     """
     Indicates whether the offering is available through the Reserved
-    Instance Marketplace (resale) or Amazon Web Services. If it's a
-    Reserved Instance Marketplace offering, this is `true`.
+    Instance Marketplace (resale) or Amazon Web Services. If it's a Reserved
+    Instance Marketplace offering, this is `true`.
     """
     offering_class: str | None = ...
     """
@@ -7501,79 +7473,3 @@ class ReservedInstancesOffering(_SerdeShape):
     """The purchase price of the Reserved Instance."""
     product_description: str | None = ...
     """The Reserved Instance product platform description."""
-
-class ReservedInstanceState(UnknownEnumMixin, StrEnum):
-    PAYMENT_PENDING = "payment-pending"
-    ACTIVE = "active"
-    PAYMENT_FAILED = "payment-failed"
-    RETIRED = "retired"
-    QUEUED = "queued"
-    QUEUED_DELETED = "queued-deleted"
-
-@dataclass(kw_only=True)
-class ResetAddressAttributeInput(_SerdeShape):
-    """Dataclass for ResetAddressAttributeInput structure."""
-
-    allocation_id: str | None = ...
-    """[EC2-VPC] The allocation ID."""
-    attribute: str | None = ...
-    """The attribute of the IP address."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetAddressAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetAddressAttributeInput`."""
-
-    allocation_id: str | None
-    """[EC2-VPC] The allocation ID."""
-    attribute: str | None
-    """The attribute of the IP address."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ResetAddressAttributeOutput(_SerdeShape):
-    """Dataclass for ResetAddressAttributeOutput structure."""
-
-    address: AddressAttribute | None = ...
-    """Information about the IP address."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetEbsDefaultKmsKeyIdInput(_SerdeShape):
-    """Dataclass for ResetEbsDefaultKmsKeyIdInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetEbsDefaultKmsKeyIdInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """

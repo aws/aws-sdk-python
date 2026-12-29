@@ -52,6 +52,232 @@ from ..models import (
     _SerdeShape,
 )
 
+class VirtualEdgeNetworkRouteServerPeerState(UnknownEnumMixin, StrEnum):
+    CREATE_IN_PROGRESS = "create-in-progress"
+    CREATE_COMPLETE = "create-complete"
+    CREATE_FAILED = "create-failed"
+    DELETE_IN_PROGRESS = "delete-in-progress"
+    DELETE_COMPLETE = "delete-complete"
+    DELETE_FAILED = "delete-failed"
+
+class VirtualizationType(UnknownEnumMixin, StrEnum):
+    HVM = "hvm"
+    PARAVIRTUAL = "paravirtual"
+
+@dataclass(kw_only=True)
+class Volume(_SerdeShape):
+    """Describes a volume."""
+
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone for the volume."""
+    outpost_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Outpost."""
+    source_volume_id: str | None = ...
+    """
+    The ID of the source volume from which the volume copy was created. Only
+    for volume copies.
+    """
+    iops: int | None = ...
+    """
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
+    """
+    tags: list[Tag] | None = ...
+    """Any tags assigned to the volume."""
+    volume_type: str | None = ...
+    """The volume type."""
+    fast_restored: bool | None = ...
+    """
+    Note:
+        This parameter is not returned by CreateVolume.
+
+    Indicates whether the volume was created using fast snapshot restore.
+    """
+    multi_attach_enabled: bool | None = ...
+    """Indicates whether Amazon EBS Multi-Attach is enabled."""
+    throughput: int | None = ...
+    """The throughput that the volume supports, in MiB/s."""
+    sse_type: str | None = ...
+    """
+    Note:
+        This parameter is not returned by CreateVolume.
+
+    Reserved for future use.
+    """
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the volume."""
+    volume_initialization_rate: int | None = ...
+    """
+    The Amazon EBS Provisioned Rate for Volume Initialization (volume
+    initialization rate) specified for the volume during creation, in MiB/s.
+    If no volume initialization rate was specified, the value is `null`.
+    """
+    volume_placement: VolumePlacementResponse | None = ...
+    """Reserved for future use."""
+    volume_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the volume."""
+    owner_id: str | None = ...
+    """The ID of the Amazon Web Services account that owns the volume."""
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration of the volume. Returned only
+    for Multi-Availability Zone volumes.
+    """
+    trim_on_attach: str | None = ...
+    """
+    Specifies whether the volume reports TRIM support to the operating
+    system when the volume is attached to an EC2 instance. Amazon EBS
+    applies this intent only when the volume attaches to an EC2 instance,
+    and TRIM support on the volume stays the same for the life of the
+    attachment. To check whether an attached volume is reporting TRIM
+    support, use `TrimState` in the attachments of the volume. Volumes
+    created from a snapshot don't inherit the source volume's setting. For
+    more information, see [Amazon EBS
+    TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in
+    the *Amazon EBS User Guide*.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
+    volume_id: str | None = ...
+    """The ID of the volume."""
+    size: int | None = ...
+    """The size of the volume, in GiBs."""
+    snapshot_id: str | None = ...
+    """The snapshot from which the volume was created, if applicable."""
+    availability_zone: str | None = ...
+    """The Availability Zone for the volume."""
+    state: str | None = ...
+    """The volume state."""
+    create_time: datetime | None = ...
+    """The time stamp when volume creation was initiated."""
+    attachments: list[VolumeAttachment] | None = ...
+    """
+    Note:
+        This parameter is not returned by CreateVolume.
+
+    Information about the volume attachments.
+    """
+    encrypted: bool | None = ...
+    """Indicates whether the volume is encrypted."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the KMS key that was used to protect
+    the volume encryption key for the volume.
+    """
+
+@dataclass(kw_only=True)
+class VolumeAttachment(_SerdeShape):
+    """Describes volume attachment details."""
+
+    delete_on_termination: bool | None = ...
+    """Indicates whether the EBS volume is deleted on instance termination."""
+    associated_resource: str | None = ...
+    """
+    The ARN of the Amazon Web Services-managed resource to which the volume
+    is attached.
+    """
+    instance_owning_service: str | None = ...
+    """
+    The service principal of the Amazon Web Services service that owns the
+    underlying resource to which the volume is attached.
+
+    This parameter is returned only for volumes that are attached to Amazon
+    Web Services-managed resources.
+    """
+    ebs_card_index: int | None = ...
+    """
+    The index of the EBS card. Some instance types support multiple EBS
+    cards. The default EBS card index is 0.
+    """
+    availability_zone: str | None = ...
+    """
+    The name of the Availability Zone of the attachment. For a
+    Multi-Availability Zone volume, compare this value with the volume's
+    `AvailabilityZone` (the active Availability Zone) and the standby
+    Availability Zone in its `MultiAvailabilityZoneConfiguration` to
+    determine whether the instance is in the active or the standby
+    Availability Zone.
+    """
+    availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone of the attachment. For a
+    Multi-Availability Zone volume, compare this value with the volume's
+    `AvailabilityZoneId` (the active Availability Zone) and the standby
+    Availability Zone ID in its `MultiAvailabilityZoneConfiguration` to
+    determine whether the instance is in the active or the standby
+    Availability Zone.
+    """
+    trim_state: str | None = ...
+    """
+    A read-only value that indicates whether the volume is reporting TRIM
+    support to the operating system for this attachment. Amazon EBS sets
+    this value from the volume's `TrimOnAttach` setting when the volume
+    attaches, and the value doesn't change for the life of the attachment.
+    You can't set `TrimState` directly. To change it, modify `TrimOnAttach`,
+    then detach and reattach the volume. For volumes with Multi-Attach
+    enabled, each attachment has its own `TrimState`. This value isn't
+    returned for unattached volumes.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
+    volume_id: str | None = ...
+    """The ID of the volume."""
+    instance_id: str | None = ...
+    """
+    The ID of the instance.
+
+    If the volume is attached to an Amazon Web Services-managed resource,
+    this parameter returns `null`.
+    """
+    device: str | None = ...
+    """
+    The device name.
+
+    If the volume is attached to an Amazon Web Services-managed resource,
+    this parameter returns `null`.
+    """
+    state: str | None = ...
+    """The attachment state of the volume."""
+    attach_time: datetime | None = ...
+    """The time stamp when the attachment initiated."""
+
+class VolumeAttachmentState(UnknownEnumMixin, StrEnum):
+    ATTACHING = "attaching"
+    ATTACHED = "attached"
+    DETACHING = "detaching"
+    DETACHED = "detached"
+    BUSY = "busy"
+
+class VolumeAttributeName(UnknownEnumMixin, StrEnum):
+    AUTO_ENABLE_IO = "autoEnableIO"
+    PRODUCT_CODES = "productCodes"
+
+@dataclass(kw_only=True)
+class VolumeDetail(_SerdeShape):
+    """Describes an EBS volume."""
+
+    size: int | None = ...
+    """The size of the volume, in GiB."""
+
+class VolumeDetailDict(TypedDict, total=False):
+    """Dictionary form of `VolumeDetail`."""
+
+    size: int | None
+    """The size of the volume, in GiB."""
+
 @dataclass(kw_only=True)
 class VolumeFailoverInfo(_SerdeShape):
     """
@@ -265,16 +491,14 @@ class VolumeStatusDetails(_SerdeShape):
 
     - `io-enabled` - Indicates the volume I/O status. For more information,
       see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
+    checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
     - `io-performance` - Indicates the volume performance status. For more
       information, see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
+    checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
     - `initialization-state` - Indicates the status of the volume
       initialization process. For more information, see [Initialize Amazon
       EBS
-      volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
+    volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
     """
     status: str | None = ...
     """The intended status of the volume status."""
@@ -399,8 +623,8 @@ class Vpc(_SerdeShape):
     Information about the firewall associations for the VPC. Automated
     Internet Firewall, a feature of Amazon Virtual Private Cloud (Amazon
     VPC), inspects traffic between the VPC and its internet gateway or
-    egress-only internet gateway. This list is empty if the VPC doesn't
-    have a firewall.
+    egress-only internet gateway. This list is empty if the VPC doesn't have
+    a firewall.
     """
     vpc_id: str | None = ...
     """The ID of the VPC."""
@@ -429,7 +653,7 @@ class VpcAttributeName(UnknownEnumMixin, StrEnum):
 class VpcBlockPublicAccessExclusion(_SerdeShape):
     """
     A VPC BPA exclusion is a mode that can be applied to a single VPC or
-    subnet that exempts it from the account's BPA mode and will allow
+    subnet that exempts it from the account’s BPA mode and will allow
     bidirectional or egress-only access. You can create BPA exclusions for
     VPCs and subnets even when BPA is not enabled on the account to ensure
     that there is no traffic disruption to the exclusions when VPC BPA is
@@ -447,7 +671,6 @@ class VpcBlockPublicAccessExclusion(_SerdeShape):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -513,11 +736,9 @@ class VpcBlockPublicAccessOptions(_SerdeShape):
 
     - `off`: VPC BPA is not enabled and traffic is allowed to and from
       internet gateways and egress-only internet gateways in this Region.
-
     - `block-bidirectional`: Block all traffic to and from internet gateways
       and egress-only internet gateways in this Region (except for excluded
       VPCs and subnets).
-
     - `block-ingress`: Block all internet traffic to the VPCs in this Region
       (except for VPCs or subnets which are excluded). Only traffic to and
       from NAT gateways and egress-only internet gateways is allowed because
@@ -532,7 +753,6 @@ class VpcBlockPublicAccessOptions(_SerdeShape):
     The entity that manages the state of VPC BPA. Possible values include:
 
     - `account` - The state is managed by the account.
-
     - `declarative-policy` - The state is managed by a declarative policy
       and can't be modified by the account.
     """
@@ -1073,13 +1293,11 @@ class VpcPeeringConnection(_SerdeShape):
     The multipath resilience status of the VPC peering connection. The
     possible values are:
 
-    - `enabled` -- Both the requester and the accepter allow multipath
+    - `enabled` – Both the requester and the accepter allow multipath
       resilience.
-
-    - `pending` -- Either the requester or the accepter allows multipath
+    - `pending` – Either the requester or the accepter allows multipath
       resilience, but not both.
-
-    - `disabled` -- Neither the requester nor the accepter allows multipath
+    - `disabled` – Neither the requester nor the accepter allows multipath
       resilience.
     """
 
@@ -1203,8 +1421,8 @@ class VpnAdditionalKeyExchangeRequest(_SerdeShape):
     required round use a different key exchange method. The permitted
     methods must allow a distinct method to be selected for each of them.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     requirement: str | None = ...
     """
@@ -1246,8 +1464,8 @@ class VpnAdditionalKeyExchangeRequestDict(TypedDict, total=False):
     required round use a different key exchange method. The permitted
     methods must allow a distinct method to be selected for each of them.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     requirement: str | None
     """
@@ -1657,17 +1875,11 @@ class VpnTunnelOptionsSpecification(_SerdeShape):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None = ...
@@ -1739,7 +1951,7 @@ class VpnTunnelOptionsSpecification(_SerdeShape):
 
     Constraints: A value greater than or equal to 30.
 
-    Default: `30`
+    Default: `40`
     """
     dpd_timeout_action: str | None = ...
     """
@@ -1791,16 +2003,16 @@ class VpnTunnelOptionsSpecification(_SerdeShape):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: list[Phase2DHGroupNumbersRequestListValue] | None = ...
     """
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: list[IKEVersionsRequestListValue] | None = ...
     """
@@ -1857,17 +2069,11 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None
@@ -1939,7 +2145,7 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
 
     Constraints: A value greater than or equal to 30.
 
-    Default: `30`
+    Default: `40`
     """
     dpd_timeout_action: str | None
     """
@@ -2013,8 +2219,8 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: (
         Sequence[
@@ -2027,8 +2233,8 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: (
         Sequence[IKEVersionsRequestListValue | IKEVersionsRequestListValueDict] | None

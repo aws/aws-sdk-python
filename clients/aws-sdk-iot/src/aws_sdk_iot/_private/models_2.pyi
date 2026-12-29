@@ -190,8 +190,8 @@ class ListAttachedPoliciesOutput(_SerdeShape):
     """The policies."""
     next_marker: str | None = ...
     """
-    The token to retrieve the next set of results, or ``null`` if there
-    are no more results.
+    The token to retrieve the next set of results, or ``null`` if there are
+    no more results.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -513,20 +513,20 @@ class ListAuditTasksInput(_SerdeShape):
     """
     The beginning of the time period. Audit information is retained for a
     limited time (90 days). Requesting a start time prior to what is
-    retained results in an \"InvalidRequestException\".
+    retained results in an "InvalidRequestException".
     """
     end_time: datetime | None = ...
     """The end of the time period."""
     task_type: str | None = ...
     """
     A filter to limit the output to the specified type of audit: can be one
-    of \"ON_DEMAND_AUDIT_TASK\" or \"SCHEDULED__AUDIT_TASK\".
+    of "ON_DEMAND_AUDIT_TASK" or "SCHEDULED__AUDIT_TASK".
     """
     task_status: str | None = ...
     """
     A filter to limit the output to audits with the specified completion
-    status: can be one of \"IN_PROGRESS\", \"COMPLETED\", \"FAILED\", or
-    \"CANCELED\".
+    status: can be one of "IN_PROGRESS", "COMPLETED", "FAILED", or
+    "CANCELED".
     """
     next_token: str | None = ...
     """The token for the next set of results."""
@@ -540,20 +540,20 @@ class ListAuditTasksInputDict(TypedDict, total=False):
     """
     The beginning of the time period. Audit information is retained for a
     limited time (90 days). Requesting a start time prior to what is
-    retained results in an \"InvalidRequestException\".
+    retained results in an "InvalidRequestException".
     """
     end_time: Required[datetime]
     """The end of the time period."""
     task_type: str | None
     """
     A filter to limit the output to the specified type of audit: can be one
-    of \"ON_DEMAND_AUDIT_TASK\" or \"SCHEDULED__AUDIT_TASK\".
+    of "ON_DEMAND_AUDIT_TASK" or "SCHEDULED__AUDIT_TASK".
     """
     task_status: str | None
     """
     A filter to limit the output to audits with the specified completion
-    status: can be one of \"IN_PROGRESS\", \"COMPLETED\", \"FAILED\", or
-    \"CANCELED\".
+    status: can be one of "IN_PROGRESS", "COMPLETED", "FAILED", or
+    "CANCELED".
     """
     next_token: str | None
     """The token for the next set of results."""
@@ -1458,12 +1458,12 @@ class ListJobExecutionsForThingInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     max_results: int | None = ...
     """The maximum number of results to be returned per request."""
@@ -1490,12 +1490,12 @@ class ListJobExecutionsForThingInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     max_results: int | None
     """The maximum number of results to be returned per request."""
@@ -1542,9 +1542,10 @@ class ListJobsInput(_SerdeShape):
     completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     max_results: int | None = ...
     """The maximum number of results to return per request."""
@@ -1562,12 +1563,12 @@ class ListJobsInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 class ListJobsInputDict(TypedDict, total=False):
@@ -1588,9 +1589,10 @@ class ListJobsInputDict(TypedDict, total=False):
     completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     max_results: int | None
     """The maximum number of results to return per request."""
@@ -1608,12 +1610,12 @@ class ListJobsInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 @dataclass(kw_only=True)
@@ -2245,10 +2247,8 @@ class ListPrincipalThingsV2Input(_SerdeShape):
     both the `EXCLUSIVE_THING` and `NON_EXCLUSIVE_THING` attachment types.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -2277,10 +2277,8 @@ class ListPrincipalThingsV2InputDict(TypedDict, total=False):
     both the `EXCLUSIVE_THING` and `NON_EXCLUSIVE_THING` attachment types.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -2998,10 +2996,8 @@ class ListThingPrincipalsV2Input(_SerdeShape):
     attachment types.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -3028,10 +3024,8 @@ class ListThingPrincipalsV2InputDict(TypedDict, total=False):
     attachment types.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -3908,8 +3902,8 @@ class MetricDimension(_SerdeShape):
     example, for dimension type TOPIC_FILTER, the `IN` operator, a message
     will be counted only if its topic matches one of the topic filters. With
     `NOT_IN` operator, a message will be counted only if it doesn't match
-    any of the topic filters. The operator is optional: if it's not
-    provided (is `null`), it will be interpreted as `IN`.
+    any of the topic filters. The operator is optional: if it's not provided
+    (is `null`), it will be interpreted as `IN`.
     """
 
 class MetricDimensionDict(TypedDict, total=False):
@@ -3923,8 +3917,8 @@ class MetricDimensionDict(TypedDict, total=False):
     example, for dimension type TOPIC_FILTER, the `IN` operator, a message
     will be counted only if its topic matches one of the topic filters. With
     `NOT_IN` operator, a message will be counted only if it doesn't match
-    any of the topic filters. The operator is optional: if it's not
-    provided (is `null`), it will be interpreted as `IN`.
+    any of the topic filters. The operator is optional: if it's not provided
+    (is `null`), it will be interpreted as `IN`.
     """
 
 @dataclass(kw_only=True)
@@ -4502,8 +4496,8 @@ class OTAUpdateInfo(_SerdeShape):
     protocols: list[str] | None = ...
     """
     The protocol used to transfer the OTA update image. Valid values are
-    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are
-    specified, the target device can choose the protocol.
+    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are specified, the
+    target device can choose the protocol.
     """
     aws_job_executions_rollout_config: AwsJobExecutionsRolloutConfig | None = ...
     """Configuration for the rollout of OTA updates."""
@@ -4697,7 +4691,7 @@ class PresignedUrlConfig(_SerdeShape):
     Warning:
         For information about addressing the confused deputy problem, see
         [cross-service confused deputy
-        prevention](https://docs.aws.amazon.com/iot/latest/developerguide/cross-service-confused-deputy-prevention.html)
+    prevention](https://docs.aws.amazon.com/iot/latest/developerguide/cross-service-confused-deputy-prevention.html)
         in the *Amazon Web Services IoT Core developer guide*.
     """
     expires_in_sec: int | None = ...
@@ -4719,7 +4713,7 @@ class PresignedUrlConfigDict(TypedDict, total=False):
     Warning:
         For information about addressing the confused deputy problem, see
         [cross-service confused deputy
-        prevention](https://docs.aws.amazon.com/iot/latest/developerguide/cross-service-confused-deputy-prevention.html)
+    prevention](https://docs.aws.amazon.com/iot/latest/developerguide/cross-service-confused-deputy-prevention.html)
         in the *Amazon Web Services IoT Core developer guide*.
     """
     expires_in_sec: int | None
@@ -4744,10 +4738,8 @@ class PrincipalThingObject(_SerdeShape):
     to a thing. The value defaults to `NON_EXCLUSIVE_THING`.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -5070,10 +5062,10 @@ class RegisterCACertificateInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     certificate_mode: str | None = ...
     """
@@ -5122,10 +5114,10 @@ class RegisterCACertificateInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     certificate_mode: str | None
     """
@@ -5871,14 +5863,14 @@ class ScheduledAuditMetadata(_SerdeShape):
     day_of_month: str | None = ...
     """
     The day of the month on which the scheduled audit is run (if the
-    `frequency` is \"MONTHLY\"). If days 29-31 are specified, and the month
-    does not have that many days, the audit takes place on the \"LAST\" day
-    of the month.
+    `frequency` is "MONTHLY"). If days 29-31 are specified, and the month
+    does not have that many days, the audit takes place on the "LAST" day of
+    the month.
     """
     day_of_week: str | None = ...
     """
     The day of the week on which the scheduled audit is run (if the
-    `frequency` is \"WEEKLY\" or \"BIWEEKLY\").
+    `frequency` is "WEEKLY" or "BIWEEKLY").
     """
 
 @dataclass(kw_only=True)

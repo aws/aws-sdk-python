@@ -231,12 +231,35 @@ async def test_list_objects_v2_pages(s3: AsyncS3Client, bucket: str) -> None:
     assert seen == keys
 
 
-@pytest.mark.skip(reason="Paginators are not implemented.")
-async def test_list_objects_v2_paginator() -> None: ...
+async def test_list_objects_v2_paginator(s3: AsyncS3Client, bucket: str) -> None:
+    prefix = _key("paginator/")
+    keys = [f"{prefix}{i}" for i in range(5)]
+    await asyncio.gather(
+        *(
+            s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+            for key in keys
+        )
+    )
+
+    pages = [
+        page
+        async for page in s3.paginate_list_objects_v2(
+            ListObjectsV2Input(bucket=bucket, prefix=prefix, max_keys=2)
+        )
+    ]
+    assert [len(page.contents or []) for page in pages] == [2, 2, 1]
+    assert [obj.key for page in pages for obj in page.contents or []] == keys
 
 
-@pytest.mark.skip(reason="Waiters are not implemented.")
-async def test_object_exists_waiter() -> None: ...
+async def test_object_exists_waiter(s3: AsyncS3Client, bucket: str) -> None:
+    key = _key("waiter.txt")
+    await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"hello"))
+
+    output = await s3.wait_until_object_exists(
+        HeadObjectInput(bucket=bucket, key=key), max_wait_time=60, min_delay=1
+    )
+    assert output is not None
+    assert output.content_length == 5
 
 
 async def test_sse_c_with_caller_computed_key_md5(

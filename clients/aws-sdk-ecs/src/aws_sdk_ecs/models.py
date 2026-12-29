@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -1177,8 +1175,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ASSOCIATE_GATEWAY_WITH_CLUSTER",
     "CONTINUE_SERVICE_DEPLOYMENT",
@@ -1269,29 +1268,636 @@ _operation_names = (
     "UPDATE_TASK_PROTECTION",
     "UPDATE_TASK_SET",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AcceleratorCountRequest",
+    "AcceleratorManufacturer",
+    "AcceleratorName",
+    "AcceleratorTotalMemoryMiBRequest",
+    "AcceleratorType",
+    "AccessDeniedException",
+    "AccessType",
+    "AdvancedConfiguration",
+    "AgentUpdateStatus",
+    "ApplicationProtocol",
+    "AssignPublicIp",
+    "AssociateGatewayWithClusterInput",
+    "AssociateGatewayWithClusterOutput",
+    "Attachment",
+    "AttachmentStateChange",
+    "AttestationPolicyStatus",
+    "Attribute",
+    "AttributeLimitExceededException",
+    "AutoRepairActionsStatus",
+    "AutoRepairConfiguration",
+    "AutoScalingGroupProvider",
+    "AutoScalingGroupProviderUpdate",
+    "AvailabilityZoneRebalancing",
+    "AwsVpcConfiguration",
+    "BareMetal",
+    "BaselineEbsBandwidthMbpsRequest",
+    "BlockedException",
+    "BurstablePerformance",
+    "CanaryConfiguration",
+    "CapacityOptionType",
+    "CapacityProvider",
+    "CapacityProviderField",
+    "CapacityProviderStatus",
+    "CapacityProviderStrategyItem",
+    "CapacityProviderType",
+    "CapacityProviderUpdateStatus",
+    "CapacityReservationPreference",
+    "CapacityReservationRequest",
+    "ClientException",
+    "Cluster",
+    "ClusterConfiguration",
+    "ClusterContainsCapacityProviderException",
+    "ClusterContainsContainerInstancesException",
+    "ClusterContainsServicesException",
+    "ClusterContainsTasksException",
+    "ClusterField",
+    "ClusterNotFoundException",
+    "ClusterServiceConnectDefaults",
+    "ClusterServiceConnectDefaultsRequest",
+    "ClusterSetting",
+    "ClusterSettingName",
+    "Compatibility",
+    "ConflictException",
+    "Connectivity",
+    "Container",
+    "ContainerCondition",
+    "ContainerDefinition",
+    "ContainerDependency",
+    "ContainerImage",
+    "ContainerInstance",
+    "ContainerInstanceField",
+    "ContainerInstanceHealthStatus",
+    "ContainerInstanceStatus",
+    "ContainerOverride",
+    "ContainerRestartPolicy",
+    "ContainerStateChange",
+    "ContinueServiceDeploymentInput",
+    "ContinueServiceDeploymentOutput",
+    "CPUArchitecture",
+    "CpuManufacturer",
+    "CreateCapacityProviderInput",
+    "CreateCapacityProviderOutput",
+    "CreateClusterInput",
+    "CreateClusterOutput",
+    "CreateDaemonInput",
+    "CreateDaemonOutput",
+    "CreatedAt",
+    "CreateExpressGatewayServiceInput",
+    "CreateExpressGatewayServiceOutput",
+    "CreateGatewayInput",
+    "CreateGatewayOutput",
+    "CreateManagedInstancesProviderConfiguration",
+    "CreateServiceInput",
+    "CreateServiceOutput",
+    "CreateTaskSetInput",
+    "CreateTaskSetOutput",
+    "DaemonAlarmConfiguration",
+    "DaemonCapacityProvider",
+    "DaemonCircuitBreaker",
+    "DaemonContainerDefinition",
+    "DaemonContainerImage",
+    "DaemonDeployment",
+    "DaemonDeploymentAlarms",
+    "DaemonDeploymentCapacityProvider",
+    "DaemonDeploymentConfiguration",
+    "DaemonDeploymentRevisionDetail",
+    "DaemonDeploymentRollbackMonitorsStatus",
+    "DaemonDeploymentStatus",
+    "DaemonDeploymentSummary",
+    "DaemonDetail",
+    "DaemonIpcMode",
+    "DaemonLinuxParameters",
+    "DaemonNotActiveException",
+    "DaemonNotFoundException",
+    "DaemonPidMode",
+    "DaemonPropagateTags",
+    "DaemonRevision",
+    "DaemonRevisionDetail",
+    "DaemonRollback",
+    "DaemonStatus",
+    "DaemonSummary",
+    "DaemonTaskDefinition",
+    "DaemonTaskDefinitionRevisionFilter",
+    "DaemonTaskDefinitionStatus",
+    "DaemonTaskDefinitionStatusFilter",
+    "DaemonTaskDefinitionSummary",
+    "DaemonVolume",
+    "DeleteAccountSettingInput",
+    "DeleteAccountSettingOutput",
+    "DeleteAttributesInput",
+    "DeleteAttributesOutput",
+    "DeleteCapacityProviderInput",
+    "DeleteCapacityProviderOutput",
+    "DeleteClusterInput",
+    "DeleteClusterOutput",
+    "DeleteDaemonInput",
+    "DeleteDaemonOutput",
+    "DeleteDaemonTaskDefinitionInput",
+    "DeleteDaemonTaskDefinitionOutput",
+    "DeleteExpressGatewayServiceInput",
+    "DeleteExpressGatewayServiceOutput",
+    "DeleteGatewayInput",
+    "DeleteGatewayOutput",
+    "DeleteServiceInput",
+    "DeleteServiceOutput",
+    "DeleteTaskDefinitionsInput",
+    "DeleteTaskDefinitionsOutput",
+    "DeleteTaskSetInput",
+    "DeleteTaskSetOutput",
+    "Deployment",
+    "DeploymentAlarms",
+    "DeploymentCircuitBreaker",
+    "DeploymentConfiguration",
+    "DeploymentController",
+    "DeploymentControllerType",
+    "DeploymentEarlySuccessCriteria",
+    "DeploymentEphemeralStorage",
+    "DeploymentLifecycleHook",
+    "DeploymentLifecycleHookAction",
+    "DeploymentLifecycleHookDetail",
+    "DeploymentLifecycleHookStage",
+    "DeploymentLifecycleHookStatus",
+    "DeploymentLifecycleHookTargetType",
+    "DeploymentLifecycleHookTimeoutConfiguration",
+    "DeploymentRolloutState",
+    "DeploymentStrategy",
+    "DeregisterContainerInstanceInput",
+    "DeregisterContainerInstanceOutput",
+    "DeregisterTaskDefinitionInput",
+    "DeregisterTaskDefinitionOutput",
+    "DescribeCapacityProvidersInput",
+    "DescribeCapacityProvidersOutput",
+    "DescribeClustersInput",
+    "DescribeClustersOutput",
+    "DescribeContainerInstancesInput",
+    "DescribeContainerInstancesOutput",
+    "DescribeDaemonDeploymentsInput",
+    "DescribeDaemonDeploymentsOutput",
+    "DescribeDaemonInput",
+    "DescribeDaemonOutput",
+    "DescribeDaemonRevisionsInput",
+    "DescribeDaemonRevisionsOutput",
+    "DescribeDaemonTaskDefinitionInput",
+    "DescribeDaemonTaskDefinitionOutput",
+    "DescribeExpressGatewayServiceInput",
+    "DescribeExpressGatewayServiceOutput",
+    "DescribeGatewayAlbConfiguration",
+    "DescribeGatewayConfiguration",
+    "DescribeGatewayConfigurationHostSharedAlb",
+    "DescribeGatewayConfigurationUnknown",
+    "DescribeGatewayInput",
+    "DescribeGatewayOutput",
+    "DescribeGatewayResourcesInput",
+    "DescribeGatewayResourcesOutput",
+    "DescribeGatewayRouteInput",
+    "DescribeGatewayRouteOutput",
+    "DescribeServiceDeploymentsInput",
+    "DescribeServiceDeploymentsOutput",
+    "DescribeServiceRevisionsInput",
+    "DescribeServiceRevisionsOutput",
+    "DescribeServicesInput",
+    "DescribeServicesOutput",
+    "DescribeTaskDefinitionInput",
+    "DescribeTaskDefinitionOutput",
+    "DescribeTaskSetsInput",
+    "DescribeTaskSetsOutput",
+    "DescribeTasksInput",
+    "DescribeTasksOutput",
+    "DesiredStatus",
+    "Device",
+    "DeviceCgroupPermission",
+    "DisassociateGatewayFromClusterInput",
+    "DisassociateGatewayFromClusterOutput",
+    "DiscoverPollEndpointInput",
+    "DiscoverPollEndpointOutput",
+    "DockerVolumeConfiguration",
+    "EBSResourceType",
+    "EBSTagSpecification",
+    "ECSExpressGatewayService",
+    "ECSManagedResources",
+    "EFSAuthorizationConfig",
+    "EFSAuthorizationConfigIAM",
+    "EFSTransitEncryption",
+    "EFSVolumeConfiguration",
+    "ElbGatewayResources",
+    "EnvironmentFile",
+    "EnvironmentFileType",
+    "EphemeralStorage",
+    "ExecuteCommandConfiguration",
+    "ExecuteCommandInput",
+    "ExecuteCommandLogConfiguration",
+    "ExecuteCommandLogging",
+    "ExecuteCommandOutput",
+    "ExpressCpuArchitecture",
+    "ExpressGatewayContainer",
+    "ExpressGatewayRepositoryCredentials",
+    "ExpressGatewayScalingTarget",
+    "ExpressGatewayServiceAwsLogsConfiguration",
+    "ExpressGatewayServiceConfiguration",
+    "ExpressGatewayServiceInclude",
+    "ExpressGatewayServiceNetworkConfiguration",
+    "ExpressGatewayServiceScalingMetric",
+    "ExpressGatewayServiceStatus",
+    "ExpressGatewayServiceStatusCode",
+    "Failure",
+    "FirelensConfiguration",
+    "FirelensConfigurationType",
+    "FSxWindowsFileServerAuthorizationConfig",
+    "FSxWindowsFileServerVolumeConfiguration",
+    "Gateway",
+    "GatewayAlbDesyncMitigationMode",
+    "GatewayAlbProtocol",
+    "GatewayAlbTestTrafficRules",
+    "GatewayClusterAssociationStatus",
+    "GatewayClusterAssociationSummary",
+    "GatewayConfiguration",
+    "GatewayConfigurationHostSharedAlb",
+    "GatewayConfigurationUnknown",
+    "GatewayConnection",
+    "GatewayConnectionAlbResources",
+    "GatewayConnectionResources",
+    "GatewayConnectionResourcesHostSharedAlb",
+    "GatewayConnectionResourcesUnknown",
+    "GatewayConnector",
+    "GatewayConnectorDeregistrationDelay",
+    "GatewayConnectorFilters",
+    "GatewayConnectorHealthCheck",
+    "GatewayConnectorHealthCheckMatcher",
+    "GatewayConnectorHealthCheckProtocol",
+    "GatewayElbAccessLogConfiguration",
+    "GatewayElbAccessLogDestination",
+    "GatewayElbAccessLogDestinationS3",
+    "GatewayElbAccessLogDestinationUnknown",
+    "GatewayElbAccessLogS3Destination",
+    "GatewayElbIpAddressType",
+    "GatewayElbNetworkConfiguration",
+    "GatewayElbScheme",
+    "GatewayInfrastructureResources",
+    "GatewayInfrastructureResourcesHostSharedAlb",
+    "GatewayInfrastructureResourcesUnknown",
+    "GatewayNotFoundException",
+    "GatewayOperationError",
+    "GatewayResourceFailure",
+    "GatewayResources",
+    "GatewayRoute",
+    "GatewayRouteAlbResources",
+    "GatewayRouteLoadBalancerSecurityGroup",
+    "GatewayRouteResources",
+    "GatewayRouteResourcesHostSharedAlb",
+    "GatewayRouteResourcesUnknown",
+    "GatewayRouteStatus",
+    "GatewayRouteSummary",
+    "GatewayStatus",
+    "GatewaySummary",
+    "GatewayTestTrafficHeader",
+    "GetTaskProtectionInput",
+    "GetTaskProtectionOutput",
+    "GpuDevice",
+    "GpuSharingMode",
+    "HealthCheck",
+    "HealthStatus",
+    "HostEntry",
+    "HostSharedAlbConfiguration",
+    "HostVolumeProperties",
+    "InferenceAccelerator",
+    "InferenceAcceleratorOverride",
+    "InfrastructureOptimization",
+    "IngressPathSummary",
+    "InstanceGeneration",
+    "InstanceHealthCheckResult",
+    "InstanceHealthCheckState",
+    "InstanceHealthCheckType",
+    "InstanceLaunchTemplate",
+    "InstanceLaunchTemplateUpdate",
+    "InstanceRequirementsRequest",
+    "InvalidParameterException",
+    "IpcMode",
+    "IsolationMode",
+    "KernelCapabilities",
+    "KeyValuePair",
+    "LaunchType",
+    "LimitExceededException",
+    "LinearConfiguration",
+    "LinuxParameters",
+    "ListAccountSettingsInput",
+    "ListAccountSettingsOutput",
+    "ListAttributesInput",
+    "ListAttributesOutput",
+    "ListClustersInput",
+    "ListClustersOutput",
+    "ListContainerInstancesInput",
+    "ListContainerInstancesOutput",
+    "ListDaemonDeploymentsInput",
+    "ListDaemonDeploymentsOutput",
+    "ListDaemonsInput",
+    "ListDaemonsOutput",
+    "ListDaemonTaskDefinitionsInput",
+    "ListDaemonTaskDefinitionsOutput",
+    "ListGatewayClusterAssociationsInput",
+    "ListGatewayClusterAssociationsOutput",
+    "ListGatewayRoutesInput",
+    "ListGatewayRoutesOutput",
+    "ListGatewaysInput",
+    "ListGatewaysOutput",
+    "ListServiceDeploymentsInput",
+    "ListServiceDeploymentsOutput",
+    "ListServicesByNamespaceInput",
+    "ListServicesByNamespaceOutput",
+    "ListServicesInput",
+    "ListServicesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTaskDefinitionFamiliesInput",
+    "ListTaskDefinitionFamiliesOutput",
+    "ListTaskDefinitionsInput",
+    "ListTaskDefinitionsOutput",
+    "ListTasksInput",
+    "ListTasksOutput",
+    "LoadBalancer",
+    "LocalStorage",
+    "LocalStorageType",
+    "LogConfiguration",
+    "LogDriver",
+    "LogDriverVolumeConfiguration",
+    "ManagedAgent",
+    "ManagedAgentName",
+    "ManagedAgentStateChange",
+    "ManagedApplicationAutoScalingPolicy",
+    "ManagedAutoScaling",
+    "ManagedCertificate",
+    "ManagedDraining",
+    "ManagedIngressPath",
+    "ManagedInstancesLocalStorageConfiguration",
+    "ManagedInstancesMonitoringOptions",
+    "ManagedInstancesNetworkConfiguration",
+    "ManagedInstancesProvider",
+    "ManagedInstancesStorageConfiguration",
+    "ManagedListener",
+    "ManagedListenerRule",
+    "ManagedLoadBalancer",
+    "ManagedLogGroup",
+    "ManagedMetricAlarm",
+    "ManagedResourceStatus",
+    "ManagedScalableTarget",
+    "ManagedScaling",
+    "ManagedScalingStatus",
+    "ManagedSecurityGroup",
+    "ManagedStorageConfiguration",
+    "ManagedTargetGroup",
+    "ManagedTerminationProtection",
+    "MemoryGiBPerVCpuRequest",
+    "MemoryMiBRequest",
+    "MetricConfiguration",
+    "MissingVersionException",
+    "MonitoringConfiguration",
+    "MountPoint",
+    "NamespaceNotFoundException",
+    "NetworkBandwidthGbpsRequest",
+    "NetworkBinding",
+    "NetworkConfiguration",
+    "NetworkInterface",
+    "NetworkInterfaceCountRequest",
+    "NetworkMode",
+    "NoUpdateAvailableException",
+    "NvidiaMpsAllocation",
+    "OSFamily",
+    "PidMode",
+    "PlacementConstraint",
+    "PlacementConstraintType",
+    "PlacementStrategy",
+    "PlacementStrategyType",
+    "PlatformDevice",
+    "PlatformDeviceType",
+    "PlatformTaskDefinitionIncompatibilityException",
+    "PlatformUnknownException",
+    "PortMapping",
+    "PropagateGatewayTags",
+    "PropagateMITags",
+    "PropagateTags",
+    "ProtectedTask",
+    "ProxyConfiguration",
+    "ProxyConfigurationType",
+    "PutAccountSettingDefaultInput",
+    "PutAccountSettingDefaultOutput",
+    "PutAccountSettingInput",
+    "PutAccountSettingOutput",
+    "PutAttributesInput",
+    "PutAttributesOutput",
+    "PutClusterCapacityProvidersInput",
+    "PutClusterCapacityProvidersOutput",
+    "RegisterContainerInstanceInput",
+    "RegisterContainerInstanceOutput",
+    "RegisterDaemonTaskDefinitionInput",
+    "RegisterDaemonTaskDefinitionOutput",
+    "RegisterTaskDefinitionInput",
+    "RegisterTaskDefinitionOutput",
+    "RepositoryCredentials",
+    "ResolvedConfiguration",
+    "Resource",
+    "ResourceInUseException",
+    "ResourceManagementType",
+    "ResourceNotFoundException",
+    "ResourceRequirement",
+    "ResourceType",
+    "Rollback",
+    "RunTaskInput",
+    "RunTaskOutput",
+    "RuntimePlatform",
+    "RuntimePlatformOverride",
+    "S3FilesVolumeConfiguration",
+    "Scale",
+    "ScaleUnit",
+    "SchedulingStrategy",
+    "Scope",
+    "Secret",
+    "ServerException",
+    "Service",
+    "ServiceConnectAccessLogConfiguration",
+    "ServiceConnectAccessLoggingFormat",
+    "ServiceConnectClientAlias",
+    "ServiceConnectConfiguration",
+    "ServiceConnectContainerConfiguration",
+    "ServiceConnectContainerConfigurationLogLevel",
+    "ServiceConnectContainerConfigurationUnknown",
+    "ServiceConnectContainerLogLevel",
+    "ServiceConnectIncludeQueryParameters",
+    "ServiceConnectService",
+    "ServiceConnectServiceResource",
+    "ServiceConnectTestTrafficHeaderMatchRules",
+    "ServiceConnectTestTrafficHeaderRules",
+    "ServiceConnectTestTrafficRules",
+    "ServiceConnectTlsCertificateAuthority",
+    "ServiceConnectTlsConfiguration",
+    "ServiceCurrentRevisionSummary",
+    "ServiceDeployment",
+    "ServiceDeploymentAlarms",
+    "ServiceDeploymentBrief",
+    "ServiceDeploymentCircuitBreaker",
+    "ServiceDeploymentLifecycleStage",
+    "ServiceDeploymentNotFoundException",
+    "ServiceDeploymentRollbackMonitorsStatus",
+    "ServiceDeploymentStatus",
+    "ServiceEvent",
+    "ServiceField",
+    "ServiceManagedEBSVolumeConfiguration",
+    "ServiceNotActiveException",
+    "ServiceNotFoundException",
+    "ServiceRegistry",
+    "ServiceRevision",
+    "ServiceRevisionCleanup",
+    "ServiceRevisionLoadBalancer",
+    "ServiceRevisionOverrides",
+    "ServiceRevisionSummary",
+    "ServiceRevisionVpcLatticeConfiguration",
+    "ServiceVolumeConfiguration",
+    "Session",
+    "Setting",
+    "SettingName",
+    "SettingType",
+    "SharingStrategy",
+    "SharingStrategyNvidiaMps",
+    "SharingStrategyUnknown",
+    "SortOrder",
+    "StabilityStatus",
+    "StartTaskInput",
+    "StartTaskOutput",
+    "StopServiceDeploymentInput",
+    "StopServiceDeploymentOutput",
+    "StopServiceDeploymentStopType",
+    "StopTaskInput",
+    "StopTaskOutput",
+    "SubmitAttachmentStateChangesInput",
+    "SubmitAttachmentStateChangesOutput",
+    "SubmitContainerStateChangeInput",
+    "SubmitContainerStateChangeOutput",
+    "SubmitTaskStateChangeInput",
+    "SubmitTaskStateChangeOutput",
+    "SystemControl",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetNotConnectedException",
+    "TargetNotFoundException",
+    "TargetType",
+    "Task",
+    "TaskDefinition",
+    "TaskDefinitionFamilyStatus",
+    "TaskDefinitionField",
+    "TaskDefinitionPlacementConstraint",
+    "TaskDefinitionPlacementConstraintType",
+    "TaskDefinitionStatus",
+    "TaskEphemeralStorage",
+    "TaskField",
+    "TaskFilesystemType",
+    "TaskManagedEBSVolumeConfiguration",
+    "TaskManagedEBSVolumeTerminationPolicy",
+    "TaskOverride",
+    "TaskSet",
+    "TaskSetField",
+    "TaskSetNotFoundException",
+    "TaskStopCode",
+    "TaskVolumeConfiguration",
+    "ThresholdConfiguration",
+    "ThresholdType",
+    "TimeoutConfiguration",
+    "Tmpfs",
+    "TotalLocalStorageGBRequest",
+    "TransportProtocol",
+    "TrustedExecutionConfiguration",
+    "TrustedExecutionSummary",
+    "Ulimit",
+    "UlimitName",
+    "UnsupportedFeatureException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateCapacityProviderInput",
+    "UpdateCapacityProviderOutput",
+    "UpdateClusterInput",
+    "UpdateClusterOutput",
+    "UpdateClusterSettingsInput",
+    "UpdateClusterSettingsOutput",
+    "UpdateContainerAgentInput",
+    "UpdateContainerAgentOutput",
+    "UpdateContainerInstancesStateInput",
+    "UpdateContainerInstancesStateOutput",
+    "UpdateDaemonInput",
+    "UpdateDaemonOutput",
+    "UpdatedExpressGatewayService",
+    "UpdateExpressGatewayServiceInput",
+    "UpdateExpressGatewayServiceOutput",
+    "UpdateGatewayAlbConfiguration",
+    "UpdateGatewayConfiguration",
+    "UpdateGatewayConfigurationHostSharedAlb",
+    "UpdateGatewayConfigurationUnknown",
+    "UpdateGatewayInput",
+    "UpdateGatewayNetworkConfiguration",
+    "UpdateGatewayOutput",
+    "UpdateInProgressException",
+    "UpdateManagedInstancesProviderConfiguration",
+    "UpdateServiceInput",
+    "UpdateServiceOutput",
+    "UpdateServicePrimaryTaskSetInput",
+    "UpdateServicePrimaryTaskSetOutput",
+    "UpdateTaskProtectionInput",
+    "UpdateTaskProtectionOutput",
+    "UpdateTaskSetInput",
+    "UpdateTaskSetOutput",
+    "VCpuCountRangeRequest",
+    "VersionConsistency",
+    "VersionInfo",
+    "Volume",
+    "VolumeFrom",
+    "VpcLatticeAdvancedConfiguration",
+    "VpcLatticeConfiguration",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
+
+_operation_data["ASSOCIATE_GATEWAY_WITH_CLUSTER"] = (
+    "ASSOCIATE_GATEWAY_WITH_CLUSTER",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CONTINUE_SERVICE_DEPLOYMENT"] = (
+    "CONTINUE_SERVICE_DEPLOYMENT",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceDeploymentNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
 
 _operation_data["CREATE_CAPACITY_PROVIDER"] = (
     "CREATE_CAPACITY_PROVIDER",
@@ -1308,6 +1914,118 @@ _operation_data["CREATE_CAPACITY_PROVIDER"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_CLUSTER"] = (
+    "CREATE_CLUSTER",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#NamespaceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_DAEMON"] = (
+    "CREATE_DAEMON",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#PlatformUnknownException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_EXPRESS_GATEWAY_SERVICE"] = (
+    "CREATE_EXPRESS_GATEWAY_SERVICE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
+        "com.amazonaws.ecs#PlatformUnknownException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_GATEWAY"] = (
+    "CREATE_GATEWAY",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_SERVICE"] = (
+    "CREATE_SERVICE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#NamespaceNotFoundException",
+        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
+        "com.amazonaws.ecs#PlatformUnknownException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_TASK_SET"] = (
+    "CREATE_TASK_SET",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#LimitExceededException",
+        "com.amazonaws.ecs#NamespaceNotFoundException",
+        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
+        "com.amazonaws.ecs#PlatformUnknownException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotActiveException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_ACCOUNT_SETTING"] = (
+    "DELETE_ACCOUNT_SETTING",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_ATTRIBUTES"] = (
+    "DELETE_ATTRIBUTES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#TargetNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_CAPACITY_PROVIDER"] = (
     "DELETE_CAPACITY_PROVIDER",
     (
@@ -1318,44 +2036,6 @@ _operation_data["DELETE_CAPACITY_PROVIDER"] = (
         "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
         "com.amazonaws.ecs#UpdateInProgressException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_CAPACITY_PROVIDERS"] = (
-    "DESCRIBE_CAPACITY_PROVIDERS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CAPACITY_PROVIDER"] = (
-    "UPDATE_CAPACITY_PROVIDER",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_CLUSTER"] = (
-    "CREATE_CLUSTER",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#NamespaceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -1377,6 +2057,101 @@ _operation_data["DELETE_CLUSTER"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_DAEMON"] = (
+    "DELETE_DAEMON",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#DaemonNotActiveException",
+        "com.amazonaws.ecs#DaemonNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_DAEMON_TASK_DEFINITION"] = (
+    "DELETE_DAEMON_TASK_DEFINITION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_EXPRESS_GATEWAY_SERVICE"] = (
+    "DELETE_EXPRESS_GATEWAY_SERVICE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotActiveException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_GATEWAY"] = (
+    "DELETE_GATEWAY",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_SERVICE"] = (
+    "DELETE_SERVICE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_TASK_DEFINITIONS"] = (
+    "DELETE_TASK_DEFINITIONS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_TASK_SET"] = (
+    "DELETE_TASK_SET",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#LimitExceededException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotActiveException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#TaskSetNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DEREGISTER_CONTAINER_INSTANCE"] = (
     "DEREGISTER_CONTAINER_INSTANCE",
     (
@@ -1389,8 +2164,252 @@ _operation_data["DEREGISTER_CONTAINER_INSTANCE"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DEREGISTER_TASK_DEFINITION"] = (
+    "DEREGISTER_TASK_DEFINITION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_CAPACITY_PROVIDERS"] = (
+    "DESCRIBE_CAPACITY_PROVIDERS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DESCRIBE_CLUSTERS"] = (
     "DESCRIBE_CLUSTERS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_CONTAINER_INSTANCES"] = (
+    "DESCRIBE_CONTAINER_INSTANCES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_DAEMON"] = (
+    "DESCRIBE_DAEMON",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#DaemonNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_DAEMON_DEPLOYMENTS"] = (
+    "DESCRIBE_DAEMON_DEPLOYMENTS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_DAEMON_REVISIONS"] = (
+    "DESCRIBE_DAEMON_REVISIONS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_DAEMON_TASK_DEFINITION"] = (
+    "DESCRIBE_DAEMON_TASK_DEFINITION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_EXPRESS_GATEWAY_SERVICE"] = (
+    "DESCRIBE_EXPRESS_GATEWAY_SERVICE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_GATEWAY"] = (
+    "DESCRIBE_GATEWAY",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_GATEWAY_RESOURCES"] = (
+    "DESCRIBE_GATEWAY_RESOURCES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_GATEWAY_ROUTE"] = (
+    "DESCRIBE_GATEWAY_ROUTE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_SERVICE_DEPLOYMENTS"] = (
+    "DESCRIBE_SERVICE_DEPLOYMENTS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_SERVICE_REVISIONS"] = (
+    "DESCRIBE_SERVICE_REVISIONS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_SERVICES"] = (
+    "DESCRIBE_SERVICES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_TASK_DEFINITION"] = (
+    "DESCRIBE_TASK_DEFINITION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_TASKS"] = (
+    "DESCRIBE_TASKS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_TASK_SETS"] = (
+    "DESCRIBE_TASK_SETS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotActiveException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DISASSOCIATE_GATEWAY_FROM_CLUSTER"] = (
+    "DISASSOCIATE_GATEWAY_FROM_CLUSTER",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DISCOVER_POLL_ENDPOINT"] = (
+    "DISCOVER_POLL_ENDPOINT",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
@@ -1409,6 +2428,31 @@ _operation_data["EXECUTE_COMMAND"] = (
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#TargetNotConnectedException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_TASK_PROTECTION"] = (
+    "GET_TASK_PROTECTION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_ACCOUNT_SETTINGS"] = (
+    "LIST_ACCOUNT_SETTINGS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -1448,242 +2492,6 @@ _operation_data["LIST_CONTAINER_INSTANCES"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["PUT_CLUSTER_CAPACITY_PROVIDERS"] = (
-    "PUT_CLUSTER_CAPACITY_PROVIDERS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceInUseException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UpdateInProgressException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["SUBMIT_ATTACHMENT_STATE_CHANGES"] = (
-    "SUBMIT_ATTACHMENT_STATE_CHANGES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["SUBMIT_CONTAINER_STATE_CHANGE"] = (
-    "SUBMIT_CONTAINER_STATE_CHANGE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["SUBMIT_TASK_STATE_CHANGE"] = (
-    "SUBMIT_TASK_STATE_CHANGE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CLUSTER"] = (
-    "UPDATE_CLUSTER",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#NamespaceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CLUSTER_SETTINGS"] = (
-    "UPDATE_CLUSTER_SETTINGS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UpdateInProgressException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_ATTRIBUTES"] = (
-    "DELETE_ATTRIBUTES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#TargetNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_CONTAINER_INSTANCES"] = (
-    "DESCRIBE_CONTAINER_INSTANCES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_TASKS"] = (
-    "LIST_TASKS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_ATTRIBUTES"] = (
-    "PUT_ATTRIBUTES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#AttributeLimitExceededException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#TargetNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["REGISTER_CONTAINER_INSTANCE"] = (
-    "REGISTER_CONTAINER_INSTANCE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CONTAINER_AGENT"] = (
-    "UPDATE_CONTAINER_AGENT",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#MissingVersionException",
-        "com.amazonaws.ecs#NoUpdateAvailableException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UpdateInProgressException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CONTAINER_INSTANCES_STATE"] = (
-    "UPDATE_CONTAINER_INSTANCES_STATE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CONTINUE_SERVICE_DEPLOYMENT"] = (
-    "CONTINUE_SERVICE_DEPLOYMENT",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceDeploymentNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_DAEMON_DEPLOYMENTS"] = (
-    "DESCRIBE_DAEMON_DEPLOYMENTS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_DAEMON"] = (
-    "CREATE_DAEMON",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#PlatformUnknownException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DAEMON"] = (
-    "DELETE_DAEMON",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#DaemonNotActiveException",
-        "com.amazonaws.ecs#DaemonNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_DAEMON"] = (
-    "DESCRIBE_DAEMON",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#DaemonNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_DAEMON_DEPLOYMENTS"] = (
     "LIST_DAEMON_DEPLOYMENTS",
     (
@@ -1710,57 +2518,6 @@ _operation_data["LIST_DAEMONS"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_DAEMON"] = (
-    "UPDATE_DAEMON",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#DaemonNotActiveException",
-        "com.amazonaws.ecs#DaemonNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#PlatformUnknownException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_DAEMON_REVISIONS"] = (
-    "DESCRIBE_DAEMON_REVISIONS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DAEMON_TASK_DEFINITION"] = (
-    "DELETE_DAEMON_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_DAEMON_TASK_DEFINITION"] = (
-    "DESCRIBE_DAEMON_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_DAEMON_TASK_DEFINITIONS"] = (
     "LIST_DAEMON_TASK_DEFINITIONS",
     (
@@ -1772,186 +2529,12 @@ _operation_data["LIST_DAEMON_TASK_DEFINITIONS"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["REGISTER_DAEMON_TASK_DEFINITION"] = (
-    "REGISTER_DAEMON_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#LimitExceededException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_ACCOUNT_SETTING"] = (
-    "DELETE_ACCOUNT_SETTING",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DEREGISTER_TASK_DEFINITION"] = (
-    "DEREGISTER_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_TASK_DEFINITION"] = (
-    "DESCRIBE_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DISCOVER_POLL_ENDPOINT"] = (
-    "DISCOVER_POLL_ENDPOINT",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["ASSOCIATE_GATEWAY_WITH_CLUSTER"] = (
-    "ASSOCIATE_GATEWAY_WITH_CLUSTER",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_GATEWAY"] = (
-    "CREATE_GATEWAY",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_GATEWAY"] = (
-    "DELETE_GATEWAY",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_GATEWAY"] = (
-    "DESCRIBE_GATEWAY",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_GATEWAY_RESOURCES"] = (
-    "DESCRIBE_GATEWAY_RESOURCES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DISASSOCIATE_GATEWAY_FROM_CLUSTER"] = (
-    "DISASSOCIATE_GATEWAY_FROM_CLUSTER",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_GATEWAY_CLUSTER_ASSOCIATIONS"] = (
     "LIST_GATEWAY_CLUSTER_ASSOCIATIONS",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
         "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_GATEWAYS"] = (
-    "LIST_GATEWAYS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_GATEWAY"] = (
-    "UPDATE_GATEWAY",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#GatewayNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_GATEWAY_ROUTE"] = (
-    "DESCRIBE_GATEWAY_ROUTE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
         "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
     ),
@@ -1971,11 +2554,38 @@ _operation_data["LIST_GATEWAY_ROUTES"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_ACCOUNT_SETTINGS"] = (
-    "LIST_ACCOUNT_SETTINGS",
+_operation_data["LIST_GATEWAYS"] = (
+    "LIST_GATEWAYS",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_SERVICE_DEPLOYMENTS"] = (
+    "LIST_SERVICE_DEPLOYMENTS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_SERVICES"] = (
+    "LIST_SERVICES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#ServerException",
     ),
@@ -2017,6 +2627,30 @@ _operation_data["LIST_TASK_DEFINITION_FAMILIES"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_TASK_DEFINITIONS"] = (
+    "LIST_TASK_DEFINITIONS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_TASKS"] = (
+    "LIST_TASKS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#ServiceNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["PUT_ACCOUNT_SETTING"] = (
     "PUT_ACCOUNT_SETTING",
     (
@@ -2039,26 +2673,78 @@ _operation_data["PUT_ACCOUNT_SETTING_DEFAULT"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["DESCRIBE_SERVICE_DEPLOYMENTS"] = (
-    "DESCRIBE_SERVICE_DEPLOYMENTS",
+_operation_data["PUT_ATTRIBUTES"] = (
+    "PUT_ATTRIBUTES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#AttributeLimitExceededException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#TargetNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_CLUSTER_CAPACITY_PROVIDERS"] = (
+    "PUT_CLUSTER_CAPACITY_PROVIDERS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceInUseException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UpdateInProgressException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["REGISTER_CONTAINER_INSTANCE"] = (
+    "REGISTER_CONTAINER_INSTANCE",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
         "com.amazonaws.ecs#ClusterNotFoundException",
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_EXPRESS_GATEWAY_SERVICE"] = (
-    "CREATE_EXPRESS_GATEWAY_SERVICE",
+_operation_data["REGISTER_DAEMON_TASK_DEFINITION"] = (
+    "REGISTER_DAEMON_TASK_DEFINITION",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#LimitExceededException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["REGISTER_TASK_DEFINITION"] = (
+    "REGISTER_TASK_DEFINITION",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#LimitExceededException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["RUN_TASK"] = (
+    "RUN_TASK",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#BlockedException",
+        "com.amazonaws.ecs#ClientException",
         "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#ConflictException",
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
         "com.amazonaws.ecs#PlatformUnknownException",
@@ -2068,98 +2754,16 @@ _operation_data["CREATE_EXPRESS_GATEWAY_SERVICE"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_SERVICE"] = (
-    "CREATE_SERVICE",
+_operation_data["START_TASK"] = (
+    "START_TASK",
     (
         "com.amazonaws.ecs#AccessDeniedException",
         "com.amazonaws.ecs#ClientException",
         "com.amazonaws.ecs#ClusterNotFoundException",
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#NamespaceNotFoundException",
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
-        "com.amazonaws.ecs#PlatformUnknownException",
         "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_EXPRESS_GATEWAY_SERVICE"] = (
-    "DELETE_EXPRESS_GATEWAY_SERVICE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotActiveException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_SERVICE"] = (
-    "DELETE_SERVICE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_EXPRESS_GATEWAY_SERVICE"] = (
-    "DESCRIBE_EXPRESS_GATEWAY_SERVICE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_SERVICES"] = (
-    "DESCRIBE_SERVICES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_SERVICE_DEPLOYMENTS"] = (
-    "LIST_SERVICE_DEPLOYMENTS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_SERVICES"] = (
-    "LIST_SERVICES",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -2178,6 +2782,163 @@ _operation_data["STOP_SERVICE_DEPLOYMENT"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["STOP_TASK"] = (
+    "STOP_TASK",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SUBMIT_ATTACHMENT_STATE_CHANGES"] = (
+    "SUBMIT_ATTACHMENT_STATE_CHANGES",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SUBMIT_CONTAINER_STATE_CHANGE"] = (
+    "SUBMIT_CONTAINER_STATE_CHANGE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SUBMIT_TASK_STATE_CHANGE"] = (
+    "SUBMIT_TASK_STATE_CHANGE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["TAG_RESOURCE"] = (
+    "TAG_RESOURCE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#LimitExceededException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UNTAG_RESOURCE"] = (
+    "UNTAG_RESOURCE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ResourceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CAPACITY_PROVIDER"] = (
+    "UPDATE_CAPACITY_PROVIDER",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CLUSTER"] = (
+    "UPDATE_CLUSTER",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#NamespaceNotFoundException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CLUSTER_SETTINGS"] = (
+    "UPDATE_CLUSTER_SETTINGS",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UpdateInProgressException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CONTAINER_AGENT"] = (
+    "UPDATE_CONTAINER_AGENT",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#MissingVersionException",
+        "com.amazonaws.ecs#NoUpdateAvailableException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UpdateInProgressException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CONTAINER_INSTANCES_STATE"] = (
+    "UPDATE_CONTAINER_INSTANCES_STATE",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_DAEMON"] = (
+    "UPDATE_DAEMON",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#ClusterNotFoundException",
+        "com.amazonaws.ecs#DaemonNotActiveException",
+        "com.amazonaws.ecs#DaemonNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#PlatformUnknownException",
+        "com.amazonaws.ecs#ServerException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UPDATE_EXPRESS_GATEWAY_SERVICE"] = (
     "UPDATE_EXPRESS_GATEWAY_SERVICE",
     (
@@ -2188,6 +2949,19 @@ _operation_data["UPDATE_EXPRESS_GATEWAY_SERVICE"] = (
         "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#ServiceNotActiveException",
         "com.amazonaws.ecs#ServiceNotFoundException",
+        "com.amazonaws.ecs#UnsupportedFeatureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_GATEWAY"] = (
+    "UPDATE_GATEWAY",
+    (
+        "com.amazonaws.ecs#AccessDeniedException",
+        "com.amazonaws.ecs#ClientException",
+        "com.amazonaws.ecs#GatewayNotFoundException",
+        "com.amazonaws.ecs#InvalidParameterException",
+        "com.amazonaws.ecs#ServerException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
     ),
     ("aws.auth#sigv4",),
@@ -2227,137 +3001,6 @@ _operation_data["UPDATE_SERVICE_PRIMARY_TASK_SET"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["DESCRIBE_SERVICE_REVISIONS"] = (
-    "DESCRIBE_SERVICE_REVISIONS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["TAG_RESOURCE"] = (
-    "TAG_RESOURCE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#LimitExceededException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_TASK_DEFINITIONS"] = (
-    "DELETE_TASK_DEFINITIONS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_TASK_DEFINITIONS"] = (
-    "LIST_TASK_DEFINITIONS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["REGISTER_TASK_DEFINITION"] = (
-    "REGISTER_TASK_DEFINITION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#LimitExceededException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_TASKS"] = (
-    "DESCRIBE_TASKS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_TASK_PROTECTION"] = (
-    "GET_TASK_PROTECTION",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["RUN_TASK"] = (
-    "RUN_TASK",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#BlockedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#ConflictException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
-        "com.amazonaws.ecs#PlatformUnknownException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_TASK"] = (
-    "START_TASK",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#NamespaceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["STOP_TASK"] = (
-    "STOP_TASK",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["UPDATE_TASK_PROTECTION"] = (
     "UPDATE_TASK_PROTECTION",
     (
@@ -2367,57 +3010,6 @@ _operation_data["UPDATE_TASK_PROTECTION"] = (
         "com.amazonaws.ecs#InvalidParameterException",
         "com.amazonaws.ecs#ResourceNotFoundException",
         "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_TASK_SET"] = (
-    "CREATE_TASK_SET",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#LimitExceededException",
-        "com.amazonaws.ecs#NamespaceNotFoundException",
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException",
-        "com.amazonaws.ecs#PlatformUnknownException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotActiveException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_TASK_SET"] = (
-    "DELETE_TASK_SET",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#LimitExceededException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotActiveException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
-        "com.amazonaws.ecs#TaskSetNotFoundException",
-        "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_TASK_SETS"] = (
-    "DESCRIBE_TASK_SETS",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ServerException",
-        "com.amazonaws.ecs#ServiceNotActiveException",
-        "com.amazonaws.ecs#ServiceNotFoundException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
     ),
     ("aws.auth#sigv4",),
@@ -2436,19 +3028,6 @@ _operation_data["UPDATE_TASK_SET"] = (
         "com.amazonaws.ecs#ServiceNotFoundException",
         "com.amazonaws.ecs#TaskSetNotFoundException",
         "com.amazonaws.ecs#UnsupportedFeatureException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UNTAG_RESOURCE"] = (
-    "UNTAG_RESOURCE",
-    (
-        "com.amazonaws.ecs#AccessDeniedException",
-        "com.amazonaws.ecs#ClientException",
-        "com.amazonaws.ecs#ClusterNotFoundException",
-        "com.amazonaws.ecs#InvalidParameterException",
-        "com.amazonaws.ecs#ResourceNotFoundException",
-        "com.amazonaws.ecs#ServerException",
     ),
     ("aws.auth#sigv4",),
 )

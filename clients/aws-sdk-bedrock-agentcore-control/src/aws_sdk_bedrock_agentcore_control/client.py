@@ -240,10 +240,9 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         **kwargs: _Unpack[_models.AddDatasetExamplesInputDict],
     ) -> AddDatasetExamplesOutput:
         """
-        Adds examples to the dataset's DRAFT. All examples are validated
-        against the dataset's schema type before any writes occur. If any
-        example fails validation, the entire batch is rejected (all-or-nothing
-        semantics).
+        Adds examples to the dataset's DRAFT. All examples are validated against
+        the dataset's schema type before any writes occur. If any example fails
+        validation, the entire batch is rejected (all-or-nothing semantics).
 
         Args:
             plugins:
@@ -1383,9 +1382,9 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         permitted based on input parameters and OAuth claims, ensuring agents
         operate within defined boundaries and business rules. The policy is
         validated during creation against the Cedar schema generated from the
-        Gateway's tools' input schemas, which defines the available tools,
-        their parameters, and expected data types. This is an asynchronous
-        operation. Use the
+        Gateway's tools' input schemas, which defines the available tools, their
+        parameters, and expected data types. This is an asynchronous operation.
+        Use the
         [GetPolicy](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPolicy.html)
         operation to poll the `status` field to track completion.
 
@@ -2778,8 +2777,8 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         **kwargs: _Unpack[_models.DeleteRegistryRecordInputDict],
     ) -> DeleteRegistryRecordOutput:
         """
-        Deletes a registry record. The record's status transitions to
-        `DELETING` and the record is removed asynchronously.
+        Deletes a registry record. The record's status transitions to `DELETING`
+        and the record is removed asynchronously.
 
         Args:
             plugins:
@@ -9135,8 +9134,8 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         Lists the tags associated with the specified resource.
 
         Note:
-            This feature is currently available only for AgentCore Runtime, Browser,
-            Browser Profile, Code Interpreter tool, and Gateway.
+            This feature is currently available only for AgentCore Runtime,
+            Browser, Browser Profile, Code Interpreter tool, and Gateway.
 
         Args:
             plugins:
@@ -9341,10 +9340,11 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         Warning:
             This operation can't be undone. The reset permanently deletes the
             OAuth2 access tokens and refresh tokens stored in the token vault,
-            including tokens obtained through all supported flows. After the reset,
-            your agents must complete these flows again to get new tokens, and for
-            user-delegated flows your users must authorize access again. The reset
-            doesn't delete your credential providers or their configuration.
+            including tokens obtained through all supported flows. After the
+            reset, your agents must complete these flows again to get new
+            tokens, and for user-delegated flows your users must authorize
+            access again. The reset doesn't delete your credential providers or
+            their configuration.
 
         You can reset a token vault only if its customer managed key has been
         deleted. If the key still exists, including when it's disabled or
@@ -9407,10 +9407,9 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         connector and its existing credential are left unchanged, and you can
         retry the request.
 
-        Rotation replaces the credential on the connector's credential
-        provider, so every payment connector that uses that provider is
-        affected. Replace any copy of the previous credential that you use
-        outside AgentCore.
+        Rotation replaces the credential on the connector's credential provider,
+        so every payment connector that uses that provider is affected. Replace
+        any copy of the previous credential that you use outside AgentCore.
 
         Args:
             plugins:
@@ -9653,8 +9652,8 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         the tags associated with that resource are also deleted.
 
         Note:
-            This feature is currently available only for AgentCore Runtime, Browser,
-            Browser Profile, Code Interpreter tool, and Gateway.
+            This feature is currently available only for AgentCore Runtime,
+            Browser, Browser Profile, Code Interpreter tool, and Gateway.
 
         Args:
             plugins:
@@ -9698,8 +9697,8 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         Removes the specified tags from the specified resource.
 
         Note:
-            This feature is currently available only for AgentCore Runtime, Browser,
-            Browser Profile, Code Interpreter tool, and Gateway.
+            This feature is currently available only for AgentCore Runtime,
+            Browser, Browser Profile, Code Interpreter tool, and Gateway.
 
         Args:
             plugins:
@@ -10692,10 +10691,10 @@ class BedrockAgentCoreControlClient(AwsClient[BedrockAgentCoreControlConfig]):
         """
         Updates an existing policy within the AgentCore Policy system. This
         operation allows modification of the policy description and definition
-        while maintaining the policy's identity. The updated policy is
-        validated against the Cedar schema before being applied. This is an
-        asynchronous operation. Use the `GetPolicy` operation to poll the
-        `status` field to track completion.
+        while maintaining the policy's identity. The updated policy is validated
+        against the Cedar schema before being applied. This is an asynchronous
+        operation. Use the `GetPolicy` operation to poll the `status` field to
+        track completion.
 
         If the updated policy is a temporal policy, the policy engine
         invalidates all active temporal sessions. If the update adds or removes

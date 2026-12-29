@@ -13,6 +13,240 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "Action",
+    "ActionInvocation",
+    "ActionPoint",
+    "Application",
+    "AppliedExtension",
+    "AttributeValue",
+    "AttributeValueBooleanValue",
+    "AttributeValueNumberArray",
+    "AttributeValueNumberValue",
+    "AttributeValueStringArray",
+    "AttributeValueStringValue",
+    "AttributeValueUnknown",
+    "BadRequestDetails",
+    "BadRequestDetailsInvalidConfiguration",
+    "BadRequestDetailsUnknown",
+    "BadRequestException",
+    "BadRequestReason",
+    "BytesMeasure",
+    "CREATE_APPLICATION",
+    "CREATE_CONFIGURATION_PROFILE",
+    "CREATE_DEPLOYMENT_STRATEGY",
+    "CREATE_ENVIRONMENT",
+    "CREATE_EXPERIMENT_DEFINITION",
+    "CREATE_EXTENSION",
+    "CREATE_EXTENSION_ASSOCIATION",
+    "CREATE_HOSTED_CONFIGURATION_VERSION",
+    "ConfigurationProfileSummary",
+    "ConflictException",
+    "CreateApplicationInput",
+    "CreateApplicationOutput",
+    "CreateConfigurationProfileInput",
+    "CreateConfigurationProfileOutput",
+    "CreateDeploymentStrategyInput",
+    "CreateDeploymentStrategyOutput",
+    "CreateEnvironmentInput",
+    "CreateEnvironmentOutput",
+    "CreateExperimentDefinitionInput",
+    "CreateExperimentDefinitionOutput",
+    "CreateExtensionAssociationInput",
+    "CreateExtensionAssociationOutput",
+    "CreateExtensionInput",
+    "CreateExtensionOutput",
+    "CreateHostedConfigurationVersionInput",
+    "CreateHostedConfigurationVersionOutput",
+    "DELETE_APPLICATION",
+    "DELETE_CONFIGURATION_PROFILE",
+    "DELETE_DEPLOYMENT_STRATEGY",
+    "DELETE_ENVIRONMENT",
+    "DELETE_EXPERIMENT_DEFINITION",
+    "DELETE_EXTENSION",
+    "DELETE_EXTENSION_ASSOCIATION",
+    "DELETE_HOSTED_CONFIGURATION_VERSION",
+    "DeleteApplicationInput",
+    "DeleteApplicationOutput",
+    "DeleteConfigurationProfileInput",
+    "DeleteConfigurationProfileOutput",
+    "DeleteDeploymentStrategyInput",
+    "DeleteDeploymentStrategyOutput",
+    "DeleteEnvironmentInput",
+    "DeleteEnvironmentOutput",
+    "DeleteExperimentDefinitionInput",
+    "DeleteExperimentDefinitionOutput",
+    "DeleteExtensionAssociationInput",
+    "DeleteExtensionAssociationOutput",
+    "DeleteExtensionInput",
+    "DeleteExtensionOutput",
+    "DeleteHostedConfigurationVersionInput",
+    "DeleteHostedConfigurationVersionOutput",
+    "DeleteType",
+    "DeletionProtectionCheck",
+    "DeletionProtectionSettings",
+    "DeploymentEvent",
+    "DeploymentEventType",
+    "DeploymentParameters",
+    "DeploymentState",
+    "DeploymentStrategy",
+    "DeploymentSummary",
+    "DeploymentType",
+    "Environment",
+    "EnvironmentState",
+    "ExperimentDefinitionSnapshot",
+    "ExperimentDefinitionStatus",
+    "ExperimentDefinitionSummary",
+    "ExperimentRunEvent",
+    "ExperimentRunEventType",
+    "ExperimentRunResult",
+    "ExperimentRunStatus",
+    "ExperimentRunSummary",
+    "ExtensionAssociationSummary",
+    "ExtensionSummary",
+    "FlagValue",
+    "GET_ACCOUNT_SETTINGS",
+    "GET_APPLICATION",
+    "GET_CONFIGURATION",
+    "GET_CONFIGURATION_PROFILE",
+    "GET_DEPLOYMENT",
+    "GET_DEPLOYMENT_STRATEGY",
+    "GET_ENVIRONMENT",
+    "GET_EXPERIMENT_DEFINITION",
+    "GET_EXPERIMENT_RUN",
+    "GET_EXTENSION",
+    "GET_EXTENSION_ASSOCIATION",
+    "GET_HOSTED_CONFIGURATION_VERSION",
+    "GetAccountSettingsInput",
+    "GetAccountSettingsOutput",
+    "GetApplicationInput",
+    "GetApplicationOutput",
+    "GetConfigurationInput",
+    "GetConfigurationOutput",
+    "GetConfigurationProfileInput",
+    "GetConfigurationProfileOutput",
+    "GetDeploymentInput",
+    "GetDeploymentOutput",
+    "GetDeploymentStrategyInput",
+    "GetDeploymentStrategyOutput",
+    "GetEnvironmentInput",
+    "GetEnvironmentOutput",
+    "GetExperimentDefinitionInput",
+    "GetExperimentDefinitionOutput",
+    "GetExperimentRunInput",
+    "GetExperimentRunOutput",
+    "GetExtensionAssociationInput",
+    "GetExtensionAssociationOutput",
+    "GetExtensionInput",
+    "GetExtensionOutput",
+    "GetHostedConfigurationVersionInput",
+    "GetHostedConfigurationVersionOutput",
+    "GrowthType",
+    "HostedConfigurationVersionSummary",
+    "InternalServerException",
+    "InvalidConfigurationDetail",
+    "LIST_APPLICATIONS",
+    "LIST_CONFIGURATION_PROFILES",
+    "LIST_DEPLOYMENTS",
+    "LIST_DEPLOYMENT_STRATEGIES",
+    "LIST_ENVIRONMENTS",
+    "LIST_EXPERIMENT_DEFINITIONS",
+    "LIST_EXPERIMENT_RUNS",
+    "LIST_EXPERIMENT_RUN_EVENTS",
+    "LIST_EXTENSIONS",
+    "LIST_EXTENSION_ASSOCIATIONS",
+    "LIST_HOSTED_CONFIGURATION_VERSIONS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListApplicationsInput",
+    "ListApplicationsOutput",
+    "ListConfigurationProfilesInput",
+    "ListConfigurationProfilesOutput",
+    "ListDeploymentStrategiesInput",
+    "ListDeploymentStrategiesOutput",
+    "ListDeploymentsInput",
+    "ListDeploymentsOutput",
+    "ListEnvironmentsInput",
+    "ListEnvironmentsOutput",
+    "ListExperimentDefinitionsInput",
+    "ListExperimentDefinitionsOutput",
+    "ListExperimentRunEventsInput",
+    "ListExperimentRunEventsOutput",
+    "ListExperimentRunsInput",
+    "ListExperimentRunsOutput",
+    "ListExtensionAssociationsInput",
+    "ListExtensionAssociationsOutput",
+    "ListExtensionsInput",
+    "ListExtensionsOutput",
+    "ListHostedConfigurationVersionsInput",
+    "ListHostedConfigurationVersionsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "Monitor",
+    "Parameter",
+    "PayloadTooLargeException",
+    "ReplicateTo",
+    "ResourceNotFoundException",
+    "START_DEPLOYMENT",
+    "START_EXPERIMENT_RUN",
+    "STOP_DEPLOYMENT",
+    "STOP_EXPERIMENT_RUN",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "StartDeploymentInput",
+    "StartDeploymentOutput",
+    "StartExperimentRunInput",
+    "StartExperimentRunOutput",
+    "StopDeploymentInput",
+    "StopDeploymentOutput",
+    "StopExperimentRunInput",
+    "StopExperimentRunOutput",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "Treatment",
+    "TreatmentInput",
+    "TreatmentOverrides",
+    "TreatmentOverridesInline",
+    "TreatmentOverridesUnknown",
+    "TriggeredBy",
+    "UNTAG_RESOURCE",
+    "UPDATE_ACCOUNT_SETTINGS",
+    "UPDATE_APPLICATION",
+    "UPDATE_CONFIGURATION_PROFILE",
+    "UPDATE_DEPLOYMENT_STRATEGY",
+    "UPDATE_ENVIRONMENT",
+    "UPDATE_EXPERIMENT_DEFINITION",
+    "UPDATE_EXPERIMENT_RUN",
+    "UPDATE_EXTENSION",
+    "UPDATE_EXTENSION_ASSOCIATION",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAccountSettingsInput",
+    "UpdateAccountSettingsOutput",
+    "UpdateApplicationInput",
+    "UpdateApplicationOutput",
+    "UpdateConfigurationProfileInput",
+    "UpdateConfigurationProfileOutput",
+    "UpdateDeploymentStrategyInput",
+    "UpdateDeploymentStrategyOutput",
+    "UpdateEnvironmentInput",
+    "UpdateEnvironmentOutput",
+    "UpdateExperimentDefinitionInput",
+    "UpdateExperimentDefinitionOutput",
+    "UpdateExperimentRunInput",
+    "UpdateExperimentRunOutput",
+    "UpdateExtensionAssociationInput",
+    "UpdateExtensionAssociationOutput",
+    "UpdateExtensionInput",
+    "UpdateExtensionOutput",
+    "VALIDATE_CONFIGURATION",
+    "ValidateConfigurationInput",
+    "ValidateConfigurationOutput",
+    "Validator",
+    "ValidatorType",
+    "VendedMetricsSettings",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -35,19 +269,12 @@ class Action(_SerdeShape):
     the following list:
 
     - `PRE_CREATE_HOSTED_CONFIGURATION_VERSION`
-
     - `PRE_START_DEPLOYMENT`
-
     - `AT_DEPLOYMENT_TICK`
-
     - `ON_DEPLOYMENT_START`
-
     - `ON_DEPLOYMENT_STEP`
-
     - `ON_DEPLOYMENT_BAKING`
-
     - `ON_DEPLOYMENT_COMPLETE`
-
     - `ON_DEPLOYMENT_ROLLED_BACK`
 
     Each action also includes a name, a URI to an Lambda function, and an
@@ -404,24 +631,18 @@ class CreateConfigurationProfileInput(_SerdeShape):
 
     - For the AppConfig hosted configuration store and for feature flags,
       specify `hosted`.
-
     - For an Amazon Web Services Systems Manager Parameter Store parameter,
       specify either the parameter name in the format
-      `ssm-parameter://``<parameter name>`{=html} or the ARN.
-
+      `ssm-parameter://<parameter name>` or the ARN.
     - For an Amazon Web Services CodePipeline pipeline, specify the URI in
-      the following format: `codepipeline`://`<pipeline name>`{=html}.
-
+      the following format: `codepipeline`://`<pipeline name>`.
     - For an Secrets Manager secret, specify the URI in the following
-      format: `secretsmanager`://`<secret name>`{=html}.
-
+      format: `secretsmanager`://`<secret name>`.
     - For an Amazon S3 object, specify the URI in the following format:
-      `s3://``<bucket>`{=html}`/``<objectkey>`{=html}` `. Here is an
-      example: `s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json`
-
+      `s3://<bucket>/<objectKey> `. Here is an example:
+      `s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json`
     - For an SSM document, specify either the document name in the format
-      `ssm-document://``<document name>`{=html} or the Amazon Resource Name
-      (ARN).
+      `ssm-document://<document name>` or the Amazon Resource Name (ARN).
     """
     retrieval_role_arn: str | None = ...
     """
@@ -430,8 +651,8 @@ class CreateConfigurationProfileInput(_SerdeShape):
 
     Warning:
         A retrieval role ARN is not required for configurations stored in
-        CodePipeline or the AppConfig hosted configuration store. It is required
-        for all other sources that store your configuration.
+        CodePipeline or the AppConfig hosted configuration store. It is
+        required for all other sources that store your configuration.
     """
     validators: list[Validator] | None = ...
     """A list of methods for validating the configuration."""
@@ -479,24 +700,18 @@ class CreateConfigurationProfileInputDict(TypedDict, total=False):
 
     - For the AppConfig hosted configuration store and for feature flags,
       specify `hosted`.
-
     - For an Amazon Web Services Systems Manager Parameter Store parameter,
       specify either the parameter name in the format
-      `ssm-parameter://``<parameter name>`{=html} or the ARN.
-
+      `ssm-parameter://<parameter name>` or the ARN.
     - For an Amazon Web Services CodePipeline pipeline, specify the URI in
-      the following format: `codepipeline`://`<pipeline name>`{=html}.
-
+      the following format: `codepipeline`://`<pipeline name>`.
     - For an Secrets Manager secret, specify the URI in the following
-      format: `secretsmanager`://`<secret name>`{=html}.
-
+      format: `secretsmanager`://`<secret name>`.
     - For an Amazon S3 object, specify the URI in the following format:
-      `s3://``<bucket>`{=html}`/``<objectkey>`{=html}` `. Here is an
-      example: `s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json`
-
+      `s3://<bucket>/<objectKey> `. Here is an example:
+      `s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json`
     - For an SSM document, specify either the document name in the format
-      `ssm-document://``<document name>`{=html} or the Amazon Resource Name
-      (ARN).
+      `ssm-document://<document name>` or the Amazon Resource Name (ARN).
     """
     retrieval_role_arn: str | None
     """
@@ -505,8 +720,8 @@ class CreateConfigurationProfileInputDict(TypedDict, total=False):
 
     Warning:
         A retrieval role ARN is not required for configurations stored in
-        CodePipeline or the AppConfig hosted configuration store. It is required
-        for all other sources that store your configuration.
+        CodePipeline or the AppConfig hosted configuration store. It is
+        required for all other sources that store your configuration.
     """
     validators: Sequence[Validator | ValidatorDict] | None
     """A list of methods for validating the configuration."""
@@ -610,10 +825,11 @@ class CreateDeploymentStrategyInput(_SerdeShape):
         configuration data to specific segments or individual users during a
         gradual rollout. Entity-based gradual deployments ensure that once a
         user or segment receives a configuration version, they continue to
-        receive that same version throughout the deployment period, regardless
-        of which compute resource serves their requests. For more information,
-        see [Using AppConfig Agent for user-based or entity-based gradual
-        deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
+        receive that same version throughout the deployment period,
+        regardless of which compute resource serves their requests. For more
+        information, see [Using AppConfig Agent for user-based or
+        entity-based gradual
+    deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
     """
     final_bake_time_in_minutes: int | None = ...
     """
@@ -687,10 +903,11 @@ class CreateDeploymentStrategyInputDict(TypedDict, total=False):
         configuration data to specific segments or individual users during a
         gradual rollout. Entity-based gradual deployments ensure that once a
         user or segment receives a configuration version, they continue to
-        receive that same version throughout the deployment period, regardless
-        of which compute resource serves their requests. For more information,
-        see [Using AppConfig Agent for user-based or entity-based gradual
-        deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
+        receive that same version throughout the deployment period,
+        regardless of which compute resource serves their requests. For more
+        information, see [Using AppConfig Agent for user-based or
+        entity-based gradual
+    deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
     """
     final_bake_time_in_minutes: int | None
     """
@@ -1199,8 +1416,8 @@ class CreateHostedConfigurationVersionInput(_SerdeShape):
     The configuration data, as bytes.
 
     Note:
-        AppConfig accepts any type of data, including text formats like JSON or
-        TOML, or binary formats like protocol buffers or compressed data.
+        AppConfig accepts any type of data, including text formats like JSON
+        or TOML, or binary formats like protocol buffers or compressed data.
     """
     content_type: str | None = ...
     """
@@ -1220,7 +1437,7 @@ class CreateHostedConfigurationVersionInput(_SerdeShape):
     """
     An optional, user-defined label for the AppConfig hosted configuration
     version. This value must contain at least one non-numeric character. For
-    example, \"v2.2.0\".
+    example, "v2.2.0".
     """
 
 class CreateHostedConfigurationVersionInputDict(TypedDict, total=False):
@@ -1242,8 +1459,8 @@ class CreateHostedConfigurationVersionInputDict(TypedDict, total=False):
     The configuration data, as bytes.
 
     Note:
-        AppConfig accepts any type of data, including text formats like JSON or
-        TOML, or binary formats like protocol buffers or compressed data.
+        AppConfig accepts any type of data, including text formats like JSON
+        or TOML, or binary formats like protocol buffers or compressed data.
     """
     content_type: Required[str]
     """
@@ -1263,7 +1480,7 @@ class CreateHostedConfigurationVersionInputDict(TypedDict, total=False):
     """
     An optional, user-defined label for the AppConfig hosted configuration
     version. This value must contain at least one non-numeric character. For
-    example, \"v2.2.0\".
+    example, "v2.2.0".
     """
 
 @dataclass(kw_only=True)
@@ -1351,13 +1568,11 @@ class DeleteConfigurationProfileInput(_SerdeShape):
     - `BYPASS`: Instructs AppConfig to bypass the deletion protection check
       and delete a configuration profile even if deletion protection would
       have otherwise prevented it.
-
     - `APPLY`: Instructs the deletion protection check to run, even if
       deletion protection is disabled at the account level. `APPLY` also
       forces the deletion protection check to run against resources created
       in the past hour, which are normally excluded from deletion protection
       checks.
-
     - `ACCOUNT_DEFAULT`: The default setting, which instructs AppConfig to
       implement the deletion protection value specified in the
       `UpdateAccountSettings` API.
@@ -1386,13 +1601,11 @@ class DeleteConfigurationProfileInputDict(TypedDict, total=False):
     - `BYPASS`: Instructs AppConfig to bypass the deletion protection check
       and delete a configuration profile even if deletion protection would
       have otherwise prevented it.
-
     - `APPLY`: Instructs the deletion protection check to run, even if
       deletion protection is disabled at the account level. `APPLY` also
       forces the deletion protection check to run against resources created
       in the past hour, which are normally excluded from deletion protection
       checks.
-
     - `ACCOUNT_DEFAULT`: The default setting, which instructs AppConfig to
       implement the deletion protection value specified in the
       `UpdateAccountSettings` API.
@@ -1459,13 +1672,11 @@ class DeleteEnvironmentInput(_SerdeShape):
     - `BYPASS`: Instructs AppConfig to bypass the deletion protection check
       and delete a configuration profile even if deletion protection would
       have otherwise prevented it.
-
     - `APPLY`: Instructs the deletion protection check to run, even if
       deletion protection is disabled at the account level. `APPLY` also
       forces the deletion protection check to run against resources created
       in the past hour, which are normally excluded from deletion protection
       checks.
-
     - `ACCOUNT_DEFAULT`: The default setting, which instructs AppConfig to
       implement the deletion protection value specified in the
       `UpdateAccountSettings` API.
@@ -1494,13 +1705,11 @@ class DeleteEnvironmentInputDict(TypedDict, total=False):
     - `BYPASS`: Instructs AppConfig to bypass the deletion protection check
       and delete a configuration profile even if deletion protection would
       have otherwise prevented it.
-
     - `APPLY`: Instructs the deletion protection check to run, even if
       deletion protection is disabled at the account level. `APPLY` also
       forces the deletion protection check to run against resources created
       in the past hour, which are normally excluded from deletion protection
       checks.
-
     - `ACCOUNT_DEFAULT`: The default setting, which instructs AppConfig to
       implement the deletion protection value specified in the
       `UpdateAccountSettings` API.
@@ -1731,9 +1940,7 @@ class DeploymentEvent(_SerdeShape):
 
     - The Amazon Web Services account or the Amazon CloudWatch alarm ARN
       that initiated a rollback.
-
     - The percentage of hosts that received the deployment.
-
     - A recommendation to attempt a new deployment (in the case of an
       internal error).
     """
@@ -2185,23 +2392,23 @@ class GetConfigurationInput(_SerdeShape):
     response.
 
     Warning:
-        AppConfig uses the value of the `ClientConfigurationVersion` parameter
-        to identify the configuration version on your clients. If you don't send
-        `ClientConfigurationVersion` with each call to GetConfiguration, your
-        clients receive the current configuration. You are charged each time
-        your clients receive a configuration.
+        AppConfig uses the value of the `ClientConfigurationVersion`
+        parameter to identify the configuration version on your clients. If
+        you don’t send `ClientConfigurationVersion` with each call to
+        GetConfiguration, your clients receive the current configuration.
+        You are charged each time your clients receive a configuration.
 
         To avoid excess charges, we recommend you use the
-        [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html)
+    [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html)
         and
-        [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html)
-        APIs, which track the client configuration version on your behalf. If
-        you choose to continue using GetConfiguration, we recommend that you
-        include the `ClientConfigurationVersion` value with every call to
-        GetConfiguration. The value to use for `ClientConfigurationVersion`
-        comes from the `ConfigurationVersion` attribute returned by
-        GetConfiguration when there is new or updated data, and should be saved
-        for subsequent calls to GetConfiguration.
+    [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html)
+        APIs, which track the client configuration version on your behalf.
+        If you choose to continue using GetConfiguration, we recommend that
+        you include the `ClientConfigurationVersion` value with every call
+        to GetConfiguration. The value to use for
+        `ClientConfigurationVersion` comes from the `ConfigurationVersion`
+        attribute returned by GetConfiguration when there is new or updated
+        data, and should be saved for subsequent calls to GetConfiguration.
 
     For more information about working with configurations, see [Retrieving
     feature flags and configuration data in
@@ -2240,23 +2447,23 @@ class GetConfigurationInputDict(TypedDict, total=False):
     response.
 
     Warning:
-        AppConfig uses the value of the `ClientConfigurationVersion` parameter
-        to identify the configuration version on your clients. If you don't send
-        `ClientConfigurationVersion` with each call to GetConfiguration, your
-        clients receive the current configuration. You are charged each time
-        your clients receive a configuration.
+        AppConfig uses the value of the `ClientConfigurationVersion`
+        parameter to identify the configuration version on your clients. If
+        you don’t send `ClientConfigurationVersion` with each call to
+        GetConfiguration, your clients receive the current configuration.
+        You are charged each time your clients receive a configuration.
 
         To avoid excess charges, we recommend you use the
-        [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html)
+    [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html)
         and
-        [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html)
-        APIs, which track the client configuration version on your behalf. If
-        you choose to continue using GetConfiguration, we recommend that you
-        include the `ClientConfigurationVersion` value with every call to
-        GetConfiguration. The value to use for `ClientConfigurationVersion`
-        comes from the `ConfigurationVersion` attribute returned by
-        GetConfiguration when there is new or updated data, and should be saved
-        for subsequent calls to GetConfiguration.
+    [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html)
+        APIs, which track the client configuration version on your behalf.
+        If you choose to continue using GetConfiguration, we recommend that
+        you include the `ClientConfigurationVersion` value with every call
+        to GetConfiguration. The value to use for
+        `ClientConfigurationVersion` comes from the `ConfigurationVersion`
+        attribute returned by GetConfiguration when there is new or updated
+        data, and should be saved for subsequent calls to GetConfiguration.
 
     For more information about working with configurations, see [Retrieving
     feature flags and configuration data in
@@ -2273,11 +2480,11 @@ class GetConfigurationOutput(_SerdeShape):
     The content of the configuration or the configuration data.
 
     Warning:
-        The `Content` attribute only contains data if the system finds new or
-        updated configuration data. If there is no new or updated data and
-        `ClientConfigurationVersion` matches the version of the current
-        configuration, AppConfig returns a `204 No Content` HTTP response code
-        and the `Content` value will be empty.
+        The `Content` attribute only contains data if the system finds new
+        or updated configuration data. If there is no new or updated data
+        and `ClientConfigurationVersion` matches the version of the current
+        configuration, AppConfig returns a `204 No Content` HTTP response
+        code and the `Content` value will be empty.
     """
     configuration_version: str | None = ...
     """The configuration version."""
@@ -3510,9 +3717,9 @@ class ListHostedConfigurationVersionsInput(_SerdeShape):
     """
     An optional filter that can be used to specify the version label of an
     AppConfig hosted configuration version. This parameter supports
-    filtering by prefix using a wildcard, for example \"v2*\". If you
-    don't specify an asterisk at the end of the value, only an exact match
-    is returned.
+    filtering by prefix using a wildcard, for example "v2*". If you don't
+    specify an asterisk at the end of the value, only an exact match is
+    returned.
     """
 
 class ListHostedConfigurationVersionsInputDict(TypedDict, total=False):
@@ -3538,9 +3745,9 @@ class ListHostedConfigurationVersionsInputDict(TypedDict, total=False):
     """
     An optional filter that can be used to specify the version label of an
     AppConfig hosted configuration version. This parameter supports
-    filtering by prefix using a wildcard, for example \"v2*\". If you
-    don't specify an asterisk at the end of the value, only an exact match
-    is returned.
+    filtering by prefix using a wildcard, for example "v2*". If you don't
+    specify an asterisk at the end of the value, only an exact match is
+    returned.
     """
 
 @dataclass(kw_only=True)
@@ -4445,8 +4652,8 @@ class UpdateConfigurationProfileInput(_SerdeShape):
 
     Warning:
         A retrieval role ARN is not required for configurations stored in
-        CodePipeline or the AppConfig hosted configuration store. It is required
-        for all other sources that store your configuration.
+        CodePipeline or the AppConfig hosted configuration store. It is
+        required for all other sources that store your configuration.
     """
     validators: list[Validator] | None = ...
     """A list of methods for validating the configuration."""
@@ -4479,8 +4686,8 @@ class UpdateConfigurationProfileInputDict(TypedDict, total=False):
 
     Warning:
         A retrieval role ARN is not required for configurations stored in
-        CodePipeline or the AppConfig hosted configuration store. It is required
-        for all other sources that store your configuration.
+        CodePipeline or the AppConfig hosted configuration store. It is
+        required for all other sources that store your configuration.
     """
     validators: Sequence[Validator | ValidatorDict] | None
     """A list of methods for validating the configuration."""

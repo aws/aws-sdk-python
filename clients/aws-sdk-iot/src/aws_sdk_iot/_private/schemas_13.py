@@ -16,7 +16,6 @@ _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _me = "message"
@@ -209,7 +208,6 @@ _LJEFT = "ListJobExecutionsForThing"
 _LJI = "ListJobsInput"
 _cLJR = "com.amazonaws.iot#ListJobsRequest"
 _JSo = "JobSummary"
-_JSL = "JobSummaryList"
 _LJO = "ListJobsOutput"
 _cLJRo = "com.amazonaws.iot#ListJobsResponse"
 _jo = "jobs"
@@ -1162,7 +1160,7 @@ LIST_JOBS_OUTPUT: StaticSchema = (
     _LJO,
     {_sSI: _cLJRo, _smit: None},
     (_jo, _nT),
-    ((lambda: JOB_SUMMARY_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: schemas.JOB_SUMMARY_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 LIST_JOBS: StaticOperationSchema = (
@@ -1198,5 +1196,3 @@ JOB_SUMMARY: StaticSchema = (
         (lambda: schemas.BOOLEAN_WRAPPER_OBJECT, 0),
     ),
 )
-
-JOB_SUMMARY_LIST: StaticSchema = (16, n0, _JSL, 0, (_m,), ((JOB_SUMMARY, 0),))

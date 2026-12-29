@@ -164,9 +164,10 @@ class PurchaseReservedCacheNodesOfferingInput(_SerdeShape):
     A customer-specified identifier to track this reservation.
 
     Note:
-        The Reserved Cache Node ID is an unique customer-specified identifier to
-        track this reservation. If this parameter is not specified, ElastiCache
-        automatically generates an identifier for the reservation.
+        The Reserved Cache Node ID is an unique customer-specified
+        identifier to track this reservation. If this parameter is not
+        specified, ElastiCache automatically generates an identifier for the
+        reservation.
 
     Example: myreservationID
     """
@@ -196,9 +197,10 @@ class PurchaseReservedCacheNodesOfferingInputDict(TypedDict, total=False):
     A customer-specified identifier to track this reservation.
 
     Note:
-        The Reserved Cache Node ID is an unique customer-specified identifier to
-        track this reservation. If this parameter is not specified, ElastiCache
-        automatically generates an identifier for the reservation.
+        The Reserved Cache Node ID is an unique customer-specified
+        identifier to track this reservation. If this parameter is not
+        specified, ElastiCache automatically generates an identifier for the
+        reservation.
 
     Example: myreservationID
     """
@@ -476,8 +478,8 @@ class ReplicationGroup(_SerdeShape):
     retained for 5 days before being deleted.
 
     Warning:
-        If the value of `SnapshotRetentionLimit` is set to zero (0), backups are
-        turned off.
+        If the value of `SnapshotRetentionLimit` is set to zero (0), backups
+        are turned off.
     """
     snapshot_window: str | None = ...
     """
@@ -737,11 +739,12 @@ class ReservedCacheNode(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -792,8 +795,8 @@ class ReservedCacheNode(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -823,13 +826,10 @@ class ReservedCacheNode(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -886,8 +886,8 @@ class ReservedCacheNodeNotFoundFault(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class ReservedCacheNodeQuotaExceededFault(ServiceError, _SerdeShape):
     """
-    The request cannot be processed because it would exceed the user's
-    cache node quota.
+    The request cannot be processed because it would exceed the user's cache
+    node quota.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -922,11 +922,12 @@ class ReservedCacheNodesOffering(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -977,8 +978,8 @@ class ReservedCacheNodesOffering(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -1008,13 +1009,10 @@ class ReservedCacheNodesOffering(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -1092,7 +1090,6 @@ class ResetCacheParameterGroupOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `ModifyCacheParameterGroup`
-
     - `ResetCacheParameterGroup`
     """
 
@@ -1177,9 +1174,7 @@ class RevokeCacheSecurityGroupIngressOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `AuthorizeCacheSecurityGroupIngress`
-
     - `CreateCacheSecurityGroup`
-
     - `RevokeCacheSecurityGroupIngress`
     """
     response_metadata: ResponseMetadata = ...
@@ -1667,11 +1662,12 @@ class Snapshot(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -1722,8 +1718,8 @@ class Snapshot(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -1753,13 +1749,10 @@ class Snapshot(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -1799,17 +1792,11 @@ class Snapshot(_SerdeShape):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -1832,10 +1819,10 @@ class Snapshot(_SerdeShape):
     """
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
+    If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
     and above, set this parameter to yes if you want to opt-in to the next
     auto minor version upgrade campaign. This parameter is disabled for
-    previous versions. 
+    previous versions.
     """
     snapshot_retention_limit: int | None = ...
     """
@@ -1906,7 +1893,6 @@ class SnapshotFeatureNotSupportedFault(ServiceError, _SerdeShape):
 
     - Creating a snapshot of a Valkey or Redis OSS cluster running on a
       `cache.t1.micro` cache node.
-
     - Creating a snapshot of a cluster that is running Memcached rather than
       Valkey or Redis OSS.
 
@@ -2455,10 +2441,7 @@ class User(_SerdeShape):
     user_name: str | None = ...
     """The username of the user."""
     status: str | None = ...
-    """
-    Indicates the user status. Can be \"active\", \"modifying\" or
-    \"deleting\".
-    """
+    """Indicates the user status. Can be "active", "modifying" or "deleting"."""
     engine: str | None = ...
     """The options are valkey or redis."""
     minimum_engine_version: str | None = ...
@@ -2492,8 +2475,8 @@ class UserGroup(_SerdeShape):
     """The ID of the user group."""
     status: str | None = ...
     """
-    Indicates user group status. Can be \"creating\", \"active\",
-    \"modifying\", \"deleting\".
+    Indicates user group status. Can be "creating", "active", "modifying",
+    "deleting".
     """
     engine: str | None = ...
     """The options are valkey or redis."""

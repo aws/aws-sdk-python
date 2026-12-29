@@ -13,16 +13,11 @@ _S = "String"
 _ALS = "AccessLogSettings"
 _f = "format"
 _dA = "destinationArn"
-_LOS = "ListOfString"
-_m = "member"
-_I = "Integer"
-_s = "smithy.api#default"
-_D = "Double"
-_TS = "ThrottleSettings"
-_bL = "burstLimit"
-_rL = "rateLimit"
 _T = "Timestamp"
 _B = "Boolean"
+_s = "smithy.api#default"
+_LOS = "ListOfString"
+_m = "member"
 _MOSTS = "MapOfStringToString"
 _k = "key"
 _v = "value"
@@ -41,6 +36,11 @@ _c = "csv"
 _AKST = "ApiKeySourceType"
 _HEADER = "HEADER"
 _AUTHORIZER = "AUTHORIZER"
+_I = "Integer"
+_D = "Double"
+_TS = "ThrottleSettings"
+_bL = "burstLimit"
+_rL = "rateLimit"
 _MOASTS = "MapOfApiStageThrottleSettings"
 _AS = "ApiStage"
 _aI = "apiId"
@@ -64,7 +64,6 @@ _JCF = "JwtClaimFormat"
 _SS = "SINGLE_STRING"
 _JAC = "JwtAdditionalClaim"
 _cN = "claimName"
-_sm = "smithy.api#required"
 _r = "required"
 _eV = "expectedValues"
 _LOJAC = "ListOfJwtAdditionalClaim"
@@ -126,7 +125,6 @@ _LOJII = "ListOfJwtIssuerInput"
 _JCI = "JwtConfigurationInput"
 _CAI = "CreateAuthorizerInput"
 _cCAR = "com.amazonaws.apigateway#CreateAuthorizerRequest"
-_sL = "smithy.api#httpLabel"
 _CAO = "CreateAuthorizerOutput"
 _cA = "com.amazonaws.apigateway#Authorizer"
 _CA = "CreateAuthorizer"
@@ -298,6 +296,9 @@ _cM = "com.amazonaws.apigateway#Model"
 _CM = "CreateModel"
 _VLS = "VpcLinkStatus"
 _DELETING = "DELETING"
+_RO = "ResourceOwner"
+_SELF = "SELF"
+_OA = "OTHER_ACCOUNTS"
 _Bl = "Blob"
 
 ACCESS_ASSOCIATION_SOURCE_TYPE: StaticSchema = (
@@ -320,24 +321,11 @@ ACCESS_LOG_SETTINGS: StaticSchema = (
     ((STRING, 0), (STRING, 0)),
 )
 
-LIST_OF_STRING: StaticSchema = (16, n0, _LOS, 0, (_m,), ((STRING, 0),))
-
-INTEGER: StaticSchema = (7, n0, _I, {_s: 0})
-
-DOUBLE: StaticSchema = (10, n0, _D, {_s: 0})
-
-THROTTLE_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _TS,
-    0,
-    (_bL, _rL),
-    ((INTEGER, {_s: 0}), (DOUBLE, {_s: 0})),
-)
-
 TIMESTAMP: StaticSchema = (4, n0, _T, 0)
 
 BOOLEAN: StaticSchema = (2, n0, _B, {_s: False})
+
+LIST_OF_STRING: StaticSchema = (16, n0, _LOS, 0, (_m,), ((STRING, 0),))
 
 MAP_OF_STRING_TO_STRING: StaticSchema = (
     17,
@@ -377,6 +365,19 @@ API_KEY_SOURCE_TYPE: StaticSchema = (
     0,
     (_HEADER, _AUTHORIZER),
     ((-1, {_sV: _HEADER}), (-1, {_sV: _AUTHORIZER})),
+)
+
+INTEGER: StaticSchema = (7, n0, _I, {_s: 0})
+
+DOUBLE: StaticSchema = (10, n0, _D, {_s: 0})
+
+THROTTLE_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _TS,
+    0,
+    (_bL, _rL),
+    ((INTEGER, {_s: 0}), (DOUBLE, {_s: 0})),
 )
 
 MAP_OF_API_STAGE_THROTTLE_SETTINGS: StaticSchema = (
@@ -1352,6 +1353,15 @@ VPC_LINK_STATUS: StaticSchema = (
         (-1, {_sV: _DELETING}),
         (-1, {_sV: _FAILED}),
     ),
+)
+
+RESOURCE_OWNER: StaticSchema = (
+    14,
+    n0,
+    _RO,
+    0,
+    (_SELF, _OA),
+    ((-1, {_sV: _SELF}), (-1, {_sV: _OA})),
 )
 
 BLOB: StaticSchema = (1, n0, _Bl, 0)

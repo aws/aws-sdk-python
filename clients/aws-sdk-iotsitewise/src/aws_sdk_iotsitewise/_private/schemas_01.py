@@ -52,7 +52,6 @@ _UPDATING = "UPDATING"
 _FAILED = "FAILED"
 _VE = "VALIDATION_ERROR"
 _er = "error"
-_AMVF = "AssetModelVersionFilter"
 _AMVT = "AssetModelVersionType"
 _LATEST = "LATEST"
 _APA = "AssetPropertyAlias"
@@ -103,9 +102,7 @@ _AAI = "AssociateAssetsInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cAAR = "com.amazonaws.iotsitewise#AssociateAssetsRequest"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _AAO = "AssociateAssetsOutput"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -275,8 +272,6 @@ _JT = "JobType"
 _ED_ = "EVENT_DETECTION"
 _SI = "SearchId"
 _QMR = "QueryMaxResults"
-
-ASSET_MODEL_VERSION_FILTER: StaticSchema = (3, n0, _AMVF, 0)
 
 ASSET_MODEL_VERSION_TYPE: StaticSchema = (
     14,

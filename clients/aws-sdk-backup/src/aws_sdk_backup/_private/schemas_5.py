@@ -17,8 +17,6 @@ _ASR = "AggregatedScanResult"
 _AP = "AggregationPeriod"
 _BVN = "BackupVaultName"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _BVA = "BackupVaultArn"
@@ -80,9 +78,6 @@ _bVAI = "backupVaultAccountId"
 _MSA = "MpaSessionArn"
 _ED = "ExpiryDate"
 _LUT = "LastUpdateTime"
-_LBT = "LastBackupTime"
-_LBVA = "LastBackupVaultArn"
-_LRPA = "LastRecoveryPointArn"
 _ISn = "IndexStatus"
 _CWI = "COMPLETED_WITH_ISSUES"
 _SR = "ScanResult"
@@ -126,8 +121,6 @@ _BCBy = "ByCompleteBefore"
 _cBo = "completeBefore"
 _BPJI = "ByParentJobId"
 _pJI = "parentJobId"
-_PR = "ProtectedResource"
-_PRL = "ProtectedResourcesList"
 _Res = "Results"
 _LPRBBVI = "ListProtectedResourcesByBackupVaultInput"
 _LPRBBVO = "ListProtectedResourcesByBackupVaultOutput"
@@ -226,31 +219,6 @@ _LSJO = "ListScanJobsOutput"
 _LSJ = "ListScanJobs"
 _SJSc = "ScanJobStatus"
 
-PROTECTED_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _PR,
-    0,
-    (_RA, _RT, _LBT, _RN, _LBVA, _LRPA),
-    (
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.RESOURCE_TYPE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.ARN, 0),
-    ),
-)
-
-PROTECTED_RESOURCES_LIST: StaticSchema = (
-    16,
-    n0,
-    _PRL,
-    0,
-    (_m,),
-    ((PROTECTED_RESOURCE, 0),),
-)
-
 LIST_PROTECTED_RESOURCES_BY_BACKUP_VAULT_INPUT: StaticSchema = (
     18,
     n0,
@@ -271,7 +239,7 @@ LIST_PROTECTED_RESOURCES_BY_BACKUP_VAULT_OUTPUT: StaticSchema = (
     _LPRBBVO,
     {_smith: None},
     (_Res, _NT),
-    ((PROTECTED_RESOURCES_LIST, 0), (lambda: schemas.STRING, 0)),
+    ((lambda: schemas.PROTECTED_RESOURCES_LIST, 0), (lambda: schemas.STRING, 0)),
 )
 
 LIST_PROTECTED_RESOURCES_BY_BACKUP_VAULT: StaticOperationSchema = (

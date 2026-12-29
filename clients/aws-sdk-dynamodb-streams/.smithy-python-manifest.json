@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "b23c6aa7b2ec00836f4bd3c3336aba05a7b094cc6f8e185cc85ca6a07c92e046",
+    "pyproject.toml": "990a17c91c32d0599aced15d51c123836d1f400fd9ef7810dcd320d1b24676ab",
+    "src/aws_sdk_dynamodb_streams/__init__.py": "d853b5ddb821a4db0e723c03fda68b6c6dbe73783ee1db3d8528d135435a1ed8",
+    "src/aws_sdk_dynamodb_streams/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_dynamodb_streams/_private/endpoints.py": "5ef3d2596ca3bb42677aa84955e2aef03f6d6314d6334aae16c82973d114a24b",
+    "src/aws_sdk_dynamodb_streams/_private/schemas.py": "71747244003f4c29647abc73037f1d229da52c17e94db89904327d8dba722a9d",
+    "src/aws_sdk_dynamodb_streams/aio/__init__.py": "ecc7aef4cb264b994e5ed2494a16f88bf42149787821d75efe0856bfbdf89586",
+    "src/aws_sdk_dynamodb_streams/aio/client.py": "bfe7a0f253de00f4f3ad3539c4d7676f7ade3736c9db65b5fb48ca487f627a8d",
+    "src/aws_sdk_dynamodb_streams/aio/config.py": "1f99eb64403b5a339804ad3e2cdea8a6fdbd15b521f22cd215a85ba3f8d85fa0",
+    "src/aws_sdk_dynamodb_streams/aio/retries.py": "35d6f74e370b2d82c73fc6735b9bc8f47cfe09a55e4464af57484a0dbf49620e",
+    "src/aws_sdk_dynamodb_streams/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_dynamodb_streams/client.py": "36a3c5fe34edaad37fe3570f99a7bb41838744e743c04fed4d033261ace0165e",
+    "src/aws_sdk_dynamodb_streams/config.py": "c33fc8b8f02b5b885fba50ad06fd4aec5c7cccbf3262426c73b93b06f5e5c2bc",
+    "src/aws_sdk_dynamodb_streams/models.py": "737dd2c07d300cf8f5f7b554367d8e18d3644afb011fd4b04773b7cd2bb57787",
+    "src/aws_sdk_dynamodb_streams/models.pyi": "773e0407b5a0452ad0215488e8fb3c39529460ccbc58f8d6a4d20dd60961190b",
+    "src/aws_sdk_dynamodb_streams/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/aws_sdk_dynamodb_streams/retries.py": "40ea5262f37e5b4b3912ef13e7f034bbd5db55d18fbdfaa77241ed0e786063aa",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "25fd52e905e79ec6d4ba6b298a55352ca0883d681df709c6a1a062c4532febca",
+    "tests/test_awsjson10_protocol.py": "6e74ee06638b458dbaab0d7a92a3b06817c99d8f56b23a82e0a25c71d68285ff",
+    "tests/test_endpoints.py": "7ce5b46dc47455b1da19e20c8dfe799abbcd70be7ed3032c99c2a62efbd27430",
+    "tests/test_model_conformance.py": "3a3e14d8f15918cbb4f2f7c847391d7137c55165d58199ab5ba0998a827f29b1"
+  },
+  "version": 1
+}

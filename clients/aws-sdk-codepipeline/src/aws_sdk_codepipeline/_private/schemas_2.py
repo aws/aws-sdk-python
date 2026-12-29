@@ -8,7 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.codepipeline"
 _sm = "smithy.api#input"
 _jI = "jobId"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _IP = "InProgress"
 _S = "Succeeded"

@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -24,10 +22,13 @@ _registry = ModelRegistry(
         "AcceptPrimaryEmailUpdateOutput": "ACCEPT_PRIMARY_EMAIL_UPDATE_OUTPUT",
         "AccessDeniedException": "ACCESS_DENIED_EXCEPTION",
         "AlternateContact": "ALTERNATE_CONTACT",
+        "ConfigurationRequestDetails": "CONFIGURATION_REQUEST_DETAILS",
         "ConflictException": "CONFLICT_EXCEPTION",
         "ContactInformation": "CONTACT_INFORMATION",
         "DeleteAlternateContactInput": "DELETE_ALTERNATE_CONTACT_INPUT",
         "DeleteAlternateContactOutput": "DELETE_ALTERNATE_CONTACT_OUTPUT",
+        "DeleteMpaConfigurationInput": "DELETE_MPA_CONFIGURATION_INPUT",
+        "DeleteMpaConfigurationOutput": "DELETE_MPA_CONFIGURATION_OUTPUT",
         "DisableRegionInput": "DISABLE_REGION_INPUT",
         "DisableRegionOutput": "DISABLE_REGION_OUTPUT",
         "EnableRegionInput": "ENABLE_REGION_INPUT",
@@ -40,6 +41,8 @@ _registry = ModelRegistry(
         "GetContactInformationOutput": "GET_CONTACT_INFORMATION_OUTPUT",
         "GetGovCloudAccountInformationInput": "GET_GOV_CLOUD_ACCOUNT_INFORMATION_INPUT",
         "GetGovCloudAccountInformationOutput": "GET_GOV_CLOUD_ACCOUNT_INFORMATION_OUTPUT",
+        "GetMpaConfigurationInput": "GET_MPA_CONFIGURATION_INPUT",
+        "GetMpaConfigurationOutput": "GET_MPA_CONFIGURATION_OUTPUT",
         "GetPrimaryEmailInput": "GET_PRIMARY_EMAIL_INPUT",
         "GetPrimaryEmailOutput": "GET_PRIMARY_EMAIL_OUTPUT",
         "GetPrimaryEmailUpdateStatusInput": "GET_PRIMARY_EMAIL_UPDATE_STATUS_INPUT",
@@ -49,12 +52,15 @@ _registry = ModelRegistry(
         "InternalServerException": "INTERNAL_SERVER_EXCEPTION",
         "ListRegionsInput": "LIST_REGIONS_INPUT",
         "ListRegionsOutput": "LIST_REGIONS_OUTPUT",
+        "PrimaryEmailMpaStatus": "PRIMARY_EMAIL_MPA_STATUS",
         "PutAccountNameInput": "PUT_ACCOUNT_NAME_INPUT",
         "PutAccountNameOutput": "PUT_ACCOUNT_NAME_OUTPUT",
         "PutAlternateContactInput": "PUT_ALTERNATE_CONTACT_INPUT",
         "PutAlternateContactOutput": "PUT_ALTERNATE_CONTACT_OUTPUT",
         "PutContactInformationInput": "PUT_CONTACT_INFORMATION_INPUT",
         "PutContactInformationOutput": "PUT_CONTACT_INFORMATION_OUTPUT",
+        "PutMpaConfigurationInput": "PUT_MPA_CONFIGURATION_INPUT",
+        "PutMpaConfigurationOutput": "PUT_MPA_CONFIGURATION_OUTPUT",
         "Region": "REGION",
         "ResourceNotFoundException": "RESOURCE_NOT_FOUND_EXCEPTION",
         "ResourceUnavailableException": "RESOURCE_UNAVAILABLE_EXCEPTION",
@@ -74,10 +80,13 @@ _registry = ModelRegistry(
             "AcceptPrimaryEmailUpdateOutput",
             "AccessDeniedException",
             "AlternateContact",
+            "ConfigurationRequestDetails",
             "ConflictException",
             "ContactInformation",
             "DeleteAlternateContactInput",
             "DeleteAlternateContactOutput",
+            "DeleteMpaConfigurationInput",
+            "DeleteMpaConfigurationOutput",
             "DisableRegionInput",
             "DisableRegionOutput",
             "EnableRegionInput",
@@ -90,6 +99,8 @@ _registry = ModelRegistry(
             "GetContactInformationOutput",
             "GetGovCloudAccountInformationInput",
             "GetGovCloudAccountInformationOutput",
+            "GetMpaConfigurationInput",
+            "GetMpaConfigurationOutput",
             "GetPrimaryEmailInput",
             "GetPrimaryEmailOutput",
             "GetPrimaryEmailUpdateStatusInput",
@@ -99,12 +110,15 @@ _registry = ModelRegistry(
             "InternalServerException",
             "ListRegionsInput",
             "ListRegionsOutput",
+            "PrimaryEmailMpaStatus",
             "PutAccountNameInput",
             "PutAccountNameOutput",
             "PutAlternateContactInput",
             "PutAlternateContactOutput",
             "PutContactInformationInput",
             "PutContactInformationOutput",
+            "PutMpaConfigurationInput",
+            "PutMpaConfigurationOutput",
             "Region",
             "ResourceNotFoundException",
             "ResourceUnavailableException",
@@ -121,17 +135,20 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ACCEPT_PRIMARY_EMAIL_UPDATE",
     "DELETE_ALTERNATE_CONTACT",
+    "DELETE_MPA_CONFIGURATION",
     "DISABLE_REGION",
     "ENABLE_REGION",
     "GET_ACCOUNT_INFORMATION",
     "GET_ALTERNATE_CONTACT",
     "GET_CONTACT_INFORMATION",
     "GET_GOV_CLOUD_ACCOUNT_INFORMATION",
+    "GET_MPA_CONFIGURATION",
     "GET_PRIMARY_EMAIL",
     "GET_PRIMARY_EMAIL_UPDATE_STATUS",
     "GET_REGION_OPT_STATUS",
@@ -139,32 +156,84 @@ _operation_names = (
     "PUT_ACCOUNT_NAME",
     "PUT_ALTERNATE_CONTACT",
     "PUT_CONTACT_INFORMATION",
+    "PUT_MPA_CONFIGURATION",
     "SEND_PHONE_NUMBER_VERIFICATION",
     "START_PRIMARY_EMAIL_UPDATE",
     "VERIFY_PHONE_NUMBER",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AcceptPrimaryEmailUpdateInput",
+    "AcceptPrimaryEmailUpdateOutput",
+    "AccessDeniedException",
+    "AlternateContact",
+    "ConfigurationRequestDetails",
+    "ConflictException",
+    "ContactInformation",
+    "DeleteAlternateContactInput",
+    "DeleteAlternateContactOutput",
+    "DeleteMpaConfigurationInput",
+    "DeleteMpaConfigurationOutput",
+    "DisableRegionInput",
+    "DisableRegionOutput",
+    "EnableRegionInput",
+    "EnableRegionOutput",
+    "GetAccountInformationInput",
+    "GetAccountInformationOutput",
+    "GetAlternateContactInput",
+    "GetAlternateContactOutput",
+    "GetContactInformationInput",
+    "GetContactInformationOutput",
+    "GetGovCloudAccountInformationInput",
+    "GetGovCloudAccountInformationOutput",
+    "GetMpaConfigurationInput",
+    "GetMpaConfigurationOutput",
+    "GetPrimaryEmailInput",
+    "GetPrimaryEmailOutput",
+    "GetPrimaryEmailUpdateStatusInput",
+    "GetPrimaryEmailUpdateStatusOutput",
+    "GetRegionOptStatusInput",
+    "GetRegionOptStatusOutput",
+    "InternalServerException",
+    "ListRegionsInput",
+    "ListRegionsOutput",
+    "PrimaryEmailMpaStatus",
+    "PutAccountNameInput",
+    "PutAccountNameOutput",
+    "PutAlternateContactInput",
+    "PutAlternateContactOutput",
+    "PutContactInformationInput",
+    "PutContactInformationOutput",
+    "PutMpaConfigurationInput",
+    "PutMpaConfigurationOutput",
+    "Region",
+    "ResourceNotFoundException",
+    "ResourceUnavailableException",
+    "SendPhoneNumberVerificationInput",
+    "SendPhoneNumberVerificationOutput",
+    "StartPrimaryEmailUpdateInput",
+    "StartPrimaryEmailUpdateOutput",
+    "TooManyRequestsException",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VerifyPhoneNumberInput",
+    "VerifyPhoneNumberOutput",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["ACCEPT_PRIMARY_EMAIL_UPDATE"] = (
@@ -174,28 +243,6 @@ _operation_data["ACCEPT_PRIMARY_EMAIL_UPDATE"] = (
         "com.amazonaws.account#ConflictException",
         "com.amazonaws.account#InternalServerException",
         "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_ACCOUNT_INFORMATION"] = (
-    "GET_ACCOUNT_INFORMATION",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_ACCOUNT_NAME"] = (
-    "PUT_ACCOUNT_NAME",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
         "com.amazonaws.account#TooManyRequestsException",
         "com.amazonaws.account#ValidationException",
     ),
@@ -214,122 +261,12 @@ _operation_data["DELETE_ALTERNATE_CONTACT"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["GET_ALTERNATE_CONTACT"] = (
-    "GET_ALTERNATE_CONTACT",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_ALTERNATE_CONTACT"] = (
-    "PUT_ALTERNATE_CONTACT",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_GOV_CLOUD_ACCOUNT_INFORMATION"] = (
-    "GET_GOV_CLOUD_ACCOUNT_INFORMATION",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#ResourceUnavailableException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_CONTACT_INFORMATION"] = (
-    "GET_CONTACT_INFORMATION",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_CONTACT_INFORMATION"] = (
-    "PUT_CONTACT_INFORMATION",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["SEND_PHONE_NUMBER_VERIFICATION"] = (
-    "SEND_PHONE_NUMBER_VERIFICATION",
+_operation_data["DELETE_MPA_CONFIGURATION"] = (
+    "DELETE_MPA_CONFIGURATION",
     (
         "com.amazonaws.account#AccessDeniedException",
         "com.amazonaws.account#ConflictException",
         "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["VERIFY_PHONE_NUMBER"] = (
-    "VERIFY_PHONE_NUMBER",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#ConflictException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PRIMARY_EMAIL"] = (
-    "GET_PRIMARY_EMAIL",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PRIMARY_EMAIL_UPDATE_STATUS"] = (
-    "GET_PRIMARY_EMAIL_UPDATE_STATUS",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
-        "com.amazonaws.account#TooManyRequestsException",
-        "com.amazonaws.account#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_PRIMARY_EMAIL_UPDATE"] = (
-    "START_PRIMARY_EMAIL_UPDATE",
-    (
-        "com.amazonaws.account#AccessDeniedException",
-        "com.amazonaws.account#ConflictException",
-        "com.amazonaws.account#InternalServerException",
-        "com.amazonaws.account#ResourceNotFoundException",
         "com.amazonaws.account#TooManyRequestsException",
         "com.amazonaws.account#ValidationException",
     ),
@@ -360,6 +297,88 @@ _operation_data["ENABLE_REGION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_ACCOUNT_INFORMATION"] = (
+    "GET_ACCOUNT_INFORMATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_ALTERNATE_CONTACT"] = (
+    "GET_ALTERNATE_CONTACT",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_CONTACT_INFORMATION"] = (
+    "GET_CONTACT_INFORMATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_GOV_CLOUD_ACCOUNT_INFORMATION"] = (
+    "GET_GOV_CLOUD_ACCOUNT_INFORMATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#ResourceUnavailableException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_MPA_CONFIGURATION"] = (
+    "GET_MPA_CONFIGURATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PRIMARY_EMAIL"] = (
+    "GET_PRIMARY_EMAIL",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PRIMARY_EMAIL_UPDATE_STATUS"] = (
+    "GET_PRIMARY_EMAIL_UPDATE_STATUS",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_REGION_OPT_STATUS"] = (
     "GET_REGION_OPT_STATUS",
     (
@@ -376,6 +395,90 @@ _operation_data["LIST_REGIONS"] = (
     (
         "com.amazonaws.account#AccessDeniedException",
         "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_ACCOUNT_NAME"] = (
+    "PUT_ACCOUNT_NAME",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_ALTERNATE_CONTACT"] = (
+    "PUT_ALTERNATE_CONTACT",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_CONTACT_INFORMATION"] = (
+    "PUT_CONTACT_INFORMATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_MPA_CONFIGURATION"] = (
+    "PUT_MPA_CONFIGURATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#ConflictException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SEND_PHONE_NUMBER_VERIFICATION"] = (
+    "SEND_PHONE_NUMBER_VERIFICATION",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#ConflictException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_PRIMARY_EMAIL_UPDATE"] = (
+    "START_PRIMARY_EMAIL_UPDATE",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#ConflictException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
+        "com.amazonaws.account#TooManyRequestsException",
+        "com.amazonaws.account#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["VERIFY_PHONE_NUMBER"] = (
+    "VERIFY_PHONE_NUMBER",
+    (
+        "com.amazonaws.account#AccessDeniedException",
+        "com.amazonaws.account#ConflictException",
+        "com.amazonaws.account#InternalServerException",
+        "com.amazonaws.account#ResourceNotFoundException",
         "com.amazonaws.account#TooManyRequestsException",
         "com.amazonaws.account#ValidationException",
     ),

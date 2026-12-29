@@ -261,7 +261,7 @@ class RegisterImageOptions(_SerdeShape):
     during ISO imports. For more information, see [UEFI Secure Boot for
     Amazon EC2
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/uefi-secure-boot.html)
-    in the Amazon EC2 User Guide .
+    in the **Amazon EC2 User Guide** .
     """
 
     secure_boot_enabled: bool | None = ...
@@ -548,13 +548,11 @@ class S3ExportConfiguration(_SerdeShape):
     Export the updated image to one of the following supported disk image
     formats:
 
-    - **Virtual Hard Disk (VHD)** -- Compatible with Citrix Xen and
-      Microsoft Hyper-V virtualization products.
-
-    - **Stream-optimized ESX Virtual Machine Disk (VMDK)** -- Compatible
-      with VMware ESX and VMware vSphere versions 4, 5, and 6.
-
-    - **Raw** -- Raw format.
+    - **Virtual Hard Disk (VHD)** – Compatible with Citrix Xen and Microsoft
+      Hyper-V virtualization products.
+    - **Stream-optimized ESX Virtual Machine Disk (VMDK)** – Compatible with
+      VMware ESX and VMware vSphere versions 4, 5, and 6.
+    - **Raw** – Raw format.
     """
     s3_bucket: str
     """The S3 bucket in which to store the output disk images for your VM."""
@@ -577,13 +575,11 @@ class S3ExportConfigurationDict(TypedDict, total=False):
     Export the updated image to one of the following supported disk image
     formats:
 
-    - **Virtual Hard Disk (VHD)** -- Compatible with Citrix Xen and
-      Microsoft Hyper-V virtualization products.
-
-    - **Stream-optimized ESX Virtual Machine Disk (VMDK)** -- Compatible
-      with VMware ESX and VMware vSphere versions 4, 5, and 6.
-
-    - **Raw** -- Raw format.
+    - **Virtual Hard Disk (VHD)** – Compatible with Citrix Xen and Microsoft
+      Hyper-V virtualization products.
+    - **Stream-optimized ESX Virtual Machine Disk (VMDK)** – Compatible with
+      VMware ESX and VMware vSphere versions 4, 5, and 6.
+    - **Raw** – Raw format.
     """
     s3_bucket: Required[str]
     """The S3 bucket in which to store the output disk images for your VM."""
@@ -601,9 +597,9 @@ class S3Logs(_SerdeShape):
     """
     The name of an existing Amazon S3 bucket where Image Builder saves build
     logs. The bucket isn't validated when you create or update the
-    configuration, and Image Builder doesn't create it. The instance
-    profile associated with this infrastructure configuration must have
-    permission to write to the bucket.
+    configuration, and Image Builder doesn't create it. The instance profile
+    associated with this infrastructure configuration must have permission
+    to write to the bucket.
     """
     s3_key_prefix: str | None = ...
     """
@@ -618,9 +614,9 @@ class S3LogsDict(TypedDict, total=False):
     """
     The name of an existing Amazon S3 bucket where Image Builder saves build
     logs. The bucket isn't validated when you create or update the
-    configuration, and Image Builder doesn't create it. The instance
-    profile associated with this infrastructure configuration must have
-    permission to write to the bucket.
+    configuration, and Image Builder doesn't create it. The instance profile
+    associated with this infrastructure configuration must have permission
+    to write to the bucket.
     """
     s3_key_prefix: str | None
     """
@@ -698,23 +694,23 @@ class Schedule(_SerdeShape):
     image build, as follows. If no value is set Image Builder defaults to
     `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE`.
 
-    - `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE` (default) -- When
+    - `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE` (default) – When
       you use semantic version filters on the base image or components in
       your image recipe, EC2 Image Builder builds a new image only when
       there are new versions of the base image or components in your recipe
       that match the filter.
 
       Note:
-        For semantic version syntax, see
-        [CreateComponent](https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_CreateComponent.html).
+          For semantic version syntax, see
+    [CreateComponent](https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_CreateComponent.html).
 
-    - `EXPRESSION_MATCH_ONLY` -- This condition builds a new image every
-      time the CRON expression matches the current time.
+    - `EXPRESSION_MATCH_ONLY` – This condition builds a new image every time
+      the CRON expression matches the current time.
 
     Note:
-        If the recipe references its base image through an Amazon Web Services
-        Systems Manager Parameter Store parameter, a change in the parameter's
-        value also counts as an available dependency update.
+        If the recipe references its base image through an Amazon Web
+        Services Systems Manager Parameter Store parameter, a change in the
+        parameter's value also counts as an available dependency update.
     """
     auto_disable_policy: AutoDisablePolicy | None = ...
     """
@@ -749,23 +745,23 @@ class ScheduleDict(TypedDict, total=False):
     image build, as follows. If no value is set Image Builder defaults to
     `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE`.
 
-    - `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE` (default) -- When
+    - `EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE` (default) – When
       you use semantic version filters on the base image or components in
       your image recipe, EC2 Image Builder builds a new image only when
       there are new versions of the base image or components in your recipe
       that match the filter.
 
       Note:
-        For semantic version syntax, see
-        [CreateComponent](https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_CreateComponent.html).
+          For semantic version syntax, see
+    [CreateComponent](https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_CreateComponent.html).
 
-    - `EXPRESSION_MATCH_ONLY` -- This condition builds a new image every
-      time the CRON expression matches the current time.
+    - `EXPRESSION_MATCH_ONLY` – This condition builds a new image every time
+      the CRON expression matches the current time.
 
     Note:
-        If the recipe references its base image through an Amazon Web Services
-        Systems Manager Parameter Store parameter, a change in the parameter's
-        value also counts as an available dependency update.
+        If the recipe references its base image through an Amazon Web
+        Services Systems Manager Parameter Store parameter, a change in the
+        parameter's value also counts as an available dependency update.
     """
     auto_disable_policy: AutoDisablePolicy | AutoDisablePolicyDict | None
     """
@@ -793,10 +789,10 @@ class SendWorkflowStepActionInput(_SerdeShape):
     """
     The action to perform on the paused workflow step. `RESUME` completes
     the waiting step, and the workflow continues. `STOP` fails the step, and
-    the step's `onFailure` setting determines whether the workflow
-    continues or aborts. The workflow step must be in a waiting state to
-    accept an action. The request fails if the step has already timed out or
-    been actioned.
+    the step's `onFailure` setting determines whether the workflow continues
+    or aborts. The workflow step must be in a waiting state to accept an
+    action. The request fails if the step has already timed out or been
+    actioned.
     """
     reason: str | None = ...
     """
@@ -835,10 +831,10 @@ class SendWorkflowStepActionInputDict(TypedDict, total=False):
     """
     The action to perform on the paused workflow step. `RESUME` completes
     the waiting step, and the workflow continues. `STOP` fails the step, and
-    the step's `onFailure` setting determines whether the workflow
-    continues or aborts. The workflow step must be in a waiting state to
-    accept an action. The request fails if the step has already timed out or
-    been actioned.
+    the step's `onFailure` setting determines whether the workflow continues
+    or aborts. The workflow step must be in a waiting state to accept an
+    action. The request fails if the step has already timed out or been
+    actioned.
     """
     reason: str | None
     """
@@ -1016,8 +1012,8 @@ class StartImagePipelineExecutionInput(_SerdeShape):
     """
     tags: dict[str, str] | None = ...
     """
-    The tags for Image Builder to apply to the image resource that's
-    created when pipeline execution starts.
+    The tags for Image Builder to apply to the image resource that's created
+    when pipeline execution starts.
     """
 
 class StartImagePipelineExecutionInputDict(TypedDict, total=False):
@@ -1041,8 +1037,8 @@ class StartImagePipelineExecutionInputDict(TypedDict, total=False):
     """
     tags: Mapping[str, str] | None
     """
-    The tags for Image Builder to apply to the image resource that's
-    created when pipeline execution starts.
+    The tags for Image Builder to apply to the image resource that's created
+    when pipeline execution starts.
     """
 
 @dataclass(kw_only=True)
@@ -1464,8 +1460,8 @@ class UpdateImagePipelineInput(_SerdeShape):
     image_tests_configuration: ImageTestsConfiguration | None = ...
     """
     Specifies the test settings that Image Builder applies to images that
-    this pipeline creates. If you don't provide test settings, Image
-    Builder stores a default configuration with image tests enabled.
+    this pipeline creates. If you don't provide test settings, Image Builder
+    stores a default configuration with image tests enabled.
     """
     enhanced_image_metadata_enabled: bool | None = ...
     """
@@ -1530,9 +1526,9 @@ class UpdateImagePipelineInput(_SerdeShape):
     image_tags: dict[str, str] | None = ...
     """
     The tags that Image Builder applies to the Image Builder image resource
-    that this pipeline's scheduled executions create. These tags don't
-    apply to the output AMI. To tag output AMIs, use `amiTags` in the
-    pipeline's distribution configuration.
+    that this pipeline's scheduled executions create. These tags don't apply
+    to the output AMI. To tag output AMIs, use `amiTags` in the pipeline's
+    distribution configuration.
     """
 
 class UpdateImagePipelineInputDict(TypedDict, total=False):
@@ -1573,8 +1569,8 @@ class UpdateImagePipelineInputDict(TypedDict, total=False):
     )
     """
     Specifies the test settings that Image Builder applies to images that
-    this pipeline creates. If you don't provide test settings, Image
-    Builder stores a default configuration with image tests enabled.
+    this pipeline creates. If you don't provide test settings, Image Builder
+    stores a default configuration with image tests enabled.
     """
     enhanced_image_metadata_enabled: bool | None
     """
@@ -1643,9 +1639,9 @@ class UpdateImagePipelineInputDict(TypedDict, total=False):
     image_tags: Mapping[str, str] | None
     """
     The tags that Image Builder applies to the Image Builder image resource
-    that this pipeline's scheduled executions create. These tags don't
-    apply to the output AMI. To tag output AMIs, use `amiTags` in the
-    pipeline's distribution configuration.
+    that this pipeline's scheduled executions create. These tags don't apply
+    to the output AMI. To tag output AMIs, use `amiTags` in the pipeline's
+    distribution configuration.
     """
 
 @dataclass(kw_only=True)
@@ -1755,17 +1751,21 @@ class UpdateInfrastructureConfigurationInput(_SerdeShape):
     """
     The instance metadata service (IMDS) settings that Image Builder applies
     to the EC2 build and test instances it launches during image creation.
-    If you don't set these options, the EC2 launch defaults for the
-    instance apply. For more information about instance metadata options,
-    see one of the following links:
+    If you don't set these options, the EC2 launch defaults for the instance
+    apply. For more information about instance metadata options, see one of
+    the following links:
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 User Guide for Linux instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 User Guide** for Linux instances.
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 Windows Guide for Windows instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 Windows Guide** for Windows instances.
     """
     placement: Placement | None = ...
     """
@@ -1885,17 +1885,21 @@ class UpdateInfrastructureConfigurationInputDict(TypedDict, total=False):
     """
     The instance metadata service (IMDS) settings that Image Builder applies
     to the EC2 build and test instances it launches during image creation.
-    If you don't set these options, the EC2 launch defaults for the
-    instance apply. For more information about instance metadata options,
-    see one of the following links:
+    If you don't set these options, the EC2 launch defaults for the instance
+    apply. For more information about instance metadata options, see one of
+    the following links:
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 User Guide for Linux instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 User Guide** for Linux instances.
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 Windows Guide for Windows instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 Windows Guide** for Windows instances.
     """
     placement: Placement | PlacementDict | None
     """
@@ -2343,8 +2347,8 @@ class WorkflowParameterDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class WorkflowParameterDetail(_SerdeShape):
     """
-    Defines a parameter that's used to provide configuration details for
-    the workflow.
+    Defines a parameter that's used to provide configuration details for the
+    workflow.
     """
 
     name: str
@@ -2507,7 +2511,7 @@ class WorkflowVersion(_SerdeShape):
     version: str | None = ...
     """
     The semantic version of the workflow resource. The format includes three
-    nodes: `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}.
+    nodes: `<major>`.`<minor>`.`<patch>`.
     """
     description: str | None = ...
     """Describes the workflow."""

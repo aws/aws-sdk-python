@@ -98,8 +98,8 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
     ) -> BatchGetTracesOutput:
         """
         Note:
-            You cannot find traces through this API if Transaction Search is enabled
-            since trace is not indexed in X-Ray.
+            You cannot find traces through this API if Transaction Search is
+            enabled since trace is not indexed in X-Ray.
 
         Retrieves a list of traces specified by ID. Each trace is a collection
         of segment documents that originates from a single request. Use
@@ -740,9 +740,8 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
     ) -> GetInsightEventsOutput:
         """
         X-Ray reevaluates insights periodically until they're resolved, and
-        records each intermediate state as an event. You can review an
-        insight's events in the Impact Timeline on the Inspect page in the
-        X-Ray console.
+        records each intermediate state as an event. You can review an insight's
+        events in the Impact Timeline on the Inspect page in the X-Ray console.
 
         Args:
             plugins:
@@ -1696,12 +1695,12 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
         following filter expression targets traces that pass through
         `api.example.com`:
 
-        `service("api.example.com")`
+        `service(\"api.example.com\")`
 
         This filter expression finds traces that have an annotation named
         `account` with the value `12345`:
 
-        `annotation.account = "12345"`
+        `annotation.account = \"12345\"`
 
         For a full list of indexed fields and keywords that you can use in
         filter expressions, see [Use filter
@@ -2224,21 +2223,16 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
         **Required segment document fields**
 
         - `name` - The name of the service that handled the request.
-
         - `id` - A 64-bit identifier for the segment, unique among segments in
           the same trace, in 16 hexadecimal digits.
-
         - `trace_id` - A unique identifier that connects all segments and
           subsegments originating from a single client request.
-
         - `start_time` - Time the segment or subsegment was created, in floating
           point seconds in epoch time, accurate to milliseconds. For example,
           `1480615200.010` or `1.480615200010E9`.
-
         - `end_time` - Time the segment or subsegment was closed. For example,
           `1480615200.090` or `1.480615200090E9`. Specify either an `end_time`
           or `in_progress`.
-
         - `in_progress` - Set to `true` instead of specifying an `end_time` to
           record that a segment has been started, but is not complete. Send an
           in-progress segment when your application receives a request that will
@@ -2254,23 +2248,22 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
         **Trace ID Format**
 
         - The version number, for instance, `1`.
-
         - The time of the original request, in Unix epoch time, in 8 hexadecimal
           digits. For example, 10:00AM December 2nd, 2016 PST in epoch time is
           `1480615200` seconds, or `58406520` in hexadecimal.
-
         - A 96-bit identifier for the trace, globally unique, in 24 hexadecimal
           digits.
 
         Note:
-            Trace IDs created via OpenTelemetry have a different format based on the
-            [W3C Trace Context specification](https://www.w3.org/TR/trace-context/).
-            A W3C trace ID must be formatted in the X-Ray trace ID format when
-            sending to X-Ray. For example, a W3C trace ID
+            Trace IDs created via OpenTelemetry have a different format based on
+            the [W3C Trace Context
+            specification](https://www.w3.org/TR/trace-context/). A W3C trace ID
+            must be formatted in the X-Ray trace ID format when sending to
+            X-Ray. For example, a W3C trace ID
             `4efaaf4d1e8720b39541901950019ee5` should be formatted as
-            `1-4efaaf4d-1e8720b39541901950019ee5` when sending to X-Ray. While X-Ray
-            trace IDs include the original request timestamp in Unix epoch time,
-            this is not required or validated.
+            `1-4efaaf4d-1e8720b39541901950019ee5` when sending to X-Ray. While
+            X-Ray trace IDs include the original request timestamp in Unix epoch
+            time, this is not required or validated.
 
         Args:
             plugins:
@@ -2496,7 +2489,7 @@ class AsyncXRayClient(AsyncAwsClient[AsyncXRayConfig]):
         **kwargs: _Unpack[_models.UpdateIndexingRuleInputDict],
     ) -> UpdateIndexingRuleOutput:
         """
-        Modifies an indexing rule's configuration.
+        Modifies an indexing rule’s configuration.
 
         Indexing rules are used for determining the sampling rate for spans
         indexed from CloudWatch Logs. For more information, see [Transaction

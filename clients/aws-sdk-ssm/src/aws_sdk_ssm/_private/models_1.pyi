@@ -481,8 +481,8 @@ class GetCalendarStateOutput(_SerdeShape):
     at_time: str | None = ...
     """
     The time, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
-    string, that you specified in your command. If you don't specify a
-    time, `GetCalendarState` uses the current time.
+    string, that you specified in your command. If you don't specify a time,
+    `GetCalendarState` uses the current time.
     """
     next_transition_time: str | None = ...
     """
@@ -644,7 +644,8 @@ class GetCommandInvocationOutput(_SerdeShape):
     2017-06-7. The following sample Amazon Web Services CLI command uses the
     `InvokedBefore` filter.
 
-    `aws ssm list-commands --filters key=InvokedBefore,value=2017-06-07T00:00:00Z`
+    `aws ssm list-commands --filters
+    key=InvokedBefore,value=2017-06-07T00:00:00Z`
 
     If the plugin hasn't started to run, the string is empty.
     """
@@ -657,7 +658,8 @@ class GetCommandInvocationOutput(_SerdeShape):
     2017-06-7. The following sample Amazon Web Services CLI command uses the
     `InvokedAfter` filter.
 
-    `aws ssm list-commands --filters key=InvokedAfter,value=2017-06-07T00:00:00Z`
+    `aws ssm list-commands --filters
+    key=InvokedAfter,value=2017-06-07T00:00:00Z`
 
     If the plugin hasn't started to run, the string is empty.
     """
@@ -678,44 +680,35 @@ class GetCommandInvocationOutput(_SerdeShape):
     can be one of the following values:
 
     - Pending: The command hasn't been sent to the managed node.
-
     - In Progress: The command has been sent to the managed node but hasn't
       reached a terminal state.
-
     - Delayed: The system attempted to send the command to the target, but
       the target wasn't available. The managed node might not be available
       because of network issues, because the node was stopped, or for
       similar reasons. The system will try to send the command again.
-
     - Success: The command or plugin ran successfully. This is a terminal
       state.
-
     - Delivery Timed Out: The command wasn't delivered to the managed node
       before the delivery timeout expired. Delivery timeouts don't count
-      against the parent command's `MaxErrors` limit, but they do
-      contribute to whether the parent command status is Success or
-      Incomplete. This is a terminal state.
-
+      against the parent command's `MaxErrors` limit, but they do contribute
+      to whether the parent command status is Success or Incomplete. This is
+      a terminal state.
     - Execution Timed Out: The command started to run on the managed node,
       but the execution wasn't complete before the timeout expired.
       Execution timeouts count against the `MaxErrors` limit of the parent
       command. This is a terminal state.
-
-    - Failed: The command wasn't run successfully on the managed node. For
-      a plugin, this indicates that the result code wasn't zero. For a
-      command invocation, this indicates that the result code for one or
-      more plugins wasn't zero. Invocation failures count against the
-      `MaxErrors` limit of the parent command. This is a terminal state.
-
+    - Failed: The command wasn't run successfully on the managed node. For a
+      plugin, this indicates that the result code wasn't zero. For a command
+      invocation, this indicates that the result code for one or more
+      plugins wasn't zero. Invocation failures count against the `MaxErrors`
+      limit of the parent command. This is a terminal state.
     - Cancelled: The command was terminated before it was completed. This is
       a terminal state.
-
-    - Undeliverable: The command can't be delivered to the managed node.
-      The node might not exist or might not be responding. Undeliverable
-      invocations don't count against the parent command's `MaxErrors`
-      limit and don't contribute to whether the parent command status is
-      Success or Incomplete. This is a terminal state.
-
+    - Undeliverable: The command can't be delivered to the managed node. The
+      node might not exist or might not be responding. Undeliverable
+      invocations don't count against the parent command's `MaxErrors` limit
+      and don't contribute to whether the parent command status is Success
+      or Incomplete. This is a terminal state.
     - Terminated: The parent command exceeded its `MaxErrors` limit and
       subsequent command invocations were canceled by the system. This is a
       terminal state.
@@ -959,8 +952,8 @@ class GetDocumentOutput(_SerdeShape):
     """
     A message returned by Amazon Web Services Systems Manager that explains
     the `Status` value. For example, a `Failed` status might be explained by
-    the `StatusInformation` message, \"The specified S3 bucket doesn't
-    exist. Verify that the URL of the S3 bucket is correct.\"
+    the `StatusInformation` message, "The specified S3 bucket doesn't exist.
+    Verify that the URL of the S3 bucket is correct."
     """
     content: str | None = ...
     """The contents of the SSM document."""
@@ -1354,16 +1347,15 @@ class GetMaintenanceWindowExecutionTaskOutput(_SerdeShape):
     The parameters passed to the task when it was run.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
     The map has the following format:
 
     - `Key`: string, between 1 and 255 characters
-
     - `Value`: an array of strings, each between 1 and 255 characters
     """
     priority: int | None = ...
@@ -1439,8 +1431,8 @@ class GetMaintenanceWindowOutput(_SerdeShape):
     end_date: str | None = ...
     """
     The date and time, in ISO-8601 Extended format, for when the maintenance
-    window is scheduled to become inactive. The maintenance window won't
-    run after this specified time.
+    window is scheduled to become inactive. The maintenance window won't run
+    after this specified time.
     """
     schedule: str | None = ...
     """
@@ -1451,9 +1443,9 @@ class GetMaintenanceWindowOutput(_SerdeShape):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None = ...
     """
@@ -1552,11 +1544,11 @@ class GetMaintenanceWindowTaskOutput(_SerdeShape):
     The parameters to pass to the task when it runs.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
     """
     task_invocation_parameters: MaintenanceWindowTaskInvocationParameters | None = ...
     """The parameters to pass to the task when it runs."""
@@ -1573,9 +1565,9 @@ class GetMaintenanceWindowTaskOutput(_SerdeShape):
     Note:
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`, which may be reported in the response to this
-        command. This value doesn't affect the running of your task and can be
-        ignored.
+        placeholder value of `1`, which may be reported in the response to
+        this command. This value doesn't affect the running of your task and
+        can be ignored.
     """
     max_errors: str | None = ...
     """
@@ -1585,9 +1577,9 @@ class GetMaintenanceWindowTaskOutput(_SerdeShape):
     Note:
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`, which may be reported in the response to this
-        command. This value doesn't affect the running of your task and can be
-        ignored.
+        placeholder value of `1`, which may be reported in the response to
+        this command. This value doesn't affect the running of your task and
+        can be ignored.
     """
     logging_info: LoggingInfo | None = ...
     """
@@ -1595,12 +1587,12 @@ class GetMaintenanceWindowTaskOutput(_SerdeShape):
     results are logged.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     name: str | None = ...
@@ -1928,8 +1920,8 @@ class GetParametersByPathInput(_SerdeShape):
     The hierarchy for the parameter. Hierarchies start with a forward slash
     (/). The hierarchy is the parameter name except the last part of the
     parameter. For the API call to succeed, the last part of the parameter
-    name can't be in the path. A parameter name hierarchy can have a
-    maximum of 15 levels. Here is an example of a hierarchy:
+    name can't be in the path. A parameter name hierarchy can have a maximum
+    of 15 levels. Here is an example of a hierarchy:
     `/Finance/Prod/IAD/WinServ2016/license33 `
     """
     recursive: bool | None = ...
@@ -1942,8 +1934,9 @@ class GetParametersByPathInput(_SerdeShape):
         The following `Key` values are supported for `GetParametersByPath`:
         `Type`, `KeyId`, and `Label`.
 
-        The following `Key` values aren't supported for `GetParametersByPath`:
-        `tag`, `DataType`, `Name`, `Path`, and `Tier`.
+        The following `Key` values aren't supported for
+        `GetParametersByPath`: `tag`, `DataType`, `Name`, `Path`, and
+        `Tier`.
     """
     with_decryption: bool | None = ...
     """Retrieve all parameters in a hierarchy with their value decrypted."""
@@ -1967,8 +1960,8 @@ class GetParametersByPathInputDict(TypedDict, total=False):
     The hierarchy for the parameter. Hierarchies start with a forward slash
     (/). The hierarchy is the parameter name except the last part of the
     parameter. For the API call to succeed, the last part of the parameter
-    name can't be in the path. A parameter name hierarchy can have a
-    maximum of 15 levels. Here is an example of a hierarchy:
+    name can't be in the path. A parameter name hierarchy can have a maximum
+    of 15 levels. Here is an example of a hierarchy:
     `/Finance/Prod/IAD/WinServ2016/license33 `
     """
     recursive: bool | None
@@ -1983,8 +1976,9 @@ class GetParametersByPathInputDict(TypedDict, total=False):
         The following `Key` values are supported for `GetParametersByPath`:
         `Type`, `KeyId`, and `Label`.
 
-        The following `Key` values aren't supported for `GetParametersByPath`:
-        `tag`, `DataType`, `Name`, `Path`, and `Tier`.
+        The following `Key` values aren't supported for
+        `GetParametersByPath`: `tag`, `DataType`, `Name`, `Path`, and
+        `Tier`.
     """
     with_decryption: bool | None
     """Retrieve all parameters in a hierarchy with their value decrypted."""
@@ -2082,8 +2076,8 @@ class GetParametersOutput(_SerdeShape):
     """A list of details for a parameter."""
     invalid_parameters: list[str] | None = ...
     """
-    A list of parameters that aren't formatted correctly or don't run
-    during an execution.
+    A list of parameters that aren't formatted correctly or don't run during
+    an execution.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2147,10 +2141,10 @@ class GetPatchBaselineInput(_SerdeShape):
 
     Note:
         To retrieve information about an Amazon Web Services managed patch
-        baseline, specify the full Amazon Resource Name (ARN) of the baseline.
-        For example, for the baseline `AWS-AmazonLinuxDefaultPatchBaseline`,
-        specify
-        `arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0e392de35e7c563b7`
+        baseline, specify the full Amazon Resource Name (ARN) of the
+        baseline. For example, for the baseline
+        `AWS-AmazonLinuxDefaultPatchBaseline`, specify
+    `arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0e392de35e7c563b7`
         instead of `pb-0e392de35e7c563b7`.
     """
 
@@ -2163,10 +2157,10 @@ class GetPatchBaselineInputDict(TypedDict, total=False):
 
     Note:
         To retrieve information about an Amazon Web Services managed patch
-        baseline, specify the full Amazon Resource Name (ARN) of the baseline.
-        For example, for the baseline `AWS-AmazonLinuxDefaultPatchBaseline`,
-        specify
-        `arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0e392de35e7c563b7`
+        baseline, specify the full Amazon Resource Name (ARN) of the
+        baseline. For example, for the baseline
+        `AWS-AmazonLinuxDefaultPatchBaseline`, specify
+    `arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0e392de35e7c563b7`
         instead of `pb-0e392de35e7c563b7`.
     """
 
@@ -2336,23 +2330,14 @@ class GetServiceSettingInput(_SerdeShape):
     following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
     """
 
@@ -2365,23 +2350,14 @@ class GetServiceSettingInputDict(TypedDict, total=False):
     following.
 
     - `/ssm/appmanager/appmanager-enabled`
-
     - `/ssm/automation/customer-script-log-destination`
-
     - `/ssm/automation/customer-script-log-group-name`
-
     - /ssm/automation/enable-adaptive-concurrency
-
     - `/ssm/documents/console/public-sharing-permission`
-
     - `/ssm/managed-instance/activation-tier`
-
     - `/ssm/managed-instance/default-ec2-instance-management-role`
-
     - `/ssm/opsinsights/opscenter`
-
     - `/ssm/parameter-store/default-parameter-tier`
-
     - `/ssm/parameter-store/high-throughput-enabled`
     """
 
@@ -2730,9 +2706,9 @@ class InstanceInformationFilter(_SerdeShape):
     mapping.
 
     Use this operation instead of the
-    DescribeInstanceInformationRequest$InstanceInformationFilterList
-    method. The `InstanceInformationFilterList` method is a legacy method
-    and doesn't support tags.
+    DescribeInstanceInformationRequest$InstanceInformationFilterList method.
+    The `InstanceInformationFilterList` method is a legacy method and
+    doesn't support tags.
     """
 
     key: str
@@ -2767,26 +2743,20 @@ class InstanceInformationStringFilter(_SerdeShape):
     The filter key name to describe your managed nodes.
 
     Valid filter key values: ActivationIds | AgentVersion |
-    AssociationStatus | IamRole | InstanceIds | PingStatus |
-    PlatformTypes | ResourceType | SourceIds | SourceTypes | \"tag-key\"
-    | \"tag:`{keyname}`
+    AssociationStatus | IamRole | InstanceIds | PingStatus | PlatformTypes |
+    ResourceType | SourceIds | SourceTypes | "tag-key" | "tag:`{keyname}`
 
-    - Valid values for the `AssociationStatus` filter key: Success |
-      Pending | Failed
-
+    - Valid values for the `AssociationStatus` filter key: Success | Pending
+      | Failed
     - Valid values for the `PingStatus` filter key: Online | ConnectionLost
       | Inactive (deprecated)
-
     - Valid values for the `PlatformTypes` filter key: Windows | Linux |
       MacOS
-
     - Valid values for the `ResourceType` filter key: EC2Instance |
       ManagedInstance
-
     - Valid values for the `SourceType` filter key: AWS::EC2::Instance |
       AWS::SSM::ManagedInstance | AWS::IoT::Thing |
       Microsoft.Compute/virtualMachines | compute.googleapis.com/Instance
-
     - Valid tag examples: `Key=tag-key,Values=Purpose` |
       `Key=tag:Purpose,Values=Test`.
     """
@@ -2801,26 +2771,20 @@ class InstanceInformationStringFilterDict(TypedDict, total=False):
     The filter key name to describe your managed nodes.
 
     Valid filter key values: ActivationIds | AgentVersion |
-    AssociationStatus | IamRole | InstanceIds | PingStatus |
-    PlatformTypes | ResourceType | SourceIds | SourceTypes | \"tag-key\"
-    | \"tag:`{keyname}`
+    AssociationStatus | IamRole | InstanceIds | PingStatus | PlatformTypes |
+    ResourceType | SourceIds | SourceTypes | "tag-key" | "tag:`{keyname}`
 
-    - Valid values for the `AssociationStatus` filter key: Success |
-      Pending | Failed
-
+    - Valid values for the `AssociationStatus` filter key: Success | Pending
+      | Failed
     - Valid values for the `PingStatus` filter key: Online | ConnectionLost
       | Inactive (deprecated)
-
     - Valid values for the `PlatformTypes` filter key: Windows | Linux |
       MacOS
-
     - Valid values for the `ResourceType` filter key: EC2Instance |
       ManagedInstance
-
     - Valid values for the `SourceType` filter key: AWS::EC2::Instance |
       AWS::SSM::ManagedInstance | AWS::IoT::Thing |
       Microsoft.Compute/virtualMachines | compute.googleapis.com/Instance
-
     - Valid tag examples: `Key=tag-key,Values=Purpose` |
       `Key=tag:Purpose,Values=Test`.
     """
@@ -2908,15 +2872,15 @@ class InstancePatchState(_SerdeShape):
     unreported_not_applicable_count: int | None = ...
     """
     The number of patches beyond the supported limit of `NotApplicableCount`
-    that aren't reported by name to Inventory. Inventory is a tool in
-    Amazon Web Services Systems Manager.
+    that aren't reported by name to Inventory. Inventory is a tool in Amazon
+    Web Services Systems Manager.
     """
     not_applicable_count: int | None = ...
     """
-    The number of patches from the patch baseline that aren't applicable
-    for the managed node and therefore aren't installed on the node. This
-    number may be truncated if the list of patch names is very large. The
-    number of patches beyond this limit are reported in
+    The number of patches from the patch baseline that aren't applicable for
+    the managed node and therefore aren't installed on the node. This number
+    may be truncated if the list of patch names is very large. The number of
+    patches beyond this limit are reported in
     `UnreportedNotApplicableCount`.
     """
     available_security_update_count: int | None = ...
@@ -2943,7 +2907,6 @@ class InstancePatchState(_SerdeShape):
     The type of patching operation that was performed: or
 
     - `SCAN` assesses the patch compliance state.
-
     - `INSTALL` installs missing patches.
     """
     last_no_reboot_install_operation_time: datetime | None = ...
@@ -2962,7 +2925,6 @@ class InstancePatchState(_SerdeShape):
     - `RebootIfNeeded`: Patch Manager tries to reboot the managed node if it
       installed any patches, or if any patches are detected with a status of
       `InstalledPendingReboot`.
-
     - `NoReboot`: Patch Manager attempts to install missing packages without
       trying to reboot the system. Patches installed with this option are
       assigned a status of `InstalledPendingReboot`. These patches might not
@@ -3002,9 +2964,7 @@ class InstancePatchStateFilter(_SerdeShape):
     for the filter:
 
     - Value for `Key`: `FailedCount`
-
     - Value for `Type`: `GreaterThan`
-
     - Value for `Values`: `3`
     """
 
@@ -3013,19 +2973,12 @@ class InstancePatchStateFilter(_SerdeShape):
     The key for the filter. Supported values include the following:
 
     - `InstalledCount`
-
     - `InstalledOtherCount`
-
     - `InstalledPendingRebootCount`
-
     - `InstalledRejectedCount`
-
     - `MissingCount`
-
     - `FailedCount`
-
     - `UnreportedNotApplicableCount`
-
     - `NotApplicableCount`
     """
     values: list[str]
@@ -3041,19 +2994,12 @@ class InstancePatchStateFilterDict(TypedDict, total=False):
     The key for the filter. Supported values include the following:
 
     - `InstalledCount`
-
     - `InstalledOtherCount`
-
     - `InstalledPendingRebootCount`
-
     - `InstalledRejectedCount`
-
     - `MissingCount`
-
     - `FailedCount`
-
     - `UnreportedNotApplicableCount`
-
     - `NotApplicableCount`
     """
     values: Required[Sequence[str]]
@@ -3149,8 +3095,7 @@ class InstanceProperty(_SerdeShape):
     """
     The type of the source resource. Valid values: `AWS::EC2::Instance` |
     `AWS::SSM::ManagedInstance` | `AWS::IoT::Thing` |
-    `Microsoft.Compute/virtualMachines` |
-    `compute.googleapis.com/Instance`.
+    `Microsoft.Compute/virtualMachines` | `compute.googleapis.com/Instance`.
     """
     source_location: str | None = ...
     """
@@ -3265,8 +3210,8 @@ class InvalidActivationId(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidAggregatorException(ServiceError, _SerdeShape):
     """
-    The specified aggregator isn't valid for the group type. Verify that
-    the aggregator you provided is supported.
+    The specified aggregator isn't valid for the group type. Verify that the
+    aggregator you provided is supported.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3388,8 +3333,8 @@ class InvalidDeleteInventoryParametersException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidDeletionIdException(ServiceError, _SerdeShape):
     """
-    The ID specified for the delete operation doesn't exist or isn't
-    valid. Verify the ID and try again.
+    The ID specified for the delete operation doesn't exist or isn't valid.
+    Verify the ID and try again.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3454,8 +3399,8 @@ class InvalidDocumentSchemaVersion(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidDocumentType(ServiceError, _SerdeShape):
     """
-    The SSM document type isn't valid. Valid document types are described
-    in the `DocumentType` property.
+    The SSM document type isn't valid. Valid document types are described in
+    the `DocumentType` property.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3538,13 +3483,10 @@ class InvalidInstanceId(ServiceError, _SerdeShape):
     The following problems can cause this exception:
 
     - You don't have permission to access the managed node.
-
     - Amazon Web Services Systems Manager Agent (SSM Agent) isn't running.
       Verify that SSM Agent is running.
-
-    - SSM Agent isn't registered with the SSM endpoint. Try reinstalling
-      SSM Agent.
-
+    - SSM Agent isn't registered with the SSM endpoint. Try reinstalling SSM
+      Agent.
     - The managed node isn't in a valid state. Valid states are: `Running`,
       `Pending`, `Stopped`, and `Stopping`. Invalid states are:
       `Shutting-down` and `Terminated`.
@@ -3677,8 +3619,8 @@ class InvalidNotificationConfig(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidOptionException(ServiceError, _SerdeShape):
     """
-    The delete inventory option specified isn't valid. Verify the option
-    and try again.
+    The delete inventory option specified isn't valid. Verify the option and
+    try again.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3802,8 +3744,8 @@ class InvalidResourceId(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidResourceType(ServiceError, _SerdeShape):
     """
-    The resource type isn't valid. For example, if you are attempting to
-    tag an EC2 instance, the instance must be a registered managed node.
+    The resource type isn't valid. For example, if you are attempting to tag
+    an EC2 instance, the instance must be a registered managed node.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3876,8 +3818,8 @@ class InvalidTag(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidTarget(ServiceError, _SerdeShape):
     """
-    The target isn't valid or doesn't exist. It might not be configured
-    for Systems Manager or you might not have permission to perform the
+    The target isn't valid or doesn't exist. It might not be configured for
+    Systems Manager or you might not have permission to perform the
     operation.
     """
 
@@ -4028,25 +3970,35 @@ class InventoryFilter(_SerdeShape):
 
     **Example formats for the `aws ssm get-inventory` command:**
 
-    `--filters Key=AWS:InstanceInformation.AgentType,Values=amazon-ssm-agent,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.AgentType,Values=amazon-ssm-agent,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.AgentVersion,Values=3.3.2299.0,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.AgentVersion,Values=3.3.2299.0,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.ComputerName,Values=ip-192.0.2.0.us-east-2.compute.internal,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.ComputerName,Values=ip-192.0.2.0.us-east-2.compute.internal,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.InstanceId,Values=i-0a4cd6ceffEXAMPLE,i-1a2b3c4d5e6EXAMPLE,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.InstanceId,Values=i-0a4cd6ceffEXAMPLE,i-1a2b3c4d5e6EXAMPLE,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.InstanceStatus,Values=Active,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.InstanceStatus,Values=Active,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.IpAddress,Values=198.51.100.0,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.IpAddress,Values=198.51.100.0,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.PlatformName,Values="Amazon Linux",Type=Equal`
+    `--filters Key=AWS:InstanceInformation.PlatformName,Values="Amazon
+    Linux",Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.PlatformType,Values=Linux,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.PlatformType,Values=Linux,Type=Equal`
 
-    `--filters Key=AWS:InstanceInformation.PlatformVersion,Values=2023,Type=BeginWith`
+    `--filters
+    Key=AWS:InstanceInformation.PlatformVersion,Values=2023,Type=BeginWith`
 
-    `--filters Key=AWS:InstanceInformation.ResourceType,Values=EC2Instance,Type=Equal`
+    `--filters
+    Key=AWS:InstanceInformation.ResourceType,Values=EC2Instance,Type=Equal`
     """
 
     key: str
@@ -4058,9 +4010,9 @@ class InventoryFilter(_SerdeShape):
     The type of filter.
 
     Note:
-        The `Exists` filter must be used with aggregators. For more information,
-        see [Aggregating inventory
-        data](https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory-aggregate.html)
+        The `Exists` filter must be used with aggregators. For more
+        information, see [Aggregating inventory
+    data](https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory-aggregate.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
 
@@ -4076,9 +4028,9 @@ class InventoryFilterDict(TypedDict, total=False):
     The type of filter.
 
     Note:
-        The `Exists` filter must be used with aggregators. For more information,
-        see [Aggregating inventory
-        data](https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory-aggregate.html)
+        The `Exists` filter must be used with aggregators. For more
+        information, see [Aggregating inventory
+    data](https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory-aggregate.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
 
@@ -4358,8 +4310,8 @@ class LabelParameterVersionOutput(_SerdeShape):
 
     invalid_labels: list[str] | None = ...
     """
-    The label doesn't meet the requirements. For information about
-    parameter label requirements, see [Working with parameter
+    The label doesn't meet the requirements. For information about parameter
+    label requirements, see [Working with parameter
     labels](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-labels.html)
     in the *Amazon Web Services Systems Manager User Guide*.
     """
@@ -4956,8 +4908,8 @@ class ListDocumentsInput(_SerdeShape):
     the format `Key=tag:tagName,Values=valueName`.
 
     Note:
-        This API operation only supports filtering documents by using a single
-        tag key and one or more tag values. For example:
+        This API operation only supports filtering documents by using a
+        single tag key and one or more tag values. For example:
         `Key=tag:tagName,Values=valueName1,valueName2`
     """
     max_results: int | None = ...
@@ -4988,8 +4940,8 @@ class ListDocumentsInputDict(TypedDict, total=False):
     the format `Key=tag:tagName,Values=valueName`.
 
     Note:
-        This API operation only supports filtering documents by using a single
-        tag key and one or more tag values. For example:
+        This API operation only supports filtering documents by using a
+        single tag key and one or more tag values. For example:
         `Key=tag:tagName,Values=valueName1,valueName2`
     """
     max_results: int | None
@@ -5701,12 +5653,12 @@ class LoggingInfo(_SerdeShape):
     write managed node-level logs to.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
 
@@ -5741,22 +5693,22 @@ class MaintenanceWindowAutomationParameters(_SerdeShape):
     RegisterTaskWithMaintenanceWindow and UpdateMaintenanceWindowTask.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
 
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
-        For `AUTOMATION` task types, Amazon Web Services Systems Manager ignores
-        any values specified for these parameters.
+        For `AUTOMATION` task types, Amazon Web Services Systems Manager
+        ignores any values specified for these parameters.
     """
 
 class MaintenanceWindowAutomationParametersDict(TypedDict, total=False):
@@ -5772,22 +5724,22 @@ class MaintenanceWindowAutomationParametersDict(TypedDict, total=False):
     RegisterTaskWithMaintenanceWindow and UpdateMaintenanceWindowTask.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
 
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
-        For `AUTOMATION` task types, Amazon Web Services Systems Manager ignores
-        any values specified for these parameters.
+        For `AUTOMATION` task types, Amazon Web Services Systems Manager
+        ignores any values specified for these parameters.
     """
 
 @dataclass(kw_only=True)
@@ -5912,15 +5864,10 @@ class MaintenanceWindowFilter(_SerdeShape):
     `MaintenanceWindowFilter>` include the following:
 
     - DescribeMaintenanceWindowExecutions
-
     - DescribeMaintenanceWindowExecutionTaskInvocations
-
     - DescribeMaintenanceWindowExecutionTasks
-
     - DescribeMaintenanceWindows
-
     - DescribeMaintenanceWindowTargets
-
     - DescribeMaintenanceWindowTasks
     """
 
@@ -6006,19 +5953,19 @@ class MaintenanceWindowLambdaParameters(_SerdeShape):
     RegisterTaskWithMaintenanceWindow and UpdateMaintenanceWindowTask.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
 
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
         For Lambda tasks, Systems Manager ignores any values specified for
         TaskParameters and LoggingInfo.
@@ -6074,23 +6021,23 @@ class MaintenanceWindowRunCommandParameters(_SerdeShape):
     RegisterTaskWithMaintenanceWindow and UpdateMaintenanceWindowTask.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
 
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
         For `RUN_COMMAND` tasks, Systems Manager uses specified values for
-        `TaskParameters` and `LoggingInfo` only if no values are specified for
-        `TaskInvocationParameters`.
+        `TaskParameters` and `LoggingInfo` only if no values are specified
+        for `TaskInvocationParameters`.
     """
 
     comment: str | None = ...
@@ -6233,22 +6180,22 @@ class MaintenanceWindowStepFunctionsParameters(_SerdeShape):
     RegisterTaskWithMaintenanceWindow and UpdateMaintenanceWindowTask.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
 
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
 
-        For Step Functions tasks, Systems Manager ignores any values specified
-        for `TaskParameters` and `LoggingInfo`.
+        For Step Functions tasks, Systems Manager ignores any values
+        specified for `TaskParameters` and `LoggingInfo`.
     """
 
     input: str | None = ...
@@ -6280,11 +6227,11 @@ class MaintenanceWindowTarget(_SerdeShape):
 
     Specify managed nodes using the following format:
 
-    `Key=instanceids,Values=``<instanceid1>`{=html}`,``<instanceid2>`{=html}
+    `Key=instanceids,Values=<instanceid1>,<instanceid2>`
 
     Tags are specified using the following format:
 
-    `Key=``<tag name>`{=html}`,Values=``<tag value>`{=html}.
+    `Key=<tag name>,Values=<tag value>`.
     """
     owner_information: str | None = ...
     """
@@ -6310,23 +6257,21 @@ class MaintenanceWindowTask(_SerdeShape):
     The resource that the task uses during execution. For `RUN_COMMAND` and
     `AUTOMATION` task types, `TaskArn` is the Amazon Web Services Systems
     Manager (SSM document) name or ARN. For `LAMBDA` tasks, it's the
-    function name or ARN. For `STEP_FUNCTIONS` tasks, it's the state
-    machine ARN.
+    function name or ARN. For `STEP_FUNCTIONS` tasks, it's the state machine
+    ARN.
 
     Note:
         Maintenance Window does not validate the TaskArn when you register a
-        task. A successful registration does not guarantee that the TaskArn is
-        valid.
+        task. A successful registration does not guarantee that the TaskArn
+        is valid.
     """
     type: str | None = ...
     """The type of task."""
     targets: list[Target] | None = ...
     """
     The targets (either managed nodes or tags). Managed nodes are specified
-    using
-    `Key=instanceids,Values=``<instanceid1>`{=html}`,``<instanceid2>`{=html}.
-    Tags are specified using
-    `Key=``<tag name>`{=html}`,Values=``<tag value>`{=html}.
+    using `Key=instanceids,Values=<instanceid1>,<instanceid2>`. Tags are
+    specified using `Key=<tag name>,Values=<tag value>`.
     """
     task_parameters: (
         dict[str, MaintenanceWindowTaskParameterValueExpression] | None
@@ -6335,11 +6280,11 @@ class MaintenanceWindowTask(_SerdeShape):
     The parameters that should be passed to the task when it is run.
 
     Note:
-        `TaskParameters` has been deprecated. To specify parameters to pass to a
-        task when it runs, instead use the `Parameters` option in the
-        `TaskInvocationParameters` structure. For information about how Systems
-        Manager handles these options for the supported maintenance window task
-        types, see MaintenanceWindowTaskInvocationParameters.
+        `TaskParameters` has been deprecated. To specify parameters to pass
+        to a task when it runs, instead use the `Parameters` option in the
+        `TaskInvocationParameters` structure. For information about how
+        Systems Manager handles these options for the supported maintenance
+        window task types, see MaintenanceWindowTaskInvocationParameters.
     """
     priority: int | None = ...
     """
@@ -6352,12 +6297,12 @@ class MaintenanceWindowTask(_SerdeShape):
     Information about an S3 bucket to write task-level logs to.
 
     Note:
-        `LoggingInfo` has been deprecated. To specify an Amazon Simple Storage
-        Service (Amazon S3) bucket to contain logs, instead use the
+        `LoggingInfo` has been deprecated. To specify an Amazon Simple
+        Storage Service (Amazon S3) bucket to contain logs, instead use the
         `OutputS3BucketName` and `OutputS3KeyPrefix` options in the
-        `TaskInvocationParameters` structure. For information about how Amazon
-        Web Services Systems Manager handles these options for the supported
-        maintenance window task types, see
+        `TaskInvocationParameters` structure. For information about how
+        Amazon Web Services Systems Manager handles these options for the
+        supported maintenance window task types, see
         MaintenanceWindowTaskInvocationParameters.
     """
     service_role_arn: str | None = ...
@@ -6382,15 +6327,15 @@ class MaintenanceWindowTask(_SerdeShape):
     The maximum number of targets this task can be run for, in parallel.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     max_errors: str | None = ...
     """
@@ -6398,15 +6343,15 @@ class MaintenanceWindowTask(_SerdeShape):
     scheduled.
 
     Note:
-        Although this element is listed as \"Required: No\", a value can be
+        Although this element is listed as "Required: No", a value can be
         omitted only when you are registering or updating a [targetless
-        task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+    task](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
         You must provide a value in all other cases.
 
         For maintenance window tasks without a target specified, you can't
         supply a value for this option. Instead, the system inserts a
-        placeholder value of `1`. This value doesn't affect the running of your
-        task.
+        placeholder value of `1`. This value doesn't affect the running of
+        your task.
     """
     name: str | None = ...
     """The task name."""
@@ -6827,7 +6772,6 @@ class NotificationConfig(_SerdeShape):
     The type of notification.
 
     - `Command`: Receive notification when the status of a command changes.
-
     - `Invocation`: For commands sent to multiple managed nodes, receive
       notification on a per-node basis when the status of a command changes.
     """
@@ -6854,7 +6798,6 @@ class NotificationConfigDict(TypedDict, total=False):
     The type of notification.
 
     - `Command`: Receive notification when the status of a command changes.
-
     - `Invocation`: For commands sent to multiple managed nodes, receive
       notification on a per-node basis when the status of a command changes.
     """

@@ -11,6 +11,10 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_Ke = "Key"
+_ke = "key"
+_Va = "Value"
+_va = "value"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -81,7 +85,6 @@ _sMt = "statusMessage"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _FAILED = "FAILED"
 _sU = "smithy.api#Unit"
@@ -96,7 +99,6 @@ _gIr = "groupId"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
 _dev = "device"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _Dev = "Device"
 _ECI = "EbsCardIndex"
@@ -113,9 +115,6 @@ _vIo = "volumeId"
 _ATtt = "AttachTime"
 _aTtt = "attachTime"
 _ACC = "ApplyCancellationCharges"
-_CWD = "COMMITMENT_WIND_DOWN"
-_cwd = "commitment-wind-down"
-_CRCQI = "CapacityReservationCancellationQuoteId"
 _CCRI = "CancelCapacityReservationInput"
 _cCCRR = "com.amazonaws.ec2#CancelCapacityReservationRequest"
 _QI = "QuoteId"
@@ -457,6 +456,8 @@ _HCPDROe = "HealthCheckPathDestinationResponseObject"
 _HCPDRL = "HealthCheckPathDestinationResponseList"
 _HCPSROe = "HealthCheckPathSourceResponseObject"
 _HCPROe = "HealthCheckPathResponseObject"
+_HCPRLe = "HealthCheckPathResponseList"
+_CTKVRPu = "CustomTagKeyValueResponsePair"
 _CASCO = "CreateApplicationStatusCheckOutput"
 _cCASCRo = "com.amazonaws.ec2#CreateApplicationStatusCheckResult"
 _ASCp = "ApplicationStatusCheck"
@@ -470,17 +471,6 @@ _mm_____________________________________________________________________ = "memo
 _UNITS = "UNITS"
 _uni = "units"
 
-APPLY_CANCELLATION_CHARGES: StaticSchema = (
-    14,
-    n0,
-    _ACC,
-    0,
-    (_CWD,),
-    ((-1, {_sV: _cwd}),),
-)
-
-CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID: StaticSchema = (3, n0, _CRCQI, 0)
-
 CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     18,
     n0,
@@ -490,8 +480,8 @@ CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
-        (APPLY_CANCELLATION_CHARGES, 0),
-        (CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
+        (lambda: schemas.APPLY_CANCELLATION_CHARGES, 0),
+        (lambda: schemas.CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
     ),
 )
 
@@ -533,7 +523,7 @@ CANCEL_CAPACITY_RESERVATION_FLEETS_INPUT: StaticSchema = (
     (_DR, _CRFIa),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (CAPACITY_RESERVATION_FLEET_ID_SET, {_sN: _CRFI, _sO: None, _smi: None}),
+        (CAPACITY_RESERVATION_FLEET_ID_SET, {_sO: None, _sN: _CRFI, _smi: None}),
     ),
 )
 
@@ -663,7 +653,7 @@ CANCEL_CONVERSION_TASK_INPUT: StaticSchema = (
     (_DR, _CTI, _RM),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (CONVERSION_TASK_ID, {_aQN: _CTI, _sN: _cTI, _sO: None, _smi: None}),
+        (CONVERSION_TASK_ID, {_aQN: _CTI, _sO: None, _sN: _cTI, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _RM, _sN: _rM}),
     ),
 )
@@ -721,7 +711,7 @@ CANCEL_EXPORT_TASK_INPUT: StaticSchema = (
     _CETI,
     {_sSI: _cCETR, _sm: None},
     (_ETI,),
-    ((EXPORT_VM_TASK_ID, {_aQN: _ETI, _sN: _eTI, _sO: None, _smi: None}),),
+    ((EXPORT_VM_TASK_ID, {_aQN: _ETI, _sO: None, _sN: _eTI, _smi: None}),),
 )
 
 CANCEL_EXPORT_TASK_OUTPUT: StaticSchema = (18, n0, _CETO, {_sSI: _sU, _smit: None})
@@ -809,7 +799,7 @@ CANCEL_RESERVED_INSTANCES_LISTING_INPUT: StaticSchema = (
     (
         (
             RESERVED_INSTANCES_LISTING_ID,
-            {_aQN: _RILI, _sN: _rILI, _sO: None, _smi: None},
+            {_aQN: _RILI, _sO: None, _sN: _rILI, _smi: None},
         ),
     ),
 )
@@ -947,8 +937,8 @@ CANCEL_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
     (_DR, _SFRIp, _TIe),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _TIe, _sN: _tIe, _sO: None, _smi: None}),
+        (SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _TIe, _sO: None, _sN: _tIe, _smi: None}),
     ),
 )
 
@@ -1074,7 +1064,7 @@ CANCEL_SPOT_INSTANCE_REQUESTS_INPUT: StaticSchema = (
     (_DR, _SIRIp),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (SPOT_INSTANCE_REQUEST_ID_LIST, {_sN: _SIRI, _sO: None, _smi: None}),
+        (SPOT_INSTANCE_REQUEST_ID_LIST, {_sO: None, _sN: _SIRI, _smi: None}),
     ),
 )
 
@@ -1760,6 +1750,27 @@ HEALTH_CHECK_PATH_RESPONSE_OBJECT: StaticSchema = (
     (
         (HEALTH_CHECK_PATH_SOURCE_RESPONSE_OBJECT, {_aQN: _Sou, _sN: _so}),
         (HEALTH_CHECK_PATH_DESTINATION_RESPONSE_LIST, {_aQN: _DSe, _sN: _dSe}),
+    ),
+)
+
+HEALTH_CHECK_PATH_RESPONSE_LIST: StaticSchema = (
+    16,
+    n0,
+    _HCPRLe,
+    0,
+    (_me,),
+    ((HEALTH_CHECK_PATH_RESPONSE_OBJECT, {_sN: _i}),),
+)
+
+CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR: StaticSchema = (
+    18,
+    n0,
+    _CTKVRPu,
+    0,
+    (_Ke, _Va),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ke, _sN: _ke}),
+        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
     ),
 )
 

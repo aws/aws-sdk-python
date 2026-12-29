@@ -46,8 +46,8 @@ _T = "Table"
 _RLE = "RequestLimitExceeded"
 _TRh = "ThrottlingReasons"
 _TEh = "ThrottlingException"
-_sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
+_sE = "smithy.api#httpError"
 _tR = "throttlingReasons"
 _EANV = "ExpressionAttributeNameVariable"
 _EANM = "ExpressionAttributeNameMap"
@@ -236,9 +236,9 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TEh,
     {
+        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
         _sm: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
     },
     (_me, _tR),
     (

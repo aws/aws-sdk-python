@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.iotsitewise"
 _m = "message"
 _i = "id"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _cD = "creationDate"
 _lUD = "lastUpdateDate"
@@ -47,7 +46,6 @@ _aMT = "assetModelType"
 _aCMI = "assetCompositeModelId"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#endpoint"
 _smithya = "smithy.api#http"
@@ -400,6 +398,9 @@ DESCRIBE_ASSET_MODEL: StaticOperationSchema = (
     _DAMe,
     {
         _smithy: MappingProxyType({"hostPrefix": "api."}),
+        _smithya: MappingProxyType(
+            {"method": "GET", "uri": "/asset-models/{assetModelId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "AssetModelActive": MappingProxyType(
@@ -457,9 +458,6 @@ DESCRIBE_ASSET_MODEL: StaticOperationSchema = (
                     }
                 ),
             }
-        ),
-        _smithya: MappingProxyType(
-            {"method": "GET", "uri": "/asset-models/{assetModelId}", "code": 200}
         ),
     },
     DESCRIBE_ASSET_MODEL_INPUT,

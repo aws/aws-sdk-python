@@ -317,14 +317,14 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             When you call the
-            [CreateCluster](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCluster.html)
+        [CreateCluster](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCluster.html)
             API operation, Amazon ECS attempts to create the Amazon ECS
             service-linked role for your account. This is so that it can manage
-            required resources in other Amazon Web Services services on your behalf.
-            However, if the user that makes the call doesn't have permissions to
-            create the service-linked role, it isn't created. For more information,
-            see [Using service-linked roles for Amazon
-            ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
+            required resources in other Amazon Web Services services on your
+            behalf. However, if the user that makes the call doesn't have
+            permissions to create the service-linked role, it isn't created. For
+            more information, see [Using service-linked roles for Amazon
+        ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
             in the *Amazon Elastic Container Service Developer Guide*.
 
         Args:
@@ -380,8 +380,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         Amazon ECS automatically drains and replaces that container instance.
 
         Note:
-            ECS Managed Daemons is only supported for Amazon ECS Managed Instances
-            Capacity Providers.
+            ECS Managed Daemons is only supported for Amazon ECS Managed
+            Instances Capacity Providers.
 
         Args:
             plugins:
@@ -534,9 +534,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             On March 21, 2024, a change was made to resolve the task definition
-            revision before authorization. When a task definition revision is not
-            specified, authorization will occur using the latest revision of a task
-            definition.
+            revision before authorization. When a task definition revision is
+            not specified, authorization will occur using the latest revision of
+            a task definition.
+
         Note:
             Amazon Elastic Inference (EI) is no longer available to customers.
 
@@ -554,10 +555,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ebs-volumes.html#ebs-volume-types)
         in the *Amazon Elastic Container Service Developer Guide*.
 
-        Tasks for services that don't use a load balancer are considered
-        healthy if they're in the `RUNNING` state. Tasks for services that use
-        a load balancer are considered healthy if they're in the `RUNNING`
-        state and are reported as healthy by the load balancer.
+        Tasks for services that don't use a load balancer are considered healthy
+        if they're in the `RUNNING` state. Tasks for services that use a load
+        balancer are considered healthy if they're in the `RUNNING` state and
+        are reported as healthy by the load balancer.
 
         There are two service scheduler strategies available:
 
@@ -566,18 +567,17 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
           scheduler spreads tasks across Availability Zones. You can use task
           placement strategies and constraints to customize task placement
           decisions. For more information, see [Service scheduler
-          concepts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
+        concepts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
           in the *Amazon Elastic Container Service Developer Guide*.
-
         - `DAEMON` - The daemon scheduling strategy deploys exactly one task on
           each active container instance that meets all of the task placement
           constraints that you specify in your cluster. The service scheduler
           also evaluates the task placement constraints for running tasks. It
-          also stops tasks that don't meet the placement constraints. When
-          using this strategy, you don't need to specify a desired number of
-          tasks, a task placement strategy, or use Service Auto Scaling
-          policies. For more information, see [Amazon ECS
-          services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
+          also stops tasks that don't meet the placement constraints. When using
+          this strategy, you don't need to specify a desired number of tasks, a
+          task placement strategy, or use Service Auto Scaling policies. For
+          more information, see [Amazon ECS
+        services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
           in the *Amazon Elastic Container Service Developer Guide*.
 
         The deployment controller is the mechanism that determines how tasks are
@@ -587,7 +587,7 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
           When you create a service which uses the `ECS` deployment controller,
           you can choose between the following deployment strategies (which you
-          can set in the "`strategy`" field in "`deploymentConfiguration`"): :
+          can set in the “`strategy`” field in “`deploymentConfiguration`”): :
 
           - `ROLLING`: When you create a service which uses the *rolling update*
             (`ROLLING`) deployment strategy, the Amazon ECS service scheduler
@@ -596,7 +596,7 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
             rolling update is controlled by the service deployment
             configuration. For more information, see [Deploy Amazon ECS services
             by replacing
-            tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html)
+        tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html)
             in the *Amazon Elastic Container Service Developer Guide*.
 
             Rolling update deployments are best suited for the following
@@ -604,29 +604,22 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
             - Gradual service updates: You need to update your service
               incrementally without taking the entire service offline at once.
-
             - Limited resource requirements: You want to avoid the additional
               resource costs of running two complete environments simultaneously
               (as required by blue/green deployments).
-
             - Acceptable deployment time: Your application can tolerate a longer
               deployment process, as rolling updates replace tasks one by one.
-
             - No need for instant roll back: Your service can tolerate a
               rollback process that takes minutes rather than seconds.
-
             - Simple deployment process: You prefer a straightforward deployment
               approach without the complexity of managing multiple environments,
               target groups, and listeners.
-
             - No load balancer requirement: Your service doesn't use or require
               a load balancer, Application Load Balancer, Network Load Balancer,
               or Service Connect (which are required for blue/green
               deployments).
-
             - Stateful applications: Your application maintains state that makes
               it difficult to run two parallel environments.
-
             - Cost sensitivity: You want to minimize deployment costs by not
               running duplicate environments during deployment.
 
@@ -641,7 +634,7 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
             before directing production traffic to them. This approach provides
             a safer way to deploy changes with the ability to quickly roll back
             if needed. For more information, see [Amazon ECS blue/green
-            deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html)
+        deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html)
             in the *Amazon Elastic Container Service Developer Guide*.
 
             Amazon ECS blue/green deployments are best suited for the following
@@ -649,13 +642,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
             - Service validation: When you need to validate new service
               revisions before directing production traffic to them
-
             - Zero downtime: When your service requires zero-downtime
               deployments
-
             - Instant roll back: When you need the ability to quickly roll back
               if issues are detected
-
             - Load balancer requirement: When your service uses Application Load
               Balancer, Network Load Balancer, or Service Connect
 
@@ -669,13 +659,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
             - Gradual validation: When you want to gradually validate your new
               service version with increasing traffic
-
             - Performance monitoring: When you need time to monitor metrics and
               performance during the deployment
-
             - Risk minimization: When you want to minimize risk by exposing the
               new version to production traffic incrementally
-
             - Load balancer requirement: When your service uses Application Load
               Balancer or Service Connect
 
@@ -689,13 +676,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
             - Feature testing: When you want to test new features with a small
               subset of users before full rollout
-
             - Production validation: When you need to validate performance and
               functionality with real production traffic
-
             - Blast radius control: When you want to minimize blast radius if
               issues are discovered in the new version
-
             - Load balancer requirement: When your service uses Application Load
               Balancer or Service Connect
 
@@ -774,9 +758,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             On March 21, 2024, a change was made to resolve the task definition
-            revision before authorization. When a task definition revision is not
-            specified, authorization will occur using the latest revision of a task
-            definition.
+            revision before authorization. When a task definition revision is
+            not specified, authorization will occur using the latest revision of
+            a task definition.
 
         For information about the maximum number of task sets and other quotas,
         see [Amazon ECS service
@@ -911,8 +895,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             The `FARGATE` and `FARGATE_SPOT` capacity providers are reserved and
-            can't be deleted. You can disassociate them from a cluster using either
-            [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html)
+            can't be deleted. You can disassociate them from a cluster using
+            either
+        [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html)
             or by deleting the cluster.
 
         Prior to a capacity provider being deleted, the capacity provider must
@@ -1026,8 +1011,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         services.
 
         Note:
-            ECS Managed Daemons is only supported for Amazon ECS Managed Instances
-            Capacity Providers.
+            ECS Managed Daemons is only supported for Amazon ECS Managed
+            Instances Capacity Providers.
 
         Args:
             plugins:
@@ -1221,22 +1206,25 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         [UpdateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_UpdateService.html).
 
         Note:
-            When you delete a service, if there are still running tasks that require
-            cleanup, the service status moves from `ACTIVE` to `DRAINING`, and the
-            service is no longer visible in the console or in the
-            [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html)
-            API operation. After all tasks have transitioned to either `STOPPING` or
-            `STOPPED` status, the service status moves from `DRAINING` to
-            `INACTIVE`. Services in the `DRAINING` or `INACTIVE` status can still be
-            viewed with the
-            [DescribeServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServices.html)
+            When you delete a service, if there are still running tasks that
+            require cleanup, the service status moves from `ACTIVE` to
+            `DRAINING`, and the service is no longer visible in the console or
+            in the
+        [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html)
+            API operation. After all tasks have transitioned to either
+            `STOPPING` or `STOPPED` status, the service status moves from
+            `DRAINING` to `INACTIVE`. Services in the `DRAINING` or `INACTIVE`
+            status can still be viewed with the
+        [DescribeServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServices.html)
             API operation. However, in the future, `INACTIVE` services may be
             cleaned up and purged from Amazon ECS record keeping, and
-            [DescribeServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServices.html)
+        [DescribeServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServices.html)
             calls on those services return a `ServiceNotFoundException` error.
+
         Warning:
-            If you attempt to create a new service with the same name as an existing
-            service in either `ACTIVE` or `DRAINING` status, you receive an error.
+            If you attempt to create a new service with the same name as an
+            existing service in either `ACTIVE` or `DRAINING` status, you
+            receive an error.
 
         Args:
             plugins:
@@ -1291,9 +1279,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         reference a `DELETE_IN_PROGRESS` task definition revision can still
         scale up or down by modifying the service's desired count.
 
-        You can't use a `DELETE_IN_PROGRESS` task definition revision to run
-        new tasks or create new services. You also can't update an existing
-        service to reference a `DELETE_IN_PROGRESS` task definition revision.
+        You can't use a `DELETE_IN_PROGRESS` task definition revision to run new
+        tasks or create new services. You also can't update an existing service
+        to reference a `DELETE_IN_PROGRESS` task definition revision.
 
         A task definition revision will stay in `DELETE_IN_PROGRESS` status
         until all the associated tasks and services have been terminated.
@@ -1400,15 +1388,15 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         tasks from consuming resources.
 
         Deregistering a container instance removes the instance from a cluster,
-        but it doesn't terminate the EC2 instance. If you are finished using
-        the instance, be sure to terminate it in the Amazon EC2 console to stop
+        but it doesn't terminate the EC2 instance. If you are finished using the
+        instance, be sure to terminate it in the Amazon EC2 console to stop
         billing.
 
         Note:
-            If you terminate a running container instance, Amazon ECS automatically
-            deregisters the instance from your cluster (stopped container instances
-            or instances with disconnected agents aren't automatically deregistered
-            when terminated).
+            If you terminate a running container instance, Amazon ECS
+            automatically deregisters the instance from your cluster (stopped
+            container instances or instances with disconnected agents aren't
+            automatically deregistered when terminated).
 
         Args:
             plugins:
@@ -1465,10 +1453,11 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         taken effect.
 
         Note:
-            At this time, `INACTIVE` task definitions remain discoverable in your
-            account indefinitely. However, this behavior is subject to change in the
-            future. We don't recommend that you rely on `INACTIVE` task definitions
-            persisting beyond the lifecycle of any associated tasks and services.
+            At this time, `INACTIVE` task definitions remain discoverable in
+            your account indefinitely. However, this behavior is subject to
+            change in the future. We don't recommend that you rely on `INACTIVE`
+            task definitions persisting beyond the lifecycle of any associated
+            tasks and services.
 
         You must deregister a task definition revision before you delete it. For
         more information, see
@@ -2666,8 +2655,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         specify the family to find the latest `ACTIVE` revision in that family.
 
         Note:
-            You can only describe `INACTIVE` task definitions while an active task
-            or service references them.
+            You can only describe `INACTIVE` task definitions while an active
+            task or service references them.
 
         Args:
             plugins:
@@ -2995,8 +2984,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     ) -> DiscoverPollEndpointOutput:
         """
         Note:
-            This action is only used by the Amazon ECS agent, and it is not intended
-            for use outside of the agent.
+            This action is only used by the Amazon ECS agent, and it is not
+            intended for use outside of the agent.
 
         Returns an endpoint for the Amazon ECS agent to poll for updates.
 
@@ -4853,8 +4842,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     ) -> RegisterContainerInstanceOutput:
         """
         Note:
-            This action is only used by the Amazon ECS agent, and it is not intended
-            for use outside of the agent.
+            This action is only used by the Amazon ECS agent, and it is not
+            intended for use outside of the agent.
 
         Registers an EC2 instance into the specified cluster. This instance
         becomes available to place containers on.
@@ -4912,8 +4901,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         infrastructure.
 
         Each time you call `RegisterDaemonTaskDefinition`, a new revision of the
-        daemon task definition is created. You can't modify a revision after
-        you register it.
+        daemon task definition is created. You can't modify a revision after you
+        register it.
 
         Args:
             plugins:
@@ -4965,8 +4954,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         You can specify a role for your task with the `taskRoleArn` parameter.
         When you specify a role for a task, its containers can then use the
         latest versions of the CLI or SDKs to make API requests to the Amazon
-        Web Services services that are specified in the policy that's
-        associated with the role. For more information, see [IAM Roles for
+        Web Services services that are specified in the policy that's associated
+        with the role. For more information, see [IAM Roles for
         Tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
@@ -5023,9 +5012,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             On March 21, 2024, a change was made to resolve the task definition
-            revision before authorization. When a task definition revision is not
-            specified, authorization will occur using the latest revision of a task
-            definition.
+            revision before authorization. When a task definition revision is
+            not specified, authorization will occur using the latest revision of
+            a task definition.
+
         Note:
             Amazon Elastic Inference (EI) is no longer available to customers.
 
@@ -5059,7 +5049,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
           command to propagate through the system. To do this, run the
           DescribeTasks command repeatedly, starting with a couple of seconds of
           wait time and increasing gradually up to five minutes of wait time.
-
         - Add wait time between subsequent commands, even if the DescribeTasks
           command returns an accurate response. Apply an exponential backoff
           algorithm starting with a couple of seconds of wait time, and increase
@@ -5073,7 +5062,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         To fix this issue:
 
         - Run `RunTask` with a unique `clientToken`.
-
         - Run `RunTask` with the `clientToken` and the original set of
           parameters
 
@@ -5128,9 +5116,10 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             On March 21, 2024, a change was made to resolve the task definition
-            revision before authorization. When a task definition revision is not
-            specified, authorization will occur using the latest revision of a task
-            definition.
+            revision before authorization. When a task definition revision is
+            not specified, authorization will occur using the latest revision of
+            a task definition.
+
         Note:
             Amazon Elastic Inference (EI) is no longer available to customers.
 
@@ -5256,9 +5245,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             The default 30-second timeout can be configured on the Amazon ECS
-            container agent with the `ECS_CONTAINER_STOP_TIMEOUT` variable. For more
-            information, see [Amazon ECS Container Agent
-            Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+            container agent with the `ECS_CONTAINER_STOP_TIMEOUT` variable. For
+            more information, see [Amazon ECS Container Agent
+        Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
             in the *Amazon Elastic Container Service Developer Guide*.
 
         Args:
@@ -5302,8 +5291,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     ) -> SubmitAttachmentStateChangesOutput:
         """
         Note:
-            This action is only used by the Amazon ECS agent, and it is not intended
-            for use outside of the agent.
+            This action is only used by the Amazon ECS agent, and it is not
+            intended for use outside of the agent.
 
         Sent to acknowledge that an attachment changed states.
 
@@ -5348,8 +5337,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     ) -> SubmitContainerStateChangeOutput:
         """
         Note:
-            This action is only used by the Amazon ECS agent, and it is not intended
-            for use outside of the agent.
+            This action is only used by the Amazon ECS agent, and it is not
+            intended for use outside of the agent.
 
         Sent to acknowledge that a container changed states.
 
@@ -5394,8 +5383,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     ) -> SubmitTaskStateChangeOutput:
         """
         Note:
-            This action is only used by the Amazon ECS agent, and it is not intended
-            for use outside of the agent.
+            This action is only used by the Amazon ECS agent, and it is not
+            intended for use outside of the agent.
 
         Sent to acknowledge that a task changed states.
 
@@ -5440,8 +5429,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         """
         Associates the specified tags to a resource with the specified
         `resourceArn`. If existing tags on a resource aren't specified in the
-        request parameters, they aren't changed. When a resource is deleted,
-        the tags that are associated with that resource are deleted as well.
+        request parameters, they aren't changed. When a resource is deleted, the
+        tags that are associated with that resource are deleted as well.
 
         Args:
             plugins:
@@ -5660,16 +5649,18 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         system.
 
         Note:
-            The `UpdateContainerAgent` API isn't supported for container instances
-            using the Amazon ECS-optimized Amazon Linux 2 (arm64) AMI. To update the
-            container agent, you can update the `ecs-init` package. This updates the
-            agent. For more information, see [Updating the Amazon ECS container
-            agent](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/agent-update-ecs-ami.html)
+            The `UpdateContainerAgent` API isn't supported for container
+            instances using the Amazon ECS-optimized Amazon Linux 2 (arm64) AMI.
+            To update the container agent, you can update the `ecs-init`
+            package. This updates the agent. For more information, see [Updating
+            the Amazon ECS container
+        agent](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/agent-update-ecs-ami.html)
             in the *Amazon Elastic Container Service Developer Guide*.
+
         Note:
-            Agent updates with the `UpdateContainerAgent` API operation do not apply
-            to Windows container instances. We recommend that you launch new
-            container instances to update the agent version in your Windows
+            Agent updates with the `UpdateContainerAgent` API operation do not
+            apply to Windows container instances. We recommend that you launch
+            new container instances to update the agent version in your Windows
             clusters.
 
         The `UpdateContainerAgent` API requires an Amazon ECS-optimized AMI or
@@ -5728,8 +5719,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Warning:
             A container instance can't be changed to `DRAINING` until it has
-            reached an `ACTIVE` status. If the instance is in any other status, an
-            error will be received.
+            reached an `ACTIVE` status. If the instance is in any other status,
+            an error will be received.
 
         When you set a container instance to `DRAINING`, Amazon ECS prevents new
         tasks from being scheduled for placement on the container instance and
@@ -5754,7 +5745,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
           `RUNNING` state. Tasks for services that use a load balancer are
           considered healthy if they're in the `RUNNING` state and are reported
           as healthy by the load balancer.
-
         - The `maximumPercent` parameter represents an upper limit on the number
           of running tasks during task replacement. You can use this to define
           the replacement batch size. For example, if `desiredCount` is four
@@ -5825,12 +5815,13 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
         replacement tasks for your services.
 
         Warning:
-            Updating a daemon triggers a rolling deployment that drains and replaces
-            container instances. Plan updates during maintenance windows to minimize
-            impact on running services.
+            Updating a daemon triggers a rolling deployment that drains and
+            replaces container instances. Plan updates during maintenance
+            windows to minimize impact on running services.
+
         Note:
-            ECS Managed Daemons is only supported for Amazon ECS Managed Instances
-            Capacity Providers.
+            ECS Managed Daemons is only supported for Amazon ECS Managed
+            Instances Capacity Providers.
 
         Args:
             plugins:
@@ -5980,9 +5971,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         Note:
             On March 21, 2024, a change was made to resolve the task definition
-            revision before authorization. When a task definition revision is not
-            specified, authorization will occur using the latest revision of a task
-            definition.
+            revision before authorization. When a task definition revision is
+            not specified, authorization will occur using the latest revision of
+            a task definition.
 
         For services using the rolling update (`ECS`) you can update the desired
         count, deployment configuration, network configuration, load balancers,
@@ -6043,9 +6034,9 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
             existing task definition for your service (for example,
             `my_image:latest`), you don't need to create a new revision of your
             task definition. You can update the service using the
-            `forceNewDeployment` option. The new tasks launched by the deployment
-            pull the current image/tag combination from your repository when they
-            start.
+            `forceNewDeployment` option. The new tasks launched by the
+            deployment pull the current image/tag combination from your
+            repository when they start.
 
         You can also update the deployment configuration of a service. When a
         deployment is triggered by updating the task definition of a service,
@@ -6061,7 +6052,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
           they're in the `RUNNING` state. Tasks for services that use a load
           balancer are considered healthy if they're in the `RUNNING` state and
           are reported as healthy by the load balancer.
-
         - The `maximumPercent` parameter represents an upper limit on the number
           of running tasks during a deployment. You can use it to define the
           deployment batch size. For example, if `desiredCount` is four tasks, a
@@ -6094,7 +6084,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
             instance. For example, if zone A has one running service task and
             zones B and C each have zero, valid container instances in either
             zone B or C are considered optimal for placement.
-
           - Place the new service task on a valid container instance in an
             optimal Availability Zone (based on the previous steps), favoring
             container instances with the fewest number of running tasks for this
@@ -6109,7 +6098,6 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
           example, if zone A has one running service task and zones B and C each
           have two, container instances in either zone B or C are considered
           optimal for termination.
-
         - Stop the task on a container instance in an optimal Availability Zone
           (based on the previous steps), favoring container instances with the
           largest number of running tasks for this service.
@@ -6223,17 +6211,19 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
 
         To learn more about Amazon ECS task protection, see [Task scale-in
         protection](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection.html)
-        in the Amazon Elastic Container Service Developer Guide .
+        in the **Amazon Elastic Container Service Developer Guide** .
 
         Note:
-            This operation is only supported for tasks belonging to an Amazon ECS
-            service. Invoking this operation for a standalone task will result in an
-            `TASK_NOT_VALID` failure. For more information, see [API failure
-            reasons](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html).
+            This operation is only supported for tasks belonging to an Amazon
+            ECS service. Invoking this operation for a standalone task will
+            result in an `TASK_NOT_VALID` failure. For more information, see
+            [API failure
+        reasons](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html).
+
         Warning:
             If you prefer to set task protection from within the container, we
             recommend using the [Task scale-in protection
-            endpoint](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection-endpoint.html).
+        endpoint](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection-endpoint.html).
 
         Args:
             plugins:

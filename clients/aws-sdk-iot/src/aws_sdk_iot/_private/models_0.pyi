@@ -252,10 +252,11 @@ class Action(_SerdeShape):
     Write data to an Amazon OpenSearch Service domain.
 
     Note:
-        The `Elasticsearch` action can only be used by existing rule actions. To
-        create a new rule action or to update an existing rule action, use the
-        `OpenSearch` rule action instead. For more information, see
-        [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
+        The `Elasticsearch` action can only be used by existing rule
+        actions. To create a new rule action or to update an existing rule
+        action, use the `OpenSearch` rule action instead. For more
+        information, see
+    [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
     """
     salesforce: SalesforceAction | None = ...
     """Send a message to a Salesforce IoT Cloud Input Stream."""
@@ -330,10 +331,11 @@ class ActionDict(TypedDict, total=False):
     Write data to an Amazon OpenSearch Service domain.
 
     Note:
-        The `Elasticsearch` action can only be used by existing rule actions. To
-        create a new rule action or to update an existing rule action, use the
-        `OpenSearch` rule action instead. For more information, see
-        [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
+        The `Elasticsearch` action can only be used by existing rule
+        actions. To create a new rule action or to update an existing rule
+        action, use the `OpenSearch` rule action instead. For more
+        information, see
+    [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
     """
     salesforce: SalesforceAction | SalesforceActionDict | None
     """Send a message to a Salesforce IoT Cloud Input Stream."""
@@ -597,7 +599,7 @@ class AlertTargetDict(TypedDict, total=False):
     """
 
 class AlertTargetType(UnknownEnumMixin, StrEnum):
-    """The type of alert target: one of \"SNS\"."""
+    """The type of alert target: one of "SNS"."""
 
     SNS = "SNS"
 
@@ -762,10 +764,7 @@ AssetPropertyVariantDict = Union[
     | AssetPropertyVariantDoubleValueDict
     | AssetPropertyVariantBooleanValueDict
 ]
-"""
-Dictionary form of `AssetPropertyVariant`, setting exactly one
-variant.
-"""
+"""Dictionary form of `AssetPropertyVariant`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class AssociateSbomWithPackageVersionInput(_SerdeShape):
@@ -858,12 +857,12 @@ class AssociateTargetsWithJobInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 class AssociateTargetsWithJobInputDict(TypedDict, total=False):
@@ -886,12 +885,12 @@ class AssociateTargetsWithJobInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 @dataclass(kw_only=True)
@@ -1038,10 +1037,8 @@ class AttachThingPrincipalInput(_SerdeShape):
     to a thing.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -1063,10 +1060,8 @@ class AttachThingPrincipalInputDict(TypedDict, total=False):
     to a thing.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -1162,9 +1157,9 @@ class AuditCheckDetails(_SerdeShape):
 
     check_run_status: str | None = ...
     """
-    The completion status of this check. One of \"IN_PROGRESS\",
-    \"WAITING_FOR_DATA_COLLECTION\", \"CANCELED\", \"COMPLETED_COMPLIANT\",
-    \"COMPLETED_NON_COMPLIANT\", or \"FAILED\".
+    The completion status of this check. One of "IN_PROGRESS",
+    "WAITING_FOR_DATA_COLLECTION", "CANCELED", "COMPLETED_COMPLIANT",
+    "COMPLETED_NON_COMPLIANT", or "FAILED".
     """
     check_compliant: bool | None = ...
     """True if the check is complete and found all resources compliant."""
@@ -1180,8 +1175,7 @@ class AuditCheckDetails(_SerdeShape):
     error_code: str | None = ...
     """
     The code of any error encountered when this check is performed during
-    this audit. One of \"INSUFFICIENT_PERMISSIONS\" or
-    \"AUDIT_CHECK_DISABLED\".
+    this audit. One of "INSUFFICIENT_PERMISSIONS" or "AUDIT_CHECK_DISABLED".
     """
     message: str | None = ...
     """
@@ -1414,13 +1408,13 @@ class AuditTaskMetadata(_SerdeShape):
     """The ID of this audit."""
     task_status: str | None = ...
     """
-    The status of this audit. One of \"IN_PROGRESS\", \"COMPLETED\",
-    \"FAILED\", or \"CANCELED\".
+    The status of this audit. One of "IN_PROGRESS", "COMPLETED", "FAILED",
+    or "CANCELED".
     """
     task_type: str | None = ...
     """
-    The type of this audit. One of \"ON_DEMAND_AUDIT_TASK\" or
-    \"SCHEDULED_AUDIT_TASK\".
+    The type of this audit. One of "ON_DEMAND_AUDIT_TASK" or
+    "SCHEDULED_AUDIT_TASK".
     """
 
 class AuditTaskStatus(UnknownEnumMixin, StrEnum):
@@ -1521,7 +1515,7 @@ class AuthorizerDescription(_SerdeShape):
     """
     enable_caching_for_http: bool | None = ...
     """
-    When `true`, the result from the authorizer's Lambda function is cached
+    When `true`, the result from the authorizer’s Lambda function is cached
     for the time specified in `refreshAfterInSeconds`. The cached result is
     used while the device reuses the same HTTP connection.
     """
@@ -1840,15 +1834,16 @@ class BatchConfig(_SerdeShape):
     batched together. The default value is `false`.
 
     Note:
-        When `batchAcrossTopics` is enabled, the error payload format changes:
-        the `topic` field moves from the top level to inside each entry in the
-        `payloadsWithMetadata` array, since each message in the batch may
-        originate from a different topic.
+        When `batchAcrossTopics` is enabled, the error payload format
+        changes: the `topic` field moves from the top level to inside each
+        entry in the `payloadsWithMetadata` array, since each message in the
+        batch may originate from a different topic.
+
     Note:
-        Messages are always batched within the scope of the same account, rule
-        name, target HTTP endpoint URL, and billing group. Messages that differ
-        in any of these attributes are never combined into the same batch,
-        regardless of the `batchAcrossTopics` setting.
+        Messages are always batched within the scope of the same account,
+        rule name, target HTTP endpoint URL, and billing group. Messages
+        that differ in any of these attributes are never combined into the
+        same batch, regardless of the `batchAcrossTopics` setting.
     """
 
 class BatchConfigDict(TypedDict, total=False):
@@ -1875,15 +1870,16 @@ class BatchConfigDict(TypedDict, total=False):
     batched together. The default value is `false`.
 
     Note:
-        When `batchAcrossTopics` is enabled, the error payload format changes:
-        the `topic` field moves from the top level to inside each entry in the
-        `payloadsWithMetadata` array, since each message in the batch may
-        originate from a different topic.
+        When `batchAcrossTopics` is enabled, the error payload format
+        changes: the `topic` field moves from the top level to inside each
+        entry in the `payloadsWithMetadata` array, since each message in the
+        batch may originate from a different topic.
+
     Note:
-        Messages are always batched within the scope of the same account, rule
-        name, target HTTP endpoint URL, and billing group. Messages that differ
-        in any of these attributes are never combined into the same batch,
-        regardless of the `batchAcrossTopics` setting.
+        Messages are always batched within the scope of the same account,
+        rule name, target HTTP endpoint URL, and billing group. Messages
+        that differ in any of these attributes are never combined into the
+        same batch, regardless of the `batchAcrossTopics` setting.
     """
 
 @dataclass(kw_only=True)
@@ -1907,9 +1903,9 @@ class Behavior(_SerdeShape):
     to the `metric`.
 
     Note:
-        In the IoT console, you can choose to be sent an alert through Amazon
-        SNS when IoT Device Defender detects that a device is behaving
-        anomalously.
+        In the IoT console, you can choose to be sent an alert through
+        Amazon SNS when IoT Device Defender detects that a device is
+        behaving anomalously.
     """
     suppress_alerts: bool | None = ...
     """Suppresses alerts."""
@@ -1939,9 +1935,9 @@ class BehaviorDict(TypedDict, total=False):
     to the `metric`.
 
     Note:
-        In the IoT console, you can choose to be sent an alert through Amazon
-        SNS when IoT Device Defender detects that a device is behaving
-        anomalously.
+        In the IoT console, you can choose to be sent an alert through
+        Amazon SNS when IoT Device Defender detects that a device is
+        behaving anomalously.
     """
     suppress_alerts: bool | None
     """Suppresses alerts."""
@@ -1962,11 +1958,8 @@ class BehaviorCriteria(_SerdeShape):
     include:
 
     - `string-list`: `in-set` and `not-in-set`
-
     - `number-list`: `in-set` and `not-in-set`
-
     - `ip-address-list`: `in-cidr-set` and `not-in-cidr-set`
-
     - `number`: `less-than`, `less-than-equals`, `greater-than`, and
       `greater-than-equals`
     """
@@ -2014,11 +2007,8 @@ class BehaviorCriteriaDict(TypedDict, total=False):
     include:
 
     - `string-list`: `in-set` and `not-in-set`
-
     - `number-list`: `in-set` and `not-in-set`
-
     - `ip-address-list`: `in-cidr-set` and `not-in-cidr-set`
-
     - `number`: `less-than`, `less-than-equals`, `greater-than`, and
       `greater-than-equals`
     """
@@ -2169,7 +2159,7 @@ class CACertificateDescription(_SerdeShape):
     auto_registration_status: str | None = ...
     """
     Whether the CA certificate configured for auto registration of device
-    certificates. Valid values are \"ENABLE\" and \"DISABLE\"
+    certificates. Valid values are "ENABLE" and "DISABLE"
     """
     last_modified_date: datetime | None = ...
     """The date the CA certificate was last modified."""
@@ -2228,7 +2218,7 @@ class CancelAuditTaskInput(_SerdeShape):
     task_id: str | None = ...
     """
     The ID of the audit you want to cancel. You can only cancel an audit
-    that is \"IN_PROGRESS\".
+    that is "IN_PROGRESS".
     """
 
 class CancelAuditTaskInputDict(TypedDict, total=False):
@@ -2237,7 +2227,7 @@ class CancelAuditTaskInputDict(TypedDict, total=False):
     task_id: Required[str]
     """
     The ID of the audit you want to cancel. You can only cancel an audit
-    that is \"IN_PROGRESS\".
+    that is "IN_PROGRESS".
     """
 
 @dataclass(kw_only=True)
@@ -2325,9 +2315,9 @@ class CancelJobExecutionInput(_SerdeShape):
     `InvalidStateTransitionException` will be thrown. The default is
     `false`.
 
-    Canceling a job execution which is \"IN_PROGRESS\", will cause the
-    device to be unable to update the job execution status. Use caution and
-    ensure that the device is able to recover to a valid state.
+    Canceling a job execution which is "IN_PROGRESS", will cause the device
+    to be unable to update the job execution status. Use caution and ensure
+    that the device is able to recover to a valid state.
     """
     expected_version: int | None = ...
     """
@@ -2362,9 +2352,9 @@ class CancelJobExecutionInputDict(TypedDict, total=False):
     `InvalidStateTransitionException` will be thrown. The default is
     `false`.
 
-    Canceling a job execution which is \"IN_PROGRESS\", will cause the
-    device to be unable to update the job execution status. Use caution and
-    ensure that the device is able to recover to a valid state.
+    Canceling a job execution which is "IN_PROGRESS", will cause the device
+    to be unable to update the job execution status. Use caution and ensure
+    that the device is able to recover to a valid state.
     """
     expected_version: int | None
     """
@@ -2407,11 +2397,11 @@ class CancelJobInput(_SerdeShape):
     """An optional comment string describing why the job was canceled."""
     force: bool | None = ...
     """
-    (Optional) If `true` job executions with status \"IN_PROGRESS\" and
-    \"QUEUED\" are canceled, otherwise only job executions with status
-    \"QUEUED\" are canceled. The default is `false`.
+    (Optional) If `true` job executions with status "IN_PROGRESS" and
+    "QUEUED" are canceled, otherwise only job executions with status
+    "QUEUED" are canceled. The default is `false`.
 
-    Canceling a job which is \"IN_PROGRESS\", will cause a device which is
+    Canceling a job which is "IN_PROGRESS", will cause a device which is
     executing the job to be unable to update the job execution status. Use
     caution and ensure that each device executing a job which is canceled is
     able to recover to a valid state.
@@ -2428,11 +2418,11 @@ class CancelJobInputDict(TypedDict, total=False):
     """An optional comment string describing why the job was canceled."""
     force: bool | None
     """
-    (Optional) If `true` job executions with status \"IN_PROGRESS\" and
-    \"QUEUED\" are canceled, otherwise only job executions with status
-    \"QUEUED\" are canceled. The default is `false`.
+    (Optional) If `true` job executions with status "IN_PROGRESS" and
+    "QUEUED" are canceled, otherwise only job executions with status
+    "QUEUED" are canceled. The default is `false`.
 
-    Canceling a job which is \"IN_PROGRESS\", will cause a device which is
+    Canceling a job which is "IN_PROGRESS", will cause a device which is
     executing the job to be unable to update the job execution status. Use
     caution and ensure that each device executing a job which is canceled is
     able to recover to a valid state.
@@ -3446,10 +3436,10 @@ class CreateAuthorizerInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     signing_disabled: bool | None = ...
     """
@@ -3458,7 +3448,7 @@ class CreateAuthorizerInput(_SerdeShape):
     """
     enable_caching_for_http: bool | None = ...
     """
-    When `true`, the result from the authorizer's Lambda function is cached
+    When `true`, the result from the authorizer’s Lambda function is cached
     for clients that use persistent HTTP connections. The results are cached
     for the time specified by the Lambda function in
     `refreshAfterInSeconds`. This value does not affect authorization of
@@ -3494,10 +3484,10 @@ class CreateAuthorizerInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     signing_disabled: bool | None
     """
@@ -3506,7 +3496,7 @@ class CreateAuthorizerInputDict(TypedDict, total=False):
     """
     enable_caching_for_http: bool | None
     """
-    When `true`, the result from the authorizer's Lambda function is cached
+    When `true`, the result from the authorizer’s Lambda function is cached
     for clients that use persistent HTTP connections. The results are cached
     for the time specified by the Lambda function in
     `refreshAfterInSeconds`. This value does not affect authorization of
@@ -3689,9 +3679,9 @@ class CreateCommandInput(_SerdeShape):
     """
     display_name: str | None = ...
     """
-    The user-friendly name in the console for the command. This name
-    doesn't have to be unique. You can update the user-friendly name after
-    you define it.
+    The user-friendly name in the console for the command. This name doesn't
+    have to be unique. You can update the user-friendly name after you
+    define it.
     """
     description: str | None = ...
     """A short text decription of the command."""
@@ -3710,8 +3700,8 @@ class CreateCommandInput(_SerdeShape):
 
     Note:
         This parameter is required for dynamic commands where the command
-        execution placeholders are supplied either from `mandatoryParameters` or
-        when `StartCommandExecution` is invoked.
+        execution placeholders are supplied either from
+        `mandatoryParameters` or when `StartCommandExecution` is invoked.
     """
     preprocessor: CommandPreprocessor | None = ...
     """
@@ -3754,9 +3744,9 @@ class CreateCommandInputDict(TypedDict, total=False):
     """
     display_name: str | None
     """
-    The user-friendly name in the console for the command. This name
-    doesn't have to be unique. You can update the user-friendly name after
-    you define it.
+    The user-friendly name in the console for the command. This name doesn't
+    have to be unique. You can update the user-friendly name after you
+    define it.
     """
     description: str | None
     """A short text decription of the command."""
@@ -3775,8 +3765,8 @@ class CreateCommandInputDict(TypedDict, total=False):
 
     Note:
         This parameter is required for dynamic commands where the command
-        execution placeholders are supplied either from `mandatoryParameters` or
-        when `StartCommandExecution` is invoked.
+        execution placeholders are supplied either from
+        `mandatoryParameters` or when `StartCommandExecution` is invoked.
     """
     preprocessor: CommandPreprocessor | CommandPreprocessorDict | None
     """
@@ -3812,7 +3802,7 @@ class CreateCommandOutput(_SerdeShape):
     command_arn: str | None = ...
     """
     The Amazon Resource Number (ARN) of the command. For example,
-    `arn:aws:iot:``<region>`{=html}`:``<accountid>`{=html}`:command/``<commandid>`{=html}
+    `arn:aws:iot:<region>:<accountid>:command/<commandId>`
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -3835,18 +3825,18 @@ class CreateCustomMetricInput(_SerdeShape):
     display_name: str | None = ...
     """
     The friendly name in the console for the custom metric. This name
-    doesn't have to be unique. Don't use this name as the metric
-    identifier in the device metric report. You can update the friendly name
-    after you define it.
+    doesn't have to be unique. Don't use this name as the metric identifier
+    in the device metric report. You can update the friendly name after you
+    define it.
     """
     metric_type: str | None = ...
     """
     The type of the custom metric.
 
     Warning:
-        The type `number` only takes a single metric value as an input, but when
-        you submit the metrics value in the DeviceMetrics report, you must pass
-        it as an array with a single value.
+        The type `number` only takes a single metric value as an input, but
+        when you submit the metrics value in the DeviceMetrics report, you
+        must pass it as an array with a single value.
     """
     tags: list[Tag] | None = ...
     """Metadata that can be used to manage the custom metric."""
@@ -3872,18 +3862,18 @@ class CreateCustomMetricInputDict(TypedDict, total=False):
     display_name: str | None
     """
     The friendly name in the console for the custom metric. This name
-    doesn't have to be unique. Don't use this name as the metric
-    identifier in the device metric report. You can update the friendly name
-    after you define it.
+    doesn't have to be unique. Don't use this name as the metric identifier
+    in the device metric report. You can update the friendly name after you
+    define it.
     """
     metric_type: Required[str]
     """
     The type of the custom metric.
 
     Warning:
-        The type `number` only takes a single metric value as an input, but when
-        you submit the metrics value in the DeviceMetrics report, you must pass
-        it as an array with a single value.
+        The type `number` only takes a single metric value as an input, but
+        when you submit the metrics value in the DeviceMetrics report, you
+        must pass it as an array with a single value.
     """
     tags: Sequence[Tag | TagDict] | None
     """Metadata that can be used to manage the custom metric."""
@@ -3906,7 +3896,7 @@ class CreateCustomMetricOutput(_SerdeShape):
     metric_arn: str | None = ...
     """
     The Amazon Resource Number (ARN) of the custom metric. For example,
-    `arn:`*`aws-partition`*`:iot:`*`region`*`:`*`accountId`*`:custommetric/`*`metricName`*` `
+    `arn:aws-partition:iot:region:accountId:custommetric/metricName `
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -3931,7 +3921,7 @@ class CreateDimensionInput(_SerdeShape):
     """
     Specifies the value or list of values for the dimension. For
     `TOPIC_FILTER` dimensions, this is a pattern used to match the MQTT
-    topic (for example, \"admin/#\").
+    topic (for example, "admin/#").
     """
     tags: list[Tag] | None = ...
     """Metadata that can be used to manage the dimension."""
@@ -3959,7 +3949,7 @@ class CreateDimensionInputDict(TypedDict, total=False):
     """
     Specifies the value or list of values for the dimension. For
     `TOPIC_FILTER` dimensions, this is a pattern used to match the MQTT
-    topic (for example, \"admin/#\").
+    topic (for example, "admin/#").
     """
     tags: Sequence[Tag | TagDict] | None
     """Metadata that can be used to manage the dimension."""
@@ -4020,8 +4010,8 @@ class CreateDomainConfigurationInput(_SerdeShape):
     The type of service delivered by the endpoint.
 
     Note:
-        Amazon Web Services IoT Core currently supports only the `DATA` service
-        type.
+        Amazon Web Services IoT Core currently supports only the `DATA`
+        service type.
     """
     tags: list[Tag] | None = ...
     """
@@ -4031,10 +4021,10 @@ class CreateDomainConfigurationInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     tls_config: TlsConfig | None = ...
     """An object that specifies the TLS configuration for a domain."""
@@ -4047,31 +4037,23 @@ class CreateDomainConfigurationInput(_SerdeShape):
     - `CUSTOM_AUTH_X509` - Use custom authentication and authorization with
       additional details from the X.509 client certificate.
 
-    <!-- -->
-
     - `CUSTOM_AUTH` - Use custom authentication and authorization. For more
       information, see [Custom authentication and
-      authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `AWS_X509` - Use X.509 client certificates without custom
       authentication and authorization. For more information, see [X.509
       client
-      certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
-
-    <!-- -->
+    certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
 
     - `AWS_SIGV4` - Use Amazon Web Services Signature Version 4. For more
       information, see [IAM users, groups, and
-      roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify authentication type. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     application_protocol: str | None = ...
     """
@@ -4079,20 +4061,14 @@ class CreateDomainConfigurationInput(_SerdeShape):
 
     - `SECURE_MQTT` - MQTT over TLS.
 
-    <!-- -->
-
     - `MQTT_WSS` - MQTT over WebSocket.
 
-    <!-- -->
-
     - `HTTPS` - HTTP over TLS.
-
-    <!-- -->
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify application_layer protocol. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     client_certificate_config: ClientCertificateConfig | None = ...
     """
@@ -4130,8 +4106,8 @@ class CreateDomainConfigurationInputDict(TypedDict, total=False):
     The type of service delivered by the endpoint.
 
     Note:
-        Amazon Web Services IoT Core currently supports only the `DATA` service
-        type.
+        Amazon Web Services IoT Core currently supports only the `DATA`
+        service type.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -4141,10 +4117,10 @@ class CreateDomainConfigurationInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     tls_config: TlsConfig | TlsConfigDict | None
     """An object that specifies the TLS configuration for a domain."""
@@ -4159,31 +4135,23 @@ class CreateDomainConfigurationInputDict(TypedDict, total=False):
     - `CUSTOM_AUTH_X509` - Use custom authentication and authorization with
       additional details from the X.509 client certificate.
 
-    <!-- -->
-
     - `CUSTOM_AUTH` - Use custom authentication and authorization. For more
       information, see [Custom authentication and
-      authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `AWS_X509` - Use X.509 client certificates without custom
       authentication and authorization. For more information, see [X.509
       client
-      certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
-
-    <!-- -->
+    certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
 
     - `AWS_SIGV4` - Use Amazon Web Services Signature Version 4. For more
       information, see [IAM users, groups, and
-      roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify authentication type. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     application_protocol: str | None
     """
@@ -4191,20 +4159,14 @@ class CreateDomainConfigurationInputDict(TypedDict, total=False):
 
     - `SECURE_MQTT` - MQTT over TLS.
 
-    <!-- -->
-
     - `MQTT_WSS` - MQTT over WebSocket.
 
-    <!-- -->
-
     - `HTTPS` - HTTP over TLS.
-
-    <!-- -->
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify application_layer protocol. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     client_certificate_config: (
         ClientCertificateConfig | ClientCertificateConfigDict | None
@@ -4258,7 +4220,7 @@ class CreateDynamicThingGroupInput(_SerdeShape):
     The dynamic thing group query version.
 
     Note:
-        Currently one query version is supported: \"2017-09-30\". If not
+        Currently one query version is supported: "2017-09-30". If not
         specified, the query version defaults to this value.
     """
     tags: list[Tag] | None = ...
@@ -4291,7 +4253,7 @@ class CreateDynamicThingGroupInputDict(TypedDict, total=False):
     The dynamic thing group query version.
 
     Note:
-        Currently one query version is supported: \"2017-09-30\". If not
+        Currently one query version is supported: "2017-09-30". If not
         specified, the query version defaults to this value.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -4409,8 +4371,8 @@ class CreateJobInput(_SerdeShape):
     job_id: str | None = ...
     """
     A job identifier which must be unique for your account. We recommend
-    using a UUID. Alpha-numeric characters, \"-\" and \"_\" are valid for
-    use here.
+    using a UUID. Alpha-numeric characters, "-" and "_" are valid for use
+    here.
     """
     targets: list[str] | None = ...
     """A list of things and thing groups to which the job should be sent."""
@@ -4421,7 +4383,8 @@ class CreateJobInput(_SerdeShape):
     `document`.
 
     For example,
-    `--document-source https://s3.`*`region-code`*`.amazonaws.com/example-firmware/device-firmware.1.0`
+    `--document-source
+    https://s3.region-code.amazonaws.com/example-firmware/device-firmware.1.0`
 
     For more information, see [Methods for accessing a
     bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
@@ -4445,9 +4408,10 @@ class CreateJobInput(_SerdeShape):
     completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     job_executions_rollout_config: JobExecutionsRolloutConfig | None = ...
     """Allows you to create a staged rollout of the job."""
@@ -4471,12 +4435,12 @@ class CreateJobInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     job_template_arn: str | None = ...
     """The ARN of the job template used to create the job."""
@@ -4488,9 +4452,9 @@ class CreateJobInput(_SerdeShape):
     specify to create the job document.
 
     Note:
-        `documentParameters` can only be used when creating jobs from Amazon Web
-        Services managed templates. This parameter can't be used with custom
-        job templates or to create jobs from them.
+        `documentParameters` can only be used when creating jobs from Amazon
+        Web Services managed templates. This parameter can't be used with
+        custom job templates or to create jobs from them.
     """
     scheduling_config: SchedulingConfig | None = ...
     """
@@ -4516,8 +4480,8 @@ class CreateJobInputDict(TypedDict, total=False):
     job_id: Required[str]
     """
     A job identifier which must be unique for your account. We recommend
-    using a UUID. Alpha-numeric characters, \"-\" and \"_\" are valid for
-    use here.
+    using a UUID. Alpha-numeric characters, "-" and "_" are valid for use
+    here.
     """
     targets: Required[Sequence[str]]
     """A list of things and thing groups to which the job should be sent."""
@@ -4528,7 +4492,8 @@ class CreateJobInputDict(TypedDict, total=False):
     `document`.
 
     For example,
-    `--document-source https://s3.`*`region-code`*`.amazonaws.com/example-firmware/device-firmware.1.0`
+    `--document-source
+    https://s3.region-code.amazonaws.com/example-firmware/device-firmware.1.0`
 
     For more information, see [Methods for accessing a
     bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
@@ -4552,9 +4517,10 @@ class CreateJobInputDict(TypedDict, total=False):
     completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     job_executions_rollout_config: (
         JobExecutionsRolloutConfig | JobExecutionsRolloutConfigDict | None
@@ -4580,12 +4546,12 @@ class CreateJobInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     job_template_arn: str | None
     """The ARN of the job template used to create the job."""
@@ -4599,9 +4565,9 @@ class CreateJobInputDict(TypedDict, total=False):
     specify to create the job document.
 
     Note:
-        `documentParameters` can only be used when creating jobs from Amazon Web
-        Services managed templates. This parameter can't be used with custom
-        job templates or to create jobs from them.
+        `documentParameters` can only be used when creating jobs from Amazon
+        Web Services managed templates. This parameter can't be used with
+        custom job templates or to create jobs from them.
     """
     scheduling_config: SchedulingConfig | SchedulingConfigDict | None
     """
@@ -4646,7 +4612,7 @@ class CreateJobTemplateInput(_SerdeShape):
     job_template_id: str | None = ...
     """
     A unique identifier for the job template. We recommend using a UUID.
-    Alpha-numeric characters, \"-\", and \"_\" are valid for use here.
+    Alpha-numeric characters, "-", and "_" are valid for use here.
     """
     job_arn: str | None = ...
     """The ARN of the job to use as the basis for the job template."""
@@ -4657,7 +4623,8 @@ class CreateJobTemplateInput(_SerdeShape):
     `document`.
 
     For example,
-    `--document-source https://s3.`*`region-code`*`.amazonaws.com/example-firmware/device-firmware.1.0`
+    `--document-source
+    https://s3.region-code.amazonaws.com/example-firmware/device-firmware.1.0`
 
     For more information, see [Methods for accessing a
     bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
@@ -4710,7 +4677,7 @@ class CreateJobTemplateInputDict(TypedDict, total=False):
     job_template_id: Required[str]
     """
     A unique identifier for the job template. We recommend using a UUID.
-    Alpha-numeric characters, \"-\", and \"_\" are valid for use here.
+    Alpha-numeric characters, "-", and "_" are valid for use here.
     """
     job_arn: str | None
     """The ARN of the job to use as the basis for the job template."""
@@ -4721,7 +4688,8 @@ class CreateJobTemplateInputDict(TypedDict, total=False):
     `document`.
 
     For example,
-    `--document-source https://s3.`*`region-code`*`.amazonaws.com/example-firmware/device-firmware.1.0`
+    `--document-source
+    https://s3.region-code.amazonaws.com/example-firmware/device-firmware.1.0`
 
     For more information, see [Methods for accessing a
     bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
@@ -4890,8 +4858,8 @@ class CreateOTAUpdateInput(_SerdeShape):
     protocols: list[str] | None = ...
     """
     The protocol used to transfer the OTA update image. Valid values are
-    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are
-    specified, the target device can choose the protocol.
+    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are specified, the
+    target device can choose the protocol.
     """
     target_selection: str | None = ...
     """
@@ -4945,8 +4913,8 @@ class CreateOTAUpdateInputDict(TypedDict, total=False):
     protocols: Sequence[str] | None
     """
     The protocol used to transfer the OTA update image. Valid values are
-    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are
-    specified, the target device can choose the protocol.
+    [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are specified, the
+    target device can choose the protocol.
     """
     target_selection: str | None
     """
@@ -5090,7 +5058,7 @@ class CreatePackageVersionInput(_SerdeShape):
     """
     attributes: dict[str, str] | None = ...
     """
-    Metadata that can be used to define a package version's configuration.
+    Metadata that can be used to define a package version’s configuration.
     For example, the S3 file location, configuration options that are being
     sent to the device or fleet.
 
@@ -5133,7 +5101,7 @@ class CreatePackageVersionInputDict(TypedDict, total=False):
     """
     attributes: Mapping[str, str] | None
     """
-    Metadata that can be used to define a package version's configuration.
+    Metadata that can be used to define a package version’s configuration.
     For example, the S3 file location, configuration options that are being
     sent to the device or fleet.
 
@@ -5177,7 +5145,7 @@ class CreatePackageVersionOutput(_SerdeShape):
     attributes: dict[str, str] | None = ...
     """
     Metadata that were added to the package version that can be used to
-    define a package version's configuration.
+    define a package version’s configuration.
     """
     status: str | None = ...
     """
@@ -5215,10 +5183,10 @@ class CreatePolicyInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 class CreatePolicyInputDict(TypedDict, total=False):
@@ -5240,10 +5208,10 @@ class CreatePolicyInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 @dataclass(kw_only=True)
@@ -5388,10 +5356,10 @@ class CreateProvisioningTemplateInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     type: str | None = ...
     """
@@ -5433,10 +5401,10 @@ class CreateProvisioningTemplateInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
     type: str | None
     """
@@ -5536,10 +5504,10 @@ class CreateRoleAliasInput(_SerdeShape):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 class CreateRoleAliasInputDict(TypedDict, total=False):
@@ -5568,10 +5536,10 @@ class CreateRoleAliasInputDict(TypedDict, total=False):
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
         For the CLI command-line parameter use format: &&tags
-        \"key1=value1&key2=value2...\"
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 @dataclass(kw_only=True)
@@ -5603,10 +5571,10 @@ class CreateScheduledAuditInput(_SerdeShape):
     day_of_month: str | None = ...
     """
     The day of the month on which the scheduled audit takes place. This can
-    be \"1\" through \"31\" or \"LAST\". This field is required if the
-    \"frequency\" parameter is set to `MONTHLY`. If days 29 to 31 are
-    specified, and the month doesn't have that many days, the audit takes
-    place on the `LAST` day of the month.
+    be "1" through "31" or "LAST". This field is required if the "frequency"
+    parameter is set to `MONTHLY`. If days 29 to 31 are specified, and the
+    month doesn't have that many days, the audit takes place on the `LAST`
+    day of the month.
     """
     day_of_week: str | None = ...
     """
@@ -5638,10 +5606,10 @@ class CreateScheduledAuditInputDict(TypedDict, total=False):
     day_of_month: str | None
     """
     The day of the month on which the scheduled audit takes place. This can
-    be \"1\" through \"31\" or \"LAST\". This field is required if the
-    \"frequency\" parameter is set to `MONTHLY`. If days 29 to 31 are
-    specified, and the month doesn't have that many days, the audit takes
-    place on the `LAST` day of the month.
+    be "1" through "31" or "LAST". This field is required if the "frequency"
+    parameter is set to `MONTHLY`. If days 29 to 31 are specified, and the
+    month doesn't have that many days, the audit takes place on the `LAST`
+    day of the month.
     """
     day_of_week: str | None
     """
@@ -5880,9 +5848,9 @@ class CreateThingInput(_SerdeShape):
     """
     The name of the thing to create.
 
-    You can't change a thing's name after you create it. To change a
-    thing's name, you must create a new thing, give it the new name, and
-    then delete the old thing.
+    You can't change a thing's name after you create it. To change a thing's
+    name, you must create a new thing, give it the new name, and then delete
+    the old thing.
     """
     thing_type_name: str | None = ...
     """The name of the thing type associated with the new thing."""
@@ -5903,9 +5871,9 @@ class CreateThingInputDict(TypedDict, total=False):
     """
     The name of the thing to create.
 
-    You can't change a thing's name after you create it. To change a
-    thing's name, you must create a new thing, give it the new name, and
-    then delete the old thing.
+    You can't change a thing's name after you create it. To change a thing's
+    name, you must create a new thing, give it the new name, and then delete
+    the old thing.
     """
     thing_type_name: str | None
     """The name of the thing type associated with the new thing."""
@@ -6028,11 +5996,11 @@ class CreateTopicRuleInput(_SerdeShape):
     Note:
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
-        For the CLI command-line parameter use format: \\--tags
-        \"key1=value1&key2=value2...\"
+        For the CLI command-line parameter use format: --tags
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 class CreateTopicRuleInputDict(TypedDict, total=False):
@@ -6049,11 +6017,11 @@ class CreateTopicRuleInputDict(TypedDict, total=False):
     Note:
         For URI Request parameters use format: ...key1=value1&key2=value2...
 
-        For the CLI command-line parameter use format: \\--tags
-        \"key1=value1&key2=value2...\"
+        For the CLI command-line parameter use format: --tags
+        "key1=value1&key2=value2..."
 
-        For the cli-input-json file use format: \"tags\":
-        \"key1=value1&key2=value2...\"
+        For the cli-input-json file use format: "tags":
+        "key1=value1&key2=value2..."
     """
 
 @dataclass(kw_only=True)
@@ -6433,7 +6401,6 @@ class DeleteCommandOutput(_SerdeShape):
       being deleted, it will be in a `pendingDeletion` state. Once the time
       out duration has been reached, the command will be permanently removed
       from your account.
-
     - If the command has been deprecated for a duration that is longer than
       the maximum time out duration of 12 hours, when calling the
       `DeleteCommand` request, the command will be deleted immediately and a
@@ -6617,16 +6584,15 @@ class DeleteJobExecutionInput(_SerdeShape):
     force: bool | None = ...
     """
     (Optional) When true, you can delete a job execution which is
-    \"IN_PROGRESS\". Otherwise, you can only delete a job execution which is
-    in a terminal state (\"SUCCEEDED\", \"FAILED\", \"REJECTED\",
-    \"REMOVED\" or \"CANCELED\") or an exception will occur. The default is
-    false.
+    "IN_PROGRESS". Otherwise, you can only delete a job execution which is
+    in a terminal state ("SUCCEEDED", "FAILED", "REJECTED", "REMOVED" or
+    "CANCELED") or an exception will occur. The default is false.
 
     Note:
-        Deleting a job execution which is \"IN_PROGRESS\", will cause the device
-        to be unable to access job information or update the job execution
-        status. Use caution and ensure that the device is able to recover to a
-        valid state.
+        Deleting a job execution which is "IN_PROGRESS", will cause the
+        device to be unable to access job information or update the job
+        execution status. Use caution and ensure that the device is able to
+        recover to a valid state.
     """
     namespace_id: str | None = ...
     """
@@ -6636,12 +6602,12 @@ class DeleteJobExecutionInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 class DeleteJobExecutionInputDict(TypedDict, total=False):
@@ -6665,16 +6631,15 @@ class DeleteJobExecutionInputDict(TypedDict, total=False):
     force: bool | None
     """
     (Optional) When true, you can delete a job execution which is
-    \"IN_PROGRESS\". Otherwise, you can only delete a job execution which is
-    in a terminal state (\"SUCCEEDED\", \"FAILED\", \"REJECTED\",
-    \"REMOVED\" or \"CANCELED\") or an exception will occur. The default is
-    false.
+    "IN_PROGRESS". Otherwise, you can only delete a job execution which is
+    in a terminal state ("SUCCEEDED", "FAILED", "REJECTED", "REMOVED" or
+    "CANCELED") or an exception will occur. The default is false.
 
     Note:
-        Deleting a job execution which is \"IN_PROGRESS\", will cause the device
-        to be unable to access job information or update the job execution
-        status. Use caution and ensure that the device is able to recover to a
-        valid state.
+        Deleting a job execution which is "IN_PROGRESS", will cause the
+        device to be unable to access job information or update the job
+        execution status. Use caution and ensure that the device is able to
+        recover to a valid state.
     """
     namespace_id: str | None
     """
@@ -6684,12 +6649,12 @@ class DeleteJobExecutionInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 @dataclass(kw_only=True)
@@ -6718,16 +6683,17 @@ class DeleteJobInput(_SerdeShape):
     """
     force: bool | None = ...
     """
-    (Optional) When true, you can delete a job which is \"IN_PROGRESS\".
+    (Optional) When true, you can delete a job which is "IN_PROGRESS".
     Otherwise, you can only delete a job which is in a terminal state
-    (\"COMPLETED\" or \"CANCELED\") or an exception will occur. The default
-    is false.
+    ("COMPLETED" or "CANCELED") or an exception will occur. The default is
+    false.
 
     Note:
-        Deleting a job which is \"IN_PROGRESS\", will cause a device which is
-        executing the job to be unable to access job information or update the
-        job execution status. Use caution and ensure that each device executing
-        a job which is deleted is able to recover to a valid state.
+        Deleting a job which is "IN_PROGRESS", will cause a device which is
+        executing the job to be unable to access job information or update
+        the job execution status. Use caution and ensure that each device
+        executing a job which is deleted is able to recover to a valid
+        state.
     """
     namespace_id: str | None = ...
     """
@@ -6737,12 +6703,12 @@ class DeleteJobInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 class DeleteJobInputDict(TypedDict, total=False):
@@ -6758,16 +6724,17 @@ class DeleteJobInputDict(TypedDict, total=False):
     """
     force: bool | None
     """
-    (Optional) When true, you can delete a job which is \"IN_PROGRESS\".
+    (Optional) When true, you can delete a job which is "IN_PROGRESS".
     Otherwise, you can only delete a job which is in a terminal state
-    (\"COMPLETED\" or \"CANCELED\") or an exception will occur. The default
-    is false.
+    ("COMPLETED" or "CANCELED") or an exception will occur. The default is
+    false.
 
     Note:
-        Deleting a job which is \"IN_PROGRESS\", will cause a device which is
-        executing the job to be unable to access job information or update the
-        job execution status. Use caution and ensure that each device executing
-        a job which is deleted is able to recover to a valid state.
+        Deleting a job which is "IN_PROGRESS", will cause a device which is
+        executing the job to be unable to access job information or update
+        the job execution status. Use caution and ensure that each device
+        executing a job which is deleted is able to recover to a valid
+        state.
     """
     namespace_id: str | None
     """
@@ -6777,12 +6744,12 @@ class DeleteJobInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
 
 @dataclass(kw_only=True)
@@ -6862,8 +6829,8 @@ class DeleteOTAUpdateInput(_SerdeShape):
     force_delete_aws_job: bool | None = ...
     """
     When true, deletes the IoT job created by the OTAUpdate process even if
-    it is \"IN_PROGRESS\". Otherwise, if the job is not in a terminal state
-    (\"COMPLETED\" or \"CANCELED\") an exception will occur. The default is
+    it is "IN_PROGRESS". Otherwise, if the job is not in a terminal state
+    ("COMPLETED" or "CANCELED") an exception will occur. The default is
     false.
     """
 
@@ -6881,8 +6848,8 @@ class DeleteOTAUpdateInputDict(TypedDict, total=False):
     force_delete_aws_job: bool | None
     """
     When true, deletes the IoT job created by the OTAUpdate process even if
-    it is \"IN_PROGRESS\". Otherwise, if the job is not in a terminal state
-    (\"COMPLETED\" or \"CANCELED\") an exception will occur. The default is
+    it is "IN_PROGRESS". Otherwise, if the job is not in a terminal state
+    ("COMPLETED" or "CANCELED") an exception will occur. The default is
     false.
     """
 

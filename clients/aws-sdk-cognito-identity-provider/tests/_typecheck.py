@@ -123,9 +123,15 @@ from aws_sdk_cognito_identity_provider.models import (
     AnalyticsMetadataTypeDict,
     AssetType,
     AssetTypeDict,
+    AssociateManagedLoginBrandingInput,
+    AssociateManagedLoginBrandingInputDict,
+    AssociateManagedLoginBrandingOutput,
     AssociateSoftwareTokenInput,
     AssociateSoftwareTokenInputDict,
     AssociateSoftwareTokenOutput,
+    AssociateTermsInput,
+    AssociateTermsInputDict,
+    AssociateTermsOutput,
     AttributeType,
     AttributeTypeDict,
     AuthEventType,
@@ -292,6 +298,12 @@ from aws_sdk_cognito_identity_provider.models import (
     DeviceSecretVerifierConfigType,
     DeviceSecretVerifierConfigTypeDict,
     DeviceType,
+    DisassociateManagedLoginBrandingInput,
+    DisassociateManagedLoginBrandingInputDict,
+    DisassociateManagedLoginBrandingOutput,
+    DisassociateTermsInput,
+    DisassociateTermsInputDict,
+    DisassociateTermsOutput,
     DomainDescriptionType,
     EmailConfigurationType,
     EmailConfigurationTypeDict,
@@ -404,6 +416,12 @@ from aws_sdk_cognito_identity_provider.models import (
     ListIdentityProvidersInput,
     ListIdentityProvidersInputDict,
     ListIdentityProvidersOutput,
+    ListManagedLoginBrandingAssociationsInput,
+    ListManagedLoginBrandingAssociationsInputDict,
+    ListManagedLoginBrandingAssociationsOutput,
+    ListManagedLoginBrandingsInput,
+    ListManagedLoginBrandingsInputDict,
+    ListManagedLoginBrandingsOutput,
     ListPointInTimeRecoveriesInput,
     ListPointInTimeRecoveriesInputDict,
     ListPointInTimeRecoveriesOutput,
@@ -413,6 +431,9 @@ from aws_sdk_cognito_identity_provider.models import (
     ListTagsForResourceInput,
     ListTagsForResourceInputDict,
     ListTagsForResourceOutput,
+    ListTermsAssociationsInput,
+    ListTermsAssociationsInputDict,
+    ListTermsAssociationsOutput,
     ListTermsInput,
     ListTermsInputDict,
     ListTermsOutput,
@@ -448,7 +469,9 @@ from aws_sdk_cognito_identity_provider.models import (
     LogDeliveryConfigurationType,
     MFAOptionType,
     MFAOptionTypeDict,
+    ManagedLoginBrandingAssociationType,
     ManagedLoginBrandingType,
+    ManagedLoginBrandingsDescriptionType,
     MessageTemplateType,
     MessageTemplateTypeDict,
     NewDeviceMetadataType,
@@ -554,6 +577,7 @@ from aws_sdk_cognito_identity_provider.models import (
     TagResourceInput,
     TagResourceInputDict,
     TagResourceOutput,
+    TermsAssociationType,
     TermsDescriptionType,
     TermsType,
     TokenValidityUnitsType,
@@ -722,8 +746,12 @@ AdvancedSecurityAdditionalFlowsType()
 AnalyticsConfigurationType()
 AnalyticsMetadataType()
 AssetType(category=_, color_mode=_, extension=_)
+AssociateManagedLoginBrandingInput()
+AssociateManagedLoginBrandingOutput(managed_login_branding_association=_)
 AssociateSoftwareTokenInput()
 AssociateSoftwareTokenOutput()
+AssociateTermsInput()
+AssociateTermsOutput(terms_association=_)
 AttributeType(name=_)
 AuthenticationResultType()
 AuthEventType()
@@ -834,6 +862,10 @@ DescribeUserPoolOutput()
 DeviceConfigurationType()
 DeviceSecretVerifierConfigType()
 DeviceType()
+DisassociateManagedLoginBrandingInput()
+DisassociateManagedLoginBrandingOutput()
+DisassociateTermsInput()
+DisassociateTermsOutput()
 DomainDescriptionType()
 EmailConfigurationType()
 EmailMfaConfigType()
@@ -907,12 +939,18 @@ ListGroupsInput()
 ListGroupsOutput()
 ListIdentityProvidersInput()
 ListIdentityProvidersOutput(providers=_)
+ListManagedLoginBrandingAssociationsInput()
+ListManagedLoginBrandingAssociationsOutput(managed_login_branding_associations=_)
+ListManagedLoginBrandingsInput()
+ListManagedLoginBrandingsOutput(managed_login_brandings=_)
 ListPointInTimeRecoveriesInput()
 ListPointInTimeRecoveriesOutput()
 ListResourceServersInput()
 ListResourceServersOutput(resource_servers=_)
 ListTagsForResourceInput()
 ListTagsForResourceOutput()
+ListTermsAssociationsInput()
+ListTermsAssociationsOutput(terms_associations=_)
 ListTermsInput()
 ListTermsOutput(terms=_)
 ListUserImportJobsInput()
@@ -935,6 +973,10 @@ ListWebAuthnCredentialsInput()
 ListWebAuthnCredentialsOutput(credentials=_)
 LogConfigurationType(log_level=_, event_source=_)
 LogDeliveryConfigurationType(user_pool_id=_, log_configurations=_)
+ManagedLoginBrandingAssociationType(
+    user_pool_id=_, managed_login_branding_id=_, client_id=_, creation_date=_
+)
+ManagedLoginBrandingsDescriptionType()
 ManagedLoginBrandingType()
 MessageTemplateType()
 MFAOptionType()
@@ -1003,13 +1045,13 @@ StopUserImportJobOutput()
 StringAttributeConstraintsType()
 TagResourceInput()
 TagResourceOutput()
+TermsAssociationType(user_pool_id=_, terms_id=_, client_id=_, creation_date=_)
 TermsDescriptionType(
     terms_id=_, terms_name=_, enforcement=_, creation_date=_, last_modified_date=_
 )
 TermsType(
     terms_id=_,
     user_pool_id=_,
-    client_id=_,
     terms_name=_,
     terms_source=_,
     enforcement=_,
@@ -1177,309 +1219,330 @@ _params_38: AdvancedSecurityAdditionalFlowsTypeDict = {}
 _params_39: AnalyticsConfigurationTypeDict = {}
 _params_40: AnalyticsMetadataTypeDict = {}
 _params_41: AssetTypeDict = {"category": _, "color_mode": _, "extension": _}
-_params_42: AssociateSoftwareTokenInputDict = {}
-_params_43: AttributeTypeDict = {"name": _}
-_params_44: CancelPointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
-_params_45: ChangePasswordInputDict = {"proposed_password": _, "access_token": _}
-_params_46: ClientSSOSessionConfigTypeDict = {"max_validity_minutes": _}
-_params_47: CloudWatchLogsConfigurationTypeDict = {}
-_params_48: CompleteWebAuthnRegistrationInputDict = {"access_token": _, "credential": _}
-_params_49: CompromisedCredentialsActionsTypeDict = {"event_action": _}
-_params_50: CompromisedCredentialsRiskConfigurationTypeDict = {"actions": _}
-_params_51: ConfirmDeviceInputDict = {"access_token": _, "device_key": _}
-_params_52: ConfirmForgotPasswordInputDict = {
+_params_42: AssociateManagedLoginBrandingInputDict = {
+    "user_pool_id": _,
+    "managed_login_branding_id": _,
+    "client_id": _,
+}
+_params_43: AssociateSoftwareTokenInputDict = {}
+_params_44: AssociateTermsInputDict = {"user_pool_id": _, "terms_id": _, "client_id": _}
+_params_45: AttributeTypeDict = {"name": _}
+_params_46: CancelPointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
+_params_47: ChangePasswordInputDict = {"proposed_password": _, "access_token": _}
+_params_48: ClientSSOSessionConfigTypeDict = {"max_validity_minutes": _}
+_params_49: CloudWatchLogsConfigurationTypeDict = {}
+_params_50: CompleteWebAuthnRegistrationInputDict = {"access_token": _, "credential": _}
+_params_51: CompromisedCredentialsActionsTypeDict = {"event_action": _}
+_params_52: CompromisedCredentialsRiskConfigurationTypeDict = {"actions": _}
+_params_53: ConfirmDeviceInputDict = {"access_token": _, "device_key": _}
+_params_54: ConfirmForgotPasswordInputDict = {
     "client_id": _,
     "username": _,
     "confirmation_code": _,
     "password": _,
 }
-_params_53: ConfirmSignUpInputDict = {
+_params_55: ConfirmSignUpInputDict = {
     "client_id": _,
     "username": _,
     "confirmation_code": _,
 }
-_params_54: ContextDataTypeDict = {
+_params_56: ContextDataTypeDict = {
     "ip_address": _,
     "server_name": _,
     "server_path": _,
     "http_headers": _,
 }
-_params_55: CreateCIMDPolicyInputDict = {
+_params_57: CreateCIMDPolicyInputDict = {
     "user_pool_id": _,
     "client_id": _,
     "policy_name": _,
     "url_patterns": _,
 }
-_params_56: CreateGroupInputDict = {"group_name": _, "user_pool_id": _}
-_params_57: CreateIdentityProviderInputDict = {
+_params_58: CreateGroupInputDict = {"group_name": _, "user_pool_id": _}
+_params_59: CreateIdentityProviderInputDict = {
     "user_pool_id": _,
     "provider_name": _,
     "provider_type": _,
     "provider_details": _,
 }
-_params_58: CreateManagedLoginBrandingInputDict = {"user_pool_id": _, "client_id": _}
-_params_59: CreateResourceServerInputDict = {
+_params_60: CreateManagedLoginBrandingInputDict = {"user_pool_id": _}
+_params_61: CreateResourceServerInputDict = {
     "user_pool_id": _,
     "identifier": _,
     "name": _,
 }
-_params_60: CreateTermsInputDict = {
+_params_62: CreateTermsInputDict = {
     "user_pool_id": _,
-    "client_id": _,
     "terms_name": _,
     "terms_source": _,
     "enforcement": _,
 }
-_params_61: CreateUserImportJobInputDict = {
+_params_63: CreateUserImportJobInputDict = {
     "job_name": _,
     "user_pool_id": _,
     "cloud_watch_logs_role_arn": _,
 }
-_params_62: CreateUserPoolClientInputDict = {"user_pool_id": _, "client_name": _}
-_params_63: CreateUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
-_params_64: CreateUserPoolInputDict = {"pool_name": _}
-_params_65: CreateUserPoolReplicaInputDict = {"user_pool_id": _, "region_name": _}
-_params_66: CustomDomainConfigTypeDict = {"certificate_arn": _}
-_params_67: CustomEmailLambdaVersionConfigTypeDict = {
+_params_64: CreateUserPoolClientInputDict = {"user_pool_id": _, "client_name": _}
+_params_65: CreateUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
+_params_66: CreateUserPoolInputDict = {"pool_name": _}
+_params_67: CreateUserPoolReplicaInputDict = {"user_pool_id": _, "region_name": _}
+_params_68: CustomDomainConfigTypeDict = {"certificate_arn": _}
+_params_69: CustomEmailLambdaVersionConfigTypeDict = {
     "lambda_version": _,
     "lambda_arn": _,
 }
-_params_68: CustomSMSLambdaVersionConfigTypeDict = {
+_params_70: CustomSMSLambdaVersionConfigTypeDict = {
     "lambda_version": _,
     "lambda_arn": _,
 }
-_params_69: DcrConfigurationTypeDict = {}
-_params_70: DeleteCIMDPolicyInputDict = {"user_pool_id": _, "cimd_policy_id": _}
-_params_71: DeleteGroupInputDict = {"group_name": _, "user_pool_id": _}
-_params_72: DeleteIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
-_params_73: DeleteManagedLoginBrandingInputDict = {
+_params_71: DcrConfigurationTypeDict = {}
+_params_72: DeleteCIMDPolicyInputDict = {"user_pool_id": _, "cimd_policy_id": _}
+_params_73: DeleteGroupInputDict = {"group_name": _, "user_pool_id": _}
+_params_74: DeleteIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
+_params_75: DeleteManagedLoginBrandingInputDict = {
     "managed_login_branding_id": _,
     "user_pool_id": _,
 }
-_params_74: DeleteResourceServerInputDict = {"user_pool_id": _, "identifier": _}
-_params_75: DeleteTermsInputDict = {"terms_id": _, "user_pool_id": _}
-_params_76: DeleteUserAttributesInputDict = {
+_params_76: DeleteResourceServerInputDict = {"user_pool_id": _, "identifier": _}
+_params_77: DeleteTermsInputDict = {"terms_id": _, "user_pool_id": _}
+_params_78: DeleteUserAttributesInputDict = {
     "user_attribute_names": _,
     "access_token": _,
 }
-_params_77: DeleteUserInputDict = {"access_token": _}
-_params_78: DeleteUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
-_params_79: DeleteUserPoolClientSecretInputDict = {
+_params_79: DeleteUserInputDict = {"access_token": _}
+_params_80: DeleteUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
+_params_81: DeleteUserPoolClientSecretInputDict = {
     "user_pool_id": _,
     "client_id": _,
     "client_secret_id": _,
 }
-_params_80: DeleteUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
-_params_81: DeleteUserPoolInputDict = {"user_pool_id": _}
-_params_82: DeleteUserPoolReplicaInputDict = {"user_pool_id": _, "region_name": _}
-_params_83: DeleteWebAuthnCredentialInputDict = {"access_token": _, "credential_id": _}
-_params_84: DescribeCIMDPolicyInputDict = {"user_pool_id": _, "cimd_policy_id": _}
-_params_85: DescribeIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
-_params_86: DescribeManagedLoginBrandingByClientInputDict = {
+_params_82: DeleteUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
+_params_83: DeleteUserPoolInputDict = {"user_pool_id": _}
+_params_84: DeleteUserPoolReplicaInputDict = {"user_pool_id": _, "region_name": _}
+_params_85: DeleteWebAuthnCredentialInputDict = {"access_token": _, "credential_id": _}
+_params_86: DescribeCIMDPolicyInputDict = {"user_pool_id": _, "cimd_policy_id": _}
+_params_87: DescribeIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
+_params_88: DescribeManagedLoginBrandingByClientInputDict = {
     "user_pool_id": _,
     "client_id": _,
 }
-_params_87: DescribeManagedLoginBrandingInputDict = {
+_params_89: DescribeManagedLoginBrandingInputDict = {
     "user_pool_id": _,
     "managed_login_branding_id": _,
 }
-_params_88: DescribePointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
-_params_89: DescribeResourceServerInputDict = {"user_pool_id": _, "identifier": _}
-_params_90: DescribeRiskConfigurationInputDict = {"user_pool_id": _}
-_params_91: DescribeTermsByClientInputDict = {
+_params_90: DescribePointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
+_params_91: DescribeResourceServerInputDict = {"user_pool_id": _, "identifier": _}
+_params_92: DescribeRiskConfigurationInputDict = {"user_pool_id": _}
+_params_93: DescribeTermsByClientInputDict = {
     "client_id": _,
     "user_pool_id": _,
     "terms_name": _,
 }
-_params_92: DescribeTermsInputDict = {"terms_id": _, "user_pool_id": _}
-_params_93: DescribeUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
-_params_94: DescribeUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
-_params_95: DescribeUserPoolDomainInputDict = {"domain": _}
-_params_96: DescribeUserPoolInputDict = {"user_pool_id": _}
-_params_97: DeviceConfigurationTypeDict = {}
-_params_98: DeviceSecretVerifierConfigTypeDict = {}
-_params_99: EmailConfigurationTypeDict = {}
-_params_100: EmailMfaConfigTypeDict = {}
-_params_101: EmailMfaSettingsTypeDict = {}
-_params_102: EumsSmsConfigurationTypeDict = {"caller_arn": _}
-_params_103: FailoverTypeDict = {
+_params_94: DescribeTermsInputDict = {"terms_id": _, "user_pool_id": _}
+_params_95: DescribeUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
+_params_96: DescribeUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
+_params_97: DescribeUserPoolDomainInputDict = {"domain": _}
+_params_98: DescribeUserPoolInputDict = {"user_pool_id": _}
+_params_99: DeviceConfigurationTypeDict = {}
+_params_100: DeviceSecretVerifierConfigTypeDict = {}
+_params_101: DisassociateManagedLoginBrandingInputDict = {
+    "user_pool_id": _,
+    "managed_login_branding_id": _,
+    "client_id": _,
+}
+_params_102: DisassociateTermsInputDict = {
+    "user_pool_id": _,
+    "terms_id": _,
+    "client_id": _,
+}
+_params_103: EmailConfigurationTypeDict = {}
+_params_104: EmailMfaConfigTypeDict = {}
+_params_105: EmailMfaSettingsTypeDict = {}
+_params_106: EumsSmsConfigurationTypeDict = {"caller_arn": _}
+_params_107: FailoverTypeDict = {
     "secondary_region": _,
     "primary_route53_health_check_id": _,
 }
-_params_104: FirehoseConfigurationTypeDict = {}
-_params_105: ForgetDeviceInputDict = {"device_key": _}
-_params_106: ForgotPasswordInputDict = {"client_id": _, "username": _}
-_params_107: GetClientTokenInputDict = {"client_id": _, "secret": _}
-_params_108: GetCSVHeaderInputDict = {"user_pool_id": _}
-_params_109: GetDerivedTokenInputDict = {
+_params_108: FirehoseConfigurationTypeDict = {}
+_params_109: ForgetDeviceInputDict = {"device_key": _}
+_params_110: ForgotPasswordInputDict = {"client_id": _, "username": _}
+_params_111: GetClientTokenInputDict = {"client_id": _, "secret": _}
+_params_112: GetCSVHeaderInputDict = {"user_pool_id": _}
+_params_113: GetDerivedTokenInputDict = {
     "client_id": _,
     "subject_token": _,
     "subject_token_type": _,
 }
-_params_110: GetDeviceInputDict = {"device_key": _}
-_params_111: GetGroupInputDict = {"group_name": _, "user_pool_id": _}
-_params_112: GetIdentityProviderByIdentifierInputDict = {
+_params_114: GetDeviceInputDict = {"device_key": _}
+_params_115: GetGroupInputDict = {"group_name": _, "user_pool_id": _}
+_params_116: GetIdentityProviderByIdentifierInputDict = {
     "user_pool_id": _,
     "idp_identifier": _,
 }
-_params_113: GetLogDeliveryConfigurationInputDict = {"user_pool_id": _}
-_params_114: GetProvisionedLimitInputDict = {"limit_definition": _}
-_params_115: GetSigningCertificateInputDict = {"user_pool_id": _}
-_params_116: GetTokensFromRefreshTokenInputDict = {"refresh_token": _, "client_id": _}
-_params_117: GetUICustomizationInputDict = {"user_pool_id": _}
-_params_118: GetUserAttributeVerificationCodeInputDict = {
+_params_117: GetLogDeliveryConfigurationInputDict = {"user_pool_id": _}
+_params_118: GetProvisionedLimitInputDict = {"limit_definition": _}
+_params_119: GetSigningCertificateInputDict = {"user_pool_id": _}
+_params_120: GetTokensFromRefreshTokenInputDict = {"refresh_token": _, "client_id": _}
+_params_121: GetUICustomizationInputDict = {"user_pool_id": _}
+_params_122: GetUserAttributeVerificationCodeInputDict = {
     "access_token": _,
     "attribute_name": _,
 }
-_params_119: GetUserAuthFactorsInputDict = {"access_token": _}
-_params_120: GetUserInputDict = {"access_token": _}
-_params_121: GetUserPoolClientSessionConfigurationInputDict = {
+_params_123: GetUserAuthFactorsInputDict = {"access_token": _}
+_params_124: GetUserInputDict = {"access_token": _}
+_params_125: GetUserPoolClientSessionConfigurationInputDict = {
     "user_pool_id": _,
     "client_id": _,
 }
-_params_122: GetUserPoolMfaConfigInputDict = {"user_pool_id": _}
-_params_123: GetUserPoolSessionConfigurationInputDict = {"user_pool_id": _}
-_params_124: GlobalSignOutInputDict = {"access_token": _}
-_params_125: HttpHeaderDict = {}
-_params_126: InboundFederationLambdaTypeDict = {"lambda_version": _, "lambda_arn": _}
-_params_127: InitiateAuthInputDict = {"auth_flow": _, "client_id": _}
-_params_128: InitiatePointInTimeRecoveryInputDict = {
+_params_126: GetUserPoolMfaConfigInputDict = {"user_pool_id": _}
+_params_127: GetUserPoolSessionConfigurationInputDict = {"user_pool_id": _}
+_params_128: GlobalSignOutInputDict = {"access_token": _}
+_params_129: HttpHeaderDict = {}
+_params_130: InboundFederationLambdaTypeDict = {"lambda_version": _, "lambda_arn": _}
+_params_131: InitiateAuthInputDict = {"auth_flow": _, "client_id": _}
+_params_132: InitiatePointInTimeRecoveryInputDict = {
     "user_pool_id": _,
     "restore_timestamp": _,
 }
-_params_129: IssuerConfigurationTypeDict = {}
-_params_130: KeyConfigurationTypeDict = {}
-_params_131: LambdaConfigTypeDict = {}
-_params_132: LimitDefinitionTypeDict = {"limit_class": _, "attributes": _}
-_params_133: ListCIMDPoliciesInputDict = {"user_pool_id": _}
-_params_134: ListClientMetadataURLsInputDict = {"user_pool_id": _, "cimd_policy_id": _}
-_params_135: ListDevicesInputDict = {"access_token": _}
-_params_136: ListGroupsInputDict = {"user_pool_id": _}
-_params_137: ListIdentityProvidersInputDict = {"user_pool_id": _}
-_params_138: ListPointInTimeRecoveriesInputDict = {"user_pool_id": _}
-_params_139: ListResourceServersInputDict = {"user_pool_id": _}
-_params_140: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_141: ListTermsInputDict = {"user_pool_id": _}
-_params_142: ListUserImportJobsInputDict = {"user_pool_id": _, "max_results": _}
-_params_143: ListUserPoolClientSecretsInputDict = {"user_pool_id": _, "client_id": _}
-_params_144: ListUserPoolClientsInputDict = {"user_pool_id": _}
-_params_145: ListUserPoolReplicasInputDict = {"user_pool_id": _}
-_params_146: ListUserPoolsInputDict = {"max_results": _}
-_params_147: ListUserSessionsInputDict = {"access_token": _}
-_params_148: ListUsersInGroupInputDict = {"user_pool_id": _, "group_name": _}
-_params_149: ListUsersInputDict = {"user_pool_id": _}
-_params_150: ListWebAuthnCredentialsInputDict = {"access_token": _}
-_params_151: LogConfigurationTypeDict = {"log_level": _, "event_source": _}
-_params_152: MessageTemplateTypeDict = {}
-_params_153: MFAOptionTypeDict = {}
-_params_154: NotifyConfigurationTypeDict = {"source_arn": _}
-_params_155: NotifyEmailTypeDict = {"subject": _}
-_params_156: NumberAttributeConstraintsTypeDict = {}
-_params_157: PasswordPolicyTypeDict = {}
-_params_158: PreTokenGenerationVersionConfigTypeDict = {
+_params_133: IssuerConfigurationTypeDict = {}
+_params_134: KeyConfigurationTypeDict = {}
+_params_135: LambdaConfigTypeDict = {}
+_params_136: LimitDefinitionTypeDict = {"limit_class": _, "attributes": _}
+_params_137: ListCIMDPoliciesInputDict = {"user_pool_id": _}
+_params_138: ListClientMetadataURLsInputDict = {"user_pool_id": _, "cimd_policy_id": _}
+_params_139: ListDevicesInputDict = {"access_token": _}
+_params_140: ListGroupsInputDict = {"user_pool_id": _}
+_params_141: ListIdentityProvidersInputDict = {"user_pool_id": _}
+_params_142: ListManagedLoginBrandingAssociationsInputDict = {
+    "user_pool_id": _,
+    "managed_login_branding_id": _,
+}
+_params_143: ListManagedLoginBrandingsInputDict = {"user_pool_id": _}
+_params_144: ListPointInTimeRecoveriesInputDict = {"user_pool_id": _}
+_params_145: ListResourceServersInputDict = {"user_pool_id": _}
+_params_146: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_147: ListTermsAssociationsInputDict = {"user_pool_id": _, "terms_id": _}
+_params_148: ListTermsInputDict = {"user_pool_id": _}
+_params_149: ListUserImportJobsInputDict = {"user_pool_id": _, "max_results": _}
+_params_150: ListUserPoolClientSecretsInputDict = {"user_pool_id": _, "client_id": _}
+_params_151: ListUserPoolClientsInputDict = {"user_pool_id": _}
+_params_152: ListUserPoolReplicasInputDict = {"user_pool_id": _}
+_params_153: ListUserPoolsInputDict = {"max_results": _}
+_params_154: ListUserSessionsInputDict = {"access_token": _}
+_params_155: ListUsersInGroupInputDict = {"user_pool_id": _, "group_name": _}
+_params_156: ListUsersInputDict = {"user_pool_id": _}
+_params_157: ListWebAuthnCredentialsInputDict = {"access_token": _}
+_params_158: LogConfigurationTypeDict = {"log_level": _, "event_source": _}
+_params_159: MessageTemplateTypeDict = {}
+_params_160: MFAOptionTypeDict = {}
+_params_161: NotifyConfigurationTypeDict = {"source_arn": _}
+_params_162: NotifyEmailTypeDict = {"subject": _}
+_params_163: NumberAttributeConstraintsTypeDict = {}
+_params_164: PasswordPolicyTypeDict = {}
+_params_165: PreTokenGenerationVersionConfigTypeDict = {
     "lambda_version": _,
     "lambda_arn": _,
 }
-_params_159: ProviderUserIdentifierTypeDict = {}
-_params_160: RecoveryOptionTypeDict = {"priority": _, "name": _}
-_params_161: RefreshTokenRotationTypeDict = {"feature": _}
-_params_162: ResendConfirmationCodeInputDict = {"client_id": _, "username": _}
-_params_163: ResourceServerScopeTypeDict = {"scope_name": _, "scope_description": _}
-_params_164: RespondToAuthChallengeInputDict = {"client_id": _, "challenge_name": _}
-_params_165: RevokeTokenInputDict = {"token": _, "client_id": _}
-_params_166: RevokeUserSessionInputDict = {"access_token": _, "session_id": _}
-_params_167: RiskExceptionConfigurationTypeDict = {}
-_params_168: RoutingTypeDict = {}
-_params_169: S3ConfigurationTypeDict = {}
-_params_170: SchemaAttributeTypeDict = {}
-_params_171: SetLogDeliveryConfigurationInputDict = {
+_params_166: ProviderUserIdentifierTypeDict = {}
+_params_167: RecoveryOptionTypeDict = {"priority": _, "name": _}
+_params_168: RefreshTokenRotationTypeDict = {"feature": _}
+_params_169: ResendConfirmationCodeInputDict = {"client_id": _, "username": _}
+_params_170: ResourceServerScopeTypeDict = {"scope_name": _, "scope_description": _}
+_params_171: RespondToAuthChallengeInputDict = {"client_id": _, "challenge_name": _}
+_params_172: RevokeTokenInputDict = {"token": _, "client_id": _}
+_params_173: RevokeUserSessionInputDict = {"access_token": _, "session_id": _}
+_params_174: RiskExceptionConfigurationTypeDict = {}
+_params_175: RoutingTypeDict = {}
+_params_176: S3ConfigurationTypeDict = {}
+_params_177: SchemaAttributeTypeDict = {}
+_params_178: SetLogDeliveryConfigurationInputDict = {
     "user_pool_id": _,
     "log_configurations": _,
 }
-_params_172: SetRiskConfigurationInputDict = {"user_pool_id": _}
-_params_173: SetUICustomizationInputDict = {"user_pool_id": _}
-_params_174: SetUserMFAPreferenceInputDict = {"access_token": _}
-_params_175: SetUserPoolClientSessionConfigurationInputDict = {
+_params_179: SetRiskConfigurationInputDict = {"user_pool_id": _}
+_params_180: SetUICustomizationInputDict = {"user_pool_id": _}
+_params_181: SetUserMFAPreferenceInputDict = {"access_token": _}
+_params_182: SetUserPoolClientSessionConfigurationInputDict = {
     "user_pool_id": _,
     "client_id": _,
     "sso_session": _,
 }
-_params_176: SetUserPoolMfaConfigInputDict = {"user_pool_id": _}
-_params_177: SetUserPoolSessionConfigurationInputDict = {
+_params_183: SetUserPoolMfaConfigInputDict = {"user_pool_id": _}
+_params_184: SetUserPoolSessionConfigurationInputDict = {
     "user_pool_id": _,
     "user_session_tracking": _,
     "token_session": _,
 }
-_params_178: SetUserSettingsInputDict = {"access_token": _, "mfa_options": _}
-_params_179: SignInPolicyTypeDict = {}
-_params_180: SignUpInputDict = {"client_id": _, "username": _}
-_params_181: SmsConfigurationTypeDict = {}
-_params_182: SmsMfaConfigTypeDict = {}
-_params_183: SMSMfaSettingsTypeDict = {}
-_params_184: SoftwareTokenMfaConfigTypeDict = {}
-_params_185: SoftwareTokenMfaSettingsTypeDict = {}
-_params_186: StartPointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
-_params_187: StartUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
-_params_188: StartWebAuthnRegistrationInputDict = {"access_token": _}
-_params_189: StopUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
-_params_190: StringAttributeConstraintsTypeDict = {}
-_params_191: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_192: TokenValidityUnitsTypeDict = {}
-_params_193: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_194: UpdateAuthEventFeedbackInputDict = {
+_params_185: SetUserSettingsInputDict = {"access_token": _, "mfa_options": _}
+_params_186: SignInPolicyTypeDict = {}
+_params_187: SignUpInputDict = {"client_id": _, "username": _}
+_params_188: SmsConfigurationTypeDict = {}
+_params_189: SmsMfaConfigTypeDict = {}
+_params_190: SMSMfaSettingsTypeDict = {}
+_params_191: SoftwareTokenMfaConfigTypeDict = {}
+_params_192: SoftwareTokenMfaSettingsTypeDict = {}
+_params_193: StartPointInTimeRecoveryInputDict = {"user_pool_id": _, "restore_id": _}
+_params_194: StartUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
+_params_195: StartWebAuthnRegistrationInputDict = {"access_token": _}
+_params_196: StopUserImportJobInputDict = {"user_pool_id": _, "job_id": _}
+_params_197: StringAttributeConstraintsTypeDict = {}
+_params_198: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_199: TokenValidityUnitsTypeDict = {}
+_params_200: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_201: UpdateAuthEventFeedbackInputDict = {
     "user_pool_id": _,
     "username": _,
     "event_id": _,
     "feedback_token": _,
     "feedback_value": _,
 }
-_params_195: UpdateCIMDPolicyInputDict = {
+_params_202: UpdateCIMDPolicyInputDict = {
     "user_pool_id": _,
     "cimd_policy_id": _,
     "client_id": _,
     "url_patterns": _,
 }
-_params_196: UpdateClientMetadataURLStateInputDict = {
+_params_203: UpdateClientMetadataURLStateInputDict = {
     "user_pool_id": _,
     "cimd_policy_id": _,
     "url": _,
     "action": _,
 }
-_params_197: UpdateDeviceStatusInputDict = {"access_token": _, "device_key": _}
-_params_198: UpdateGroupInputDict = {"group_name": _, "user_pool_id": _}
-_params_199: UpdateIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
-_params_200: UpdateManagedLoginBrandingInputDict = {}
-_params_201: UpdateProvisionedLimitInputDict = {"limit_definition": _}
-_params_202: UpdateResourceServerInputDict = {
+_params_204: UpdateDeviceStatusInputDict = {"access_token": _, "device_key": _}
+_params_205: UpdateGroupInputDict = {"group_name": _, "user_pool_id": _}
+_params_206: UpdateIdentityProviderInputDict = {"user_pool_id": _, "provider_name": _}
+_params_207: UpdateManagedLoginBrandingInputDict = {}
+_params_208: UpdateProvisionedLimitInputDict = {"limit_definition": _}
+_params_209: UpdateResourceServerInputDict = {
     "user_pool_id": _,
     "identifier": _,
     "name": _,
 }
-_params_203: UpdateTermsInputDict = {"terms_id": _, "user_pool_id": _}
-_params_204: UpdateUserAttributesInputDict = {"user_attributes": _, "access_token": _}
-_params_205: UpdateUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
-_params_206: UpdateUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
-_params_207: UpdateUserPoolInputDict = {"user_pool_id": _}
-_params_208: UpdateUserPoolReplicaInputDict = {
+_params_210: UpdateTermsInputDict = {"terms_id": _, "user_pool_id": _}
+_params_211: UpdateUserAttributesInputDict = {"user_attributes": _, "access_token": _}
+_params_212: UpdateUserPoolClientInputDict = {"user_pool_id": _, "client_id": _}
+_params_213: UpdateUserPoolDomainInputDict = {"domain": _, "user_pool_id": _}
+_params_214: UpdateUserPoolInputDict = {"user_pool_id": _}
+_params_215: UpdateUserPoolReplicaInputDict = {
     "user_pool_id": _,
     "region_name": _,
     "status": _,
 }
-_params_209: UserAttributeUpdateSettingsTypeDict = {}
-_params_210: UserContextDataTypeDict = {}
-_params_211: UsernameConfigurationTypeDict = {"case_sensitive": _}
-_params_212: UserPoolAddOnsTypeDict = {"advanced_security_mode": _}
-_params_213: UserPoolPolicyTypeDict = {}
-_params_214: UserPoolTokenSessionConfigTypeDict = {"max_per_user": _}
-_params_215: VerificationMessageTemplateTypeDict = {}
-_params_216: VerifySoftwareTokenInputDict = {"user_code": _}
-_params_217: VerifyUserAttributeInputDict = {
+_params_216: UserAttributeUpdateSettingsTypeDict = {}
+_params_217: UserContextDataTypeDict = {}
+_params_218: UsernameConfigurationTypeDict = {"case_sensitive": _}
+_params_219: UserPoolAddOnsTypeDict = {"advanced_security_mode": _}
+_params_220: UserPoolPolicyTypeDict = {}
+_params_221: UserPoolTokenSessionConfigTypeDict = {"max_per_user": _}
+_params_222: VerificationMessageTemplateTypeDict = {}
+_params_223: VerifySoftwareTokenInputDict = {"user_code": _}
+_params_224: VerifyUserAttributeInputDict = {
     "access_token": _,
     "attribute_name": _,
     "code": _,
 }
-_params_218: WebAuthnConfigurationTypeDict = {}
-_params_219: WebAuthnMfaSettingsTypeDict = {}
+_params_225: WebAuthnConfigurationTypeDict = {}
+_params_226: WebAuthnMfaSettingsTypeDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1676,10 +1739,26 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.admin_user_global_sign_out(**_request(AdminUserGlobalSignOutInputDict))
     await client.admin_user_global_sign_out(_request(AdminUserGlobalSignOutInput))
     await client.admin_user_global_sign_out(_request(AdminUserGlobalSignOutInputDict))
+    await client.associate_managed_login_branding(
+        user_pool_id=_, managed_login_branding_id=_, client_id=_
+    )
+    await client.associate_managed_login_branding(
+        **_request(AssociateManagedLoginBrandingInputDict)
+    )
+    await client.associate_managed_login_branding(
+        _request(AssociateManagedLoginBrandingInput)
+    )
+    await client.associate_managed_login_branding(
+        _request(AssociateManagedLoginBrandingInputDict)
+    )
     await client.associate_software_token()
     await client.associate_software_token(**_request(AssociateSoftwareTokenInputDict))
     await client.associate_software_token(_request(AssociateSoftwareTokenInput))
     await client.associate_software_token(_request(AssociateSoftwareTokenInputDict))
+    await client.associate_terms(user_pool_id=_, terms_id=_, client_id=_)
+    await client.associate_terms(**_request(AssociateTermsInputDict))
+    await client.associate_terms(_request(AssociateTermsInput))
+    await client.associate_terms(_request(AssociateTermsInputDict))
     await client.cancel_point_in_time_recovery(user_pool_id=_, restore_id=_)
     await client.cancel_point_in_time_recovery(
         **_request(CancelPointInTimeRecoveryInputDict)
@@ -1732,7 +1811,7 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.create_identity_provider(**_request(CreateIdentityProviderInputDict))
     await client.create_identity_provider(_request(CreateIdentityProviderInput))
     await client.create_identity_provider(_request(CreateIdentityProviderInputDict))
-    await client.create_managed_login_branding(user_pool_id=_, client_id=_)
+    await client.create_managed_login_branding(user_pool_id=_)
     await client.create_managed_login_branding(
         **_request(CreateManagedLoginBrandingInputDict)
     )
@@ -1747,7 +1826,7 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.create_resource_server(_request(CreateResourceServerInput))
     await client.create_resource_server(_request(CreateResourceServerInputDict))
     await client.create_terms(
-        user_pool_id=_, client_id=_, terms_name=_, terms_source=_, enforcement=_
+        user_pool_id=_, terms_name=_, terms_source=_, enforcement=_
     )
     await client.create_terms(**_request(CreateTermsInputDict))
     await client.create_terms(_request(CreateTermsInput))
@@ -1928,6 +2007,22 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.describe_user_pool_domain(**_request(DescribeUserPoolDomainInputDict))
     await client.describe_user_pool_domain(_request(DescribeUserPoolDomainInput))
     await client.describe_user_pool_domain(_request(DescribeUserPoolDomainInputDict))
+    await client.disassociate_managed_login_branding(
+        user_pool_id=_, managed_login_branding_id=_, client_id=_
+    )
+    await client.disassociate_managed_login_branding(
+        **_request(DisassociateManagedLoginBrandingInputDict)
+    )
+    await client.disassociate_managed_login_branding(
+        _request(DisassociateManagedLoginBrandingInput)
+    )
+    await client.disassociate_managed_login_branding(
+        _request(DisassociateManagedLoginBrandingInputDict)
+    )
+    await client.disassociate_terms(user_pool_id=_, terms_id=_, client_id=_)
+    await client.disassociate_terms(**_request(DisassociateTermsInputDict))
+    await client.disassociate_terms(_request(DisassociateTermsInput))
+    await client.disassociate_terms(_request(DisassociateTermsInputDict))
     await client.forget_device(device_key=_)
     await client.forget_device(**_request(ForgetDeviceInputDict))
     await client.forget_device(_request(ForgetDeviceInput))
@@ -2076,6 +2171,26 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.list_identity_providers(**_request(ListIdentityProvidersInputDict))
     await client.list_identity_providers(_request(ListIdentityProvidersInput))
     await client.list_identity_providers(_request(ListIdentityProvidersInputDict))
+    await client.list_managed_login_branding_associations(
+        user_pool_id=_, managed_login_branding_id=_
+    )
+    await client.list_managed_login_branding_associations(
+        **_request(ListManagedLoginBrandingAssociationsInputDict)
+    )
+    await client.list_managed_login_branding_associations(
+        _request(ListManagedLoginBrandingAssociationsInput)
+    )
+    await client.list_managed_login_branding_associations(
+        _request(ListManagedLoginBrandingAssociationsInputDict)
+    )
+    await client.list_managed_login_brandings(user_pool_id=_)
+    await client.list_managed_login_brandings(
+        **_request(ListManagedLoginBrandingsInputDict)
+    )
+    await client.list_managed_login_brandings(_request(ListManagedLoginBrandingsInput))
+    await client.list_managed_login_brandings(
+        _request(ListManagedLoginBrandingsInputDict)
+    )
     await client.list_point_in_time_recoveries(user_pool_id=_)
     await client.list_point_in_time_recoveries(
         **_request(ListPointInTimeRecoveriesInputDict)
@@ -2096,6 +2211,10 @@ async def check_async_calls(client: AsyncCognitoIdentityProviderClient) -> None:
     await client.list_terms(**_request(ListTermsInputDict))
     await client.list_terms(_request(ListTermsInput))
     await client.list_terms(_request(ListTermsInputDict))
+    await client.list_terms_associations(user_pool_id=_, terms_id=_)
+    await client.list_terms_associations(**_request(ListTermsAssociationsInputDict))
+    await client.list_terms_associations(_request(ListTermsAssociationsInput))
+    await client.list_terms_associations(_request(ListTermsAssociationsInputDict))
     await client.list_user_import_jobs(user_pool_id=_, max_results=_)
     await client.list_user_import_jobs(**_request(ListUserImportJobsInputDict))
     await client.list_user_import_jobs(_request(ListUserImportJobsInput))
@@ -2484,10 +2603,26 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.admin_user_global_sign_out(**_request(AdminUserGlobalSignOutInputDict))
     client.admin_user_global_sign_out(_request(AdminUserGlobalSignOutInput))
     client.admin_user_global_sign_out(_request(AdminUserGlobalSignOutInputDict))
+    client.associate_managed_login_branding(
+        user_pool_id=_, managed_login_branding_id=_, client_id=_
+    )
+    client.associate_managed_login_branding(
+        **_request(AssociateManagedLoginBrandingInputDict)
+    )
+    client.associate_managed_login_branding(
+        _request(AssociateManagedLoginBrandingInput)
+    )
+    client.associate_managed_login_branding(
+        _request(AssociateManagedLoginBrandingInputDict)
+    )
     client.associate_software_token()
     client.associate_software_token(**_request(AssociateSoftwareTokenInputDict))
     client.associate_software_token(_request(AssociateSoftwareTokenInput))
     client.associate_software_token(_request(AssociateSoftwareTokenInputDict))
+    client.associate_terms(user_pool_id=_, terms_id=_, client_id=_)
+    client.associate_terms(**_request(AssociateTermsInputDict))
+    client.associate_terms(_request(AssociateTermsInput))
+    client.associate_terms(_request(AssociateTermsInputDict))
     client.cancel_point_in_time_recovery(user_pool_id=_, restore_id=_)
     client.cancel_point_in_time_recovery(**_request(CancelPointInTimeRecoveryInputDict))
     client.cancel_point_in_time_recovery(_request(CancelPointInTimeRecoveryInput))
@@ -2534,7 +2669,7 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.create_identity_provider(**_request(CreateIdentityProviderInputDict))
     client.create_identity_provider(_request(CreateIdentityProviderInput))
     client.create_identity_provider(_request(CreateIdentityProviderInputDict))
-    client.create_managed_login_branding(user_pool_id=_, client_id=_)
+    client.create_managed_login_branding(user_pool_id=_)
     client.create_managed_login_branding(
         **_request(CreateManagedLoginBrandingInputDict)
     )
@@ -2544,9 +2679,7 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.create_resource_server(**_request(CreateResourceServerInputDict))
     client.create_resource_server(_request(CreateResourceServerInput))
     client.create_resource_server(_request(CreateResourceServerInputDict))
-    client.create_terms(
-        user_pool_id=_, client_id=_, terms_name=_, terms_source=_, enforcement=_
-    )
+    client.create_terms(user_pool_id=_, terms_name=_, terms_source=_, enforcement=_)
     client.create_terms(**_request(CreateTermsInputDict))
     client.create_terms(_request(CreateTermsInput))
     client.create_terms(_request(CreateTermsInputDict))
@@ -2700,6 +2833,22 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.describe_user_pool_domain(**_request(DescribeUserPoolDomainInputDict))
     client.describe_user_pool_domain(_request(DescribeUserPoolDomainInput))
     client.describe_user_pool_domain(_request(DescribeUserPoolDomainInputDict))
+    client.disassociate_managed_login_branding(
+        user_pool_id=_, managed_login_branding_id=_, client_id=_
+    )
+    client.disassociate_managed_login_branding(
+        **_request(DisassociateManagedLoginBrandingInputDict)
+    )
+    client.disassociate_managed_login_branding(
+        _request(DisassociateManagedLoginBrandingInput)
+    )
+    client.disassociate_managed_login_branding(
+        _request(DisassociateManagedLoginBrandingInputDict)
+    )
+    client.disassociate_terms(user_pool_id=_, terms_id=_, client_id=_)
+    client.disassociate_terms(**_request(DisassociateTermsInputDict))
+    client.disassociate_terms(_request(DisassociateTermsInput))
+    client.disassociate_terms(_request(DisassociateTermsInputDict))
     client.forget_device(device_key=_)
     client.forget_device(**_request(ForgetDeviceInputDict))
     client.forget_device(_request(ForgetDeviceInput))
@@ -2840,6 +2989,22 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.list_identity_providers(**_request(ListIdentityProvidersInputDict))
     client.list_identity_providers(_request(ListIdentityProvidersInput))
     client.list_identity_providers(_request(ListIdentityProvidersInputDict))
+    client.list_managed_login_branding_associations(
+        user_pool_id=_, managed_login_branding_id=_
+    )
+    client.list_managed_login_branding_associations(
+        **_request(ListManagedLoginBrandingAssociationsInputDict)
+    )
+    client.list_managed_login_branding_associations(
+        _request(ListManagedLoginBrandingAssociationsInput)
+    )
+    client.list_managed_login_branding_associations(
+        _request(ListManagedLoginBrandingAssociationsInputDict)
+    )
+    client.list_managed_login_brandings(user_pool_id=_)
+    client.list_managed_login_brandings(**_request(ListManagedLoginBrandingsInputDict))
+    client.list_managed_login_brandings(_request(ListManagedLoginBrandingsInput))
+    client.list_managed_login_brandings(_request(ListManagedLoginBrandingsInputDict))
     client.list_point_in_time_recoveries(user_pool_id=_)
     client.list_point_in_time_recoveries(**_request(ListPointInTimeRecoveriesInputDict))
     client.list_point_in_time_recoveries(_request(ListPointInTimeRecoveriesInput))
@@ -2856,6 +3021,10 @@ def check_sync_calls(client: CognitoIdentityProviderClient) -> None:
     client.list_terms(**_request(ListTermsInputDict))
     client.list_terms(_request(ListTermsInput))
     client.list_terms(_request(ListTermsInputDict))
+    client.list_terms_associations(user_pool_id=_, terms_id=_)
+    client.list_terms_associations(**_request(ListTermsAssociationsInputDict))
+    client.list_terms_associations(_request(ListTermsAssociationsInput))
+    client.list_terms_associations(_request(ListTermsAssociationsInputDict))
     client.list_user_import_jobs(user_pool_id=_, max_results=_)
     client.list_user_import_jobs(**_request(ListUserImportJobsInputDict))
     client.list_user_import_jobs(_request(ListUserImportJobsInput))

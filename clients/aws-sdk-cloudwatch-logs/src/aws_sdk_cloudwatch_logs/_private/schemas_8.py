@@ -17,7 +17,6 @@ _pN = "policyName"
 _pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _sm = "smithy.api#default"
-_smi = "smithy.api#required"
 _v = "value"
 _n = "name"
 _aIn = "anomalyId"
@@ -61,6 +60,7 @@ _eRA = "executionRoleArn"
 _sQA = "scheduledQueryArn"
 _lGIo = "logGroupIdentifier"
 _fN = "filterName"
+_qDI = "queryDefinitionId"
 _suc = "success"
 _rAe = "resourceArn"
 _eRI = "expectedRevisionId"
@@ -70,10 +70,12 @@ _rID = "retentionInDays"
 _aOTL = "applyOnTransformedLogs"
 _fSC = "fieldSelectionCriteria"
 _lGNo = "logGroupNames"
+_par = "parameters"
 _rIe = "revisionId"
 _dA = "destinationArn"
 _dis = "distribution"
 _eSF = "emitSystemFields"
+_oD = "otlpDestination"
 _lSNo = "logStreamNames"
 _sTt = "startTime"
 _eTn = "endTime"
@@ -87,6 +89,12 @@ _sTto = "storageTier"
 _tCr = "transformerConfig"
 _lSNPo = "logStreamNamePrefixes"
 _lEFP = "logEventFilterPattern"
+_PQDI = "PutQueryDefinitionInput"
+_cPQDR = "com.amazonaws.cloudwatchlogs#PutQueryDefinitionRequest"
+_cTl = "clientToken"
+_PQDO = "PutQueryDefinitionOutput"
+_cPQDRo = "com.amazonaws.cloudwatchlogs#PutQueryDefinitionResponse"
+_PQD = "PutQueryDefinition"
 _PRPI = "PutResourcePolicyInput"
 _cPRPR = "com.amazonaws.cloudwatchlogs#PutResourcePolicyRequest"
 _PRPO = "PutResourcePolicyOutput"
@@ -230,10 +238,50 @@ _lFN = "logFieldName"
 _lFT = "logFieldType"
 _LFL = "LogFieldsList"
 _L_ = "Logs_20140328"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
+
+PUT_QUERY_DEFINITION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PQDI,
+    {_sSI: _cPQDR, _smit: None},
+    (_qL, _n, _qDI, _lGNo, _qS, _cTl, _par),
+    (
+        (lambda: schemas.QUERY_LANGUAGE, 0),
+        (lambda: schemas.QUERY_DEFINITION_NAME, 1),
+        (lambda: schemas.QUERY_ID, 0),
+        (lambda: schemas.LOG_GROUP_NAMES, 0),
+        (lambda: schemas.QUERY_DEFINITION_STRING, 1),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (lambda: schemas.QUERY_PARAMETER_LIST, 0),
+    ),
+)
+
+PUT_QUERY_DEFINITION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PQDO,
+    {_sSI: _cPQDRo, _smith: None},
+    (_qDI,),
+    ((lambda: schemas.QUERY_ID, 0),),
+)
+
+PUT_QUERY_DEFINITION: StaticOperationSchema = (
+    23,
+    n0,
+    _PQD,
+    0,
+    PUT_QUERY_DEFINITION_INPUT,
+    PUT_QUERY_DEFINITION_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+    ),
+)
 
 PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
     18,
@@ -339,17 +387,18 @@ PUT_SUBSCRIPTION_FILTER_INPUT: StaticSchema = (
     n0,
     _PSFI,
     {_sSI: _cPSFR, _smit: None},
-    (_lGN, _fN, _fP, _dA, _rA, _dis, _aOTL, _fSC, _eSF),
+    (_lGN, _fN, _fP, _dA, _rA, _dis, _aOTL, _fSC, _eSF, _oD),
     (
         (lambda: schemas.LOG_GROUP_NAME, 1),
         (lambda: schemas.FILTER_NAME, 1),
         (lambda: schemas.FILTER_PATTERN, 1),
-        (lambda: schemas.DESTINATION_ARN, 1),
+        (lambda: schemas.DESTINATION_ARN, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (lambda: schemas.DISTRIBUTION, 0),
         (lambda: schemas.APPLY_ON_TRANSFORMED_LOGS, {_sm: False}),
         (lambda: schemas.FIELD_SELECTION_CRITERIA, 0),
         (lambda: schemas.EMIT_SYSTEM_FIELDS, 0),
+        (lambda: schemas.OTLP_DESTINATION_CONFIGURATION, 0),
     ),
 )
 
@@ -368,12 +417,14 @@ PUT_SUBSCRIPTION_FILTER: StaticOperationSchema = (
     PUT_SUBSCRIPTION_FILTER_INPUT,
     PUT_SUBSCRIPTION_FILTER_OUTPUT,
     (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.OPERATION_ABORTED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
     ),
 )
 
@@ -1137,9 +1188,7 @@ LOGS_20140328: StaticSchema = (
     n0,
     _L_,
     {
-        _aw: MappingProxyType({"name": "logs"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "CloudWatch Logs",
                 "arnNamespace": "logs",
@@ -1149,6 +1198,7 @@ LOGS_20140328: StaticSchema = (
                 "endpointPrefix": "logs",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://monitoring.amazonaws.com/doc/2014-03-28/"}
         ),

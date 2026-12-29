@@ -30,7 +30,6 @@ _MI = "MaxItems"
 _IT = "IsTruncated"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _Al = "Alias"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
@@ -738,6 +737,13 @@ GET_STREAMING_DISTRIBUTION: StaticOperationSchema = (
     n0,
     _GSD,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2020-05-31/streaming-distribution/{Id}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "StreamingDistributionDeployed": MappingProxyType(
@@ -765,13 +771,6 @@ GET_STREAMING_DISTRIBUTION: StaticOperationSchema = (
                         "maxDelay": 1500,
                     }
                 )
-            }
-        ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2020-05-31/streaming-distribution/{Id}",
-                "code": 200,
             }
         ),
     },

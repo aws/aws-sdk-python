@@ -3,14 +3,18 @@
 """Shared package, module and import-graph index for the verification scripts."""
 
 import ast
+import atexit
 import functools
+import gc
 import importlib.metadata
 import itertools
 import json
 import multiprocessing
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -159,9 +163,10 @@ class Module:
     src: Path
     package: Package | None
 
-    @functools.cached_property
+    @property
     def tree(self) -> ast.Module:
-        return ast.parse(self.path.read_bytes(), filename=str(self.path))
+        """The parsed source; only the most recently read module's is kept (see ``_parse``)."""
+        return _parse(self.path)
 
     @property
     def is_package(self) -> bool:
@@ -175,7 +180,7 @@ class Module:
     def in_aio(self) -> bool:
         return AIO in self.name.split(".")
 
-    @property
+    @functools.cached_property
     def model_data(self) -> bool:
         """Whether this is a generated client's per-shape module.
 
@@ -188,10 +193,8 @@ class Module:
     def imports(self) -> list[Import]:
         if self.model_data:
             return []
-        if not _IN_WORKER:
-            _load_all_imports()
-            if "imports" in self.__dict__:
-                return self.__dict__["imports"]
+        if self._indexed("imports"):
+            return self.__dict__["imports"]
         return list(_ImportCollector(self).collect())
 
     @functools.cached_property
@@ -200,7 +203,9 @@ class Module:
 
         Includes a sibling stub's bindings: lazily built models exist only there.
         """
-        return set(_top_level_bindings(self.tree.body)) | set(self.stub_names)
+        if self._indexed("defined"):
+            return self.__dict__["defined"]
+        return _defined(self)
 
     @functools.cached_property
     def stub_names(self) -> list[str]:
@@ -231,21 +236,16 @@ class Module:
 
     @functools.cached_property
     def dunder_all(self) -> list[str] | None:
-        for node in self.tree.body:
-            targets: list[ast.expr] = []
-            value: ast.expr | None = None
-            if isinstance(node, ast.Assign):
-                targets, value = node.targets, node.value
-            elif isinstance(node, ast.AnnAssign) and node.value is not None:
-                targets, value = [node.target], node.value
-            if any(isinstance(t, ast.Name) and t.id == "__all__" for t in targets):
-                if isinstance(value, ast.List | ast.Tuple):
-                    return [
-                        e.value
-                        for e in value.elts
-                        if isinstance(e, ast.Constant) and isinstance(e.value, str)
-                    ]
-        return None
+        if self._indexed("dunder_all"):
+            return self.__dict__["dunder_all"]
+        return _dunder_all(self.tree)
+
+    def _indexed(self, fact: str) -> bool:
+        """Whether the parent's parallel index supplied ``fact``; workers compute their own."""
+        if _IN_WORKER or self.model_data:
+            return False
+        _load_index()
+        return fact in self.__dict__
 
 
 def is_generated(path: Path) -> bool:
@@ -318,17 +318,23 @@ def map_modules[T](fn: Callable[[Module], T], modules: Iterable[Module]) -> list
     if _IN_WORKER or len(names) < 2:
         return [fn(index[n]) for n in names]
     workers = os.cpu_count() or 4
-    with ProcessPoolExecutor(
-        max_workers=workers, mp_context=_FORK, initializer=_mark_worker
-    ) as pool:
-        return list(
-            pool.map(
-                _apply,
-                itertools.repeat(fn),
-                names,
-                chunksize=max(1, len(names) // (workers * 4)),
+    # Frozen, the parent's objects stay shared: a worker's GC would otherwise copy
+    # every page it inherited (see gc.freeze).
+    gc.freeze()
+    try:
+        with ProcessPoolExecutor(
+            max_workers=workers, mp_context=_FORK, initializer=_mark_worker
+        ) as pool:
+            return list(
+                pool.map(
+                    _apply,
+                    itertools.repeat(fn),
+                    names,
+                    chunksize=max(1, len(names) // (workers * 4)),
+                )
             )
-        )
+    finally:
+        gc.unfreeze()
 
 
 def module_findings(
@@ -448,14 +454,22 @@ def tarjan(graph: dict[str, set[str]]) -> list[list[str]]:
 
 def main(title: str, check: Callable[[], list[Finding]]) -> None:
     """Runs one verification, prints its findings, and exits nonzero on any error."""
-    findings = [_soften(f) for f in check()]
-    for finding in findings:
-        sys.stdout.write(f"{finding}\n")
-    sys.stdout.flush()
-    errors = sum(f.severity == "error" for f in findings)
-    warnings = sum(f.severity == "warning" for f in findings)
-    sys.stderr.write(f"{title}: {errors} error(s), {warnings} warning(s).\n")
-    sys.exit(1 if errors else 0)
+    main_all([(title, check)])
+
+
+def main_all(checks: list[tuple[str, Callable[[], list[Finding]]]]) -> None:
+    """Runs every verification in one process, sharing its probe pass; fails if any errors."""
+    failed = False
+    for title, check in checks:
+        findings = [_soften(f) for f in check()]
+        for finding in findings:
+            sys.stdout.write(f"{finding}\n")
+        sys.stdout.flush()
+        errors = sum(f.severity == "error" for f in findings)
+        warnings = sum(f.severity == "warning" for f in findings)
+        sys.stderr.write(f"{title}: {errors} error(s), {warnings} warning(s).\n")
+        failed = failed or errors > 0
+    sys.exit(1 if failed else 0)
 
 
 def run(
@@ -476,19 +490,61 @@ def run(
     )
 
 
+def built_wheels() -> list[Path]:
+    """A wheel of every package, from ``$VERIFY_WHEELS`` if set, else built for this check."""
+    if shared := os.environ.get("VERIFY_WHEELS"):
+        return sorted(Path(shared).glob("*.whl"))
+    dest = Path(tempfile.mkdtemp(prefix="wheels-"))
+    atexit.register(shutil.rmtree, dest, ignore_errors=True)
+    return build_wheels(dest)
+
+
 def build_wheels(dest: Path) -> list[Path]:
-    """Builds a wheel of every package into ``dest``."""
+    """Builds a wheel of every package into ``dest``, in one shared build environment."""
+    with tempfile.TemporaryDirectory(prefix="build-env-") as tmp:
+        python = make_venv(Path(tmp) / "venv", *build_system().get("requires", []))
 
-    def one(package: Package) -> None:
-        proc = run(["uv", "build", "--wheel", "--out-dir", str(dest), str(package.dir)])
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"uv build of {package.dist} failed:\n{proc.stderr[-3000:]}"
+        def one(package: Package) -> None:
+            proc = run(
+                [
+                    "uv",
+                    "build",
+                    "--wheel",
+                    "--no-build-isolation",
+                    "--python",
+                    python,
+                    "--out-dir",
+                    str(dest),
+                    str(package.dir),
+                ]
             )
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"uv build of {package.dist} failed:\n{proc.stderr[-3000:]}"
+                )
 
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-        list(pool.map(one, packages()))
+        with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+            list(pool.map(one, packages()))
     return sorted(dest.glob("*.whl"))
+
+
+@functools.cache
+def build_system() -> dict[str, Any]:
+    """The ``[build-system]`` every package declares; raises if they differ, since builds share it."""
+    declared: dict[str, list[str]] = {}
+    for package in packages():
+        table = package.pyproject.get("build-system", {})
+        declared.setdefault(json.dumps(table, sort_keys=True), []).append(package.dist)
+    if len(declared) != 1:
+        found = "\n".join(
+            f"  {table}: {', '.join(dists)}"
+            for table, dists in sorted(declared.items())
+        )
+        raise RuntimeError(
+            "packages declare different build systems, so they can't share one "
+            f"build environment:\n{found}"
+        )
+    return json.loads(next(iter(declared)))
 
 
 def make_venv(path: Path, *install: str) -> str:
@@ -508,8 +564,7 @@ def probe(
     modules: Iterable[str], python: str = sys.executable
 ) -> dict[str, dict[str, Any]]:
     """Imports each module in a fresh interpreter and returns the probe reports."""
-    names = list(modules)
-    return _probe_cached(tuple(names), python)
+    return _probe_cached(tuple(modules), python)
 
 
 def members(module: Module, loaded: ModuleType) -> Iterator[tuple[str, object]]:
@@ -589,6 +644,34 @@ def _load_src(src: Path, package: Package | None) -> Iterator[Module]:
         if path.stem != "__init__":
             parts.append(path.stem)
         yield Module(name=".".join(parts), path=path, src=src, package=package)
+
+
+# One tree at a time: all of them take ~4.5 GB at 458 clients and slow every GC pass.
+@functools.lru_cache(maxsize=1)
+def _parse(path: Path) -> ast.Module:
+    return ast.parse(path.read_bytes(), filename=str(path))
+
+
+def _defined(module: Module) -> set[str]:
+    return set(_top_level_bindings(module.tree.body)) | set(module.stub_names)
+
+
+def _dunder_all(tree: ast.Module) -> list[str] | None:
+    for node in tree.body:
+        targets: list[ast.expr] = []
+        value: ast.expr | None = None
+        if isinstance(node, ast.Assign):
+            targets, value = node.targets, node.value
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            targets, value = [node.target], node.value
+        if any(isinstance(t, ast.Name) and t.id == "__all__" for t in targets):
+            if isinstance(value, ast.List | ast.Tuple):
+                return [
+                    e.value
+                    for e in value.elts
+                    if isinstance(e, ast.Constant) and isinstance(e.value, str)
+                ]
+    return None
 
 
 def _top_level_bindings(body: list[ast.stmt]) -> Iterator[str]:
@@ -780,18 +863,25 @@ def _apply[T](fn: Callable[[Module], T], name: str) -> T:
 
 
 type _ImportRow = tuple[str, str | None, str | None, int, Context, bool]
+type _Facts = tuple[list[_ImportRow], set[str], list[str] | None]
 
 
-def _import_rows(module: Module) -> list[_ImportRow]:
-    return [
+def _facts(module: Module) -> _Facts:
+    """A module's imports, definitions and ``__all__``, from one parse."""
+    rows: list[_ImportRow] = [
         (i.target, i.name, i.asname, i.line, i.context, i.guarded)
-        for i in module.imports
+        for i in _ImportCollector(module).collect()
     ]
+    return rows, _defined(module), _dunder_all(module.tree)
 
 
 @functools.cache
-def _load_all_imports() -> None:
-    """Collects every runtime module's imports in parallel the first time any is read."""
-    modules = [m for m in runtime_modules() if not m.model_data]
-    for module, rows in zip(modules, map_modules(_import_rows, modules), strict=True):
+def _load_index() -> None:
+    """Collects every analyzed module's facts in parallel, so the parent parses no trees."""
+    modules = analyzed_modules()
+    for module, (rows, defined, exported) in zip(
+        modules, map_modules(_facts, modules), strict=True
+    ):
         module.__dict__["imports"] = [Import(module, *row) for row in rows]
+        module.__dict__["defined"] = defined
+        module.__dict__["dunder_all"] = exported

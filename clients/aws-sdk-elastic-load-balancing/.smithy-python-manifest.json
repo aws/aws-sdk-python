@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "aee541a2e5addf88fb262815b0c4cdd72f4d1b73d5ee38be96e9d03d458f5da3",
+    "pyproject.toml": "270cee12a0dad99e89ea96fd9b14280820ac1d41b61603cd9e24d3aab09415c8",
+    "src/aws_sdk_elastic_load_balancing/__init__.py": "3d90753096ed33679a4b0600f4f35709b7e9648b5a591b0a4dfb7222beee394a",
+    "src/aws_sdk_elastic_load_balancing/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_elastic_load_balancing/_private/endpoints.py": "8313c23e97277993cd92eb8306e6b4e92583f985f311be74ad7181d3fbe7f60a",
+    "src/aws_sdk_elastic_load_balancing/_private/schemas.py": "34b2af25d1c8a4082130ad288bf92b8557f6ed281d5caab057787b7b13267e07",
+    "src/aws_sdk_elastic_load_balancing/_private/schemas_0.py": "7b61031a31a228064fc6f6f6055903f575bde273684972058c48499001e91da8",
+    "src/aws_sdk_elastic_load_balancing/_private/schemas_1.py": "582e6db052e5428c96661cd3a9b0b014b0b78705d6742f0b2a38e1410b0ca228",
+    "src/aws_sdk_elastic_load_balancing/_private/schemas_2.py": "48d84b877e39ecdb961502a7f0de35428e670985fa91f347d1986c6bd4d0351a",
+    "src/aws_sdk_elastic_load_balancing/aio/__init__.py": "26e6ba86160498203099d4c5643757e5bbd29e2bea92ec606023ad5e3e026e33",
+    "src/aws_sdk_elastic_load_balancing/aio/client.py": "4e4273d1bb38644a19e23fd9051a81f171e000c477caf9a8df4f2daac7f45136",
+    "src/aws_sdk_elastic_load_balancing/aio/config.py": "61f0370040996af223031da8e60a7c3543eaa4a84c11548ed70853f40154010e",
+    "src/aws_sdk_elastic_load_balancing/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_elastic_load_balancing/client.py": "1d4a5a77e7e19569c5d5b6f770f65b405cde62d47c34fb0aaa694e798002fee7",
+    "src/aws_sdk_elastic_load_balancing/config.py": "4a06dde380273e9f9c1ce859882112a3c3b8e3fc727314bc54dd3049af9f75ba",
+    "src/aws_sdk_elastic_load_balancing/models.py": "0f1980f61696bf4d3f64eeea5dae77e1c3046a77f283b577d5244a1540cb509f",
+    "src/aws_sdk_elastic_load_balancing/models.pyi": "1faad7a3e0cea3fcab3972a6f87b4f19b70f88838ec424f519561c33c4a39e0b",
+    "src/aws_sdk_elastic_load_balancing/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "a2b7c206cb432aa99a2ed52b9bec696c9ec5a312bc68aca22437b406499cccdf",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "bee1cae9f70c4a0e9321482ba9177593766da834a32fd83aa7713cf5294b360b",
+    "tests/smoke/test_smoke.py": "4063f51a3c37b86ccaba1e1e00763ce5c94c6c67ea66012693576a30e0dcccdf",
+    "tests/test_awsquery_protocol.py": "aa7c3a636d2851c0c0966e5ab2356c01ae561c8b6173673619abbe0b3ec53bdf",
+    "tests/test_endpoints.py": "575897e8a06014f902695548b6e312da5733f59d00ab1e125c9dea71003ef57e",
+    "tests/test_model_conformance.py": "8d68c87e6f0ab667ca1b50a9969843d66f83bb113c6d532baafb67d9fd96e580"
+  },
+  "version": 1
+}

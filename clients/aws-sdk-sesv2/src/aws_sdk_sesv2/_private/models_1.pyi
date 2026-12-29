@@ -22,18 +22,27 @@ from ..models import (
     BulkEmailEntryResult,
     ConfigurationOverrides,
     ConfigurationOverridesDict,
+    Contact,
+    ContactAttributeFilter,
+    ContactAttributeFilterDict,
+    ContactList,
+    ContactListOptions,
+    ContactListOptionsDict,
     Content,
     ContentDict,
+    CustomVerificationEmailTemplateMetadata,
     DashboardAttributes,
     DashboardAttributesDict,
     DashboardOptions,
     DashboardOptionsDict,
     DefaultSigningScheme,
     DefaultSigningSchemeDict,
+    DeliverabilityTestReport,
     Destination,
     DestinationDict,
     DkimSigningAttributes,
     DkimSigningAttributesDict,
+    DomainDeliverabilityCampaign,
     DomainDeliverabilityTrackingOption,
     DomainDeliverabilityTrackingOptionDict,
     DomainIspPlacement,
@@ -43,19 +52,1600 @@ from ..models import (
     EmailContentDict,
     EmailTemplateContent,
     EmailTemplateContentDict,
+    EmailTemplateMetadata,
     EventDestinationDefinition,
     EventDestinationDefinitionDict,
+    ExportJobSummary,
     ExportMetric,
     ExportMetricDict,
     GuardianAttributes,
     GuardianAttributesDict,
     GuardianOptions,
     GuardianOptionsDict,
-    ListManagementOptions,
-    ListManagementOptionsDict,
+    IdentityCertificate,
+    IdentityInfo,
+    ImportJobSummary,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class InvalidNextTokenException(ServiceError, _SerdeShape):
+    """The specified request includes an invalid or expired token."""
+
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class IspPlacement(_SerdeShape):
+    """
+    An object that describes how email sent during the predictive inbox
+    placement test was handled by a certain email provider.
+    """
+
+    isp_name: str | None = ...
+    """The name of the email provider that the inbox placement data applies to."""
+    placement_statistics: PlacementStatistics | None = ...
+    """
+    An object that contains inbox placement metrics for a specific email
+    provider.
+    """
+
+class JobStatus(UnknownEnumMixin, StrEnum):
+    """
+    The status of a job.
+
+    - `CREATED` – Job has just been created.
+    - `PROCESSING` – Job is processing.
+    - `COMPLETED` – Job has completed processing successfully.
+    - `FAILED` – An error occurred during processing.
+    - `CANCELLED` – Job has been canceled.
+    """
+
+    CREATED = "CREATED"
+    PROCESSING = "PROCESSING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+@dataclass(kw_only=True)
+class KinesisFirehoseDestination(_SerdeShape):
+    """
+    An object that defines an Amazon Kinesis Data Firehose destination for
+    email events. You can use Amazon Kinesis Data Firehose to stream data to
+    other services, such as Amazon S3 and Amazon Redshift.
+    """
+
+    iam_role_arn: str
+    """
+    The Amazon Resource Name (ARN) of the IAM role that the Amazon SES API
+    v2 uses to send email events to the Amazon Kinesis Data Firehose stream.
+    """
+    delivery_stream_arn: str
+    """
+    The Amazon Resource Name (ARN) of the Amazon Kinesis Data Firehose
+    stream that the Amazon SES API v2 sends email events to.
+    """
+
+class KinesisFirehoseDestinationDict(TypedDict, total=False):
+    """Dictionary form of `KinesisFirehoseDestination`."""
+
+    iam_role_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the IAM role that the Amazon SES API
+    v2 uses to send email events to the Amazon Kinesis Data Firehose stream.
+    """
+    delivery_stream_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the Amazon Kinesis Data Firehose
+    stream that the Amazon SES API v2 sends email events to.
+    """
+
+@dataclass(kw_only=True)
+class LimitExceededException(ServiceError, _SerdeShape):
+    """There are too many instances of the specified resource type."""
+
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class ListConfigurationSetsInput(_SerdeShape):
+    """
+    A request to obtain a list of configuration sets for your Amazon SES
+    account in the current Amazon Web Services Region.
+    """
+
+    filter: dict[str, str] | None = ...
+    """
+    An object that contains filters to apply when listing configuration
+    sets. You can filter by a substring of the configuration set name.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListConfigurationSets` to
+    indicate the position in the list of configuration sets.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListConfigurationSets`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+class ListConfigurationSetsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListConfigurationSetsInput`."""
+
+    filter: Mapping[str, str] | None
+    """
+    An object that contains filters to apply when listing configuration
+    sets. You can filter by a substring of the configuration set name.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListConfigurationSets` to
+    indicate the position in the list of configuration sets.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListConfigurationSets`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListConfigurationSetsOutput(_SerdeShape):
+    """
+    A list of configuration sets in your Amazon SES account in the current
+    Amazon Web Services Region.
+    """
+
+    configuration_sets: list[str] | None = ...
+    """
+    An array that contains all of the configuration sets in your Amazon SES
+    account in the current Amazon Web Services Region.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional configuration sets to
+    list. To view additional configuration sets, issue another request to
+    `ListConfigurationSets`, and pass this token in the `NextToken`
+    parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListContactListsInput(_SerdeShape):
+    """Dataclass for ListContactListsInput structure."""
+
+    page_size: int | None = ...
+    """
+    Maximum number of contact lists to return at once. Use this parameter to
+    paginate results. If additional contact lists exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent requests to retrieve additional lists.
+    """
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional contact lists
+    available to be listed. Use the token provided in the Response to use in
+    the subsequent call to ListContactLists with the same parameters to
+    retrieve the next page of contact lists.
+    """
+
+class ListContactListsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListContactListsInput`."""
+
+    page_size: int | None
+    """
+    Maximum number of contact lists to return at once. Use this parameter to
+    paginate results. If additional contact lists exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent requests to retrieve additional lists.
+    """
+    next_token: str | None
+    """
+    A string token indicating that there might be additional contact lists
+    available to be listed. Use the token provided in the Response to use in
+    the subsequent call to ListContactLists with the same parameters to
+    retrieve the next page of contact lists.
+    """
+
+@dataclass(kw_only=True)
+class ListContactListsOutput(_SerdeShape):
+    """Dataclass for ListContactListsOutput structure."""
+
+    contact_lists: list[ContactList] | None = ...
+    """The available contact lists."""
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional contact lists
+    available to be listed. Copy this token to a subsequent call to
+    `ListContactLists` with the same parameters to retrieve the next page of
+    contact lists.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListContactsFilter(_SerdeShape):
+    """A filter that can be applied to a list of contacts."""
+
+    filtered_status: str | None = ...
+    """The status by which you are filtering: `OPT_IN` or `OPT_OUT`."""
+    topic_filter: TopicFilter | None = ...
+    """Used for filtering by a specific topic preference."""
+    attribute_filter: ContactAttributeFilter | None = ...
+    """
+    The filter that selects contacts by the values of their contact
+    attributes. You can't use this filter together with `FilteredStatus` or
+    `TopicFilter`. If you do, Amazon SES API v2 rejects the request with a
+    `BadRequestException`.
+
+    This filter selects contacts by their attribute values, so the contacts
+    that it returns reveal those values. A `ListContacts` request that
+    contains this filter therefore also requires permission for
+    `ses:GetContact` on the contact list, in addition to `ses:ListContacts`.
+    Without that permission, the request fails with an
+    `AccessDeniedException`.
+
+    This filter doesn't return attribute data. To return attributes, use
+    `AttributesToGet`.
+    """
+
+class ListContactsFilterDict(TypedDict, total=False):
+    """Dictionary form of `ListContactsFilter`."""
+
+    filtered_status: str | None
+    """The status by which you are filtering: `OPT_IN` or `OPT_OUT`."""
+    topic_filter: TopicFilter | TopicFilterDict | None
+    """Used for filtering by a specific topic preference."""
+    attribute_filter: ContactAttributeFilter | ContactAttributeFilterDict | None
+    """
+    The filter that selects contacts by the values of their contact
+    attributes. You can't use this filter together with `FilteredStatus` or
+    `TopicFilter`. If you do, Amazon SES API v2 rejects the request with a
+    `BadRequestException`.
+
+    This filter selects contacts by their attribute values, so the contacts
+    that it returns reveal those values. A `ListContacts` request that
+    contains this filter therefore also requires permission for
+    `ses:GetContact` on the contact list, in addition to `ses:ListContacts`.
+    Without that permission, the request fails with an
+    `AccessDeniedException`.
+
+    This filter doesn't return attribute data. To return attributes, use
+    `AttributesToGet`.
+    """
+
+@dataclass(kw_only=True)
+class ListContactsInput(_SerdeShape):
+    """Dataclass for ListContactsInput structure."""
+
+    contact_list_name: str | None = ...
+    """The name of the contact list."""
+    filter: ListContactsFilter | None = ...
+    """A filter that can be applied to a list of contacts."""
+    page_size: int | None = ...
+    """
+    The number of contacts that may be returned at once, which is dependent
+    on if there are more or less contacts than the value of the PageSize.
+    Use this parameter to paginate results. If additional contacts exist
+    beyond the specified limit, the `NextToken` element is sent in the
+    response. Use the `NextToken` value in subsequent requests to retrieve
+    additional contacts.
+    """
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional contacts
+    available to be listed. Use the token provided in the Response to use in
+    the subsequent call to ListContacts with the same parameters to retrieve
+    the next page of contacts.
+    """
+    attributes_to_get: list[str] | None = ...
+    """
+    The names of the contact attributes to return in the `AttributesData` of
+    each contact. You can specify up to 20 names. You can use this parameter
+    with any filter, or with no filter. If you don't specify this parameter,
+    or if you specify an empty list, `ListContacts` doesn't return attribute
+    data.
+
+    To return every attribute in the contact attributes schema of the
+    contact list, specify `*` as the only name in the list. If the list
+    contains `*` and any other name, Amazon SES API v2 rejects the request
+    with a `BadRequestException`.
+
+    If the contact list has a contact attributes schema, each name other
+    than `*` must be an attribute in the schema. Otherwise, Amazon SES API
+    v2 rejects the request with a `BadRequestException`.
+
+    If the contact list has no schema, each name other than `*` must still
+    be a valid attribute path, or Amazon SES API v2 rejects the request with
+    a `BadRequestException`. A period (.) separates nesting levels, so
+    `address.city` names the `city` value inside `address`, never a key that
+    contains a period. A name can have at most 5 levels, and a level can't
+    be empty, contain `[`, `]`, or `\\`, or have whitespace at its start or
+    end. Amazon SES API v2 returns the value at each listed path, nested the
+    same way in `AttributesData`, and `*` returns every top-level key of
+    each contact. A stored key that itself contains a period can be returned
+    only with `*`.
+
+    A request that specifies one or more names also requires permission for
+    `ses:GetContact` on the contact list, in addition to `ses:ListContacts`.
+    Without that permission, the request fails with an
+    `AccessDeniedException`.
+    """
+
+class ListContactsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListContactsInput`."""
+
+    contact_list_name: Required[str]
+    """The name of the contact list."""
+    filter: ListContactsFilter | ListContactsFilterDict | None
+    """A filter that can be applied to a list of contacts."""
+    page_size: int | None
+    """
+    The number of contacts that may be returned at once, which is dependent
+    on if there are more or less contacts than the value of the PageSize.
+    Use this parameter to paginate results. If additional contacts exist
+    beyond the specified limit, the `NextToken` element is sent in the
+    response. Use the `NextToken` value in subsequent requests to retrieve
+    additional contacts.
+    """
+    next_token: str | None
+    """
+    A string token indicating that there might be additional contacts
+    available to be listed. Use the token provided in the Response to use in
+    the subsequent call to ListContacts with the same parameters to retrieve
+    the next page of contacts.
+    """
+    attributes_to_get: Sequence[str] | None
+    """
+    The names of the contact attributes to return in the `AttributesData` of
+    each contact. You can specify up to 20 names. You can use this parameter
+    with any filter, or with no filter. If you don't specify this parameter,
+    or if you specify an empty list, `ListContacts` doesn't return attribute
+    data.
+
+    To return every attribute in the contact attributes schema of the
+    contact list, specify `*` as the only name in the list. If the list
+    contains `*` and any other name, Amazon SES API v2 rejects the request
+    with a `BadRequestException`.
+
+    If the contact list has a contact attributes schema, each name other
+    than `*` must be an attribute in the schema. Otherwise, Amazon SES API
+    v2 rejects the request with a `BadRequestException`.
+
+    If the contact list has no schema, each name other than `*` must still
+    be a valid attribute path, or Amazon SES API v2 rejects the request with
+    a `BadRequestException`. A period (.) separates nesting levels, so
+    `address.city` names the `city` value inside `address`, never a key that
+    contains a period. A name can have at most 5 levels, and a level can't
+    be empty, contain `[`, `]`, or `\\`, or have whitespace at its start or
+    end. Amazon SES API v2 returns the value at each listed path, nested the
+    same way in `AttributesData`, and `*` returns every top-level key of
+    each contact. A stored key that itself contains a period can be returned
+    only with `*`.
+
+    A request that specifies one or more names also requires permission for
+    `ses:GetContact` on the contact list, in addition to `ses:ListContacts`.
+    Without that permission, the request fails with an
+    `AccessDeniedException`.
+    """
+
+@dataclass(kw_only=True)
+class ListContactsOutput(_SerdeShape):
+    """Dataclass for ListContactsOutput structure."""
+
+    contacts: list[Contact] | None = ...
+    """The contacts present in a specific contact list."""
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional contacts
+    available to be listed. Copy this token to a subsequent call to
+    `ListContacts` with the same parameters to retrieve the next page of
+    contacts.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListCustomVerificationEmailTemplatesInput(_SerdeShape):
+    """
+    Represents a request to list the existing custom verification email
+    templates for your account.
+    """
+
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to
+    `ListCustomVerificationEmailTemplates` to indicate the position in the
+    list of custom verification email templates.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListCustomVerificationEmailTemplates`. If the number of results is
+    larger than the number you specified in this parameter, then the
+    response includes a `NextToken` element, which you can use to obtain
+    additional results.
+
+    The value you specify has to be at least 1, and can be no more than 50.
+    """
+
+class ListCustomVerificationEmailTemplatesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListCustomVerificationEmailTemplatesInput`."""
+
+    next_token: str | None
+    """
+    A token returned from a previous call to
+    `ListCustomVerificationEmailTemplates` to indicate the position in the
+    list of custom verification email templates.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListCustomVerificationEmailTemplates`. If the number of results is
+    larger than the number you specified in this parameter, then the
+    response includes a `NextToken` element, which you can use to obtain
+    additional results.
+
+    The value you specify has to be at least 1, and can be no more than 50.
+    """
+
+@dataclass(kw_only=True)
+class ListCustomVerificationEmailTemplatesOutput(_SerdeShape):
+    """The following elements are returned by the service."""
+
+    custom_verification_email_templates: (
+        list[CustomVerificationEmailTemplateMetadata] | None
+    ) = ...
+    """
+    A list of the custom verification email templates that exist in your
+    account.
+    """
+    next_token: str | None = ...
+    """
+    A token indicating that there are additional custom verification email
+    templates available to be listed. Pass this token to a subsequent call
+    to `ListCustomVerificationEmailTemplates` to retrieve the next 50 custom
+    verification email templates.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListDedicatedIpPoolsInput(_SerdeShape):
+    """A request to obtain a list of dedicated IP pools."""
+
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListDedicatedIpPools` to
+    indicate the position in the list of dedicated IP pools.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListDedicatedIpPools`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+class ListDedicatedIpPoolsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListDedicatedIpPoolsInput`."""
+
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListDedicatedIpPools` to
+    indicate the position in the list of dedicated IP pools.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListDedicatedIpPools`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListDedicatedIpPoolsOutput(_SerdeShape):
+    """A list of dedicated IP pools."""
+
+    dedicated_ip_pools: list[str] | None = ...
+    """
+    A list of all of the dedicated IP pools that are associated with your
+    Amazon Web Services account in the current Region.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional IP pools to list. To
+    view additional IP pools, issue another request to
+    `ListDedicatedIpPools`, passing this token in the `NextToken` parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListDeliverabilityTestReportsInput(_SerdeShape):
+    """
+    A request to list all of the predictive inbox placement tests that
+    you've performed.
+    """
+
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListDeliverabilityTestReports`
+    to indicate the position in the list of predictive inbox placement
+    tests.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListDeliverabilityTestReports`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+
+    The value you specify has to be at least 0, and can be no more than
+    1000.
+    """
+
+class ListDeliverabilityTestReportsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListDeliverabilityTestReportsInput`."""
+
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListDeliverabilityTestReports`
+    to indicate the position in the list of predictive inbox placement
+    tests.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListDeliverabilityTestReports`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+
+    The value you specify has to be at least 0, and can be no more than
+    1000.
+    """
+
+@dataclass(kw_only=True)
+class ListDeliverabilityTestReportsOutput(_SerdeShape):
+    """
+    A list of the predictive inbox placement test reports that are available
+    for your account, regardless of whether or not those tests are complete.
+    """
+
+    deliverability_test_reports: list[DeliverabilityTestReport]
+    """
+    An object that contains a lists of predictive inbox placement tests that
+    you've performed.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional predictive inbox
+    placement tests to list. To view additional predictive inbox placement
+    tests, issue another request to `ListDeliverabilityTestReports`, and
+    pass this token in the `NextToken` parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListDomainDeliverabilityCampaignsInput(_SerdeShape):
+    """
+    Retrieve deliverability data for all the campaigns that used a specific
+    domain to send email during a specified time range. This data is
+    available for a domain only if you enabled the Deliverability dashboard.
+    """
+
+    start_date: datetime | None = ...
+    """The first day that you want to obtain deliverability data for."""
+    end_date: datetime | None = ...
+    """
+    The last day that you want to obtain deliverability data for. This value
+    has to be less than or equal to 30 days after the value of the
+    `StartDate` parameter.
+    """
+    subscribed_domain: str | None = ...
+    """The domain to obtain deliverability data for."""
+    next_token: str | None = ...
+    """
+    A token that’s returned from a previous call to the
+    `ListDomainDeliverabilityCampaigns` operation. This token indicates the
+    position of a campaign in the list of campaigns.
+    """
+    page_size: int | None = ...
+    """
+    The maximum number of results to include in response to a single call to
+    the `ListDomainDeliverabilityCampaigns` operation. If the number of
+    results is larger than the number that you specify in this parameter,
+    the response includes a `NextToken` element, which you can use to obtain
+    additional results.
+    """
+
+class ListDomainDeliverabilityCampaignsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListDomainDeliverabilityCampaignsInput`."""
+
+    start_date: Required[datetime]
+    """The first day that you want to obtain deliverability data for."""
+    end_date: Required[datetime]
+    """
+    The last day that you want to obtain deliverability data for. This value
+    has to be less than or equal to 30 days after the value of the
+    `StartDate` parameter.
+    """
+    subscribed_domain: Required[str]
+    """The domain to obtain deliverability data for."""
+    next_token: str | None
+    """
+    A token that’s returned from a previous call to the
+    `ListDomainDeliverabilityCampaigns` operation. This token indicates the
+    position of a campaign in the list of campaigns.
+    """
+    page_size: int | None
+    """
+    The maximum number of results to include in response to a single call to
+    the `ListDomainDeliverabilityCampaigns` operation. If the number of
+    results is larger than the number that you specify in this parameter,
+    the response includes a `NextToken` element, which you can use to obtain
+    additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListDomainDeliverabilityCampaignsOutput(_SerdeShape):
+    """
+    An array of objects that provide deliverability data for all the
+    campaigns that used a specific domain to send email during a specified
+    time range. This data is available for a domain only if you enabled the
+    Deliverability dashboard for the domain.
+    """
+
+    domain_deliverability_campaigns: list[DomainDeliverabilityCampaign]
+    """
+    An array of responses, one for each campaign that used the domain to
+    send email during the specified time range.
+    """
+    next_token: str | None = ...
+    """
+    A token that’s returned from a previous call to the
+    `ListDomainDeliverabilityCampaigns` operation. This token indicates the
+    position of the campaign in the list of campaigns.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailIdentitiesInput(_SerdeShape):
+    """
+    A request to list all of the email identities associated with your
+    Amazon Web Services account. This list includes identities that you've
+    already verified, identities that are unverified, and identities that
+    were verified in the past, but are no longer verified.
+    """
+
+    filter: dict[str, str] | None = ...
+    """
+    An object that contains filters to apply when listing email identities.
+    You can filter by a substring of the identity name, by identity type, or
+    by verification status.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListEmailIdentities` to
+    indicate the position in the list of identities.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to `ListEmailIdentities`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 0, and can be no more than
+    1000.
+    """
+
+class ListEmailIdentitiesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListEmailIdentitiesInput`."""
+
+    filter: Mapping[str, str] | None
+    """
+    An object that contains filters to apply when listing email identities.
+    You can filter by a substring of the identity name, by identity type, or
+    by verification status.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListEmailIdentities` to
+    indicate the position in the list of identities.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to `ListEmailIdentities`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 0, and can be no more than
+    1000.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailIdentitiesOutput(_SerdeShape):
+    """
+    A list of all of the identities that you've attempted to verify,
+    regardless of whether or not those identities were successfully
+    verified.
+    """
+
+    email_identities: list[IdentityInfo] | None = ...
+    """
+    An array that includes all of the email identities associated with your
+    Amazon Web Services account.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional configuration sets to
+    list. To view additional configuration sets, issue another request to
+    `ListEmailIdentities`, and pass this token in the `NextToken` parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailIdentityCertificatesInput(_SerdeShape):
+    """
+    A request to list the S/MIME certificates that are associated with an
+    email identity.
+    """
+
+    email_identity: str | None = ...
+    """The email identity whose certificate associations you want to list."""
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListEmailIdentityCertificates`
+    to indicate the position in the list of certificates.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListEmailIdentityCertificates`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+class ListEmailIdentityCertificatesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListEmailIdentityCertificatesInput`."""
+
+    email_identity: Required[str]
+    """The email identity whose certificate associations you want to list."""
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListEmailIdentityCertificates`
+    to indicate the position in the list of certificates.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListEmailIdentityCertificates`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailIdentityCertificatesOutput(_SerdeShape):
+    """
+    Information about the S/MIME certificates that are associated with an
+    email identity.
+    """
+
+    certificates: list[IdentityCertificate] | None = ...
+    """
+    An array that contains the certificate associations for the email
+    identity. Each entry includes the from address, the certificate's
+    status, its Amazon Resource Name (ARN), and its expiry time.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional certificates to list.
+    To view additional certificates, issue another request to
+    `ListEmailIdentityCertificates`, and pass this token in the `NextToken`
+    parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailTemplatesInput(_SerdeShape):
+    """
+    Represents a request to list the email templates present in your Amazon
+    SES account in the current Amazon Web Services Region. For more
+    information, see the [Amazon SES Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-personalized-email-api.html).
+    """
+
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListEmailTemplates` to
+    indicate the position in the list of email templates.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to `ListEmailTemplates`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 1, and can be no more than 100.
+    """
+
+class ListEmailTemplatesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListEmailTemplatesInput`."""
+
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListEmailTemplates` to
+    indicate the position in the list of email templates.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to `ListEmailTemplates`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 1, and can be no more than 100.
+    """
+
+@dataclass(kw_only=True)
+class ListEmailTemplatesOutput(_SerdeShape):
+    """The following elements are returned by the service."""
+
+    templates_metadata: list[EmailTemplateMetadata] | None = ...
+    """
+    An array the contains the name and creation time stamp for each template
+    in your Amazon SES account.
+    """
+    next_token: str | None = ...
+    """
+    A token indicating that there are additional email templates available
+    to be listed. Pass this token to a subsequent `ListEmailTemplates` call
+    to retrieve the next 10 email templates.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListExportJobsInput(_SerdeShape):
+    """Represents a request to list all export jobs with filters."""
+
+    next_token: str | None = ...
+    """
+    The pagination token returned from a previous call to `ListExportJobs`
+    to indicate the position in the list of export jobs.
+    """
+    page_size: int | None = ...
+    """
+    Maximum number of export jobs to return at once. Use this parameter to
+    paginate results. If additional export jobs exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent calls to `ListExportJobs` to retrieve
+    additional export jobs.
+    """
+    export_source_type: str | None = ...
+    """A value used to list export jobs that have a certain `ExportSourceType`."""
+    job_status: str | None = ...
+    """A value used to list export jobs that have a certain `JobStatus`."""
+
+class ListExportJobsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListExportJobsInput`."""
+
+    next_token: str | None
+    """
+    The pagination token returned from a previous call to `ListExportJobs`
+    to indicate the position in the list of export jobs.
+    """
+    page_size: int | None
+    """
+    Maximum number of export jobs to return at once. Use this parameter to
+    paginate results. If additional export jobs exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent calls to `ListExportJobs` to retrieve
+    additional export jobs.
+    """
+    export_source_type: str | None
+    """A value used to list export jobs that have a certain `ExportSourceType`."""
+    job_status: str | None
+    """A value used to list export jobs that have a certain `JobStatus`."""
+
+@dataclass(kw_only=True)
+class ListExportJobsOutput(_SerdeShape):
+    """
+    An HTTP 200 response if the request succeeds, or an error message if the
+    request fails.
+    """
+
+    export_jobs: list[ExportJobSummary] | None = ...
+    """A list of the export job summaries."""
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional export jobs
+    available to be listed. Use this token to a subsequent call to
+    `ListExportJobs` with the same parameters to retrieve the next page of
+    export jobs.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListImportJobsInput(_SerdeShape):
+    """
+    Represents a request to list all of the import jobs for a data
+    destination within the specified maximum number of import jobs.
+    """
+
+    import_destination_type: str | None = ...
+    """
+    The destination of the import job, which can be used to list import jobs
+    that have a certain `ImportDestinationType`.
+    """
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional import jobs
+    available to be listed. Copy this token to a subsequent call to
+    `ListImportJobs` with the same parameters to retrieve the next page of
+    import jobs.
+    """
+    page_size: int | None = ...
+    """
+    Maximum number of import jobs to return at once. Use this parameter to
+    paginate results. If additional import jobs exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent requests to retrieve additional
+    addresses.
+    """
+
+class ListImportJobsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListImportJobsInput`."""
+
+    import_destination_type: str | None
+    """
+    The destination of the import job, which can be used to list import jobs
+    that have a certain `ImportDestinationType`.
+    """
+    next_token: str | None
+    """
+    A string token indicating that there might be additional import jobs
+    available to be listed. Copy this token to a subsequent call to
+    `ListImportJobs` with the same parameters to retrieve the next page of
+    import jobs.
+    """
+    page_size: int | None
+    """
+    Maximum number of import jobs to return at once. Use this parameter to
+    paginate results. If additional import jobs exist beyond the specified
+    limit, the `NextToken` element is sent in the response. Use the
+    `NextToken` value in subsequent requests to retrieve additional
+    addresses.
+    """
+
+@dataclass(kw_only=True)
+class ListImportJobsOutput(_SerdeShape):
+    """
+    An HTTP 200 response if the request succeeds, or an error message if the
+    request fails.
+    """
+
+    import_jobs: list[ImportJobSummary] | None = ...
+    """A list of the import job summaries."""
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional import jobs
+    available to be listed. Copy this token to a subsequent call to
+    `ListImportJobs` with the same parameters to retrieve the next page of
+    import jobs.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListManagementOptions(_SerdeShape):
+    """
+    An object used to specify a list or topic to which an email belongs,
+    which will be used when a contact chooses to unsubscribe.
+    """
+
+    contact_list_name: str
+    """The name of the contact list."""
+    topic_name: str | None = ...
+    """The name of the topic."""
+
+class ListManagementOptionsDict(TypedDict, total=False):
+    """Dictionary form of `ListManagementOptions`."""
+
+    contact_list_name: Required[str]
+    """The name of the contact list."""
+    topic_name: str | None
+    """The name of the topic."""
+
+@dataclass(kw_only=True)
+class ListMultiRegionEndpointsInput(_SerdeShape):
+    """
+    Represents a request to list all the multi-region endpoints
+    (global-endpoints) whose primary region is the AWS-Region where
+    operation is executed.
+    """
+
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListMultiRegionEndpoints` to
+    indicate the position in the list of multi-region endpoints
+    (global-endpoints).
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListMultiRegionEndpoints`. If the number of results is larger than the
+    number you specified in this parameter, the response includes a
+    `NextToken` element that you can use to retrieve the next page of
+    results.
+    """
+
+class ListMultiRegionEndpointsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListMultiRegionEndpointsInput`."""
+
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListMultiRegionEndpoints` to
+    indicate the position in the list of multi-region endpoints
+    (global-endpoints).
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListMultiRegionEndpoints`. If the number of results is larger than the
+    number you specified in this parameter, the response includes a
+    `NextToken` element that you can use to retrieve the next page of
+    results.
+    """
+
+@dataclass(kw_only=True)
+class ListMultiRegionEndpointsOutput(_SerdeShape):
+    """The following elements are returned by the service."""
+
+    multi_region_endpoints: list[MultiRegionEndpoint] | None = ...
+    """
+    An array that contains key multi-region endpoint (global-endpoint)
+    properties.
+    """
+    next_token: str | None = ...
+    """
+    A token indicating that there are additional multi-region endpoints
+    (global-endpoints) available to be listed. Pass this token to a
+    subsequent `ListMultiRegionEndpoints` call to retrieve the next page.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListRecommendationEventsInput(_SerdeShape):
+    """A request to list the history of a recommendation."""
+
+    recommendation_id: str | None = ...
+    """The ID of the recommendation whose history you want to list."""
+    type: str | None = ...
+    """Lists only the events of this type. Without it, the list has every type."""
+    sort_order: str | None = ...
+    """
+    The order of the events by `Timestamp`. The default is `DESCENDING`,
+    which lists the newest event first.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListRecommendationEvents` to
+    indicate the position in the list of events.
+    """
+    page_size: int | None = ...
+    """
+    The maximum number of events to return in one call. Specify a value
+    between 1 and 100. If the response includes a `NextToken`, use it to
+    continue listing events.
+    """
+
+class ListRecommendationEventsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListRecommendationEventsInput`."""
+
+    recommendation_id: Required[str]
+    """The ID of the recommendation whose history you want to list."""
+    type: str | None
+    """Lists only the events of this type. Without it, the list has every type."""
+    sort_order: str | None
+    """
+    The order of the events by `Timestamp`. The default is `DESCENDING`,
+    which lists the newest event first.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListRecommendationEvents` to
+    indicate the position in the list of events.
+    """
+    page_size: int | None
+    """
+    The maximum number of events to return in one call. Specify a value
+    between 1 and 100. If the response includes a `NextToken`, use it to
+    continue listing events.
+    """
+
+@dataclass(kw_only=True)
+class ListRecommendationEventsOutput(_SerdeShape):
+    """A page of events from the history of a recommendation."""
+
+    events: list[RecommendationEvent]
+    """The events on this page. An empty page can still include a `NextToken`."""
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional events to list. To view
+    additional events, issue another request to `ListRecommendationEvents`,
+    and pass this token in the `NextToken` parameter. A page can contain
+    fewer events than the page size, or none, and still include a token. The
+    last page has no token.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class ListRecommendationsFilterKey(UnknownEnumMixin, StrEnum):
+    """
+    The `ListRecommendations` filter type. This can be one of the following:
+
+    - `TYPE` – The recommendation type, with values like `DKIM`, `SPF`,
+      `DMARC`, `BIMI`, or `COMPLAINT`.
+    - `IMPACT` – The impact of the recommendation on your sending, such as
+      `HIGH` or `LOW`.
+    - `STATUS` – The status of the recommendation, such as `OPEN` or
+      `FIXED`.
+    - `RESOURCE_ARN` – The resource affected by the recommendation, with
+      values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
+    - `VITAL` – The deliverability category that the recommendation
+      concerns. The categories are `READINESS`, `DELIVERY`, and
+      `ENGAGEMENT`.
+    """
+
+    TYPE = "TYPE"
+    IMPACT = "IMPACT"
+    STATUS = "STATUS"
+    RESOURCE_ARN = "RESOURCE_ARN"
+    VITAL = "VITAL"
+
+@dataclass(kw_only=True)
+class ListRecommendationsInput(_SerdeShape):
+    """
+    Represents a request to list the existing recommendations for your
+    account.
+    """
+
+    filter: dict[str, str] | None = ...
+    """
+    Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`. See
+    `ListRecommendationsFilterKey` for the filter keys and their values.
+
+    Eligible accounts can combine the listed filter keys and use
+    comma-separated `STATUS` values to match any of the specified statuses.
+    The filter `{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}` matches
+    delivery recommendations with either status.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListRecommendations` to
+    indicate the position in the list of recommendations.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to `ListRecommendations`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 1, and can be no more than 100.
+    """
+
+class ListRecommendationsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListRecommendationsInput`."""
+
+    filter: Mapping[str, str] | None
+    """
+    Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`. See
+    `ListRecommendationsFilterKey` for the filter keys and their values.
+
+    Eligible accounts can combine the listed filter keys and use
+    comma-separated `STATUS` values to match any of the specified statuses.
+    The filter `{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}` matches
+    delivery recommendations with either status.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListRecommendations` to
+    indicate the position in the list of recommendations.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to `ListRecommendations`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+
+    The value you specify has to be at least 1, and can be no more than 100.
+    """
+
+@dataclass(kw_only=True)
+class ListRecommendationsOutput(_SerdeShape):
+    """
+    Contains the response to your request to retrieve the list of
+    recommendations for your account.
+    """
+
+    recommendations: list[Recommendation] | None = ...
+    """The recommendations applicable to your account."""
+    next_token: str | None = ...
+    """
+    A string token indicating that there might be additional recommendations
+    available to be listed. Use the token provided in the
+    `ListRecommendationsResponse` to use in the subsequent call to
+    `ListRecommendations` with the same parameters to retrieve the next page
+    of recommendations.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListReputationEntitiesInput(_SerdeShape):
+    """
+    Represents a request to list reputation entities with optional
+    filtering.
+    """
+
+    filter: dict[str, str] | None = ...
+    """
+    An object that contains filters to apply when listing reputation
+    entities. You can filter by entity type, reputation impact, sending
+    status, or entity reference prefix.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListReputationEntities` to
+    indicate the position in the list of reputation entities.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListReputationEntities`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+class ListReputationEntitiesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListReputationEntitiesInput`."""
+
+    filter: Mapping[str, str] | None
+    """
+    An object that contains filters to apply when listing reputation
+    entities. You can filter by entity type, reputation impact, sending
+    status, or entity reference prefix.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListReputationEntities` to
+    indicate the position in the list of reputation entities.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListReputationEntities`. If the number of results is larger than the
+    number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListReputationEntitiesOutput(_SerdeShape):
+    """A list of reputation entities in your account."""
+
+    reputation_entities: list[ReputationEntity] | None = ...
+    """
+    An array that contains information about the reputation entities in your
+    account.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional reputation entities to
+    list. To view additional reputation entities, issue another request to
+    `ListReputationEntities`, and pass this token in the `NextToken`
+    parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListResourceTenantsInput(_SerdeShape):
+    """
+    Represents a request to list tenants associated with a specific
+    resource.
+    """
+
+    resource_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the resource to list associated
+    tenants for.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to `ListResourceTenants`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListResourceTenants` to
+    indicate the position in the list of resource tenants.
+    """
+
+class ListResourceTenantsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListResourceTenantsInput`."""
+
+    resource_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the resource to list associated
+    tenants for.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to `ListResourceTenants`.
+    If the number of results is larger than the number you specified in this
+    parameter, then the response includes a `NextToken` element, which you
+    can use to obtain additional results.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListResourceTenants` to
+    indicate the position in the list of resource tenants.
+    """
+
+@dataclass(kw_only=True)
+class ListResourceTenantsOutput(_SerdeShape):
+    """Information about tenants associated with a specific resource."""
+
+    resource_tenants: list[ResourceTenantMetadata] | None = ...
+    """
+    An array that contains information about each tenant associated with the
+    resource.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional tenants to list. To
+    view additional tenants, issue another request to `ListResourceTenants`,
+    and pass this token in the `NextToken` parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListSuppressedDestinationsInput(_SerdeShape):
+    """
+    A request to obtain a list of email destinations that are on the
+    suppression list for your account or for a specific tenant.
+    """
+
+    tenant_name: str | None = ...
+    """
+    The name of the tenant whose suppression list you want to retrieve. If
+    you omit this parameter, the operation targets the account-level
+    suppression list.
+    """
+    reasons: list[str] | None = ...
+    """
+    The factors that caused the email address to be added to the suppression
+    list for your account or for a specific tenant.
+    """
+    start_date: datetime | None = ...
+    """
+    Used to filter the list of suppressed email destinations so that it only
+    includes addresses that were added to the list after a specific date.
+    """
+    end_date: datetime | None = ...
+    """
+    Used to filter the list of suppressed email destinations so that it only
+    includes addresses that were added to the list before a specific date.
+    """
+    next_token: str | None = ...
+    """
+    A token returned from a previous call to `ListSuppressedDestinations` to
+    indicate the position in the list of suppressed email addresses.
+    """
+    page_size: int | None = ...
+    """
+    The number of results to show in a single call to
+    `ListSuppressedDestinations`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+class ListSuppressedDestinationsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListSuppressedDestinationsInput`."""
+
+    tenant_name: str | None
+    """
+    The name of the tenant whose suppression list you want to retrieve. If
+    you omit this parameter, the operation targets the account-level
+    suppression list.
+    """
+    reasons: Sequence[str] | None
+    """
+    The factors that caused the email address to be added to the suppression
+    list for your account or for a specific tenant.
+    """
+    start_date: datetime | None
+    """
+    Used to filter the list of suppressed email destinations so that it only
+    includes addresses that were added to the list after a specific date.
+    """
+    end_date: datetime | None
+    """
+    Used to filter the list of suppressed email destinations so that it only
+    includes addresses that were added to the list before a specific date.
+    """
+    next_token: str | None
+    """
+    A token returned from a previous call to `ListSuppressedDestinations` to
+    indicate the position in the list of suppressed email addresses.
+    """
+    page_size: int | None
+    """
+    The number of results to show in a single call to
+    `ListSuppressedDestinations`. If the number of results is larger than
+    the number you specified in this parameter, then the response includes a
+    `NextToken` element, which you can use to obtain additional results.
+    """
+
+@dataclass(kw_only=True)
+class ListSuppressedDestinationsOutput(_SerdeShape):
+    """A list of suppressed email addresses."""
+
+    suppressed_destination_summaries: list[SuppressedDestinationSummary] | None = ...
+    """
+    A list of summaries, each containing a summary for a suppressed email
+    destination.
+    """
+    next_token: str | None = ...
+    """
+    A token that indicates that there are additional email addresses on the
+    suppression list for your account or for the specified tenant. To view
+    additional suppressed addresses, issue another request to
+    `ListSuppressedDestinations`, and pass this token in the `NextToken`
+    parameter.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListTagsForResourceInput(_SerdeShape):
+    """Dataclass for ListTagsForResourceInput structure."""
+
+    resource_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the resource that you want to retrieve
+    tag information for.
+    """
+
+class ListTagsForResourceInputDict(TypedDict, total=False):
+    """Dictionary form of `ListTagsForResourceInput`."""
+
+    resource_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the resource that you want to retrieve
+    tag information for.
+    """
 
 @dataclass(kw_only=True)
 class ListTagsForResourceOutput(_SerdeShape):
@@ -161,9 +1751,8 @@ class ListTenantsFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing tenants. This can be one of the
     following:
 
-    - `TENANT_NAME_CONTAINS` -- Filter by a substring of the tenant name.
-
-    - `SENDING_STATUS` -- Filter by sending status.
+    - `TENANT_NAME_CONTAINS` – Filter by a substring of the tenant name.
+    - `SENDING_STATUS` – Filter by sending status.
     """
 
     TENANT_NAME_CONTAINS = "TENANT_NAME_CONTAINS"
@@ -258,16 +1847,12 @@ class MailFromAttributes(_SerdeShape):
     The status of the MAIL FROM domain. This status can have the following
     values:
 
-    - `PENDING` -- Amazon SES hasn't started searching for the MX record
-      yet.
-
-    - `SUCCESS` -- Amazon SES detected the required MX record for the MAIL
+    - `PENDING` – Amazon SES hasn't started searching for the MX record yet.
+    - `SUCCESS` – Amazon SES detected the required MX record for the MAIL
       FROM domain.
-
-    - `FAILED` -- Amazon SES can't find the required MX record, or the
-      record no longer exists.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue occurred, which prevented
+    - `FAILED` – Amazon SES can't find the required MX record, or the record
+      no longer exists.
+    - `TEMPORARY_FAILURE` – A temporary issue occurred, which prevented
       Amazon SES from determining the status of the MAIL FROM domain.
     """
     behavior_on_mx_failure: str
@@ -300,16 +1885,12 @@ class MailFromDomainStatus(UnknownEnumMixin, StrEnum):
     The status of the MAIL FROM domain. This status can have the following
     values:
 
-    - `PENDING` -- Amazon SES hasn't started searching for the MX record
-      yet.
-
-    - `SUCCESS` -- Amazon SES detected the required MX record for the MAIL
+    - `PENDING` – Amazon SES hasn't started searching for the MX record yet.
+    - `SUCCESS` – Amazon SES detected the required MX record for the MAIL
       FROM domain.
-
-    - `FAILED` -- Amazon SES can't find the required MX record, or the
-      record no longer exists.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue occurred, which prevented
+    - `FAILED` – Amazon SES can't find the required MX record, or the record
+      no longer exists.
+    - `TEMPORARY_FAILURE` – A temporary issue occurred, which prevented
       Amazon SES from determining the status of the MAIL FROM domain.
     """
 
@@ -386,7 +1967,6 @@ class MessageHeader(_SerdeShape):
 
     - Can contain any printable ASCII character (33 - 126) except for colon
       (:).
-
     - Can contain no more than 126 characters.
     """
     value: str
@@ -395,9 +1975,7 @@ class MessageHeader(_SerdeShape):
     the following criteria:
 
     - Can contain any printable ASCII character.
-
     - Can contain no more than 995 characters.
-
     - The combined length of the header name and value must not exceed 996
       characters.
     """
@@ -412,7 +1990,6 @@ class MessageHeaderDict(TypedDict, total=False):
 
     - Can contain any printable ASCII character (33 - 126) except for colon
       (:).
-
     - Can contain no more than 126 characters.
     """
     value: Required[str]
@@ -421,9 +1998,7 @@ class MessageHeaderDict(TypedDict, total=False):
     the following criteria:
 
     - Can contain any printable ASCII character.
-
     - Can contain no more than 995 characters.
-
     - The combined length of the header name and value must not exceed 996
       characters.
     """
@@ -603,9 +2178,8 @@ class MessageTag(_SerdeShape):
     The name of the message tag. The message tag name has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
     value: str
@@ -613,9 +2187,8 @@ class MessageTag(_SerdeShape):
     The value of the message tag. The message tag value has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
 
@@ -627,9 +2200,8 @@ class MessageTagDict(TypedDict, total=False):
     The name of the message tag. The message tag name has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
     value: Required[str]
@@ -637,9 +2209,8 @@ class MessageTagDict(TypedDict, total=False):
     The value of the message tag. The message tag value has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
 
@@ -651,12 +2222,11 @@ class MessageThreading(_SerdeShape):
     following for each email that you send with the configuration set:
 
     - Replaces the `Reply-To` header of the email with a unique address. The
-      local part of the address has the format
-      `<prefix>`{=html}`-``<token>`{=html}. The `<token>`{=html} is
-      generated by Amazon SES API v2. If you do not specify a prefix, the
-      local part is the token only. The domain of the address is the custom
-      MAIL FROM domain of the email identity that sends the email.
-
+      local part of the address has the format `<prefix>-<token>`. The
+      `<token>` is generated by Amazon SES API v2. If you do not specify a
+      prefix, the local part is the token only. The domain of the address is
+      the custom MAIL FROM domain of the email identity that sends the
+      email.
     - Adds an `X-SES-CONVERSATION-ID` header that identifies the
       conversation of the email. To add an email to an existing
       conversation, set this header to the conversation ID of that
@@ -698,11 +2268,12 @@ class MessageThreading(_SerdeShape):
     The display name that Amazon SES API v2 adds to the `Reply-To` header of
     your emails. Email clients show this name next to the reply address. For
     example, the display name `Example Support` results in the header
-    `Reply-To: Example Support ``<support-knq7z3xq1fbtvy8m_cpqrs2lwxahdeujgvotizbk@mail.example.com>`{=html}.
+    `Reply-To: Example Support
+    <support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com>`.
 
     The display name can have a maximum of 64 characters. It cannot contain
-    carriage returns, line feeds, double quotes (\"), or backslashes (\\).
-    An empty value, or no value, means that Amazon SES API v2 does not add a
+    carriage returns, line feeds, double quotes ("), or backslashes (\\). An
+    empty value, or no value, means that Amazon SES API v2 does not add a
     display name.
     """
     reply_rule_set_arn: str | None = ...
@@ -747,11 +2318,12 @@ class MessageThreadingDict(TypedDict, total=False):
     The display name that Amazon SES API v2 adds to the `Reply-To` header of
     your emails. Email clients show this name next to the reply address. For
     example, the display name `Example Support` results in the header
-    `Reply-To: Example Support ``<support-knq7z3xq1fbtvy8m_cpqrs2lwxahdeujgvotizbk@mail.example.com>`{=html}.
+    `Reply-To: Example Support
+    <support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com>`.
 
     The display name can have a maximum of 64 characters. It cannot contain
-    carriage returns, line feeds, double quotes (\"), or backslashes (\\).
-    An empty value, or no value, means that Amazon SES API v2 does not add a
+    carriage returns, line feeds, double quotes ("), or backslashes (\\). An
+    empty value, or no value, means that Amazon SES API v2 does not add a
     display name.
     """
     reply_rule_set_arn: str | None
@@ -773,41 +2345,32 @@ class Metric(UnknownEnumMixin, StrEnum):
     - `SEND` - Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
     - `COMPLAINT` - Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
     - `PERMANENT_BOUNCE` - Permanent bounces - i.e., feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
     - `TRANSIENT_BOUNCE` - Transient bounces - i.e., feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
     - `OPEN` - Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
     - `CLICK` - Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
     - `DELIVERY` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
     - `DELIVERY_OPEN` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
     - `DELIVERY_CLICK` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
     - `DELIVERY_COMPLAINT` - Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
@@ -831,7 +2394,6 @@ class MetricAggregation(UnknownEnumMixin, StrEnum):
     The aggregation to apply to a metric, can be one of the following:
 
     - `VOLUME` - The volume of events for this metric.
-
     - `RATE` - The rate for this metric relative to the `SEND` metric
       volume.
     """
@@ -852,10 +2414,9 @@ class MetricDataError(_SerdeShape):
     """
     The query error code. Can be one of:
 
-    - `INTERNAL_FAILURE` -- Amazon SES has failed to process one of the
+    - `INTERNAL_FAILURE` – Amazon SES has failed to process one of the
       queries.
-
-    - `ACCESS_DENIED` -- You have insufficient access to retrieve metrics
+    - `ACCESS_DENIED` – You have insufficient access to retrieve metrics
       based on the given query.
     """
     message: str | None = ...
@@ -877,14 +2438,11 @@ class MetricDimensionName(UnknownEnumMixin, StrEnum):
     The `BatchGetMetricDataQuery` dimension name. This can be one of the
     following:
 
-    - `EMAIL_IDENTITY` -- The email identity used when sending messages.
-
-    - `CONFIGURATION_SET` -- The configuration set used when sending
-      messages (if one was used).
-
-    - `ISP` -- The recipient ISP (e.g. `Gmail`, `Yahoo`, etc.).
-
-    - `TENANT_NAME` -- The name of the tenant used when sending messages (if
+    - `EMAIL_IDENTITY` – The email identity used when sending messages.
+    - `CONFIGURATION_SET` – The configuration set used when sending messages
+      (if one was used).
+    - `ISP` – The recipient ISP (e.g. `Gmail`, `Yahoo`, etc.).
+    - `TENANT_NAME` – The name of the tenant used when sending messages (if
       one was used).
     """
 
@@ -949,13 +2507,10 @@ class MultiRegionEndpoint(_SerdeShape):
     """
     The status of the multi-region endpoint (global-endpoint).
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
     endpoint_id: str | None = ...
     """The ID of the multi-region endpoint (global-endpoint)."""
@@ -974,6 +2529,16 @@ class MultiRegionEndpoint(_SerdeShape):
     The time stamp of when the multi-region endpoint (global-endpoint) was
     last updated.
     """
+
+@dataclass(kw_only=True)
+class NoContactListOptions(_SerdeShape):
+    """
+    Specifies that Amazon SES applies no contact list or topic to emails
+    that you send using a configuration set.
+    """
+
+class NoContactListOptionsDict(TypedDict, total=False):
+    """Dictionary form of `NoContactListOptions`."""
 
 @dataclass(kw_only=True)
 class NotFoundException(ServiceError, _SerdeShape):
@@ -1146,12 +2711,11 @@ class PutAccountDeliveryAttributesInput(_SerdeShape):
     Amazon Web Services Region. This mode applies to email that you send
     from shared IP addresses. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
     """
 
@@ -1164,12 +2728,11 @@ class PutAccountDeliveryAttributesInputDict(TypedDict, total=False):
     Amazon Web Services Region. This mode applies to email that you send
     from shared IP addresses. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
     """
 
@@ -1289,11 +2852,8 @@ class PutAccountPricingAttributesInput(_SerdeShape):
     Can be one of the following:
 
     - `NONE`
-
     - `ESSENTIALS`
-
     - `PRO`
-
     - `ENTERPRISE`
     """
 
@@ -1307,11 +2867,8 @@ class PutAccountPricingAttributesInputDict(TypedDict, total=False):
     Can be one of the following:
 
     - `NONE`
-
     - `ESSENTIALS`
-
     - `PRO`
-
     - `ENTERPRISE`
     """
 
@@ -1340,9 +2897,9 @@ class PutAccountSendingAttributesInput(_SerdeShape):
     to enable email sending, or set to `false` to disable email sending.
 
     Note:
-        If Amazon Web Services paused your account's ability to send email, you
-        can't use this operation to resume your account's ability to send
-        email.
+        If Amazon Web Services paused your account's ability to send email,
+        you can't use this operation to resume your account's ability to
+        send email.
     """
 
 class PutAccountSendingAttributesInputDict(TypedDict, total=False):
@@ -1354,9 +2911,9 @@ class PutAccountSendingAttributesInputDict(TypedDict, total=False):
     to enable email sending, or set to `false` to disable email sending.
 
     Note:
-        If Amazon Web Services paused your account's ability to send email, you
-        can't use this operation to resume your account's ability to send
-        email.
+        If Amazon Web Services paused your account's ability to send email,
+        you can't use this operation to resume your account's ability to
+        send email.
     """
 
 @dataclass(kw_only=True)
@@ -1384,11 +2941,10 @@ class PutAccountSuppressionAttributesInput(_SerdeShape):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -1407,11 +2963,10 @@ class PutAccountSuppressionAttributesInputDict(TypedDict, total=False):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -1509,10 +3064,10 @@ class PutConfigurationSetArchivingOptionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class PutConfigurationSetDeliveryOptionsInput(_SerdeShape):
-    """A request to associate a configuration set with a dedicated IP pool."""
+    """A request to change the delivery options for a configuration set."""
 
     configuration_set_name: str | None = ...
-    """The name of the configuration set to associate with a dedicated IP pool."""
+    """The name of the configuration set to change the delivery options for."""
     tls_policy: str | None = ...
     """
     Specifies whether messages that use the configuration set are required
@@ -1539,15 +3094,13 @@ class PutConfigurationSetDeliveryOptionsInput(_SerdeShape):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
     If you don't specify a value, the current value doesn't change.
@@ -1557,7 +3110,7 @@ class PutConfigurationSetDeliveryOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `PutConfigurationSetDeliveryOptionsInput`."""
 
     configuration_set_name: Required[str]
-    """The name of the configuration set to associate with a dedicated IP pool."""
+    """The name of the configuration set to change the delivery options for."""
     tls_policy: str | None
     """
     Specifies whether messages that use the configuration set are required
@@ -1584,15 +3137,13 @@ class PutConfigurationSetDeliveryOptionsInputDict(TypedDict, total=False):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
     If you don't specify a value, the current value doesn't change.
@@ -1721,9 +3272,8 @@ class PutConfigurationSetSuppressionOptionsInput(_SerdeShape):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     suppressed_reasons: list[str] | None = ...
     """
@@ -1731,11 +3281,10 @@ class PutConfigurationSetSuppressionOptionsInput(_SerdeShape):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -1760,9 +3309,8 @@ class PutConfigurationSetSuppressionOptionsInputDict(TypedDict, total=False):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     suppressed_reasons: Sequence[str] | None
     """
@@ -1770,11 +3318,10 @@ class PutConfigurationSetSuppressionOptionsInputDict(TypedDict, total=False):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -1894,8 +3441,8 @@ class PutDedicatedIpInPoolInput(_SerdeShape):
     ip: str | None = ...
     """
     The IP address that you want to move to the dedicated IP pool. The value
-    you specify has to be a dedicated IP address that's associated with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's associated with your
+    Amazon Web Services account.
     """
     destination_pool_name: str | None = ...
     """
@@ -1909,8 +3456,8 @@ class PutDedicatedIpInPoolInputDict(TypedDict, total=False):
     ip: Required[str]
     """
     The IP address that you want to move to the dedicated IP pool. The value
-    you specify has to be a dedicated IP address that's associated with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's associated with your
+    Amazon Web Services account.
     """
     destination_pool_name: Required[str]
     """
@@ -1944,7 +3491,8 @@ class PutDedicatedIpPoolScalingAttributesInput(_SerdeShape):
     The scaling mode to apply to the dedicated IP pool.
 
     Note:
-        Changing the scaling mode from `MANAGED` to `STANDARD` is not supported.
+        Changing the scaling mode from `MANAGED` to `STANDARD` is not
+        supported.
     """
 
 class PutDedicatedIpPoolScalingAttributesInputDict(TypedDict, total=False):
@@ -1957,7 +3505,8 @@ class PutDedicatedIpPoolScalingAttributesInputDict(TypedDict, total=False):
     The scaling mode to apply to the dedicated IP pool.
 
     Note:
-        Changing the scaling mode from `MANAGED` to `STANDARD` is not supported.
+        Changing the scaling mode from `MANAGED` to `STANDARD` is not
+        supported.
     """
 
 @dataclass(kw_only=True)
@@ -2175,10 +3724,9 @@ class PutEmailIdentityDkimSigningAttributesInput(_SerdeShape):
     The method to use to configure DKIM for the identity. There are the
     following possible values:
 
-    - `AWS_SES` -- Configure DKIM for the identity by using [Easy
-      DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
-
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `AWS_SES` – Configure DKIM for the identity by using [Easy
+    DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
     """
     signing_attributes: DkimSigningAttributes | None = ...
@@ -2200,10 +3748,9 @@ class PutEmailIdentityDkimSigningAttributesInputDict(TypedDict, total=False):
     The method to use to configure DKIM for the identity. There are the
     following possible values:
 
-    - `AWS_SES` -- Configure DKIM for the identity by using [Easy
-      DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
-
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `AWS_SES` – Configure DKIM for the identity by using [Easy
+    DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
     """
     signing_attributes: DkimSigningAttributes | DkimSigningAttributesDict | None
@@ -2240,20 +3787,16 @@ class PutEmailIdentityDkimSigningAttributesOutput(_SerdeShape):
 
     The status can be one of the following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet detected the DKIM records in the DNS configuration for the
       domain.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed. This typically occurs
-      when Amazon SES fails to find the DKIM records in the DNS
-      configuration of the domain.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed. This typically occurs when
+      Amazon SES fails to find the DKIM records in the DNS configuration of
+      the domain.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the DKIM authentication status of the domain.
-
-    - `NOT_STARTED` -- The DKIM verification process hasn't been initiated
+    - `NOT_STARTED` – The DKIM verification process hasn't been initiated
       for the domain.
     """
     dkim_tokens: list[str] | None = ...
@@ -2284,11 +3827,14 @@ class PutEmailIdentityDkimSigningAttributesOutput(_SerdeShape):
     When configuring DKIM for your domain, create CNAME records in your DNS
     that point to the selectors in this hosted zone. For example:
 
-    ` selector1._domainkey.yourdomain.com CNAME selector1.``<signinghostedzone>`{=html}` `
+    ` selector1._domainkey.yourdomain.com CNAME
+    selector1.<SigningHostedZone> `
 
-    ` selector2._domainkey.yourdomain.com CNAME selector2.``<signinghostedzone>`{=html}` `
+    ` selector2._domainkey.yourdomain.com CNAME
+    selector2.<SigningHostedZone> `
 
-    ` selector3._domainkey.yourdomain.com CNAME selector3.``<signinghostedzone>`{=html}` `
+    ` selector3._domainkey.yourdomain.com CNAME
+    selector3.<SigningHostedZone> `
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2372,10 +3918,8 @@ class PutEmailIdentityMailFromAttributesInput(_SerdeShape):
     The MAIL FROM domain must meet the following criteria:
 
     - It has to be a subdomain of the verified identity.
-
     - It can't be used to receive email.
-
-    - It can't be used in a \"From\" address if the MAIL FROM domain is a
+    - It can't be used in a "From" address if the MAIL FROM domain is a
       destination for feedback forwarding emails.
     """
     behavior_on_mx_failure: str | None = ...
@@ -2402,10 +3946,8 @@ class PutEmailIdentityMailFromAttributesInputDict(TypedDict, total=False):
     The MAIL FROM domain must meet the following criteria:
 
     - It has to be a subdomain of the verified identity.
-
     - It can't be used to receive email.
-
-    - It can't be used in a \"From\" address if the MAIL FROM domain is a
+    - It can't be used in a "From" address if the MAIL FROM domain is a
       destination for feedback forwarding emails.
     """
     behavior_on_mx_failure: str | None
@@ -2507,10 +4049,9 @@ class PutTenantSuppressionAttributesInput(_SerdeShape):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None = ...
@@ -2535,10 +4076,9 @@ class PutTenantSuppressionAttributesInputDict(TypedDict, total=False):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None
@@ -2581,23 +4121,17 @@ class RawMessage(_SerdeShape):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be in a file format that the Amazon SES supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -2612,23 +4146,17 @@ class RawMessageDict(TypedDict, total=False):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be in a file format that the Amazon SES supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -2636,12 +4164,16 @@ class RawMessageDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class Recommendation(_SerdeShape):
-    """A recommendation generated for your account."""
+    """
+    A recommendation generated for your account.
+
+    `RecommendationId`, `Title`, and `Vital` are optional fields.
+    """
 
     resource_arn: str | None = ...
     """
-    The resource affected by the recommendation, with values like
-    `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
+    The optional `ARN` of the resource affected by the recommendation, for
+    example `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
     """
     type: str | None = ...
     """
@@ -2650,11 +4182,14 @@ class Recommendation(_SerdeShape):
     """
     description: str | None = ...
     """
-    The recommendation description / disambiguator - e.g. `DKIM1` and
-    `DKIM2` are different recommendations about your DKIM setup.
+    A description of the problem or a code identifying the specific issue,
+    such as `DKIM1` or `DKIM2`.
     """
     status: str | None = ...
-    """The recommendation status, with values like `OPEN` or `FIXED`."""
+    """
+    The status of the recommendation. See `RecommendationStatus` for
+    possible values.
+    """
     created_timestamp: datetime | None = ...
     """
     The first time this issue was encountered and the recommendation was
@@ -2663,15 +4198,169 @@ class Recommendation(_SerdeShape):
     last_updated_timestamp: datetime | None = ...
     """The last time the recommendation was updated."""
     impact: str | None = ...
-    """The recommendation impact, with values like `HIGH` or `LOW`."""
+    """
+    How much the recommendation affects your sending. Possible values are
+    `NONE`, `LOW`, `MEDIUM`, `HIGH`, and `CRITICAL`.
+    """
+    recommendation_id: str | None = ...
+    """
+    The ID of the recommendation, when available. Use an ID returned by
+    Amazon SES to call `GetRecommendation`, `UpdateRecommendation`, and
+    `ListRecommendationEvents`. `GetHealth` also returns IDs for
+    recommendations associated with a health issue. The recommendation ID is
+    the only identifier these operations accept.
+    """
+    title: str | None = ...
+    """A one-line summary of the recommendation."""
+    vital: str | None = ...
+    """
+    The aspect of email deliverability that the recommendation concerns:
+    `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+    """
+
+@dataclass(kw_only=True)
+class RecommendationAction(_SerdeShape):
+    """The change that Amazon SES proposes to fix a recommendation."""
+
+    description: str
+    """A description of the proposed change."""
+    action_type: str
+    """
+    Amazon SES returns `SES_MANAGED` for changes it can make.
+    `CUSTOMER_MANAGED` is reserved.
+    """
+    status: str
+    """
+    The execution status of the action. Amazon SES returns `PENDING`,
+    `IN_PROGRESS`, or `SUCCESS`. `FAILED` is reserved. `SUCCESS` means the
+    action completed. The recommendation becomes `FIXED` when its success
+    condition is met. The recommendation's status reflects its lifecycle,
+    including any decision you record.
+    """
+    reversibility: str | None = ...
+    """
+    Whether the change itself is reversible. Undo through
+    `UpdateRecommendation` is unavailable, including for actions marked
+    `REVERSIBLE`.
+    """
+
+class RecommendationActionMode(UnknownEnumMixin, StrEnum):
+    MANUAL = "MANUAL"
+    AUTO = "AUTO"
+
+class RecommendationActionReversibility(UnknownEnumMixin, StrEnum):
+    REVERSIBLE = "REVERSIBLE"
+    NOT_REVERSIBLE = "NOT_REVERSIBLE"
+
+class RecommendationActionStatus(UnknownEnumMixin, StrEnum):
+    PENDING = "PENDING"
+    IN_PROGRESS = "IN_PROGRESS"
+    SUCCESS = "SUCCESS"
+    FAILED = "FAILED"
+
+class RecommendationActionType(UnknownEnumMixin, StrEnum):
+    SES_MANAGED = "SES_MANAGED"
+    CUSTOMER_MANAGED = "CUSTOMER_MANAGED"
+
+class RecommendationDecision(UnknownEnumMixin, StrEnum):
+    ACCEPTED = "ACCEPTED"
+    REJECTED = "REJECTED"
+    REVERTED = "REVERTED"
+
+@dataclass(kw_only=True)
+class RecommendationDetails(_SerdeShape):
+    """
+    Details about a recommendation, including its deliverability category,
+    success condition, and proposed action.
+    """
+
+    recommendation_id: str
+    """The ID of the recommendation."""
+    title: str | None = ...
+    """A one-line summary of the recommendation."""
+    resource_arn: str | None = ...
+    """The optional `ARN` of the resource affected by the recommendation."""
+    type: str | None = ...
+    """The recommendation type."""
+    description: str | None = ...
+    """A description of the problem and how to address it."""
+    status: str
+    """The status of the recommendation."""
+    impact: str | None = ...
+    """
+    How much the problem affects your sending: `NONE`, `LOW`, `MEDIUM`,
+    `HIGH`, or `CRITICAL`.
+    """
+    vital: str | None = ...
+    """
+    The aspect of email deliverability that the recommendation concerns:
+    `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+    """
+    success_condition: str | None = ...
+    """
+    The condition that must be met for Amazon SES to mark the recommendation
+    `FIXED`.
+    """
+    created_timestamp: datetime | None = ...
+    """The time when Amazon SES first found the problem."""
+    last_updated_timestamp: datetime | None = ...
+    """The time when the recommendation last changed."""
+    action: RecommendationAction | None = ...
+    """The optional change that Amazon SES proposes to fix the recommendation."""
+
+@dataclass(kw_only=True)
+class RecommendationEvent(_SerdeShape):
+    """An event in the history of a recommendation."""
+
+    event_id: str
+    """The ID of the event."""
+    type: str
+    """The type of the event: `EVIDENCE`, `ACTION`, or `OUTCOME`."""
+    timestamp: datetime
+    """The time when the event occurred."""
+    description: str
+    """A sentence that describes the event."""
+    metadata: dict[str, list[str]] | None = ...
+    """
+    Data about the event that depends on the recommendation type, such as
+    the email addresses or message IDs in the evidence. Each name has one or
+    more values.
+    """
+
+class RecommendationEventType(UnknownEnumMixin, StrEnum):
+    """
+    The type of a recommendation event. `EVIDENCE` records what Amazon SES
+    observed. `ACTION` records a decision or a change. `OUTCOME` records
+    what Amazon SES observed after a change.
+    """
+
+    EVIDENCE = "EVIDENCE"
+    ACTION = "ACTION"
+    OUTCOME = "OUTCOME"
 
 class RecommendationImpact(UnknownEnumMixin, StrEnum):
     LOW = "LOW"
     HIGH = "HIGH"
+    NONE = "NONE"
+    MEDIUM = "MEDIUM"
+    CRITICAL = "CRITICAL"
 
 class RecommendationStatus(UnknownEnumMixin, StrEnum):
+    """
+    The status of a recommendation. `OPEN` means the issue is outstanding.
+    `PENDING_REVIEW` means a proposed action awaits your decision.
+    `ACCEPTED` and `REJECTED` record your decision. `MONITORING` means that
+    Amazon SES is checking whether the change resolves the issue. `FIXED`
+    means the issue is resolved. `REVERTED` is reserved.
+    """
+
     OPEN = "OPEN"
     FIXED = "FIXED"
+    PENDING_REVIEW = "PENDING_REVIEW"
+    ACCEPTED = "ACCEPTED"
+    REJECTED = "REJECTED"
+    MONITORING = "MONITORING"
+    REVERTED = "REVERTED"
 
 class RecommendationType(UnknownEnumMixin, StrEnum):
     DKIM = "DKIM"
@@ -2783,13 +4472,10 @@ class ReputationEntityFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing reputation entities. This can be one
     of the following:
 
-    - `ENTITY_TYPE` -- Filter by entity type.
-
-    - `REPUTATION_IMPACT` -- Filter by reputation impact level.
-
-    - `SENDING_STATUS` -- Filter by aggregate sending status.
-
-    - `ENTITY_REFERENCE_PREFIX` -- Filter by entity reference prefix.
+    - `ENTITY_TYPE` – Filter by entity type.
+    - `REPUTATION_IMPACT` – Filter by reputation impact level.
+    - `SENDING_STATUS` – Filter by aggregate sending status.
+    - `ENTITY_REFERENCE_PREFIX` – Filter by entity reference prefix.
     """
 
     ENTITY_TYPE = "ENTITY_TYPE"
@@ -2868,10 +4554,8 @@ class ResourceType(UnknownEnumMixin, StrEnum):
 
     - `EMAIL_IDENTITY` - An email address or domain that you use to send
       email.
-
     - `CONFIGURATION_SET` - A set of rules that you can apply to emails you
       send.
-
     - `EMAIL_TEMPLATE` - A template that defines the content of an email
       message.
     """
@@ -2889,16 +4573,13 @@ class ReviewDetails(_SerdeShape):
     The status of the latest review of your account. The status can be one
     of the following:
 
-    - `PENDING` -- We have received your appeal and are in the process of
+    - `PENDING` – We have received your appeal and are in the process of
       reviewing it.
-
-    - `GRANTED` -- Your appeal has been reviewed and your production access
+    - `GRANTED` – Your appeal has been reviewed and your production access
       has been granted.
-
-    - `DENIED` -- Your appeal has been reviewed and your production access
+    - `DENIED` – Your appeal has been reviewed and your production access
       has been denied.
-
-    - `FAILED` -- An internal error occurred and we didn't receive your
+    - `FAILED` – An internal error occurred and we didn't receive your
       appeal. You can submit your appeal again.
     """
     case_id: str | None = ...
@@ -2953,7 +4634,7 @@ class SendBulkEmailInput(_SerdeShape):
 
     from_email_address: str | None = ...
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None = ...
@@ -2976,7 +4657,7 @@ class SendBulkEmailInput(_SerdeShape):
     """
     reply_to_addresses: list[str] | None = ...
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None = ...
@@ -3026,15 +4707,15 @@ class SendBulkEmailInput(_SerdeShape):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     configuration_overrides: ConfigurationOverrides | None = ...
     """
     An object that overrides, for the messages in this request only,
     settings that would otherwise apply to them. The overrides apply to
-    every message in the request. Each setting that you don't override
-    keeps the value that already applies.
+    every message in the request. Each setting that you don't override keeps
+    the value that already applies.
     """
 
 class SendBulkEmailInputDict(TypedDict, total=False):
@@ -3042,7 +4723,7 @@ class SendBulkEmailInputDict(TypedDict, total=False):
 
     from_email_address: str | None
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None
@@ -3065,7 +4746,7 @@ class SendBulkEmailInputDict(TypedDict, total=False):
     """
     reply_to_addresses: Sequence[str] | None
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None
@@ -3115,15 +4796,15 @@ class SendBulkEmailInputDict(TypedDict, total=False):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     configuration_overrides: ConfigurationOverrides | ConfigurationOverridesDict | None
     """
     An object that overrides, for the messages in this request only,
     settings that would otherwise apply to them. The overrides apply to
-    every message in the request. Each setting that you don't override
-    keeps the value that already applies.
+    every message in the request. Each setting that you don't override keeps
+    the value that already applies.
     """
 
 @dataclass(kw_only=True)
@@ -3200,7 +4881,7 @@ class SendEmailInput(_SerdeShape):
 
     from_email_address: str | None = ...
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None = ...
@@ -3229,7 +4910,7 @@ class SendEmailInput(_SerdeShape):
     """An object that contains the recipients of the email message."""
     reply_to_addresses: list[str] | None = ...
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None = ...
@@ -3277,13 +4958,15 @@ class SendEmailInput(_SerdeShape):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     list_management_options: ListManagementOptions | None = ...
     """
     An object used to specify a list or topic to which an email belongs,
-    which will be used when a contact chooses to unsubscribe.
+    which will be used when a contact chooses to unsubscribe. If the
+    configuration set that the email uses specifies `ContactListOptions`,
+    this value overrides it for this email.
     """
     configuration_overrides: ConfigurationOverrides | None = ...
     """
@@ -3297,7 +4980,7 @@ class SendEmailInputDict(TypedDict, total=False):
 
     from_email_address: str | None
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None
@@ -3326,7 +5009,7 @@ class SendEmailInputDict(TypedDict, total=False):
     """An object that contains the recipients of the email message."""
     reply_to_addresses: Sequence[str] | None
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None
@@ -3374,13 +5057,15 @@ class SendEmailInputDict(TypedDict, total=False):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     list_management_options: ListManagementOptions | ListManagementOptionsDict | None
     """
     An object used to specify a list or topic to which an email belongs,
-    which will be used when a contact chooses to unsubscribe.
+    which will be used when a contact chooses to unsubscribe. If the
+    configuration set that the email uses specifies `ContactListOptions`,
+    this value overrides it for this email.
     """
     configuration_overrides: ConfigurationOverrides | ConfigurationOverridesDict | None
     """
@@ -3440,8 +5125,8 @@ class SendingOptionsDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class SendingPausedException(ServiceError, _SerdeShape):
     """
-    The message can't be sent because the account's ability to send email
-    is currently paused.
+    The message can't be sent because the account's ability to send email is
+    currently paused.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3457,11 +5142,9 @@ class SendingStatus(UnknownEnumMixin, StrEnum):
     The sending status for a reputation entity. This can be one of the
     following:
 
-    - `ENABLED` -- Sending is allowed for this entity.
-
-    - `DISABLED` -- Sending is prevented for this entity.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for this entity.
+    - `DISABLED` – Sending is prevented for this entity.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
 
@@ -3512,7 +5195,7 @@ class SignatureFormat(UnknownEnumMixin, StrEnum):
     The format of the S/MIME signature that's applied to a message. The
     following value is supported:
 
-    - `DETACHED` -- The signature is carried in a separate MIME part
+    - `DETACHED` – The signature is carried in a separate MIME part
       alongside the signed content.
     """
 
@@ -3642,17 +5325,18 @@ class SOARecord(_SerdeShape):
     serial_number: int | None = ...
     """Serial number from the SOA record."""
 
+class SortOrder(UnknownEnumMixin, StrEnum):
+    ASCENDING = "ASCENDING"
+    DESCENDING = "DESCENDING"
+
 class Status(UnknownEnumMixin, StrEnum):
     """
     The status of the multi-region endpoint (global-endpoint).
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
 
     CREATING = "CREATING"
@@ -3671,11 +5355,9 @@ class StatusRecord(_SerdeShape):
     """
     The current sending status. This can be one of the following:
 
-    - `ENABLED` -- Sending is allowed.
-
-    - `DISABLED` -- Sending is prevented.
-
-    - `REINSTATED` -- Sending is allowed even with active reputation
+    - `ENABLED` – Sending is allowed.
+    - `DISABLED` – Sending is prevented.
+    - `REINSTATED` – Sending is allowed even with active reputation
       findings.
     """
     cause: str | None = ...
@@ -3751,8 +5433,8 @@ class SuppressedDestinationSummary(_SerdeShape):
 
     email_address: str
     """
-    The email address that's on the suppression list for your account or
-    for a specific tenant.
+    The email address that's on the suppression list for your account or for
+    a specific tenant.
     """
     reason: str
     """
@@ -3778,11 +5460,10 @@ class SuppressionAttributes(_SerdeShape):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -3847,13 +5528,11 @@ class SuppressionConfidenceVerdictThreshold(UnknownEnumMixin, StrEnum):
     """
     The confidence level threshold for suppression validation:
 
-    - `MEDIUM` -- Allows emails to be sent to addresses with medium or high
+    - `MEDIUM` – Allows emails to be sent to addresses with medium or high
       delivery likelihood.
-
-    - `HIGH` -- Allows emails to be sent only to addresses with high
-      delivery likelihood.
-
-    - `MANAGED` -- Managed confidence threshold where Amazon SES
+    - `HIGH` – Allows emails to be sent only to addresses with high delivery
+      likelihood.
+    - `MANAGED` – Managed confidence threshold where Amazon SES
       automatically determines the appropriate level.
     """
 
@@ -3872,7 +5551,6 @@ class SuppressionListDestination(_SerdeShape):
 
     - PUT: add the addresses to the suppression list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the suppression list.
     """
 
@@ -3886,7 +5564,6 @@ class SuppressionListDestinationDict(TypedDict, total=False):
 
     - PUT: add the addresses to the suppression list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the suppression list.
     """
 
@@ -3896,7 +5573,6 @@ class SuppressionListImportAction(UnknownEnumMixin, StrEnum):
     values:
 
     - PUT: add the addresses to the suppression list.
-
     - DELETE: remove the address from the suppression list.
     """
 
@@ -3908,11 +5584,10 @@ class SuppressionListReason(UnknownEnumMixin, StrEnum):
     The reason that the address was added to the suppression list for your
     account or for a specific tenant. The value can be one of the following:
 
-    - `COMPLAINT` -- Amazon SES added an email address to the suppression
+    - `COMPLAINT` – Amazon SES added an email address to the suppression
       list for your account or for a specific tenant because a message sent
       to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES added an email address to the suppression list
+    - `BOUNCE` – Amazon SES added an email address to the suppression list
       for your account or for a specific tenant because a message sent to
       that address results in a hard bounce.
     """
@@ -3925,9 +5600,8 @@ class SuppressionListScope(UnknownEnumMixin, StrEnum):
     The suppression scope that determines which suppression list Amazon SES
     uses. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's own suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's own suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
 
     ACCOUNT = "ACCOUNT"
@@ -3946,11 +5620,10 @@ class SuppressionOptions(_SerdeShape):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -3960,9 +5633,8 @@ class SuppressionOptions(_SerdeShape):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     validation_options: SuppressionValidationOptions | None = ...
     """Contains validation options for email address suppression."""
@@ -3976,11 +5648,10 @@ class SuppressionOptionsDict(TypedDict, total=False):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -3990,9 +5661,8 @@ class SuppressionOptionsDict(TypedDict, total=False):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     validation_options: (
         SuppressionValidationOptions | SuppressionValidationOptionsDict | None
@@ -4041,31 +5711,28 @@ class SuppressionValidationOptionsDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class Tag(_SerdeShape):
     """
-    An object that defines the tags that are associated with a resource.
-    A *tag* is a label that you optionally define and associate with a
+    An object that defines the tags that are associated with a resource. A
+    *tag* is a label that you optionally define and associate with a
     resource. Tags can help you categorize and manage resources in different
     ways, such as by purpose, owner, environment, or other criteria. A
     resource can have as many as 50 tags.
 
-    Each tag consists of a required *tag key* and an associated *tag value*,
+    Each tag consists of a required *tag key* and an associated *tag value*,
     both of which you define. A tag key is a general label that acts as a
     category for a more specific tag value. A tag value acts as a descriptor
     within a tag key. A tag key can contain as many as 128 characters. A tag
     value can contain as many as 256 characters. The characters can be
-    Unicode letters, digits, white space, or one of the following symbols:
-    _ . : / = + -. The following additional restrictions apply to tags:
+    Unicode letters, digits, white space, or one of the following symbols: _
+    . : / = + -. The following additional restrictions apply to tags:
 
     - Tag keys and values are case sensitive.
-
     - For each associated resource, each tag key must be unique and it can
       have only one value.
-
-    - The `aws:` prefix is reserved for use by Amazon Web Services; you
-      can't use it in any tag keys or values that you define. In addition,
-      you can't edit or remove tag keys or values that use this prefix.
-      Tags that use this prefix don't count against the limit of 50 tags per
+    - The `aws:` prefix is reserved for use by Amazon Web Services; you
+      can’t use it in any tag keys or values that you define. In addition,
+      you can't edit or remove tag keys or values that use this prefix. Tags
+      that use this prefix don’t count against the limit of 50 tags per
       resource.
-
     - You can associate tags with public or shared resources, but the tags
       are available only for your Amazon Web Services account, not any other
       accounts that share the resource. In addition, the tags are available
@@ -4083,8 +5750,8 @@ class Tag(_SerdeShape):
     The optional part of a key-value pair that defines a tag. The maximum
     length of a tag value is 256 characters. The minimum length is 0
     characters. If you don't want a resource to have a specific tag value,
-    don't specify a value for this parameter. If you don't specify a
-    value, Amazon SES sets the value to an empty string.
+    don't specify a value for this parameter. If you don't specify a value,
+    Amazon SES sets the value to an empty string.
     """
 
 class TagDict(TypedDict, total=False):
@@ -4100,8 +5767,8 @@ class TagDict(TypedDict, total=False):
     The optional part of a key-value pair that defines a tag. The maximum
     length of a tag value is 256 characters. The minimum length is 0
     characters. If you don't want a resource to have a specific tag value,
-    don't specify a value for this parameter. If you don't specify a
-    value, Amazon SES sets the value to an empty string.
+    don't specify a value for this parameter. If you don't specify a value,
+    Amazon SES sets the value to an empty string.
     """
 
 @dataclass(kw_only=True)
@@ -4173,9 +5840,9 @@ class Template(_SerdeShape):
     The content of the template.
 
     Note:
-        Amazon SES supports only simple substitions when you send email using
-        the `SendEmail` or `SendBulkEmail` operations and you provide the full
-        template content in the request.
+        Amazon SES supports only simple substitions when you send email
+        using the `SendEmail` or `SendBulkEmail` operations and you provide
+        the full template content in the request.
     """
     template_data: str | None = ...
     """
@@ -4207,9 +5874,9 @@ class TemplateDict(TypedDict, total=False):
     The content of the template.
 
     Note:
-        Amazon SES supports only simple substitions when you send email using
-        the `SendEmail` or `SendBulkEmail` operations and you provide the full
-        template content in the request.
+        Amazon SES supports only simple substitions when you send email
+        using the `SendEmail` or `SendBulkEmail` operations and you provide
+        the full template content in the request.
     """
     template_data: str | None
     """
@@ -4247,11 +5914,9 @@ class Tenant(_SerdeShape):
     """
     The status of sending capability for the tenant:
 
-    - `ENABLED` -- Sending is allowed for the tenant.
-
-    - `DISABLED` -- Sending is prevented for the tenant.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for the tenant.
+    - `DISABLED` – Sending is prevented for the tenant.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
     suppression_attributes: TenantSuppressionAttributes | None = ...
@@ -4276,11 +5941,9 @@ class TenantInfo(_SerdeShape):
     """
     The status of sending capability for the tenant:
 
-    - `ENABLED` -- Sending is allowed for the tenant.
-
-    - `DISABLED` -- Sending is prevented for the tenant.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for the tenant.
+    - `DISABLED` – Sending is prevented for the tenant.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
 
@@ -4312,19 +5975,17 @@ class TenantSuppressionAttributes(_SerdeShape):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None = ...
     """
     The suppression scope for the tenant. Can be one of the following:
 
-    - `TENANT` -- The tenant uses its own suppression list.
-
-    - `ACCOUNT` -- The tenant uses the account-level suppression list.
+    - `TENANT` – The tenant uses its own suppression list.
+    - `ACCOUNT` – The tenant uses the account-level suppression list.
 
     Note:
         If you don't specify a suppression scope, the tenant defaults to
@@ -4340,19 +6001,17 @@ class TenantSuppressionAttributesDict(TypedDict, total=False):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None
     """
     The suppression scope for the tenant. Can be one of the following:
 
-    - `TENANT` -- The tenant uses its own suppression list.
-
-    - `ACCOUNT` -- The tenant uses the account-level suppression list.
+    - `TENANT` – The tenant uses its own suppression list.
+    - `ACCOUNT` – The tenant uses the account-level suppression list.
 
     Note:
         If you don't specify a suppression scope, the tenant defaults to
@@ -4447,6 +6106,24 @@ class Topic(_SerdeShape):
     The default subscription status to be applied to a contact if the
     contact has not noted their preference for subscribing to a topic.
     """
+    subscription_management: str | None = ...
+    """
+    Specifies whether Amazon SES manages subscriptions for the topic. If the
+    value is `DISABLED`, Amazon SES doesn't add an unsubscribe link or
+    unsubscribe headers for the topic to your emails, and doesn't check
+    subscriptions to the topic before it sends. If you don't specify a
+    value, the topic uses `ENABLED`.
+
+    You set this value when you create the topic. An `UpdateContactList`
+    request that specifies a different value for an existing topic fails. If
+    you don't specify a value, or you specify the stored value, the stored
+    value doesn't change.
+
+    A topic whose value is `DISABLED` isn't in `TopicDefaultPreferences`,
+    and isn't in the `TopicPreferences` of a `GetContact` or `ListContacts`
+    response, even when the contact has an explicit preference for it.
+    Amazon SES still stores that preference.
+    """
 
 class TopicDict(TypedDict, total=False):
     """Dictionary form of `Topic`."""
@@ -4461,6 +6138,24 @@ class TopicDict(TypedDict, total=False):
     """
     The default subscription status to be applied to a contact if the
     contact has not noted their preference for subscribing to a topic.
+    """
+    subscription_management: str | None
+    """
+    Specifies whether Amazon SES manages subscriptions for the topic. If the
+    value is `DISABLED`, Amazon SES doesn't add an unsubscribe link or
+    unsubscribe headers for the topic to your emails, and doesn't check
+    subscriptions to the topic before it sends. If you don't specify a
+    value, the topic uses `ENABLED`.
+
+    You set this value when you create the topic. An `UpdateContactList`
+    request that specifies a different value for an existing topic fails. If
+    you don't specify a value, or you specify the stored value, the stored
+    value doesn't change.
+
+    A topic whose value is `DISABLED` isn't in `TopicDefaultPreferences`,
+    and isn't in the `TopicPreferences` of a `GetContact` or `ListContacts`
+    response, even when the contact has an explicit preference for it.
+    Amazon SES still stores that preference.
     """
 
 @dataclass(kw_only=True)
@@ -4496,8 +6191,8 @@ class TopicPreference(_SerdeShape):
     """The name of the topic."""
     subscription_status: str
     """
-    The contact's subscription status to a topic which is either `OPT_IN`
-    or `OPT_OUT`.
+    The contact's subscription status to a topic which is either `OPT_IN` or
+    `OPT_OUT`.
     """
 
 class TopicPreferenceDict(TypedDict, total=False):
@@ -4507,8 +6202,8 @@ class TopicPreferenceDict(TypedDict, total=False):
     """The name of the topic."""
     subscription_status: Required[str]
     """
-    The contact's subscription status to a topic which is either `OPT_IN`
-    or `OPT_OUT`.
+    The contact's subscription status to a topic which is either `OPT_IN` or
+    `OPT_OUT`.
     """
 
 @dataclass(kw_only=True)
@@ -4539,11 +6234,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Specifies whether Amazon SES tracks when the recipient opens this
     message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks opens for this message, even when your
+    - `ENABLED` – Amazon SES tracks opens for this message, even when your
       account-level and configuration set settings don't enable open
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track opens for this message, even
+    - `DISABLED` – Amazon SES doesn't track opens for this message, even
       when your account-level or configuration set settings enable open
       tracking. Amazon SES doesn't add the tracking image to the message.
 
@@ -4555,11 +6249,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Specifies whether Amazon SES tracks when the recipient clicks a link in
     this message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks clicks for this message, even when your
+    - `ENABLED` – Amazon SES tracks clicks for this message, even when your
       account-level and configuration set settings don't enable click
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track clicks for this message, even
+    - `DISABLED` – Amazon SES doesn't track clicks for this message, even
       when your account-level or configuration set settings enable click
       tracking. Amazon SES doesn't rewrite the links in the message.
 
@@ -4569,10 +6262,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Note:
         Enabling open or click tracking with an override doesn't create an
         event destination. Amazon SES records the resulting open and click
-        events in VDM, where you can review them using VDM metrics and Message
-        Insights. To also receive these events at a destination that you own,
-        the configuration set that the message uses must have an event
-        destination that publishes open and click events.
+        events in VDM, where you can review them using VDM metrics and
+        Message Insights. To also receive these events at a destination that
+        you own, the configuration set that the message uses must have an
+        event destination that publishes open and click events.
     """
 
 class TrackingConfigurationOverridesDict(TypedDict, total=False):
@@ -4583,11 +6276,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Specifies whether Amazon SES tracks when the recipient opens this
     message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks opens for this message, even when your
+    - `ENABLED` – Amazon SES tracks opens for this message, even when your
       account-level and configuration set settings don't enable open
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track opens for this message, even
+    - `DISABLED` – Amazon SES doesn't track opens for this message, even
       when your account-level or configuration set settings enable open
       tracking. Amazon SES doesn't add the tracking image to the message.
 
@@ -4599,11 +6291,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Specifies whether Amazon SES tracks when the recipient clicks a link in
     this message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks clicks for this message, even when your
+    - `ENABLED` – Amazon SES tracks clicks for this message, even when your
       account-level and configuration set settings don't enable click
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track clicks for this message, even
+    - `DISABLED` – Amazon SES doesn't track clicks for this message, even
       when your account-level or configuration set settings enable click
       tracking. Amazon SES doesn't rewrite the links in the message.
 
@@ -4613,10 +6304,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Note:
         Enabling open or click tracking with an override doesn't create an
         event destination. Amazon SES records the resulting open and click
-        events in VDM, where you can review them using VDM metrics and Message
-        Insights. To also receive these events at a destination that you own,
-        the configuration set that the message uses must have an event
-        destination that publishes open and click events.
+        events in VDM, where you can review them using VDM metrics and
+        Message Insights. To also receive these events at a destination that
+        you own, the configuration set that the message uses must have an
+        event destination that publishes open and click events.
     """
 
 @dataclass(kw_only=True)
@@ -4624,9 +6315,9 @@ class TrackingOptions(_SerdeShape):
     """
     An object that defines the tracking options for a configuration set.
     When you use the Amazon SES API v2 to send an email, it contains an
-    invisible image that's used to track when recipients open your email.
-    If your email contains links, those links are changed slightly in order
-    to track when recipients click them.
+    invisible image that's used to track when recipients open your email. If
+    your email contains links, those links are changed slightly in order to
+    track when recipients click them.
 
     These images and links include references to a domain operated by Amazon
     Web Services. You can optionally configure the Amazon SES to use a
@@ -4793,6 +6484,22 @@ class UpdateConfigurationSetInput(_SerdeShape):
     To change the custom tracking domain, use
     `PutConfigurationSetTrackingOptions`.
     """
+    contact_list_options: ContactListOptions | None = ...
+    """
+    An object that contains the contact list, and optionally the topic, that
+    Amazon SES applies to emails that you send using the configuration set.
+    If you specify this value, it replaces the stored value. To stop
+    applying a contact list or topic, specify `NoContactListOptions`.
+
+    If the contact list or the topic that you specify doesn't exist, the
+    request fails with a `NotFoundException`.
+
+    When you specify a contact list, Amazon SES API v2 authorizes the
+    request against both the configuration set and the contact list. Your
+    IAM policy must allow `ses:UpdateConfigurationSet` on the contact list's
+    ARN as well as on the configuration set's ARN. Otherwise, the request
+    fails with an `AccessDeniedException`.
+    """
 
 class UpdateConfigurationSetInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateConfigurationSetInput`."""
@@ -4813,6 +6520,22 @@ class UpdateConfigurationSetInputDict(TypedDict, total=False):
 
     To change the custom tracking domain, use
     `PutConfigurationSetTrackingOptions`.
+    """
+    contact_list_options: ContactListOptions | ContactListOptionsDict | None
+    """
+    An object that contains the contact list, and optionally the topic, that
+    Amazon SES applies to emails that you send using the configuration set.
+    If you specify this value, it replaces the stored value. To stop
+    applying a contact list or topic, specify `NoContactListOptions`.
+
+    If the contact list or the topic that you specify doesn't exist, the
+    request fails with a `NotFoundException`.
+
+    When you specify a contact list, Amazon SES API v2 authorizes the
+    request against both the configuration set and the contact list. Your
+    IAM policy must allow `ses:UpdateConfigurationSet` on the contact list's
+    ARN as well as on the configuration set's ARN. Otherwise, the request
+    fails with an `AccessDeniedException`.
     """
 
 @dataclass(kw_only=True)
@@ -4846,7 +6569,33 @@ class UpdateContactInput(_SerdeShape):
     contact list topics.
     """
     attributes_data: str | None = ...
-    """The attribute data attached to a contact."""
+    """
+    The attribute data attached to a contact. The value can have a maximum
+    of 1,000 characters.
+
+    If the contact list has a non-empty contact attributes schema, Amazon
+    SES API v2 rejects the request with a `BadRequestException` and doesn't
+    change the contact in any of the following cases:
+
+    - The attribute data isn't a single JSON object. Amazon SES API v2
+      rejects duplicate keys.
+    - The attribute data has a key, at any nesting level, that isn't in the
+      schema.
+    - A schema attribute's value isn't of its declared type. Attribute
+      values can't be arrays. To store several values, use separate
+      attributes.
+    - A nested schema attribute is sent as one dotted key, such as
+      `{"address.city": "Seattle"}` instead of
+      `{"address": {"city": "Seattle"}}`.
+
+    Schema attributes are optional, and a null value counts as an absent
+    attribute.
+    """
+    default_subscription_status: str | None = ...
+    """
+    The default subscription status of the contact. If you don't specify a
+    value, the stored value doesn't change.
+    """
 
 class UpdateContactInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateContactInput`."""
@@ -4863,7 +6612,33 @@ class UpdateContactInputDict(TypedDict, total=False):
     contact list topics.
     """
     attributes_data: str | None
-    """The attribute data attached to a contact."""
+    """
+    The attribute data attached to a contact. The value can have a maximum
+    of 1,000 characters.
+
+    If the contact list has a non-empty contact attributes schema, Amazon
+    SES API v2 rejects the request with a `BadRequestException` and doesn't
+    change the contact in any of the following cases:
+
+    - The attribute data isn't a single JSON object. Amazon SES API v2
+      rejects duplicate keys.
+    - The attribute data has a key, at any nesting level, that isn't in the
+      schema.
+    - A schema attribute's value isn't of its declared type. Attribute
+      values can't be arrays. To store several values, use separate
+      attributes.
+    - A nested schema attribute is sent as one dotted key, such as
+      `{"address.city": "Seattle"}` instead of
+      `{"address": {"city": "Seattle"}}`.
+
+    Schema attributes are optional, and a null value counts as an absent
+    attribute.
+    """
+    default_subscription_status: str | None
+    """
+    The default subscription status of the contact. If you don't specify a
+    value, the stored value doesn't change.
+    """
 
 @dataclass(kw_only=True)
 class UpdateContactListInput(_SerdeShape):
@@ -4878,6 +6653,44 @@ class UpdateContactListInput(_SerdeShape):
     """
     description: str | None = ...
     """A description of what the contact list is about."""
+    attributes_schema: dict[str, str] | None = ...
+    """
+    The contact attributes schema of the contact list. The schema maps each
+    attribute name to its type.
+
+    - If you don't specify this value, Amazon SES API v2 doesn't change the
+      schema.
+    - If you specify a map, it replaces the schema of the contact list. A
+      map with the same names and types as the current schema doesn't change
+      the schema.
+    - If you specify an empty map, Amazon SES API v2 removes the schema from
+      the contact list.
+
+    An attribute that you add, or whose type you change, is `PENDING` until
+    Amazon SES API v2 indexes the existing contacts of the contact list. You
+    can't use a `PENDING` attribute in a `ListContacts` filter. While any
+    attribute is `PENDING`, a request that changes the schema fails with a
+    `ConcurrentModificationException`.
+
+    Adding a schema to a contact list that already has contacts doesn't
+    change those contacts.
+
+    The schema can have a maximum of 20 attributes. An attribute name can
+    have from 1 to 64 characters. It can't contain spaces or other separator
+    characters, control or format characters, private-use or unassigned
+    characters, or a dollar sign ($). It can't start with `ses:`. An
+    attribute can't be named `*`, because `ListContacts` reserves that name
+    in `AttributesToGet`. Each type must be `STRING`, `NUMBER`, `BOOLEAN`,
+    or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these
+    requirements with a `BadRequestException`.
+
+    In an attribute name, a period (.) separates nesting levels. For
+    example, `address.city` names the `city` value inside `address`, written
+    as `{"address": {"city": ...}}`. A name can have at most 5 levels, a
+    level can't be empty or contain `[`, `]`, or `\\`, and a level can't have
+    whitespace at its start or end. In a schema, a name can't also be the
+    parent of another name, such as `address` together with `address.city`.
+    """
 
 class UpdateContactListInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateContactListInput`."""
@@ -4891,6 +6704,44 @@ class UpdateContactListInputDict(TypedDict, total=False):
     """
     description: str | None
     """A description of what the contact list is about."""
+    attributes_schema: Mapping[str, str] | None
+    """
+    The contact attributes schema of the contact list. The schema maps each
+    attribute name to its type.
+
+    - If you don't specify this value, Amazon SES API v2 doesn't change the
+      schema.
+    - If you specify a map, it replaces the schema of the contact list. A
+      map with the same names and types as the current schema doesn't change
+      the schema.
+    - If you specify an empty map, Amazon SES API v2 removes the schema from
+      the contact list.
+
+    An attribute that you add, or whose type you change, is `PENDING` until
+    Amazon SES API v2 indexes the existing contacts of the contact list. You
+    can't use a `PENDING` attribute in a `ListContacts` filter. While any
+    attribute is `PENDING`, a request that changes the schema fails with a
+    `ConcurrentModificationException`.
+
+    Adding a schema to a contact list that already has contacts doesn't
+    change those contacts.
+
+    The schema can have a maximum of 20 attributes. An attribute name can
+    have from 1 to 64 characters. It can't contain spaces or other separator
+    characters, control or format characters, private-use or unassigned
+    characters, or a dollar sign ($). It can't start with `ses:`. An
+    attribute can't be named `*`, because `ListContacts` reserves that name
+    in `AttributesToGet`. Each type must be `STRING`, `NUMBER`, `BOOLEAN`,
+    or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these
+    requirements with a `BadRequestException`.
+
+    In an attribute name, a period (.) separates nesting levels. For
+    example, `address.city` names the `city` value inside `address`, written
+    as `{"address": {"city": ...}}`. A name can have at most 5 levels, a
+    level can't be empty or contain `[`, `]`, or `\\`, and a level can't have
+    whitespace at its start or end. In a schema, a name can't also be the
+    parent of another name, such as `address` together with `address.city`.
+    """
 
 @dataclass(kw_only=True)
 class UpdateContactListOutput(_SerdeShape):
@@ -5106,6 +6957,53 @@ class UpdateEmailTemplateOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class UpdateRecommendationInput(_SerdeShape):
+    """
+    A request to record your decision on a recommendation. You must specify
+    `Status`. Omitting it returns `BadRequestException`.
+    """
+
+    recommendation_id: str | None = ...
+    """The ID of the recommendation that you decide on."""
+    status: str | None = ...
+    """
+    Your decision. Specify `ACCEPTED` or `REJECTED`. Omitting `Status`
+    returns `BadRequestException`.
+
+    `REVERTED` is reserved. Sending it for an existing action returns
+    `ConflictException`.
+    """
+
+class UpdateRecommendationInputDict(TypedDict, total=False):
+    """Dictionary form of `UpdateRecommendationInput`."""
+
+    recommendation_id: Required[str]
+    """The ID of the recommendation that you decide on."""
+    status: str | None
+    """
+    Your decision. Specify `ACCEPTED` or `REJECTED`. Omitting `Status`
+    returns `BadRequestException`.
+
+    `REVERTED` is reserved. Sending it for an existing action returns
+    `ConflictException`.
+    """
+
+@dataclass(kw_only=True)
+class UpdateRecommendationOutput(_SerdeShape):
+    """
+    An HTTP 200 response confirms that your decision is recorded. Action
+    execution is asynchronous.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class UpdateReputationEntityCustomerManagedStatusInput(_SerdeShape):
     """
     Represents a request to update the customer-managed sending status for a
@@ -5127,11 +7025,9 @@ class UpdateReputationEntityCustomerManagedStatusInput(_SerdeShape):
     The new customer-managed sending status for the reputation entity. This
     can be one of the following:
 
-    - `ENABLED` -- Allow sending for this entity.
-
-    - `DISABLED` -- Prevent sending for this entity.
-
-    - `REINSTATED` -- Allow sending even if there are active reputation
+    - `ENABLED` – Allow sending for this entity.
+    - `DISABLED` – Prevent sending for this entity.
+    - `REINSTATED` – Allow sending even if there are active reputation
       findings.
     """
 
@@ -5153,11 +7049,9 @@ class UpdateReputationEntityCustomerManagedStatusInputDict(TypedDict, total=Fals
     The new customer-managed sending status for the reputation entity. This
     can be one of the following:
 
-    - `ENABLED` -- Allow sending for this entity.
-
-    - `DISABLED` -- Prevent sending for this entity.
-
-    - `REINSTATED` -- Allow sending even if there are active reputation
+    - `ENABLED` – Allow sending for this entity.
+    - `DISABLED` – Prevent sending for this entity.
+    - `REINSTATED` – Allow sending even if there are active reputation
       findings.
     """
 
@@ -5244,9 +7138,8 @@ class VdmAttributes(_SerdeShape):
     Specifies the status of your VDM configuration. Can be one of the
     following:
 
-    - `ENABLED` -- Amazon SES enables VDM for your account.
-
-    - `DISABLED` -- Amazon SES disables VDM for your account.
+    - `ENABLED` – Amazon SES enables VDM for your account.
+    - `DISABLED` – Amazon SES disables VDM for your account.
     """
     dashboard_attributes: DashboardAttributes | None = ...
     """
@@ -5267,9 +7160,8 @@ class VdmAttributesDict(TypedDict, total=False):
     Specifies the status of your VDM configuration. Can be one of the
     following:
 
-    - `ENABLED` -- Amazon SES enables VDM for your account.
-
-    - `DISABLED` -- Amazon SES disables VDM for your account.
+    - `ENABLED` – Amazon SES enables VDM for your account.
+    - `DISABLED` – Amazon SES disables VDM for your account.
     """
     dashboard_attributes: DashboardAttributes | DashboardAttributesDict | None
     """
@@ -5346,45 +7238,36 @@ class VerificationInfo(_SerdeShape):
     Provides the reason for the failure describing why Amazon SES was not
     able to successfully verify the identity. Below are the possible values:
 
-    - `INVALID_VALUE` -- Amazon SES was able to find the record, but the
+    - `INVALID_VALUE` – Amazon SES was able to find the record, but the
       value contained within the record was invalid. Ensure you have
       published the correct values for the record.
-
-    - `TYPE_NOT_FOUND` -- The queried hostname exists but does not have the
+    - `TYPE_NOT_FOUND` – The queried hostname exists but does not have the
       requested type of DNS record. Ensure that you have published the
       correct type of DNS record.
-
-    - `HOST_NOT_FOUND` -- The queried hostname does not exist or was not
+    - `HOST_NOT_FOUND` – The queried hostname does not exist or was not
       reachable at the time of the request. Ensure that you have published
       the required DNS record(s).
-
-    - `SERVICE_ERROR` -- A temporary issue is preventing Amazon SES from
+    - `SERVICE_ERROR` – A temporary issue is preventing Amazon SES from
       determining the verification status of the domain.
-
-    - `DNS_SERVER_ERROR` -- The DNS server encountered an issue and was
+    - `DNS_SERVER_ERROR` – The DNS server encountered an issue and was
       unable to complete the request.
-
-    - `REPLICATION_ACCESS_DENIED` -- The verification failed because the
-      user does not have the required permissions to replicate the DKIM key
-      from the primary region. Ensure you have the necessary permissions in
-      both primary and replica regions.
-
-    - `REPLICATION_PRIMARY_NOT_FOUND` -- The verification failed because no
+    - `REPLICATION_ACCESS_DENIED` – The verification failed because the user
+      does not have the required permissions to replicate the DKIM key from
+      the primary region. Ensure you have the necessary permissions in both
+      primary and replica regions.
+    - `REPLICATION_PRIMARY_NOT_FOUND` – The verification failed because no
       corresponding identity was found in the specified primary region.
       Ensure the identity exists in the primary region before attempting
       replication.
-
-    - `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` -- The verification
-      failed because the identity in the primary region is configured with
-      Bring Your Own DKIM (BYODKIM). DKIM key replication is only supported
-      for identities using Easy DKIM.
-
-    - `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` -- The verification
+    - `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` – The verification failed
+      because the identity in the primary region is configured with Bring
+      Your Own DKIM (BYODKIM). DKIM key replication is only supported for
+      identities using Easy DKIM.
+    - `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` – The verification
       failed because the specified primary identity is a replica of another
       identity, and multi-level replication is not supported; the primary
       identity must be a non-replica identity.
-
-    - `REPLICATION_PRIMARY_INVALID_REGION` -- The verification failed due to
+    - `REPLICATION_PRIMARY_INVALID_REGION` – The verification failed due to
       an invalid primary region specified. Ensure you provide a valid Amazon
       Web Services region where Amazon SES is available and different from
       the replica region.
@@ -5413,8 +7296,8 @@ class VolumeStatistics(_SerdeShape):
     """The total number of emails that arrived in recipients' inboxes."""
     spam_raw_count: int | None = ...
     """
-    The total number of emails that arrived in recipients' spam or junk
-    mail folders.
+    The total number of emails that arrived in recipients' spam or junk mail
+    folders.
     """
     projected_inbox: int | None = ...
     """

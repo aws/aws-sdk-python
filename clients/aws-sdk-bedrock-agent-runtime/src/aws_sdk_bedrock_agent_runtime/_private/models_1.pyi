@@ -129,7 +129,7 @@ context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-sta
 This data type is used in the following API operations:
 
 - [InvokeAgent
-  request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
+request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
 """
 
 class _InvocationResultMemberDeserializer:
@@ -208,10 +208,7 @@ class InvocationStepPayloadContentBlocksDict(TypedDict):
     """The content for the invocation step."""
 
 InvocationStepPayloadDict = Union[InvocationStepPayloadContentBlocksDict]
-"""
-Dictionary form of `InvocationStepPayload`, setting exactly one
-variant.
-"""
+"""Dictionary form of `InvocationStepPayload`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class InvocationStepSummary(_SerdeShape):
@@ -268,8 +265,8 @@ class InvokeAgentInput(_SerdeShape):
     context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html).
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     agent_id: str | None = ...
     """The unique identifier of the agent to use."""
@@ -293,8 +290,8 @@ class InvokeAgentInput(_SerdeShape):
     The prompt text to send the agent.
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     memory_id: str | None = ...
     """The unique identifier of the agent memory."""
@@ -329,8 +326,8 @@ class InvokeAgentInputDict(TypedDict, total=False):
     context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html).
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     agent_id: Required[str]
     """The unique identifier of the agent to use."""
@@ -354,8 +351,8 @@ class InvokeAgentInputDict(TypedDict, total=False):
     The prompt text to send the agent.
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     memory_id: str | None
     """The unique identifier of the agent memory."""
@@ -558,8 +555,8 @@ class InvokeInlineAgentInput(_SerdeShape):
     The prompt text to send to the agent.
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     streaming_configurations: StreamingConfigurations | None = ...
     """
@@ -586,8 +583,8 @@ class InvokeInlineAgentInput(_SerdeShape):
     context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html).
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     collaborators: list[Collaborator] | None = ...
     """List of collaborator inline agents."""
@@ -686,8 +683,8 @@ class InvokeInlineAgentInputDict(TypedDict, total=False):
     The prompt text to send to the agent.
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     streaming_configurations: (
         StreamingConfigurations | StreamingConfigurationsDict | None
@@ -718,8 +715,8 @@ class InvokeInlineAgentInputDict(TypedDict, total=False):
     context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html).
 
     Note:
-        If you include `returnControlInvocationResults` in the `sessionState`
-        field, the `inputText` field will be ignored.
+        If you include `returnControlInvocationResults` in the
+        `sessionState` field, the `inputText` field will be ignored.
     """
     collaborators: Sequence[Collaborator | CollaboratorDict] | None
     """List of collaborator inline agents."""
@@ -853,8 +850,8 @@ class KnowledgeBaseQuery(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-      -- in the `retrievalQuery` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+      – in the `retrievalQuery` field
     """
 
     type: str | None = ...
@@ -894,12 +891,11 @@ class KnowledgeBaseRetrievalConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-      -- in the `retrievalConfiguration` field
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+      – in the `retrievalConfiguration` field
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `retrievalConfiguration` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `retrievalConfiguration` field
     """
 
     vector_search_configuration: KnowledgeBaseVectorSearchConfiguration | None = ...
@@ -945,8 +941,8 @@ class KnowledgeBaseRetrievalResult(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `retrievalResults` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `retrievalResults` field
     """
 
     content: RetrievalResultContent
@@ -975,12 +971,11 @@ class KnowledgeBaseRetrieveAndGenerateConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-      -- in the `knowledgeBaseConfiguration` field
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+      – in the `knowledgeBaseConfiguration` field
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `knowledgeBaseConfiguration` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `knowledgeBaseConfiguration` field
     """
 
     knowledge_base_id: str
@@ -1069,12 +1064,11 @@ class KnowledgeBaseVectorSearchConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-      -- in the `vectorSearchConfiguration` field
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+      – in the `vectorSearchConfiguration` field
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `vectorSearchConfiguration` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `vectorSearchConfiguration` field
     """
 
     number_of_results: int | None = ...
@@ -1843,12 +1837,10 @@ class ModelInvocationInput(_SerdeShape):
     The input for the pre-processing step.
 
     - The `type` matches the agent step.
-
     - The `text` contains the prompt.
-
     - The `inferenceConfiguration`, `parserMode`, and `overrideLambda`
       values are set in the
-      [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
+    [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
       object that was set when the agent was created or updated.
     """
 
@@ -1989,8 +1981,8 @@ Contains the content of a flow node's input or output field for a flow
 execution.
 
 Note:
-    Flow executions is in preview release for Amazon Bedrock and is subject
-    to change.
+    Flow executions is in preview release for Amazon Bedrock and is
+    subject to change.
 """
 
 class _NodeExecutionContentDeserializer:
@@ -2003,8 +1995,8 @@ class NodeFailureEvent(_SerdeShape):
     during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -2026,8 +2018,8 @@ class NodeInputEvent(_SerdeShape):
     a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -2089,8 +2081,8 @@ class NodeOutputEvent(_SerdeShape):
     during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -2106,8 +2098,8 @@ class NodeOutputField(_SerdeShape):
     Represents an output field produced by a node during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     name: str
@@ -2176,17 +2168,13 @@ class Observation(_SerdeShape):
     Specifies what kind of information the agent returns in the observation.
     The following values are possible.
 
-    - `ACTION_GROUP` -- The agent returns the result of an action group.
-
-    - `KNOWLEDGE_BASE` -- The agent returns information from a knowledge
+    - `ACTION_GROUP` – The agent returns the result of an action group.
+    - `KNOWLEDGE_BASE` – The agent returns information from a knowledge
       base.
-
-    - `FINISH` -- The agent returns a final response to the user with no
+    - `FINISH` – The agent returns a final response to the user with no
       follow-up.
-
-    - `ASK_USER` -- The agent asks the user a question.
-
-    - `REPROMPT` -- The agent prompts the user again for the same
+    - `ASK_USER` – The agent asks the user a question.
+    - `REPROMPT` – The agent prompts the user again for the same
       information.
     """
     action_group_invocation_output: ActionGroupInvocationOutput | None = ...
@@ -2475,10 +2463,7 @@ class OrchestrationExecutorLambdaDict(TypedDict):
     """
 
 OrchestrationExecutorDict = Union[OrchestrationExecutorLambdaDict]
-"""
-Dictionary form of `OrchestrationExecutor`, setting exactly one
-variant.
-"""
+"""Dictionary form of `OrchestrationExecutor`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class OrchestrationModelInvocationOutput(_SerdeShape):
@@ -2533,12 +2518,10 @@ class OrchestrationTraceModelInvocationInput(_SerdeShape):
     The input for the orchestration step.
 
     - The `type` is `ORCHESTRATION`.
-
     - The `text` contains the prompt.
-
     - The `inferenceConfiguration`, `parserMode`, and `overrideLambda`
       values are set in the
-      [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
+    [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
       object that was set when the agent was created or updated.
     """
 
@@ -2716,12 +2699,10 @@ class PostProcessingTraceModelInvocationInput(_SerdeShape):
     The input for the post-processing step.
 
     - The `type` is `POST_PROCESSING`.
-
     - The `text` contains the prompt.
-
     - The `inferenceConfiguration`, `parserMode`, and `overrideLambda`
       values are set in the
-      [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
+    [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
       object that was set when the agent was created or updated.
     """
 
@@ -2805,12 +2786,10 @@ class PreProcessingTraceModelInvocationInput(_SerdeShape):
     The input for the pre-processing step.
 
     - The `type` is `PRE_PROCESSING`.
-
     - The `text` contains the prompt.
-
     - The `inferenceConfiguration`, `parserMode`, and `overrideLambda`
       values are set in the
-      [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
+    [PromptOverrideConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptOverrideConfiguration.html)
       object that was set when the agent was created or updated.
     """
 
@@ -2872,13 +2851,10 @@ class PromptConfiguration(_SerdeShape):
     agent skips that step. The default state for each `promptType` is as
     follows.
 
-    - `PRE_PROCESSING` -- `ENABLED`
-
-    - `ORCHESTRATION` -- `ENABLED`
-
-    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` -- `ENABLED`
-
-    - `POST_PROCESSING` -- `DISABLED`
+    - `PRE_PROCESSING` – `ENABLED`
+    - `ORCHESTRATION` – `ENABLED`
+    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` – `ENABLED`
+    - `POST_PROCESSING` – `DISABLED`
     """
     base_prompt_template: str | None = ...
     """
@@ -2941,13 +2917,10 @@ class PromptConfigurationDict(TypedDict, total=False):
     agent skips that step. The default state for each `promptType` is as
     follows.
 
-    - `PRE_PROCESSING` -- `ENABLED`
-
-    - `ORCHESTRATION` -- `ENABLED`
-
-    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` -- `ENABLED`
-
-    - `POST_PROCESSING` -- `DISABLED`
+    - `PRE_PROCESSING` – `ENABLED`
+    - `ORCHESTRATION` – `ENABLED`
+    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` – `ENABLED`
+    - `POST_PROCESSING` – `DISABLED`
     """
     base_prompt_template: str | None
     """
@@ -3099,8 +3072,8 @@ class PromptTemplate(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `filter` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `filter` field
     """
 
     text_prompt_template: str | None = ...
@@ -3114,10 +3087,9 @@ class PromptTemplate(_SerdeShape):
     For more information, see the following resources:
 
     - [Knowledge base prompt
-      templates](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html#kb-test-config-sysprompt)
-
+    templates](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html#kb-test-config-sysprompt)
     - [Use XML tags with Anthropic Claude
-      models](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
+    models](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
     """
 
 class PromptTemplateDict(TypedDict, total=False):
@@ -3134,10 +3106,9 @@ class PromptTemplateDict(TypedDict, total=False):
     For more information, see the following resources:
 
     - [Knowledge base prompt
-      templates](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html#kb-test-config-sysprompt)
-
+    templates](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html#kb-test-config-sysprompt)
     - [Use XML tags with Anthropic Claude
-      models](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
+    models](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
     """
 
 class PromptType(UnknownEnumMixin, StrEnum):
@@ -3161,8 +3132,8 @@ class PutInvocationStepInput(_SerdeShape):
     session_identifier: str | None = ...
     """
     The unique identifier for the session to add the invocation step to. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
     invocation_identifier: str | None = ...
     """
@@ -3185,8 +3156,8 @@ class PutInvocationStepInputDict(TypedDict, total=False):
     session_identifier: Required[str]
     """
     The unique identifier for the session to add the invocation step to. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
     invocation_identifier: Required[str]
     """
@@ -3337,9 +3308,9 @@ class ReasoningTextBlock(_SerdeShape):
     signature: str | None = ...
     """
     A hash of all the messages in the conversation to ensure that the
-    content in the reasoning text block isn't tampered with. You must
-    submit the signature in subsequent `Converse` requests, in addition to
-    the previous messages. If the previous messages are tampered with, the
+    content in the reasoning text block isn't tampered with. You must submit
+    the signature in subsequent `Converse` requests, in addition to the
+    previous messages. If the previous messages are tampered with, the
     response throws an error.
     """
 
@@ -3844,7 +3815,6 @@ class RetrievalFilterNotEquals(_SerdeShape):
 
     - It contains a metadata attribute whose name matches the `key` and
       whose value doesn't match the `value` in this object.
-
     - The key is not present in the document.
 
     The following example would return data sources that don't contain an
@@ -3934,8 +3904,8 @@ class RetrievalFilterIn(_SerdeShape):
 class RetrievalFilterNotIn(_SerdeShape):
     """
     Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the `key` and whose value isn't in the
-    list specified in the `value` in this object.
+    attribute whose name matches the `key` and whose value isn't in the list
+    specified in the `value` in this object.
 
     The following example would return data sources whose `animal` attribute
     is neither `cat` nor `dog`.
@@ -4054,12 +4024,11 @@ See the examples below to see how to use these filters.
 This data type is used in the following API operations:
 
 - [Retrieve
-  request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-  -- in the `filter` field
-
+request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+  – in the `filter` field
 - [RetrieveAndGenerate
-  request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-  -- in the `filter` field
+request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+  – in the `filter` field
 """
 
 class _RetrievalFilterDeserializer:
@@ -4085,7 +4054,6 @@ class RetrievalFilterNotEqualsDict(TypedDict):
 
     - It contains a metadata attribute whose name matches the `key` and
       whose value doesn't match the `value` in this object.
-
     - The key is not present in the document.
 
     The following example would return data sources that don't contain an
@@ -4163,8 +4131,8 @@ class RetrievalFilterNotInDict(TypedDict):
     not_in: FilterAttribute | FilterAttributeDict
     """
     Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the `key` and whose value isn't in the
-    list specified in the `value` in this object.
+    attribute whose name matches the `key` and whose value isn't in the list
+    specified in the `value` in this object.
 
     The following example would return data sources whose `animal` attribute
     is neither `cat` nor `dog`.
@@ -4286,16 +4254,14 @@ class RetrievalResultContent(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `content` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `content` field
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `content` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `content` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `content` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `content` field
     """
 
     type: str | None = ...
@@ -4382,16 +4348,14 @@ class RetrievalResultLocation(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `location` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `location` field
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `location` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `location` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `location` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `location` field
     """
 
     type: str
@@ -4444,16 +4408,14 @@ class RetrievalResultS3Location(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `s3Location` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `s3Location` field
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `s3Location` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `s3Location` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `s3Location` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `s3Location` field
     """
 
     uri: str | None = ...
@@ -4495,8 +4457,8 @@ class RetrieveAndGenerateConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `retrieveAndGenerateConfiguration` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `retrieveAndGenerateConfiguration` field
     """
 
     type: str
@@ -4505,8 +4467,8 @@ class RetrieveAndGenerateConfiguration(_SerdeShape):
     and generating responses.
 
     Note:
-        If you choose to use `EXTERNAL_SOURCES`, then currently only Anthropic
-        Claude 3 Sonnet models for knowledge bases are supported.
+        If you choose to use `EXTERNAL_SOURCES`, then currently only
+        Anthropic Claude 3 Sonnet models for knowledge bases are supported.
     """
     knowledge_base_configuration: (
         KnowledgeBaseRetrieveAndGenerateConfiguration | None
@@ -4532,8 +4494,8 @@ class RetrieveAndGenerateConfigurationDict(TypedDict, total=False):
     and generating responses.
 
     Note:
-        If you choose to use `EXTERNAL_SOURCES`, then currently only Anthropic
-        Claude 3 Sonnet models for knowledge bases are supported.
+        If you choose to use `EXTERNAL_SOURCES`, then currently only
+        Anthropic Claude 3 Sonnet models for knowledge bases are supported.
     """
     knowledge_base_configuration: (
         KnowledgeBaseRetrieveAndGenerateConfiguration
@@ -4562,8 +4524,8 @@ class RetrieveAndGenerateInput(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `input` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `input` field
     """
 
     text: str
@@ -4678,8 +4640,8 @@ class RetrieveAndGenerateOutput(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `output` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `output` field
     """
 
     text: str
@@ -4700,8 +4662,8 @@ class RetrieveAndGenerateSessionConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
-      -- in the `sessionConfiguration` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+      – in the `sessionConfiguration` field
     """
 
     kms_key_arn: str
@@ -4933,12 +4895,11 @@ class RetrievedReference(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `retrievedReferences` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `retrievedReferences` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `retrievedReferences` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `retrievedReferences` field
     """
 
     content: RetrievalResultContent | None = ...
@@ -5082,7 +5043,7 @@ class ReturnControlPayload(_SerdeShape):
     This data type is used in the following API operations:
 
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     invocation_inputs: list[InvocationInputMember] | None = ...
@@ -5225,8 +5186,8 @@ class SatisfiedCondition(_SerdeShape):
     evaluation in a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     condition_name: str
@@ -5261,8 +5222,8 @@ class SessionState(_SerdeShape):
     for an action group or pass them when making an
     [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html)
     request. Use session state attributes to control and provide
-    conversational context for your agent and to help customize your
-    agent's behavior. For more information, see [Control session
+    conversational context for your agent and to help customize your agent's
+    behavior. For more information, see [Control session
     context](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html).
     """
 
@@ -5282,10 +5243,9 @@ class SessionState(_SerdeShape):
     - In orchestration prompt template, these attributes replace the
       $prompt_session_attributes$ placeholder variable. For more
       information, see [Prompt template placeholder
-      variables](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html).
-
+    variables](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html).
     - In [multi-agent
-      collaboration](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html),
+    collaboration](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html),
       the `promptSessionAttributes` will only be used by supervisor agent
       when $prompt_session_attributes$ is present in prompt template.
     """
@@ -5339,10 +5299,9 @@ class SessionStateDict(TypedDict, total=False):
     - In orchestration prompt template, these attributes replace the
       $prompt_session_attributes$ placeholder variable. For more
       information, see [Prompt template placeholder
-      variables](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html).
-
+    variables](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html).
     - In [multi-agent
-      collaboration](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html),
+    collaboration](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html),
       the `promptSessionAttributes` will only be used by supervisor agent
       when $prompt_session_attributes$ is present in prompt template.
     """
@@ -5420,12 +5379,11 @@ class Span(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `span` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `span` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `span` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `span` field
     """
 
     start: int | None = ...
@@ -5640,10 +5598,10 @@ class TextInferenceConfig(_SerdeShape):
     top-p, maximum token count, and stop sequences.
 
     Note:
-        The valid range of `maxTokens` depends on the accepted values for your
-        chosen model's inference parameters. To see the inference parameters
-        for your model, see [Inference parameters for foundation
-        models.](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html)
+        The valid range of `maxTokens` depends on the accepted values for
+        your chosen model's inference parameters. To see the inference
+        parameters for your model, see [Inference parameters for foundation
+    models.](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html)
     """
 
     temperature: float | None = ...
@@ -5735,12 +5693,11 @@ class TextResponsePart(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `textResponsePart` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `textResponsePart` field
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `textResponsePart` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `textResponsePart` field
     """
 
     text: str | None = ...
@@ -6195,8 +6152,8 @@ class VideoSegment(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `video` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `video` field
     """
 
     s3_uri: str

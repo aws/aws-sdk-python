@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "719f6499c92e401878aeb8ec7a2f2b2fb486635733fc72bb78d71f675dc6fde1",
+    "pyproject.toml": "9837f0fa312d536fb67416bb6d0664dee5f701118bbee27bbc3714be81194860",
+    "src/aws_sdk_comprehendmedical/__init__.py": "56cec447fa833c2aeb6f29850c0e4bbdc2dffe00233b773f230acd8f4fe88025",
+    "src/aws_sdk_comprehendmedical/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_comprehendmedical/_private/endpoints.py": "b6535b0a9a45ffe5ddf462d8da9acda5767bf754c8563163523f81813a2c8238",
+    "src/aws_sdk_comprehendmedical/_private/schemas.py": "1465b9d47e00beec74729758e92f23decb2904108bab4cd3bc2b472f7df0c1c8",
+    "src/aws_sdk_comprehendmedical/_private/schemas_0.py": "0b24b0c46090f6fde918e855a553a2250ba4b13e92e9a0e0cf13e4e02191454d",
+    "src/aws_sdk_comprehendmedical/_private/schemas_1.py": "c80f93ff7808fc47357f6dd54b3be7b0baf6fed1c5caa256d5b98696952b17c5",
+    "src/aws_sdk_comprehendmedical/aio/__init__.py": "ad896563127b040437a25e767c0c151e7ee2fa14e09e1ac018accad00d9b4444",
+    "src/aws_sdk_comprehendmedical/aio/client.py": "16f22f9821b0bcfd611065038736a7ae94c3743813cde835a5ef8f3ee393f50f",
+    "src/aws_sdk_comprehendmedical/aio/config.py": "1fa306c743ba4339ed2b3de9b98ba6224f74863a9170e60b04d24fca58588280",
+    "src/aws_sdk_comprehendmedical/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_comprehendmedical/client.py": "d94fb2f8ba813bda148d63d035da89f3920cb196c31d2a7f5e03af465fc8fd76",
+    "src/aws_sdk_comprehendmedical/config.py": "48e921ea5578c914ae39ac644396871f2665f185b0ebe9960335408a87fc7538",
+    "src/aws_sdk_comprehendmedical/models.py": "659594686aed38b00fc04b27c09a4e6a2be31ea39bd19daf96c22c640eb6d60a",
+    "src/aws_sdk_comprehendmedical/models.pyi": "81ce8e2b7b056baa77e336d3cd379fb49d64e9aeb15d5c91a862a25df232a6dc",
+    "src/aws_sdk_comprehendmedical/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "7c092972a5c14b3fe793c9f58fb9a838bc5a40d96f6a751995541edd63e3df40",
+    "tests/test_awsjson11_protocol.py": "e8c8ec04d1df1eaf65d9639147b60b2b35419ab0b8df3e97bf446963366c3a1c",
+    "tests/test_endpoints.py": "dfbd3493b64a84616e1e3d6d4cb7ccc21c186def033ea0b014f9e52a108176c2",
+    "tests/test_model_conformance.py": "c496ecffdef0d912801bc6809a4731aa66f7e4889475cc91517bbe57176500f5"
+  },
+  "version": 1
+}

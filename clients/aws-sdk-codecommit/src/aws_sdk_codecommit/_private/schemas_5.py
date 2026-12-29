@@ -17,7 +17,6 @@ _rI = "revisionId"
 _oS = "overrideStatus"
 _sm = "smithy.api#default"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _rN = "repositoryName"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
@@ -38,7 +37,6 @@ _aN = "authorName"
 _cMo = "commitMessage"
 _kEF = "keepEmptyFolders"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _pRI = "pullRequestId"
 _pRS = "pullRequestStatus"
 _aA = "authorArn"
@@ -54,6 +52,7 @@ _aCI = "afterCommitId"
 _aBI = "afterBlobId"
 _bBI = "beforeBlobId"
 _l = "location"
+_RDe = "RevisionDag"
 _IAAEn = "InvalidAuthorArnException"
 _LPRI = "ListPullRequestsInput"
 _PRIL = "PullRequestIdList"
@@ -130,6 +129,15 @@ _PCRI = "PostCommentReplyInput"
 _PCRO = "PostCommentReplyOutput"
 _PCR = "PostCommentReply"
 _IRVE = "InvalidReactionValueException"
+
+REVISION_DAG: StaticSchema = (
+    16,
+    n0,
+    _RDe,
+    0,
+    (_me,),
+    ((lambda: schemas.FILE_VERSION, 0),),
+)
 
 INVALID_AUTHOR_ARN_EXCEPTION: StaticSchema = (
     18,

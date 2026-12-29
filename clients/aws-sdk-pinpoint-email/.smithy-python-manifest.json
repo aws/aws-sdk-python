@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "cb247d8ec29e8ce0119458210d3ea68d28fae51d6f450f4f49b76f8308c13fc2",
+    "pyproject.toml": "0c76c5158af80b617c285d865cda4381cc1bdd65ea2149d0ab2709dc5e687c81",
+    "src/aws_sdk_pinpoint_email/__init__.py": "ae09326e9325f455408dbad66730815b1ce88cb4b909426a977d53491a7fbbf3",
+    "src/aws_sdk_pinpoint_email/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_pinpoint_email/_private/endpoints.py": "9f3054fb5d98eba2e43ed0f9df3e3f439d84725ba35d99bfe49c6c13dc725965",
+    "src/aws_sdk_pinpoint_email/_private/schemas.py": "df0af23f12aeee87a6fd79d5cb8b01fc51f0e6aac3be849dd201b18e5c59817b",
+    "src/aws_sdk_pinpoint_email/_private/schemas_0.py": "0b5a7836243e76004c7d0a800ba2b3061f85e7628da2d7f217e4b851abf361d0",
+    "src/aws_sdk_pinpoint_email/_private/schemas_1.py": "dd3b036feecda9b809450f51a819cc7084aa9aeb266e61111d4b523f12437a37",
+    "src/aws_sdk_pinpoint_email/_private/schemas_2.py": "18d5efac0f4ff8c724e0f03de40bbac60b99a7ef34ff4b74a422811163fa07bc",
+    "src/aws_sdk_pinpoint_email/aio/__init__.py": "f07543efc26f3cc891beac69f29c0628095006204b480755104c3a87cdc21407",
+    "src/aws_sdk_pinpoint_email/aio/client.py": "af648884bcc88c7adbdd7fe7d3b2cc81d7a54b8a0732ecbdf5cf4c0f88f5d045",
+    "src/aws_sdk_pinpoint_email/aio/config.py": "e2ca1ad282a0c72285e39ac811e1306ab6a9d90b548fa11e162e12c32d24cf93",
+    "src/aws_sdk_pinpoint_email/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_pinpoint_email/client.py": "638ed938de31922c38a7460c79820ed6566b875939830b0ba200780ad0acd0cb",
+    "src/aws_sdk_pinpoint_email/config.py": "b71a1236806a33f425d49a794034a7673ad5517922265f49fc74da26ce8290ec",
+    "src/aws_sdk_pinpoint_email/models.py": "cf6e9631f899649721816f6bfcc43d7c26a8aa1bdaba312372be2ee60666cbc1",
+    "src/aws_sdk_pinpoint_email/models.pyi": "19fe136e48e5adf9c51f2a67c4588555bb248d7c11b517235dc2b0cb95b5184d",
+    "src/aws_sdk_pinpoint_email/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "f4d94bf1492ecff720d3c773dc2be1d82041028f117643ff9ad0f7cf7f2ef11d",
+    "tests/test_endpoints.py": "56b1408badcd902f1dc05e5fa8b89289ed40128f5f18e5f1362aaf8eb17929a0",
+    "tests/test_model_conformance.py": "a03ae61ce325cd7b6260467a66f5f8352f2590298553b9569c4ce262c70a5e01",
+    "tests/test_restjson_protocol.py": "12c88ad1d6e69eeea932309f6ea91f113c43906cbbb1bf40e6dc4313f2c23551"
+  },
+  "version": 1
+}

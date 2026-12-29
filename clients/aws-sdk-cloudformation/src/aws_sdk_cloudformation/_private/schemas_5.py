@@ -16,6 +16,11 @@ _SR = "StatusReason"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
+_smi = "smithy.api#error"
+_c = "client"
+_sE = "smithy.api#httpError"
+_M = "Message"
 _AUu = "AutoUpdate"
 _LC = "LoggingConfig"
 _sO = "smithy.api#clientOptional"
@@ -27,8 +32,6 @@ _TNA = "TypeNameAlias"
 _ERA = "ExecutionRoleArn"
 _Ar = "Arn"
 _PASSED = "PASSED"
-_SSARN = "StackSetARN"
-_AD = "AutoDeployment"
 _TA = "TypeArn"
 _LU = "LastUpdated"
 _IP = "IN_PROGRESS"
@@ -38,11 +41,10 @@ _CRT = "ClientRequestToken"
 _SN = "StackName"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
-_Cap = "Capabilities"
-_Ta = "Tags"
 _Tar = "Target"
 _LRI = "LogicalResourceId"
 _Ac = "Action"
+_TT = "TargetType"
 _IPn = "InvocationPoint"
 _FM = "FailureMode"
 _TVI = "TypeVersionId"
@@ -63,16 +65,11 @@ _GTN = "GeneratedTemplateName"
 _REOC = "RetainExceptOnCreate"
 _OI = "OperationId"
 _DT = "DeploymentTargets"
-_OUIr = "OrganizationalUnitIds"
 _SSN = "StackSetName"
-_Regi = "Regions"
 _OP = "OperationPreferences"
-_sT = "smithy.api#idempotencyToken"
 _SRI = "StackRefactorId"
 _ERN = "ExecutionRoleName"
-_ME = "ManagedExecution"
 _ARARN = "AdministrationRoleARN"
-_PMe = "PermissionModel"
 _SSI = "StackSetId"
 _RS = "RetainStacks"
 _VI = "VersionId"
@@ -89,8 +86,6 @@ _STOPPED = "STOPPED"
 _FSIC = "FailedStackInstancesCount"
 _TSIC = "TotalStackInstancesCount"
 _SSDDD = "StackSetDriftDetectionDetails"
-_SSOBP = "StackSetOutputBucketPath"
-_SSt = "StackSet"
 _DSSOI = "DescribeStackSetOperationInput"
 _SSOA = "StackSetOperationAction"
 _DD = "DETECT_DRIFT"
@@ -202,59 +197,15 @@ _GHRI = "GetHookResultInput"
 _HRI = "HookResultId"
 _HTA = "HookTargetAction"
 _HTI = "HookTargetId"
+_HTo = "HookTarget"
+_TTN = "TargetTypeName"
+_TI = "TargetId"
+_HTAo = "HookTypeArn"
 _GHRO = "GetHookResultOutput"
 _IAn = "InvokedAt"
 _Ann = "Annotations"
+_HRNFE = "HookResultNotFoundException"
 _GHR = "GetHookResult"
-
-FAILED_STACK_INSTANCES_COUNT: StaticSchema = (7, n0, _FSIC, 0)
-
-STACK_SET: StaticSchema = (
-    18,
-    n0,
-    _SSt,
-    0,
-    (
-        _SSN,
-        _SSI,
-        _Des,
-        _S,
-        _TB,
-        _Para,
-        _Cap,
-        _Ta,
-        _SSARN,
-        _ARARN,
-        _ERN,
-        _SSDDD,
-        _AD,
-        _PMe,
-        _OUIr,
-        _ME,
-        _Regi,
-        _SSOBP,
-    ),
-    (
-        (lambda: schemas.STACK_SET_NAME, 0),
-        (lambda: schemas.STACK_SET_ID, 0),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.STACK_SET_STATUS, 0),
-        (lambda: schemas.TEMPLATE_BODY, 0),
-        (lambda: schemas.PARAMETERS, 0),
-        (lambda: schemas.CAPABILITIES, 0),
-        (lambda: schemas.TAGS, 0),
-        (lambda: schemas.STACK_SET_ARN, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.EXECUTION_ROLE_NAME, 0),
-        (lambda: schemas.STACK_SET_DRIFT_DETECTION_DETAILS, 0),
-        (lambda: schemas.AUTO_DEPLOYMENT, 0),
-        (lambda: schemas.PERMISSION_MODELS, 0),
-        (lambda: schemas.ORGANIZATIONAL_UNIT_ID_LIST, 0),
-        (lambda: schemas.MANAGED_EXECUTION, 0),
-        (lambda: schemas.REGION_LIST, 0),
-        (lambda: schemas.STACK_SET_OUTPUT_BUCKET_PATH, 0),
-    ),
-)
 
 DESCRIBE_STACK_SET_OPERATION_INPUT: StaticSchema = (
     18,
@@ -470,7 +421,7 @@ STACK_SET_OPERATION_STATUS_DETAILS: StaticSchema = (
         (STAGES, 0),
         (TOTAL_ACCOUNTS_COUNT, 0),
         (STACK_SET_OPERATION_TOTAL_STACK_INSTANCES_COUNT, 0),
-        (FAILED_STACK_INSTANCES_COUNT, 0),
+        (lambda: schemas.FAILED_STACK_INSTANCES_COUNT, 0),
     ),
 )
 
@@ -1033,11 +984,11 @@ GET_HOOK_RESULT_OUTPUT: StaticSchema = (
         (lambda: schemas.HOOK_TYPE_NAME, 0),
         (lambda: schemas.HOOK_TYPE_VERSION_ID, 0),
         (lambda: schemas.HOOK_TYPE_CONFIGURATION_VERSION_ID, 0),
-        (lambda: schemas.HOOK_TYPE_ARN, 0),
+        (lambda: HOOK_TYPE_ARN, 0),
         (lambda: schemas.HOOK_STATUS, 0),
         (lambda: schemas.HOOK_STATUS_REASON, 0),
         (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.HOOK_TARGET, 0),
+        (lambda: HOOK_TARGET, 0),
         (lambda: schemas.ANNOTATION_LIST, 0),
     ),
 )
@@ -1049,7 +1000,7 @@ GET_HOOK_RESULT: StaticOperationSchema = (
     0,
     GET_HOOK_RESULT_INPUT,
     GET_HOOK_RESULT_OUTPUT,
-    (lambda: schemas.HOOK_RESULT_NOT_FOUND_EXCEPTION,),
+    (lambda: HOOK_RESULT_NOT_FOUND_EXCEPTION,),
 )
 
 HOOK_TARGET_ACTION: StaticSchema = (
@@ -1067,3 +1018,32 @@ HOOK_TARGET_ACTION: StaticSchema = (
 )
 
 HOOK_TARGET_ID: StaticSchema = (3, n0, _HTI, 0)
+
+HOOK_TARGET: StaticSchema = (
+    18,
+    n0,
+    _HTo,
+    0,
+    (_TT, _TTN, _TI, _Ac),
+    (
+        (lambda: schemas.HOOK_TARGET_TYPE, {_sO: None, _smit: None}),
+        (lambda: schemas.HOOK_TARGET_TYPE_NAME, {_sO: None, _smit: None}),
+        (HOOK_TARGET_ID, {_sO: None, _smit: None}),
+        (HOOK_TARGET_ACTION, {_sO: None, _smit: None}),
+    ),
+)
+
+HOOK_TYPE_ARN: StaticSchema = (3, n0, _HTAo, 0)
+
+HOOK_RESULT_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _HRNFE,
+    {
+        _aQE: MappingProxyType({"code": "HookResultNotFound", "httpResponseCode": 404}),
+        _smi: _c,
+        _sE: 404,
+    },
+    (_M,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)

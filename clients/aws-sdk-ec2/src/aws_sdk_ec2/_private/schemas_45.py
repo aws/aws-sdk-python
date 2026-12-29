@@ -93,7 +93,6 @@ _no = "none"
 _iSp = "ipSource"
 _gIr = "groupId"
 _IIm = "ImageId"
-_smith = "smithy.api#sensitive"
 _GN = "GroupName"
 _gN = "groupName"
 _ST = "StartTime"
@@ -136,7 +135,7 @@ _FLIl = "FlowLogId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _ETnd = "EndTime"
 _HRS = "HistoryRecordSet"
@@ -592,7 +591,7 @@ GET_FLOW_LOGS_INTEGRATION_TEMPLATE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_FLOW_LOG_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (INTEGRATE_SERVICES, {_sN: _ISntegr, _sO: None, _smi: None}),
+        (INTEGRATE_SERVICES, {_sO: None, _sN: _ISntegr, _smi: None}),
     ),
 )
 
@@ -627,7 +626,7 @@ GET_GROUPS_FOR_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     n0,
     _GGFCRI,
     {_sSI: _cGGFCRR, _sm: None},
-    (_CRI, _NTex, _MR, _DR),
+    (_CRI, _NTex, _MRa, _DR),
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
@@ -834,7 +833,7 @@ GET_IMAGE_FINDINGS_INPUT: StaticSchema = (
     n0,
     _GIFI,
     {_sSI: _cGIFR, _sm: None},
-    (_IIm, _MR, _NTex, _DR),
+    (_IIm, _MRa, _NTex, _DR),
     (
         (lambda: schemas.IMAGE_ID, {_sO: None, _smi: None}),
         (GET_IMAGE_FINDINGS_MAX_RESULTS, 0),
@@ -988,7 +987,7 @@ GET_INSTANCE_TPM_EK_PUB_INPUT: StaticSchema = (
     {_sSI: _cGITEPR, _sm: None},
     (_II, _KT, _KF, _DR),
     (
-        (lambda: schemas.INSTANCE_ID, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_sO: None, _sN: _II, _smi: None}),
         (EK_PUB_KEY_TYPE, {_sO: None, _smi: None}),
         (EK_PUB_KEY_FORMAT, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1026,11 +1025,11 @@ GET_INSTANCE_TYPES_FROM_INSTANCE_REQUIREMENTS_INPUT: StaticSchema = (
     n0,
     _GITFIRI,
     {_sSI: _cGITFIRR, _sm: None},
-    (_DR, _ATrc, _VTir, _IRn, _MR, _NTex, _Con),
+    (_DR, _ATrc, _VTir, _IRn, _MRa, _NTex, _Con),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.ARCHITECTURE_TYPE_SET, {_sN: _ATr, _sO: None, _smi: None}),
-        (lambda: schemas.VIRTUALIZATION_TYPE_SET, {_sN: _VTi, _sO: None, _smi: None}),
+        (lambda: schemas.ARCHITECTURE_TYPE_SET, {_sO: None, _sN: _ATr, _smi: None}),
+        (lambda: schemas.VIRTUALIZATION_TYPE_SET, {_sO: None, _sN: _VTi, _smi: None}),
         (lambda: schemas.INSTANCE_REQUIREMENTS_REQUEST, {_sO: None, _smi: None}),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
@@ -1088,7 +1087,7 @@ GET_INSTANCE_UEFI_DATA_INPUT: StaticSchema = (
     {_sSI: _cGIUDR, _sm: None},
     (_II, _DR),
     (
-        (lambda: schemas.INSTANCE_ID, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1124,7 +1123,7 @@ GET_IPAM_ADDRESS_HISTORY_INPUT: StaticSchema = (
     n0,
     _GIAHI,
     {_sSI: _cGIAHR, _sm: None},
-    (_DR, _Ci, _ISI, _VI, _ST, _ETnd, _MR, _NTex),
+    (_DR, _Ci, _ISI, _VI, _ST, _ETnd, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
@@ -1227,7 +1226,7 @@ GET_IPAM_DISCOVERED_ACCOUNTS_INPUT: StaticSchema = (
     n0,
     _GIDAI,
     {_sSI: _cGIDAR, _sm: None},
-    (_DR, _IRDI, _DRi, _Fil, _NTex, _MR),
+    (_DR, _IRDI, _DRi, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_RESOURCE_DISCOVERY_ID, {_sO: None, _smi: None}),
@@ -1311,7 +1310,7 @@ GET_IPAM_DISCOVERED_PUBLIC_ADDRESSES_INPUT: StaticSchema = (
     n0,
     _GIDPAI,
     {_sSI: _cGIDPAR, _sm: None},
-    (_DR, _IRDI, _ARd, _Fil, _NTex, _MR),
+    (_DR, _IRDI, _ARd, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_RESOURCE_DISCOVERY_ID, {_sO: None, _smi: None}),
@@ -1505,7 +1504,7 @@ GET_IPAM_DISCOVERED_RESOURCE_CIDRS_INPUT: StaticSchema = (
     n0,
     _GIDRCI,
     {_sSI: _cGIDRCR, _sm: None},
-    (_DR, _IRDI, _RR, _Fil, _NTex, _MR),
+    (_DR, _IRDI, _RR, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_RESOURCE_DISCOVERY_ID, {_sO: None, _smi: None}),
@@ -1611,7 +1610,7 @@ GET_IPAM_DISCOVERED_ROUTES_INPUT: StaticSchema = (
     n0,
     _GIDRI,
     {_sSI: _cGIDRR, _sm: None},
-    (_DR, _IRDI, _RR, _Fil, _NTex, _MR),
+    (_DR, _IRDI, _RR, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_RESOURCE_DISCOVERY_ID, {_sO: None, _smi: None}),

@@ -2735,10 +2735,10 @@ class RepositoryTrigger(_SerdeShape):
     Information about a trigger for a repository.
 
     Note:
-        If you want to receive notifications about repository events, consider
-        using notifications instead of triggers. For more information, see
-        [Configuring notifications for repository
-        events](https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-repository-email.html).
+        If you want to receive notifications about repository events,
+        consider using notifications instead of triggers. For more
+        information, see [Configuring notifications for repository
+    events](https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-repository-email.html).
     """
 
     name: str
@@ -2759,8 +2759,8 @@ class RepositoryTrigger(_SerdeShape):
     an empty array, the trigger applies to all branches.
 
     Note:
-        Although no content is required in the array, you must include the array
-        itself.
+        Although no content is required in the array, you must include the
+        array itself.
     """
     events: list[str]
     """
@@ -2768,7 +2768,7 @@ class RepositoryTrigger(_SerdeShape):
     service, such as sending a notification through Amazon SNS.
 
     Note:
-        The valid value \"all\" cannot be used with any other values.
+        The valid value "all" cannot be used with any other values.
     """
 
 class RepositoryTriggerDict(TypedDict, total=False):
@@ -2792,8 +2792,8 @@ class RepositoryTriggerDict(TypedDict, total=False):
     an empty array, the trigger applies to all branches.
 
     Note:
-        Although no content is required in the array, you must include the array
-        itself.
+        Although no content is required in the array, you must include the
+        array itself.
     """
     events: Required[Sequence[str]]
     """
@@ -2801,7 +2801,7 @@ class RepositoryTriggerDict(TypedDict, total=False):
     service, such as sending a notification through Amazon SNS.
 
     Note:
-        The valid value \"all\" cannot be used with any other values.
+        The valid value "all" cannot be used with any other values.
     """
 
 @dataclass(kw_only=True)
@@ -3563,29 +3563,31 @@ class UpdatePullRequestApprovalRuleContentInput(_SerdeShape):
         approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following are
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following are counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
 
@@ -3610,29 +3612,31 @@ class UpdatePullRequestApprovalRuleContentInputDict(TypedDict, total=False):
         approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following are
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following are counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
 

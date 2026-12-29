@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _T = "Timeout"
@@ -34,7 +33,6 @@ _St = "Status"
 _Id = "Id"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smithy = "smithy.api#output"
 _smithya = "smithy.api#http"
 _CNo = "ConnectionName"

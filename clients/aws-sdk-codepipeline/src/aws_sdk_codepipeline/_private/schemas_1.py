@@ -6,7 +6,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.codepipeline"
-_s = "smithy.api#sensitive"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"

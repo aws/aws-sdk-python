@@ -16,7 +16,6 @@ _ISE = "InternalServerError"
 _se = "server"
 _ISF = "InternalStreamFailure"
 _SB = "SensitiveBlob"
-_sm = "smithy.api#sensitive"
 _RPP = "RequestPayloadPart"
 _B = "Bytes"
 _sP = "smithy.api#eventPayload"
@@ -30,10 +29,7 @@ _PP = "PayloadPart"
 _IEWBSI = "InvokeEndpointWithBidirectionalStreamInput"
 _smit = "smithy.api#input"
 _EN = "EndpointName"
-_smith = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _Bo = "Body"
-_sPm = "smithy.api#httpPayload"
 _TV = "TargetVariant"
 _sHm = "smithy.api#httpHeader"
 _XASTV = "X-Amzn-SageMaker-Target-Variant"
@@ -56,8 +52,7 @@ _SUE = "ServiceUnavailableError"
 _IEWBS = "InvokeEndpointWithBidirectionalStream"
 _smithya = "smithy.api#http"
 _ASMRH = "AmazonSageMakerRuntimeHttp2"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 INPUT_VALIDATION_ERROR: StaticSchema = (
@@ -201,8 +196,7 @@ AMAZON_SAGE_MAKER_RUNTIME_HTTP2: StaticSchema = (
     n0,
     _ASMRH,
     {
-        _a: MappingProxyType({"name": "sagemaker"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "SageMaker Runtime HTTP2",
                 "arnNamespace": "sagemaker",

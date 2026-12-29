@@ -299,7 +299,6 @@ _cCCRo = "com.amazonaws.mq#CreateConfigurationResponse"
 _CC = "CreateConfiguration"
 _CTI = "CreateTagsInput"
 _cCTR = "com.amazonaws.mq#CreateTagsRequest"
-_sL = "smithy.api#httpLabel"
 _CTO = "CreateTagsOutput"
 _sU = "smithy.api#Unit"
 _NFE = "NotFoundException"
@@ -322,15 +321,15 @@ _DBO = "DeleteBrokerOutput"
 _cDBRo = "com.amazonaws.mq#DeleteBrokerResponse"
 _DB = "DeleteBroker"
 
-__BOOLEAN: StaticSchema = (2, n0, _b, 0)
+BOOLEAN: StaticSchema = (2, n0, _b, 0)
 
-__INTEGER: StaticSchema = (7, n0, _i, 0)
+INTEGER: StaticSchema = (7, n0, _i, 0)
 
-__INTEGER_MIN5_MAX100: StaticSchema = (7, n0, _iMM, 0)
+INTEGER_MIN5_MAX100: StaticSchema = (7, n0, _iMM, 0)
 
-__STRING: StaticSchema = (3, n0, _s, 0)
+STRING: StaticSchema = (3, n0, _s, 0)
 
-__LIST_OF__STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((__STRING, 0),))
+LIST_OF_STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((STRING, 0),))
 
 ACTION_REQUIRED: StaticSchema = (
     18,
@@ -338,10 +337,10 @@ ACTION_REQUIRED: StaticSchema = (
     _AR,
     0,
     (_ARC, _ARI),
-    ((__STRING, {_sN: _aRC}), (__STRING, {_sN: _aRI})),
+    ((STRING, {_sN: _aRC}), (STRING, {_sN: _aRI})),
 )
 
-__LIST_OF_ACTION_REQUIRED: StaticSchema = (
+LIST_OF_ACTION_REQUIRED: StaticSchema = (
     16,
     n0,
     _lOAR,
@@ -350,9 +349,9 @@ __LIST_OF_ACTION_REQUIRED: StaticSchema = (
     ((ACTION_REQUIRED, 0),),
 )
 
-AVAILABILITY_ZONE: StaticSchema = (18, n0, _AZ, 0, (_N,), ((__STRING, {_sN: _n}),))
+AVAILABILITY_ZONE: StaticSchema = (18, n0, _AZ, 0, (_N,), ((STRING, {_sN: _n}),))
 
-__LIST_OF_AVAILABILITY_ZONE: StaticSchema = (
+LIST_OF_AVAILABILITY_ZONE: StaticSchema = (
     16,
     n0,
     _lOAZ,
@@ -370,16 +369,9 @@ ENGINE_TYPE: StaticSchema = (
     ((-1, {_sV: _ACTIVEMQ}), (-1, {_sV: _RABBITMQ})),
 )
 
-ENGINE_VERSION: StaticSchema = (18, n0, _EV, 0, (_N,), ((__STRING, {_sN: _n}),))
+ENGINE_VERSION: StaticSchema = (18, n0, _EV, 0, (_N,), ((STRING, {_sN: _n}),))
 
-__LIST_OF_ENGINE_VERSION: StaticSchema = (
-    16,
-    n0,
-    _lOEV,
-    0,
-    (_m,),
-    ((ENGINE_VERSION, 0),),
-)
+LIST_OF_ENGINE_VERSION: StaticSchema = (16, n0, _lOEV, 0, (_m,), ((ENGINE_VERSION, 0),))
 
 BROKER_ENGINE_TYPE: StaticSchema = (
     18,
@@ -387,10 +379,10 @@ BROKER_ENGINE_TYPE: StaticSchema = (
     _BET,
     0,
     (_ET, _EVn),
-    ((ENGINE_TYPE, {_sN: _eT}), (__LIST_OF_ENGINE_VERSION, {_sN: _eV})),
+    ((ENGINE_TYPE, {_sN: _eT}), (LIST_OF_ENGINE_VERSION, {_sN: _eV})),
 )
 
-__LIST_OF_BROKER_ENGINE_TYPE: StaticSchema = (
+LIST_OF_BROKER_ENGINE_TYPE: StaticSchema = (
     16,
     n0,
     _lOBET,
@@ -405,10 +397,10 @@ BROKER_INSTANCE: StaticSchema = (
     _BI,
     0,
     (_CURL, _E, _IA),
-    ((__STRING, {_sN: _cURL}), (__LIST_OF__STRING, {_sN: _e}), (__STRING, {_sN: _iA})),
+    ((STRING, {_sN: _cURL}), (LIST_OF_STRING, {_sN: _e}), (STRING, {_sN: _iA})),
 )
 
-__LIST_OF_BROKER_INSTANCE: StaticSchema = (
+LIST_OF_BROKER_INSTANCE: StaticSchema = (
     16,
     n0,
     _lOBI,
@@ -435,7 +427,7 @@ DEPLOYMENT_MODE: StaticSchema = (
     ((-1, {_sV: _SI}), (-1, {_sV: _ASMA}), (-1, {_sV: _CMA})),
 )
 
-__LIST_OF_DEPLOYMENT_MODE: StaticSchema = (
+LIST_OF_DEPLOYMENT_MODE: StaticSchema = (
     16,
     n0,
     _lODM,
@@ -451,16 +443,16 @@ BROKER_INSTANCE_OPTION: StaticSchema = (
     0,
     (_AZv, _ET, _HIT, _ST, _SDM, _SEV),
     (
-        (__LIST_OF_AVAILABILITY_ZONE, {_sN: _aZ}),
+        (LIST_OF_AVAILABILITY_ZONE, {_sN: _aZ}),
         (ENGINE_TYPE, {_sN: _eT}),
-        (__STRING, {_sN: _hIT}),
+        (STRING, {_sN: _hIT}),
         (BROKER_STORAGE_TYPE, {_sN: _sT}),
-        (__LIST_OF_DEPLOYMENT_MODE, {_sN: _sDM}),
-        (__LIST_OF__STRING, {_sN: _sEV}),
+        (LIST_OF_DEPLOYMENT_MODE, {_sN: _sDM}),
+        (LIST_OF_STRING, {_sN: _sEV}),
     ),
 )
 
-__LIST_OF_BROKER_INSTANCE_OPTION: StaticSchema = (
+LIST_OF_BROKER_INSTANCE_OPTION: StaticSchema = (
     16,
     n0,
     _lOBIO,
@@ -486,7 +478,7 @@ BROKER_STATE: StaticSchema = (
     ),
 )
 
-__TIMESTAMP_ISO8601: StaticSchema = (4, n0, _tI, {_sF: _dt})
+TIMESTAMP_ISO8601: StaticSchema = (4, n0, _tI, {_sF: _dt})
 
 BROKER_SUMMARY: StaticSchema = (
     18,
@@ -495,25 +487,18 @@ BROKER_SUMMARY: StaticSchema = (
     0,
     (_BA, _BIr, _BN, _BS, _C, _DM, _ET, _HIT),
     (
-        (__STRING, {_sN: _bA}),
-        (__STRING, {_sN: _bI}),
-        (__STRING, {_sN: _bN}),
+        (STRING, {_sN: _bA}),
+        (STRING, {_sN: _bI}),
+        (STRING, {_sN: _bN}),
         (BROKER_STATE, {_sN: _bS}),
-        (__TIMESTAMP_ISO8601, {_sN: _c}),
+        (TIMESTAMP_ISO8601, {_sN: _c}),
         (DEPLOYMENT_MODE, {_sO: None, _sN: _dM, _sm: None}),
         (ENGINE_TYPE, {_sO: None, _sN: _eT, _sm: None}),
-        (__STRING, {_sN: _hIT}),
+        (STRING, {_sN: _hIT}),
     ),
 )
 
-__LIST_OF_BROKER_SUMMARY: StaticSchema = (
-    16,
-    n0,
-    _lOBS,
-    0,
-    (_m,),
-    ((BROKER_SUMMARY, 0),),
-)
+LIST_OF_BROKER_SUMMARY: StaticSchema = (16, n0, _lOBS, 0, (_m,), ((BROKER_SUMMARY, 0),))
 
 AUTHENTICATION_STRATEGY: StaticSchema = (
     14,
@@ -531,20 +516,13 @@ CONFIGURATION_REVISION: StaticSchema = (
     0,
     (_C, _D, _R),
     (
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _c, _sm: None}),
-        (__STRING, {_sN: _d}),
-        (__INTEGER, {_sO: None, _sN: _r, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _c, _sm: None}),
+        (STRING, {_sN: _d}),
+        (INTEGER, {_sO: None, _sN: _r, _sm: None}),
     ),
 )
 
-__MAP_OF__STRING: StaticSchema = (
-    17,
-    n0,
-    _ms,
-    0,
-    (_k, _v),
-    ((__STRING, 0), (__STRING, 0)),
-)
+MAP_OF_STRING: StaticSchema = (17, n0, _ms, 0, (_k, _v), ((STRING, 0), (STRING, 0)))
 
 CONFIGURATION: StaticSchema = (
     18,
@@ -553,20 +531,20 @@ CONFIGURATION: StaticSchema = (
     0,
     (_A, _AS, _C, _D, _ET, _EV, _I, _LR, _N, _T),
     (
-        (__STRING, {_sO: None, _sN: _a, _sm: None}),
+        (STRING, {_sO: None, _sN: _a, _sm: None}),
         (AUTHENTICATION_STRATEGY, {_sO: None, _sN: _aS, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _c, _sm: None}),
-        (__STRING, {_sO: None, _sN: _d, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _c, _sm: None}),
+        (STRING, {_sO: None, _sN: _d, _sm: None}),
         (ENGINE_TYPE, {_sO: None, _sN: _eT, _sm: None}),
-        (__STRING, {_sO: None, _sN: _eVn, _sm: None}),
-        (__STRING, {_sO: None, _sN: _id, _sm: None}),
+        (STRING, {_sO: None, _sN: _eVn, _sm: None}),
+        (STRING, {_sO: None, _sN: _id, _sm: None}),
         (CONFIGURATION_REVISION, {_sO: None, _sN: _lR, _sm: None}),
-        (__STRING, {_sO: None, _sN: _n, _sm: None}),
-        (__MAP_OF__STRING, {_sN: _t}),
+        (STRING, {_sO: None, _sN: _n, _sm: None}),
+        (MAP_OF_STRING, {_sN: _t}),
     ),
 )
 
-__LIST_OF_CONFIGURATION: StaticSchema = (16, n0, _lOC, 0, (_m,), ((CONFIGURATION, 0),))
+LIST_OF_CONFIGURATION: StaticSchema = (16, n0, _lOC, 0, (_m,), ((CONFIGURATION, 0),))
 
 CONFIGURATION_ID: StaticSchema = (
     18,
@@ -574,10 +552,10 @@ CONFIGURATION_ID: StaticSchema = (
     _CI,
     0,
     (_I, _R),
-    ((__STRING, {_sO: None, _sN: _id, _sm: None}), (__INTEGER, {_sN: _r})),
+    ((STRING, {_sO: None, _sN: _id, _sm: None}), (INTEGER, {_sN: _r})),
 )
 
-__LIST_OF_CONFIGURATION_ID: StaticSchema = (
+LIST_OF_CONFIGURATION_ID: StaticSchema = (
     16,
     n0,
     _lOCI,
@@ -586,7 +564,7 @@ __LIST_OF_CONFIGURATION_ID: StaticSchema = (
     ((CONFIGURATION_ID, 0),),
 )
 
-__LIST_OF_CONFIGURATION_REVISION: StaticSchema = (
+LIST_OF_CONFIGURATION_REVISION: StaticSchema = (
     16,
     n0,
     _lOCR,
@@ -601,10 +579,10 @@ RESOURCE_SHARE_ERROR: StaticSchema = (
     _RSE,
     0,
     (_EC, _RSA, _S),
-    ((__STRING, {_sN: _eC}), (__STRING, {_sN: _rSA}), (__STRING, {_sN: _st})),
+    ((STRING, {_sN: _eC}), (STRING, {_sN: _rSA}), (STRING, {_sN: _st})),
 )
 
-__LIST_OF_RESOURCE_SHARE_ERROR: StaticSchema = (
+LIST_OF_RESOURCE_SHARE_ERROR: StaticSchema = (
     16,
     n0,
     _lORSE,
@@ -629,13 +607,13 @@ SANITIZATION_WARNING: StaticSchema = (
     0,
     (_AN, _EN, _Re),
     (
-        (__STRING, {_sN: _aN}),
-        (__STRING, {_sN: _eN}),
+        (STRING, {_sN: _aN}),
+        (STRING, {_sN: _eN}),
         (SANITIZATION_WARNING_REASON, {_sO: None, _sN: _re, _sm: None}),
     ),
 )
 
-__LIST_OF_SANITIZATION_WARNING: StaticSchema = (
+LIST_OF_SANITIZATION_WARNING: StaticSchema = (
     16,
     n0,
     _lOSW,
@@ -669,7 +647,7 @@ SHARED_RESOURCE_ERROR: StaticSchema = (
     (_Cod, _M),
     (
         (SHARED_RESOURCE_ERROR_CODE, {_sO: None, _sN: _co, _sm: None}),
-        (__STRING, {_sO: None, _sN: _me, _sm: None}),
+        (STRING, {_sO: None, _sN: _me, _sm: None}),
     ),
 )
 
@@ -705,16 +683,16 @@ SHARED_RESOURCE: StaticSchema = (
     0,
     (_DN, _Er, _RA, _RSAe, _S, _Ty),
     (
-        (__LIST_OF__STRING, {_sN: _dN}),
+        (LIST_OF_STRING, {_sN: _dN}),
         (SHARED_RESOURCE_ERROR, {_sN: _er}),
-        (__STRING, {_sO: None, _sN: _rA, _sm: None}),
-        (__LIST_OF__STRING, {_sN: _rSAe}),
+        (STRING, {_sO: None, _sN: _rA, _sm: None}),
+        (LIST_OF_STRING, {_sN: _rSAe}),
         (SHARED_RESOURCE_STATUS, {_sO: None, _sN: _st, _sm: None}),
         (SHARED_RESOURCE_TYPE, {_sO: None, _sN: _ty, _sm: None}),
     ),
 )
 
-__LIST_OF_SHARED_RESOURCE: StaticSchema = (
+LIST_OF_SHARED_RESOURCE: StaticSchema = (
     16,
     n0,
     _lOSR,
@@ -730,15 +708,15 @@ USER: StaticSchema = (
     0,
     (_CA, _G, _P, _Us, _RU),
     (
-        (__BOOLEAN, {_sN: _cA}),
-        (__LIST_OF__STRING, {_sN: _g}),
-        (__STRING, {_sO: None, _sN: _p, _sm: None}),
-        (__STRING, {_sO: None, _sN: _u, _sm: None}),
-        (__BOOLEAN, {_sN: _rU}),
+        (BOOLEAN, {_sN: _cA}),
+        (LIST_OF_STRING, {_sN: _g}),
+        (STRING, {_sO: None, _sN: _p, _sm: None}),
+        (STRING, {_sO: None, _sN: _u, _sm: None}),
+        (BOOLEAN, {_sN: _rU}),
     ),
 )
 
-__LIST_OF_USER: StaticSchema = (16, n0, _lOU, 0, (_m,), ((USER, 0),))
+LIST_OF_USER: StaticSchema = (16, n0, _lOU, 0, (_m,), ((USER, 0),))
 
 CHANGE_TYPE: StaticSchema = (
     14,
@@ -755,10 +733,10 @@ USER_SUMMARY: StaticSchema = (
     _US,
     0,
     (_PCe, _Us),
-    ((CHANGE_TYPE, {_sN: _pC}), (__STRING, {_sO: None, _sN: _u, _sm: None})),
+    ((CHANGE_TYPE, {_sN: _pC}), (STRING, {_sO: None, _sN: _u, _sm: None})),
 )
 
-__LIST_OF_USER_SUMMARY: StaticSchema = (16, n0, _lOUS, 0, (_m,), ((USER_SUMMARY, 0),))
+LIST_OF_USER_SUMMARY: StaticSchema = (16, n0, _lOUS, 0, (_m,), ((USER_SUMMARY, 0),))
 
 BAD_REQUEST_EXCEPTION: StaticSchema = (
     18,
@@ -767,9 +745,9 @@ BAD_REQUEST_EXCEPTION: StaticSchema = (
     {_smi: _cl, _sE: 400},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -781,7 +759,7 @@ CONFIGURATIONS: StaticSchema = (
     (_Cu, _H, _Pe),
     (
         (CONFIGURATION_ID, {_sN: _cu}),
-        (__LIST_OF_CONFIGURATION_ID, {_sN: _h}),
+        (LIST_OF_CONFIGURATION_ID, {_sN: _h}),
         (CONFIGURATION_ID, {_sN: _pe}),
     ),
 )
@@ -793,9 +771,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     {_smi: _cl, _sE: 409},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -814,7 +792,7 @@ ENCRYPTION_OPTIONS: StaticSchema = (
     _EO,
     0,
     (_KKI, _UAOK),
-    ((__STRING, {_sN: _kKI}), (__BOOLEAN, {_sO: None, _sN: _uAOK, _sm: None})),
+    ((STRING, {_sN: _kKI}), (BOOLEAN, {_sO: None, _sN: _uAOK, _sm: None})),
 )
 
 LDAP_SERVER_METADATA_INPUT: StaticSchema = (
@@ -824,17 +802,17 @@ LDAP_SERVER_METADATA_INPUT: StaticSchema = (
     0,
     (_Ho, _RB, _RN, _RSM, _RSS, _SAP, _SAU, _UB, _URN, _USM, _USS),
     (
-        (__LIST_OF__STRING, {_sO: None, _sN: _ho, _sm: None}),
-        (__STRING, {_sO: None, _sN: _rB, _sm: None}),
-        (__STRING, {_sN: _rN}),
-        (__STRING, {_sO: None, _sN: _rSM, _sm: None}),
-        (__BOOLEAN, {_sN: _rSS}),
-        (__STRING, {_sO: None, _sN: _sAP, _sm: None}),
-        (__STRING, {_sO: None, _sN: _sAU, _sm: None}),
-        (__STRING, {_sO: None, _sN: _uB, _sm: None}),
-        (__STRING, {_sN: _uRN}),
-        (__STRING, {_sO: None, _sN: _uSM, _sm: None}),
-        (__BOOLEAN, {_sN: _uSS}),
+        (LIST_OF_STRING, {_sO: None, _sN: _ho, _sm: None}),
+        (STRING, {_sO: None, _sN: _rB, _sm: None}),
+        (STRING, {_sN: _rN}),
+        (STRING, {_sO: None, _sN: _rSM, _sm: None}),
+        (BOOLEAN, {_sN: _rSS}),
+        (STRING, {_sO: None, _sN: _sAP, _sm: None}),
+        (STRING, {_sO: None, _sN: _sAU, _sm: None}),
+        (STRING, {_sO: None, _sN: _uB, _sm: None}),
+        (STRING, {_sN: _uRN}),
+        (STRING, {_sO: None, _sN: _uSM, _sm: None}),
+        (BOOLEAN, {_sN: _uSS}),
     ),
 )
 
@@ -844,7 +822,7 @@ LOGS: StaticSchema = (
     _L,
     0,
     (_Au, _Ge),
-    ((__BOOLEAN, {_sN: _au}), (__BOOLEAN, {_sN: _ge})),
+    ((BOOLEAN, {_sN: _au}), (BOOLEAN, {_sN: _ge})),
 )
 
 DAY_OF_WEEK: StaticSchema = (
@@ -872,8 +850,8 @@ WEEKLY_START_TIME: StaticSchema = (
     (_DOW, _TOD, _TZ),
     (
         (DAY_OF_WEEK, {_sO: None, _sN: _dOW, _sm: None}),
-        (__STRING, {_sO: None, _sN: _tOD, _sm: None}),
-        (__STRING, {_sN: _tZ}),
+        (STRING, {_sO: None, _sN: _tOD, _sm: None}),
+        (STRING, {_sN: _tZ}),
     ),
 )
 
@@ -908,27 +886,27 @@ CREATE_BROKER_INPUT: StaticSchema = (
     ),
     (
         (AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (__BOOLEAN, {_sN: _aMVU}),
-        (__STRING, {_sO: None, _sN: _bN, _sm: None}),
+        (BOOLEAN, {_sN: _aMVU}),
+        (STRING, {_sO: None, _sN: _bN, _sm: None}),
         (CONFIGURATION_ID, {_sN: _con}),
-        (__STRING, {_sN: _cRI, _sTm: None}),
+        (STRING, {_sN: _cRI, _sTm: None}),
         (DEPLOYMENT_MODE, {_sO: None, _sN: _dM, _sm: None}),
         (ENCRYPTION_OPTIONS, {_sN: _eO}),
         (ENGINE_TYPE, {_sO: None, _sN: _eT, _sm: None}),
-        (__STRING, {_sN: _eVn}),
-        (__STRING, {_sO: None, _sN: _hIT, _sm: None}),
+        (STRING, {_sN: _eVn}),
+        (STRING, {_sO: None, _sN: _hIT, _sm: None}),
         (LDAP_SERVER_METADATA_INPUT, {_sN: _lSM}),
         (LOGS, {_sN: _l}),
         (WEEKLY_START_TIME, {_sN: _mWST}),
-        (__BOOLEAN, {_sO: None, _sN: _pA, _sm: None}),
-        (__LIST_OF__STRING, {_sN: _sG}),
-        (__INTEGER, {_sN: _sS}),
+        (BOOLEAN, {_sO: None, _sN: _pA, _sm: None}),
+        (LIST_OF_STRING, {_sN: _sG}),
+        (INTEGER, {_sN: _sS}),
         (BROKER_STORAGE_TYPE, {_sN: _sT}),
-        (__LIST_OF__STRING, {_sN: _sI}),
-        (__MAP_OF__STRING, {_sN: _t}),
-        (__LIST_OF_USER, {_sN: _us}),
+        (LIST_OF_STRING, {_sN: _sI}),
+        (MAP_OF_STRING, {_sN: _t}),
+        (LIST_OF_USER, {_sN: _us}),
         (DATA_REPLICATION_MODE, {_sN: _dRM}),
-        (__STRING, {_sN: _dRPBA}),
+        (STRING, {_sN: _dRPBA}),
     ),
 )
 
@@ -938,7 +916,7 @@ CREATE_BROKER_OUTPUT: StaticSchema = (
     _CBO,
     {_sSI: _cCBRo, _smith: None},
     (_BA, _BIr),
-    ((__STRING, {_sN: _bA}), (__STRING, {_sN: _bI})),
+    ((STRING, {_sN: _bA}), (STRING, {_sN: _bI})),
 )
 
 CREATE_BROKER: StaticOperationSchema = (
@@ -964,9 +942,9 @@ FORBIDDEN_EXCEPTION: StaticSchema = (
     {_smi: _cl, _sE: 403},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -977,9 +955,9 @@ INTERNAL_SERVER_ERROR_EXCEPTION: StaticSchema = (
     {_smi: _se, _sE: 500},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -990,9 +968,9 @@ UNAUTHORIZED_EXCEPTION: StaticSchema = (
     {_smi: _cl, _sE: 401},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -1005,9 +983,9 @@ CREATE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (AUTHENTICATION_STRATEGY, {_sN: _aS}),
         (ENGINE_TYPE, {_sO: None, _sN: _eT, _sm: None}),
-        (__STRING, {_sN: _eVn}),
-        (__STRING, {_sO: None, _sN: _n, _sm: None}),
-        (__MAP_OF__STRING, {_sN: _t}),
+        (STRING, {_sN: _eVn}),
+        (STRING, {_sO: None, _sN: _n, _sm: None}),
+        (MAP_OF_STRING, {_sN: _t}),
     ),
 )
 
@@ -1018,12 +996,12 @@ CREATE_CONFIGURATION_OUTPUT: StaticSchema = (
     {_sSI: _cCCRo, _smith: None},
     (_A, _AS, _C, _I, _LR, _N),
     (
-        (__STRING, {_sN: _a}),
+        (STRING, {_sN: _a}),
         (AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (__TIMESTAMP_ISO8601, {_sN: _c}),
-        (__STRING, {_sN: _id}),
+        (TIMESTAMP_ISO8601, {_sN: _c}),
+        (STRING, {_sN: _id}),
         (CONFIGURATION_REVISION, {_sN: _lR}),
-        (__STRING, {_sN: _n}),
+        (STRING, {_sN: _n}),
     ),
 )
 
@@ -1052,7 +1030,7 @@ CREATE_TAGS_INPUT: StaticSchema = (
     _CTI,
     {_sSI: _cCTR, _smit: None},
     (_RA, _T),
-    ((__STRING, 9), (__MAP_OF__STRING, {_sN: _t})),
+    ((STRING, 9), (MAP_OF_STRING, {_sN: _t})),
 )
 
 CREATE_TAGS_OUTPUT: StaticSchema = (18, n0, _CTO, {_sSI: _sU, _smith: None})
@@ -1083,9 +1061,9 @@ NOT_FOUND_EXCEPTION: StaticSchema = (
     {_smi: _cl, _sE: 404},
     (_EA, _M, _RSEe),
     (
-        (__STRING, {_sN: _eA}),
-        (__STRING, {_sN: _me}),
-        (__LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
+        (STRING, {_sN: _eA}),
+        (STRING, {_sN: _me}),
+        (LIST_OF_RESOURCE_SHARE_ERROR, {_sN: _rSE}),
     ),
 )
 
@@ -1096,12 +1074,12 @@ CREATE_USER_INPUT: StaticSchema = (
     {_sSI: _cCUR, _smit: None},
     (_BIr, _CA, _G, _P, _Us, _RU),
     (
-        (__STRING, 9),
-        (__BOOLEAN, {_sN: _cA}),
-        (__LIST_OF__STRING, {_sN: _g}),
-        (__STRING, {_sO: None, _sN: _p, _sm: None}),
-        (__STRING, 9),
-        (__BOOLEAN, {_sN: _rU}),
+        (STRING, 9),
+        (BOOLEAN, {_sN: _cA}),
+        (LIST_OF_STRING, {_sN: _g}),
+        (STRING, {_sO: None, _sN: _p, _sm: None}),
+        (STRING, 9),
+        (BOOLEAN, {_sN: _rU}),
     ),
 )
 
@@ -1138,8 +1116,8 @@ DATA_REPLICATION_COUNTERPART: StaticSchema = (
     0,
     (_BIr, _Reg),
     (
-        (__STRING, {_sO: None, _sN: _bI, _sm: None}),
-        (__STRING, {_sO: None, _sN: _reg, _sm: None}),
+        (STRING, {_sO: None, _sN: _bI, _sm: None}),
+        (STRING, {_sO: None, _sN: _reg, _sm: None}),
     ),
 )
 
@@ -1151,7 +1129,7 @@ DATA_REPLICATION_METADATA_OUTPUT: StaticSchema = (
     (_DRC, _DRR),
     (
         (DATA_REPLICATION_COUNTERPART, {_sN: _dRC}),
-        (__STRING, {_sO: None, _sN: _dRR, _sm: None}),
+        (STRING, {_sO: None, _sN: _dRR, _sm: None}),
     ),
 )
 
@@ -1161,7 +1139,7 @@ DELETE_BROKER_INPUT: StaticSchema = (
     _DBI,
     {_sSI: _cDBR, _smit: None},
     (_BIr,),
-    ((__STRING, 9),),
+    ((STRING, 9),),
 )
 
 DELETE_BROKER_OUTPUT: StaticSchema = (
@@ -1170,7 +1148,7 @@ DELETE_BROKER_OUTPUT: StaticSchema = (
     _DBO,
     {_sSI: _cDBRo, _smith: None},
     (_BIr,),
-    ((__STRING, {_sN: _bI}),),
+    ((STRING, {_sN: _bI}),),
 )
 
 DELETE_BROKER: StaticOperationSchema = (

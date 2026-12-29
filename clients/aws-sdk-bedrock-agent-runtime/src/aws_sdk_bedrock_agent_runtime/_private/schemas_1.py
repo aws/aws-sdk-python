@@ -13,7 +13,6 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#sensitive"
 _t = "type"
 _v = "value"
 _me = "member"
@@ -21,7 +20,6 @@ _k = "key"
 _co = "content"
 _te = "text"
 _met = "metadata"
-_smi = "smithy.api#required"
 _id = "identifier"
 _sR = "sourceRetriever"
 _mI = "memoryId"
@@ -32,6 +30,7 @@ _id_ = "id"
 _ver = "version"
 _mA = "modelArn"
 _mC = "modelConfiguration"
+_ARCL = "AgenticRetrieveCitationList"
 _BFMMC = "BedrockFoundationModelModelConfiguration"
 _BFMC = "BedrockFoundationModelConfiguration"
 _MPI = "MantleProjectId"
@@ -216,7 +215,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cARSR = "com.amazonaws.bedrockagentruntime#AgenticRetrieveStreamResponse"
 _smithy = "smithy.api#output"
 _str = "stream"
-_sP = "smithy.api#httpPayload"
 _AI = "AgentId"
 _AV = "AgentVersion"
 _C = "Caller"
@@ -238,17 +236,11 @@ _GCFC = "GuardrailContentFilterConfidence"
 _LOW = "LOW"
 _MEDIUM = "MEDIUM"
 _HIGH = "HIGH"
-_GCFT = "GuardrailContentFilterType"
-_INSULTS = "INSULTS"
-_HATE = "HATE"
-_SEXUAL = "SEXUAL"
-_VIOLENCE = "VIOLENCE"
-_MISCONDUCT = "MISCONDUCT"
-_PA = "PROMPT_ATTACK"
 _smithya = "smithy.api#input"
 _uC = "userContext"
 _smithyap = "smithy.api#http"
-_MR = "MaxResults"
+_KKA = "KmsKeyArn"
+_MIem = "MemoryId"
 _mes = "messages"
 _ARSI = "AgenticRetrieveStreamInput"
 _cARSRo = "com.amazonaws.bedrockagentruntime#AgenticRetrieveStreamRequest"
@@ -259,6 +251,15 @@ _mCemo = "memoryConfiguration"
 _rIC = "retrievalInstructionConfiguration"
 _gRe = "generateResponse"
 _ARSge = "AgenticRetrieveStream"
+
+AGENTIC_RETRIEVE_CITATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _ARCL,
+    0,
+    (_me,),
+    ((lambda: schemas.AGENTIC_RETRIEVE_CITATION, 0),),
+)
 
 BEDROCK_FOUNDATION_MODEL_MODEL_CONFIGURATION: StaticSchema = (
     18,
@@ -391,7 +392,7 @@ AGENTIC_RETRIEVE_GENERATED_RESPONSE: StaticSchema = (
     _ARGR,
     0,
     (_an, _ci),
-    ((3, 1), (lambda: schemas.AGENTIC_RETRIEVE_CITATION_LIST, 0)),
+    ((3, 1), (AGENTIC_RETRIEVE_CITATION_LIST, 0)),
 )
 
 GUARDRAIL_ACTION: StaticSchema = (
@@ -1007,20 +1008,6 @@ GUARDRAIL_CONTENT_FILTER_CONFIDENCE: StaticSchema = (
     ((-1, {_sV: _NONE}), (-1, {_sV: _LOW}), (-1, {_sV: _MEDIUM}), (-1, {_sV: _HIGH})),
 )
 
-GUARDRAIL_CONTENT_FILTER_TYPE: StaticSchema = (
-    14,
-    n0,
-    _GCFT,
-    0,
-    (_INSULTS, _HATE, _SEXUAL, _VIOLENCE, _MISCONDUCT, _PA),
-    (
-        (-1, {_sV: _INSULTS}),
-        (-1, {_sV: _HATE}),
-        (-1, {_sV: _SEXUAL}),
-        (-1, {_sV: _VIOLENCE}),
-        (-1, {_sV: _MISCONDUCT}),
-        (-1, {_sV: _PA}),
-    ),
-)
+KMS_KEY_ARN: StaticSchema = (3, n0, _KKA, 0)
 
-MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
+MEMORY_ID: StaticSchema = (3, n0, _MIem, 0)

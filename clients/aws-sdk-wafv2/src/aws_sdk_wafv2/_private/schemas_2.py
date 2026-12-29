@@ -22,10 +22,6 @@ _CK_ = "CUSTOM_KEYS"
 _APIK = "APIKey"
 _TDok = "TokenDomains"
 _Con = "Confidence"
-_EAVS = "EventActorValueString"
-_EAR = "EventActorReference"
-_EAI = "EventActorId"
-_EAV = "EventActorValue"
 _EARL = "EventActorReferenceList"
 _LNa = "LabelName"
 _ETE = "EventTimelineEntry"
@@ -271,27 +267,20 @@ _Pr = "Prices"
 _CAPN = "ConnectedAccountPaymentNetworks"
 _CACo = "ConnectedAccountConfig"
 _PNa = "PaymentNetworks"
+_CACon = "ConnectedAccountConfigs"
 _Ru = "Rules"
 _Pl = "Platform"
 _IOS = "IOS"
 _ANDROID = "ANDROID"
-_PSo = "PolicyString"
+_STt = "StartTime"
+_ETn = "EndTime"
+_TWi = "TimeWindow"
+_PLa = "PaginationLimit"
 _CCI = "CheckCapacityInput"
 _cCCRo = "com.amazonaws.wafv2#CheckCapacityRequest"
 _CChe = "CheckCapacity"
 
 API_KEY: StaticSchema = (3, n0, _APIK, 0)
-
-EVENT_ACTOR_VALUE_STRING: StaticSchema = (3, n0, _EAVS, 0)
-
-EVENT_ACTOR_REFERENCE: StaticSchema = (
-    18,
-    n0,
-    _EAR,
-    0,
-    (_EAI, _EAV),
-    ((lambda: schemas.ENTITY_ID, 0), (EVENT_ACTOR_VALUE_STRING, 0)),
-)
 
 EVENT_ACTOR_REFERENCE_LIST: StaticSchema = (
     16,
@@ -299,7 +288,7 @@ EVENT_ACTOR_REFERENCE_LIST: StaticSchema = (
     _EARL,
     0,
     (_m,),
-    ((EVENT_ACTOR_REFERENCE, 0),),
+    ((lambda: schemas.EVENT_ACTOR_REFERENCE, 0),),
 )
 
 LABEL_NAME: StaticSchema = (3, n0, _LNa, 0)
@@ -1188,6 +1177,15 @@ CONNECTED_ACCOUNT_CONFIG: StaticSchema = (
     ((CONNECTED_ACCOUNT_ARN, 1), (CONNECTED_ACCOUNT_PAYMENT_NETWORKS, 1)),
 )
 
+CONNECTED_ACCOUNT_CONFIGS: StaticSchema = (
+    16,
+    n0,
+    _CACon,
+    0,
+    (_m,),
+    ((CONNECTED_ACCOUNT_CONFIG, 0),),
+)
+
 PLATFORM: StaticSchema = (
     14,
     n0,
@@ -1197,4 +1195,13 @@ PLATFORM: StaticSchema = (
     ((-1, {_sV: _IOS}), (-1, {_sV: _ANDROID})),
 )
 
-POLICY_STRING: StaticSchema = (3, n0, _PSo, 0)
+TIME_WINDOW: StaticSchema = (
+    18,
+    n0,
+    _TWi,
+    0,
+    (_STt, _ETn),
+    ((lambda: schemas.TIMESTAMP, 1), (lambda: schemas.TIMESTAMP, 1)),
+)
+
+PAGINATION_LIMIT: StaticSchema = (7, n0, _PLa, 0)

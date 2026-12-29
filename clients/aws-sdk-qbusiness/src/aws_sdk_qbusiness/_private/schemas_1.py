@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.qbusiness"
 _sV = "smithy.api#enumValue"
 _n = "name"
-_s = "smithy.api#required"
 _m = "member"
 _v = "value"
 _k = "key"
@@ -41,7 +40,6 @@ _cIFOIDC = "clientIdsForOIDC"
 _eC = "encryptionConfiguration"
 _ta = "tags"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _aCt = "attachmentsConfiguration"
 _qAC = "qAppsConfiguration"
 _pC = "personalizationConfiguration"
@@ -51,7 +49,6 @@ _smithy = "smithy.api#http"
 _dAI = "dataAccessorId"
 _iAA = "idcApplicationArn"
 _dAA = "dataAccessorArn"
-_sL = "smithy.api#httpLabel"
 _LDAI = "ListDataAccessorsInput"
 _cLDAR = "com.amazonaws.qbusiness#ListDataAccessorsRequest"
 _nT = "nextToken"
@@ -226,7 +223,6 @@ _DATE = "DATE"
 _DACo = "DocumentAttributeConfiguration"
 _sea = "search"
 _DACoc = "DocumentAttributeConfigurations"
-_ITB = "IndexedTextBytes"
 _GIO = "GetIndexOutput"
 _cGIRo = "com.amazonaws.qbusiness#GetIndexResponse"
 _dAC = "documentAttributeConfigurations"
@@ -1209,8 +1205,6 @@ DOCUMENT_ATTRIBUTE_CONFIGURATIONS: StaticSchema = (
     (_m,),
     ((DOCUMENT_ATTRIBUTE_CONFIGURATION, 0),),
 )
-
-INDEXED_TEXT_BYTES: StaticSchema = (8, n0, _ITB, 0)
 
 EXECUTION_ID: StaticSchema = (3, n0, _EI, 0)
 

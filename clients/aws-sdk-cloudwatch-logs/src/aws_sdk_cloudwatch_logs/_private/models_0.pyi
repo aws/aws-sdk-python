@@ -10,6 +10,8 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    LogFieldsListItem,
+    LogGroup,
     LogGroupField,
     LogGroupImpact,
     LogGroupSummary,
@@ -94,7 +96,7 @@ class ActionStatus(UnknownEnumMixin, StrEnum):
 class AddKeyEntry(_SerdeShape):
     """
     This object defines one key that will be added with the
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     processor.
     """
 
@@ -127,7 +129,7 @@ class AddKeys(_SerdeShape):
     This processor adds new key-value pairs to the log event.
 
     For more information about this processor including examples, see
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -314,6 +316,38 @@ class AnomalyDetectorStatus(UnknownEnumMixin, StrEnum):
     PAUSED = "PAUSED"
 
 @dataclass(kw_only=True)
+class ApiKeyAuthentication(_SerdeShape):
+    """
+    Sends the secret value in the header named by `headerName`, for example
+    `x-api-key: secret-value`.
+    """
+
+    header_name: str
+    """
+    The name of the HTTP header that carries the API key. The name can't
+    start with `x-amz-` or `proxy-`.
+    """
+    secret_arn: str
+    """
+    The ARN of the Secrets Manager secret whose value is the API key,
+    exactly as the endpoint expects it.
+    """
+
+class ApiKeyAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `ApiKeyAuthentication`."""
+
+    header_name: Required[str]
+    """
+    The name of the HTTP header that carries the API key. The name can't
+    start with `x-amz-` or `proxy-`.
+    """
+    secret_arn: Required[str]
+    """
+    The ARN of the Secrets Manager secret whose value is the API key,
+    exactly as the endpoint expects it.
+    """
+
+@dataclass(kw_only=True)
 class AssociateKmsKeyInput(_SerdeShape):
     """Dataclass for AssociateKmsKeyInput structure."""
 
@@ -340,19 +374,19 @@ class AssociateKmsKeyInput(_SerdeShape):
     following:
 
     - Specify the following ARN to have future
-      [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
+    [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
       operations in this account encrypt the results with the specified KMS
       key. Replace *REGION* and *ACCOUNT_ID* with your Region and account
       ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:query-result:*`
+      `arn:aws:logs:REGION:ACCOUNT_ID:query-result:*`
 
     - Specify the ARN of a log group to have CloudWatch Logs use the KMS key
       to encrypt log events that are ingested and stored by that log group.
       The log group ARN must be in the following format. Replace *REGION*
       and *ACCOUNT_ID* with your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:log-group:`*`LOG_GROUP_NAME`*` `
+      `arn:aws:logs:REGION:ACCOUNT_ID:log-group:LOG_GROUP_NAME `
 
     In your `AssociateKmsKey` operation, you must specify either the
     `resourceIdentifier` parameter or the `logGroup` parameter, but you
@@ -385,19 +419,19 @@ class AssociateKmsKeyInputDict(TypedDict, total=False):
     following:
 
     - Specify the following ARN to have future
-      [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
+    [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
       operations in this account encrypt the results with the specified KMS
       key. Replace *REGION* and *ACCOUNT_ID* with your Region and account
       ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:query-result:*`
+      `arn:aws:logs:REGION:ACCOUNT_ID:query-result:*`
 
     - Specify the ARN of a log group to have CloudWatch Logs use the KMS key
       to encrypt log events that are ingested and stored by that log group.
       The log group ARN must be in the following format. Replace *REGION*
       and *ACCOUNT_ID* with your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:log-group:`*`LOG_GROUP_NAME`*` `
+      `arn:aws:logs:REGION:ACCOUNT_ID:log-group:LOG_GROUP_NAME `
 
     In your `AssociateKmsKey` operation, you must specify either the
     `resourceIdentifier` parameter or the `logGroup` parameter, but you
@@ -461,6 +495,19 @@ class AssociateSourceToS3TableIntegrationOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
+
+@dataclass(kw_only=True)
+class BearerTokenAuthentication(_SerdeShape):
+    """Sends `Authorization: Bearer secret-value`."""
+
+    secret_arn: str
+    """The ARN of the Secrets Manager secret whose value is the bearer token."""
+
+class BearerTokenAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `BearerTokenAuthentication`."""
+
+    secret_arn: Required[str]
+    """The ARN of the Secrets Manager secret whose value is the bearer token."""
 
 @dataclass(kw_only=True)
 class CancelExportTaskInput(_SerdeShape):
@@ -667,7 +714,7 @@ class CopyValue(_SerdeShape):
     `@logGroupStream`, `@accountId`, `@regionName`.
 
     For more information about this processor including examples, see
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -690,7 +737,7 @@ class CopyValueDict(TypedDict, total=False):
 class CopyValueEntry(_SerdeShape):
     """
     This object defines one value to be copied with the
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     processor.
     """
 
@@ -728,8 +775,8 @@ class CreateDeliveryInput(_SerdeShape):
     record_fields: list[str] | None = ...
     """
     The list of record fields to be delivered to the destination, in order.
-    If the delivery's log source has mandatory fields, they must be
-    included in this list.
+    If the delivery's log source has mandatory fields, they must be included
+    in this list.
     """
     field_delimiter: str | None = ...
     """
@@ -759,8 +806,8 @@ class CreateDeliveryInputDict(TypedDict, total=False):
     record_fields: Sequence[str] | None
     """
     The list of record fields to be delivered to the destination, in order.
-    If the delivery's log source has mandatory fields, they must be
-    included in this list.
+    If the delivery's log source has mandatory fields, they must be included
+    in this list.
     """
     field_delimiter: str | None
     """
@@ -1117,13 +1164,10 @@ class CreateLogGroupInput(_SerdeShape):
     There are four classes:
 
     - The `Standard` log class supports all CloudWatch Logs features.
-
     - The `Infrequent Access` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - The `Essentials` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - Use the `Delivery` log class only for delivering Lambda logs to store
       in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
       Delivery class are kept in CloudWatch Logs for only one day. This log
@@ -1179,13 +1223,10 @@ class CreateLogGroupInputDict(TypedDict, total=False):
     There are four classes:
 
     - The `Standard` log class supports all CloudWatch Logs features.
-
     - The `Infrequent Access` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - The `Essentials` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - Use the `Delivery` log class only for delivering Lambda logs to store
       in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
       Delivery class are kept in CloudWatch Logs for only one day. This log
@@ -1554,7 +1595,7 @@ class CSV(_SerdeShape):
     events into columns.
 
     For more information about this processor including examples, see
-    [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv)
+    [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -1630,8 +1671,8 @@ class DataAlreadyAcceptedException(ServiceError, _SerdeShape):
 
     Warning:
         `PutLogEvents` actions are now always accepted and never return
-        `DataAlreadyAcceptedException` regardless of whether a given batch of
-        log events has already been accepted.
+        `DataAlreadyAcceptedException` regardless of whether a given batch
+        of log events has already been accepted.
     """
 
     expected_sequence_token: str | None = ...
@@ -1697,7 +1738,7 @@ class DateTimeConverter(_SerdeShape):
     specify.
 
     For more information about this processor including examples, see
-    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -2083,7 +2124,7 @@ class DeleteKeys(_SerdeShape):
     key-value pairs.
 
     For more information about this processor including examples, see
-    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -2537,19 +2578,16 @@ class DeliveryDestination(_SerdeShape):
     - Create a delivery source, which is a logical object that represents
       the resource that is actually sending the logs. For more information,
       see
-      [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
-
+    [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
     - Create a *delivery destination*, which is a logical object that
       represents the actual delivery destination.
-
     - If you are delivering logs cross-account, you must use
-      [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
+    [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
       in the destination account to assign an IAM policy to the destination.
       This policy allows delivery to that destination.
-
     - Create a *delivery* by pairing exactly one delivery source and one
       delivery destination. For more information, see
-      [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
+    [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
 
     You can configure a single delivery source to send logs to multiple
     destinations by creating multiple deliveries. You can also create
@@ -2637,20 +2675,17 @@ class DeliverySource(_SerdeShape):
     - Create a delivery source, which is a logical object that represents
       the resource that is actually sending the logs. For more information,
       see
-      [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
-
+    [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
     - Create a *delivery destination*, which is a logical object that
       represents the actual delivery destination. For more information, see
-      [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
-
+    [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
     - If you are delivering logs cross-account, you must use
-      [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
+    [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
       in the destination account to assign an IAM policy to the destination.
       This policy allows delivery to that destination.
-
     - Create a *delivery* by pairing exactly one delivery source and one
       delivery destination. For more information, see
-      [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
+    [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
 
     You can configure a single delivery source to send logs to multiple
     destinations by creating multiple deliveries. You can also create
@@ -3254,17 +3289,14 @@ class DescribeFieldIndexesInput(_SerdeShape):
 
     - `DEFAULT`: Fields that CloudWatch Logs indexes by default. Examples
       include `@logStream` and `@data_format`.
-
     - `CUSTOM`: Fields that you added manually to the field index policy.
       CloudWatch Logs always indexes these fields. These fields count toward
       the quota of 20 fields for each log group.
-
     - `AUTO`: Fields that CloudWatch Logs indexes automatically based on
       your query patterns and usage. These fields do not count toward the
       field index quota. CloudWatch Logs might update these fields based on
       changes in your query patterns. To keep a field indexed permanently,
       add it to an account-level or log-group level field index policy.
-
     - `INACTIVE`: Fields that CloudWatch Logs indexed before but does not
       index now. This happens if you remove a field from the field index
       policy or if CloudWatch Logs automatically selects a different field
@@ -3297,17 +3329,14 @@ class DescribeFieldIndexesInputDict(TypedDict, total=False):
 
     - `DEFAULT`: Fields that CloudWatch Logs indexes by default. Examples
       include `@logStream` and `@data_format`.
-
     - `CUSTOM`: Fields that you added manually to the field index policy.
       CloudWatch Logs always indexes these fields. These fields count toward
       the quota of 20 fields for each log group.
-
     - `AUTO`: Fields that CloudWatch Logs indexes automatically based on
       your query patterns and usage. These fields do not count toward the
       field index quota. CloudWatch Logs might update these fields based on
       changes in your query patterns. To keep a field indexed permanently,
       add it to an account-level or log-group level field index policy.
-
     - `INACTIVE`: Fields that CloudWatch Logs indexed before but does not
       index now. This happens if you remove a field from the field index
       policy or if CloudWatch Logs automatically selects a different field
@@ -3528,8 +3557,8 @@ class DescribeLogGroupsInput(_SerdeShape):
     The prefix to match.
 
     Note:
-        `logGroupNamePrefix` and `logGroupNamePattern` are mutually exclusive.
-        Only one of these parameters can be passed.
+        `logGroupNamePrefix` and `logGroupNamePattern` are mutually
+        exclusive. Only one of these parameters can be passed.
     """
     log_group_name_pattern: str | None = ...
     """
@@ -3543,8 +3572,8 @@ class DescribeLogGroupsInput(_SerdeShape):
     `creationTime`, and `logGroupName` are included in the response.
 
     Note:
-        `logGroupNamePattern` and `logGroupNamePrefix` are mutually exclusive.
-        Only one of these parameters can be passed.
+        `logGroupNamePattern` and `logGroupNamePrefix` are mutually
+        exclusive. Only one of these parameters can be passed.
     """
     next_token: str | None = ...
     """
@@ -3583,13 +3612,10 @@ class DescribeLogGroupsInput(_SerdeShape):
     classes:
 
     - The `Standard` log class supports all CloudWatch Logs features.
-
     - The `Infrequent Access` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - The `Essentials` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - Use the `Delivery` log class only for delivering Lambda logs to store
       in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
       Delivery class are kept in CloudWatch Logs for only one day. This log
@@ -3626,8 +3652,8 @@ class DescribeLogGroupsInputDict(TypedDict, total=False):
     The prefix to match.
 
     Note:
-        `logGroupNamePrefix` and `logGroupNamePattern` are mutually exclusive.
-        Only one of these parameters can be passed.
+        `logGroupNamePrefix` and `logGroupNamePattern` are mutually
+        exclusive. Only one of these parameters can be passed.
     """
     log_group_name_pattern: str | None
     """
@@ -3641,8 +3667,8 @@ class DescribeLogGroupsInputDict(TypedDict, total=False):
     `creationTime`, and `logGroupName` are included in the response.
 
     Note:
-        `logGroupNamePattern` and `logGroupNamePrefix` are mutually exclusive.
-        Only one of these parameters can be passed.
+        `logGroupNamePattern` and `logGroupNamePrefix` are mutually
+        exclusive. Only one of these parameters can be passed.
     """
     next_token: str | None
     """
@@ -3681,13 +3707,10 @@ class DescribeLogGroupsInputDict(TypedDict, total=False):
     classes:
 
     - The `Standard` log class supports all CloudWatch Logs features.
-
     - The `Infrequent Access` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - The `Essentials` log class supports a subset of CloudWatch Logs
       features and incurs lower costs.
-
     - Use the `Delivery` log class only for delivering Lambda logs to store
       in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
       Delivery class are kept in CloudWatch Logs for only one day. This log
@@ -3741,8 +3764,8 @@ class DescribeLogStreamsInput(_SerdeShape):
     The name of the log group.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None = ...
     """
@@ -3751,8 +3774,8 @@ class DescribeLogStreamsInput(_SerdeShape):
     must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_name_prefix: str | None = ...
     """
@@ -3801,8 +3824,8 @@ class DescribeLogStreamsInputDict(TypedDict, total=False):
     The name of the log group.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None
     """
@@ -3811,8 +3834,8 @@ class DescribeLogStreamsInputDict(TypedDict, total=False):
     must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_name_prefix: str | None
     """
@@ -3879,8 +3902,8 @@ class DescribeLookupTablesInput(_SerdeShape):
     lookup_table_name_prefix: str | None = ...
     """
     A prefix to filter lookup tables by name. Only tables whose names start
-    with this prefix are returned. If you don't specify a prefix, all
-    tables in the account and Region are returned.
+    with this prefix are returned. If you don't specify a prefix, all tables
+    in the account and Region are returned.
     """
     max_results: int | None = ...
     """
@@ -3899,8 +3922,8 @@ class DescribeLookupTablesInputDict(TypedDict, total=False):
     lookup_table_name_prefix: str | None
     """
     A prefix to filter lookup tables by name. Only tables whose names start
-    with this prefix are returned. If you don't specify a prefix, all
-    tables in the account and Region are returned.
+    with this prefix are returned. If you don't specify a prefix, all tables
+    in the account and Region are returned.
     """
     max_results: int | None
     """
@@ -4363,15 +4386,15 @@ class DisassociateKmsKeyInput(_SerdeShape):
       must be in the following format. Replace *REGION* and *ACCOUNT_ID*
       with your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:log-group:`*`LOG_GROUP_NAME`*` `
+      `arn:aws:logs:REGION:ACCOUNT_ID:log-group:LOG_GROUP_NAME `
 
     - Specify the following ARN to stop using this key to encrypt the
       results of future
-      [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
+    [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
       operations in this account. Replace *REGION* and *ACCOUNT_ID* with
       your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:query-result:*`
+      `arn:aws:logs:REGION:ACCOUNT_ID:query-result:*`
 
     In your `DisssociateKmsKey` operation, you must specify either the
     `resourceIdentifier` parameter or the `logGroup` parameter, but you
@@ -4401,15 +4424,15 @@ class DisassociateKmsKeyInputDict(TypedDict, total=False):
       must be in the following format. Replace *REGION* and *ACCOUNT_ID*
       with your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:log-group:`*`LOG_GROUP_NAME`*` `
+      `arn:aws:logs:REGION:ACCOUNT_ID:log-group:LOG_GROUP_NAME `
 
     - Specify the following ARN to stop using this key to encrypt the
       results of future
-      [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
+    [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
       operations in this account. Replace *REGION* and *ACCOUNT_ID* with
       your Region and account ID.
 
-      `arn:aws:logs:`*`REGION`*`:`*`ACCOUNT_ID`*`:query-result:*`
+      `arn:aws:logs:REGION:ACCOUNT_ID:query-result:*`
 
     In your `DisssociateKmsKey` operation, you must specify either the
     `resourceIdentifier` parameter or the `logGroup` parameter, but you
@@ -4711,17 +4734,14 @@ class FieldIndex(_SerdeShape):
 
     - `DEFAULT`: Fields that CloudWatch Logs indexes by default. Examples
       include `@logStream` and `@data_format`.
-
     - `CUSTOM`: Fields that you added manually to the field index policy.
       CloudWatch Logs always indexes these fields. These fields count toward
       the quota of 20 fields for each log group.
-
     - `AUTO`: Fields that CloudWatch Logs indexes automatically based on
       your query patterns and usage. These fields do not count toward the
       field index quota. CloudWatch Logs might update these fields based on
       changes in your query patterns. To keep a field indexed permanently,
       add it to an account-level or log-group level field index policy.
-
     - `INACTIVE`: Fields that CloudWatch Logs indexed before but does not
       index now. This happens if you remove a field from the field index
       policy or if CloudWatch Logs automatically selects a different field
@@ -4777,8 +4797,8 @@ class FilterLogEventsInput(_SerdeShape):
     The name of the log group to search.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None = ...
     """
@@ -4787,8 +4807,8 @@ class FilterLogEventsInput(_SerdeShape):
     account, you must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_names: list[str] | None = ...
     """
@@ -4814,8 +4834,8 @@ class FilterLogEventsInput(_SerdeShape):
     time are not returned.
 
     Note:
-        Set `startTime` explicitly to reduce the chances of empty pages in the
-        response.
+        Set `startTime` explicitly to reduce the chances of empty pages in
+        the response.
     """
     end_time: int | None = ...
     """
@@ -4850,10 +4870,10 @@ class FilterLogEventsInput(_SerdeShape):
     `startFromHead`, the direction of the `nextToken` is used.
 
     Note:
-        Setting `startFromHead` to `false` is supported only when `startTime` is
-        on or after `Jan 1, 2024 00:00:00 UTC`. A request with `startFromHead`
-        set to `false` and a `startTime` before this date returns an
-        `InvalidParameterException`.
+        Setting `startFromHead` to `false` is supported only when
+        `startTime` is on or after `Jan 1, 2024 00:00:00 UTC`. A request
+        with `startFromHead` set to `false` and a `startTime` before this
+        date returns an `InvalidParameterException`.
     """
     interleaved: bool | None = ...
     """
@@ -4884,8 +4904,8 @@ class FilterLogEventsInputDict(TypedDict, total=False):
     The name of the log group to search.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None
     """
@@ -4894,8 +4914,8 @@ class FilterLogEventsInputDict(TypedDict, total=False):
     account, you must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_names: Sequence[str] | None
     """
@@ -4921,8 +4941,8 @@ class FilterLogEventsInputDict(TypedDict, total=False):
     time are not returned.
 
     Note:
-        Set `startTime` explicitly to reduce the chances of empty pages in the
-        response.
+        Set `startTime` explicitly to reduce the chances of empty pages in
+        the response.
     """
     end_time: int | None
     """
@@ -4957,10 +4977,10 @@ class FilterLogEventsInputDict(TypedDict, total=False):
     `startFromHead`, the direction of the `nextToken` is used.
 
     Note:
-        Setting `startFromHead` to `false` is supported only when `startTime` is
-        on or after `Jan 1, 2024 00:00:00 UTC`. A request with `startFromHead`
-        set to `false` and a `startTime` before this date returns an
-        `InvalidParameterException`.
+        Setting `startFromHead` to `false` is supported only when
+        `startTime` is on or after `Jan 1, 2024 00:00:00 UTC`. A request
+        with `startFromHead` set to `false` and a `startTime` before this
+        date returns an `InvalidParameterException`.
     """
     interleaved: bool | None
     """
@@ -5003,8 +5023,7 @@ class FilterLogEventsOutput(_SerdeShape):
     by the `startFromHead` parameter in the first request. The token expires
     after 24 hours.
 
-    If the results don't include a `nextToken`, then pagination is
-    finished.
+    If the results don't include a `nextToken`, then pagination is finished.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -5303,8 +5322,8 @@ class GetLogEventsInput(_SerdeShape):
     The name of the log group.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None = ...
     """
@@ -5313,8 +5332,8 @@ class GetLogEventsInput(_SerdeShape):
     account, you must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_name: str | None = ...
     """The name of the log stream."""
@@ -5326,8 +5345,8 @@ class GetLogEventsInput(_SerdeShape):
     earlier than this time are not included.
 
     Note:
-        Set `startTime` explicitly to reduce the chances of empty pages in the
-        response.
+        Set `startTime` explicitly to reduce the chances of empty pages in
+        the response.
     """
     end_time: int | None = ...
     """
@@ -5342,9 +5361,9 @@ class GetLogEventsInput(_SerdeShape):
     """
     limit: int | None = ...
     """
-    The maximum number of log events returned. If you don't specify a
-    limit, the default is as many log events as can fit in a response size
-    of 1 MB (up to 10,000 log events).
+    The maximum number of log events returned. If you don't specify a limit,
+    the default is as many log events as can fit in a response size of 1 MB
+    (up to 10,000 log events).
     """
     start_from_head: bool | None = ...
     """
@@ -5372,8 +5391,8 @@ class GetLogEventsInputDict(TypedDict, total=False):
     The name of the log group.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_group_identifier: str | None
     """
@@ -5382,8 +5401,8 @@ class GetLogEventsInputDict(TypedDict, total=False):
     account, you must use the log group ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     log_stream_name: Required[str]
     """The name of the log stream."""
@@ -5395,8 +5414,8 @@ class GetLogEventsInputDict(TypedDict, total=False):
     earlier than this time are not included.
 
     Note:
-        Set `startTime` explicitly to reduce the chances of empty pages in the
-        response.
+        Set `startTime` explicitly to reduce the chances of empty pages in
+        the response.
     """
     end_time: int | None
     """
@@ -5411,9 +5430,9 @@ class GetLogEventsInputDict(TypedDict, total=False):
     """
     limit: int | None
     """
-    The maximum number of log events returned. If you don't specify a
-    limit, the default is as many log events as can fit in a response size
-    of 1 MB (up to 10,000 log events).
+    The maximum number of log events returned. If you don't specify a limit,
+    the default is as many log events as can fit in a response size of 1 MB
+    (up to 10,000 log events).
     """
     start_from_head: bool | None
     """
@@ -5502,8 +5521,8 @@ class GetLogGroupFieldsInput(_SerdeShape):
     The name of the log group to search.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     time: int | None = ...
     """
@@ -5521,8 +5540,8 @@ class GetLogGroupFieldsInput(_SerdeShape):
     must specify the ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
 
 class GetLogGroupFieldsInputDict(TypedDict, total=False):
@@ -5533,8 +5552,8 @@ class GetLogGroupFieldsInputDict(TypedDict, total=False):
     The name of the log group to search.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
     time: int | None
     """
@@ -5552,8 +5571,8 @@ class GetLogGroupFieldsInputDict(TypedDict, total=False):
     must specify the ARN.
 
     Note:
-        You must include either `logGroupIdentifier` or `logGroupName`, but not
-        both.
+        You must include either `logGroupIdentifier` or `logGroupName`, but
+        not both.
     """
 
 @dataclass(kw_only=True)
@@ -6102,7 +6121,7 @@ class Grok(_SerdeShape):
     """
     The grok pattern to match against the log event. For a list of supported
     grok patterns, see [Supported grok
-    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok).
+    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns).
     """
 
 class GrokDict(TypedDict, total=False):
@@ -6117,7 +6136,7 @@ class GrokDict(TypedDict, total=False):
     """
     The grok pattern to match against the log event. For a list of supported
     grok patterns, see [Supported grok
-    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok).
+    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns).
     """
 
 @dataclass(kw_only=True)
@@ -6138,6 +6157,113 @@ class GroupingIdentifier(_SerdeShape):
     The value associated with the grouping characteristic. Examples are
     `amazon_vpc`, `flow`, and `OCSF`.
     """
+
+@dataclass
+class HttpAuthenticationApiKey(_SerdeShape):
+    """Sends the secret value in a header that you name."""
+
+    value: ApiKeyAuthentication
+
+@dataclass
+class HttpAuthenticationBearerToken(_SerdeShape):
+    """Sends the secret value as a bearer token in the `Authorization` header."""
+
+    value: BearerTokenAuthentication
+
+@dataclass
+class HttpAuthenticationHttpBasic(_SerdeShape):
+    """
+    Sends HTTP Basic authentication, with a user name that you specify and
+    the secret value as the password.
+    """
+
+    value: HttpBasicAuthentication
+
+@dataclass
+class HttpAuthenticationUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HttpAuthentication = Union[
+    HttpAuthenticationApiKey
+    | HttpAuthenticationBearerToken
+    | HttpAuthenticationHttpBasic
+    | HttpAuthenticationUnknown
+]
+"""
+The credential that CloudWatch Logs sends to an OTLP endpoint. Specify
+exactly one of `apiKey`, `bearerToken`, and `httpBasic`.
+
+Each method references a secret in Secrets Manager in the same account
+and Region as the subscription filter. The entire secret string is sent
+as the credential, so store it as plain text, not as a JSON key-value
+pair.
+
+You must have `secretsmanager:GetSecretValue` permission on the secret
+and `kms:Decrypt` permission on its key. The secret's resource policy
+must allow the `logs.amazonaws.com` service principal to call
+`secretsmanager:GetSecretValue`. The key policy of the customer managed
+KMS key that encrypts the secret must allow the same principal to call
+`kms:Decrypt`. You can't use the Amazon Web Services managed key
+`aws/secretsmanager`. When you update the secret value, CloudWatch Logs
+uses the new value without any change to the subscription filter.
+"""
+
+class _HttpAuthenticationDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> HttpAuthentication: ...
+
+class HttpAuthenticationApiKeyDict(TypedDict):
+    api_key: ApiKeyAuthentication | ApiKeyAuthenticationDict
+    """Sends the secret value in a header that you name."""
+
+class HttpAuthenticationBearerTokenDict(TypedDict):
+    bearer_token: BearerTokenAuthentication | BearerTokenAuthenticationDict
+    """Sends the secret value as a bearer token in the `Authorization` header."""
+
+class HttpAuthenticationHttpBasicDict(TypedDict):
+    http_basic: HttpBasicAuthentication | HttpBasicAuthenticationDict
+    """
+    Sends HTTP Basic authentication, with a user name that you specify and
+    the secret value as the password.
+    """
+
+HttpAuthenticationDict = Union[
+    HttpAuthenticationApiKeyDict
+    | HttpAuthenticationBearerTokenDict
+    | HttpAuthenticationHttpBasicDict
+]
+"""Dictionary form of `HttpAuthentication`, setting exactly one variant."""
+
+@dataclass(kw_only=True)
+class HttpBasicAuthentication(_SerdeShape):
+    """
+    Sends `Authorization: Basic` followed by the Base64 encoding of
+    `username:secret-value`.
+    """
+
+    username: str
+    """
+    The user name for HTTP basic authentication. The user name can't contain
+    a colon (`:`).
+    """
+    secret_arn: str
+    """The ARN of the Secrets Manager secret whose value is the password."""
+
+class HttpBasicAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `HttpBasicAuthentication`."""
+
+    username: Required[str]
+    """
+    The user name for HTTP basic authentication. The user name can't contain
+    a colon (`:`).
+    """
+    secret_arn: Required[str]
+    """The ARN of the Secrets Manager secret whose value is the password."""
 
 @dataclass(kw_only=True)
 class Import(_SerdeShape):
@@ -6261,8 +6387,7 @@ class IndexPolicy(_SerdeShape):
     policy_name: str | None = ...
     """
     The name of this policy. Responses about log group-level field index
-    policies don't have this field, because those policies don't have
-    names.
+    policies don't have this field, because those policies don't have names.
     """
     source: str | None = ...
     """
@@ -6501,10 +6626,8 @@ class ListAggregateLogGroupSummariesInput(_SerdeShape):
     examples.
 
     - Use `^` to match log group names by prefix.
-
     - For a substring match, specify the string to match. All matches are
       case sensitive
-
     - To match multiple patterns, separate them with a `|` as in the example
       `^/aws/lambda|discovery`
 
@@ -6567,10 +6690,8 @@ class ListAggregateLogGroupSummariesInputDict(TypedDict, total=False):
     examples.
 
     - Use `^` to match log group names by prefix.
-
     - For a substring match, specify the string to match. All matches are
       case sensitive
-
     - To match multiple patterns, separate them with a `|` as in the example
       `^/aws/lambda|discovery`
 
@@ -6635,8 +6756,8 @@ class ListAnomaliesInput(_SerdeShape):
     """
     limit: int | None = ...
     """
-    The maximum number of items to return. If you don't specify a value,
-    the default maximum value of 50 items is used.
+    The maximum number of items to return. If you don't specify a value, the
+    default maximum value of 50 items is used.
     """
     next_token: str | None = ...
     """
@@ -6659,8 +6780,8 @@ class ListAnomaliesInputDict(TypedDict, total=False):
     """
     limit: int | None
     """
-    The maximum number of items to return. If you don't specify a value,
-    the default maximum value of 50 items is used.
+    The maximum number of items to return. If you don't specify a value, the
+    default maximum value of 50 items is used.
     """
     next_token: str | None
     """
@@ -6757,8 +6878,8 @@ class ListLogAnomalyDetectorsInput(_SerdeShape):
     """
     limit: int | None = ...
     """
-    The maximum number of items to return. If you don't specify a value,
-    the default maximum value of 50 items is used.
+    The maximum number of items to return. If you don't specify a value, the
+    default maximum value of 50 items is used.
     """
     next_token: str | None = ...
     """
@@ -6776,8 +6897,8 @@ class ListLogAnomalyDetectorsInputDict(TypedDict, total=False):
     """
     limit: int | None
     """
-    The maximum number of items to return. If you don't specify a value,
-    the default maximum value of 50 items is used.
+    The maximum number of items to return. If you don't specify a value, the
+    default maximum value of 50 items is used.
     """
     next_token: str | None
     """
@@ -6877,10 +6998,8 @@ class ListLogGroupsInput(_SerdeShape):
     examples.
 
     - Use `^` to match log group names by prefix.
-
     - For a substring match, specify the string to match. All matches are
       case sensitive
-
     - To match multiple patterns, separate them with a `|` as in the example
       `^/aws/lambda|discovery`
 
@@ -6956,10 +7075,8 @@ class ListLogGroupsInputDict(TypedDict, total=False):
     examples.
 
     - Use `^` to match log group names by prefix.
-
     - For a substring match, specify the string to match. All matches are
       case sensitive
-
     - To match multiple patterns, separate them with a `|` as in the example
       `^/aws/lambda|discovery`
 
@@ -7235,10 +7352,10 @@ class ListTagsForResourceInput(_SerdeShape):
     The ARN of the resource that you want to view tags for.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -7253,10 +7370,10 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
     The ARN of the resource that you want to view tags for.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -7311,7 +7428,7 @@ class ListToMap(_SerdeShape):
     converts them into a map of target keys.
 
     For more information about this processor including examples, see
-    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap)
+    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -7496,153 +7613,3 @@ class LogEvent(_SerdeShape):
     """The time stamp of the log event."""
     message: str | None = ...
     """The message content of the log event."""
-
-@dataclass(kw_only=True)
-class LogFieldsListItem(_SerdeShape):
-    """
-    Represents a log field with its name and data type information for a
-    specific data source.
-    """
-
-    log_field_name: str | None = ...
-    """The name of the log field."""
-    log_field_type: LogFieldType | None = ...
-    """The data type information for the log field."""
-
-@dataclass(kw_only=True)
-class LogFieldType(_SerdeShape):
-    """
-    Defines the data type structure for a log field, including the type,
-    element information, and nested fields for complex types.
-    """
-
-    type: str | None = ...
-    """The data type of the log field."""
-    element: LogFieldType | None = ...
-    """For array or collection types, specifies the element type information."""
-    fields: list[LogFieldsListItem] | None = ...
-    """For complex types, contains the nested field definitions."""
-
-@dataclass(kw_only=True)
-class LogGroup(_SerdeShape):
-    """Represents a log group."""
-
-    log_group_name: str | None = ...
-    """The name of the log group."""
-    creation_time: int | None = ...
-    """
-    The creation time of the log group, expressed as the number of
-    milliseconds after Jan 1, 1970 00:00:00 UTC.
-    """
-    retention_in_days: int | None = ...
-    """
-    The number of days to retain the log events in the specified log group.
-    Possible values are: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365,
-    400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653.
-
-    To set a log group so that its log events do not expire, use
-    [DeleteRetentionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteRetentionPolicy.html).
-    """
-    metric_filter_count: int | None = ...
-    """The number of metric filters."""
-    arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the log group. This version of the ARN
-    includes a trailing `:*` after the log group name.
-
-    Use this version to refer to the ARN in IAM policies when specifying
-    permissions for most API actions. The exception is when specifying
-    permissions for
-    [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
-    [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
-    and
-    [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
-    The permissions for those three actions require the ARN version that
-    doesn't include a trailing `:*`.
-    """
-    stored_bytes: int | None = ...
-    """The number of bytes stored."""
-    kms_key_id: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the KMS key to use when encrypting log
-    data.
-    """
-    data_protection_status: str | None = ...
-    """
-    Displays whether this log group has a protection policy, or whether it
-    had one in the past. For more information, see
-    [PutDataProtectionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html).
-    """
-    inherited_properties: list[str] | None = ...
-    """
-    Displays all the properties that this log group has inherited from
-    account-level settings.
-    """
-    log_group_class: str | None = ...
-    """
-    This specifies the log group class for this log group. There are four
-    classes:
-
-    - The `Standard` log class supports all CloudWatch Logs features.
-
-    - The `Infrequent Access` log class supports a subset of CloudWatch Logs
-      features and incurs lower costs.
-
-    - The `Essentials` log class supports a subset of CloudWatch Logs
-      features and incurs lower costs.
-
-    - Use the `Delivery` log class only for delivering Lambda logs to store
-      in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
-      Delivery class are kept in CloudWatch Logs for only one day. This log
-      class doesn't offer rich CloudWatch Logs capabilities such as
-      CloudWatch Logs Insights queries.
-
-    For details about the features supported by the Standard, Infrequent
-    Access, and Essentials classes, see [Log
-    classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
-    """
-    log_group_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the log group. This version of the ARN
-    doesn't include a trailing `:*` after the log group name.
-
-    Use this version to refer to the ARN in the following situations:
-
-    - In the `logGroupIdentifier` input field in many CloudWatch Logs APIs.
-
-    - In the `resourceArn` field in tagging APIs
-
-    - In IAM policies, when specifying permissions for
-      [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
-      [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
-      and
-      [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
-    """
-    deletion_protection_enabled: bool | None = ...
-    """
-    Indicates whether deletion protection is enabled for this log group.
-    When enabled, deletion protection blocks all deletion operations until
-    it is explicitly disabled.
-    """
-    bearer_token_authentication_enabled: bool | None = ...
-    """
-    Indicates whether bearer token authentication is enabled for this log
-    group. When enabled, bearer token authentication is allowed on
-    operations until it is explicitly disabled.
-    """
-    retention_policy_name: str | None = ...
-    """
-    The name of the account-level retention policy that determines the
-    retention period of this log group. This field is returned only when an
-    account-level retention policy applies to the log group. When it is
-    returned, `retentionInDays` shows the retention period from that policy
-    instead of the retention period set on the log group. If the policy
-    specifies that log events never expire, `retentionInDays` is not
-    returned.
-    """
-
-class LogGroupClass(UnknownEnumMixin, StrEnum):
-    STANDARD = "STANDARD"
-    INFREQUENT_ACCESS = "INFREQUENT_ACCESS"
-    DELIVERY = "DELIVERY"
-    ESSENTIALS = "ESSENTIALS"

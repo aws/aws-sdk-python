@@ -48,10 +48,10 @@ _smi = "smithy.api#output"
 _ERN = "ExchangedReservedNode"
 _EM = "ExceptionMessage"
 _DSUF = "DependentServiceUnavailableFault"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _IRNSF = "InvalidReservedNodeStateFault"
 _RNAEF = "ReservedNodeAlreadyExistsFault"
@@ -404,11 +404,11 @@ DEPENDENT_SERVICE_UNAVAILABLE_FAULT: StaticSchema = (
     n0,
     _DSUF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DependentServiceUnavailableFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -419,11 +419,11 @@ INVALID_RESERVED_NODE_STATE_FAULT: StaticSchema = (
     n0,
     _IRNSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidReservedNodeState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -434,11 +434,11 @@ RESERVED_NODE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _RNAEF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeAlreadyExists", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -449,11 +449,11 @@ RESERVED_NODE_ALREADY_MIGRATED_FAULT: StaticSchema = (
     n0,
     _RNAMF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeAlreadyMigrated", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -464,11 +464,11 @@ RESERVED_NODE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -479,11 +479,11 @@ RESERVED_NODE_OFFERING_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNONFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeOfferingNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -494,11 +494,11 @@ UNSUPPORTED_OPERATION_FAULT: StaticSchema = (
     n0,
     _UOF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOperation", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -509,11 +509,11 @@ ACCESS_TO_CLUSTER_DENIED_FAULT: StaticSchema = (
     n0,
     _ATCDF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AccessToClusterDenied", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -524,11 +524,11 @@ ACCESS_TO_SNAPSHOT_DENIED_FAULT: StaticSchema = (
     n0,
     _ATSDF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AccessToSnapshotDenied", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -679,9 +679,9 @@ CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CNFF,
     {
+        _aQE: MappingProxyType({"code": "ClusterNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ClusterNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -692,9 +692,9 @@ PARTNER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _PNFF,
     {
+        _aQE: MappingProxyType({"code": "PartnerNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "PartnerNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -705,11 +705,11 @@ UNAUTHORIZED_PARTNER_INTEGRATION_FAULT: StaticSchema = (
     n0,
     _UPIF,
     {
-        _smit: _c,
-        _sE: 401,
         _aQE: MappingProxyType(
             {"code": "UnauthorizedPartnerIntegration", "httpResponseCode": 401}
         ),
+        _smit: _c,
+        _sE: 401,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -852,11 +852,11 @@ INVALID_DATA_SHARE_FAULT: StaticSchema = (
     n0,
     _IDSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDataShareFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -867,11 +867,11 @@ INVALID_NAMESPACE_FAULT: StaticSchema = (
     n0,
     _INF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidNamespaceFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -960,11 +960,11 @@ AUTHENTICATION_PROFILE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _APAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthenticationProfileAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -984,11 +984,11 @@ AUTHENTICATION_PROFILE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _APNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "AuthenticationProfileNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -999,11 +999,11 @@ AUTHENTICATION_PROFILE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _APQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthenticationProfileQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1014,11 +1014,11 @@ AUTHORIZATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _AAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthorizationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1029,11 +1029,11 @@ AUTHORIZATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ANFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "AuthorizationNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1044,11 +1044,11 @@ AUTHORIZATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _AQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthorizationQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1149,11 +1149,11 @@ CLUSTER_SECURITY_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CSGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ClusterSecurityGroupNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1164,11 +1164,11 @@ INVALID_CLUSTER_SECURITY_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _ICSGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterSecurityGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1285,11 +1285,11 @@ ENDPOINT_AUTHORIZATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _EAAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EndpointAuthorizationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1300,14 +1300,14 @@ ENDPOINT_AUTHORIZATIONS_PER_CLUSTER_LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _EAPCLEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "EndpointAuthorizationsPerClusterLimitExceeded",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1318,11 +1318,11 @@ INVALID_AUTHORIZATION_STATE_FAULT: StaticSchema = (
     n0,
     _IASF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidAuthorizationState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1333,11 +1333,11 @@ INVALID_CLUSTER_STATE_FAULT: StaticSchema = (
     n0,
     _ICSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1482,11 +1482,11 @@ CLUSTER_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CSNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ClusterSnapshotNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1497,11 +1497,11 @@ INVALID_CLUSTER_SNAPSHOT_STATE_FAULT: StaticSchema = (
     n0,
     _ICSSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterSnapshotState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1512,9 +1512,9 @@ LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _LEF,
     {
+        _aQE: MappingProxyType({"code": "LimitExceededFault", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "LimitExceededFault", "httpResponseCode": 400}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1525,11 +1525,11 @@ INVALID_RETENTION_PERIOD_FAULT: StaticSchema = (
     n0,
     _IRPF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidRetentionPeriodFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1540,11 +1540,11 @@ CLUSTER_PARAMETER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CPGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ClusterParameterGroupNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1557,14 +1557,14 @@ INVALID_AUTHENTICATION_PROFILE_REQUEST_FAULT: StaticSchema = (
     n0,
     _IAPRF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InvalidAuthenticationProfileRequestFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1575,11 +1575,11 @@ DEPENDENT_SERVICE_ACCESS_DENIED_FAULT: StaticSchema = (
     n0,
     _DSADF,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "DependentServiceAccessDenied", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1590,11 +1590,11 @@ HSM_CLIENT_CERTIFICATE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _HCCNFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "HsmClientCertificateNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1605,11 +1605,11 @@ HSM_CONFIGURATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _HCNFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "HsmConfigurationNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1620,11 +1620,11 @@ REDSHIFT_IDC_APPLICATION_NOT_EXISTS_FAULT: StaticSchema = (
     n0,
     _RIANEF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "RedshiftIdcApplicationNotExists", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1635,11 +1635,11 @@ SNAPSHOT_SCHEDULE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SSNFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotScheduleNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1652,11 +1652,11 @@ RESOURCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNFFe,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1667,9 +1667,9 @@ ENDPOINT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ENFF,
     {
+        _aQE: MappingProxyType({"code": "EndpointNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "EndpointNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),

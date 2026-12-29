@@ -93,19 +93,19 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
     """
     Note:
         This is the latest version of the **WAF** API, released in November,
-        2019. The names of the entities that you use to access this API, like
-        endpoints and namespaces, all have the versioning information added,
-        like \"V2\" or \"v2\", to distinguish from the prior version. We
+    2019. The names of the entities that you use to access this API,
+        like endpoints and namespaces, all have the versioning information
+        added, like "V2" or "v2", to distinguish from the prior version. We
         recommend migrating your resources to this version, because it has a
         number of significant improvements.
 
-        If you used WAF prior to this release, you can't use this WAFV2 API to
-        access any WAF resources that you created before. WAF Classic support
-        will end on September 30, 2025.
+        If you used WAF prior to this release, you can't use this WAFV2 API
+        to access any WAF resources that you created before. WAF Classic
+        support will end on September 30, 2025.
 
         For information about WAF, including how to migrate your WAF Classic
         resources to this version, see the [WAF Developer
-        Guide](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html).
+    Guide](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html).
 
     WAF is a web application firewall that lets you monitor the HTTP and
     HTTPS requests that are forwarded to a protected resource. Protected
@@ -135,7 +135,6 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
       Elastic Load Balancing for Envoy proxy, an Amazon API Gateway REST
       API, an AppSync GraphQL API, an Amazon Cognito user pool, an App
       Runner service, or an Amazon Web Services Verified Access instance.
-
     - For Amazon CloudFront and Amplify, you must use the API endpoint
       listed for US East (N. Virginia): us-east-1.
 
@@ -200,14 +199,11 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         - After you create a web ACL, if you try to associate it with a
           resource, you might get an exception indicating that the web ACL is
           unavailable.
-
         - After you add a rule group to a web ACL, the new rule group rules
           might be in effect in one area where the web ACL is used and not in
           another.
-
         - After you change a rule action setting, you might see the old action
           in some places and the new action in others.
-
         - After you add an IP address to an IP set that is in use in a blocking
           rule, the new address might be blocked in one area while still allowed
           in another.
@@ -856,26 +852,27 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         ACL.
 
         Note:
-            Before deleting any web ACL, first disassociate it from all resources.
+            Before deleting any web ACL, first disassociate it from all
+            resources.
 
             - To retrieve a list of the resources that are associated with a web
-            ACL, use the following calls:
+              ACL, use the following calls:
 
-            - For Amazon CloudFront distributions, use the CloudFront call
-            `ListDistributionsByWebACLId`. For information, see
-            [ListDistributionsByWebACLId](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDistributionsByWebACLId.html)
-            in the *Amazon CloudFront API Reference*.
+              - For Amazon CloudFront distributions, use the CloudFront call
+                `ListDistributionsByWebACLId`. For information, see
+        [ListDistributionsByWebACLId](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDistributionsByWebACLId.html)
+                in the *Amazon CloudFront API Reference*.
+              - For all other resources, call ListResourcesForWebACL.
 
-            - For all other resources, call ListResourcesForWebACL.
+            - To disassociate a resource from a web ACL, use the following
+              calls:
 
-            - To disassociate a resource from a web ACL, use the following calls:
-
-            - For Amazon CloudFront distributions, provide an empty web ACL ID in
-            the CloudFront call `UpdateDistribution`. For information, see
-            [UpdateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html)
-            in the *Amazon CloudFront API Reference*.
-
-            - For all other resources, call DisassociateWebACL.
+              - For Amazon CloudFront distributions, provide an empty web ACL ID
+                in the CloudFront call `UpdateDistribution`. For information,
+                see
+        [UpdateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html)
+                in the *Amazon CloudFront API Reference*.
+              - For all other resources, call DisassociateWebACL.
 
         Args:
             plugins:
@@ -1379,8 +1376,9 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         Retrieves the specified managed rule set.
 
         Note:
-            This is intended for use only by vendors of managed rule sets. Vendors
-            are Amazon Web Services and Amazon Web Services Marketplace sellers.
+            This is intended for use only by vendors of managed rule sets.
+            Vendors are Amazon Web Services and Amazon Web Services Marketplace
+            sellers.
 
             Vendors, you can use the managed rule set APIs to provide controlled
             rollout of your versioned managed rule group offerings for your
@@ -1811,8 +1809,8 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         **kwargs: _Unpack[_models.GetSampledRequestsInputDict],
     ) -> GetSampledRequestsOutput:
         """
-        Gets detailed information about a specified number of requests\\--a
-        sample\\--that WAF randomly selects from among the first 5,000 requests
+        Gets detailed information about a specified number of requests--a
+        sample--that WAF randomly selects from among the first 5,000 requests
         that your Amazon Web Services resource received during a time range that
         you choose. You can specify a sample size of up to 500 requests, and you
         can specify any time range in the previous three hours.
@@ -1960,11 +1958,10 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         This call uses `GetWebACL`, to verify that your account has permission
         to access the retrieved web ACL. If you get an error that indicates that
         your account isn't authorized to perform `wafv2:GetWebACL` on the
-        resource, that error won't be included in your CloudTrail event
-        history.
+        resource, that error won't be included in your CloudTrail event history.
 
-        For Amazon CloudFront, don't use this call. Instead, call the
-        CloudFront action `GetDistributionConfig`. For information, see
+        For Amazon CloudFront, don't use this call. Instead, call the CloudFront
+        action `GetDistributionConfig`. For information, see
         [GetDistributionConfig](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistributionConfig.html)
         in the *Amazon CloudFront API Reference*.
 
@@ -2396,8 +2393,9 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         Retrieves the managed rule sets that you own.
 
         Note:
-            This is intended for use only by vendors of managed rule sets. Vendors
-            are Amazon Web Services and Amazon Web Services Marketplace sellers.
+            This is intended for use only by vendors of managed rule sets.
+            Vendors are Amazon Web Services and Amazon Web Services Marketplace
+            sellers.
 
             Vendors, you can use the managed rule set APIs to provide controlled
             rollout of your versioned managed rule group offerings for your
@@ -2783,39 +2781,38 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         to the data that WAF sends to the logs.
 
         Note:
-            This operation completely replaces any mutable specifications that you
-            already have for a logging configuration with the ones that you provide
-            to this call.
+            This operation completely replaces any mutable specifications that
+            you already have for a logging configuration with the ones that you
+            provide to this call.
 
             To modify an existing logging configuration, do the following:
 
-            1.  Retrieve it by calling GetLoggingConfiguration
+            1. Retrieve it by calling GetLoggingConfiguration
+            2. Update its settings as needed
+            3. Provide the complete logging configuration specification to this
+               call
 
-            2.  Update its settings as needed
-
-            3.  Provide the complete logging configuration specification to this
-            call
         Note:
             You can define one logging destination per web ACL.
 
         You can access information about the traffic that WAF inspects using the
         following steps:
 
-        1.  Create your logging destination. You can use an Amazon CloudWatch
-            Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket,
-            or an Amazon Kinesis Data Firehose.
+        1. Create your logging destination. You can use an Amazon CloudWatch
+           Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket,
+           or an Amazon Kinesis Data Firehose.
 
-            The name that you give the destination must start with
-            `aws-waf-logs-`. Depending on the type of destination, you might
-            need to configure additional settings or permissions.
+           The name that you give the destination must start with
+           `aws-waf-logs-`. Depending on the type of destination, you might need
+           to configure additional settings or permissions.
 
-            For configuration requirements and pricing information for each
-            destination type, see [Logging web ACL
-            traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging.html)
-            in the *WAF Developer Guide*.
+           For configuration requirements and pricing information for each
+           destination type, see [Logging web ACL
+        traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging.html)
+           in the *WAF Developer Guide*.
 
-        2.  Associate your logging destination to your web ACL using a
-            `PutLoggingConfiguration` request.
+        2. Associate your logging destination to your web ACL using a
+           `PutLoggingConfiguration` request.
 
         When you successfully enable logging using a `PutLoggingConfiguration`
         request, WAF creates an additional role or policy that is required to
@@ -2874,8 +2871,9 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         versioning.
 
         Note:
-            This is intended for use only by vendors of managed rule sets. Vendors
-            are Amazon Web Services and Amazon Web Services Marketplace sellers.
+            This is intended for use only by vendors of managed rule sets.
+            Vendors are Amazon Web Services and Amazon Web Services Marketplace
+            sellers.
 
             Vendors, you can use the managed rule set APIs to provide controlled
             rollout of your versioned managed rule group offerings for your
@@ -2943,10 +2941,8 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
 
         - You can attach only one policy with each `PutPermissionPolicy`
           request.
-
         - The ARN in the request must be a valid WAF RuleGroup ARN and the rule
           group must exist in the same Region.
-
         - The user making the request must be the owner of the rule group.
 
         If a rule group has been shared with your account, you can access it
@@ -3092,16 +3088,15 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         Updates the specified IPSet.
 
         Note:
-            This operation completely replaces the mutable specifications that you
-            already have for the IP set with the ones that you provide to this call.
+            This operation completely replaces the mutable specifications that
+            you already have for the IP set with the ones that you provide to
+            this call.
 
             To modify an IP set, do the following:
 
-            1.  Retrieve it by calling GetIPSet
-
-            2.  Update its settings as needed
-
-            3.  Provide the complete IP set specification to this call
+            1. Retrieve it by calling GetIPSet
+            2. Update its settings as needed
+            3. Provide the complete IP set specification to this call
 
         **Temporary inconsistencies during updates**
 
@@ -3116,14 +3111,11 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         - After you create a web ACL, if you try to associate it with a
           resource, you might get an exception indicating that the web ACL is
           unavailable.
-
         - After you add a rule group to a web ACL, the new rule group rules
           might be in effect in one area where the web ACL is used and not in
           another.
-
         - After you change a rule action setting, you might see the old action
           in some places and the new action in others.
-
         - After you add an IP address to an IP set that is in use in a blocking
           rule, the new address might be blocked in one area while still allowed
           in another.
@@ -3174,8 +3166,9 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         ListAvailableManagedRuleGroupVersions for the managed rule group.
 
         Note:
-            This is intended for use only by vendors of managed rule sets. Vendors
-            are Amazon Web Services and Amazon Web Services Marketplace sellers.
+            This is intended for use only by vendors of managed rule sets.
+            Vendors are Amazon Web Services and Amazon Web Services Marketplace
+            sellers.
 
             Vendors, you can use the managed rule set APIs to provide controlled
             rollout of your versioned managed rule group offerings for your
@@ -3228,17 +3221,15 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         Updates the specified RegexPatternSet.
 
         Note:
-            This operation completely replaces the mutable specifications that you
-            already have for the regex pattern set with the ones that you provide to
-            this call.
+            This operation completely replaces the mutable specifications that
+            you already have for the regex pattern set with the ones that you
+            provide to this call.
 
             To modify a regex pattern set, do the following:
 
-            1.  Retrieve it by calling GetRegexPatternSet
-
-            2.  Update its settings as needed
-
-            3.  Provide the complete regex pattern set specification to this call
+            1. Retrieve it by calling GetRegexPatternSet
+            2. Update its settings as needed
+            3. Provide the complete regex pattern set specification to this call
 
         **Temporary inconsistencies during updates**
 
@@ -3253,14 +3244,11 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         - After you create a web ACL, if you try to associate it with a
           resource, you might get an exception indicating that the web ACL is
           unavailable.
-
         - After you add a rule group to a web ACL, the new rule group rules
           might be in effect in one area where the web ACL is used and not in
           another.
-
         - After you change a rule action setting, you might see the old action
           in some places and the new action in others.
-
         - After you add an IP address to an IP set that is in use in a blocking
           rule, the new address might be blocked in one area while still allowed
           in another.
@@ -3307,17 +3295,15 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         Updates the specified RuleGroup.
 
         Note:
-            This operation completely replaces the mutable specifications that you
-            already have for the rule group with the ones that you provide to this
-            call.
+            This operation completely replaces the mutable specifications that
+            you already have for the rule group with the ones that you provide
+            to this call.
 
             To modify a rule group, do the following:
 
-            1.  Retrieve it by calling GetRuleGroup
-
-            2.  Update its settings as needed
-
-            3.  Provide the complete rule group specification to this call
+            1. Retrieve it by calling GetRuleGroup
+            2. Update its settings as needed
+            3. Provide the complete rule group specification to this call
 
         A rule group defines a collection of rules to inspect and control web
         requests that you can use in a WebACL. When you create a rule group, you
@@ -3338,14 +3324,11 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         - After you create a web ACL, if you try to associate it with a
           resource, you might get an exception indicating that the web ACL is
           unavailable.
-
         - After you add a rule group to a web ACL, the new rule group rules
           might be in effect in one area where the web ACL is used and not in
           another.
-
         - After you change a rule action setting, you might see the old action
           in some places and the new action in others.
-
         - After you add an IP address to an IP set that is in use in a blocking
           rule, the new address might be blocked in one area while still allowed
           in another.
@@ -3394,17 +3377,15 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         web ACL.
 
         Note:
-            This operation completely replaces the mutable specifications that you
-            already have for the web ACL with the ones that you provide to this
-            call.
+            This operation completely replaces the mutable specifications that
+            you already have for the web ACL with the ones that you provide to
+            this call.
 
             To modify a web ACL, do the following:
 
-            1.  Retrieve it by calling GetWebACL
-
-            2.  Update its settings as needed
-
-            3.  Provide the complete web ACL specification to this call
+            1. Retrieve it by calling GetWebACL
+            2. Update its settings as needed
+            3. Provide the complete web ACL specification to this call
 
         A web ACL defines a collection of rules to use to inspect and control
         web requests. Each rule has a statement that defines what to look for in
@@ -3433,14 +3414,11 @@ class AsyncWAFV2Client(AsyncAwsClient[AsyncWAFV2Config]):
         - After you create a web ACL, if you try to associate it with a
           resource, you might get an exception indicating that the web ACL is
           unavailable.
-
         - After you add a rule group to a web ACL, the new rule group rules
           might be in effect in one area where the web ACL is used and not in
           another.
-
         - After you change a rule action setting, you might see the old action
           in some places and the new action in others.
-
         - After you add an IP address to an IP set that is in use in a blocking
           rule, the new address might be blocked in one area while still allowed
           in another.

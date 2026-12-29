@@ -13,6 +13,91 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ASSUME_ROLE",
+    "ASSUME_ROLE_WITH_SAML",
+    "ASSUME_ROLE_WITH_WEB_IDENTITY",
+    "ASSUME_ROOT",
+    "AssumeRoleInput",
+    "AssumeRoleOutput",
+    "AssumeRoleWithSAMLInput",
+    "AssumeRoleWithSAMLOutput",
+    "AssumeRoleWithWebIdentityInput",
+    "AssumeRoleWithWebIdentityOutput",
+    "AssumeRootInput",
+    "AssumeRootOutput",
+    "AssumedRoleUser",
+    "Credentials",
+    "DECODE_AUTHORIZATION_MESSAGE",
+    "DecodeAuthorizationMessageInput",
+    "DecodeAuthorizationMessageOutput",
+    "ExpiredTokenException",
+    "ExpiredTradeInTokenException",
+    "FederatedUser",
+    "GET_ACCESS_KEY_INFO",
+    "GET_CALLER_IDENTITY",
+    "GET_CERTIFICATE",
+    "GET_DELEGATED_ACCESS_TOKEN",
+    "GET_FEDERATION_TOKEN",
+    "GET_SCOPED_CREDENTIALS",
+    "GET_SESSION_TOKEN",
+    "GET_TRUST_BUNDLES",
+    "GET_WEB_IDENTITY_TOKEN",
+    "GetAccessKeyInfoInput",
+    "GetAccessKeyInfoOutput",
+    "GetCallerIdentityInput",
+    "GetCallerIdentityOutput",
+    "GetCertificateInput",
+    "GetCertificateOutput",
+    "GetDelegatedAccessTokenInput",
+    "GetDelegatedAccessTokenOutput",
+    "GetFederationTokenInput",
+    "GetFederationTokenOutput",
+    "GetScopedCredentialsInput",
+    "GetScopedCredentialsOutput",
+    "GetSessionTokenInput",
+    "GetSessionTokenOutput",
+    "GetTrustBundlesInput",
+    "GetTrustBundlesOutput",
+    "GetWebIdentityTokenInput",
+    "GetWebIdentityTokenOutput",
+    "IDPCommunicationErrorException",
+    "IDPRejectedClaimException",
+    "ISSUE_WORKLOAD_IDENTITY_CONTEXT",
+    "InsufficientSessionLifetimeException",
+    "InvalidAttestationDocumentException",
+    "InvalidAttestationDocumentReason",
+    "InvalidAuthorizationMessageException",
+    "InvalidContextAssertionException",
+    "InvalidIdentityTokenException",
+    "InvalidSubjectCredentialsException",
+    "InvalidWorkloadIdentityConfigurationException",
+    "InvalidWorkloadIdentityConfigurationReason",
+    "IssueWorkloadIdentityContextInput",
+    "IssueWorkloadIdentityContextOutput",
+    "JWTPayloadSizeExceededException",
+    "MalformedCertificateSigningRequestException",
+    "MalformedPolicyDocumentException",
+    "OriginIdentity",
+    "OutboundWebIdentityFederationDisabledException",
+    "PackedPolicyTooLargeException",
+    "PolicyDescriptorType",
+    "ProvidedContext",
+    "RegionDisabledException",
+    "RegionalSignerUnavailableException",
+    "ResourceNotFoundException",
+    "ScopedSession",
+    "ServiceError",
+    "SessionDurationEscalationException",
+    "SignerNotConfiguredException",
+    "Tag",
+    "TransactionContext",
+    "TrustBundleEntry",
+    "TrustedIdentityPropagationContext",
+    "WebIdentityTokenSubjectModeType",
+    "WebIdentityTokenTypeType",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -73,8 +158,7 @@ class AssumeRoleInput(_SerdeShape):
     to help identify who performed an action in Amazon Web Services. Your
     administrator might require that you specify your user name as the
     session name when you assume the role. For more information, see
-    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname)
-    .
+    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).
 
     The regex used to validate this parameter is a string of characters
     consisting of upper- and lower-case alphanumeric characters with no
@@ -158,12 +242,13 @@ class AssumeRoleInput(_SerdeShape):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     tags: list[Tag] | None = ...
@@ -175,8 +260,8 @@ class AssumeRoleInput(_SerdeShape):
     in the *IAM User Guide*.
 
     This parameter is optional. You can pass up to 50 session tags. The
-    plaintext session tag keys can't exceed 128 characters, and the values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    plaintext session tag keys can’t exceed 128 characters, and the values
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -185,7 +270,7 @@ class AssumeRoleInput(_SerdeShape):
     attached to the role. When you do, session tags override a role tag with
     the same key.
 
-    Tag key--value pairs are not case sensitive, but case is preserved. This
+    Tag key–value pairs are not case sensitive, but case is preserved. This
     means that you cannot have separate `Department` and `department` tag
     keys. Assume that the role has the `Department`=`Marketing` tag and you
     pass the `department`=`engineering` session tag. `Department` and
@@ -258,7 +343,7 @@ class AssumeRoleInput(_SerdeShape):
     being assumed requires MFA. (In other words, if the policy includes a
     condition that tests for MFA). If the role being assumed requires MFA
     and if the `TokenCode` value is missing or expired, the `AssumeRole`
-    call returns an \"access denied\" error.
+    call returns an "access denied" error.
 
     The format for this parameter, as described by its regex pattern, is a
     sequence of six numeric digits.
@@ -332,8 +417,7 @@ class AssumeRoleInputDict(TypedDict, total=False):
     to help identify who performed an action in Amazon Web Services. Your
     administrator might require that you specify your user name as the
     session name when you assume the role. For more information, see
-    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname)
-    .
+    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).
 
     The regex used to validate this parameter is a string of characters
     consisting of upper- and lower-case alphanumeric characters with no
@@ -417,12 +501,13 @@ class AssumeRoleInputDict(TypedDict, total=False):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -434,8 +519,8 @@ class AssumeRoleInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     This parameter is optional. You can pass up to 50 session tags. The
-    plaintext session tag keys can't exceed 128 characters, and the values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    plaintext session tag keys can’t exceed 128 characters, and the values
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -444,7 +529,7 @@ class AssumeRoleInputDict(TypedDict, total=False):
     attached to the role. When you do, session tags override a role tag with
     the same key.
 
-    Tag key--value pairs are not case sensitive, but case is preserved. This
+    Tag key–value pairs are not case sensitive, but case is preserved. This
     means that you cannot have separate `Department` and `department` tag
     keys. Assume that the role has the `Department`=`Marketing` tag and you
     pass the `department`=`engineering` session tag. `Department` and
@@ -517,7 +602,7 @@ class AssumeRoleInputDict(TypedDict, total=False):
     being assumed requires MFA. (In other words, if the policy includes a
     condition that tests for MFA). If the role being assumed requires MFA
     and if the `TokenCode` value is missing or expired, the `AssumeRole`
-    call returns an \"access denied\" error.
+    call returns an "access denied" error.
 
     The format for this parameter, as described by its regex pattern, is a
     sequence of six numeric digits.
@@ -731,12 +816,13 @@ class AssumeRoleWithSAMLInput(_SerdeShape):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     minimum_session_token_size: int | None = ...
@@ -836,12 +922,13 @@ class AssumeRoleWithSAMLInputDict(TypedDict, total=False):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     minimum_session_token_size: int | None
@@ -928,9 +1015,7 @@ class AssumeRoleWithSAMLOutput(_SerdeShape):
     A hash value based on the concatenation of the following:
 
     - The `Issuer` response value.
-
     - The Amazon Web Services account ID.
-
     - The friendly name (the last part of the ARN) of the SAML provider in
       IAM.
 
@@ -939,7 +1024,8 @@ class AssumeRoleWithSAMLOutput(_SerdeShape):
 
     The following pseudocode shows how the hash value is calculated:
 
-    `BASE64 ( SHA1 ( "https://example.com/saml" + "123456789012" + "/MySAMLIdP" ) )`
+    `BASE64 ( SHA1 ( "https://example.com/saml" + "123456789012" +
+    "/MySAMLIdP" ) )`
     """
     source_identity: str | None = ...
     """
@@ -1033,18 +1119,18 @@ class AssumeRoleWithWebIdentityInput(_SerdeShape):
     can assume the role only when your provider named the role in the token.
 
     Note:
-        Additional considerations apply to Amazon Cognito identity pools that
-        assume [cross-account IAM
-        roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html).
+        Additional considerations apply to Amazon Cognito identity pools
+        that assume [cross-account IAM
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html).
         The trust policies of these roles must accept the
-        `cognito-identity.amazonaws.com` service principal and must contain the
-        `cognito-identity.amazonaws.com:aud` condition key to restrict role
-        assumption to users from your intended identity pools. A policy that
-        trusts Amazon Cognito identity pools without this condition creates a
-        risk that a user from an unintended identity pool can assume the role.
-        For more information, see [Trust policies for IAM roles in Basic
-        (Classic)
-        authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies)
+        `cognito-identity.amazonaws.com` service principal and must contain
+        the `cognito-identity.amazonaws.com:aud` condition key to restrict
+        role assumption to users from your intended identity pools. A policy
+        that trusts Amazon Cognito identity pools without this condition
+        creates a risk that a user from an unintended identity pool can
+        assume the role. For more information, see [Trust policies for IAM
+        roles in Basic (Classic)
+    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies)
         in the *Amazon Cognito Developer Guide*.
     """
     role_session_name: str | None = ...
@@ -1074,8 +1160,7 @@ class AssumeRoleWithWebIdentityInput(_SerdeShape):
     to help identify who performed an action in Amazon Web Services. Your
     administrator might require that you specify your user name as the
     session name when you assume the role. For more information, see
-    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname)
-    .
+    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).
 
     The regex used to validate this parameter is a string of characters
     consisting of upper- and lower-case alphanumeric characters with no
@@ -1185,12 +1270,13 @@ class AssumeRoleWithWebIdentityInput(_SerdeShape):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     minimum_session_token_size: int | None = ...
@@ -1222,18 +1308,18 @@ class AssumeRoleWithWebIdentityInputDict(TypedDict, total=False):
     can assume the role only when your provider named the role in the token.
 
     Note:
-        Additional considerations apply to Amazon Cognito identity pools that
-        assume [cross-account IAM
-        roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html).
+        Additional considerations apply to Amazon Cognito identity pools
+        that assume [cross-account IAM
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html).
         The trust policies of these roles must accept the
-        `cognito-identity.amazonaws.com` service principal and must contain the
-        `cognito-identity.amazonaws.com:aud` condition key to restrict role
-        assumption to users from your intended identity pools. A policy that
-        trusts Amazon Cognito identity pools without this condition creates a
-        risk that a user from an unintended identity pool can assume the role.
-        For more information, see [Trust policies for IAM roles in Basic
-        (Classic)
-        authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies)
+        `cognito-identity.amazonaws.com` service principal and must contain
+        the `cognito-identity.amazonaws.com:aud` condition key to restrict
+        role assumption to users from your intended identity pools. A policy
+        that trusts Amazon Cognito identity pools without this condition
+        creates a risk that a user from an unintended identity pool can
+        assume the role. For more information, see [Trust policies for IAM
+        roles in Basic (Classic)
+    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies)
         in the *Amazon Cognito Developer Guide*.
     """
     role_session_name: str | None
@@ -1263,8 +1349,7 @@ class AssumeRoleWithWebIdentityInputDict(TypedDict, total=False):
     to help identify who performed an action in Amazon Web Services. Your
     administrator might require that you specify your user name as the
     session name when you assume the role. For more information, see
-    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname)
-    .
+    [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).
 
     The regex used to validate this parameter is a string of characters
     consisting of upper- and lower-case alphanumeric characters with no
@@ -1374,12 +1459,13 @@ class AssumeRoleWithWebIdentityInputDict(TypedDict, total=False):
 
     Note:
         The `DurationSeconds` parameter is separate from the duration of a
-        console session that you might request using the returned credentials.
-        The request to the federation endpoint for a console sign-in token takes
-        a `SessionDuration` parameter that specifies the maximum length of the
-        console session. For more information, see [Creating a URL that Enables
-        Federated Users to Access the Amazon Web Services Management
-        Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
+        console session that you might request using the returned
+        credentials. The request to the federation endpoint for a console
+        sign-in token takes a `SessionDuration` parameter that specifies the
+        maximum length of the console session. For more information, see
+        [Creating a URL that Enables Federated Users to Access the Amazon
+        Web Services Management
+    Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html)
         in the *IAM User Guide*.
     """
     minimum_session_token_size: int | None
@@ -1520,18 +1606,21 @@ class AssumeRootInput(_SerdeShape):
     task_policy_arn: PolicyDescriptorType | None = ...
     """
     The identity based policy that scopes the session to the privileged
-    tasks that can be performed. You must use one of following Amazon Web
-    Services managed policies to scope root session actions:
+    tasks that can be performed. You must
 
-    - [IAMAuditRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMAuditRootUserCredentials)
+    use one of following Amazon Web Services managed policies to scope root
+    session actions:
 
-    - [IAMCreateRootUserPassword](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMCreateRootUserPassword)
-
-    - [IAMDeleteRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMDeleteRootUserCredentials)
-
-    - [S3UnlockBucketPolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-S3UnlockBucketPolicy)
-
-    - [SQSUnlockQueuePolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-SQSUnlockQueuePolicy)
+    -
+    [IAMAuditRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMAuditRootUserCredentials)
+    -
+    [IAMCreateRootUserPassword](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMCreateRootUserPassword)
+    -
+    [IAMDeleteRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMDeleteRootUserCredentials)
+    -
+    [S3UnlockBucketPolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-S3UnlockBucketPolicy)
+    -
+    [SQSUnlockQueuePolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-SQSUnlockQueuePolicy)
     """
     duration_seconds: int | None = ...
     """
@@ -1558,18 +1647,21 @@ class AssumeRootInputDict(TypedDict, total=False):
     task_policy_arn: Required[PolicyDescriptorType | PolicyDescriptorTypeDict]
     """
     The identity based policy that scopes the session to the privileged
-    tasks that can be performed. You must use one of following Amazon Web
-    Services managed policies to scope root session actions:
+    tasks that can be performed. You must
 
-    - [IAMAuditRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMAuditRootUserCredentials)
+    use one of following Amazon Web Services managed policies to scope root
+    session actions:
 
-    - [IAMCreateRootUserPassword](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMCreateRootUserPassword)
-
-    - [IAMDeleteRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMDeleteRootUserCredentials)
-
-    - [S3UnlockBucketPolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-S3UnlockBucketPolicy)
-
-    - [SQSUnlockQueuePolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-SQSUnlockQueuePolicy)
+    -
+    [IAMAuditRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMAuditRootUserCredentials)
+    -
+    [IAMCreateRootUserPassword](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMCreateRootUserPassword)
+    -
+    [IAMDeleteRootUserCredentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-IAMDeleteRootUserCredentials)
+    -
+    [S3UnlockBucketPolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-S3UnlockBucketPolicy)
+    -
+    [SQSUnlockQueuePolicy](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html#security-iam-awsmanpol-SQSUnlockQueuePolicy)
     """
     duration_seconds: int | None
     """
@@ -1891,9 +1983,9 @@ class GetCertificateOutput(_SerdeShape):
     """
     The PEM-encoded certificate chain that links the certificate to the root
     certificate authority (CA), in the same format that Amazon Web Services
-    Private CA returns. The chain can include the root CA certificate.
-    Don't use the chain as a source of trust anchors. To get the trust
-    anchors for the provider, call GetTrustBundles.
+    Private CA returns. The chain can include the root CA certificate. Don't
+    use the chain as a source of trust anchors. To get the trust anchors for
+    the provider, call GetTrustBundles.
     """
     not_before: datetime | None = ...
     """
@@ -2074,8 +2166,8 @@ class GetFederationTokenInput(_SerdeShape):
     in the *IAM User Guide*.
 
     This parameter is optional. You can pass up to 50 session tags. The
-    plaintext session tag keys can't exceed 128 characters and the values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    plaintext session tag keys can’t exceed 128 characters and the values
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -2084,7 +2176,7 @@ class GetFederationTokenInput(_SerdeShape):
     attached to the user you are federating. When you do, session tags
     override a user tag with the same key.
 
-    Tag key--value pairs are not case sensitive, but case is preserved. This
+    Tag key–value pairs are not case sensitive, but case is preserved. This
     means that you cannot have separate `Department` and `department` tag
     keys. Assume that the role has the `Department`=`Marketing` tag and you
     pass the `department`=`engineering` session tag. `Department` and
@@ -2206,8 +2298,8 @@ class GetFederationTokenInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     This parameter is optional. You can pass up to 50 session tags. The
-    plaintext session tag keys can't exceed 128 characters and the values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    plaintext session tag keys can’t exceed 128 characters and the values
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -2216,7 +2308,7 @@ class GetFederationTokenInputDict(TypedDict, total=False):
     attached to the user you are federating. When you do, session tags
     override a user tag with the same key.
 
-    Tag key--value pairs are not case sensitive, but case is preserved. This
+    Tag key–value pairs are not case sensitive, but case is preserved. This
     means that you cannot have separate `Department` and `department` tag
     keys. Assume that the role has the `Department`=`Marketing` tag and you
     pass the `department`=`engineering` session tag. `Department` and
@@ -2307,12 +2399,12 @@ class GetScopedCredentialsInput(_SerdeShape):
 
     Note:
         If the session token exceeds the maximum allowed size,
-        `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce
-        the size of the scope down policy and try again.
+        `GetScopedCredentials` returns a `PackedPolicyTooLarge` error.
+        Reduce the size of the scope down policy and try again.
 
         If the document is not valid IAM policy JSON, `GetScopedCredentials`
-        returns a `MalformedPolicyDocument` error. Correct the policy document
-        and try again.
+        returns a `MalformedPolicyDocument` error. Correct the policy
+        document and try again.
     """
     duration_seconds: int | None = ...
     """
@@ -2361,12 +2453,12 @@ class GetScopedCredentialsInputDict(TypedDict, total=False):
 
     Note:
         If the session token exceeds the maximum allowed size,
-        `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce
-        the size of the scope down policy and try again.
+        `GetScopedCredentials` returns a `PackedPolicyTooLarge` error.
+        Reduce the size of the scope down policy and try again.
 
         If the document is not valid IAM policy JSON, `GetScopedCredentials`
-        returns a `MalformedPolicyDocument` error. Correct the policy document
-        and try again.
+        returns a `MalformedPolicyDocument` error. Correct the policy
+        document and try again.
     """
     duration_seconds: int | None
     """
@@ -2487,8 +2579,8 @@ class GetSessionTokenInput(_SerdeShape):
     requires the IAM user to submit an MFA code, specify this value. If MFA
     authentication is required, the user must provide a code when requesting
     a set of temporary security credentials. A user who fails to provide the
-    code receives an \"access denied\" response when requesting resources
-    that require MFA authentication.
+    code receives an "access denied" response when requesting resources that
+    require MFA authentication.
 
     The format for this parameter, as described by its regex pattern, is a
     sequence of six numeric digits.
@@ -2536,8 +2628,8 @@ class GetSessionTokenInputDict(TypedDict, total=False):
     requires the IAM user to submit an MFA code, specify this value. If MFA
     authentication is required, the user must provide a code when requesting
     a set of temporary security credentials. A user who fails to provide the
-    code receives an \"access denied\" response when requesting resources
-    that require MFA authentication.
+    code receives an "access denied" response when requesting resources that
+    require MFA authentication.
 
     The format for this parameter, as described by its regex pattern, is a
     sequence of six numeric digits.
@@ -2598,7 +2690,6 @@ class GetTrustBundlesInput(_SerdeShape):
     in place of the account ID. For example:
 
     - `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
-
     - `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
 
     If the value isn't a valid workload identity provider ARN, the request
@@ -2616,7 +2707,6 @@ class GetTrustBundlesInputDict(TypedDict, total=False):
     in place of the account ID. For example:
 
     - `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
-
     - `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
 
     If the value isn't a valid workload identity provider ARN, the request
@@ -2716,10 +2806,10 @@ class GetWebIdentityTokenInput(_SerdeShape):
     both, Amazon Web Services STS rejects the request with a validation
     error, whichever value of `TokenType` you specify.
 
-    - `AWSIdentity` -- The `sub` claim contains the ARN of the calling
-      Amazon Web Services principal.
+    - `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon
+      Web Services principal.
 
-    - `OriginIdentity` -- The `sub` claim contains the value of the
+    - `OriginIdentity` – The `sub` claim contains the value of the
       `aws:OriginIdentity/Subject` key in the trusted identity propagation
       context of the calling session. For example, this can identify the
       human user or workload on whose behalf the calling session acts.
@@ -2860,10 +2950,10 @@ class GetWebIdentityTokenInputDict(TypedDict, total=False):
     both, Amazon Web Services STS rejects the request with a validation
     error, whichever value of `TokenType` you specify.
 
-    - `AWSIdentity` -- The `sub` claim contains the ARN of the calling
-      Amazon Web Services principal.
+    - `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon
+      Web Services principal.
 
-    - `OriginIdentity` -- The `sub` claim contains the value of the
+    - `OriginIdentity` – The `sub` claim contains the value of the
       `aws:OriginIdentity/Subject` key in the trusted identity propagation
       context of the calling session. For example, this can identify the
       human user or workload on whose behalf the calling session acts.
@@ -2975,9 +3065,9 @@ class IDPCommunicationErrorException(ServiceError, _SerdeShape):
     The request could not be fulfilled because the identity provider (IDP)
     that was asked to verify the incoming identity token could not be
     reached. This is often a transient error caused by network conditions.
-    Retry the request a limited number of times so that you don't exceed
-    the request rate. If the error persists, the identity provider might be
-    down or not responding.
+    Retry the request a limited number of times so that you don't exceed the
+    request rate. If the error persists, the identity provider might be down
+    or not responding.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3038,30 +3128,23 @@ class InvalidAttestationDocumentException(ServiceError, _SerdeShape):
     Why Amazon Web Services STS can't use the attestation document. The
     value is one of the following:
 
-    - `providerNotFound` -- Amazon Web Services STS has no attestation rules
+    - `providerNotFound` – Amazon Web Services STS has no attestation rules
       for the calling service, so the calling service can't attest
       workloads.
-
-    - `cannotParse` -- The document is empty or isn't a single JSON object.
-
-    - `tooLarge` -- The document is longer than 2,048 characters. This
-      reason is also returned when the context assertion built from the
-      document is too large to pass to `AssumeRole`.
-
-    - `invalidKey` -- A key isn't in a valid format.
-
-    - `unexpectedAttestation` -- The document contains a key that the
-      calling service can't attest.
-
-    - `invalidValue` -- The document has no keys, or a value is empty,
-      isn't of the type that the key expects, or contains characters that
-      aren't allowed.
-
-    - `duplicateKey` -- Two keys are the same when you ignore case. This
+    - `cannotParse` – The document is empty or isn't a single JSON object.
+    - `tooLarge` – The document is longer than 2,048 characters. This reason
+      is also returned when the context assertion built from the document is
+      too large to pass to `AssumeRole`.
+    - `invalidKey` – A key isn't in a valid format.
+    - `unexpectedAttestation` – The document contains a key that the calling
+      service can't attest.
+    - `invalidValue` – The document has no keys, or a value is empty, isn't
+      of the type that the key expects, or contains characters that aren't
+      allowed.
+    - `duplicateKey` – Two keys are the same when you ignore case. This
       reason is also returned when the document repeats a key that the
       workload identity template uses.
-
-    - `unresolvedTemplateVariable` -- The workload identity template uses an
+    - `unresolvedTemplateVariable` – The workload identity template uses an
       attested value that the document doesn't contain.
     """
     response_metadata: ErrorResponseMetadata = ...
@@ -3160,22 +3243,19 @@ class InvalidWorkloadIdentityConfigurationException(ServiceError, _SerdeShape):
 
     reason: str
     """
-    Why Amazon Web Services STS can't issue the context. The value is one
-    of the following:
+    Why Amazon Web Services STS can't issue the context. The value is one of
+    the following:
 
-    - `unrenderableTemplate` -- Amazon Web Services STS can't build a valid
+    - `unrenderableTemplate` – Amazon Web Services STS can't build a valid
       workload identifier. For example, the template uses a condition key
       that isn't available for the request or that has more than one value,
       a value isn't a valid path segment, or the domain of the workload
       identity provider isn't a valid trust domain.
-
-    - `identifierTooLarge` -- The workload identifier is longer than 256
+    - `identifierTooLarge` – The workload identifier is longer than 256
       characters.
-
-    - `caseOnlyDuplicateTagKeys` -- The template has tag keys that differ
+    - `caseOnlyDuplicateTagKeys` – The template has tag keys that differ
       only in case.
-
-    - `unsupportedTagKeyCharacters` -- A tag key on the template contains a
+    - `unsupportedTagKeyCharacters` – A tag key on the template contains a
       character that Amazon Web Services STS doesn't support.
     """
     response_metadata: ErrorResponseMetadata = ...
@@ -3379,9 +3459,9 @@ class JWTPayloadSizeExceededException(ServiceError, _SerdeShape):
 class MalformedCertificateSigningRequestException(ServiceError, _SerdeShape):
     """
     The certificate signing request (CSR) isn't valid. The CSR is blank,
-    isn't a valid PEM-encoded PKCS #10 request, has a signature that
-    doesn't verify, or uses a key type or key size that the signer doesn't
-    support. Correct the CSR and then retry the request.
+    isn't a valid PEM-encoded PKCS #10 request, has a signature that doesn't
+    verify, or uses a key type or key size that the signer doesn't support.
+    Correct the CSR and then retry the request.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3558,13 +3638,11 @@ class RegionalSignerUnavailableException(ServiceError, _SerdeShape):
     - The signer isn't active yet. A newly added signer doesn't start
       signing until its scheduled start time. Retry the request after that
       time.
-
     - The certificate authority (CA) that the signer uses for
       `GetCertificate` can't issue certificates in this Region, for example
       because you disabled the CA, it expired, or it doesn't exist in this
       Region. Make sure that the signing CA is active and properly
       configured, or ask your administrator to check its status.
-
     - The account that owns the workload identity provider for
       `GetCertificate` isn't active. For example, the account is suspended
       or closed.
@@ -3607,8 +3685,8 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
 
     resource_id: str | None = ...
     """
-    The identifier of the resource that wasn't found, as you specified it
-    in the request.
+    The identifier of the resource that wasn't found, as you specified it in
+    the request.
     """
     resource_type: str | None = ...
     """The type of the resource that wasn't found."""
@@ -3693,7 +3771,7 @@ class Tag(_SerdeShape):
     The key for a session tag.
 
     You can pass up to 50 session tags. The plain text session tag keys
-    can't exceed 128 characters. For these and additional limits, see [IAM
+    can’t exceed 128 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -3703,7 +3781,7 @@ class Tag(_SerdeShape):
     The value for a session tag.
 
     You can pass up to 50 session tags. The plain text session tag values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -3717,7 +3795,7 @@ class TagDict(TypedDict, total=False):
     The key for a session tag.
 
     You can pass up to 50 session tags. The plain text session tag keys
-    can't exceed 128 characters. For these and additional limits, see [IAM
+    can’t exceed 128 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -3727,7 +3805,7 @@ class TagDict(TypedDict, total=False):
     The value for a session tag.
 
     You can pass up to 50 session tags. The plain text session tag values
-    can't exceed 256 characters. For these and additional limits, see [IAM
+    can’t exceed 256 characters. For these and additional limits, see [IAM
     and STS Character
     Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
     in the *IAM User Guide*.
@@ -3739,8 +3817,8 @@ class TransactionContext(_SerdeShape):
 
     identity_provider: dict[str, str] | None = ...
     """
-    The session's `aws:TransactionContext/IdentityProvider/*` keys, keyed
-    by the part of the key name after
+    The session's `aws:TransactionContext/IdentityProvider/*` keys, keyed by
+    the part of the key name after
     `aws:TransactionContext/IdentityProvider/`. Each value is up to 128
     characters.
 
@@ -3766,10 +3844,9 @@ class TrustBundleEntry(_SerdeShape):
     document is a JSON Web Key (JWK) Set, as defined in [RFC
     7517](https://tools.ietf.org/html/rfc7517), with the following members:
 
-    - `spiffe_refresh_hint` -- How often, in seconds, to get the trust
-      bundle again.
-
-    - `keys` -- The public keys for the trust domain. A key with a `use`
+    - `spiffe_refresh_hint` – How often, in seconds, to get the trust bundle
+      again.
+    - `keys` – The public keys for the trust domain. A key with a `use`
       value of `x509-svid` verifies X509-SVIDs, and its `x5c` member
       contains the root certificate authority (CA) certificate. A key with a
       `use` value of `jwt-svid` verifies JWT-SVIDs, and its `kid` member

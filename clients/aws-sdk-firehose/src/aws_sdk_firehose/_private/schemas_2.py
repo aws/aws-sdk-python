@@ -12,7 +12,6 @@ _CWLO = "CloudWatchLoggingOptions"
 _E = "Enabled"
 _sV = "smithy.api#enumValue"
 _CFo = "CompressionFormat"
-_s = "smithy.api#required"
 _m = "member"
 _T = "Type"
 _PC = "ProcessingConfiguration"
@@ -67,7 +66,6 @@ _DFCC = "DataFormatConversionConfiguration"
 _DPC = "DynamicPartitioningConfiguration"
 _FE = "FileExtension"
 _ESDC = "ExtendedS3DestinationConfiguration"
-_smi = "smithy.api#sensitive"
 _U = "Url"
 _N = "Name"
 _FDOa = "FailedDataOnly"
@@ -84,7 +82,6 @@ _KSSC = "KinesisStreamSourceConfiguration"
 _MSKSC = "MSKSourceConfiguration"
 _Us = "Username"
 _RDC = "RedshiftDestinationConfiguration"
-_SBIIS = "SnowflakeBufferingIntervalInSeconds"
 _SBSIMB = "SnowflakeBufferingSizeInMBs"
 _SBH = "SnowflakeBufferingHints"
 _SCCN = "SnowflakeContentColumnName"
@@ -217,8 +214,7 @@ _HED = "HttpEndpointDescription"
 _HEDD = "HttpEndpointDestinationDescription"
 _IDD = "IcebergDestinationDescription"
 _RDD = "RedshiftDestinationDescription"
-
-SNOWFLAKE_BUFFERING_INTERVAL_IN_SECONDS: StaticSchema = (7, n0, _SBIIS, 0)
+_SDDn = "SnowflakeDestinationDescription"
 
 SNOWFLAKE_BUFFERING_SIZE_IN_M_BS: StaticSchema = (7, n0, _SBSIMB, 0)
 
@@ -230,7 +226,7 @@ SNOWFLAKE_BUFFERING_HINTS: StaticSchema = (
     (_SIMB, _IIS),
     (
         (SNOWFLAKE_BUFFERING_SIZE_IN_M_BS, 0),
-        (SNOWFLAKE_BUFFERING_INTERVAL_IN_SECONDS, 0),
+        (lambda: schemas.SNOWFLAKE_BUFFERING_INTERVAL_IN_SECONDS, 0),
     ),
 )
 
@@ -883,5 +879,52 @@ REDSHIFT_DESTINATION_DESCRIPTION: StaticSchema = (
         (lambda: schemas.S3_DESTINATION_DESCRIPTION, 0),
         (lambda: schemas.CLOUD_WATCH_LOGGING_OPTIONS, 0),
         (lambda: schemas.SECRETS_MANAGER_CONFIGURATION, 0),
+    ),
+)
+
+SNOWFLAKE_DESTINATION_DESCRIPTION: StaticSchema = (
+    18,
+    n0,
+    _SDDn,
+    0,
+    (
+        _AU,
+        _Use,
+        _Dat,
+        _Sc,
+        _Tab,
+        _SRC,
+        _DLO,
+        _MDCN,
+        _CCN,
+        _SVC,
+        _CWLO,
+        _PC,
+        _RARN,
+        _RO,
+        _SBM,
+        _SDD,
+        _SMC,
+        _BH,
+    ),
+    (
+        (lambda: schemas.SNOWFLAKE_ACCOUNT_URL, 0),
+        (SNOWFLAKE_USER, 0),
+        (SNOWFLAKE_DATABASE, 0),
+        (SNOWFLAKE_SCHEMA, 0),
+        (SNOWFLAKE_TABLE, 0),
+        (SNOWFLAKE_ROLE_CONFIGURATION, 0),
+        (SNOWFLAKE_DATA_LOADING_OPTION, 0),
+        (SNOWFLAKE_META_DATA_COLUMN_NAME, 0),
+        (SNOWFLAKE_CONTENT_COLUMN_NAME, 0),
+        (SNOWFLAKE_VPC_CONFIGURATION, 0),
+        (lambda: schemas.CLOUD_WATCH_LOGGING_OPTIONS, 0),
+        (lambda: schemas.PROCESSING_CONFIGURATION, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (SNOWFLAKE_RETRY_OPTIONS, 0),
+        (SNOWFLAKE_S3_BACKUP_MODE, 0),
+        (lambda: schemas.S3_DESTINATION_DESCRIPTION, 0),
+        (lambda: schemas.SECRETS_MANAGER_CONFIGURATION, 0),
+        (SNOWFLAKE_BUFFERING_HINTS, 0),
     ),
 )

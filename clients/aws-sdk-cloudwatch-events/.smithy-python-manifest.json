@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "ad8338bae7f36eff52781b53983b96b549fbeaf9e921edfca095d2b86a24c241",
+    "pyproject.toml": "4d3fff2c498fa27230f013983ca1734345fc5cca4c438610002f7f1d01c99fd6",
+    "src/aws_sdk_cloudwatch_events/__init__.py": "ce1d23059e554f187dcf244be8eeedc6f400cd1e91ff931353aa8b2da9583268",
+    "src/aws_sdk_cloudwatch_events/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_cloudwatch_events/_private/endpoints.py": "efb678635df1dc045723e1726e5eba4d7e32f705c0bb11812496e387f35adcc7",
+    "src/aws_sdk_cloudwatch_events/_private/schemas.py": "a4389302dd807159d1f8b0cd588b8671eec023fb4742107b0e8210afb75b284d",
+    "src/aws_sdk_cloudwatch_events/_private/schemas_0.py": "0e048abb69c1781ef46340b14eda4e709a044586de1d78b6bc92ebbad0ff4138",
+    "src/aws_sdk_cloudwatch_events/_private/schemas_1.py": "940f52f2610f30d2d308d4fc07004836e995ec8f8cf70c0127aa50f0871623ad",
+    "src/aws_sdk_cloudwatch_events/_private/schemas_2.py": "5f75f326df32196d7e57380563adc3236dba8f8f58463dda4433cccf7627c7eb",
+    "src/aws_sdk_cloudwatch_events/_private/schemas_3.py": "8f18264ef43f18f437a16f83c3f35846c68b2e1195977c3ddc43cf46b02285ed",
+    "src/aws_sdk_cloudwatch_events/aio/__init__.py": "3c1c5bf9096752d2dc8f8e66f86ae0307c414105dd14551e78b0a445878de22e",
+    "src/aws_sdk_cloudwatch_events/aio/client.py": "66c887dfb16088372ee599682b6b3257b9becf5119ab06f745d3714a16c90708",
+    "src/aws_sdk_cloudwatch_events/aio/config.py": "0d1de3e4be47053d88748d3968986bb92ce71a20d228e72a5348a74324c36edd",
+    "src/aws_sdk_cloudwatch_events/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_cloudwatch_events/client.py": "79de564a5ee307a53a36eedf6eaee74143a99543f51259a403dae3ce9f2abbcb",
+    "src/aws_sdk_cloudwatch_events/config.py": "f5201212e78ef533d38d267fbab4f63c34637d5e586c8521a00841a4b4a32791",
+    "src/aws_sdk_cloudwatch_events/models.py": "bbaa6b34107ca38c0cbdc023d0649eeb7666bebdb6402cffa35d385c7b3395b6",
+    "src/aws_sdk_cloudwatch_events/models.pyi": "6994846b623b50d92638892fa61e4d50cc49a3ff53c2edf1ce40562a54b8a9cd",
+    "src/aws_sdk_cloudwatch_events/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "3a73d00259c1268a6e1af2e8bdb9660779ec79d6360cbf46b7174bc0ac847467",
+    "tests/test_awsjson11_protocol.py": "486ee55398c5509a47e161c4db1e6db96e1fc3048efb0b80b68ddd0c939ad8cc",
+    "tests/test_endpoints.py": "acb3d95e88113a13ab8da1dda7ba3d0a44da64f797bd82826c0dc3e125700561",
+    "tests/test_model_conformance.py": "3097c5e17d948113a1ef85689de9f8004856b830287ee750ebfdf8e7c2b16264"
+  },
+  "version": 1
+}

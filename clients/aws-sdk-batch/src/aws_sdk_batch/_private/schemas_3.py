@@ -234,8 +234,6 @@ _cLSPRo = "com.amazonaws.batch#ListSchedulingPoliciesResponse"
 _LSP = "ListSchedulingPolicies"
 _LSJI = "ListServiceJobsInput"
 _cLSJR = "com.amazonaws.batch#ListServiceJobsRequest"
-_SJCUS = "ServiceJobCapacityUsageSummary"
-_SJCUSL = "ServiceJobCapacityUsageSummaryList"
 _LSJO = "ListServiceJobsOutput"
 _cLSJRo = "com.amazonaws.batch#ListServiceJobsResponse"
 _LSJ = "ListServiceJobs"
@@ -1301,22 +1299,4 @@ LIST_SERVICE_JOBS: StaticOperationSchema = (
     LIST_SERVICE_JOBS_INPUT,
     LIST_SERVICE_JOBS_OUTPUT,
     (lambda: schemas.CLIENT_EXCEPTION, lambda: schemas.SERVER_EXCEPTION),
-)
-
-SERVICE_JOB_CAPACITY_USAGE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _SJCUS,
-    0,
-    (_cU, _q),
-    ((lambda: schemas.STRING, 0), (DOUBLE, 0)),
-)
-
-SERVICE_JOB_CAPACITY_USAGE_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _SJCUSL,
-    0,
-    (_m,),
-    ((SERVICE_JOB_CAPACITY_USAGE_SUMMARY, 0),),
 )

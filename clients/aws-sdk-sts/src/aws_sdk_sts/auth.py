@@ -15,10 +15,16 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "AssumeRoleWithSAML":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.sts#AssumeRoleWithSAML"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "AssumeRoleWithWebIdentity":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.sts#AssumeRoleWithWebIdentity"
+        ):
             return auth_options
 
         if (option := _generate_sigv4_option(auth_parameters)) is not None:

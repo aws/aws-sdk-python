@@ -15,7 +15,6 @@ _s = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _TIr = "TraceIds"
-_smi = "smithy.api#required"
 _NT = "NextToken"
 _I = "Id"
 _D = "Document"
@@ -192,8 +191,7 @@ _UTSDO = "UpdateTraceSegmentDestinationOutput"
 _cUTSDRo = "com.amazonaws.xray#UpdateTraceSegmentDestinationResult"
 _UTSD = "UpdateTraceSegmentDestination"
 _AWSXR = "AWSXRay"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 TRACE_SUMMARY_LIST: StaticSchema = (
@@ -933,8 +931,7 @@ AWSX_RAY: StaticSchema = (
     n0,
     _AWSXR,
     {
-        _a: MappingProxyType({"name": "xray"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "XRay",
                 "arnNamespace": "xray",

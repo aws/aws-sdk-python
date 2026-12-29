@@ -21,9 +21,7 @@ _F = "Failed"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _mI = "modelId"
-_sT = "smithy.api#idempotencyToken"
 _ta = "tags"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _lMT = "lastModifiedTime"
 _fM = "failureMessage"
@@ -37,7 +35,6 @@ _sO = "sortOrder"
 _AVAILABLE = "AVAILABLE"
 _NA = "NOT_AVAILABLE"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _i = "id"
 _d = "description"
 _n = "name"
@@ -63,16 +60,8 @@ _mod = "models"
 _BMI = "BedrockModelId"
 _aAr = "archivedAt"
 _dRa = "dataRetention"
-_PMR = "ProjectMaxResults"
-_LPI = "ListProjectsInput"
-_cLPR = "com.amazonaws.bedrock#ListProjectsRequest"
-_sFt = "statusFilter"
 _PSro = "ProjectSummary"
 _PSL = "ProjectSummaryList"
-_LPO = "ListProjectsOutput"
-_cLPRo = "com.amazonaws.bedrock#ListProjectsResponse"
-_pSr = "projectSummaries"
-_LPi = "ListProjects"
 _UPI = "UpdateProjectInput"
 _cUPR = "com.amazonaws.bedrock#UpdateProjectRequest"
 _UPO = "UpdateProjectOutput"
@@ -267,45 +256,6 @@ _UR = "UntagResource"
 _BMIa = "BaseModelIdentifier"
 
 BEDROCK_MODEL_ID: StaticSchema = (3, n0, _BMI, 0)
-
-PROJECT_MAX_RESULTS: StaticSchema = (7, n0, _PMR, 0)
-
-LIST_PROJECTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LPI,
-    {_sSI: _cLPR, _smit: None},
-    (_nT, _mR, _sFt),
-    (
-        (lambda: schemas.PAGINATION_TOKEN, {_sQ: _nT}),
-        (PROJECT_MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.PROJECT_STATUS, {_sQ: _sFt}),
-    ),
-)
-
-LIST_PROJECTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LPO,
-    {_sSI: _cLPRo, _smith: None},
-    (_pSr, _nT),
-    ((lambda: PROJECT_SUMMARY_LIST, 1), (lambda: schemas.PAGINATION_TOKEN, 0)),
-)
-
-LIST_PROJECTS: StaticOperationSchema = (
-    23,
-    n0,
-    _LPi,
-    {_smithy: MappingProxyType({"code": 200, "method": "GET", "uri": "/projects"})},
-    LIST_PROJECTS_INPUT,
-    LIST_PROJECTS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
 
 PROJECT_SUMMARY: StaticSchema = (
     18,

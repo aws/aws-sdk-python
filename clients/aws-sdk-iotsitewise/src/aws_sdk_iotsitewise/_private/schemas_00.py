@@ -15,7 +15,6 @@ _ID = "ID"
 _II = "IdentityId"
 _GI = "GroupIdentity"
 _i = "id"
-_sm = "smithy.api#required"
 _IA = "IamArn"
 _IAMRI = "IAMRoleIdentity"
 _a = "arn"
@@ -265,6 +264,7 @@ _AMSss = "AssetModelSummary"
 _aMT = "assetModelType"
 _ve = "version"
 _AMSsse = "AssetModelSummaries"
+_AMVF = "AssetModelVersionFilter"
 
 ERROR_MESSAGE: StaticSchema = (3, n0, _EM, 0)
 
@@ -1203,3 +1203,5 @@ ASSET_MODEL_SUMMARIES: StaticSchema = (
     (_me,),
     ((ASSET_MODEL_SUMMARY, 0),),
 )
+
+ASSET_MODEL_VERSION_FILTER: StaticSchema = (3, n0, _AMVF, 0)

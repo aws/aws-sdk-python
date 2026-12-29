@@ -18,7 +18,6 @@ _aRN = "approvalRuleName"
 _rI = "revisionId"
 _aRTD = "approvalRuleTemplateDescription"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _rN = "repositoryName"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
@@ -156,9 +155,8 @@ _nN = "newName"
 _URNO = "UpdateRepositoryNameOutput"
 _URN = "UpdateRepositoryName"
 _C_ = "CodeCommit_20150413"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 PUT_COMMENT_REACTION_INPUT: StaticSchema = (
@@ -1220,9 +1218,7 @@ CODE_COMMIT_20150413: StaticSchema = (
     n0,
     _C_,
     {
-        _aw: MappingProxyType({"name": "codecommit"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "CodeCommit",
                 "arnNamespace": "codecommit",
@@ -1231,6 +1227,7 @@ CODE_COMMIT_20150413: StaticSchema = (
                 "endpointPrefix": "codecommit",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://codecommit.amazonaws.com/doc/2015-04-13"}
         ),

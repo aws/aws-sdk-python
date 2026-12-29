@@ -21,7 +21,6 @@ _sC = "statusCode"
 _aV = "aggregateValue"
 _aZ = "availabilityZone"
 _aZv = "availabilityZones"
-_sm = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _smit = "smithy.api#output"
@@ -34,7 +33,6 @@ _eAnt = "entityArns"
 _eVn = "entityValues"
 _lUTa = "lastUpdatedTimes"
 _l = "locale"
-_OAEEI = "OrganizationAffectedEntitiesErrorItem"
 _eN = "errorName"
 _eMr = "errorMessage"
 _DAEFOFS = "DescribeAffectedEntitiesForOrganizationFailedSet"
@@ -167,20 +165,7 @@ _eve = "events"
 _DE = "DescribeEvents"
 _OETVL = "OrganizationEventTagValueList"
 _OETF = "OrganizationEventTagFilter"
-
-ORGANIZATION_AFFECTED_ENTITIES_ERROR_ITEM: StaticSchema = (
-    18,
-    n0,
-    _OAEEI,
-    0,
-    (_aAI, _eA, _eN, _eMr),
-    (
-        (lambda: schemas.ACCOUNT_ID, 0),
-        (lambda: schemas.EVENT_ARN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
+_OEF = "OrganizationEventFilter"
 
 DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION_FAILED_SET: StaticSchema = (
     16,
@@ -188,7 +173,7 @@ DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION_FAILED_SET: StaticSchema = (
     _DAEFOFS,
     0,
     (_m,),
-    ((ORGANIZATION_AFFECTED_ENTITIES_ERROR_ITEM, 0),),
+    ((lambda: schemas.ORGANIZATION_AFFECTED_ENTITIES_ERROR_ITEM, 0),),
 )
 
 EVENT_ARNS_LIST: StaticSchema = (
@@ -815,4 +800,43 @@ ORGANIZATION_EVENT_TAG_FILTER: StaticSchema = (
     0,
     (_k, _v),
     ((lambda: schemas.TAG_FILTER_KEY, 0), (ORGANIZATION_EVENT_TAG_VALUE_LIST, 0)),
+)
+
+ORGANIZATION_EVENT_FILTER: StaticSchema = (
+    18,
+    n0,
+    _OEF,
+    0,
+    (
+        _ac,
+        _eTCv,
+        _aAIw,
+        _ser,
+        _re,
+        _sTt,
+        _eTn,
+        _lUT,
+        _eAnt,
+        _eVn,
+        _eTCve,
+        _eSCven,
+        _p,
+        _ta,
+    ),
+    (
+        (EVENT_ACTIONABILITY_LIST, 0),
+        (EVENT_TYPE_LIST2, 0),
+        (lambda: schemas.AWS_ACCOUNT_IDS_LIST, 0),
+        (SERVICE_LIST, 0),
+        (REGION_LIST, 0),
+        (lambda: schemas.DATE_TIME_RANGE, 0),
+        (lambda: schemas.DATE_TIME_RANGE, 0),
+        (lambda: schemas.DATE_TIME_RANGE, 0),
+        (lambda: schemas.ENTITY_ARN_LIST, 0),
+        (lambda: schemas.ENTITY_VALUE_LIST, 0),
+        (EVENT_TYPE_CATEGORY_LIST2, 0),
+        (EVENT_STATUS_CODE_LIST, 0),
+        (EVENT_PERSONA_LIST, 0),
+        (ORGANIZATION_EVENT_TAG_FILTER, 0),
+    ),
 )

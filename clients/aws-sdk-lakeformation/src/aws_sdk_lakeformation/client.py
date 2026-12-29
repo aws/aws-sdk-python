@@ -217,7 +217,7 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
         specified in the SAML assertion included in the request. This decoration
         allows Lake Formation to enforce access policies against the SAML users
         and groups. This API operation requires SAML federation setup in the
-        caller's account as it can only be called with valid SAML assertions.
+        caller’s account as it can only be called with valid SAML assertions.
         Lake Formation does not scope down the permission of the assumed role.
         All permissions attached to the role via the SAML federation setup will
         be included in the role session.
@@ -230,13 +230,9 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
         policy attached to such a role would include the following actions:
 
         - glue:*Database*
-
         - glue:*Table*
-
         - glue:*Partition*
-
         - glue:*UserDefinedFunction*
-
         - lakeformation:GetDataAccess
 
         Args:
@@ -547,7 +543,8 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
                 invocations.
 
         Returns:
-            An instance of `CreateLakeFormationIdentityCenterConfigurationOutput`.
+            An instance of
+            `CreateLakeFormationIdentityCenterConfigurationOutput`.
         """
 
     def create_lake_formation_identity_center_configuration(
@@ -669,9 +666,9 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
         """
         Creates a new LF-Tag expression with the provided name, description,
         catalog ID, and expression body. This call fails if a LF-Tag expression
-        with the same name already exists in the caller's account or if the
-        underlying LF-Tags don't exist. To call this API operation, caller
-        needs the following Lake Formation permissions:
+        with the same name already exists in the caller’s account or if the
+        underlying LF-Tags don't exist. To call this API operation, caller needs
+        the following Lake Formation permissions:
 
         `CREATE_LF_TAG_EXPRESSION` on the root catalog resource.
 
@@ -817,7 +814,8 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
                 invocations.
 
         Returns:
-            An instance of `DeleteLakeFormationIdentityCenterConfigurationOutput`.
+            An instance of
+            `DeleteLakeFormationIdentityCenterConfigurationOutput`.
         """
 
     def delete_lake_formation_identity_center_configuration(
@@ -899,7 +897,6 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
         tag key doesn't exist. When you delete an LF-Tag:
 
         - The associated LF-Tag policy becomes invalid.
-
         - Resources that had this tag assigned will no longer have the tag
           policy applied to them.
 
@@ -1138,7 +1135,8 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
                 invocations.
 
         Returns:
-            An instance of `DescribeLakeFormationIdentityCenterConfigurationOutput`.
+            An instance of
+            `DescribeLakeFormationIdentityCenterConfigurationOutput`.
         """
 
     def describe_lake_formation_identity_center_configuration(
@@ -2010,12 +2008,12 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
           the data lake settings.
 
           For more information, see [Application integration for full table
-          access](https://docs.aws.amazon.com/lake-formation/latest/dg/full-table-credential-vending.html).
+        access](https://docs.aws.amazon.com/lake-formation/latest/dg/full-table-credential-vending.html).
 
         - The data location is in a different Amazon Web Services Region. Lake
-          Formation doesn't support cross-Region access when vending
-          credentials for a data location. Lake Formation only supports Amazon
-          S3 paths registered within the same Region as the API call.
+          Formation doesn't support cross-Region access when vending credentials
+          for a data location. Lake Formation only supports Amazon S3 paths
+          registered within the same Region as the API call.
 
         Args:
             plugins:
@@ -2608,7 +2606,7 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
         **kwargs: _Unpack[_models.ListLFTagExpressionsInputDict],
     ) -> ListLFTagExpressionsOutput:
         """
-        Returns the LF-Tag expressions in caller's account filtered based on
+        Returns the LF-Tag expressions in caller’s account filtered based on
         caller's permissions. Data Lake and read only admins implicitly can see
         all tag expressions in their account, else caller needs DESCRIBE
         permissions on tag expression.
@@ -4009,7 +4007,8 @@ class LakeFormationClient(AwsClient[LakeFormationConfig]):
                 invocations.
 
         Returns:
-            An instance of `UpdateLakeFormationIdentityCenterConfigurationOutput`.
+            An instance of
+            `UpdateLakeFormationIdentityCenterConfigurationOutput`.
         """
 
     def update_lake_formation_identity_center_configuration(

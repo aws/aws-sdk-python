@@ -12,7 +12,6 @@ _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _smi = "smithy.api#output"
@@ -97,6 +96,7 @@ _equ = "equals"
 _nE = "notEquals"
 _CID = "ContainerInstanceDetails"
 _CRor = "CorrelationReasons"
+_RFI = "RelatedFindingIds"
 _SSe = "SeverityScore"
 _SBh = "SharedBehavior"
 _SBha = "SharedBehaviors"
@@ -403,6 +403,15 @@ DATA_SOURCE_STATUS: StaticSchema = (
     ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
 )
 
+RELATED_FINDING_IDS: StaticSchema = (
+    16,
+    n0,
+    _RFI,
+    0,
+    (_me,),
+    ((lambda: schemas.FINDING_ID, 0),),
+)
+
 SEVERITY_SCORE: StaticSchema = (10, n0, _SSe, 0)
 
 SHARED_BEHAVIOR: StaticSchema = (
@@ -438,7 +447,7 @@ CORRELATED_FINDING: StaticSchema = (
         (lambda: schemas.COUNT, {_sN: _co}),
         (SEVERITY_SCORE, {_sN: _sM}),
         (lambda: schemas.CORRELATION_REASONS, {_sN: _cRo}),
-        (lambda: schemas.RELATED_FINDING_IDS, {_sN: _fI}),
+        (RELATED_FINDING_IDS, {_sN: _fI}),
         (SHARED_RESOURCES, {_sN: _sR}),
         (SHARED_BEHAVIORS, {_sN: _sBh}),
     ),

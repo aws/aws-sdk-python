@@ -13,6 +13,167 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "CREATE_HTTP_NAMESPACE",
+    "CREATE_PRIVATE_DNS_NAMESPACE",
+    "CREATE_PUBLIC_DNS_NAMESPACE",
+    "CREATE_SERVICE",
+    "CreateHttpNamespaceInput",
+    "CreateHttpNamespaceOutput",
+    "CreatePrivateDnsNamespaceInput",
+    "CreatePrivateDnsNamespaceOutput",
+    "CreatePublicDnsNamespaceInput",
+    "CreatePublicDnsNamespaceOutput",
+    "CreateServiceInput",
+    "CreateServiceOutput",
+    "CustomHealthNotFound",
+    "CustomHealthStatus",
+    "DELETE_NAMESPACE",
+    "DELETE_SERVICE",
+    "DELETE_SERVICE_ATTRIBUTES",
+    "DEREGISTER_INSTANCE",
+    "DISCOVER_INSTANCES",
+    "DISCOVER_INSTANCES_REVISION",
+    "DeleteNamespaceInput",
+    "DeleteNamespaceOutput",
+    "DeleteServiceAttributesInput",
+    "DeleteServiceAttributesOutput",
+    "DeleteServiceInput",
+    "DeleteServiceOutput",
+    "DeregisterInstanceInput",
+    "DeregisterInstanceOutput",
+    "DiscoverInstancesInput",
+    "DiscoverInstancesOutput",
+    "DiscoverInstancesRevisionInput",
+    "DiscoverInstancesRevisionOutput",
+    "DnsConfig",
+    "DnsConfigChange",
+    "DnsProperties",
+    "DnsRecord",
+    "DuplicateRequest",
+    "FilterCondition",
+    "GET_INSTANCE",
+    "GET_INSTANCES_HEALTH_STATUS",
+    "GET_NAMESPACE",
+    "GET_OPERATION",
+    "GET_SERVICE",
+    "GET_SERVICE_ATTRIBUTES",
+    "GetInstanceInput",
+    "GetInstanceOutput",
+    "GetInstancesHealthStatusInput",
+    "GetInstancesHealthStatusOutput",
+    "GetNamespaceInput",
+    "GetNamespaceOutput",
+    "GetOperationInput",
+    "GetOperationOutput",
+    "GetServiceAttributesInput",
+    "GetServiceAttributesOutput",
+    "GetServiceInput",
+    "GetServiceOutput",
+    "HealthCheckConfig",
+    "HealthCheckCustomConfig",
+    "HealthCheckType",
+    "HealthStatus",
+    "HealthStatusFilter",
+    "HttpInstanceSummary",
+    "HttpNamespaceChange",
+    "HttpProperties",
+    "Instance",
+    "InstanceNotFound",
+    "InstanceSummary",
+    "InvalidInput",
+    "LIST_INSTANCES",
+    "LIST_NAMESPACES",
+    "LIST_OPERATIONS",
+    "LIST_SERVICES",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListInstancesInput",
+    "ListInstancesOutput",
+    "ListNamespacesInput",
+    "ListNamespacesOutput",
+    "ListOperationsInput",
+    "ListOperationsOutput",
+    "ListServicesInput",
+    "ListServicesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "Namespace",
+    "NamespaceAlreadyExists",
+    "NamespaceFilter",
+    "NamespaceFilterName",
+    "NamespaceNotFound",
+    "NamespaceProperties",
+    "NamespaceSummary",
+    "NamespaceType",
+    "Operation",
+    "OperationFilter",
+    "OperationFilterName",
+    "OperationNotFound",
+    "OperationStatus",
+    "OperationSummary",
+    "OperationTargetType",
+    "OperationType",
+    "PrivateDnsNamespaceChange",
+    "PrivateDnsNamespaceProperties",
+    "PrivateDnsNamespacePropertiesChange",
+    "PrivateDnsPropertiesMutable",
+    "PrivateDnsPropertiesMutableChange",
+    "PublicDnsNamespaceChange",
+    "PublicDnsNamespaceProperties",
+    "PublicDnsNamespacePropertiesChange",
+    "PublicDnsPropertiesMutable",
+    "PublicDnsPropertiesMutableChange",
+    "REGISTER_INSTANCE",
+    "RecordType",
+    "RegisterInstanceInput",
+    "RegisterInstanceOutput",
+    "RequestLimitExceeded",
+    "ResourceInUse",
+    "ResourceLimitExceeded",
+    "ResourceNotFoundException",
+    "RoutingPolicy",
+    "SOA",
+    "SOAChange",
+    "Service",
+    "ServiceAlreadyExists",
+    "ServiceAttributes",
+    "ServiceAttributesLimitExceededException",
+    "ServiceChange",
+    "ServiceError",
+    "ServiceFilter",
+    "ServiceFilterName",
+    "ServiceNotFound",
+    "ServiceSummary",
+    "ServiceType",
+    "ServiceTypeOption",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TooManyTagsException",
+    "UNTAG_RESOURCE",
+    "UPDATE_HTTP_NAMESPACE",
+    "UPDATE_INSTANCE_CUSTOM_HEALTH_STATUS",
+    "UPDATE_PRIVATE_DNS_NAMESPACE",
+    "UPDATE_PUBLIC_DNS_NAMESPACE",
+    "UPDATE_SERVICE",
+    "UPDATE_SERVICE_ATTRIBUTES",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateHttpNamespaceInput",
+    "UpdateHttpNamespaceOutput",
+    "UpdateInstanceCustomHealthStatusInput",
+    "UpdateInstanceCustomHealthStatusOutput",
+    "UpdatePrivateDnsNamespaceInput",
+    "UpdatePrivateDnsNamespaceOutput",
+    "UpdatePublicDnsNamespaceInput",
+    "UpdatePublicDnsNamespaceOutput",
+    "UpdateServiceAttributesInput",
+    "UpdateServiceAttributesOutput",
+    "UpdateServiceInput",
+    "UpdateServiceOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -99,8 +260,8 @@ class CreatePrivateDnsNamespaceInput(_SerdeShape):
     name: str | None = ...
     """
     The name that you want to assign to this namespace. When you create a
-    private DNS namespace, Cloud Map automatically creates an Amazon
-    Route 53 private hosted zone that has the same name as the namespace.
+    private DNS namespace, Cloud Map automatically creates an Amazon Route
+    53 private hosted zone that has the same name as the namespace.
     """
     creator_request_id: str | None = ...
     """
@@ -130,8 +291,8 @@ class CreatePrivateDnsNamespaceInputDict(TypedDict, total=False):
     name: Required[str]
     """
     The name that you want to assign to this namespace. When you create a
-    private DNS namespace, Cloud Map automatically creates an Amazon
-    Route 53 private hosted zone that has the same name as the namespace.
+    private DNS namespace, Cloud Map automatically creates an Amazon Route
+    53 private hosted zone that has the same name as the namespace.
     """
     creator_request_id: str | None
     """
@@ -182,8 +343,8 @@ class CreatePublicDnsNamespaceInput(_SerdeShape):
     The name that you want to assign to this namespace.
 
     Note:
-        Do not include sensitive information in the name. The name is publicly
-        available using DNS queries.
+        Do not include sensitive information in the name. The name is
+        publicly available using DNS queries.
     """
     creator_request_id: str | None = ...
     """
@@ -213,8 +374,8 @@ class CreatePublicDnsNamespaceInputDict(TypedDict, total=False):
     The name that you want to assign to this namespace.
 
     Note:
-        Do not include sensitive information in the name. The name is publicly
-        available using DNS queries.
+        Do not include sensitive information in the name. The name is
+        publicly available using DNS queries.
     """
     creator_request_id: str | None
     """
@@ -272,7 +433,6 @@ class CreateServiceInput(_SerdeShape):
     following for `Name`:
 
     - Start the name with an underscore (_), such as `_exampleservice`.
-
     - End the name with *._protocol*, such as `._tcp`.
 
     When you register an instance, Cloud Map creates an `SRV` record and
@@ -283,11 +443,11 @@ class CreateServiceInput(_SerdeShape):
 
     Note:
         For services that are accessible by DNS queries, you can't create
-        multiple services with names that differ only by case (such as EXAMPLE
-        and example). Otherwise, these services have the same DNS name and
-        can't be distinguished. However, if you use a namespace that's only
-        accessible by API calls, then you can create services that with names
-        that differ only by case.
+        multiple services with names that differ only by case (such as
+        EXAMPLE and example). Otherwise, these services have the same DNS
+        name and can't be distinguished. However, if you use a namespace
+        that's only accessible by API calls, then you can create services
+        that with names that differ only by case.
     """
     namespace_id: str | None = ...
     """
@@ -311,15 +471,15 @@ class CreateServiceInput(_SerdeShape):
     """A description for the service."""
     dns_config: DnsConfig | None = ...
     """
-    A complex type that contains information about the Amazon Route 53
+    A complex type that contains information about the Amazon Route 53
     records that you want Cloud Map to create when you register an instance.
     """
     health_check_config: HealthCheckConfig | None = ...
     """
     *Public DNS and HTTP namespaces only.* A complex type that contains
-    settings for an optional Route 53 health check. If you specify settings
+    settings for an optional Route 53 health check. If you specify settings
     for a health check, Cloud Map associates the health check with all the
-    Route 53 DNS records that you specify in `DnsConfig`.
+    Route 53 DNS records that you specify in `DnsConfig`.
 
     Warning:
         If you specify a health check configuration, you can specify either
@@ -370,7 +530,6 @@ class CreateServiceInputDict(TypedDict, total=False):
     following for `Name`:
 
     - Start the name with an underscore (_), such as `_exampleservice`.
-
     - End the name with *._protocol*, such as `._tcp`.
 
     When you register an instance, Cloud Map creates an `SRV` record and
@@ -381,11 +540,11 @@ class CreateServiceInputDict(TypedDict, total=False):
 
     Note:
         For services that are accessible by DNS queries, you can't create
-        multiple services with names that differ only by case (such as EXAMPLE
-        and example). Otherwise, these services have the same DNS name and
-        can't be distinguished. However, if you use a namespace that's only
-        accessible by API calls, then you can create services that with names
-        that differ only by case.
+        multiple services with names that differ only by case (such as
+        EXAMPLE and example). Otherwise, these services have the same DNS
+        name and can't be distinguished. However, if you use a namespace
+        that's only accessible by API calls, then you can create services
+        that with names that differ only by case.
     """
     namespace_id: str | None
     """
@@ -409,15 +568,15 @@ class CreateServiceInputDict(TypedDict, total=False):
     """A description for the service."""
     dns_config: DnsConfig | DnsConfigDict | None
     """
-    A complex type that contains information about the Amazon Route 53
+    A complex type that contains information about the Amazon Route 53
     records that you want Cloud Map to create when you register an instance.
     """
     health_check_config: HealthCheckConfig | HealthCheckConfigDict | None
     """
     *Public DNS and HTTP namespaces only.* A complex type that contains
-    settings for an optional Route 53 health check. If you specify settings
+    settings for an optional Route 53 health check. If you specify settings
     for a health check, Cloud Map associates the health check with all the
-    Route 53 DNS records that you specify in `DnsConfig`.
+    Route 53 DNS records that you specify in `DnsConfig`.
 
     Warning:
         If you specify a health check configuration, you can specify either
@@ -898,7 +1057,7 @@ class DiscoverInstancesRevisionOutput(_SerdeShape):
 @dataclass(kw_only=True)
 class DnsConfig(_SerdeShape):
     """
-    A complex type that contains information about the Amazon Route 53 DNS
+    A complex type that contains information about the Amazon Route 53 DNS
     records that you want Cloud Map to create when you register an instance.
     """
 
@@ -912,70 +1071,70 @@ class DnsConfig(_SerdeShape):
     """
     routing_policy: str | None = ...
     """
-    The routing policy that you want to apply to all Route 53 DNS records
+    The routing policy that you want to apply to all Route 53 DNS records
     that Cloud Map creates when you register an instance and specify this
     service.
 
     Note:
-        If you want to use this service to register instances that create alias
-        records, specify `WEIGHTED` for the routing policy.
+        If you want to use this service to register instances that create
+        alias records, specify `WEIGHTED` for the routing policy.
 
     You can specify the following values:
 
     MULTIVALUE
 
     :   If you define a health check for the service and the health check is
-        healthy, Route 53 returns the applicable value for up to eight
+        healthy, Route 53 returns the applicable value for up to eight
         instances.
 
         For example, suppose that the service includes configurations for
         one `A` record and a health check. You use the service to register
-        10 instances. Route 53 responds to DNS queries with IP addresses for
+        10 instances. Route 53 responds to DNS queries with IP addresses for
         up to eight healthy instances. If fewer than eight instances are
-        healthy, Route 53 responds to every DNS query with the IP addresses
+        healthy, Route 53 responds to every DNS query with the IP addresses
         for all of the healthy instances.
 
-        If you don't define a health check for the service, Route 53
-        assumes that all instances are healthy and returns the values for up
-        to eight instances.
+        If you don't define a health check for the service, Route 53 assumes
+        that all instances are healthy and returns the values for up to
+        eight instances.
 
         For more information about the multivalue routing policy, see
         [Multivalue Answer
-        Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-multivalue)
-        in the *Route 53 Developer Guide*.
+    Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-multivalue)
+        in the *Route 53 Developer Guide*.
 
     WEIGHTED
 
-    :   Route 53 returns the applicable value from one randomly selected
+    :   Route 53 returns the applicable value from one randomly selected
         instance from among the instances that you registered using the same
         service. Currently, all records have the same weight, so you can't
         route more or less traffic to any instances.
 
         For example, suppose that the service includes configurations for
         one `A` record and a health check. You use the service to register
-        10 instances. Route 53 responds to DNS queries with the IP address
+        10 instances. Route 53 responds to DNS queries with the IP address
         for one randomly selected instance from among the healthy instances.
-        If no instances are healthy, Route 53 responds to DNS queries as if
+        If no instances are healthy, Route 53 responds to DNS queries as if
         all of the instances were healthy.
 
-        If you don't define a health check for the service, Route 53
-        assumes that all instances are healthy and returns the applicable
-        value for one randomly selected instance.
+        If you don't define a health check for the service, Route 53 assumes
+        that all instances are healthy and returns the applicable value for
+        one randomly selected instance.
 
         For more information about the weighted routing policy, see
         [Weighted
-        Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-weighted)
-        in the *Route 53 Developer Guide*.
+    Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-weighted)
+        in the *Route 53 Developer Guide*.
     """
     dns_records: list[DnsRecord]
     """
-    An array that contains one `DnsRecord` object for each Route 53 DNS
+    An array that contains one `DnsRecord` object for each Route 53 DNS
     record that you want Cloud Map to create when you register an instance.
 
     Warning:
-        The record type of a service specified in a `DnsRecord` object can't be
-        updated. To change a record type, you need to delete the service and
-        recreate it with a new `DnsConfig`.
+        The record type of a service specified in a `DnsRecord` object can't
+        be updated. To change a record type, you need to delete the service
+        and recreate it with a new `DnsConfig`.
     """
 
 class DnsConfigDict(TypedDict, total=False):
@@ -991,82 +1150,82 @@ class DnsConfigDict(TypedDict, total=False):
     """
     routing_policy: str | None
     """
-    The routing policy that you want to apply to all Route 53 DNS records
+    The routing policy that you want to apply to all Route 53 DNS records
     that Cloud Map creates when you register an instance and specify this
     service.
 
     Note:
-        If you want to use this service to register instances that create alias
-        records, specify `WEIGHTED` for the routing policy.
+        If you want to use this service to register instances that create
+        alias records, specify `WEIGHTED` for the routing policy.
 
     You can specify the following values:
 
     MULTIVALUE
 
     :   If you define a health check for the service and the health check is
-        healthy, Route 53 returns the applicable value for up to eight
+        healthy, Route 53 returns the applicable value for up to eight
         instances.
 
         For example, suppose that the service includes configurations for
         one `A` record and a health check. You use the service to register
-        10 instances. Route 53 responds to DNS queries with IP addresses for
+        10 instances. Route 53 responds to DNS queries with IP addresses for
         up to eight healthy instances. If fewer than eight instances are
-        healthy, Route 53 responds to every DNS query with the IP addresses
+        healthy, Route 53 responds to every DNS query with the IP addresses
         for all of the healthy instances.
 
-        If you don't define a health check for the service, Route 53
-        assumes that all instances are healthy and returns the values for up
-        to eight instances.
+        If you don't define a health check for the service, Route 53 assumes
+        that all instances are healthy and returns the values for up to
+        eight instances.
 
         For more information about the multivalue routing policy, see
         [Multivalue Answer
-        Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-multivalue)
-        in the *Route 53 Developer Guide*.
+    Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-multivalue)
+        in the *Route 53 Developer Guide*.
 
     WEIGHTED
 
-    :   Route 53 returns the applicable value from one randomly selected
+    :   Route 53 returns the applicable value from one randomly selected
         instance from among the instances that you registered using the same
         service. Currently, all records have the same weight, so you can't
         route more or less traffic to any instances.
 
         For example, suppose that the service includes configurations for
         one `A` record and a health check. You use the service to register
-        10 instances. Route 53 responds to DNS queries with the IP address
+        10 instances. Route 53 responds to DNS queries with the IP address
         for one randomly selected instance from among the healthy instances.
-        If no instances are healthy, Route 53 responds to DNS queries as if
+        If no instances are healthy, Route 53 responds to DNS queries as if
         all of the instances were healthy.
 
-        If you don't define a health check for the service, Route 53
-        assumes that all instances are healthy and returns the applicable
-        value for one randomly selected instance.
+        If you don't define a health check for the service, Route 53 assumes
+        that all instances are healthy and returns the applicable value for
+        one randomly selected instance.
 
         For more information about the weighted routing policy, see
         [Weighted
-        Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-weighted)
-        in the *Route 53 Developer Guide*.
+    Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-weighted)
+        in the *Route 53 Developer Guide*.
     """
     dns_records: Required[Sequence[DnsRecord | DnsRecordDict]]
     """
-    An array that contains one `DnsRecord` object for each Route 53 DNS
+    An array that contains one `DnsRecord` object for each Route 53 DNS
     record that you want Cloud Map to create when you register an instance.
 
     Warning:
-        The record type of a service specified in a `DnsRecord` object can't be
-        updated. To change a record type, you need to delete the service and
-        recreate it with a new `DnsConfig`.
+        The record type of a service specified in a `DnsRecord` object can't
+        be updated. To change a record type, you need to delete the service
+        and recreate it with a new `DnsConfig`.
     """
 
 @dataclass(kw_only=True)
 class DnsConfigChange(_SerdeShape):
     """
-    A complex type that contains information about changes to the Route 53
+    A complex type that contains information about changes to the Route 53
     DNS records that Cloud Map creates when you register an instance.
     """
 
     dns_records: list[DnsRecord]
     """
-    An array that contains one `DnsRecord` object for each Route 53 record
+    An array that contains one `DnsRecord` object for each Route 53 record
     that you want Cloud Map to create when you register an instance.
     """
 
@@ -1075,20 +1234,20 @@ class DnsConfigChangeDict(TypedDict, total=False):
 
     dns_records: Required[Sequence[DnsRecord | DnsRecordDict]]
     """
-    An array that contains one `DnsRecord` object for each Route 53 record
+    An array that contains one `DnsRecord` object for each Route 53 record
     that you want Cloud Map to create when you register an instance.
     """
 
 @dataclass(kw_only=True)
 class DnsProperties(_SerdeShape):
     """
-    A complex type that contains the ID for the Route 53 hosted zone that
+    A complex type that contains the ID for the Route 53 hosted zone that
     Cloud Map creates when you create a namespace.
     """
 
     hosted_zone_id: str | None = ...
     """
-    The ID for the Route 53 hosted zone that Cloud Map creates when you
+    The ID for the Route 53 hosted zone that Cloud Map creates when you
     create a namespace.
     """
     soa: SOA | None = ...
@@ -1097,27 +1256,23 @@ class DnsProperties(_SerdeShape):
 @dataclass(kw_only=True)
 class DnsRecord(_SerdeShape):
     """
-    A complex type that contains information about the Route 53 DNS records
+    A complex type that contains information about the Route 53 DNS records
     that you want Cloud Map to create when you register an instance.
     """
 
     type: str
     """
-    The type of the resource, which indicates the type of value that
-    Route 53 returns in response to DNS queries. You can specify values for
-    `Type` in the following combinations:
+    The type of the resource, which indicates the type of value that Route
+    53 returns in response to DNS queries. You can specify values for `Type`
+    in the following combinations:
 
     - **`A`**
-
     - **`AAAA`**
-
     - **`A`** and **`AAAA`**
-
     - **`SRV`**
-
     - **`CNAME`**
 
-    If you want Cloud Map to create a Route 53 alias record when you
+    If you want Cloud Map to create a Route 53 alias record when you
     register an instance, specify `A` or `AAAA` for `Type`.
 
     You specify other settings, such as the IP address for `A` and `AAAA`
@@ -1128,34 +1283,32 @@ class DnsRecord(_SerdeShape):
 
     A
 
-    :   Route 53 returns the IP address of the resource in IPv4 format, such
+    :   Route 53 returns the IP address of the resource in IPv4 format, such
         as 192.0.2.44.
 
     AAAA
 
-    :   Route 53 returns the IP address of the resource in IPv6 format, such
+    :   Route 53 returns the IP address of the resource in IPv6 format, such
         as 2001:0db8:85a3:0000:0000:abcd:0001:2345.
 
     CNAME
 
-    :   Route 53 returns the domain name of the resource, such as
+    :   Route 53 returns the domain name of the resource, such as
         www.example.com. Note the following:
 
         - You specify the domain name that you want to route traffic to when
           you register an instance. For more information, see
-          [Attributes](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html#cloudmap-RegisterInstance-request-Attributes)
+    [Attributes](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html#cloudmap-RegisterInstance-request-Attributes)
           in the topic
-          [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html).
-
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html).
         - You must specify `WEIGHTED` for the value of `RoutingPolicy`.
-
         - You can't specify both `CNAME` for `Type` and settings for
           `HealthCheckConfig`. If you do, the request will fail with an
           `InvalidInput` error.
 
     SRV
 
-    :   Route 53 returns the value for an `SRV` record. The value for an
+    :   Route 53 returns the value for an `SRV` record. The value for an
         `SRV` record uses the following values:
 
         `priority weight port service-hostname`
@@ -1167,7 +1320,7 @@ class DnsRecord(_SerdeShape):
 
         - The value of `port` comes from the value that you specify for the
           `AWS_INSTANCE_PORT` attribute when you submit a
-          [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
           request.
 
         - The value of `service-hostname` is a concatenation of the
@@ -1175,9 +1328,7 @@ class DnsRecord(_SerdeShape):
 
           - The value that you specify for `InstanceId` when you register an
             instance.
-
           - The name of the service.
-
           - The name of the namespace.
 
           For example, if the value of `InstanceId` is `test`, the name of
@@ -1193,10 +1344,9 @@ class DnsRecord(_SerdeShape):
           Cloud Map automatically creates `A` and/or `AAAA` records that
           have the same name as the value of `service-hostname` in the `SRV`
           record. You can ignore these records.
-
         - If you're using a system that requires a specific `SRV` format,
           such as HAProxy, see the
-          [Name](https://docs.aws.amazon.com/cloud-map/latest/api/API_CreateService.html#cloudmap-CreateService-request-Name)
+    [Name](https://docs.aws.amazon.com/cloud-map/latest/api/API_CreateService.html#cloudmap-CreateService-request-Name)
           element in the documentation about `CreateService` for information
           about how to specify the correct name format.
     """
@@ -1206,13 +1356,14 @@ class DnsRecord(_SerdeShape):
     settings for this record.
 
     Note:
-        Alias records don't include a TTL because Route 53 uses the TTL for the
-        Amazon Web Services resource that an alias record routes traffic to. If
-        you include the `AWS_ALIAS_DNS_NAME` attribute when you submit a
-        [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
+        Alias records don't include a TTL because Route 53 uses the TTL for
+        the Amazon Web Services resource that an alias record routes traffic
+        to. If you include the `AWS_ALIAS_DNS_NAME` attribute when you
+        submit a
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
         request, the `TTL` value is ignored. Always specify a TTL for the
-        service; you can use a service to register instances that create either
-        alias or non-alias records.
+        service; you can use a service to register instances that create
+        either alias or non-alias records.
     """
 
 class DnsRecordDict(TypedDict, total=False):
@@ -1220,21 +1371,17 @@ class DnsRecordDict(TypedDict, total=False):
 
     type: Required[str]
     """
-    The type of the resource, which indicates the type of value that
-    Route 53 returns in response to DNS queries. You can specify values for
-    `Type` in the following combinations:
+    The type of the resource, which indicates the type of value that Route
+    53 returns in response to DNS queries. You can specify values for `Type`
+    in the following combinations:
 
     - **`A`**
-
     - **`AAAA`**
-
     - **`A`** and **`AAAA`**
-
     - **`SRV`**
-
     - **`CNAME`**
 
-    If you want Cloud Map to create a Route 53 alias record when you
+    If you want Cloud Map to create a Route 53 alias record when you
     register an instance, specify `A` or `AAAA` for `Type`.
 
     You specify other settings, such as the IP address for `A` and `AAAA`
@@ -1245,34 +1392,32 @@ class DnsRecordDict(TypedDict, total=False):
 
     A
 
-    :   Route 53 returns the IP address of the resource in IPv4 format, such
+    :   Route 53 returns the IP address of the resource in IPv4 format, such
         as 192.0.2.44.
 
     AAAA
 
-    :   Route 53 returns the IP address of the resource in IPv6 format, such
+    :   Route 53 returns the IP address of the resource in IPv6 format, such
         as 2001:0db8:85a3:0000:0000:abcd:0001:2345.
 
     CNAME
 
-    :   Route 53 returns the domain name of the resource, such as
+    :   Route 53 returns the domain name of the resource, such as
         www.example.com. Note the following:
 
         - You specify the domain name that you want to route traffic to when
           you register an instance. For more information, see
-          [Attributes](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html#cloudmap-RegisterInstance-request-Attributes)
+    [Attributes](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html#cloudmap-RegisterInstance-request-Attributes)
           in the topic
-          [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html).
-
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html).
         - You must specify `WEIGHTED` for the value of `RoutingPolicy`.
-
         - You can't specify both `CNAME` for `Type` and settings for
           `HealthCheckConfig`. If you do, the request will fail with an
           `InvalidInput` error.
 
     SRV
 
-    :   Route 53 returns the value for an `SRV` record. The value for an
+    :   Route 53 returns the value for an `SRV` record. The value for an
         `SRV` record uses the following values:
 
         `priority weight port service-hostname`
@@ -1284,7 +1429,7 @@ class DnsRecordDict(TypedDict, total=False):
 
         - The value of `port` comes from the value that you specify for the
           `AWS_INSTANCE_PORT` attribute when you submit a
-          [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
           request.
 
         - The value of `service-hostname` is a concatenation of the
@@ -1292,9 +1437,7 @@ class DnsRecordDict(TypedDict, total=False):
 
           - The value that you specify for `InstanceId` when you register an
             instance.
-
           - The name of the service.
-
           - The name of the namespace.
 
           For example, if the value of `InstanceId` is `test`, the name of
@@ -1310,10 +1453,9 @@ class DnsRecordDict(TypedDict, total=False):
           Cloud Map automatically creates `A` and/or `AAAA` records that
           have the same name as the value of `service-hostname` in the `SRV`
           record. You can ignore these records.
-
         - If you're using a system that requires a specific `SRV` format,
           such as HAProxy, see the
-          [Name](https://docs.aws.amazon.com/cloud-map/latest/api/API_CreateService.html#cloudmap-CreateService-request-Name)
+    [Name](https://docs.aws.amazon.com/cloud-map/latest/api/API_CreateService.html#cloudmap-CreateService-request-Name)
           element in the documentation about `CreateService` for information
           about how to specify the correct name format.
     """
@@ -1323,13 +1465,14 @@ class DnsRecordDict(TypedDict, total=False):
     settings for this record.
 
     Note:
-        Alias records don't include a TTL because Route 53 uses the TTL for the
-        Amazon Web Services resource that an alias record routes traffic to. If
-        you include the `AWS_ALIAS_DNS_NAME` attribute when you submit a
-        [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
+        Alias records don't include a TTL because Route 53 uses the TTL for
+        the Amazon Web Services resource that an alias record routes traffic
+        to. If you include the `AWS_ALIAS_DNS_NAME` attribute when you
+        submit a
+    [RegisterInstance](https://docs.aws.amazon.com/cloud-map/latest/api/API_RegisterInstance.html)
         request, the `TTL` value is ignored. Always specify a TTL for the
-        service; you can use a service to register instances that create either
-        alias or non-alias records.
+        service; you can use a service to register instances that create
+        either alias or non-alias records.
     """
 
 @dataclass(kw_only=True)
@@ -1428,14 +1571,14 @@ class GetInstancesHealthStatusInput(_SerdeShape):
     Note:
         To get the IDs for the instances that you've registered by using a
         specified service, submit a
-        [ListInstances](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListInstances.html)
+    [ListInstances](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListInstances.html)
         request.
     """
     max_results: int | None = ...
     """
     The maximum number of instances that you want Cloud Map to return in the
-    response to a `GetInstancesHealthStatus` request. If you don't specify
-    a value for `MaxResults`, Cloud Map returns up to 100 instances.
+    response to a `GetInstancesHealthStatus` request. If you don't specify a
+    value for `MaxResults`, Cloud Map returns up to 100 instances.
     """
     next_token: str | None = ...
     """
@@ -1470,14 +1613,14 @@ class GetInstancesHealthStatusInputDict(TypedDict, total=False):
     Note:
         To get the IDs for the instances that you've registered by using a
         specified service, submit a
-        [ListInstances](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListInstances.html)
+    [ListInstances](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListInstances.html)
         request.
     """
     max_results: int | None
     """
     The maximum number of instances that you want Cloud Map to return in the
-    response to a `GetInstancesHealthStatus` request. If you don't specify
-    a value for `MaxResults`, Cloud Map returns up to 100 instances.
+    response to a `GetInstancesHealthStatus` request. If you don't specify a
+    value for `MaxResults`, Cloud Map returns up to 100 instances.
     """
     next_token: str | None
     """
@@ -1694,9 +1837,9 @@ class HealthCheckConfig(_SerdeShape):
         If you specify a health check configuration, you can specify either
         `HealthCheckCustomConfig` or `HealthCheckConfig` but not both.
 
-    Health checks are basic Route 53 health checks that monitor an Amazon
+    Health checks are basic Route 53 health checks that monitor an Amazon
     Web Services endpoint. For information about pricing for health checks,
-    see [Amazon Route 53 Pricing](http://aws.amazon.com/route53/pricing/).
+    see [Amazon Route 53 Pricing](http://aws.amazon.com/route53/pricing/).
 
     Note the following about configuring health checks.
 
@@ -1705,7 +1848,7 @@ class HealthCheckConfig(_SerdeShape):
     :   If `DnsConfig` includes configurations for both `A` and `AAAA`
         records, Cloud Map creates a health check that uses the IPv4 address
         to check the health of the resource. If the endpoint tthat's
-        specified by the IPv4 address is unhealthy, Route 53 considers both
+        specified by the IPv4 address is unhealthy, Route 53 considers both
         the `A` and `AAAA` records to be unhealthy.
 
     CNAME records
@@ -1716,7 +1859,7 @@ class HealthCheckConfig(_SerdeShape):
 
     Request interval
 
-    :   A Route 53 health checker in each health-checking Amazon Web
+    :   A Route 53 health checker in each health-checking Amazon Web
         Services Region sends a health check request to an endpoint every 30
         seconds. On average, your endpoint receives a health check request
         about every two seconds. However, health checkers don't coordinate
@@ -1726,72 +1869,72 @@ class HealthCheckConfig(_SerdeShape):
 
     Health checking regions
 
-    :   Health checkers perform checks from all Route 53 health-checking
+    :   Health checkers perform checks from all Route 53 health-checking
         Regions. For a list of the current Regions, see
-        [Regions](https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html#Route53-Type-HealthCheckConfig-Regions).
+    [Regions](https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html#Route53-Type-HealthCheckConfig-Regions).
 
     Alias records
 
     :   When you register an instance, if you include the
-        `AWS_ALIAS_DNS_NAME` attribute, Cloud Map creates a Route 53 alias
+        `AWS_ALIAS_DNS_NAME` attribute, Cloud Map creates a Route 53 alias
         record. Note the following:
 
-        - Route 53 automatically sets `EvaluateTargetHealth` to true for
+        - Route 53 automatically sets `EvaluateTargetHealth` to true for
           alias records. When `EvaluateTargetHealth` is true, the alias
           record inherits the health of the referenced Amazon Web Services
           resource. such as an ELB load balancer. For more information, see
-          [EvaluateTargetHealth](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html#Route53-Type-AliasTarget-EvaluateTargetHealth).
-
+    [EvaluateTargetHealth](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html#Route53-Type-AliasTarget-EvaluateTargetHealth).
         - If you include `HealthCheckConfig` and then use the service to
-          register an instance that creates an alias record, Route 53
+          register an instance that creates an alias record, Route 53
           doesn't create the health check.
 
     Charges for health checks
 
-    :   Health checks are basic Route 53 health checks that monitor an
+    :   Health checks are basic Route 53 health checks that monitor an
         Amazon Web Services endpoint. For information about pricing for
-        health checks, see [Amazon Route 53
+        health checks, see [Amazon Route 53
         Pricing](http://aws.amazon.com/route53/pricing/).
     """
 
     type: str
     """
     The type of health check that you want to create, which indicates how
-    Route 53 determines whether an endpoint is healthy.
+    Route 53 determines whether an endpoint is healthy.
 
     Warning:
-        You can't change the value of `Type` after you create a health check.
+        You can't change the value of `Type` after you create a health
+        check.
 
     You can create the following types of health checks:
 
-    - **HTTP**: Route 53 tries to establish a TCP connection. If successful,
-      Route 53 submits an HTTP request and waits for an HTTP status code of
+    - **HTTP**: Route 53 tries to establish a TCP connection. If successful,
+      Route 53 submits an HTTP request and waits for an HTTP status code of
       200 or greater and less than 400.
 
-    - **HTTPS**: Route 53 tries to establish a TCP connection. If
-      successful, Route 53 submits an HTTPS request and waits for an HTTP
+    - **HTTPS**: Route 53 tries to establish a TCP connection. If
+      successful, Route 53 submits an HTTPS request and waits for an HTTP
       status code of 200 or greater and less than 400.
 
       Warning:
-        If you specify HTTPS for the value of `Type`, the endpoint must
-        support TLS v1.0 or later.
+          If you specify HTTPS for the value of `Type`, the endpoint must
+          support TLS v1.0 or later.
 
-    - **TCP**: Route 53 tries to establish a TCP connection.
+    - **TCP**: Route 53 tries to establish a TCP connection.
 
       If you specify `TCP` for `Type`, don't specify a value for
       `ResourcePath`.
 
-    For more information, see [How Route 53 Determines Whether an Endpoint
+    For more information, see [How Route 53 Determines Whether an Endpoint
     Is
     Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)
-    in the *Route 53 Developer Guide*.
+    in the *Route 53 Developer Guide*.
     """
     resource_path: str | None = ...
     """
-    The path that you want Route 53 to request when performing health
+    The path that you want Route 53 to request when performing health
     checks. The path can be any value that your endpoint returns an HTTP
     status code of a 2xx or 3xx format for when the endpoint is healthy. An
-    example file is `/docs/route53-health-check.html`. Route 53
+    example file is `/docs/route53-health-check.html`. Route 53
     automatically adds the DNS name for the service. If you don't specify a
     value for `ResourcePath`, the default value is `/`.
 
@@ -1801,11 +1944,11 @@ class HealthCheckConfig(_SerdeShape):
     failure_threshold: int | None = ...
     """
     The number of consecutive health checks that an endpoint must pass or
-    fail for Route 53 to change the current status of the endpoint from
+    fail for Route 53 to change the current status of the endpoint from
     unhealthy to healthy or the other way around. For more information, see
-    [How Route 53 Determines Whether an Endpoint Is
+    [How Route 53 Determines Whether an Endpoint Is
     Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)
-    in the *Route 53 Developer Guide*.
+    in the *Route 53 Developer Guide*.
     """
 
 class HealthCheckConfigDict(TypedDict, total=False):
@@ -1814,41 +1957,42 @@ class HealthCheckConfigDict(TypedDict, total=False):
     type: Required[str]
     """
     The type of health check that you want to create, which indicates how
-    Route 53 determines whether an endpoint is healthy.
+    Route 53 determines whether an endpoint is healthy.
 
     Warning:
-        You can't change the value of `Type` after you create a health check.
+        You can't change the value of `Type` after you create a health
+        check.
 
     You can create the following types of health checks:
 
-    - **HTTP**: Route 53 tries to establish a TCP connection. If successful,
-      Route 53 submits an HTTP request and waits for an HTTP status code of
+    - **HTTP**: Route 53 tries to establish a TCP connection. If successful,
+      Route 53 submits an HTTP request and waits for an HTTP status code of
       200 or greater and less than 400.
 
-    - **HTTPS**: Route 53 tries to establish a TCP connection. If
-      successful, Route 53 submits an HTTPS request and waits for an HTTP
+    - **HTTPS**: Route 53 tries to establish a TCP connection. If
+      successful, Route 53 submits an HTTPS request and waits for an HTTP
       status code of 200 or greater and less than 400.
 
       Warning:
-        If you specify HTTPS for the value of `Type`, the endpoint must
-        support TLS v1.0 or later.
+          If you specify HTTPS for the value of `Type`, the endpoint must
+          support TLS v1.0 or later.
 
-    - **TCP**: Route 53 tries to establish a TCP connection.
+    - **TCP**: Route 53 tries to establish a TCP connection.
 
       If you specify `TCP` for `Type`, don't specify a value for
       `ResourcePath`.
 
-    For more information, see [How Route 53 Determines Whether an Endpoint
+    For more information, see [How Route 53 Determines Whether an Endpoint
     Is
     Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)
-    in the *Route 53 Developer Guide*.
+    in the *Route 53 Developer Guide*.
     """
     resource_path: str | None
     """
-    The path that you want Route 53 to request when performing health
+    The path that you want Route 53 to request when performing health
     checks. The path can be any value that your endpoint returns an HTTP
     status code of a 2xx or 3xx format for when the endpoint is healthy. An
-    example file is `/docs/route53-health-check.html`. Route 53
+    example file is `/docs/route53-health-check.html`. Route 53
     automatically adds the DNS name for the service. If you don't specify a
     value for `ResourcePath`, the default value is `/`.
 
@@ -1858,11 +2002,11 @@ class HealthCheckConfigDict(TypedDict, total=False):
     failure_threshold: int | None
     """
     The number of consecutive health checks that an endpoint must pass or
-    fail for Route 53 to change the current status of the endpoint from
+    fail for Route 53 to change the current status of the endpoint from
     unhealthy to healthy or the other way around. For more information, see
-    [How Route 53 Determines Whether an Endpoint Is
+    [How Route 53 Determines Whether an Endpoint Is
     Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)
-    in the *Route 53 Developer Guide*.
+    in the *Route 53 Developer Guide*.
     """
 
 @dataclass(kw_only=True)
@@ -1878,7 +2022,6 @@ class HealthCheckCustomConfig(_SerdeShape):
       you can use a custom health check when the instance is in an Amazon
       VPC. (To check the health of resources in a VPC, the health checker
       must also be in the VPC.)
-
     - You want to use a third-party health checker regardless of where your
       resources are located.
 
@@ -1893,36 +2036,36 @@ class HealthCheckCustomConfig(_SerdeShape):
 
     Here's how custom health checks work:
 
-    1.  You create a service.
+    1. You create a service.
 
-    2.  You register an instance.
+    2. You register an instance.
 
-    3.  You configure a third-party health checker to monitor the resource
-        that's associated with the new instance.
+    3. You configure a third-party health checker to monitor the resource
+       that's associated with the new instance.
 
-        Note:
-        Cloud Map doesn't check the health of the resource directly.
+       Note:
+           Cloud Map doesn't check the health of the resource directly.
 
-    4.  The third-party health-checker determines that the resource is
-        unhealthy and notifies your application.
+    4. The third-party health-checker determines that the resource is
+       unhealthy and notifies your application.
 
-    5.  Your application submits an `UpdateInstanceCustomHealthStatus`
-        request.
+    5. Your application submits an `UpdateInstanceCustomHealthStatus`
+       request.
 
-    6.  Cloud Map waits for 30 seconds.
+    6. Cloud Map waits for 30 seconds.
 
-    7.  If another `UpdateInstanceCustomHealthStatus` request doesn't
-        arrive during that time to change the status back to healthy, Cloud
-        Map stops routing traffic to the resource.
+    7. If another `UpdateInstanceCustomHealthStatus` request doesn't arrive
+       during that time to change the status back to healthy, Cloud Map
+       stops routing traffic to the resource.
     """
 
     failure_threshold: int | None = ...
     """
     Warning:
-        This parameter is no longer supported and is always set to 1. Cloud Map
-        waits for approximately 30 seconds after receiving an
-        `UpdateInstanceCustomHealthStatus` request before changing the status of
-        the service instance.
+        This parameter is no longer supported and is always set to 1. Cloud
+        Map waits for approximately 30 seconds after receiving an
+        `UpdateInstanceCustomHealthStatus` request before changing the
+        status of the service instance.
 
     The number of 30-second intervals that you want Cloud Map to wait after
     receiving an `UpdateInstanceCustomHealthStatus` request before it
@@ -1940,10 +2083,10 @@ class HealthCheckCustomConfigDict(TypedDict, total=False):
     failure_threshold: int | None
     """
     Warning:
-        This parameter is no longer supported and is always set to 1. Cloud Map
-        waits for approximately 30 seconds after receiving an
-        `UpdateInstanceCustomHealthStatus` request before changing the status of
-        the service instance.
+        This parameter is no longer supported and is always set to 1. Cloud
+        Map waits for approximately 30 seconds after receiving an
+        `UpdateInstanceCustomHealthStatus` request before changing the
+        status of the service instance.
 
     The number of 30-second intervals that you want Cloud Map to wait after
     receiving an `UpdateInstanceCustomHealthStatus` request before it
@@ -1987,8 +2130,8 @@ class HttpInstanceSummary(_SerdeShape):
     """
     namespace_name: str | None = ...
     """
-    The `HttpName` name of the namespace. It's found in the
-    `HttpProperties` member of the `Properties` member of the namespace.
+    The `HttpName` name of the namespace. It's found in the `HttpProperties`
+    member of the `Properties` member of the namespace.
     """
     service_name: str | None = ...
     """
@@ -2042,7 +2185,7 @@ class Instance(_SerdeShape):
       an `SRV` record, the value of `InstanceId` is automatically included
       as part of the value for the `SRV` record. For more information, see
       [DnsRecord >
-      Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
+    Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
 
     - You can use this value to update an existing instance.
 
@@ -2054,16 +2197,17 @@ class Instance(_SerdeShape):
       check, Cloud Map deletes the old health check and creates a new one.
 
       Note:
-        The health check isn't deleted immediately, so it will still appear
-        for a while if you submit a `ListHealthChecks` request, for example.
+          The health check isn't deleted immediately, so it will still
+          appear for a while if you submit a `ListHealthChecks` request, for
+          example.
     """
     creator_request_id: str | None = ...
     """
     A unique string that identifies the request and that allows failed
     `RegisterInstance` requests to be retried without the risk of executing
     the operation twice. You must use a unique `CreatorRequestId` string
-    every time you submit a `RegisterInstance` request if you're
-    registering additional instances for the same namespace and service.
+    every time you submit a `RegisterInstance` request if you're registering
+    additional instances for the same namespace and service.
     `CreatorRequestId` can be any unique string (for example, a date/time
     stamp).
     """
@@ -2074,41 +2218,36 @@ class Instance(_SerdeShape):
 
     - The attributes that apply to the records that are defined in the
       service.
-
     - For each attribute, the applicable value.
 
     Note:
-        Do not include sensitive information in the attributes if the namespace
-        is discoverable by public DNS queries.
+        Do not include sensitive information in the attributes if the
+        namespace is discoverable by public DNS queries.
 
     Supported attribute keys include the following:
 
     AWS_ALIAS_DNS_NAME
 
-    :   If you want Cloud Map to create a Route 53 alias record that routes
+    :   If you want Cloud Map to create a Route 53 alias record that routes
         traffic to an Elastic Load Balancing load balancer, specify the DNS
-        name that's associated with the load balancer. For information
-        about how to get the DNS name, see
-        [AliasTarget->DNSName](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html#Route53-Type-AliasTarget-DNSName)
-        in the *Route 53 API Reference*.
+        name that's associated with the load balancer. For information about
+        how to get the DNS name, see
+    [AliasTarget->DNSName](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html#Route53-Type-AliasTarget-DNSName)
+        in the *Route 53 API Reference*.
 
         Note the following:
 
         - The configuration for the service that's specified by `ServiceId`
           must include settings for an `A` record, an `AAAA` record, or
           both.
-
         - In the service that's specified by `ServiceId`, the value of
           `RoutingPolicy` must be `WEIGHTED`.
-
         - If the service that's specified by `ServiceId` includes
           `HealthCheckConfig` settings, Cloud Map creates the health check,
           but it won't associate the health check with the alias record.
-
         - Auto naming currently doesn't support creating alias records that
           route traffic to Amazon Web Services resources other than ELB load
           balancers.
-
         - If you specify a value for `AWS_ALIAS_DNS_NAME`, don't specify
           values for any of the `AWS_INSTANCE` attributes.
 
@@ -2129,7 +2268,7 @@ class Instance(_SerdeShape):
     AWS_INSTANCE_CNAME
 
     :   If the service configuration includes a `CNAME` record, the domain
-        name that you want Route 53 to return in response to DNS queries
+        name that you want Route 53 to return in response to DNS queries
         (for example, `example.com`).
 
         This value is required if the service specified by `ServiceId`
@@ -2138,7 +2277,7 @@ class Instance(_SerdeShape):
     AWS_INSTANCE_IPV4
 
     :   If the service configuration includes an `A` record, the IPv4
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `192.0.2.44`).
 
         This value is required if the service specified by `ServiceId`
@@ -2149,7 +2288,7 @@ class Instance(_SerdeShape):
     AWS_INSTANCE_IPV6
 
     :   If the service configuration includes an `AAAA` record, the IPv6
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `2001:0db8:85a3:0000:0000:abcd:0001:2345`).
 
         This value is required if the service specified by `ServiceId`
@@ -2160,13 +2299,13 @@ class Instance(_SerdeShape):
     AWS_INSTANCE_PORT
 
     :   If the service includes an `SRV` record, the value that you want
-        Route 53 to return for the port.
+        Route 53 to return for the port.
 
         If the service includes `HealthCheckConfig`, the port on the
-        endpoint that you want Route 53 to send requests to.
+        endpoint that you want Route 53 to send requests to.
 
         This value is required if you specified settings for an `SRV` record
-        or a Route 53 health check when you created the service.
+        or a Route 53 health check when you created the service.
     """
     created_by_account: str | None = ...
     """
@@ -2208,7 +2347,6 @@ class InstanceSummary(_SerdeShape):
     A string map that contains the following information:
 
     - The attributes that are associated with the instance.
-
     - For each attribute, the applicable value.
 
     Supported attribute keys include the following:
@@ -2236,25 +2374,25 @@ class InstanceSummary(_SerdeShape):
 
     AWS_INSTANCE_CNAME
 
-    :   For a `CNAME` record, the domain name that Route 53 returns in
+    :   For a `CNAME` record, the domain name that Route 53 returns in
         response to DNS queries (for example, `example.com`).
 
     AWS_INSTANCE_IPV4
 
-    :   For an `A` record, the IPv4 address that Route 53 returns in
+    :   For an `A` record, the IPv4 address that Route 53 returns in
         response to DNS queries (for example, `192.0.2.44`).
 
     AWS_INSTANCE_IPV6
 
-    :   For an `AAAA` record, the IPv6 address that Route 53 returns in
+    :   For an `AAAA` record, the IPv6 address that Route 53 returns in
         response to DNS queries (for example,
         `2001:0db8:85a3:0000:0000:abcd:0001:2345`).
 
     AWS_INSTANCE_PORT
 
-    :   For an `SRV` record, the value that Route 53 returns for the port.
+    :   For an `SRV` record, the value that Route 53 returns for the port.
         In addition, if the service includes `HealthCheckConfig`, the port
-        on the endpoint that Route 53 sends requests to.
+        on the endpoint that Route 53 sends requests to.
     """
     created_by_account: str | None = ...
     """
@@ -2270,9 +2408,9 @@ class InstanceSummary(_SerdeShape):
 @dataclass(kw_only=True)
 class InvalidInput(ServiceError, _SerdeShape):
     """
-    One or more specified values aren't valid. For example, a required
-    value might be missing, a numeric value might be outside the allowed
-    range, or a string value might exceed length constraints.
+    One or more specified values aren't valid. For example, a required value
+    might be missing, a numeric value might be outside the allowed range, or
+    a string value might exceed length constraints.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -2347,8 +2485,8 @@ class ListInstancesOutput(_SerdeShape):
     resource_owner: str | None = ...
     """
     The ID of the Amazon Web Services account that created the namespace
-    that contains the specified service. If this isn't your account ID,
-    it's the ID of the account that shared the namespace with your account.
+    that contains the specified service. If this isn't your account ID, it's
+    the ID of the account that shared the namespace with your account.
     """
     instances: list[InstanceSummary] | None = ...
     """
@@ -2383,17 +2521,17 @@ class ListNamespacesInput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` namespaces and then filters them based on
-        the specified criteria. It's possible that no namespaces in the first
-        `MaxResults` namespaces matched the specified criteria but that
-        subsequent groups of `MaxResults` namespaces do contain namespaces that
-        match the criteria.
+        Cloud Map gets `MaxResults` namespaces and then filters them based
+        on the specified criteria. It's possible that no namespaces in the
+        first `MaxResults` namespaces matched the specified criteria but
+        that subsequent groups of `MaxResults` namespaces do contain
+        namespaces that match the criteria.
     """
     max_results: int | None = ...
     """
     The maximum number of namespaces that you want Cloud Map to return in
-    the response to a `ListNamespaces` request. If you don't specify a
-    value for `MaxResults`, Cloud Map returns up to 100 namespaces.
+    the response to a `ListNamespaces` request. If you don't specify a value
+    for `MaxResults`, Cloud Map returns up to 100 namespaces.
     """
     filters: list[NamespaceFilter] | None = ...
     """
@@ -2416,17 +2554,17 @@ class ListNamespacesInputDict(TypedDict, total=False):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` namespaces and then filters them based on
-        the specified criteria. It's possible that no namespaces in the first
-        `MaxResults` namespaces matched the specified criteria but that
-        subsequent groups of `MaxResults` namespaces do contain namespaces that
-        match the criteria.
+        Cloud Map gets `MaxResults` namespaces and then filters them based
+        on the specified criteria. It's possible that no namespaces in the
+        first `MaxResults` namespaces matched the specified criteria but
+        that subsequent groups of `MaxResults` namespaces do contain
+        namespaces that match the criteria.
     """
     max_results: int | None
     """
     The maximum number of namespaces that you want Cloud Map to return in
-    the response to a `ListNamespaces` request. If you don't specify a
-    value for `MaxResults`, Cloud Map returns up to 100 namespaces.
+    the response to a `ListNamespaces` request. If you don't specify a value
+    for `MaxResults`, Cloud Map returns up to 100 namespaces.
     """
     filters: Sequence[NamespaceFilter | NamespaceFilterDict] | None
     """
@@ -2453,11 +2591,11 @@ class ListNamespacesOutput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` namespaces and then filters them based on
-        the specified criteria. It's possible that no namespaces in the first
-        `MaxResults` namespaces matched the specified criteria but that
-        subsequent groups of `MaxResults` namespaces do contain namespaces that
-        match the criteria.
+        Cloud Map gets `MaxResults` namespaces and then filters them based
+        on the specified criteria. It's possible that no namespaces in the
+        first `MaxResults` namespaces matched the specified criteria but
+        that subsequent groups of `MaxResults` namespaces do contain
+        namespaces that match the criteria.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2480,17 +2618,17 @@ class ListOperationsInput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` operations and then filters them based on
-        the specified criteria. It's possible that no operations in the first
-        `MaxResults` operations matched the specified criteria but that
-        subsequent groups of `MaxResults` operations do contain operations that
-        match the criteria.
+        Cloud Map gets `MaxResults` operations and then filters them based
+        on the specified criteria. It's possible that no operations in the
+        first `MaxResults` operations matched the specified criteria but
+        that subsequent groups of `MaxResults` operations do contain
+        operations that match the criteria.
     """
     max_results: int | None = ...
     """
     The maximum number of items that you want Cloud Map to return in the
-    response to a `ListOperations` request. If you don't specify a value
-    for `MaxResults`, Cloud Map returns up to 100 operations.
+    response to a `ListOperations` request. If you don't specify a value for
+    `MaxResults`, Cloud Map returns up to 100 operations.
     """
     filters: list[OperationFilter] | None = ...
     """
@@ -2514,17 +2652,17 @@ class ListOperationsInputDict(TypedDict, total=False):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` operations and then filters them based on
-        the specified criteria. It's possible that no operations in the first
-        `MaxResults` operations matched the specified criteria but that
-        subsequent groups of `MaxResults` operations do contain operations that
-        match the criteria.
+        Cloud Map gets `MaxResults` operations and then filters them based
+        on the specified criteria. It's possible that no operations in the
+        first `MaxResults` operations matched the specified criteria but
+        that subsequent groups of `MaxResults` operations do contain
+        operations that match the criteria.
     """
     max_results: int | None
     """
     The maximum number of items that you want Cloud Map to return in the
-    response to a `ListOperations` request. If you don't specify a value
-    for `MaxResults`, Cloud Map returns up to 100 operations.
+    response to a `ListOperations` request. If you don't specify a value for
+    `MaxResults`, Cloud Map returns up to 100 operations.
     """
     filters: Sequence[OperationFilter | OperationFilterDict] | None
     """
@@ -2552,11 +2690,11 @@ class ListOperationsOutput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` operations and then filters them based on
-        the specified criteria. It's possible that no operations in the first
-        `MaxResults` operations matched the specified criteria but that
-        subsequent groups of `MaxResults` operations do contain operations that
-        match the criteria.
+        Cloud Map gets `MaxResults` operations and then filters them based
+        on the specified criteria. It's possible that no operations in the
+        first `MaxResults` operations matched the specified criteria but
+        that subsequent groups of `MaxResults` operations do contain
+        operations that match the criteria.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2579,11 +2717,11 @@ class ListServicesInput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` services and then filters them based on the
-        specified criteria. It's possible that no services in the first
-        `MaxResults` services matched the specified criteria but that subsequent
-        groups of `MaxResults` services do contain services that match the
-        criteria.
+        Cloud Map gets `MaxResults` services and then filters them based on
+        the specified criteria. It's possible that no services in the first
+        `MaxResults` services matched the specified criteria but that
+        subsequent groups of `MaxResults` services do contain services that
+        match the criteria.
     """
     max_results: int | None = ...
     """
@@ -2612,11 +2750,11 @@ class ListServicesInputDict(TypedDict, total=False):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` services and then filters them based on the
-        specified criteria. It's possible that no services in the first
-        `MaxResults` services matched the specified criteria but that subsequent
-        groups of `MaxResults` services do contain services that match the
-        criteria.
+        Cloud Map gets `MaxResults` services and then filters them based on
+        the specified criteria. It's possible that no services in the first
+        `MaxResults` services matched the specified criteria but that
+        subsequent groups of `MaxResults` services do contain services that
+        match the criteria.
     """
     max_results: int | None
     """
@@ -2649,11 +2787,11 @@ class ListServicesOutput(_SerdeShape):
     `NextToken` from the previous response in the next request.
 
     Note:
-        Cloud Map gets `MaxResults` services and then filters them based on the
-        specified criteria. It's possible that no services in the first
-        `MaxResults` services matched the specified criteria but that subsequent
-        groups of `MaxResults` services do contain services that match the
-        criteria.
+        Cloud Map gets `MaxResults` services and then filters them based on
+        the specified criteria. It's possible that no services in the first
+        `MaxResults` services matched the specified criteria but that
+        subsequent groups of `MaxResults` services do contain services that
+        match the criteria.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2788,16 +2926,13 @@ class NamespaceFilter(_SerdeShape):
     Specify the namespaces that you want to get using one of the following.
 
     - `TYPE`: Gets the namespaces of the specified type.
-
     - `NAME`: Gets the namespaces with the specified name.
-
     - `HTTP_NAME`: Gets the namespaces with the specified HTTP name.
-
     - `RESOURCE_OWNER`: Gets the namespaces created by your Amazon Web
       Services account or by other accounts. This can be used to filter for
       shared namespaces. For more information about shared namespaces, see
       [Cross-account Cloud Map namespace
-      sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
+    sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
       in the *Cloud Map Developer Guide*.
     """
     values: list[str]
@@ -2806,13 +2941,10 @@ class NamespaceFilter(_SerdeShape):
     `Name`.
 
     - `TYPE`: Specify `HTTP`, `DNS_PUBLIC`, or `DNS_PRIVATE`.
-
     - `NAME`: Specify the name of the namespace, which is found in
       `Namespace.Name`.
-
     - `HTTP_NAME`: Specify the HTTP name of the namespace, which is found in
       `Namespace.Properties.HttpProperties.HttpName`.
-
     - `RESOURCE_OWNER`: Specify one of `SELF` or `OTHER_ACCOUNTS`. `SELF`
       can be used to filter namespaces created by you and `OTHER_ACCOUNTS`
       can be used to filter namespaces shared with you that were created by
@@ -2827,7 +2959,6 @@ class NamespaceFilter(_SerdeShape):
     - `EQ`: When you specify `EQ` for `Condition`, you can specify only one
       value. `EQ` is supported for `TYPE`, `NAME`, `RESOURCE_OWNER` and
       `HTTP_NAME`. `EQ` is the default condition and can be omitted.
-
     - `BEGINS_WITH`: When you specify `BEGINS_WITH` for `Condition`, you can
       specify only one value. `BEGINS_WITH` is supported for `TYPE`, `NAME`,
       and `HTTP_NAME`.
@@ -2841,16 +2972,13 @@ class NamespaceFilterDict(TypedDict, total=False):
     Specify the namespaces that you want to get using one of the following.
 
     - `TYPE`: Gets the namespaces of the specified type.
-
     - `NAME`: Gets the namespaces with the specified name.
-
     - `HTTP_NAME`: Gets the namespaces with the specified HTTP name.
-
     - `RESOURCE_OWNER`: Gets the namespaces created by your Amazon Web
       Services account or by other accounts. This can be used to filter for
       shared namespaces. For more information about shared namespaces, see
       [Cross-account Cloud Map namespace
-      sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
+    sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
       in the *Cloud Map Developer Guide*.
     """
     values: Required[Sequence[str]]
@@ -2859,13 +2987,10 @@ class NamespaceFilterDict(TypedDict, total=False):
     `Name`.
 
     - `TYPE`: Specify `HTTP`, `DNS_PUBLIC`, or `DNS_PRIVATE`.
-
     - `NAME`: Specify the name of the namespace, which is found in
       `Namespace.Name`.
-
     - `HTTP_NAME`: Specify the HTTP name of the namespace, which is found in
       `Namespace.Properties.HttpProperties.HttpName`.
-
     - `RESOURCE_OWNER`: Specify one of `SELF` or `OTHER_ACCOUNTS`. `SELF`
       can be used to filter namespaces created by you and `OTHER_ACCOUNTS`
       can be used to filter namespaces shared with you that were created by
@@ -2880,7 +3005,6 @@ class NamespaceFilterDict(TypedDict, total=False):
     - `EQ`: When you specify `EQ` for `Condition`, you can specify only one
       value. `EQ` is supported for `TYPE`, `NAME`, `RESOURCE_OWNER` and
       `HTTP_NAME`. `EQ` is the default condition and can be omitted.
-
     - `BEGINS_WITH`: When you specify `BEGINS_WITH` for `Condition`, you can
       specify only one value. `BEGINS_WITH` is supported for `TYPE`, `NAME`,
       and `HTTP_NAME`.
@@ -2913,7 +3037,7 @@ class NamespaceProperties(_SerdeShape):
 
     dns_properties: DnsProperties | None = ...
     """
-    A complex type that contains the ID for the Route 53 hosted zone that
+    A complex type that contains the ID for the Route 53 hosted zone that
     Cloud Map creates when you create a namespace.
     """
     http_properties: HttpProperties | None = ...
@@ -2942,7 +3066,7 @@ class NamespaceSummary(_SerdeShape):
     name: str | None = ...
     """
     The name of the namespace. When you create a namespace, Cloud Map
-    automatically creates a Route 53 hosted zone that has the same name as
+    automatically creates a Route 53 hosted zone that has the same name as
     the namespace.
     """
     type: str | None = ...
@@ -3006,17 +3130,11 @@ class Operation(_SerdeShape):
     the following:
 
     - `ACCESS_DENIED`
-
     - `CANNOT_CREATE_HOSTED_ZONE`
-
     - `EXPIRED_TOKEN`
-
     - `HOSTED_ZONE_NOT_FOUND`
-
     - `INTERNAL_FAILURE`
-
     - `INVALID_CHANGE_BATCH`
-
     - `THROTTLED_REQUEST`
     """
     create_date: datetime | None = ...
@@ -3063,14 +3181,10 @@ class OperationFilter(_SerdeShape):
     Specify the operations that you want to get:
 
     - **NAMESPACE_ID**: Gets operations related to specified namespaces.
-
     - **SERVICE_ID**: Gets operations related to specified services.
-
     - **STATUS**: Gets operations based on the status of the operations:
       `SUBMITTED`, `PENDING`, `SUCCEED`, or `FAIL`.
-
     - **TYPE**: Gets specified types of operation.
-
     - **UPDATE_DATE**: Gets operations that changed status during a
       specified date/time range.
     """
@@ -3080,16 +3194,12 @@ class OperationFilter(_SerdeShape):
     `Name`:
 
     - **NAMESPACE_ID**: Specify one namespace ID.
-
     - **SERVICE_ID**: Specify one service ID.
-
     - **STATUS**: Specify one or more statuses: `SUBMITTED`, `PENDING`,
       `SUCCEED`, or `FAIL`.
-
     - **TYPE**: Specify one or more of the following types:
       `CREATE_NAMESPACE`, `DELETE_NAMESPACE`, `UPDATE_SERVICE`,
       `REGISTER_INSTANCE`, or `DEREGISTER_INSTANCE`.
-
     - **UPDATE_DATE**: Specify a start date and an end date in Unix
       date/time format and Coordinated Universal Time (UTC). The start date
       must be the first value.
@@ -3103,12 +3213,10 @@ class OperationFilter(_SerdeShape):
       one value. `EQ` is supported for `NAMESPACE_ID`, `SERVICE_ID`,
       `STATUS`, and `TYPE`. `EQ` is the default condition and can be
       omitted.
-
     - `IN`: When you specify `IN` for the condition, you can specify a list
       of one or more values. `IN` is supported for `STATUS` and `TYPE`. An
       operation must match one of the specified values to be returned in the
       response.
-
     - `BETWEEN`: Specify a start date and an end date in Unix date/time
       format and Coordinated Universal Time (UTC). The start date must be
       the first value. `BETWEEN` is supported for `UPDATE_DATE`.
@@ -3122,14 +3230,10 @@ class OperationFilterDict(TypedDict, total=False):
     Specify the operations that you want to get:
 
     - **NAMESPACE_ID**: Gets operations related to specified namespaces.
-
     - **SERVICE_ID**: Gets operations related to specified services.
-
     - **STATUS**: Gets operations based on the status of the operations:
       `SUBMITTED`, `PENDING`, `SUCCEED`, or `FAIL`.
-
     - **TYPE**: Gets specified types of operation.
-
     - **UPDATE_DATE**: Gets operations that changed status during a
       specified date/time range.
     """
@@ -3139,16 +3243,12 @@ class OperationFilterDict(TypedDict, total=False):
     `Name`:
 
     - **NAMESPACE_ID**: Specify one namespace ID.
-
     - **SERVICE_ID**: Specify one service ID.
-
     - **STATUS**: Specify one or more statuses: `SUBMITTED`, `PENDING`,
       `SUCCEED`, or `FAIL`.
-
     - **TYPE**: Specify one or more of the following types:
       `CREATE_NAMESPACE`, `DELETE_NAMESPACE`, `UPDATE_SERVICE`,
       `REGISTER_INSTANCE`, or `DEREGISTER_INSTANCE`.
-
     - **UPDATE_DATE**: Specify a start date and an end date in Unix
       date/time format and Coordinated Universal Time (UTC). The start date
       must be the first value.
@@ -3162,12 +3262,10 @@ class OperationFilterDict(TypedDict, total=False):
       one value. `EQ` is supported for `NAMESPACE_ID`, `SERVICE_ID`,
       `STATUS`, and `TYPE`. `EQ` is the default condition and can be
       omitted.
-
     - `IN`: When you specify `IN` for the condition, you can specify a list
       of one or more values. `IN` is supported for `STATUS` and `TYPE`. An
       operation must match one of the specified values to be returned in the
       response.
-
     - `BETWEEN`: Specify a start date and an end date in Unix date/time
       format and Coordinated Universal Time (UTC). The start date must be
       the first value. `BETWEEN` is supported for `UPDATE_DATE`.
@@ -3215,11 +3313,8 @@ class OperationSummary(_SerdeShape):
 
     - **SUBMITTED**: This is the initial state immediately after you submit
       a request.
-
     - **PENDING**: Cloud Map is performing the operation.
-
     - **SUCCESS**: The operation succeeded.
-
     - **FAIL**: The operation failed. For the failure reason, see
       `ErrorMessage`.
     """
@@ -3443,7 +3538,7 @@ class RegisterInstanceInput(_SerdeShape):
       an `SRV` record, the value of `InstanceId` is automatically included
       as part of the value for the `SRV` record. For more information, see
       [DnsRecord >
-      Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
+    Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
 
     - You can use this value to update an existing instance.
 
@@ -3456,22 +3551,23 @@ class RegisterInstanceInput(_SerdeShape):
       one.
 
       Note:
-        The health check isn't deleted immediately, so it will still appear
-        for a while if you submit a `ListHealthChecks` request, for example.
+          The health check isn't deleted immediately, so it will still
+          appear for a while if you submit a `ListHealthChecks` request, for
+          example.
 
     Note:
-        Do not include sensitive information in `InstanceId` if the namespace is
-        discoverable by public DNS queries and any `Type` member of `DnsRecord`
-        for the service contains `SRV` because the `InstanceId` is discoverable
-        by public DNS queries.
+        Do not include sensitive information in `InstanceId` if the
+        namespace is discoverable by public DNS queries and any `Type`
+        member of `DnsRecord` for the service contains `SRV` because the
+        `InstanceId` is discoverable by public DNS queries.
     """
     creator_request_id: str | None = ...
     """
     A unique string that identifies the request and that allows failed
     `RegisterInstance` requests to be retried without the risk of executing
     the operation twice. You must use a unique `CreatorRequestId` string
-    every time you submit a `RegisterInstance` request if you're
-    registering additional instances for the same namespace and service.
+    every time you submit a `RegisterInstance` request if you're registering
+    additional instances for the same namespace and service.
     `CreatorRequestId` can be any unique string (for example, a date/time
     stamp).
 
@@ -3484,46 +3580,40 @@ class RegisterInstanceInput(_SerdeShape):
 
     - The attributes that apply to the records that are defined in the
       service.
-
     - For each attribute, the applicable value.
 
     Warning:
-        Do not include sensitive information in the attributes if the namespace
-        is discoverable by public DNS queries.
+        Do not include sensitive information in the attributes if the
+        namespace is discoverable by public DNS queries.
 
     The following are the supported attribute keys.
 
     AWS_ALIAS_DNS_NAME
 
-    :   If you want Cloud Map to create an Amazon Route 53 alias record that
+    :   If you want Cloud Map to create an Amazon Route 53 alias record that
         routes traffic to an Elastic Load Balancing load balancer, specify
         the DNS name that's associated with the load balancer. For
-        information about how to get the DNS name, see \"DNSName\" in the
+        information about how to get the DNS name, see "DNSName" in the
         topic
-        [AliasTarget](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html)
-        in the *Route 53 API Reference*.
+    [AliasTarget](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html)
+        in the *Route 53 API Reference*.
 
         Note the following:
 
         - The configuration for the service that's specified by `ServiceId`
           must include settings for an `A` record, an `AAAA` record, or
           both.
-
         - In the service that's specified by `ServiceId`, the value of
           `RoutingPolicy` must be `WEIGHTED`.
-
         - If the service that's specified by `ServiceId` includes
-          `HealthCheckConfig` settings, Cloud Map will create the Route 53
+          `HealthCheckConfig` settings, Cloud Map will create the Route 53
           health check, but it doesn't associate the health check with the
           alias record.
-
         - Cloud Map currently doesn't support creating alias records that
           route traffic to Amazon Web Services resources other than Elastic
           Load Balancing load balancers.
-
         - If you specify a value for `AWS_ALIAS_DNS_NAME`, don't specify
           values for any of the `AWS_INSTANCE` attributes.
-
         - The `AWS_ALIAS_DNS_NAME` is not supported in the GovCloud (US)
           Regions.
 
@@ -3547,7 +3637,7 @@ class RegisterInstanceInput(_SerdeShape):
     AWS_INSTANCE_CNAME
 
     :   If the service configuration includes a `CNAME` record, the domain
-        name that you want Route 53 to return in response to DNS queries
+        name that you want Route 53 to return in response to DNS queries
         (for example, `example.com`).
 
         This value is required if the service specified by `ServiceId`
@@ -3556,7 +3646,7 @@ class RegisterInstanceInput(_SerdeShape):
     AWS_INSTANCE_IPV4
 
     :   If the service configuration includes an `A` record, the IPv4
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `192.0.2.44`).
 
         This value is required if the service specified by `ServiceId`
@@ -3567,7 +3657,7 @@ class RegisterInstanceInput(_SerdeShape):
     AWS_INSTANCE_IPV6
 
     :   If the service configuration includes an `AAAA` record, the IPv6
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `2001:0db8:85a3:0000:0000:abcd:0001:2345`).
 
         This value is required if the service specified by `ServiceId`
@@ -3578,13 +3668,13 @@ class RegisterInstanceInput(_SerdeShape):
     AWS_INSTANCE_PORT
 
     :   If the service includes an `SRV` record, the value that you want
-        Route 53 to return for the port.
+        Route 53 to return for the port.
 
         If the service includes `HealthCheckConfig`, the port on the
-        endpoint that you want Route 53 to send requests to.
+        endpoint that you want Route 53 to send requests to.
 
         This value is required if you specified settings for an `SRV` record
-        or a Route 53 health check when you created the service.
+        or a Route 53 health check when you created the service.
 
     Custom attributes
 
@@ -3616,7 +3706,7 @@ class RegisterInstanceInputDict(TypedDict, total=False):
       an `SRV` record, the value of `InstanceId` is automatically included
       as part of the value for the `SRV` record. For more information, see
       [DnsRecord >
-      Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
+    Type](https://docs.aws.amazon.com/cloud-map/latest/api/API_DnsRecord.html#cloudmap-Type-DnsRecord-Type).
 
     - You can use this value to update an existing instance.
 
@@ -3629,22 +3719,23 @@ class RegisterInstanceInputDict(TypedDict, total=False):
       one.
 
       Note:
-        The health check isn't deleted immediately, so it will still appear
-        for a while if you submit a `ListHealthChecks` request, for example.
+          The health check isn't deleted immediately, so it will still
+          appear for a while if you submit a `ListHealthChecks` request, for
+          example.
 
     Note:
-        Do not include sensitive information in `InstanceId` if the namespace is
-        discoverable by public DNS queries and any `Type` member of `DnsRecord`
-        for the service contains `SRV` because the `InstanceId` is discoverable
-        by public DNS queries.
+        Do not include sensitive information in `InstanceId` if the
+        namespace is discoverable by public DNS queries and any `Type`
+        member of `DnsRecord` for the service contains `SRV` because the
+        `InstanceId` is discoverable by public DNS queries.
     """
     creator_request_id: str | None
     """
     A unique string that identifies the request and that allows failed
     `RegisterInstance` requests to be retried without the risk of executing
     the operation twice. You must use a unique `CreatorRequestId` string
-    every time you submit a `RegisterInstance` request if you're
-    registering additional instances for the same namespace and service.
+    every time you submit a `RegisterInstance` request if you're registering
+    additional instances for the same namespace and service.
     `CreatorRequestId` can be any unique string (for example, a date/time
     stamp).
 
@@ -3657,46 +3748,40 @@ class RegisterInstanceInputDict(TypedDict, total=False):
 
     - The attributes that apply to the records that are defined in the
       service.
-
     - For each attribute, the applicable value.
 
     Warning:
-        Do not include sensitive information in the attributes if the namespace
-        is discoverable by public DNS queries.
+        Do not include sensitive information in the attributes if the
+        namespace is discoverable by public DNS queries.
 
     The following are the supported attribute keys.
 
     AWS_ALIAS_DNS_NAME
 
-    :   If you want Cloud Map to create an Amazon Route 53 alias record that
+    :   If you want Cloud Map to create an Amazon Route 53 alias record that
         routes traffic to an Elastic Load Balancing load balancer, specify
         the DNS name that's associated with the load balancer. For
-        information about how to get the DNS name, see \"DNSName\" in the
+        information about how to get the DNS name, see "DNSName" in the
         topic
-        [AliasTarget](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html)
-        in the *Route 53 API Reference*.
+    [AliasTarget](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html)
+        in the *Route 53 API Reference*.
 
         Note the following:
 
         - The configuration for the service that's specified by `ServiceId`
           must include settings for an `A` record, an `AAAA` record, or
           both.
-
         - In the service that's specified by `ServiceId`, the value of
           `RoutingPolicy` must be `WEIGHTED`.
-
         - If the service that's specified by `ServiceId` includes
-          `HealthCheckConfig` settings, Cloud Map will create the Route 53
+          `HealthCheckConfig` settings, Cloud Map will create the Route 53
           health check, but it doesn't associate the health check with the
           alias record.
-
         - Cloud Map currently doesn't support creating alias records that
           route traffic to Amazon Web Services resources other than Elastic
           Load Balancing load balancers.
-
         - If you specify a value for `AWS_ALIAS_DNS_NAME`, don't specify
           values for any of the `AWS_INSTANCE` attributes.
-
         - The `AWS_ALIAS_DNS_NAME` is not supported in the GovCloud (US)
           Regions.
 
@@ -3720,7 +3805,7 @@ class RegisterInstanceInputDict(TypedDict, total=False):
     AWS_INSTANCE_CNAME
 
     :   If the service configuration includes a `CNAME` record, the domain
-        name that you want Route 53 to return in response to DNS queries
+        name that you want Route 53 to return in response to DNS queries
         (for example, `example.com`).
 
         This value is required if the service specified by `ServiceId`
@@ -3729,7 +3814,7 @@ class RegisterInstanceInputDict(TypedDict, total=False):
     AWS_INSTANCE_IPV4
 
     :   If the service configuration includes an `A` record, the IPv4
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `192.0.2.44`).
 
         This value is required if the service specified by `ServiceId`
@@ -3740,7 +3825,7 @@ class RegisterInstanceInputDict(TypedDict, total=False):
     AWS_INSTANCE_IPV6
 
     :   If the service configuration includes an `AAAA` record, the IPv6
-        address that you want Route 53 to return in response to DNS queries
+        address that you want Route 53 to return in response to DNS queries
         (for example, `2001:0db8:85a3:0000:0000:abcd:0001:2345`).
 
         This value is required if the service specified by `ServiceId`
@@ -3751,13 +3836,13 @@ class RegisterInstanceInputDict(TypedDict, total=False):
     AWS_INSTANCE_PORT
 
     :   If the service includes an `SRV` record, the value that you want
-        Route 53 to return for the port.
+        Route 53 to return for the port.
 
         If the service includes `HealthCheckConfig`, the port on the
-        endpoint that you want Route 53 to send requests to.
+        endpoint that you want Route 53 to send requests to.
 
         This value is required if you specified settings for an `SRV` record
-        or a Route 53 health check when you created the service.
+        or a Route 53 health check when you created the service.
 
     Custom attributes
 
@@ -3887,7 +3972,7 @@ class Service(_SerdeShape):
     """
     dns_config: DnsConfig | None = ...
     """
-    A complex type that contains information about the Route 53 DNS records
+    A complex type that contains information about the Route 53 DNS records
     that you want Cloud Map to create when you register an instance.
 
     Warning:
@@ -3920,8 +4005,8 @@ class Service(_SerdeShape):
     health check, Cloud Map associates the health check with the records
     that you specify in `DnsConfig`.
 
-    For information about the charges for health checks, see [Amazon
-    Route 53 Pricing](http://aws.amazon.com/route53/pricing/).
+    For information about the charges for health checks, see [Amazon Route
+    53 Pricing](http://aws.amazon.com/route53/pricing/).
     """
     health_check_custom_config: HealthCheckCustomConfig | None = ...
     """
@@ -4003,7 +4088,6 @@ class ServiceAttributes(_SerdeShape):
     that you specify in `ServiceArn`:
 
     - The attributes that apply to the service.
-
     - For each attribute, the applicable value.
 
     You can specify a total of 30 attributes.
@@ -4012,8 +4096,8 @@ class ServiceAttributes(_SerdeShape):
 @dataclass(kw_only=True)
 class ServiceAttributesLimitExceededException(ServiceError, _SerdeShape):
     """
-    The attribute can't be added to the service because you've exceeded
-    the quota for the number of attributes you can add to a service.
+    The attribute can't be added to the service because you've exceeded the
+    quota for the number of attributes you can add to a service.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -4032,7 +4116,7 @@ class ServiceChange(_SerdeShape):
     """A description for the service."""
     dns_config: DnsConfigChange | None = ...
     """
-    Information about the Route 53 DNS records that you want Cloud Map to
+    Information about the Route 53 DNS records that you want Cloud Map to
     create when you register an instance.
     """
     health_check_config: HealthCheckConfig | None = ...
@@ -4049,7 +4133,7 @@ class ServiceChangeDict(TypedDict, total=False):
     """A description for the service."""
     dns_config: DnsConfigChange | DnsConfigChangeDict | None
     """
-    Information about the Route 53 DNS records that you want Cloud Map to
+    Information about the Route 53 DNS records that you want Cloud Map to
     create when you register an instance.
     """
     health_check_config: HealthCheckConfig | HealthCheckConfigDict | None
@@ -4072,13 +4156,12 @@ class ServiceFilter(_SerdeShape):
 
     - `NAMESPACE_ID`: Gets the services associated with the specified
       namespace.
-
     - `RESOURCE_OWNER`: Gets the services associated with the namespaces
       created by your Amazon Web Services account or by other accounts. This
       can be used to filter for services created in a shared namespace. For
       more information about shared namespaces, see [Cross-account Cloud Map
       namespace
-      sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
+    sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
       in the *Cloud Map Developer Guide*.
     """
     values: list[str]
@@ -4089,7 +4172,6 @@ class ServiceFilter(_SerdeShape):
     - **NAMESPACE_ID**: Specify one namespace ID or ARN. Specify the
       namespace ARN for namespaces that are shared with your Amazon Web
       Services account.
-
     - **RESOURCE_OWNER**: Specify one of `SELF` or `OTHER_ACCOUNTS`. `SELF`
       can be used to filter services associated with namespaces created by
       you and `OTHER_ACCOUNTS` can be used to filter services associated
@@ -4114,13 +4196,12 @@ class ServiceFilterDict(TypedDict, total=False):
 
     - `NAMESPACE_ID`: Gets the services associated with the specified
       namespace.
-
     - `RESOURCE_OWNER`: Gets the services associated with the namespaces
       created by your Amazon Web Services account or by other accounts. This
       can be used to filter for services created in a shared namespace. For
       more information about shared namespaces, see [Cross-account Cloud Map
       namespace
-      sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
+    sharing](https://docs.aws.amazon.com/cloud-map/latest/dg/sharing-namespaces.html)
       in the *Cloud Map Developer Guide*.
     """
     values: Required[Sequence[str]]
@@ -4131,7 +4212,6 @@ class ServiceFilterDict(TypedDict, total=False):
     - **NAMESPACE_ID**: Specify one namespace ID or ARN. Specify the
       namespace ARN for namespaces that are shared with your Amazon Web
       Services account.
-
     - **RESOURCE_OWNER**: Specify one of `SELF` or `OTHER_ACCOUNTS`. `SELF`
       can be used to filter services associated with namespaces created by
       you and `OTHER_ACCOUNTS` can be used to filter services associated
@@ -4216,7 +4296,7 @@ class ServiceSummary(_SerdeShape):
     """
     dns_config: DnsConfig | None = ...
     """
-    Information about the Route 53 DNS records that you want Cloud Map to
+    Information about the Route 53 DNS records that you want Cloud Map to
     create when you register an instance.
     """
     health_check_config: HealthCheckConfig | None = ...
@@ -4237,7 +4317,6 @@ class ServiceSummary(_SerdeShape):
       you can use a custom health check when the instance is in an Amazon
       VPC. (To check the health of resources in a VPC, the health checker
       must also be in the VPC.)
-
     - You want to use a third-party health checker regardless of where your
       resources are located.
 

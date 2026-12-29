@@ -71,7 +71,6 @@ _desc = "description"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _SGIe = "SecurityGroupIds"
 _SWD = "StartWeekDay"
@@ -561,7 +560,7 @@ CREATE_FLOW_LOGS_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
-        (FLOW_LOG_RESOURCE_IDS, {_sN: _RIe, _sO: None, _smi: None}),
+        (FLOW_LOG_RESOURCE_IDS, {_sO: None, _sN: _RIe, _smi: None}),
         (FLOW_LOGS_RESOURCE_TYPE, {_sO: None, _smi: None}),
         (TRAFFIC_TYPE, 0),
         (LOG_DESTINATION_TYPE, 0),
@@ -732,10 +731,10 @@ CREATE_IMAGE_INPUT: StaticSchema = (
         (lambda: schemas.SNAPSHOT_LOCATION_ENUM, 0),
         (BOOT_MODE_OVERRIDE_VALUES, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (
             lambda: schemas.IMAGE_NAME_REQUEST,
-            {_aQN: _N, _sN: _nam, _sO: None, _smi: None},
+            {_aQN: _N, _sO: None, _sN: _nam, _smi: None},
         ),
         (lambda: schemas.IMAGE_DESCRIPTION_REQUEST, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.BOOLEAN, {_aQN: _NR, _sN: _nR}),
@@ -837,7 +836,7 @@ CREATE_IMAGE_USAGE_REPORT_INPUT: StaticSchema = (
     (
         (lambda: schemas.IMAGE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
-        (IMAGE_USAGE_RESOURCE_TYPE_REQUEST_LIST, {_sN: _RT, _sO: None, _smi: None}),
+        (IMAGE_USAGE_RESOURCE_TYPE_REQUEST_LIST, {_sO: None, _sN: _RT, _smi: None}),
         (IMAGE_USAGE_REPORT_USER_ID_STRING_LIST, {_sN: _AIcco}),
         (CREATE_IMAGE_USAGE_REPORT_CLIENT_TOKEN, 2),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
@@ -1114,11 +1113,11 @@ CREATE_INSTANCE_EXPORT_TASK_INPUT: StaticSchema = (
     (
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
-        (EXPORT_ENVIRONMENT, {_aQN: _TEa, _sN: _tEa, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
+        (EXPORT_ENVIRONMENT, {_aQN: _TEa, _sO: None, _sN: _tEa, _smi: None}),
         (
             EXPORT_TO_S3_TASK_SPECIFICATION,
-            {_aQN: _ETS, _sN: _eTS, _sO: None, _smi: None},
+            {_aQN: _ETS, _sO: None, _sN: _eTS, _smi: None},
         ),
     ),
 )

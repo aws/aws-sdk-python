@@ -21,10 +21,10 @@ _LA = "ListenerArn"
 _sm = "smithy.api#input"
 _Ce = "Certificates"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _Va = "Value"
 _Tag = "Tags"
@@ -270,11 +270,11 @@ ALLOCATION_ID_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _AINFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AllocationIdNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -289,9 +289,9 @@ ALPN_POLICY_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _ALPNPNSE,
     {
+        _aQE: MappingProxyType({"code": "ALPNPolicyNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ALPNPolicyNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -390,11 +390,11 @@ AVAILABILITY_ZONE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _AZNSE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AvailabilityZoneNotSupported", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -409,11 +409,11 @@ CAPACITY_DECREASE_REQUESTS_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CDRLEE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CapacityDecreaseRequestLimitExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -424,11 +424,11 @@ CAPACITY_RESERVATION_PENDING_EXCEPTION: StaticSchema = (
     n0,
     _CRPE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CapacityReservationPending", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -463,11 +463,11 @@ CAPACITY_UNITS_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CULEE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CapacityUnitsLimitExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -681,9 +681,9 @@ DUPLICATE_LISTENER_EXCEPTION: StaticSchema = (
     n0,
     _DLE,
     {
+        _aQE: MappingProxyType({"code": "DuplicateListener", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "DuplicateListener", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -694,11 +694,11 @@ INCOMPATIBLE_PROTOCOLS_EXCEPTION: StaticSchema = (
     n0,
     _IPE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IncompatibleProtocols", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -709,11 +709,11 @@ INVALID_CONFIGURATION_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _ICRE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidConfigurationRequest", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -724,11 +724,11 @@ INVALID_LOAD_BALANCER_ACTION_EXCEPTION: StaticSchema = (
     n0,
     _ILBAE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidLoadBalancerAction", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -739,9 +739,9 @@ SSL_POLICY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SSLPNFE,
     {
+        _aQE: MappingProxyType({"code": "SSLPolicyNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SSLPolicyNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -752,11 +752,11 @@ TARGET_GROUP_ASSOCIATION_LIMIT_EXCEPTION: StaticSchema = (
     n0,
     _TGALE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TargetGroupAssociationLimit", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -767,9 +767,9 @@ TOO_MANY_ACTIONS_EXCEPTION: StaticSchema = (
     n0,
     _TMAE,
     {
+        _aQE: MappingProxyType({"code": "TooManyActions", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyActions", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -780,9 +780,9 @@ TOO_MANY_LISTENERS_EXCEPTION: StaticSchema = (
     n0,
     _TMLE,
     {
+        _aQE: MappingProxyType({"code": "TooManyListeners", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyListeners", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -793,11 +793,11 @@ TOO_MANY_REGISTRATIONS_FOR_TARGET_ID_EXCEPTION: StaticSchema = (
     n0,
     _TMRFTIE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyRegistrationsForTargetId", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -808,9 +808,9 @@ TOO_MANY_TARGETS_EXCEPTION: StaticSchema = (
     n0,
     _TMTEo,
     {
+        _aQE: MappingProxyType({"code": "TooManyTargets", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyTargets", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -821,14 +821,14 @@ TOO_MANY_UNIQUE_TARGET_GROUPS_PER_LOAD_BALANCER_EXCEPTION: StaticSchema = (
     n0,
     _TMUTGPLBE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "TooManyUniqueTargetGroupsPerLoadBalancer",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -839,9 +839,9 @@ TRUST_STORE_NOT_READY_EXCEPTION: StaticSchema = (
     n0,
     _TSNRE,
     {
+        _aQE: MappingProxyType({"code": "TrustStoreNotReady", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TrustStoreNotReady", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -991,11 +991,11 @@ INVALID_SECURITY_GROUP_EXCEPTION: StaticSchema = (
     n0,
     _ISGE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSecurityGroup", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -1006,9 +1006,9 @@ INVALID_SUBNET_EXCEPTION: StaticSchema = (
     n0,
     _ISEn,
     {
+        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -1019,9 +1019,9 @@ SUBNET_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SNFE,
     {
+        _aQE: MappingProxyType({"code": "SubnetNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SubnetNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),

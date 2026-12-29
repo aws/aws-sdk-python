@@ -50,8 +50,8 @@ class QuotaSettings(_SerdeShape):
     """
     period: str | None = ...
     """
-    The time period in which the limit applies. Valid values are \"DAY\",
-    \"WEEK\" or \"MONTH\".
+    The time period in which the limit applies. Valid values are "DAY",
+    "WEEK" or "MONTH".
     """
 
 class QuotaSettingsDict(TypedDict, total=False):
@@ -69,8 +69,8 @@ class QuotaSettingsDict(TypedDict, total=False):
     """
     period: str | None
     """
-    The time period in which the limit applies. Valid values are \"DAY\",
-    \"WEEK\" or \"MONTH\".
+    The time period in which the limit applies. Valid values are "DAY",
+    "WEEK" or "MONTH".
     """
 
 @dataclass(kw_only=True)
@@ -661,7 +661,7 @@ class TlsConfig(_SerdeShape):
     """
     Specifies whether or not API Gateway skips verification that the
     certificate for an integration endpoint is issued by a supported
-    certificate authority. This isn't recommended, but it enables you to use
+    certificate authority. This isn’t recommended, but it enables you to use
     certificates that are signed by private certificate authorities, or
     certificates that are self-signed. If enabled, API Gateway still
     performs basic certificate validation, which includes checking the
@@ -670,10 +670,10 @@ class TlsConfig(_SerdeShape):
     integrations.
 
     Warning:
-        Enabling `insecureSkipVerification` isn't recommended, especially for
-        integrations with public HTTPS endpoints. If you enable
-        `insecureSkipVerification`, you increase the risk of man-in-the-middle
-        attacks.
+        Enabling `insecureSkipVerification` isn't recommended, especially
+        for integrations with public HTTPS endpoints. If you enable
+        `insecureSkipVerification`, you increase the risk of
+        man-in-the-middle attacks.
     """
 
 class TlsConfigDict(TypedDict, total=False):
@@ -683,7 +683,7 @@ class TlsConfigDict(TypedDict, total=False):
     """
     Specifies whether or not API Gateway skips verification that the
     certificate for an integration endpoint is issued by a supported
-    certificate authority. This isn't recommended, but it enables you to use
+    certificate authority. This isn’t recommended, but it enables you to use
     certificates that are signed by private certificate authorities, or
     certificates that are self-signed. If enabled, API Gateway still
     performs basic certificate validation, which includes checking the
@@ -692,10 +692,10 @@ class TlsConfigDict(TypedDict, total=False):
     integrations.
 
     Warning:
-        Enabling `insecureSkipVerification` isn't recommended, especially for
-        integrations with public HTTPS endpoints. If you enable
-        `insecureSkipVerification`, you increase the risk of man-in-the-middle
-        attacks.
+        Enabling `insecureSkipVerification` isn't recommended, especially
+        for integrations with public HTTPS endpoints. If you enable
+        `insecureSkipVerification`, you increase the risk of
+        man-in-the-middle attacks.
     """
 
 @dataclass(kw_only=True)
@@ -980,7 +980,7 @@ class UpdateAuthorizerOutput(_SerdeShape):
     parameters. When the authorization caching is not enabled, this property
     is optional. For a `JWT` authorizer, this is required and must be a
     single request-header mapping expression,
-    `method.request.header.``<name>`{=html}, for example,
+    `method.request.header.<name>`, for example,
     `method.request.header.Authorization`. Query string parameters are not
     supported, and there is no default.
     """
@@ -2017,11 +2017,11 @@ class UpdateMethodResponseOutput(_SerdeShape):
     pattern `method.response.header.{name}`, where `name` is a valid and
     unique header name. API Gateway passes certain integration response data
     to the method response headers specified here according to the mapping
-    you prescribe in the API's IntegrationResponse. The integration
-    response data that can be mapped include an integration response header
-    expressed in `integration.response.header.{name}`, a static value
-    enclosed within a pair of single quotes (e.g., `'application/json'`), or
-    a JSON expression from the back-end response payload in the form of
+    you prescribe in the API's IntegrationResponse. The integration response
+    data that can be mapped include an integration response header expressed
+    in `integration.response.header.{name}`, a static value enclosed within
+    a pair of single quotes (e.g., `'application/json'`), or a JSON
+    expression from the back-end response payload in the form of
     `integration.response.body.{JSON-expression}`, where `JSON-expression`
     is a valid JSON expression without the `$` prefix.)
     """
@@ -2068,10 +2068,7 @@ class UpdateModelInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class UpdateModelOutput(_SerdeShape):
-    """
-    Represents the data structure of a method's request or response
-    payload.
-    """
+    """Represents the data structure of a method's request or response payload."""
 
     id: str | None = ...
     """The identifier for the model resource."""
@@ -2082,8 +2079,8 @@ class UpdateModelOutput(_SerdeShape):
     schema: str | None = ...
     """
     The schema for the model. For `application/json` models, this should be
-    JSON schema draft 4 model. Do not include \"\\*/\" characters in the
-    description of any properties because such \"\\*/\" characters may be
+    JSON schema draft 4 model. Do not include "\\*/" characters in the
+    description of any properties because such "\\*/" characters may be
     interpreted as the closing marker for comments in some languages, such
     as Java or JavaScript, causing the installation of your API's SDK
     generated by API Gateway to fail.
@@ -2506,7 +2503,7 @@ class UpdateUsagePlanOutput(_SerdeShape):
     """
     Represents a usage plan used to specify who can assess associated API
     stages. Optionally, target request rate and quota limits can be set. In
-    some cases clients can exceed the targets that you set. Don't rely on
+    some cases clients can exceed the targets that you set. Don’t rely on
     usage plans to control costs. Consider using [Amazon Web Services
     Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
     to monitor costs and
@@ -2627,7 +2624,7 @@ class UsagePlan(_SerdeShape):
     """
     Represents a usage plan used to specify who can assess associated API
     stages. Optionally, target request rate and quota limits can be set. In
-    some cases clients can exceed the targets that you set. Don't rely on
+    some cases clients can exceed the targets that you set. Don’t rely on
     usage plans to control costs. Consider using [Amazon Web Services
     Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
     to monitor costs and

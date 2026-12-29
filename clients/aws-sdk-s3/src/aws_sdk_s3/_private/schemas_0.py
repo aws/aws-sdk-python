@@ -29,9 +29,9 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cAMUR = "com.amazonaws.s3#AbortMultipartUploadRequest"
 _s = "smithy.api#input"
 _B = "Bucket"
-_sP = "smithy.rules#contextParam"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _K = "Key"
 _UI = "UploadId"
 _sQ = "smithy.api#httpQuery"
@@ -68,9 +68,9 @@ _ACBE = "AmazonCustomerByEmail"
 _G = "Group"
 _URI = "URI"
 _Gr = "Grantee"
+_sA = "smithy.api#xmlAttribute"
 _sN = "smithy.api#xmlName"
 _x = "xsi:type"
-_sA = "smithy.api#xmlAttribute"
 _P = "Permission"
 _FC = "FULL_CONTROL"
 _WRITE = "WRITE"
@@ -120,17 +120,16 @@ _CP = "CompletedPart"
 _CPL = "CompletedPartList"
 _CMU = "CompletedMultipartUpload"
 _Pa = "Parts"
-_Par = "Part"
 _sFm = "smithy.api#xmlFlattened"
+_Par = "Part"
 _SSECA = "SSECustomerAlgorithm"
 _SSECK = "SSECustomerKey"
-_smithy = "smithy.api#sensitive"
 _SSECKMD = "SSECustomerKeyMD5"
 _CMUI = "CompleteMultipartUploadInput"
 _cCMUR = "com.amazonaws.s3#CompleteMultipartUploadRequest"
 _MU = "MultipartUpload"
-_CMUo = "CompleteMultipartUpload"
 _sPm = "smithy.api#httpPayload"
+_CMUo = "CompleteMultipartUpload"
 _xacc = "x-amz-checksum-crc32"
 _xacc_ = "x-amz-checksum-crc32c"
 _xacc__ = "x-amz-checksum-crc64nvme"
@@ -366,9 +365,9 @@ ABORT_MULTIPART_UPLOAD_INPUT: StaticSchema = (
     (
         (
             BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
-        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None}),
+        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None}),
         (MULTIPART_UPLOAD_ID, {_sQ: _uI, _sm: None}),
         (REQUEST_PAYER, {_sH: _xarp}),
         (ACCOUNT_ID, {_sH: _xaebo}),
@@ -462,7 +461,7 @@ GRANTEE: StaticSchema = (
         (EMAIL_ADDRESS, 0),
         (ID, 0),
         (URI, 0),
-        (TYPE, {_sN: _x, _sA: None, _sm: None}),
+        (TYPE, {_sA: None, _sN: _x, _sm: None}),
     ),
 )
 
@@ -631,7 +630,7 @@ COMPLETED_MULTIPART_UPLOAD: StaticSchema = (
     _CMU,
     0,
     (_Pa,),
-    ((COMPLETED_PART_LIST, {_sN: _Par, _sFm: None}),),
+    ((COMPLETED_PART_LIST, {_sFm: None, _sN: _Par}),),
 )
 
 SSE_CUSTOMER_ALGORITHM: StaticSchema = (3, n0, _SSECA, 0)
@@ -673,9 +672,9 @@ COMPLETE_MULTIPART_UPLOAD_INPUT: StaticSchema = (
     (
         (
             BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
-        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None}),
+        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None}),
         (COMPLETED_MULTIPART_UPLOAD, {_sN: _CMUo, _sPm: None}),
         (MULTIPART_UPLOAD_ID, {_sQ: _uI, _sm: None}),
         (CHECKSUM_CRC32, {_sH: _xacc}),
@@ -1037,7 +1036,7 @@ COPY_OBJECT_INPUT: StaticSchema = (
         (OBJECT_CANNED_ACL, {_sH: _xaa}),
         (
             BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (CACHE_CONTROL, {_sH: _CC_}),
         (CHECKSUM_ALGORITHM, {_sH: _xaca}),
@@ -1060,7 +1059,7 @@ COPY_OBJECT_INPUT: StaticSchema = (
         (GRANT_WRITE_ACP, {_sH: _xagwa}),
         (IF_MATCH, {_sH: _IM_}),
         (IF_NONE_MATCH, {_sH: _INM_}),
-        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None}),
+        (OBJECT_KEY, {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None}),
         (METADATA, {_sPH: _xam}),
         (METADATA_DIRECTIVE, {_sH: _xamd}),
         (TAGGING_DIRECTIVE, {_sH: _xatd}),
@@ -1116,11 +1115,11 @@ COPY_OBJECT: StaticOperationSchema = (
     n0,
     _CO,
     {
-        _sCP: MappingProxyType(
-            {"DisableS3ExpressSessionAuth": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/{Key+}?x-id=CopyObject", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"DisableS3ExpressSessionAuth": MappingProxyType({"value": True})}
         ),
     },
     COPY_OBJECT_INPUT,

@@ -9,12 +9,11 @@ from . import schemas
 
 n0 = "com.amazonaws.cloudtrail"
 _EM = "ErrorMessage"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
-_sm = "smithy.api#required"
 _V = "Value"
 _TL = "TagsList"
 _m = "member"
@@ -637,9 +636,9 @@ INVALID_TIME_RANGE_EXCEPTION: StaticSchema = (
     n0,
     _ITRE,
     {
+        _aQE: MappingProxyType({"code": "InvalidTimeRange", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidTimeRange", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -650,9 +649,9 @@ INVALID_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _ITE,
     {
+        _aQE: MappingProxyType({"code": "InvalidToken", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidToken", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -712,9 +711,9 @@ INVALID_DATE_RANGE_EXCEPTION: StaticSchema = (
     n0,
     _IDRE,
     {
+        _aQE: MappingProxyType({"code": "InvalidDateRange", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidDateRange", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -725,9 +724,9 @@ INVALID_QUERY_STATUS_EXCEPTION: StaticSchema = (
     n0,
     _IQSEn,
     {
+        _aQE: MappingProxyType({"code": "InvalidQueryStatus", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidQueryStatus", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -909,11 +908,11 @@ INVALID_EVENT_CATEGORY_EXCEPTION: StaticSchema = (
     n0,
     _IECE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventCategory", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -924,11 +923,11 @@ INVALID_LOOKUP_ATTRIBUTES_EXCEPTION: StaticSchema = (
     n0,
     _ILAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidLookupAttributes", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

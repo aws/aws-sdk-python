@@ -41,7 +41,7 @@ class PutBackupVaultNotificationsInput(_SerdeShape):
     sns_topic_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) that specifies the topic for a backup
-    vault's events; for example,
+    vault’s events; for example,
     `arn:aws:sns:us-west-2:111122223333:MyVaultTopic`.
     """
     backup_vault_events: list[str] | None = ...
@@ -72,7 +72,7 @@ class PutBackupVaultNotificationsInputDict(TypedDict, total=False):
     sns_topic_arn: Required[str]
     """
     The Amazon Resource Name (ARN) that specifies the topic for a backup
-    vault's events; for example,
+    vault’s events; for example,
     `arn:aws:sns:us-west-2:111122223333:MyVaultTopic`.
     """
     backup_vault_events: Required[Sequence[str]]
@@ -233,9 +233,9 @@ class RecoveryPointByBackupVault(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -595,7 +595,8 @@ class ReportJob(_SerdeShape):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
     """
     creation_time: datetime | None = ...
     """
@@ -654,7 +655,8 @@ class ReportPlan(_SerdeShape):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
 
     If the report template is `RESOURCE_COMPLIANCE_REPORT` or
     `CONTROL_COMPLIANCE_REPORT`, this API resource also describes the report
@@ -670,7 +672,8 @@ class ReportPlan(_SerdeShape):
     """
     The deployment status of a report plan. The statuses are:
 
-    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | COMPLETED`
+    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS |
+    COMPLETED`
     """
     creation_time: datetime | None = ...
     """
@@ -705,7 +708,9 @@ class ReportSetting(_SerdeShape):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT | SCAN_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT |
+    SCAN_JOB_REPORT`
     """
     framework_arns: list[str] | None = ...
     """The Amazon Resource Names (ARNs) of the frameworks a report covers."""
@@ -734,7 +739,9 @@ class ReportSettingDict(TypedDict, total=False):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT | SCAN_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT |
+    SCAN_JOB_REPORT`
     """
     framework_arns: Sequence[str] | None
     """The Amazon Resource Names (ARNs) of the frameworks a report covers."""
@@ -836,9 +843,7 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -1111,18 +1116,18 @@ class RestoreTestingPlanForCreate(_SerdeShape):
     you want a random recovery point, and you must indicate through
     `IncludeVaults` from which vaults the recovery points can be chosen.
 
-    `Algorithm` (*required*) Valid values: \"`LATEST_WITHIN_WINDOW`\" or
-    \"`RANDOM_WITHIN_WINDOW`\".
+    `Algorithm` (*required*) Valid values: "`LATEST_WITHIN_WINDOW`" or
+    "`RANDOM_WITHIN_WINDOW`".
 
-    `Recovery point types` (*required*) Valid values: \"`SNAPSHOT`\" and/or
-    \"`CONTINUOUS`\". Include `SNAPSHOT` to restore only snapshot recovery
+    `Recovery point types` (*required*) Valid values: "`SNAPSHOT`" and/or
+    "`CONTINUOUS`". Include `SNAPSHOT` to restore only snapshot recovery
     points; include `CONTINUOUS` to restore continuous recovery points
     (point in time restore / PITR); use both to restore either a snapshot or
     a continuous recovery point. The recovery point will be determined by
     the value for `Algorithm`.
 
     `IncludeVaults` (*required*). You must include one or more backup
-    vaults. Use the wildcard [\"*\"] or specific ARNs.
+    vaults. Use the wildcard ["*"] or specific ARNs.
 
     `SelectionWindowDays` (*optional*) Value must be an integer (in days)
     from 1 to 365. If not included, the value defaults to `30`.
@@ -1174,18 +1179,18 @@ class RestoreTestingPlanForCreateDict(TypedDict, total=False):
     you want a random recovery point, and you must indicate through
     `IncludeVaults` from which vaults the recovery points can be chosen.
 
-    `Algorithm` (*required*) Valid values: \"`LATEST_WITHIN_WINDOW`\" or
-    \"`RANDOM_WITHIN_WINDOW`\".
+    `Algorithm` (*required*) Valid values: "`LATEST_WITHIN_WINDOW`" or
+    "`RANDOM_WITHIN_WINDOW`".
 
-    `Recovery point types` (*required*) Valid values: \"`SNAPSHOT`\" and/or
-    \"`CONTINUOUS`\". Include `SNAPSHOT` to restore only snapshot recovery
+    `Recovery point types` (*required*) Valid values: "`SNAPSHOT`" and/or
+    "`CONTINUOUS`". Include `SNAPSHOT` to restore only snapshot recovery
     points; include `CONTINUOUS` to restore continuous recovery points
     (point in time restore / PITR); use both to restore either a snapshot or
     a continuous recovery point. The recovery point will be determined by
     the value for `Algorithm`.
 
     `IncludeVaults` (*required*). You must include one or more backup
-    vaults. Use the wildcard [\"*\"] or specific ARNs.
+    vaults. Use the wildcard ["*"] or specific ARNs.
 
     `SelectionWindowDays` (*optional*) Value must be an integer (in days)
     from 1 to 365. If not included, the value defaults to `30`.
@@ -1429,18 +1434,18 @@ class RestoreTestingRecoveryPointSelection(_SerdeShape):
     you want a random recovery point, and you must indicate through
     `IncludeVaults` from which vaults the recovery points can be chosen.
 
-    `Algorithm` (*required*) Valid values: \"`LATEST_WITHIN_WINDOW`\" or
-    \"`RANDOM_WITHIN_WINDOW`\".
+    `Algorithm` (*required*) Valid values: "`LATEST_WITHIN_WINDOW`" or
+    "`RANDOM_WITHIN_WINDOW`".
 
-    `Recovery point types` (*required*) Valid values: \"`SNAPSHOT`\" and/or
-    \"`CONTINUOUS`\". Include `SNAPSHOT` to restore only snapshot recovery
+    `Recovery point types` (*required*) Valid values: "`SNAPSHOT`" and/or
+    "`CONTINUOUS`". Include `SNAPSHOT` to restore only snapshot recovery
     points; include `CONTINUOUS` to restore continuous recovery points
     (point in time restore / PITR); use both to restore either a snapshot or
     a continuous recovery point. The recovery point will be determined by
     the value for `Algorithm`.
 
     `IncludeVaults` (*required*). You must include one or more backup
-    vaults. Use the wildcard [\"*\"] or specific ARNs.
+    vaults. Use the wildcard ["*"] or specific ARNs.
 
     `SelectionWindowDays` (*optional*) Value must be an integer (in days)
     from 1 to 365. If not included, the value defaults to `30`.
@@ -1453,8 +1458,8 @@ class RestoreTestingRecoveryPointSelection(_SerdeShape):
 
     algorithm: str | None = ...
     """
-    Acceptable values include \"LATEST_WITHIN_WINDOW\" or
-    \"RANDOM_WITHIN_WINDOW\"
+    Acceptable values include "LATEST_WITHIN_WINDOW" or
+    "RANDOM_WITHIN_WINDOW"
     """
     exclude_vaults: list[str] | None = ...
     """
@@ -1463,10 +1468,10 @@ class RestoreTestingRecoveryPointSelection(_SerdeShape):
     """
     include_vaults: list[str] | None = ...
     """
-    Accepted values include wildcard [\"*\"] or by specific ARNs or ARN
+    Accepted values include wildcard ["*"] or by specific ARNs or ARN
     wilcard replacement
-    [\"arn:aws:backup:us-west-2:123456789012:backup-vault:asdf\", ...]
-    [\"arn:aws:backup:*:*:backup-vault:asdf-*\", ...]
+    ["arn:aws:backup:us-west-2:123456789012:backup-vault:asdf", ...]
+    ["arn:aws:backup:*:*:backup-vault:asdf-*", ...]
     """
     recovery_point_types: list[str] | None = ...
     """
@@ -1490,8 +1495,8 @@ class RestoreTestingRecoveryPointSelectionDict(TypedDict, total=False):
 
     algorithm: str | None
     """
-    Acceptable values include \"LATEST_WITHIN_WINDOW\" or
-    \"RANDOM_WITHIN_WINDOW\"
+    Acceptable values include "LATEST_WITHIN_WINDOW" or
+    "RANDOM_WITHIN_WINDOW"
     """
     exclude_vaults: Sequence[str] | None
     """
@@ -1500,10 +1505,10 @@ class RestoreTestingRecoveryPointSelectionDict(TypedDict, total=False):
     """
     include_vaults: Sequence[str] | None
     """
-    Accepted values include wildcard [\"*\"] or by specific ARNs or ARN
+    Accepted values include wildcard ["*"] or by specific ARNs or ARN
     wilcard replacement
-    [\"arn:aws:backup:us-west-2:123456789012:backup-vault:asdf\", ...]
-    [\"arn:aws:backup:*:*:backup-vault:asdf-*\", ...]
+    ["arn:aws:backup:us-west-2:123456789012:backup-vault:asdf", ...]
+    ["arn:aws:backup:*:*:backup-vault:asdf-*", ...]
     """
     recovery_point_types: Sequence[str] | None
     """
@@ -1541,12 +1546,11 @@ class RestoreTestingSelectionForCreate(_SerdeShape):
     and one of the following:
 
     - `ProtectedResourceArns`
-
     - `ProtectedResourceConditions`
 
     Each protected resource type can have one single value.
 
-    A restore testing selection can include a wildcard value (\"*\") for
+    A restore testing selection can include a wildcard value ("*") for
     `ProtectedResourceArns` along with `ProtectedResourceConditions`.
     Alternatively, you can include up to 30 specific protected resource ARNs
     in `ProtectedResourceArns`.
@@ -1571,7 +1575,8 @@ class RestoreTestingSelectionForCreate(_SerdeShape):
     """
     If you have included the wildcard in ProtectedResourceArns, you can
     include resource conditions, such as
-    `ProtectedResourceConditions: { StringEquals: [{ key: "XXXX", value: "YYYY" }]`.
+    `ProtectedResourceConditions: { StringEquals: [{ key: "XXXX", value:
+    "YYYY" }]`.
     """
     protected_resource_type: str
     """
@@ -1581,23 +1586,14 @@ class RestoreTestingSelectionForCreate(_SerdeShape):
     Supported resource types accepted include:
 
     - `Aurora` for Amazon Aurora
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `S3` for Amazon S3
     """
     restore_metadata_overrides: dict[str, str] | None = ...
@@ -1646,7 +1642,8 @@ class RestoreTestingSelectionForCreateDict(TypedDict, total=False):
     """
     If you have included the wildcard in ProtectedResourceArns, you can
     include resource conditions, such as
-    `ProtectedResourceConditions: { StringEquals: [{ key: "XXXX", value: "YYYY" }]`.
+    `ProtectedResourceConditions: { StringEquals: [{ key: "XXXX", value:
+    "YYYY" }]`.
     """
     protected_resource_type: Required[str]
     """
@@ -1656,23 +1653,14 @@ class RestoreTestingSelectionForCreateDict(TypedDict, total=False):
     Supported resource types accepted include:
 
     - `Aurora` for Amazon Aurora
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `S3` for Amazon S3
     """
     restore_metadata_overrides: Mapping[str, str] | None
@@ -2325,9 +2313,7 @@ class ServiceUnavailableException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -2410,9 +2396,9 @@ class StartBackupJobInput(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -2442,7 +2428,6 @@ class StartBackupJobInput(_SerdeShape):
     Resource types that support backup indexes include:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
 
     Index can have 1 of 2 possible values, either `ENABLED` or `DISABLED`.
@@ -2526,9 +2511,9 @@ class StartBackupJobInputDict(TypedDict, total=False):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -2558,7 +2543,6 @@ class StartBackupJobInputDict(TypedDict, total=False):
     Resource types that support backup indexes include:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
 
     Index can have 1 of 2 possible values, either `ENABLED` or `DISABLED`.
@@ -2814,52 +2798,37 @@ class StartRestoreJobInput(_SerdeShape):
     following:
 
     - [Metadata for Amazon
-      Aurora](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-aur.html#aur-restore-cli)
-
+    Aurora](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-aur.html#aur-restore-cli)
     - [Metadata for Amazon
-      DocumentDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-docdb.html#docdb-restore-cli)
-
+    DocumentDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-docdb.html#docdb-restore-cli)
     - [Metadata for
-      CloudFormation](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-application-stacks.html#restoring-cfn-cli)
-
+    CloudFormation](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-application-stacks.html#restoring-cfn-cli)
     - [Metadata for Amazon
-      DynamoDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-dynamodb.html#ddb-restore-cli)
-
+    DynamoDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-dynamodb.html#ddb-restore-cli)
     - [Metadata for Amazon
-      EBS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ebs.html#ebs-restore-cli)
-
+    EBS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ebs.html#ebs-restore-cli)
     - [Metadata for Amazon
-      EC2](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html#restoring-ec2-cli)
-
+    EC2](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html#restoring-ec2-cli)
     - [Metadata for Amazon
-      EFS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-efs.html#efs-restore-cli)
-
+    EFS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-efs.html#efs-restore-cli)
     - [Metadata for Amazon
-      EKS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-eks.html#eks-restore-backup-section)
-
+    EKS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-eks.html#eks-restore-backup-section)
     - [Metadata for Amazon
-      FSx](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-fsx.html#fsx-restore-cli)
-
+    FSx](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-fsx.html#fsx-restore-cli)
     - [Metadata for Amazon
-      Neptune](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-nep.html#nep-restore-cli)
-
+    Neptune](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-nep.html#nep-restore-cli)
     - [Metadata for Amazon
-      RDS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-rds.html#rds-restore-cli)
-
+    RDS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-rds.html#rds-restore-cli)
     - [Metadata for Amazon
-      Redshift](https://docs.aws.amazon.com/aws-backup/latest/devguide/redshift-restores.html#redshift-restore-api)
-
+    Redshift](https://docs.aws.amazon.com/aws-backup/latest/devguide/redshift-restores.html#redshift-restore-api)
     - [Metadata for Storage
-      Gateway](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-storage-gateway.html#restoring-sgw-cli)
-
+    Gateway](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-storage-gateway.html#restoring-sgw-cli)
     - [Metadata for Amazon
-      S3](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-cli)
-
+    S3](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-cli)
     - [Metadata for Amazon
-      Timestream](https://docs.aws.amazon.com/aws-backup/latest/devguide/timestream-restore.html#timestream-restore-api)
-
+    Timestream](https://docs.aws.amazon.com/aws-backup/latest/devguide/timestream-restore.html#timestream-restore-api)
     - [Metadata for virtual
-      machines](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-vm.html#vm-restore-cli)
+    machines](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-vm.html#vm-restore-cli)
     """
     iam_role_arn: str | None = ...
     """
@@ -2882,35 +2851,20 @@ class StartRestoreJobInput(_SerdeShape):
     resources:
 
     - `Aurora` - Amazon Aurora
-
     - `DocumentDB` - Amazon DocumentDB
-
     - `CloudFormation` - CloudFormation
-
     - `DynamoDB` - Amazon DynamoDB
-
     - `EBS` - Amazon Elastic Block Store
-
     - `EC2` - Amazon Elastic Compute Cloud
-
     - `EFS` - Amazon Elastic File System
-
     - `EKS` - Amazon Elastic Kubernetes Service
-
     - `FSx` - Amazon FSx
-
     - `Neptune` - Amazon Neptune
-
     - `RDS` - Amazon Relational Database Service
-
     - `Redshift` - Amazon Redshift
-
     - `Storage Gateway` - Storage Gateway
-
     - `S3` - Amazon Simple Storage Service
-
     - `Timestream` - Amazon Timestream
-
     - `VirtualMachine` - Virtual machines
     """
     copy_source_tags_to_restored_resource: bool | None = ...
@@ -2943,52 +2897,37 @@ class StartRestoreJobInputDict(TypedDict, total=False):
     following:
 
     - [Metadata for Amazon
-      Aurora](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-aur.html#aur-restore-cli)
-
+    Aurora](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-aur.html#aur-restore-cli)
     - [Metadata for Amazon
-      DocumentDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-docdb.html#docdb-restore-cli)
-
+    DocumentDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-docdb.html#docdb-restore-cli)
     - [Metadata for
-      CloudFormation](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-application-stacks.html#restoring-cfn-cli)
-
+    CloudFormation](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-application-stacks.html#restoring-cfn-cli)
     - [Metadata for Amazon
-      DynamoDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-dynamodb.html#ddb-restore-cli)
-
+    DynamoDB](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-dynamodb.html#ddb-restore-cli)
     - [Metadata for Amazon
-      EBS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ebs.html#ebs-restore-cli)
-
+    EBS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ebs.html#ebs-restore-cli)
     - [Metadata for Amazon
-      EC2](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html#restoring-ec2-cli)
-
+    EC2](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html#restoring-ec2-cli)
     - [Metadata for Amazon
-      EFS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-efs.html#efs-restore-cli)
-
+    EFS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-efs.html#efs-restore-cli)
     - [Metadata for Amazon
-      EKS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-eks.html#eks-restore-backup-section)
-
+    EKS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-eks.html#eks-restore-backup-section)
     - [Metadata for Amazon
-      FSx](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-fsx.html#fsx-restore-cli)
-
+    FSx](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-fsx.html#fsx-restore-cli)
     - [Metadata for Amazon
-      Neptune](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-nep.html#nep-restore-cli)
-
+    Neptune](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-nep.html#nep-restore-cli)
     - [Metadata for Amazon
-      RDS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-rds.html#rds-restore-cli)
-
+    RDS](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-rds.html#rds-restore-cli)
     - [Metadata for Amazon
-      Redshift](https://docs.aws.amazon.com/aws-backup/latest/devguide/redshift-restores.html#redshift-restore-api)
-
+    Redshift](https://docs.aws.amazon.com/aws-backup/latest/devguide/redshift-restores.html#redshift-restore-api)
     - [Metadata for Storage
-      Gateway](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-storage-gateway.html#restoring-sgw-cli)
-
+    Gateway](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-storage-gateway.html#restoring-sgw-cli)
     - [Metadata for Amazon
-      S3](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-cli)
-
+    S3](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-cli)
     - [Metadata for Amazon
-      Timestream](https://docs.aws.amazon.com/aws-backup/latest/devguide/timestream-restore.html#timestream-restore-api)
-
+    Timestream](https://docs.aws.amazon.com/aws-backup/latest/devguide/timestream-restore.html#timestream-restore-api)
     - [Metadata for virtual
-      machines](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-vm.html#vm-restore-cli)
+    machines](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-vm.html#vm-restore-cli)
     """
     iam_role_arn: str | None
     """
@@ -3011,35 +2950,20 @@ class StartRestoreJobInputDict(TypedDict, total=False):
     resources:
 
     - `Aurora` - Amazon Aurora
-
     - `DocumentDB` - Amazon DocumentDB
-
     - `CloudFormation` - CloudFormation
-
     - `DynamoDB` - Amazon DynamoDB
-
     - `EBS` - Amazon Elastic Block Store
-
     - `EC2` - Amazon Elastic Compute Cloud
-
     - `EFS` - Amazon Elastic File System
-
     - `EKS` - Amazon Elastic Kubernetes Service
-
     - `FSx` - Amazon FSx
-
     - `Neptune` - Amazon Neptune
-
     - `RDS` - Amazon Relational Database Service
-
     - `Redshift` - Amazon Redshift
-
     - `Storage Gateway` - Storage Gateway
-
     - `S3` - Amazon Simple Storage Service
-
     - `Timestream` - Amazon Timestream
-
     - `VirtualMachine` - Virtual machines
     """
     copy_source_tags_to_restored_resource: bool | None
@@ -3114,7 +3038,6 @@ class StartScanJobInput(_SerdeShape):
     Includes:
 
     - `FULL_SCAN` will scan the entire data lineage within the backup.
-
     - `INCREMENTAL_SCAN` will scan the data difference between the target
       recovery point and base recovery point ARN.
     """
@@ -3170,7 +3093,6 @@ class StartScanJobInputDict(TypedDict, total=False):
     Includes:
 
     - `FULL_SCAN` will scan the entire data lineage within the backup.
-
     - `INCREMENTAL_SCAN` will scan the data difference between the target
       recovery point and base recovery point ARN.
     """
@@ -3623,7 +3545,8 @@ class UpdateGlobalSettingsInput(_SerdeShape):
 
     A value for `isCrossAccountBackupEnabled`. Values can be true or false.
     Example:
-    `update-global-settings --global-settings isCrossAccountBackupEnabled=false`.
+    `update-global-settings --global-settings
+    isCrossAccountBackupEnabled=false`.
 
     A value for Multi-party approval, styled as `isMpaEnabled`. Values can
     be true or false. Example:
@@ -3631,7 +3554,8 @@ class UpdateGlobalSettingsInput(_SerdeShape):
 
     A value for Backup Service-Linked Role creation, styled as
     `isDelegatedAdministratorEnabled`. Values can be true or false. Example:
-    `update-global-settings --global-settings isDelegatedAdministratorEnabled=false`.
+    `update-global-settings --global-settings
+    isDelegatedAdministratorEnabled=false`.
     """
 
 class UpdateGlobalSettingsInputDict(TypedDict, total=False):
@@ -3643,7 +3567,8 @@ class UpdateGlobalSettingsInputDict(TypedDict, total=False):
 
     A value for `isCrossAccountBackupEnabled`. Values can be true or false.
     Example:
-    `update-global-settings --global-settings isCrossAccountBackupEnabled=false`.
+    `update-global-settings --global-settings
+    isCrossAccountBackupEnabled=false`.
 
     A value for Multi-party approval, styled as `isMpaEnabled`. Values can
     be true or false. Example:
@@ -3651,7 +3576,8 @@ class UpdateGlobalSettingsInputDict(TypedDict, total=False):
 
     A value for Backup Service-Linked Role creation, styled as
     `isDelegatedAdministratorEnabled`. Values can be true or false. Example:
-    `update-global-settings --global-settings isDelegatedAdministratorEnabled=false`.
+    `update-global-settings --global-settings
+    isDelegatedAdministratorEnabled=false`.
     """
 
 @dataclass(kw_only=True)
@@ -3796,9 +3722,9 @@ class UpdateRecoveryPointLifecycleInput(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
     """
 
@@ -3824,9 +3750,9 @@ class UpdateRecoveryPointLifecycleInputDict(TypedDict, total=False):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
     """
 
@@ -3852,9 +3778,9 @@ class UpdateRecoveryPointLifecycleOutput(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -3896,8 +3822,8 @@ class UpdateRegionSettingsInput(_SerdeShape):
     resource_type_management_preference: dict[str, bool] | None = ...
     """
     Enables or disables full Backup management of backups for a resource
-    type. To enable full Backup management for DynamoDB along with
-    [Backup's advanced DynamoDB backup
+    type. To enable full Backup management for DynamoDB along with [Backup's
+    advanced DynamoDB backup
     features](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html),
     follow the procedure to [enable advanced DynamoDB backup
     programmatically](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli).
@@ -3936,8 +3862,8 @@ class UpdateRegionSettingsInputDict(TypedDict, total=False):
     resource_type_management_preference: Mapping[str, bool] | None
     """
     Enables or disables full Backup management of backups for a resource
-    type. To enable full Backup management for DynamoDB along with
-    [Backup's advanced DynamoDB backup
+    type. To enable full Backup management for DynamoDB along with [Backup's
+    advanced DynamoDB backup
     features](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html),
     follow the procedure to [enable advanced DynamoDB backup
     programmatically](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli).
@@ -3993,7 +3919,8 @@ class UpdateReportPlanInput(_SerdeShape):
     The report template for the report. Reports are built using a report
     template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
 
     If the report template is `RESOURCE_COMPLIANCE_REPORT` or
     `CONTROL_COMPLIANCE_REPORT`, this API resource also describes the report
@@ -4033,7 +3960,8 @@ class UpdateReportPlanInputDict(TypedDict, total=False):
     The report template for the report. Reports are built using a report
     template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT`
 
     If the report template is `RESOURCE_COMPLIANCE_REPORT` or
     `CONTROL_COMPLIANCE_REPORT`, this API resource also describes the report

@@ -14,7 +14,7 @@ _s = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
+_N = "Name"
 _CI = "ChangeInfo"
 _I = "Id"
 _S = "Status"
@@ -52,6 +52,11 @@ _RN = "RecordName"
 _RTe = "RecordType"
 _Pr = "Protections"
 _DHZ = "DeleteHostedZone"
+_DKSKIe = "DeleteKeySigningKeyInput"
+_cDKSKRom = "com.amazonaws.route53#DeleteKeySigningKeyRequest"
+_DKSKOe = "DeleteKeySigningKeyOutput"
+_cDKSKRoma = "com.amazonaws.route53#DeleteKeySigningKeyResponse"
+_DKSKe = "DeleteKeySigningKey"
 _DQLCI = "DeleteQueryLoggingConfigInput"
 _cDQLCR = "com.amazonaws.route53#DeleteQueryLoggingConfigRequest"
 _DQLCO = "DeleteQueryLoggingConfigOutput"
@@ -222,9 +227,49 @@ _HZCo = "HostedZoneCount"
 _GHZCO = "GetHostedZoneCountOutput"
 _cGHZCRo = "com.amazonaws.route53#GetHostedZoneCountResponse"
 _GHZC = "GetHostedZoneCount"
-_HZLT = "HostedZoneLimitType"
-_MRBZ = "MAX_RRSETS_BY_ZONE"
-_MVABZ = "MAX_VPCS_ASSOCIATED_BY_ZONE"
+
+DELETE_KEY_SIGNING_KEY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DKSKIe,
+    {_sSI: _cDKSKRom, _sm: None},
+    (_HZI, _N),
+    ((lambda: schemas.RESOURCE_ID, 9), (lambda: schemas.SIGNING_KEY_NAME, 9)),
+)
+
+DELETE_KEY_SIGNING_KEY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DKSKOe,
+    {_sSI: _cDKSKRoma, _smi: None},
+    (_CI,),
+    ((lambda: schemas.CHANGE_INFO, 1),),
+)
+
+DELETE_KEY_SIGNING_KEY: StaticOperationSchema = (
+    23,
+    n0,
+    _DKSKe,
+    {
+        _smith: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/2013-04-01/keysigningkey/{HostedZoneId}/{Name}",
+                "code": 200,
+            }
+        )
+    },
+    DELETE_KEY_SIGNING_KEY_INPUT,
+    DELETE_KEY_SIGNING_KEY_OUTPUT,
+    (
+        lambda: schemas.CONCURRENT_MODIFICATION,
+        lambda: schemas.INVALID_INPUT,
+        lambda: schemas.INVALID_KEY_SIGNING_KEY_STATUS,
+        lambda: schemas.INVALID_KMS_ARN,
+        lambda: schemas.INVALID_SIGNING_STATUS,
+        lambda: schemas.NO_SUCH_KEY_SIGNING_KEY,
+    ),
+)
 
 DELETE_QUERY_LOGGING_CONFIG_INPUT: StaticSchema = (
     18,
@@ -745,6 +790,9 @@ GET_CHANGE: StaticOperationSchema = (
     n0,
     _GC,
     {
+        _smith: MappingProxyType(
+            {"method": "GET", "uri": "/2013-04-01/change/{Id}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "ResourceRecordSetsChanged": MappingProxyType(
@@ -771,9 +819,6 @@ GET_CHANGE: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smith: MappingProxyType(
-            {"method": "GET", "uri": "/2013-04-01/change/{Id}", "code": 200}
         ),
     },
     GET_CHANGE_INPUT,
@@ -1110,6 +1155,13 @@ GET_HEALTH_CHECK_SOURCE: StaticOperationSchema = (
     n0,
     _GHCS,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2013-04-01/healthchecksource/{HealthCheckSourceId}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "HealthCheckSourceCreated": MappingProxyType(
@@ -1206,13 +1258,6 @@ GET_HEALTH_CHECK_SOURCE: StaticOperationSchema = (
                         "minDelay": 15,
                     }
                 ),
-            }
-        ),
-        _smith: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2013-04-01/healthchecksource/{HealthCheckSourceId}",
-                "code": 200,
             }
         ),
     },
@@ -1417,7 +1462,7 @@ GET_HOSTED_ZONE_COUNT_OUTPUT: StaticSchema = (
     _GHZCO,
     {_sSI: _cGHZCRo, _smi: None},
     (_HZCo,),
-    ((lambda: HOSTED_ZONE_COUNT, 1),),
+    ((lambda: schemas.HOSTED_ZONE_COUNT, 1),),
 )
 
 GET_HOSTED_ZONE_COUNT: StaticOperationSchema = (
@@ -1432,15 +1477,4 @@ GET_HOSTED_ZONE_COUNT: StaticOperationSchema = (
     GET_HOSTED_ZONE_COUNT_INPUT,
     GET_HOSTED_ZONE_COUNT_OUTPUT,
     (lambda: schemas.INVALID_INPUT,),
-)
-
-HOSTED_ZONE_COUNT: StaticSchema = (8, n0, _HZCo, 0)
-
-HOSTED_ZONE_LIMIT_TYPE: StaticSchema = (
-    14,
-    n0,
-    _HZLT,
-    0,
-    (_MRBZ, _MVABZ),
-    ((-1, {_sV: _MRBZ}), (-1, {_sV: _MVABZ})),
 )

@@ -93,11 +93,9 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
 
     - Automatically invoke an Lambda function to update DNS entries when an
       event notifies you that Amazon EC2 instance enters the running state.
-
     - Direct specific API records from CloudTrail to an Amazon Kinesis data
       stream for detailed analysis of potential security or availability
       risks.
-
     - Periodically invoke a built-in target to create a snapshot of an
       Amazon EBS volume.
 
@@ -275,12 +273,13 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         Replayed events are not sent to an archive.
 
         Warning:
-            If you have specified that EventBridge use a customer managed key for
-            encrypting the source event bus, we strongly recommend you also specify
-            a customer managed key for any archives for the event bus as well.
+            If you have specified that EventBridge use a customer managed key
+            for encrypting the source event bus, we strongly recommend you also
+            specify a customer managed key for any archives for the event bus as
+            well.
 
             For more information, see [Encrypting
-            archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
             in the *Amazon EventBridge User Guide*.
 
         Args:
@@ -372,10 +371,10 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         Creates a global endpoint. Global endpoints improve your application's
         availability by making it regional-fault tolerant. To do this, you
         define a primary and secondary Region with event buses in each Region.
-        You also create a Amazon Route 53 health check that will tell
-        EventBridge to route events to the secondary Region when an
-        \"unhealthy\" state is encountered and events will be routed back to the
-        primary Region when the health check reports a \"healthy\" state.
+        You also create a Amazon Route 53 health check that will tell
+        EventBridge to route events to the secondary Region when an \"unhealthy\"
+        state is encountered and events will be routed back to the primary
+        Region when the health check reports a \"healthy\" state.
 
         Args:
             plugins:
@@ -479,7 +478,7 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
 
         Partner event source names follow this format:
 
-        ` `*`partner_name`*`/`*`event_namespace`*`/`*`event_name`*` `
+        ` partner_name/event_namespace/event_name `
 
         - *partner_name* is determined during partner registration, and
           identifies the partner to Amazon Web Services customers.
@@ -760,7 +759,7 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         endpoints, see [Making applications Regional-fault tolerant with global
         endpoints and event
         replication](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-        in the Amazon EventBridge User Guide .
+        in the **Amazon EventBridge User Guide** .
 
         Args:
             plugins:
@@ -802,8 +801,8 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
     ) -> DeleteEventBusOutput:
         """
         Deletes the specified custom event bus or partner event bus. All rules
-        associated with this event bus need to be deleted. You can't delete
-        your account's default event bus.
+        associated with this event bus need to be deleted. You can't delete your
+        account's default event bus.
 
         Args:
             plugins:
@@ -1075,7 +1074,9 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         information about global endpoints, see [Making applications
         Regional-fault tolerant with global endpoints and event
         replication](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-        in the Amazon EventBridge User Guide .
+        in the
+
+        **Amazon EventBridge User Guide** .
 
         Args:
             plugins:
@@ -1352,8 +1353,8 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         **kwargs: _Unpack[_models.DisableRuleInputDict],
     ) -> DisableRuleOutput:
         """
-        Disables the specified rule. A disabled rule won't match any events,
-        and won't self-trigger if it has a schedule expression.
+        Disables the specified rule. A disabled rule won't match any events, and
+        won't self-trigger if it has a schedule expression.
 
         When you disable a rule, incoming events might continue to match to the
         disabled rule. Allow a short period of time for changes to take effect.
@@ -1574,7 +1575,9 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         information about global endpoints, see [Making applications
         Regional-fault tolerant with global endpoints and event
         replication](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-        in the Amazon EventBridge User Guide .
+        in the
+
+        **Amazon EventBridge User Guide** .
 
         Args:
             plugins:
@@ -2022,7 +2025,7 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         the entry size before you send the events. For more information, see
         [Calculating PutEvents event entry
         size](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.html#eb-putevent-size)
-        in the Amazon EventBridge User Guide .
+        in the **Amazon EventBridge User Guide** .
 
         PutEvents accepts the data in JSON format. For the JSON number (integer)
         data type, the constraints are: a minimum value of
@@ -2124,8 +2127,8 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         triggered by these events arriving to an event bus in your account.
 
         For another account to send events to your account, that external
-        account must have an EventBridge rule with your account's event bus as
-        a target.
+        account must have an EventBridge rule with your account's event bus as a
+        target.
 
         To enable multiple Amazon Web Services accounts to put events to your
         event bus, run `PutPermission` once for each of these accounts. Or, if
@@ -2308,17 +2311,14 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         For a list of services you can configure as targets for events, see
         [EventBridge
         targets](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html)
-        in the Amazon EventBridge User Guide .
+        in the **Amazon EventBridge User Guide** .
 
         Creating rules with built-in targets is supported only in the Amazon Web
         Services Management Console. The built-in targets are:
 
         - `Amazon EBS CreateSnapshot API call`
-
         - `Amazon EC2 RebootInstances API call`
-
         - `Amazon EC2 StopInstances API call`
-
         - `Amazon EC2 TerminateInstances API call`
 
         For some target types, `PutTargets` provides target-specific parameters.
@@ -2332,14 +2332,13 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
 
         - For Lambda and Amazon SNS resources, EventBridge relies on
           resource-based policies.
-
         - For EC2 instances, Kinesis Data Streams, Step Functions state machines
           and API Gateway APIs, EventBridge relies on IAM roles that you specify
           in the `RoleARN` argument in `PutTargets`.
 
         For more information, see [Authentication and Access
         Control](https://docs.aws.amazon.com/eventbridge/latest/userguide/auth-and-access-control-eventbridge.html)
-        in the Amazon EventBridge User Guide .
+        in the **Amazon EventBridge User Guide** .
 
         If another Amazon Web Services account is in the same region and has
         granted you permission (using `PutPermission`), you can send events to
@@ -2381,15 +2380,12 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
           the entire event is passed to the target in JSON format (unless the
           target is Amazon EC2 Run Command or Amazon ECS task, in which case
           nothing from the event is passed to the target).
-
         - If **Input** is specified in the form of valid JSON, then the matched
           event is overridden with this constant.
-
         - If **InputPath** is specified in the form of JSONPath (for example,
           `$.detail`), then only the part of the event specified in the path is
           passed to the target (for example, only the detail part of the event
           is passed).
-
         - If **InputTransformer** is specified, then one or more specified
           JSONPaths are extracted from the event and used as values in a
           template that you specify as the input to the target.
@@ -2495,9 +2491,9 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         triggered, those targets are no longer be invoked.
 
         Note:
-            A successful execution of `RemoveTargets` doesn't guarantee all targets
-            are removed from the rule, it means that the target(s) listed in the
-            request are removed.
+            A successful execution of `RemoveTargets` doesn't guarantee all
+            targets are removed from the rule, it means that the target(s)
+            listed in the request are removed.
 
         When you remove a target, when the associated rule triggers, removed
         targets might continue to be invoked. Allow a short period of time for
@@ -2872,7 +2868,7 @@ class AsyncEventBridgeClient(AsyncAwsClient[AsyncEventBridgeConfig]):
         endpoints, see [Making applications Regional-fault tolerant with global
         endpoints and event
         replication](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-        in the Amazon EventBridge User Guide .
+        in the **Amazon EventBridge User Guide** .
 
         Args:
             plugins:

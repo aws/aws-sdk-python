@@ -106,24 +106,19 @@ class TextractClient(AwsClient[TextractConfig]):
           and a VALUE `Block` object. For example, *Name: Ana Silva Carolina*
           contains a key and value. *Name:* is the key. *Ana Silva Carolina* is
           the value.
-
         - Table and table cell data. A TABLE `Block` object contains information
           about a detected table. A CELL `Block` object is returned for each
           cell in a table.
-
         - Lines and words of text. A LINE `Block` object contains one or more
           WORD `Block` objects. All lines and words that are detected in the
-          document are returned (including text that doesn't have a
-          relationship with the value of `FeatureTypes`).
-
+          document are returned (including text that doesn't have a relationship
+          with the value of `FeatureTypes`).
         - Signatures. A SIGNATURE `Block` object contains the location
           information of a signature in a document. If used in conjunction with
           forms or tables, a signature can be given a Key-Value pairing or be
           detected in the cell of a table.
-
         - Query. A QUERY Block object contains the query text, alias and link to
           the associated Query results block object.
-
         - Query Result. A QUERY_RESULT Block object contains the answer to the
           query and an ID that connects it to the query asked. This Block also
           contains a confidence score.
@@ -191,7 +186,6 @@ class TextractClient(AwsClient[TextractConfig]):
         - `LineItemGroups`- A data set containing `LineItems` which store
           information about the lines of text, such as an item purchased and its
           price on a receipt.
-
         - `SummaryFields`- Contains all other information a receipt, such as
           header information or the vendors name.
 
@@ -875,29 +869,25 @@ class TextractClient(AwsClient[TextractConfig]):
           and a VALUE `Block` object. For example, *Name: Ana Silva Carolina*
           contains a key and value. *Name:* is the key. *Ana Silva Carolina* is
           the value.
-
         - Table and table cell data. A TABLE `Block` object contains information
           about a detected table. A CELL `Block` object is returned for each
           cell in a table.
-
         - Lines and words of text. A LINE `Block` object contains one or more
           WORD `Block` objects. All lines and words that are detected in the
-          document are returned (including text that doesn't have a
-          relationship with the value of the `StartDocumentAnalysis`
-          `FeatureTypes` input parameter).
-
+          document are returned (including text that doesn't have a relationship
+          with the value of the `StartDocumentAnalysis` `FeatureTypes` input
+          parameter).
         - Query. A QUERY Block object contains the query text, alias and link to
           the associated Query results block object.
-
         - Query Results. A QUERY_RESULT Block object contains the answer to the
           query and an ID that connects it to the query asked. This Block also
           contains a confidence score.
 
         Note:
             While processing a document with queries, look out for
-            `INVALID_REQUEST_PARAMETERS` output. This indicates that either the per
-            page query limit has been exceeded or that the operation is trying to
-            query a page in the document which doesn't exist.
+            `INVALID_REQUEST_PARAMETERS` output. This indicates that either the
+            per page query limit has been exceeded or that the operation is
+            trying to query a page in the document which doesn’t exist.
 
         Selection elements such as check boxes and option buttons (radio
         buttons) can be detected in form data and in tables. A SELECTION_ELEMENT
@@ -909,8 +899,8 @@ class TextractClient(AwsClient[TextractConfig]):
         value of `NextToken` in the operation response contains a pagination
         token for getting the next set of results. To get the next page of
         results, call `GetDocumentAnalysis`, and populate the `NextToken`
-        request parameter with the token value that's returned from the
-        previous call to `GetDocumentAnalysis`.
+        request parameter with the token value that's returned from the previous
+        call to `GetDocumentAnalysis`.
 
         For more information, see [Document Text
         Analysis](https://docs.aws.amazon.com/textract/latest/dg/how-it-works-analyzing.html).
@@ -1026,8 +1016,8 @@ class TextractClient(AwsClient[TextractConfig]):
         value of `NextToken` in the operation response contains a pagination
         token for getting the next set of results. To get the next page of
         results, call `GetDocumentTextDetection`, and populate the `NextToken`
-        request parameter with the token value that's returned from the
-        previous call to `GetDocumentTextDetection`.
+        request parameter with the token value that's returned from the previous
+        call to `GetDocumentTextDetection`.
 
         For more information, see [Document Text
         Detection](https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html).
@@ -1092,8 +1082,8 @@ class TextractClient(AwsClient[TextractConfig]):
         value of `NextToken` in the operation response contains a pagination
         token for getting the next set of results. To get the next page of
         results, call `GetExpenseAnalysis`, and populate the `NextToken` request
-        parameter with the token value that's returned from the previous call
-        to `GetExpenseAnalysis`.
+        parameter with the token value that's returned from the previous call to
+        `GetExpenseAnalysis`.
 
         For more information, see [Analyzing Invoices and
         Receipts](https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html).
@@ -2007,9 +1997,7 @@ class TextractClient(AwsClient[TextractConfig]):
         job-id. In the directory there are 3 sub-directories:
 
         - detailedResponse (contains the GetLendingAnalysis response)
-
         - summaryResponse (for the GetLendingAnalysisSummary response)
-
         - splitDocuments (documents split across logical boundaries)
 
         Args:

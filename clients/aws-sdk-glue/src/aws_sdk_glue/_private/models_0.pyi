@@ -141,7 +141,7 @@ from ..models import (
     LongColumnStatisticsDataDict,
     ManagedCrawlerDetails,
     ManagedCrawlerDetailsDict,
-    Mapping as _aws_sdk_glue_models_Mapping,
+    Mapping as ___models_Mapping,
     MappingDict,
     Merge,
     MergeDict,
@@ -812,7 +812,7 @@ class ApplyMapping(_SerdeShape):
     """The name of the transform node."""
     inputs: list[str]
     """The data inputs identified by their node names."""
-    mapping: list[_aws_sdk_glue_models_Mapping]
+    mapping: list[___models_Mapping]
     """
     Specifies the mapping of data property keys in the data source to data
     property keys in the data target.
@@ -825,7 +825,7 @@ class ApplyMappingDict(TypedDict, total=False):
     """The name of the transform node."""
     inputs: Required[Sequence[str]]
     """The data inputs identified by their node names."""
-    mapping: Required[Sequence[_aws_sdk_glue_models_Mapping | MappingDict]]
+    mapping: Required[Sequence[___models_Mapping | MappingDict]]
     """
     Specifies the mapping of data property keys in the data source to data
     property keys in the data target.
@@ -1320,30 +1320,30 @@ class AutoDataQualityDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class AutoUpgradeMetadata(_SerdeShape):
     """
-    `<text>`{=html}The auto-upgrade assessment information for a job
-    configured with glueVersion=auto.`</text>`{=html}
+    `<text>`The auto-upgrade assessment information for a job configured
+    with glueVersion=auto.`</text>`
     """
 
     target_version: str | None = ...
     """
-    `<text>`{=html}The target Glue runtime version the job is being upgraded
-    to.`</text>`{=html}
+    `<text>`The target Glue runtime version the job is being upgraded
+    to.`</text>`
     """
     source_version: str | None = ...
     """
-    `<text>`{=html}The source Glue runtime version the job was running
-    before auto-version was enabled.`</text>`{=html}
+    `<text>`The source Glue runtime version the job was running before
+    auto-version was enabled.`</text>`
     """
     status: str | None = ...
     """
-    `<text>`{=html}The current auto-upgrade lifecycle status (OBSERVING,
-    UPGRADING, UPGRADE_SUCCEEDED, UPGRADE_FAILED, STOPPED,
-    WAITING_FOR_CONSENT).`</text>`{=html}
+    `<text>`The current auto-upgrade lifecycle status (OBSERVING, UPGRADING,
+    UPGRADE_SUCCEEDED, UPGRADE_FAILED, STOPPED,
+    WAITING_FOR_CONSENT).`</text>`
     """
     analysis_id: str | None = ...
     """
-    `<text>`{=html}The unique identifier of the auto-upgrade assessment
-    analysis.`</text>`{=html}
+    `<text>`The unique identifier of the auto-upgrade assessment
+    analysis.`</text>`
     """
 
 class AutoUpgradeStatus(UnknownEnumMixin, StrEnum):
@@ -1371,15 +1371,11 @@ class BackfillError(_SerdeShape):
     most common set of errors that can occur are categorized as follows:
 
     - EncryptedPartitionError: The partitions are encrypted.
-
     - InvalidPartitionTypeDataError: The partition value doesn't match the
       data type for that partition column.
-
     - MissingPartitionValueError: The partitions are encrypted.
-
     - UnsupportedPartitionCharacterError: Characters inside the partition
       value are not supported. For example: U+0000 , U+0001, U+0002.
-
     - InternalError: Any error which does not belong to other error codes.
     """
 
@@ -2625,13 +2621,10 @@ class Blueprint(_SerdeShape):
     """
     The status of the blueprint registration.
 
-    - Creating --- The blueprint registration is in progress.
-
-    - Active --- The blueprint has been successfully registered.
-
-    - Updating --- An update to the blueprint registration is in progress.
-
-    - Failed --- The blueprint registration failed.
+    - Creating — The blueprint registration is in progress.
+    - Active — The blueprint has been successfully registered.
+    - Updating — An update to the blueprint registration is in progress.
+    - Failed — The blueprint registration failed.
     """
     error_message: str | None = ...
     """An error message."""
@@ -2669,13 +2662,10 @@ class BlueprintRun(_SerdeShape):
     """
     The state of the blueprint run. Possible values are:
 
-    - Running --- The blueprint run is in progress.
-
-    - Succeeded --- The blueprint run completed successfully.
-
-    - Failed --- The blueprint run failed and rollback is complete.
-
-    - Rolling Back --- The blueprint run failed and rollback is in progress.
+    - Running — The blueprint run is in progress.
+    - Succeeded — The blueprint run completed successfully.
+    - Failed — The blueprint run failed and rollback is complete.
+    - Rolling Back — The blueprint run failed and rollback is in progress.
     """
     started_on: datetime | None = ...
     """The date and time that the blueprint run started."""
@@ -3767,10 +3757,10 @@ class CodeGenConfigurationNode(_SerdeShape):
     drop_null_fields: DropNullFields | None = ...
     """
     Specifies a transform that removes columns from the dataset if all
-    values in the column are 'null'. By default, Glue Studio will
-    recognize null objects, but some values such as empty strings, strings
-    that are \"null\", -1 integers or other placeholders such as zeros, are
-    not automatically recognized as nulls.
+    values in the column are 'null'. By default, Glue Studio will recognize
+    null objects, but some values such as empty strings, strings that are
+    "null", -1 integers or other placeholders such as zeros, are not
+    automatically recognized as nulls.
     """
     merge: Merge | None = ...
     """
@@ -4044,10 +4034,10 @@ class CodeGenConfigurationNodeDict(TypedDict, total=False):
     drop_null_fields: DropNullFields | DropNullFieldsDict | None
     """
     Specifies a transform that removes columns from the dataset if all
-    values in the column are 'null'. By default, Glue Studio will
-    recognize null objects, but some values such as empty strings, strings
-    that are \"null\", -1 integers or other placeholders such as zeros, are
-    not automatically recognized as nulls.
+    values in the column are 'null'. By default, Glue Studio will recognize
+    null objects, but some values such as empty strings, strings that are
+    "null", -1 integers or other placeholders such as zeros, are not
+    automatically recognized as nulls.
     """
     merge: Merge | MergeDict | None
     """
@@ -4876,8 +4866,8 @@ class ConfusionMatrix(_SerdeShape):
     """
     num_false_negatives: int | None = ...
     """
-    The number of matches in the data that the transform didn't find, in
-    the confusion matrix for your transform.
+    The number of matches in the data that the transform didn't find, in the
+    confusion matrix for your transform.
     """
 
 @dataclass(kw_only=True)
@@ -4899,164 +4889,118 @@ class Connection(_SerdeShape):
 
     - `HOST` - The host URI: either the fully qualified domain name (FQDN)
       or the IPv4 address of the database host.
-
     - `PORT` - The port number, between 1024 and 65535, of the port on which
       the database host is listening for database connections.
-
     - `USER_NAME` - The name under which to log in to the database. The
-      value string for `USER_NAME` is \"`USERNAME`\".
-
+      value string for `USER_NAME` is "`USERNAME`".
     - `PASSWORD` - A password, if one is used, for the user name.
-
     - `ENCRYPTED_PASSWORD` - When you enable connection password protection
       by setting `ConnectionPasswordEncryption` in the Data Catalog
       encryption settings, this field stores the encrypted password.
-
     - `JDBC_DRIVER_JAR_URI` - The Amazon Simple Storage Service (Amazon S3)
       path of the JAR file that contains the JDBC driver to use.
-
     - `JDBC_DRIVER_CLASS_NAME` - The class name of the JDBC driver to use.
-
     - `JDBC_ENGINE` - The name of the JDBC engine to use.
-
     - `JDBC_ENGINE_VERSION` - The version of the JDBC engine to use.
-
     - `CONFIG_FILES` - (Reserved for future use.)
-
     - `INSTANCE_ID` - The instance ID to use.
-
     - `JDBC_CONNECTION_URL` - The URL for connecting to a JDBC data source.
-
     - `JDBC_ENFORCE_SSL` - A case-insensitive Boolean string (true, false)
       specifying whether Secure Sockets Layer (SSL) with hostname matching
       is enforced for the JDBC connection on the client. The default is
       false.
-
     - `CUSTOM_JDBC_CERT` - An Amazon S3 location specifying the customer's
       root certificate. Glue uses this root certificate to validate the
-      customer's certificate when connecting to the customer database. Glue
+      customer’s certificate when connecting to the customer database. Glue
       only handles X.509 certificates. The certificate provided must be
       DER-encoded and supplied in Base64 encoding PEM format.
-
     - `SKIP_CUSTOM_JDBC_CERT_VALIDATION` - By default, this is `false`. Glue
       validates the Signature algorithm and Subject Public Key Algorithm for
       the customer certificate. The only permitted algorithms for the
       Signature algorithm are SHA256withRSA, SHA384withRSA or SHA512withRSA.
-      For the Subject Public Key Algorithm, the key length must be at
-      least 2048. You can set the value of this property to `true` to skip
-      Glue's validation of the customer certificate.
-
+      For the Subject Public Key Algorithm, the key length must be at least
+    2048. You can set the value of this property to `true` to skip Glue’s
+      validation of the customer certificate.
     - `CUSTOM_JDBC_CERT_STRING` - A custom JDBC certificate string which is
       used for domain match or distinguished name match to prevent a
       man-in-the-middle attack. In Oracle database, this is used as the
       `SSL_SERVER_CERT_DN`; in Microsoft SQL Server, this is used as the
       `hostNameInCertificate`.
-
     - `CONNECTION_URL` - The URL for connecting to a general (non-JDBC) data
       source.
-
     - `SECRET_ID` - The secret ID used for the secret manager of
       credentials.
-
     - `CONNECTOR_URL` - The connector URL for a MARKETPLACE or CUSTOM
       connection.
-
     - `CONNECTOR_TYPE` - The connector type for a MARKETPLACE or CUSTOM
       connection.
-
     - `CONNECTOR_CLASS_NAME` - The connector class name for a MARKETPLACE or
       CUSTOM connection.
-
     - `KAFKA_BOOTSTRAP_SERVERS` - A comma-separated list of host and port
       pairs that are the addresses of the Apache Kafka brokers in a Kafka
       cluster to which a Kafka client will connect to and bootstrap itself.
-
     - `KAFKA_SSL_ENABLED` - Whether to enable or disable SSL on an Apache
-      Kafka connection. Default value is \"true\".
-
+      Kafka connection. Default value is "true".
     - `KAFKA_CUSTOM_CERT` - The Amazon S3 URL for the private CA cert file
       (.pem format). The default is an empty string.
-
     - `KAFKA_SKIP_CUSTOM_CERT_VALIDATION` - Whether to skip the validation
       of the CA cert file or not. Glue validates for three algorithms:
       SHA256withRSA, SHA384withRSA and SHA512withRSA. Default value is
-      \"false\".
-
+      "false".
     - `KAFKA_CLIENT_KEYSTORE` - The Amazon S3 location of the client
       keystore file for Kafka client side authentication (Optional).
-
     - `KAFKA_CLIENT_KEYSTORE_PASSWORD` - The password to access the provided
       keystore (Optional).
-
     - `KAFKA_CLIENT_KEY_PASSWORD` - A keystore can consist of multiple keys,
       so this is the password to access the client key to be used with the
       Kafka server side key (Optional).
-
     - `ENCRYPTED_KAFKA_CLIENT_KEYSTORE_PASSWORD` - The encrypted version of
       the Kafka client keystore password (if the user has the Glue encrypt
       passwords setting selected).
-
     - `ENCRYPTED_KAFKA_CLIENT_KEY_PASSWORD` - The encrypted version of the
       Kafka client key password (if the user has the Glue encrypt passwords
       setting selected).
-
     - `KAFKA_SASL_MECHANISM` - `"SCRAM-SHA-512"`, `"GSSAPI"`,
       `"AWS_MSK_IAM"`, or `"PLAIN"`. These are the supported [SASL
-      Mechanisms](https://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml).
-
+    Mechanisms](https://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml).
     - `KAFKA_SASL_PLAIN_USERNAME` - A plaintext username used to
-      authenticate with the \"PLAIN\" mechanism.
-
+      authenticate with the "PLAIN" mechanism.
     - `KAFKA_SASL_PLAIN_PASSWORD` - A plaintext password used to
-      authenticate with the \"PLAIN\" mechanism.
-
+      authenticate with the "PLAIN" mechanism.
     - `ENCRYPTED_KAFKA_SASL_PLAIN_PASSWORD` - The encrypted version of the
       Kafka SASL PLAIN password (if the user has the Glue encrypt passwords
       setting selected).
-
     - `KAFKA_SASL_SCRAM_USERNAME` - A plaintext username used to
-      authenticate with the \"SCRAM-SHA-512\" mechanism.
-
+      authenticate with the "SCRAM-SHA-512" mechanism.
     - `KAFKA_SASL_SCRAM_PASSWORD` - A plaintext password used to
-      authenticate with the \"SCRAM-SHA-512\" mechanism.
-
+      authenticate with the "SCRAM-SHA-512" mechanism.
     - `ENCRYPTED_KAFKA_SASL_SCRAM_PASSWORD` - The encrypted version of the
       Kafka SASL SCRAM password (if the user has the Glue encrypt passwords
       setting selected).
-
     - `KAFKA_SASL_SCRAM_SECRETS_ARN` - The Amazon Resource Name of a secret
       in Amazon Web Services Secrets Manager.
-
     - `KAFKA_SASL_GSSAPI_KEYTAB` - The S3 location of a Kerberos `keytab`
       file. A keytab stores long-term keys for one or more principals. For
       more information, see [MIT Kerberos Documentation:
-      Keytab](https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html).
-
+    Keytab](https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html).
     - `KAFKA_SASL_GSSAPI_KRB5_CONF` - The S3 location of a Kerberos
       `krb5.conf` file. A krb5.conf stores Kerberos configuration
       information, such as the location of the KDC server. For more
       information, see [MIT Kerberos Documentation:
-      krb5.conf](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html).
-
+    krb5.conf](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html).
     - `KAFKA_SASL_GSSAPI_SERVICE` - The Kerberos service name, as set with
       `sasl.kerberos.service.name` in your [Kafka
-      Configuration](https://kafka.apache.org/documentation/#brokerconfigs_sasl.kerberos.service.name).
-
+    Configuration](https://kafka.apache.org/documentation/#brokerconfigs_sasl.kerberos.service.name).
     - `KAFKA_SASL_GSSAPI_PRINCIPAL` - The name of the Kerberos princial used
       by Glue. For more information, see [Kafka Documentation: Configuring
       Kafka
-      Brokers](https://kafka.apache.org/documentation/#security_sasl_kerberos_clientconfig).
-
+    Brokers](https://kafka.apache.org/documentation/#security_sasl_kerberos_clientconfig).
     - `ROLE_ARN` - The role to be used for running queries.
-
     - `REGION` - The Amazon Web Services Region where queries will be run.
-
     - `WORKGROUP_NAME` - The name of an Amazon Redshift serverless workgroup
       or Amazon Athena workgroup in which queries will run.
-
     - `CLUSTER_IDENTIFIER` - The cluster identifier of an Amazon Redshift
       cluster in which queries will run.
-
     - `DATABASE` - The Amazon Redshift database that you are connecting to.
     """
     spark_properties: dict[str, str] | None = ...
@@ -5115,9 +5059,7 @@ class ConnectionInput(_SerdeShape):
 
       - Required: All of (`HOST`, `PORT`, `JDBC_ENGINE`) or
         `JDBC_CONNECTION_URL`.
-
       - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
-
       - Optional: `JDBC_ENFORCE_SSL`, `CUSTOM_JDBC_CERT`,
         `CUSTOM_JDBC_CERT_STRING`, `SKIP_CUSTOM_JDBC_CERT_VALIDATION`. These
         parameters are used to configure SSL with JDBC.
@@ -5128,24 +5070,19 @@ class ConnectionInput(_SerdeShape):
       `KAFKA` Connections use the following ConnectionParameters.
 
       - Required: `KAFKA_BOOTSTRAP_SERVERS`.
-
       - Optional: `KAFKA_SSL_ENABLED`, `KAFKA_CUSTOM_CERT`,
         `KAFKA_SKIP_CUSTOM_CERT_VALIDATION`. These parameters are used to
         configure SSL with `KAFKA`.
-
       - Optional: `KAFKA_CLIENT_KEYSTORE`, `KAFKA_CLIENT_KEYSTORE_PASSWORD`,
         `KAFKA_CLIENT_KEY_PASSWORD`,
         `ENCRYPTED_KAFKA_CLIENT_KEYSTORE_PASSWORD`,
         `ENCRYPTED_KAFKA_CLIENT_KEY_PASSWORD`. These parameters are used to
         configure TLS client configuration with SSL in `KAFKA`.
-
       - Optional: `KAFKA_SASL_MECHANISM`. Can be specified as
         `SCRAM-SHA-512`, `GSSAPI`, or `AWS_MSK_IAM`.
-
       - Optional: `KAFKA_SASL_SCRAM_USERNAME`, `KAFKA_SASL_SCRAM_PASSWORD`,
         `ENCRYPTED_KAFKA_SASL_SCRAM_PASSWORD`. These parameters are used to
         configure SASL/SCRAM-SHA-512 authentication with `KAFKA`.
-
       - Optional: `KAFKA_SASL_GSSAPI_KEYTAB`, `KAFKA_SASL_GSSAPI_KRB5_CONF`,
         `KAFKA_SASL_GSSAPI_SERVICE`, `KAFKA_SASL_GSSAPI_PRINCIPAL`. These
         parameters are used to configure SASL/GSSAPI authentication with
@@ -5156,7 +5093,6 @@ class ConnectionInput(_SerdeShape):
       `MONGODB` Connections use the following ConnectionParameters.
 
       - Required: `CONNECTION_URL`.
-
       - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
 
     - `VIEW_VALIDATION_REDSHIFT` - Designates a connection used for view
@@ -5179,7 +5115,6 @@ class ConnectionInput(_SerdeShape):
 
       - Required: `CONNECTOR_TYPE`, `CONNECTOR_URL`, `CONNECTOR_CLASS_NAME`,
         `CONNECTION_URL`.
-
       - Required for `JDBC` `CONNECTOR_TYPE` connections: All of
         (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
 
@@ -5250,9 +5185,7 @@ class ConnectionInputDict(TypedDict, total=False):
 
       - Required: All of (`HOST`, `PORT`, `JDBC_ENGINE`) or
         `JDBC_CONNECTION_URL`.
-
       - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
-
       - Optional: `JDBC_ENFORCE_SSL`, `CUSTOM_JDBC_CERT`,
         `CUSTOM_JDBC_CERT_STRING`, `SKIP_CUSTOM_JDBC_CERT_VALIDATION`. These
         parameters are used to configure SSL with JDBC.
@@ -5263,24 +5196,19 @@ class ConnectionInputDict(TypedDict, total=False):
       `KAFKA` Connections use the following ConnectionParameters.
 
       - Required: `KAFKA_BOOTSTRAP_SERVERS`.
-
       - Optional: `KAFKA_SSL_ENABLED`, `KAFKA_CUSTOM_CERT`,
         `KAFKA_SKIP_CUSTOM_CERT_VALIDATION`. These parameters are used to
         configure SSL with `KAFKA`.
-
       - Optional: `KAFKA_CLIENT_KEYSTORE`, `KAFKA_CLIENT_KEYSTORE_PASSWORD`,
         `KAFKA_CLIENT_KEY_PASSWORD`,
         `ENCRYPTED_KAFKA_CLIENT_KEYSTORE_PASSWORD`,
         `ENCRYPTED_KAFKA_CLIENT_KEY_PASSWORD`. These parameters are used to
         configure TLS client configuration with SSL in `KAFKA`.
-
       - Optional: `KAFKA_SASL_MECHANISM`. Can be specified as
         `SCRAM-SHA-512`, `GSSAPI`, or `AWS_MSK_IAM`.
-
       - Optional: `KAFKA_SASL_SCRAM_USERNAME`, `KAFKA_SASL_SCRAM_PASSWORD`,
         `ENCRYPTED_KAFKA_SASL_SCRAM_PASSWORD`. These parameters are used to
         configure SASL/SCRAM-SHA-512 authentication with `KAFKA`.
-
       - Optional: `KAFKA_SASL_GSSAPI_KEYTAB`, `KAFKA_SASL_GSSAPI_KRB5_CONF`,
         `KAFKA_SASL_GSSAPI_SERVICE`, `KAFKA_SASL_GSSAPI_PRINCIPAL`. These
         parameters are used to configure SASL/GSSAPI authentication with
@@ -5291,7 +5219,6 @@ class ConnectionInputDict(TypedDict, total=False):
       `MONGODB` Connections use the following ConnectionParameters.
 
       - Required: `CONNECTION_URL`.
-
       - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
 
     - `VIEW_VALIDATION_REDSHIFT` - Designates a connection used for view
@@ -5314,7 +5241,6 @@ class ConnectionInputDict(TypedDict, total=False):
 
       - Required: `CONNECTOR_TYPE`, `CONNECTOR_URL`, `CONNECTOR_CLASS_NAME`,
         `CONNECTION_URL`.
-
       - Required for `JDBC` `CONNECTOR_TYPE` connections: All of
         (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
 
@@ -5392,7 +5318,7 @@ class ConnectionPasswordEncryption(_SerdeShape):
 
     return_connection_password_encrypted: bool | None = ...
     """
-    When the `ReturnConnectionPasswordEncrypted` flag is set to \"true\",
+    When the `ReturnConnectionPasswordEncrypted` flag is set to "true",
     passwords remain encrypted in the responses of `GetConnection` and
     `GetConnections`. This encryption takes effect independently from
     catalog encryption.
@@ -5415,7 +5341,7 @@ class ConnectionPasswordEncryptionDict(TypedDict, total=False):
 
     return_connection_password_encrypted: bool | None
     """
-    When the `ReturnConnectionPasswordEncrypted` flag is set to \"true\",
+    When the `ReturnConnectionPasswordEncrypted` flag is set to "true",
     passwords remain encrypted in the responses of `GetConnection` and
     `GetConnections`. This encryption takes effect independently from
     catalog encryption.
@@ -5881,17 +5807,11 @@ class ConnectorDataSource(_SerdeShape):
     node type supports the following connection types:
 
     - `opensearch`
-
     - `azuresql`
-
     - `azurecosmos`
-
     - `bigquery`
-
     - `saphana`
-
     - `teradata`
-
     - `vertica`
     """
     data: dict[str, str]
@@ -5916,17 +5836,11 @@ class ConnectorDataSourceDict(TypedDict, total=False):
     node type supports the following connection types:
 
     - `opensearch`
-
     - `azuresql`
-
     - `azurecosmos`
-
     - `bigquery`
-
     - `saphana`
-
     - `teradata`
-
     - `vertica`
     """
     data: Required[_collections_abc_Mapping[str, str]]
@@ -5952,17 +5866,11 @@ class ConnectorDataTarget(_SerdeShape):
     node type supports the following connection types:
 
     - `opensearch`
-
     - `azuresql`
-
     - `azurecosmos`
-
     - `bigquery`
-
     - `saphana`
-
     - `teradata`
-
     - `vertica`
     """
     data: dict[str, str]
@@ -5987,17 +5895,11 @@ class ConnectorDataTargetDict(TypedDict, total=False):
     node type supports the following connection types:
 
     - `opensearch`
-
     - `azuresql`
-
     - `azurecosmos`
-
     - `bigquery`
-
     - `saphana`
-
     - `teradata`
-
     - `vertica`
     """
     data: Required[_collections_abc_Mapping[str, str]]
@@ -6431,11 +6333,8 @@ class CrawlsFilter(_SerdeShape):
     values for each of the field names are:
 
     - `CRAWL_ID`: A string representing the UUID identifier for a crawl.
-
     - `STATE`: A string representing the state of the crawl.
-
     - `START_TIME` and `END_TIME`: The epoch timestamp in milliseconds.
-
     - `DPU_HOUR`: The number of data processing unit (DPU) hours used for
       the crawl.
     """
@@ -6445,15 +6344,10 @@ class CrawlsFilter(_SerdeShape):
     are:
 
     - `GT`: Greater than.
-
     - `GE`: Greater than or equal to.
-
     - `LT`: Less than.
-
     - `LE`: Less than or equal to.
-
     - `EQ`: Equal to.
-
     - `NE`: Not equal to.
     """
     field_value: str | None = ...
@@ -6468,11 +6362,8 @@ class CrawlsFilterDict(TypedDict, total=False):
     values for each of the field names are:
 
     - `CRAWL_ID`: A string representing the UUID identifier for a crawl.
-
     - `STATE`: A string representing the state of the crawl.
-
     - `START_TIME` and `END_TIME`: The epoch timestamp in milliseconds.
-
     - `DPU_HOUR`: The number of data processing unit (DPU) hours used for
       the crawl.
     """
@@ -6482,15 +6373,10 @@ class CrawlsFilterDict(TypedDict, total=False):
     are:
 
     - `GT`: Greater than.
-
     - `GE`: Greater than or equal to.
-
     - `LT`: Less than.
-
     - `LE`: Less than or equal to.
-
     - `EQ`: Equal to.
-
     - `NE`: Not equal to.
     """
     field_value: str | None
@@ -7155,11 +7041,11 @@ class CreateDataQualityEvaluationConfigInput(_SerdeShape):
     (`glue:GetDataQualityRuleset` and `glue:CreateDataQualityRuleset`),
     start evaluations (`glue:StartDataQualityRulesetEvaluationRun`,
     `glue:PublishDataQuality`, and `iam:PassRole` on the role itself), read
-    the tables' data in Amazon S3, and write logs to Amazon CloudWatch
-    Logs. If a catalog-level or database-level configuration applies to an
-    Amazon S3 Tables catalog, the role also needs
-    `s3tables:ListTableBuckets` and `s3tables:ListTables`. If you use Lake
-    Formation, the role needs the `DESCRIBE` permission on the tables.
+    the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs.
+    If a catalog-level or database-level configuration applies to an Amazon
+    S3 Tables catalog, the role also needs `s3tables:ListTableBuckets` and
+    `s3tables:ListTables`. If you use Lake Formation, the role needs the
+    `DESCRIBE` permission on the tables.
     """
     number_of_workers: int | None = ...
     """The number of `G.1X` workers to be used in the run. The default is 5."""
@@ -7276,11 +7162,11 @@ class CreateDataQualityEvaluationConfigInputDict(TypedDict, total=False):
     (`glue:GetDataQualityRuleset` and `glue:CreateDataQualityRuleset`),
     start evaluations (`glue:StartDataQualityRulesetEvaluationRun`,
     `glue:PublishDataQuality`, and `iam:PassRole` on the role itself), read
-    the tables' data in Amazon S3, and write logs to Amazon CloudWatch
-    Logs. If a catalog-level or database-level configuration applies to an
-    Amazon S3 Tables catalog, the role also needs
-    `s3tables:ListTableBuckets` and `s3tables:ListTables`. If you use Lake
-    Formation, the role needs the `DESCRIBE` permission on the tables.
+    the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs.
+    If a catalog-level or database-level configuration applies to an Amazon
+    S3 Tables catalog, the role also needs `s3tables:ListTableBuckets` and
+    `s3tables:ListTables`. If you use Lake Formation, the role needs the
+    `DESCRIBE` permission on the tables.
     """
     number_of_workers: int | None
     """The number of `G.1X` workers to be used in the run. The default is 5."""
@@ -7434,8 +7320,8 @@ class CreateDevEndpointInput(_SerdeShape):
     key per client.
 
     Note:
-        If you previously created an endpoint with a public key, you must remove
-        that key to be able to set a list of public keys. Call the
+        If you previously created an endpoint with a public key, you must
+        remove that key to be able to set a list of public keys. Call the
         `UpdateDevEndpoint` API with the public key content in the
         `deletePublicKeys` attribute, and the list of new keys in the
         `addPublicKeys` attribute.
@@ -7452,11 +7338,9 @@ class CreateDevEndpointInput(_SerdeShape):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPU, 16 GB
       of memory, 64 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPU, 32 GB
       of memory, 128 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
@@ -7499,10 +7383,10 @@ class CreateDevEndpointInput(_SerdeShape):
     paths separated by a comma.
 
     Note:
-        You can only use pure Python libraries with a `DevEndpoint`. Libraries
-        that rely on C extensions, such as the
-        [pandas](http://pandas.pydata.org/) Python data analysis library, are
-        not yet supported.
+        You can only use pure Python libraries with a `DevEndpoint`.
+        Libraries that rely on C extensions, such as the
+        [pandas](http://pandas.pydata.org/) Python data analysis library,
+        are not yet supported.
     """
     extra_jars_s3_path: str | None = ...
     """
@@ -7553,8 +7437,8 @@ class CreateDevEndpointInputDict(TypedDict, total=False):
     key per client.
 
     Note:
-        If you previously created an endpoint with a public key, you must remove
-        that key to be able to set a list of public keys. Call the
+        If you previously created an endpoint with a public key, you must
+        remove that key to be able to set a list of public keys. Call the
         `UpdateDevEndpoint` API with the public key content in the
         `deletePublicKeys` attribute, and the list of new keys in the
         `addPublicKeys` attribute.
@@ -7571,11 +7455,9 @@ class CreateDevEndpointInputDict(TypedDict, total=False):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPU, 16 GB
       of memory, 64 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPU, 32 GB
       of memory, 128 GB disk), and provides 1 executor per worker. We
       recommend this worker type for memory-intensive jobs.
@@ -7618,10 +7500,10 @@ class CreateDevEndpointInputDict(TypedDict, total=False):
     paths separated by a comma.
 
     Note:
-        You can only use pure Python libraries with a `DevEndpoint`. Libraries
-        that rely on C extensions, such as the
-        [pandas](http://pandas.pydata.org/) Python data analysis library, are
-        not yet supported.
+        You can only use pure Python libraries with a `DevEndpoint`.
+        Libraries that rely on C extensions, such as the
+        [pandas](http://pandas.pydata.org/) Python data analysis library,
+        are not yet supported.
     """
     extra_jars_s3_path: str | None
     """
@@ -8010,7 +7892,7 @@ class CreateIntegrationInput(_SerdeShape):
     """The ARN of a KMS key used for encrypting the channel."""
     additional_encryption_context: dict[str, str] | None = ...
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information for encryption. This can only be provided if
     `KMSKeyId` is provided.
     """
@@ -8039,7 +7921,7 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     """The ARN of a KMS key used for encrypting the channel."""
     additional_encryption_context: _collections_abc_Mapping[str, str] | None
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information for encryption. This can only be provided if
     `KMSKeyId` is provided.
     """
@@ -8069,7 +7951,7 @@ class CreateIntegrationOutput(_SerdeShape):
     """The ARN of a KMS key used for encrypting the channel."""
     additional_encryption_context: dict[str, str] | None = ...
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information for encryption.
     """
     tags: list[Tag] | None = ...
@@ -8084,17 +7966,11 @@ class CreateIntegrationOutput(_SerdeShape):
     The possible statuses are:
 
     - CREATING: The integration is being created.
-
     - ACTIVE: The integration creation succeeds.
-
     - MODIFYING: The integration is being modified.
-
     - FAILED: The integration creation fails.
-
     - DELETING: The integration is deleted.
-
     - SYNCING: The integration is synchronizing.
-
     - NEEDS_ATTENTION: The integration needs attention, such as
       synchronization.
     """
@@ -8159,7 +8035,7 @@ class CreateIntegrationResourcePropertyOutput(_SerdeShape):
     """
     The resource ARN created through this create API. The format is
     something like
-    arn:aws:glue:`<region>`{=html}:`<account_id>`{=html}:integrationresourceproperty/*
+    arn:aws:glue:`<region>`:`<account_id>`:integrationresourceproperty/*
     """
     source_processing_properties: SourceProcessingProperties | None = ...
     """The resource properties associated with the integration source."""
@@ -8248,9 +8124,7 @@ class CreateJobInput(_SerdeShape):
     A mode that describes how a job was created. Valid values are:
 
     - `SCRIPT` - The job was created using the Glue Studio script editor.
-
     - `VISUAL` - The job was created using the Glue Studio visual editor.
-
     - `NOTEBOOK` - The job was created using an interactive sessions
       notebook.
 
@@ -8368,15 +8242,12 @@ class CreateJobInput(_SerdeShape):
     are running a Python shell job, an Apache Spark ETL job, or an Apache
     Spark streaming ETL job:
 
-    - When you specify a Python shell job
-      (`JobCommand.Name`=\"pythonshell\"), you can allocate either 0.0625 or
-      1 DPU. The default is 0.0625 DPU.
-
-    - When you specify an Apache Spark ETL job
-      (`JobCommand.Name`=\"glueetl\") or Apache Spark streaming ETL job
-      (`JobCommand.Name`=\"gluestreaming\"), you can allocate from 2 to 100
-      DPUs. The default is 10 DPUs. This job type cannot have a fractional
-      DPU allocation.
+    - When you specify a Python shell job (`JobCommand.Name`="pythonshell"),
+      you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.
+    - When you specify an Apache Spark ETL job (`JobCommand.Name`="glueetl")
+      or Apache Spark streaming ETL job (`JobCommand.Name`="gluestreaming"),
+      you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job
+      type cannot have a fractional DPU allocation.
     """
     security_configuration: str | None = ...
     """
@@ -8432,19 +8303,16 @@ class CreateJobInput(_SerdeShape):
       GB of memory) with 84GB disk, and provides 1 executor per worker. We
       recommend this worker type for low volume streaming jobs. This worker
       type is only available for Glue version 3.0 or later streaming jobs.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB
       of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -8454,7 +8322,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -8464,7 +8331,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -8473,7 +8339,6 @@ class CreateJobInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -8482,7 +8347,6 @@ class CreateJobInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8491,7 +8355,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8500,7 +8363,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8509,7 +8371,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8518,7 +8379,6 @@ class CreateJobInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -8572,9 +8432,7 @@ class CreateJobInputDict(TypedDict, total=False):
     A mode that describes how a job was created. Valid values are:
 
     - `SCRIPT` - The job was created using the Glue Studio script editor.
-
     - `VISUAL` - The job was created using the Glue Studio visual editor.
-
     - `NOTEBOOK` - The job was created using an interactive sessions
       notebook.
 
@@ -8692,15 +8550,12 @@ class CreateJobInputDict(TypedDict, total=False):
     are running a Python shell job, an Apache Spark ETL job, or an Apache
     Spark streaming ETL job:
 
-    - When you specify a Python shell job
-      (`JobCommand.Name`=\"pythonshell\"), you can allocate either 0.0625 or
-      1 DPU. The default is 0.0625 DPU.
-
-    - When you specify an Apache Spark ETL job
-      (`JobCommand.Name`=\"glueetl\") or Apache Spark streaming ETL job
-      (`JobCommand.Name`=\"gluestreaming\"), you can allocate from 2 to 100
-      DPUs. The default is 10 DPUs. This job type cannot have a fractional
-      DPU allocation.
+    - When you specify a Python shell job (`JobCommand.Name`="pythonshell"),
+      you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.
+    - When you specify an Apache Spark ETL job (`JobCommand.Name`="glueetl")
+      or Apache Spark streaming ETL job (`JobCommand.Name`="gluestreaming"),
+      you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job
+      type cannot have a fractional DPU allocation.
     """
     security_configuration: str | None
     """
@@ -8756,19 +8611,16 @@ class CreateJobInputDict(TypedDict, total=False):
       GB of memory) with 84GB disk, and provides 1 executor per worker. We
       recommend this worker type for low volume streaming jobs. This worker
       type is only available for Glue version 3.0 or later streaming jobs.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB
       of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -8778,7 +8630,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -8788,7 +8639,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -8797,7 +8647,6 @@ class CreateJobInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -8806,7 +8655,6 @@ class CreateJobInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8815,7 +8663,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8824,7 +8671,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8833,7 +8679,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -8842,7 +8687,6 @@ class CreateJobInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -8956,8 +8800,7 @@ class CreateMLTransformInput(_SerdeShape):
 
     - This role needs Glue service role permissions to allow access to
       resources in Glue. See [Attach a Policy to IAM Users That Access
-      Glue](https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html).
-
+    Glue](https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html).
     - This role needs permission to your Amazon Simple Storage Service
       (Amazon S3) sources, targets, temporary directory, scripts, and any
       libraries used by the task run for this transform.
@@ -8985,13 +8828,10 @@ class CreateMLTransformInput(_SerdeShape):
 
     - If either `NumberOfWorkers` or `WorkerType` is set, then `MaxCapacity`
       cannot be set.
-
     - If `MaxCapacity` is set then neither `NumberOfWorkers` or `WorkerType`
       can be set.
-
     - If `WorkerType` is set, then `NumberOfWorkers` is required (and vice
       versa).
-
     - `MaxCapacity` and `NumberOfWorkers` must both be at least 1.
 
     When the `WorkerType` field is set to a value other than `Standard`, the
@@ -9007,10 +8847,8 @@ class CreateMLTransformInput(_SerdeShape):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 64GB disk, and 1 executor per worker.
-
     - For the `G.2X` worker type, each worker provides 8 vCPU, 32 GB of
       memory and a 128GB disk, and 1 executor per worker.
 
@@ -9019,13 +8857,10 @@ class CreateMLTransformInput(_SerdeShape):
 
     - If either `NumberOfWorkers` or `WorkerType` is set, then `MaxCapacity`
       cannot be set.
-
     - If `MaxCapacity` is set then neither `NumberOfWorkers` or `WorkerType`
       can be set.
-
     - If `WorkerType` is set, then `NumberOfWorkers` is required (and vice
       versa).
-
     - `MaxCapacity` and `NumberOfWorkers` must both be at least 1.
     """
     number_of_workers: int | None = ...
@@ -9089,8 +8924,7 @@ class CreateMLTransformInputDict(TypedDict, total=False):
 
     - This role needs Glue service role permissions to allow access to
       resources in Glue. See [Attach a Policy to IAM Users That Access
-      Glue](https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html).
-
+    Glue](https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html).
     - This role needs permission to your Amazon Simple Storage Service
       (Amazon S3) sources, targets, temporary directory, scripts, and any
       libraries used by the task run for this transform.
@@ -9118,13 +8952,10 @@ class CreateMLTransformInputDict(TypedDict, total=False):
 
     - If either `NumberOfWorkers` or `WorkerType` is set, then `MaxCapacity`
       cannot be set.
-
     - If `MaxCapacity` is set then neither `NumberOfWorkers` or `WorkerType`
       can be set.
-
     - If `WorkerType` is set, then `NumberOfWorkers` is required (and vice
       versa).
-
     - `MaxCapacity` and `NumberOfWorkers` must both be at least 1.
 
     When the `WorkerType` field is set to a value other than `Standard`, the
@@ -9140,10 +8971,8 @@ class CreateMLTransformInputDict(TypedDict, total=False):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 64GB disk, and 1 executor per worker.
-
     - For the `G.2X` worker type, each worker provides 8 vCPU, 32 GB of
       memory and a 128GB disk, and 1 executor per worker.
 
@@ -9152,13 +8981,10 @@ class CreateMLTransformInputDict(TypedDict, total=False):
 
     - If either `NumberOfWorkers` or `WorkerType` is set, then `MaxCapacity`
       cannot be set.
-
     - If `MaxCapacity` is set then neither `NumberOfWorkers` or `WorkerType`
       can be set.
-
     - If `WorkerType` is set, then `NumberOfWorkers` is required (and vice
       versa).
-
     - `MaxCapacity` and `NumberOfWorkers` must both be at least 1.
     """
     number_of_workers: int | None
@@ -9384,7 +9210,8 @@ class CreateSchemaInput(_SerdeShape):
     This is a wrapper shape to contain the registry identity fields. If this
     is not provided, the default registry will be used. The ARN format for
     the same will be:
-    `arn:aws:glue:us-east-2:``<customer id>`{=html}`:registry/default-registry:random-5-letter-id`.
+    `arn:aws:glue:us-east-2:<customer
+    id>:registry/default-registry:random-5-letter-id`.
     """
     schema_name: str | None = ...
     """
@@ -9405,39 +9232,32 @@ class CreateSchemaInput(_SerdeShape):
       development scenarios or if you do not know the compatibility mode
       that you want to apply to schemas. Any new version added will be
       accepted without undergoing a compatibility check.
-
     - *DISABLED*: This compatibility choice prevents versioning for a
       particular schema. You can use this choice to prevent future
       versioning of a schema.
-
     - *BACKWARD*: This compatibility choice is recommended as it allows data
       receivers to read both the current and one previous schema version.
       This means that for instance, a new schema version cannot drop data
       fields or change the type of these fields, so they can't be read by
       readers using the previous version.
-
     - *BACKWARD_ALL*: This compatibility choice allows data receivers to
       read both the current and all previous schema versions. You can use
       this choice when you need to delete fields or add optional fields, and
       check compatibility against all previous schema versions.
-
     - *FORWARD*: This compatibility choice allows data receivers to read
       both the current and one next schema version, but not necessarily
       later versions. You can use this choice when you need to add fields or
       delete optional fields, but only check compatibility against the last
       schema version.
-
     - *FORWARD_ALL*: This compatibility choice allows data receivers to read
       written by producers of any new registered schema. You can use this
       choice when you need to add fields or delete optional fields, and
       check compatibility against all previous schema versions.
-
     - *FULL*: This compatibility choice allows data receivers to read data
       written by producers using the previous or next version of the schema,
       but not necessarily earlier or later versions. You can use this choice
       when you need to add or remove optional fields, but only check
       compatibility against the last schema version.
-
     - *FULL_ALL*: This compatibility choice allows data receivers to read
       data written by producers using all previous schema versions. You can
       use this choice when you need to add or remove optional fields, and
@@ -9465,7 +9285,8 @@ class CreateSchemaInputDict(TypedDict, total=False):
     This is a wrapper shape to contain the registry identity fields. If this
     is not provided, the default registry will be used. The ARN format for
     the same will be:
-    `arn:aws:glue:us-east-2:``<customer id>`{=html}`:registry/default-registry:random-5-letter-id`.
+    `arn:aws:glue:us-east-2:<customer
+    id>:registry/default-registry:random-5-letter-id`.
     """
     schema_name: Required[str]
     """
@@ -9486,39 +9307,32 @@ class CreateSchemaInputDict(TypedDict, total=False):
       development scenarios or if you do not know the compatibility mode
       that you want to apply to schemas. Any new version added will be
       accepted without undergoing a compatibility check.
-
     - *DISABLED*: This compatibility choice prevents versioning for a
       particular schema. You can use this choice to prevent future
       versioning of a schema.
-
     - *BACKWARD*: This compatibility choice is recommended as it allows data
       receivers to read both the current and one previous schema version.
       This means that for instance, a new schema version cannot drop data
       fields or change the type of these fields, so they can't be read by
       readers using the previous version.
-
     - *BACKWARD_ALL*: This compatibility choice allows data receivers to
       read both the current and all previous schema versions. You can use
       this choice when you need to delete fields or add optional fields, and
       check compatibility against all previous schema versions.
-
     - *FORWARD*: This compatibility choice allows data receivers to read
       both the current and one next schema version, but not necessarily
       later versions. You can use this choice when you need to add fields or
       delete optional fields, but only check compatibility against the last
       schema version.
-
     - *FORWARD_ALL*: This compatibility choice allows data receivers to read
       written by producers of any new registered schema. You can use this
       choice when you need to add fields or delete optional fields, and
       check compatibility against all previous schema versions.
-
     - *FULL*: This compatibility choice allows data receivers to read data
       written by producers using the previous or next version of the schema,
       but not necessarily earlier or later versions. You can use this choice
       when you need to add or remove optional fields, but only check
       compatibility against the last schema version.
-
     - *FULL_ALL*: This compatibility choice allows data receivers to read
       data written by producers using all previous schema versions. You can
       use this choice when you need to add or remove optional fields, and

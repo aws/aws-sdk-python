@@ -23,7 +23,6 @@ _BVN = "BackupVaultName"
 _RC = "RequesterComment"
 _smi = "smithy.api#input"
 _smit = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -82,6 +81,8 @@ _RTep = "ReportTemplate"
 _RPAe = "ReportPlanArn"
 _CONTINUOUS = "CONTINUOUS"
 _RTPA = "RestoreTestingPlanArn"
+_BVAI = "BackupVaultAccountId"
+_bVAI = "backupVaultAccountId"
 _ISn = "IndexStatus"
 _SJS = "ScanJobState"
 _CWI = "COMPLETED_WITH_ISSUES"
@@ -208,6 +209,10 @@ _IDD = "IndexDeletionDate"
 _ICDn = "IndexCompletionDate"
 _TII = "TotalItemsIndexed"
 _GRPID = "GetRecoveryPointIndexDetails"
+_GRPRMI = "GetRecoveryPointRestoreMetadataInput"
+_GRPRMO = "GetRecoveryPointRestoreMetadataOutput"
+_RM = "RestoreMetadata"
+_GRPRM = "GetRecoveryPointRestoreMetadata"
 
 BACKUP_VAULT_EVENTS: StaticSchema = (
     16,
@@ -1280,6 +1285,56 @@ GET_RECOVERY_POINT_INDEX_DETAILS: StaticOperationSchema = (
     },
     GET_RECOVERY_POINT_INDEX_DETAILS_INPUT,
     GET_RECOVERY_POINT_INDEX_DETAILS_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.MISSING_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+    ),
+)
+
+GET_RECOVERY_POINT_RESTORE_METADATA_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GRPRMI,
+    {_smi: None},
+    (_BVN, _RPA, _BVAI),
+    (
+        (lambda: schemas.BACKUP_VAULT_NAME, 9),
+        (lambda: schemas.ARN, 9),
+        (lambda: schemas.ACCOUNT_ID, {_sQ: _bVAI}),
+    ),
+)
+
+GET_RECOVERY_POINT_RESTORE_METADATA_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GRPRMO,
+    {_smith: None},
+    (_BVA, _RPA, _RM, _RT),
+    (
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.METADATA, 0),
+        (lambda: schemas.RESOURCE_TYPE, 0),
+    ),
+)
+
+GET_RECOVERY_POINT_RESTORE_METADATA: StaticOperationSchema = (
+    23,
+    n0,
+    _GRPRM,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata",
+                "code": 200,
+            }
+        )
+    },
+    GET_RECOVERY_POINT_RESTORE_METADATA_INPUT,
+    GET_RECOVERY_POINT_RESTORE_METADATA_OUTPUT,
     (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.MISSING_PARAMETER_VALUE_EXCEPTION,

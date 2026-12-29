@@ -16,10 +16,10 @@ _SR = "StatusReason"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
@@ -30,7 +30,6 @@ _IP = "IN_PROGRESS"
 _CA = "CallAs"
 _CRT = "ClientRequestToken"
 _SN = "StackName"
-_CSI = "ChangeSetId"
 _P = "Properties"
 _LRI = "LogicalResourceId"
 _PRI = "PhysicalResourceId"
@@ -54,12 +53,9 @@ _TCe = "TemplateConfiguration"
 _Reso = "Resources"
 _GTI = "GeneratedTemplateId"
 _OI = "OperationId"
+_SSN = "StackSetName"
 _NT = "NextToken"
 _SDS = "StackDriftStatus"
-_DCSHI = "DescribeChangeSetHooksInput"
-_DCSHO = "DescribeChangeSetHooksOutput"
-_H = "Hooks"
-_DCSH = "DescribeChangeSetHooks"
 _FEF = "FailedEventsFilter"
 _EFv = "EventFilter"
 _FE = "FailedEvents"
@@ -207,48 +203,13 @@ _SEt = "StackEvent"
 _SEta = "StackEvents"
 _DSEO = "DescribeStackEventsOutput"
 _DSE = "DescribeStackEvents"
+_DSIIe = "DescribeStackInstanceInput"
+_SIA = "StackInstanceAccount"
+_SIR = "StackInstanceRegion"
+_SIt = "StackInstance"
+_DSIOe = "DescribeStackInstanceOutput"
+_DSIes = "DescribeStackInstance"
 _RSIPE = "ResourceScanInProgressException"
-
-DESCRIBE_CHANGE_SET_HOOKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSHI,
-    {_s: None},
-    (_CSN, _SN, _NT, _LRI),
-    (
-        (lambda: schemas.CHANGE_SET_NAME_OR_ID, {_sO: None, _smit: None}),
-        (lambda: schemas.STACK_NAME_OR_ID, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.LOGICAL_RESOURCE_ID, 0),
-    ),
-)
-
-DESCRIBE_CHANGE_SET_HOOKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSHO,
-    {_sm: None},
-    (_CSI, _CSN, _H, _S, _NT, _SI, _SN),
-    (
-        (lambda: schemas.CHANGE_SET_ID, 0),
-        (lambda: schemas.CHANGE_SET_NAME, 0),
-        (lambda: schemas.CHANGE_SET_HOOKS, 0),
-        (lambda: schemas.CHANGE_SET_HOOKS_STATUS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.STACK_ID, 0),
-        (lambda: schemas.STACK_NAME, 0),
-    ),
-)
-
-DESCRIBE_CHANGE_SET_HOOKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCSH,
-    0,
-    DESCRIBE_CHANGE_SET_HOOKS_INPUT,
-    DESCRIBE_CHANGE_SET_HOOKS_OUTPUT,
-    (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),
-)
 
 FAILED_EVENTS_FILTER: StaticSchema = (2, n0, _FEF, 0)
 
@@ -808,11 +769,11 @@ RESOURCE_SCAN_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RSNFE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourceScanNotFound", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -883,7 +844,7 @@ DESCRIBE_STACK_EVENTS_OUTPUT: StaticSchema = (
     _DSEO,
     {_sm: None},
     (_SEta, _NT),
-    ((lambda: schemas.STACK_EVENTS, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: STACK_EVENTS, 0), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 DESCRIBE_STACK_EVENTS: StaticOperationSchema = (
@@ -947,16 +908,54 @@ STACK_EVENT: StaticSchema = (
     ),
 )
 
+STACK_EVENTS: StaticSchema = (16, n0, _SEta, 0, (_m,), ((STACK_EVENT, 0),))
+
+DESCRIBE_STACK_INSTANCE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSIIe,
+    {_s: None},
+    (_SSN, _SIA, _SIR, _CA),
+    (
+        (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
+        (lambda: schemas.ACCOUNT, {_sO: None, _smit: None}),
+        (lambda: schemas.REGION, {_sO: None, _smit: None}),
+        (lambda: schemas.CALL_AS, 0),
+    ),
+)
+
+DESCRIBE_STACK_INSTANCE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSIOe,
+    {_sm: None},
+    (_SIt,),
+    ((lambda: schemas.STACK_INSTANCE, 0),),
+)
+
+DESCRIBE_STACK_INSTANCE: StaticOperationSchema = (
+    23,
+    n0,
+    _DSIes,
+    0,
+    DESCRIBE_STACK_INSTANCE_INPUT,
+    DESCRIBE_STACK_INSTANCE_OUTPUT,
+    (
+        lambda: schemas.STACK_INSTANCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.STACK_SET_NOT_FOUND_EXCEPTION,
+    ),
+)
+
 RESOURCE_SCAN_IN_PROGRESS_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RSIPE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourceScanInProgress", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

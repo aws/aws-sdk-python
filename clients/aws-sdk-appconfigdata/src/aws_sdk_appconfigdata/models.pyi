@@ -9,6 +9,24 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "BadRequestDetails",
+    "BadRequestDetailsInvalidParameters",
+    "BadRequestDetailsUnknown",
+    "BadRequestException",
+    "GET_LATEST_CONFIGURATION",
+    "GetLatestConfigurationInput",
+    "GetLatestConfigurationOutput",
+    "InternalServerException",
+    "InvalidParameterDetail",
+    "ResourceNotFoundException",
+    "START_CONFIGURATION_SESSION",
+    "ServiceError",
+    "StartConfigurationSessionInput",
+    "StartConfigurationSessionOutput",
+    "ThrottlingException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -77,9 +95,10 @@ class GetLatestConfigurationInput(_SerdeShape):
     *must* be provided to subsequent `GetLatestConfiguration` API calls.
 
     Warning:
-        This token should only be used once. To support long poll use cases, the
-        token is valid for up to 24 hours. If a `GetLatestConfiguration` call
-        uses an expired token, the system returns `BadRequestException`.
+        This token should only be used once. To support long poll use cases,
+        the token is valid for up to 24 hours. If a `GetLatestConfiguration`
+        call uses an expired token, the system returns
+        `BadRequestException`.
     """
 
 class GetLatestConfigurationInputDict(TypedDict, total=False):
@@ -94,9 +113,10 @@ class GetLatestConfigurationInputDict(TypedDict, total=False):
     *must* be provided to subsequent `GetLatestConfiguration` API calls.
 
     Warning:
-        This token should only be used once. To support long poll use cases, the
-        token is valid for up to 24 hours. If a `GetLatestConfiguration` call
-        uses an expired token, the system returns `BadRequestException`.
+        This token should only be used once. To support long poll use cases,
+        the token is valid for up to 24 hours. If a `GetLatestConfiguration`
+        call uses an expired token, the system returns
+        `BadRequestException`.
     """
 
 @dataclass(kw_only=True)
@@ -110,9 +130,10 @@ class GetLatestConfigurationOutput(_SerdeShape):
     `GetLatestConfiguration.`
 
     Warning:
-        This token should only be used once. To support long poll use cases, the
-        token is valid for up to 24 hours. If a `GetLatestConfiguration` call
-        uses an expired token, the system returns `BadRequestException`.
+        This token should only be used once. To support long poll use cases,
+        the token is valid for up to 24 hours. If a `GetLatestConfiguration`
+        call uses an expired token, the system returns
+        `BadRequestException`.
     """
     next_poll_interval_in_seconds: int | None = ...
     """
@@ -226,13 +247,13 @@ class StartConfigurationSessionOutput(_SerdeShape):
     Warning:
         This token should only be used once in your first call to
         `GetLatestConfiguration`. You *must* use the new token in the
-        `GetLatestConfiguration` response (`NextPollConfigurationToken`) in each
-        subsequent call to `GetLatestConfiguration`.
+        `GetLatestConfiguration` response (`NextPollConfigurationToken`) in
+        each subsequent call to `GetLatestConfiguration`.
 
-        The `InitialConfigurationToken` and `NextPollConfigurationToken` should
-        only be used once. To support long poll use cases, the tokens are valid
-        for up to 24 hours. If a `GetLatestConfiguration` call uses an expired
-        token, the system returns `BadRequestException`.
+        The `InitialConfigurationToken` and `NextPollConfigurationToken`
+        should only be used once. To support long poll use cases, the tokens
+        are valid for up to 24 hours. If a `GetLatestConfiguration` call
+        uses an expired token, the system returns `BadRequestException`.
     """
     response_metadata: ResponseMetadata = ...
     """

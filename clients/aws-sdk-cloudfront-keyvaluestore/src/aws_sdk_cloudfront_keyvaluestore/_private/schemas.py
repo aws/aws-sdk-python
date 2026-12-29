@@ -19,9 +19,9 @@ _DKI = "DeleteKeyInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cDKR = "com.amazonaws.cloudfrontkeyvaluestore#DeleteKeyRequest"
 _sm = "smithy.api#input"
-_sP = "smithy.rules#contextParam"
-_smi = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_smi = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _IM = "IfMatch"
 _sH = "smithy.api#httpHeader"
 _IM_ = "If-Match"
@@ -50,7 +50,6 @@ _DKVS = "DescribeKeyValueStore"
 _GKI = "GetKeyInput"
 _cGKR = "com.amazonaws.cloudfrontkeyvaluestore#GetKeyRequest"
 _V = "Value"
-_smithy = "smithy.api#sensitive"
 _GKO = "GetKeyOutput"
 _cGKRo = "com.amazonaws.cloudfrontkeyvaluestore#GetKeyResponse"
 _GK = "GetKey"
@@ -84,8 +83,7 @@ _UKO = "UpdateKeysOutput"
 _cUKRo = "com.amazonaws.cloudfrontkeyvaluestore#UpdateKeysResponse"
 _UK = "UpdateKeys"
 _CFKVS = "CloudFrontKeyValueStore"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 ACCESS_DENIED_EXCEPTION: StaticSchema = (
@@ -112,7 +110,7 @@ DELETE_KEY_INPUT: StaticSchema = (
     {_sSI: _cDKR, _sm: None},
     (_KARN, _K, _IM),
     (
-        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),
+        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),
         (KEY, 9),
         (ETAG, {_sH: _IM_, _smi: None}),
     ),
@@ -187,7 +185,7 @@ DESCRIBE_KEY_VALUE_STORE_INPUT: StaticSchema = (
     _DKVSI,
     {_sSI: _cDKVSR, _sm: None},
     (_KARN,),
-    ((KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),),
+    ((KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),),
 )
 
 DESCRIBE_KEY_VALUE_STORE_OUTPUT: StaticSchema = (
@@ -234,7 +232,7 @@ GET_KEY_INPUT: StaticSchema = (
     {_sSI: _cGKR, _sm: None},
     (_KARN, _K),
     (
-        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),
+        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),
         (KEY, 9),
     ),
 )
@@ -280,7 +278,7 @@ LIST_KEYS_INPUT: StaticSchema = (
     {_sSI: _cLKR, _sm: None},
     (_KARN, _NT, _MR),
     (
-        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),
+        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),
         (3, {_sQ: _NT}),
         (7, {_smithya: 10, _sQ: _MR}),
     ),
@@ -342,7 +340,7 @@ PUT_KEY_INPUT: StaticSchema = (
     (
         (KEY, 9),
         (VALUE, 1),
-        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),
+        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),
         (ETAG, {_sH: _IM_, _smi: None}),
     ),
 )
@@ -417,7 +415,7 @@ UPDATE_KEYS_INPUT: StaticSchema = (
     {_sSI: _cUKR, _sm: None},
     (_KARN, _IM, _P, _D),
     (
-        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _smi: None, _sL: None}),
+        (KVS_ARN, {_sP: MappingProxyType({"name": "KvsARN"}), _sL: None, _smi: None}),
         (ETAG, {_sH: _IM_, _smi: None}),
         (PUT_KEY_REQUESTS_LIST, 0),
         (DELETE_KEY_REQUESTS_LIST, 0),
@@ -459,8 +457,7 @@ CLOUD_FRONT_KEY_VALUE_STORE: StaticSchema = (
     n0,
     _CFKVS,
     {
-        _a: MappingProxyType({"name": "cloudfront-keyvaluestore"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "CloudFront KeyValueStore",
                 "arnNamespace": "key-value-store",

@@ -12,7 +12,6 @@ _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
-_sm = "smithy.api#required"
 _k = "key"
 _n = "name"
 _d = "description"
@@ -20,7 +19,6 @@ _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
@@ -1094,6 +1092,9 @@ GET_MEMORY: StaticOperationSchema = (
     n0,
     _GM,
     {
+        _smithya: MappingProxyType(
+            {"method": "GET", "uri": "/memories/{memoryId}/details"}
+        ),
         _smithyw: MappingProxyType(
             {
                 "MemoryCreated": MappingProxyType(
@@ -1151,9 +1152,6 @@ GET_MEMORY: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smithya: MappingProxyType(
-            {"method": "GET", "uri": "/memories/{memoryId}/details"}
         ),
     },
     GET_MEMORY_INPUT,

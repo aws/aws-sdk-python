@@ -399,11 +399,13 @@ class SpotProvisioningSpecification(_SerdeShape):
         releases 4.8.0 and later, excluding 5.0.x versions. Spot Instance
         allocation strategy is available in Amazon EMR releases 5.12.1 and
         later.
+
     Note:
-        Spot Instances with a defined duration (also known as Spot blocks) are
-        no longer available to new customers from July 1, 2021. For customers
-        who have previously used the feature, we will continue to support Spot
-        Instances with a defined duration until December 31, 2022.
+        Spot Instances with a defined duration (also known as Spot blocks)
+        are no longer available to new customers from July 1, 2021. For
+        customers who have previously used the feature, we will continue to
+        support Spot Instances with a defined duration until December 31,
+    2022.
     """
 
     timeout_duration_minutes: int | None = ...
@@ -435,10 +437,11 @@ class SpotProvisioningSpecification(_SerdeShape):
     the instance a two-minute warning before it terminates.
 
     Note:
-        Spot Instances with a defined duration (also known as Spot blocks) are
-        no longer available to new customers from July 1, 2021. For customers
-        who have previously used the feature, we will continue to support Spot
-        Instances with a defined duration until December 31, 2022.
+        Spot Instances with a defined duration (also known as Spot blocks)
+        are no longer available to new customers from July 1, 2021. For
+        customers who have previously used the feature, we will continue to
+        support Spot Instances with a defined duration until December 31,
+    2022.
     """
     allocation_strategy: str | None = ...
     """
@@ -488,10 +491,11 @@ class SpotProvisioningSpecificationDict(TypedDict, total=False):
     the instance a two-minute warning before it terminates.
 
     Note:
-        Spot Instances with a defined duration (also known as Spot blocks) are
-        no longer available to new customers from July 1, 2021. For customers
-        who have previously used the feature, we will continue to support Spot
-        Instances with a defined duration until December 31, 2022.
+        Spot Instances with a defined duration (also known as Spot blocks)
+        are no longer available to new customers from July 1, 2021. For
+        customers who have previously used the feature, we will continue to
+        support Spot Instances with a defined duration until December 31,
+    2022.
     """
     allocation_strategy: str | None
     """
@@ -887,12 +891,9 @@ class StepConfig(_SerdeShape):
     The action to take when the step fails. Use one of the following values:
 
     - `TERMINATE_CLUSTER` - Shuts down the cluster.
-
     - `CANCEL_AND_WAIT` - Cancels any pending steps and returns the cluster
       to the `WAITING` state.
-
     - `CONTINUE` - Continues to the next step in the queue.
-
     - `TERMINATE_JOB_FLOW` - Shuts down the cluster. `TERMINATE_JOB_FLOW` is
       provided for backward compatibility. We recommend using
       `TERMINATE_CLUSTER` instead.
@@ -925,12 +926,9 @@ class StepConfigDict(TypedDict, total=False):
     The action to take when the step fails. Use one of the following values:
 
     - `TERMINATE_CLUSTER` - Shuts down the cluster.
-
     - `CANCEL_AND_WAIT` - Cancels any pending steps and returns the cluster
       to the `WAITING` state.
-
     - `CONTINUE` - Continues to the next step in the queue.
-
     - `TERMINATE_JOB_FLOW` - Shuts down the cluster. `TERMINATE_JOB_FLOW` is
       provided for backward compatibility. We recommend using
       `TERMINATE_CLUSTER` instead.
@@ -996,10 +994,9 @@ class StepMonitoringConfiguration(_SerdeShape):
     """
     The Amazon S3 configuration for monitoring log publishing. You can
     configure your step to send log information to Amazon S3. When it's
-    specified, it takes precedence over the cluster's logging
-    configuration. If you don't specify this configuration entirely, or
-    omit individual fields, EMR falls back to cluster-level logging
-    behavior.
+    specified, it takes precedence over the cluster's logging configuration.
+    If you don't specify this configuration entirely, or omit individual
+    fields, EMR falls back to cluster-level logging behavior.
     """
 
 class StepMonitoringConfigurationDict(TypedDict, total=False):
@@ -1011,10 +1008,9 @@ class StepMonitoringConfigurationDict(TypedDict, total=False):
     """
     The Amazon S3 configuration for monitoring log publishing. You can
     configure your step to send log information to Amazon S3. When it's
-    specified, it takes precedence over the cluster's logging
-    configuration. If you don't specify this configuration entirely, or
-    omit individual fields, EMR falls back to cluster-level logging
-    behavior.
+    specified, it takes precedence over the cluster's logging configuration.
+    If you don't specify this configuration entirely, or omit individual
+    fields, EMR falls back to cluster-level logging behavior.
     """
 
 class StepState(UnknownEnumMixin, StrEnum):
@@ -1389,8 +1385,8 @@ class SystemTablesEncryptionConfiguration(_SerdeShape):
     """
     The encryption configuration of the system tables. If you specify a
     `KmsKeyArn`, the tables are encrypted with that customer managed KMS
-    key. Otherwise, service-managed encryption is used. You can't change
-    the encryption of tables that already exist.
+    key. Otherwise, service-managed encryption is used. You can't change the
+    encryption of tables that already exist.
     """
 
     kms_key_arn: str | None = ...

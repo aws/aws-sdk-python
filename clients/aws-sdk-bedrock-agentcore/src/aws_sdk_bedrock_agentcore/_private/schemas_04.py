@@ -18,10 +18,8 @@ _st = "status"
 _d = "description"
 _cA = "createdAt"
 _uA = "updatedAt"
-_smi = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithya = "smithy.api#http"
 _ty = "type"
@@ -309,7 +307,6 @@ _TDRC = "ToolDescriptionRecommendationConfig"
 _RCec = "RecommendationConfig"
 _sPRC = "systemPromptRecommendationConfig"
 _tDRC = "toolDescriptionRecommendationConfig"
-_RRCB = "RecommendationResultConfigurationBundle"
 _GRO = "GetRecommendationOutput"
 _cGRRo = "com.amazonaws.bedrockagentcore#GetRecommendationResponse"
 _rAe = "recommendationArn"
@@ -1142,17 +1139,5 @@ RECOMMENDATION_CONFIG: StaticSchema = (
     (
         (SYSTEM_PROMPT_RECOMMENDATION_CONFIG, 0),
         (TOOL_DESCRIPTION_RECOMMENDATION_CONFIG, 0),
-    ),
-)
-
-RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE: StaticSchema = (
-    18,
-    n0,
-    _RRCB,
-    0,
-    (_bAu, _vI),
-    (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (CONFIGURATION_BUNDLE_VERSION_ID, 1),
     ),
 )

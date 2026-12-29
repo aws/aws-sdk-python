@@ -11,6 +11,37 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "AccessDeniedException",
+    "ConflictException",
+    "DELETE_KEY",
+    "DESCRIBE_KEY_VALUE_STORE",
+    "DeleteKeyInput",
+    "DeleteKeyOutput",
+    "DeleteKeyRequestListItem",
+    "DescribeKeyValueStoreInput",
+    "DescribeKeyValueStoreOutput",
+    "GET_KEY",
+    "GetKeyInput",
+    "GetKeyOutput",
+    "InternalServerException",
+    "LIST_KEYS",
+    "ListKeysInput",
+    "ListKeysOutput",
+    "ListKeysResponseListItem",
+    "PUT_KEY",
+    "PutKeyInput",
+    "PutKeyOutput",
+    "PutKeyRequestListItem",
+    "ResourceNotFoundException",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "UPDATE_KEYS",
+    "UpdateKeysInput",
+    "UpdateKeysOutput",
+    "ValidationException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...

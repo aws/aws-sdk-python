@@ -9,12 +9,11 @@ from . import schemas
 
 n0 = "com.amazonaws.cloudtrail"
 _EM = "ErrorMessage"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
-_sm = "smithy.api#required"
 _TL = "TagsList"
 _m = "member"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -182,7 +181,6 @@ _AERI = "ApiErrorRateInsight"
 _IMRE = "InvalidMaxResultsException"
 _RPe = "ResourcePolicy"
 _IIAMAPE = "InsufficientIAMAccessPermissionException"
-_IISE = "InvalidInsightSelectorsException"
 
 DATE: StaticSchema = (4, n0, _Da, 0)
 
@@ -207,11 +205,11 @@ EVENT_DATA_STORE_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _EDSAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -222,11 +220,11 @@ EVENT_DATA_STORE_MAX_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _EDSMLEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreMaxLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -237,14 +235,14 @@ INSUFFICIENT_DEPENDENCY_SERVICE_ACCESS_PERMISSION_EXCEPTION: StaticSchema = (
     n0,
     _IDSAPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InsufficientDependencyServiceAccessPermission",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -255,11 +253,11 @@ INVALID_EVENT_SELECTORS_EXCEPTION: StaticSchema = (
     n0,
     _IESE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventSelectors", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -270,9 +268,9 @@ INVALID_KMS_KEY_ID_EXCEPTION: StaticSchema = (
     n0,
     _IKKIE,
     {
+        _aQE: MappingProxyType({"code": "InvalidKmsKeyId", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidKmsKeyId", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -283,9 +281,9 @@ KMS_EXCEPTION: StaticSchema = (
     n0,
     _KE,
     {
+        _aQE: MappingProxyType({"code": "KmsException", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KmsException", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -296,9 +294,9 @@ KMS_KEY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _KKNFE,
     {
+        _aQE: MappingProxyType({"code": "KmsKeyNotFound", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KmsKeyNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -309,11 +307,11 @@ ORGANIZATION_NOT_IN_ALL_FEATURES_MODE_EXCEPTION: StaticSchema = (
     n0,
     _ONIAFME,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "OrganizationNotInAllFeaturesMode", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -324,11 +322,11 @@ ORGANIZATIONS_NOT_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _ONIUE,
     {
-        _s: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "OrganizationsNotInUse", "httpResponseCode": 404}
         ),
+        _s: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -339,11 +337,11 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
-        _s: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "ThrottlingException", "httpResponseCode": 429}
         ),
+        _s: _c,
+        _sE: 429,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -354,11 +352,11 @@ CLOUD_TRAIL_INVALID_CLIENT_TOKEN_ID_EXCEPTION: StaticSchema = (
     n0,
     _CTICTIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudTrailInvalidClientTokenId", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -369,11 +367,11 @@ CLOUD_WATCH_LOGS_DELIVERY_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _CWLDUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudWatchLogsDeliveryUnavailable", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -490,11 +488,11 @@ INSUFFICIENT_S3_BUCKET_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _ISBPE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "InsufficientS3BucketPolicy", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -505,11 +503,11 @@ INSUFFICIENT_SNS_TOPIC_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _ISTPE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "InsufficientSnsTopicPolicy", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -520,11 +518,11 @@ INVALID_CLOUD_WATCH_LOGS_LOG_GROUP_ARN_EXCEPTION: StaticSchema = (
     n0,
     _ICWLLGAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCloudWatchLogsLogGroupArn", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -535,11 +533,11 @@ INVALID_CLOUD_WATCH_LOGS_ROLE_ARN_EXCEPTION: StaticSchema = (
     n0,
     _ICWLRAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCloudWatchLogsRoleArn", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -550,11 +548,11 @@ INVALID_PARAMETER_COMBINATION_EXCEPTION: StaticSchema = (
     n0,
     _IPCE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterCombinationError", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -565,11 +563,11 @@ INVALID_S3_BUCKET_NAME_EXCEPTION: StaticSchema = (
     n0,
     _ISBNE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidS3BucketName", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -580,9 +578,9 @@ INVALID_S3_PREFIX_EXCEPTION: StaticSchema = (
     n0,
     _ISPE,
     {
+        _aQE: MappingProxyType({"code": "InvalidS3Prefix", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidS3Prefix", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -593,11 +591,11 @@ INVALID_SNS_TOPIC_NAME_EXCEPTION: StaticSchema = (
     n0,
     _ISTNE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSnsTopicName", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -608,9 +606,9 @@ KMS_KEY_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _KKDE,
     {
+        _aQE: MappingProxyType({"code": "KmsKeyDisabled", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KmsKeyDisabled", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -621,11 +619,11 @@ MAXIMUM_NUMBER_OF_TRAILS_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _MNOTEE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "MaximumNumberOfTrailsExceeded", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -636,11 +634,11 @@ S3_BUCKET_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _SBDNEE,
     {
-        _s: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "S3BucketDoesNotExist", "httpResponseCode": 404}
         ),
+        _s: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -651,9 +649,9 @@ TRAIL_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _TAEE,
     {
+        _aQE: MappingProxyType({"code": "TrailAlreadyExists", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TrailAlreadyExists", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -664,9 +662,9 @@ TRAIL_NOT_PROVIDED_EXCEPTION: StaticSchema = (
     n0,
     _TNPE,
     {
+        _aQE: MappingProxyType({"code": "TrailNotProvided", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "TrailNotProvided", "httpResponseCode": 404}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -769,11 +767,11 @@ EVENT_DATA_STORE_FEDERATION_ENABLED_EXCEPTION: StaticSchema = (
     n0,
     _EDSFEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreFederationEnabled", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -784,11 +782,11 @@ EVENT_DATA_STORE_HAS_ONGOING_IMPORT_EXCEPTION: StaticSchema = (
     n0,
     _EDSHOIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDataStoreHasOngoingImport", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -799,14 +797,14 @@ EVENT_DATA_STORE_TERMINATION_PROTECTED_EXCEPTION: StaticSchema = (
     n0,
     _EDSTPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "EventDataStoreTerminationProtectedException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -853,11 +851,11 @@ RESOURCE_ARN_NOT_VALID_EXCEPTION: StaticSchema = (
     n0,
     _RARNNVE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourceARNNotValid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -868,11 +866,11 @@ RESOURCE_POLICY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RPNFE,
     {
-        _s: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -916,9 +914,9 @@ INVALID_HOME_REGION_EXCEPTION: StaticSchema = (
     n0,
     _IHRE,
     {
+        _aQE: MappingProxyType({"code": "InvalidHomeRegion", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidHomeRegion", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -967,11 +965,11 @@ NOT_ORGANIZATION_MANAGEMENT_ACCOUNT_EXCEPTION: StaticSchema = (
     n0,
     _NOMAEo,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "NotOrganizationManagementAccount", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1107,11 +1105,11 @@ CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
     n0,
     _CME,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ConcurrentModification", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1229,11 +1227,11 @@ INVALID_EVENT_DATA_STORE_STATUS_EXCEPTION: StaticSchema = (
     n0,
     _IEDSSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventDataStoreStatus", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1253,9 +1251,9 @@ INVALID_MAX_RESULTS_EXCEPTION: StaticSchema = (
     n0,
     _IMRE,
     {
+        _aQE: MappingProxyType({"code": "InvalidMaxResults", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidMaxResults", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1268,26 +1266,11 @@ INSUFFICIENT_IAM_ACCESS_PERMISSION_EXCEPTION: StaticSchema = (
     n0,
     _IIAMAPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientIAMAccessPermission", "httpResponseCode": 400}
         ),
-    },
-    (_M,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-INVALID_INSIGHT_SELECTORS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IISE,
-    {
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "InvalidInsightSelectors", "httpResponseCode": 400}
-        ),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

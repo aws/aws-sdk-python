@@ -16,7 +16,6 @@ from smithy_test.aio import check_client_case_async
 
 from aws_sdk_s3_control.aio.client import AsyncS3ControlClient
 from aws_sdk_s3_control.aio.config import AsyncS3ControlConfig
-from aws_sdk_s3_control.models import Scope, VersioningConfiguration
 
 
 # Endpoint tests from the endpointTests trait of com.amazonaws.s3control#AWSS3ControlServiceV20180820.
@@ -32,7 +31,6 @@ _TEST_CONFIG: dict[str, Any] = {
     ),
     "use_fips_endpoint": None,
     "use_dualstack_endpoint": None,
-    "use_arn_region": None,
 }
 
 
@@ -2985,8 +2983,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3013,8 +3011,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3041,8 +3039,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3069,8 +3067,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3097,8 +3095,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3125,8 +3123,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3153,8 +3151,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3181,8 +3179,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3209,8 +3207,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3237,8 +3235,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3265,8 +3263,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3293,8 +3291,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3321,8 +3319,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3349,8 +3347,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3377,8 +3375,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3405,8 +3403,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3433,8 +3431,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {"error": "Partition does not support FIPS"},
         id="gov cloud with fips@cn-north-1",
@@ -3443,8 +3441,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {"error": "Partition does not support FIPS"},
         id="gov cloud with fips@cn-north-1 (2)",
@@ -3453,8 +3451,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3481,8 +3479,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3509,8 +3507,8 @@ CLIENT_CASES = [
         {"region": "af-south-1"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3537,8 +3535,8 @@ CLIENT_CASES = [
         {"region": "af-south-1"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3565,8 +3563,8 @@ CLIENT_CASES = [
         {"region": "af-south-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3593,8 +3591,8 @@ CLIENT_CASES = [
         {"region": "af-south-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3621,8 +3619,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3649,8 +3647,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3803,8 +3801,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3831,8 +3829,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3859,8 +3857,8 @@ CLIENT_CASES = [
         {"region": "af-south-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3887,8 +3885,8 @@ CLIENT_CASES = [
         {"region": "af-south-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3919,8 +3917,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -3951,8 +3949,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4043,8 +4041,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "endpoint_uri": "https://beta.example.com"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4071,8 +4069,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "endpoint_uri": "https://beta.example.com"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4195,9 +4193,9 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "123456789012",
-            "name": "apname",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "name": "apname",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4224,8 +4222,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4252,8 +4250,8 @@ CLIENT_CASES = [
         {"region": "us-gov-east-1"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4280,8 +4278,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-west-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4308,8 +4306,8 @@ CLIENT_CASES = [
         {"region": "us-east-2", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4340,8 +4338,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4368,9 +4366,9 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "123456789012",
-            "name": "apname",
             "bucket": "arn:aws-cn:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "name": "apname",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4397,8 +4395,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4425,8 +4423,8 @@ CLIENT_CASES = [
         {"region": "us-gov-east-1"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4453,8 +4451,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-west-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4481,8 +4479,8 @@ CLIENT_CASES = [
         {"region": "us-east-2", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4509,8 +4507,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4537,9 +4535,9 @@ CLIENT_CASES = [
         {"region": "af-south-1"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "123456789012",
-            "name": "apname",
             "bucket": "arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "name": "apname",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4566,8 +4564,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4594,8 +4592,8 @@ CLIENT_CASES = [
         {"region": "us-gov-east-1"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4622,8 +4620,8 @@ CLIENT_CASES = [
         {"region": "us-gov-west-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws-us-gov:s3-outposts:us-gov-west-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4650,8 +4648,8 @@ CLIENT_CASES = [
         {"region": "us-east-2", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4790,7 +4788,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-west-2", "endpoint_uri": "https://beta.example.com"},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "123456789012", "name": "apname"},
+        {"name": "apname", "account_id": "123456789012"},
         {
             "endpoint": {
                 "url": "https://123456789012.beta.example.com",
@@ -4815,7 +4813,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://beta.example.com",
         },
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "123456789012", "name": "apname"},
+        {"name": "apname", "account_id": "123456789012"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -4829,8 +4827,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
@@ -4840,14 +4838,14 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.list_regional_buckets,
-        {"account_id": "012345678912", "outpost_id": "op-123"},
+        {"outpost_id": "op-123", "account_id": "012345678912"},
         {"error": "Partition does not support FIPS"},
         id="ListRegionalBuckets + OutpostId with fips in CN.",
     ),
     param(
         {"region": "us-west-1"},
         AsyncS3ControlClient.list_regional_buckets,
-        {"account_id": "012345678912", "outpost_id": "?outpost/invalid+"},
+        {"outpost_id": "?outpost/invalid+", "account_id": "012345678912"},
         {"error": "OutpostId must only contain a-z, A-Z, 0-9 and `-`."},
         id="ListRegionalBuckets + invalid OutpostId.",
     ),
@@ -4855,8 +4853,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_arn_region": False},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
@@ -4867,8 +4865,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_arn_region": False},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
@@ -4883,8 +4881,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
@@ -4895,8 +4893,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4923,8 +4921,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4951,8 +4949,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -4979,8 +4977,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_arn_region": True},
         AsyncS3ControlClient.get_bucket,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {"error": "Client was configured for partition `aws` but ARN has `aws-cn`"},
         id="Outpost Bucket ARN with partition mismatch with UseArnRegion=true",
@@ -4989,8 +4987,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_arn_region": True},
         AsyncS3ControlClient.get_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {"error": "Client was configured for partition `aws` but ARN has `aws-cn`"},
         id="Accesspoint ARN with partition mismatch and UseArnRegion=true",
@@ -4999,8 +4997,8 @@ CLIENT_CASES = [
         {"region": "us-west-2", "use_arn_region": True},
         AsyncS3ControlClient.delete_access_point,
         {
-            "account_id": "123456789012",
             "name": "arn:aws:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
+            "account_id": "123456789012",
         },
         {"error": "Client was configured for partition `aws` but ARN has `aws-cn`"},
         id="Accesspoint ARN with partition mismatch and UseArnRegion=true (2)",
@@ -5009,8 +5007,8 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.get_bucket_versioning,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
+            "account_id": "123456789012",
         },
         {
             "endpoint": {
@@ -5037,9 +5035,9 @@ CLIENT_CASES = [
         {"region": "us-west-2"},
         AsyncS3ControlClient.put_bucket_versioning,
         {
-            "account_id": "123456789012",
             "bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:bucket:mybucket",
-            "versioning_configuration": VersioningConfiguration(status="Enabled"),
+            "account_id": "123456789012",
+            "versioning_configuration": {"status": "Enabled"},
         },
         {
             "endpoint": {
@@ -5066,8 +5064,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5091,8 +5089,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5116,8 +5114,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5140,8 +5138,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5165,8 +5163,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5190,8 +5188,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5214,8 +5212,8 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5239,8 +5237,8 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5264,8 +5262,8 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5288,8 +5286,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5313,8 +5311,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5338,8 +5336,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5362,8 +5360,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {"error": "Partition does not support FIPS"},
@@ -5373,8 +5371,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {"error": "Partition does not support FIPS"},
@@ -5384,8 +5382,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {"error": "Partition does not support FIPS"},
         id="Tagging on express bucket cn routed to s3express-control china endpoint with FIPS (3)",
@@ -5397,8 +5395,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5425,8 +5423,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5453,8 +5451,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5480,8 +5478,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5508,8 +5506,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5536,8 +5534,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:accesspoint/crachlintest--use1-az4--xa-s3",
+            "account_id": "871317572157",
         },
         {
             "endpoint": {
@@ -5564,8 +5562,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.tag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tags": [],
         },
         {
@@ -5581,8 +5579,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.untag_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
             "tag_keys": [],
         },
         {
@@ -5598,8 +5596,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.list_tags_for_resource,
         {
-            "account_id": "871317572157",
             "resource_arn": "arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3",
+            "account_id": "871317572157",
         },
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
@@ -5610,10 +5608,10 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -5635,7 +5633,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5656,7 +5654,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5678,9 +5676,9 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.put_access_point_scope,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -5702,7 +5700,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5723,7 +5721,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5745,8 +5743,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {
@@ -5769,7 +5767,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5790,7 +5788,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5811,7 +5809,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5832,7 +5830,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.us-east-1.amazonaws.com",
@@ -5854,10 +5852,10 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -5879,7 +5877,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -5900,7 +5898,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -5922,9 +5920,9 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.put_access_point_scope,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -5946,7 +5944,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -5967,7 +5965,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -5989,8 +5987,8 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {
@@ -6013,7 +6011,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -6034,7 +6032,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -6055,7 +6053,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -6076,7 +6074,7 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control-fips.us-east-1.amazonaws.com",
@@ -6098,10 +6096,10 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -6123,7 +6121,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6144,7 +6142,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6166,9 +6164,9 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.put_access_point_scope,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -6190,7 +6188,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6211,7 +6209,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.delete_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6233,8 +6231,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1"},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {
@@ -6257,7 +6255,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6278,7 +6276,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6299,7 +6297,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6320,7 +6318,7 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1"},
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://s3express-control.cn-north-1.amazonaws.com.cn",
@@ -6342,10 +6340,10 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS",
@@ -6353,21 +6351,21 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (2)",
     ),
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (3)",
     ),
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (4)",
     ),
@@ -6375,9 +6373,9 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.put_access_point_scope,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (5)",
@@ -6385,14 +6383,14 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (6)",
     ),
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (7)",
     ),
@@ -6400,8 +6398,8 @@ CLIENT_CASES = [
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {"error": "Partition does not support FIPS"},
@@ -6410,21 +6408,21 @@ CLIENT_CASES = [
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (9)",
     ),
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (10)",
     ),
     param(
         {"region": "cn-north-1", "use_fips_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "Partition does not support FIPS"},
         id="Error when Access Point APIs on express bucket routed to s3express-control for china and FIPS (11)",
     ),
@@ -6432,10 +6430,10 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint-garbage-zone--xa-s3",
             "bucket": "mybucket-garbage-zone-garbage-zone",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone",
@@ -6443,14 +6441,14 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (2)",
     ),
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (3)",
     ),
@@ -6458,9 +6456,9 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.put_access_point_scope,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint-garbage-zone--xa-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (4)",
@@ -6468,14 +6466,14 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (5)",
     ),
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point_scope,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (6)",
     ),
@@ -6483,8 +6481,8 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint-garbage-zone--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {"error": "Unrecognized S3Express Access Point name format."},
@@ -6493,21 +6491,21 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (8)",
     ),
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (9)",
     ),
     param(
         {"region": "us-east-1"},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint-garbage-zone--xa-s3"},
+        {"name": "myaccesspoint-garbage-zone--xa-s3", "account_id": "871317572157"},
         {"error": "Unrecognized S3Express Access Point name format."},
         id="Error Access Point APIs on express bucket routed to s3express-control invalid zone (10)",
     ),
@@ -6518,10 +6516,10 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "endpoint": {
@@ -6546,7 +6544,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6570,7 +6568,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6595,8 +6593,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {
@@ -6622,7 +6620,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6646,7 +6644,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6670,7 +6668,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6694,7 +6692,7 @@ CLIENT_CASES = [
             "endpoint_uri": "https://my-endpoint.express-control.s3.aws.dev",
         },
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {
             "endpoint": {
                 "url": "https://my-endpoint.express-control.s3.aws.dev",
@@ -6716,10 +6714,10 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack",
@@ -6727,14 +6725,14 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack (2)",
     ),
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack (3)",
     ),
@@ -6742,8 +6740,8 @@ CLIENT_CASES = [
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {"error": "S3Express does not support Dual-stack."},
@@ -6752,28 +6750,28 @@ CLIENT_CASES = [
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack (5)",
     ),
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack (6)",
     ),
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error on Access Point APIs on express bucket for dual stack (7)",
     ),
     param(
         {"region": "us-east-1", "use_dualstack_endpoint": True},
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {"error": "S3Express does not support Dual-stack."},
         id="Error Access Point APIs on express bucket for dual stack for List",
     ),
@@ -6785,10 +6783,10 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.create_access_point,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
             "bucket": "mybucket--abcd-ab1--x-s3",
-            "scope": Scope(prefixes=[], permissions=[]),
+            "account_id": "871317572157",
+            "scope": {"prefixes": [], "permissions": []},
         },
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
@@ -6802,7 +6800,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.get_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -6815,7 +6813,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.delete_access_point,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -6829,8 +6827,8 @@ CLIENT_CASES = [
         },
         AsyncS3ControlClient.put_access_point_policy,
         {
-            "account_id": "871317572157",
             "name": "myaccesspoint--abcd-ab1--xa-s3",
+            "account_id": "871317572157",
             "policy": "my-policy",
         },
         {
@@ -6845,7 +6843,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.get_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -6858,7 +6856,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.delete_access_point_policy,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -6871,7 +6869,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.get_access_point_policy_status,
-        {"account_id": "871317572157", "name": "myaccesspoint--abcd-ab1--xa-s3"},
+        {"name": "myaccesspoint--abcd-ab1--xa-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },
@@ -6884,7 +6882,7 @@ CLIENT_CASES = [
             "use_dualstack_endpoint": True,
         },
         AsyncS3ControlClient.list_access_points_for_directory_buckets,
-        {"account_id": "871317572157", "directory_bucket": "mybucket--abcd-ab1--x-s3"},
+        {"directory_bucket": "mybucket--abcd-ab1--x-s3", "account_id": "871317572157"},
         {
             "error": "Invalid Configuration: DualStack and custom endpoint are not supported"
         },

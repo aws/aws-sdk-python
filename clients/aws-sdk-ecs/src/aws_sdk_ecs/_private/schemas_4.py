@@ -12,7 +12,6 @@ _mes = "message"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
 _st = "status"
-_sm = "smithy.api#required"
 _smi = "smithy.api#default"
 _su = "subnets"
 _nC = "networkConfiguration"
@@ -73,8 +72,6 @@ _iM = "ipcMode"
 _tD = "taskDefinition"
 _HTTP = "HTTP"
 _IAn = "InferenceAccelerator"
-_ES = "EphemeralStorage"
-_sIGB = "sizeInGiB"
 _dNe = "deviceName"
 _dT = "deviceType"
 _IAnf = "InferenceAccelerators"
@@ -239,7 +236,6 @@ _PGT = "PropagateGatewayTags"
 _GATEWAY = "GATEWAY"
 _CGI = "CreateGatewayInput"
 _cCGR = "com.amazonaws.ecs#CreateGatewayRequest"
-_sTm = "smithy.api#idempotencyToken"
 _dPe = "deletionProtection"
 _GS = "GatewayStatus"
 _CGO = "CreateGatewayOutput"
@@ -304,15 +300,6 @@ _LGO = "ListGatewaysOutput"
 _cLGRo = "com.amazonaws.ecs#ListGatewaysResponse"
 _gat = "gateways"
 _LG = "ListGateways"
-
-EPHEMERAL_STORAGE: StaticSchema = (
-    18,
-    n0,
-    _ES,
-    0,
-    (_sIGB,),
-    ((lambda: schemas.INTEGER, {_smi: 0, _sm: None}),),
-)
 
 INFERENCE_ACCELERATOR: StaticSchema = (
     18,
@@ -671,7 +658,7 @@ TASK_DEFINITION: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.STRING, 0),
-        (EPHEMERAL_STORAGE, 0),
+        (lambda: schemas.EPHEMERAL_STORAGE, 0),
         (lambda: schemas.BOXED_BOOLEAN, 0),
         (TRUSTED_EXECUTION_CONFIGURATION, 0),
     ),

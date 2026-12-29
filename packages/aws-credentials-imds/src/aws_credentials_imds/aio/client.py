@@ -1,6 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 import asyncio
+from collections.abc import Mapping
 from contextlib import suppress
 from inspect import isawaitable
 from typing import Any
@@ -69,8 +70,13 @@ class AsyncIMDSClient:
             http_client=self._http_client, config=self._config
         )
 
-    async def get(self, *, path: str) -> str:
-        """Fetch the instance metadata at ``path``."""
+    async def get(self, *, path: str, headers: Mapping[str, str] | None = None) -> str:
+        """Fetch the instance metadata at ``path``.
+
+        :param path: The metadata path to read.
+        :param headers: Headers to send in addition to the User-Agent and session
+            token headers.
+        """
         return await run_program_async(
             get_metadata(
                 send=lambda request, config: _send(self._http_client, request, config),
@@ -80,6 +86,7 @@ class AsyncIMDSClient:
                 invalidate_token=self._token_cache._invalidate,
                 config=self._config,
                 path=path,
+                headers=headers,
             )
         )
 

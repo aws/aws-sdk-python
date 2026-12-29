@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "1a4b042306eae977c6001e3c8661779c30ea5fc2b1e9f30d66b0f1002c2dfc0f",
+    "pyproject.toml": "f5fa7a444e6d9d1a165df04063a34dcc0b6a088e6c32946f3fa4b2c029d7a805",
+    "src/aws_sdk_iottwinmaker/__init__.py": "a40848f667fc568da7a6d5b6b4f42ce50089377a1310286b51a22f27a697a4cc",
+    "src/aws_sdk_iottwinmaker/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_iottwinmaker/_private/endpoints.py": "7eeafc6ca9a0a11aa52401b8b6d548b51d4bfe6fc9dcf5a4cf51f5a929638d6c",
+    "src/aws_sdk_iottwinmaker/_private/schemas.py": "7fa69bd3b8574f92d08f948240d52388bf5320a23defbb9d81efba68524bed7e",
+    "src/aws_sdk_iottwinmaker/_private/schemas_0.py": "e764d865b7779aa54bc8bd28ff1c4277a6f2e6821ce0cd500067b6541fb226ec",
+    "src/aws_sdk_iottwinmaker/_private/schemas_1.py": "845c0f897dfcfc3d19e47d3ff44155d34e148a7dafed20e4264b760f081f6964",
+    "src/aws_sdk_iottwinmaker/_private/schemas_2.py": "bc0a9f12ba1a312d86a916b4911bbb4e54d9f359f6dfa74bb740d01c2dcd2c63",
+    "src/aws_sdk_iottwinmaker/_private/schemas_3.py": "60cfc9cecf7ba51b73eae22f250775f4bdb7f26956d3e0cdbac40065ae23cd0c",
+    "src/aws_sdk_iottwinmaker/aio/__init__.py": "936d56a63e7e19bbadfdd94dd4cde4339120073276c3b7cb80e7927fd9b748cd",
+    "src/aws_sdk_iottwinmaker/aio/client.py": "aacdafd2446a2805492127d569ac10c7fb74b0a01bdb738e7235ed20a18f1996",
+    "src/aws_sdk_iottwinmaker/aio/config.py": "1db0599b9f8790b3ed5e883fc34df7ee585921d734281ad04c5cafa044a5f79a",
+    "src/aws_sdk_iottwinmaker/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_iottwinmaker/client.py": "eac2df935f65221b78d52469357d9471ed1595e1948ba54cfafd8e3758a7cdcc",
+    "src/aws_sdk_iottwinmaker/config.py": "44ca93bd4a8ac9add44747a2338c3e60bae8de4f39db008c679076634ddf97a2",
+    "src/aws_sdk_iottwinmaker/models.py": "a24ef60994f38acd0a519ff4686daf849245f6894366cab4081312df4f480e21",
+    "src/aws_sdk_iottwinmaker/models.pyi": "435c75995aa3257ebae605f16a94d693d9697c4e399b1d000ffae02cd9215ef5",
+    "src/aws_sdk_iottwinmaker/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "6731170610e018c99b87789313da9307c7291303d7f49436e7928445963eef1c",
+    "tests/test_endpoints.py": "37b9c9910e99feff4385cd473e4998a35920c003f03ac6624e7682c03f7cc7c1",
+    "tests/test_model_conformance.py": "7552d84c97517eeaff1f40c8b2c54821086b0d24cf12ab74d7953d50c68b7b64",
+    "tests/test_restjson_protocol.py": "2fdd3f487ff762d7cc5977993c0fcbe333f2e9f357a5dc34c302f35687f6139e"
+  },
+  "version": 1
+}

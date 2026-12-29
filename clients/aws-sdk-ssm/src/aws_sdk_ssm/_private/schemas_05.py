@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _APPROVED = "APPROVED"
 _sV = "smithy.api#enumValue"
 _A = "Approved"
@@ -78,6 +76,9 @@ _Fi = "Filters"
 _FAILED = "FAILED"
 _PA_ = "PENDING_APPROVAL"
 _PAe = "PendingApproval"
+_POF = "PatchOrchestratorFilter"
+_POFL = "PatchOrchestratorFilterList"
+_PBMR = "PatchBaselineMaxResults"
 _DAPI = "DescribeAvailablePatchesInput"
 _cDAPR = "com.amazonaws.ssm#DescribeAvailablePatchesRequest"
 _PAI = "PatchAdvisoryId"
@@ -263,11 +264,33 @@ _PASUC = "PatchAvailableSecurityUpdateCount"
 _PCNCC = "PatchCriticalNonCompliantCount"
 _PFC = "PatchFailedCount"
 _PIC = "PatchInstalledCount"
-_PIOC = "PatchInstalledOtherCount"
 _DIPSO = "DescribeInstancePatchStatesOutput"
 _cDIPSRo = "com.amazonaws.ssm#DescribeInstancePatchStatesResult"
 _IPSn = "InstancePatchStates"
 _DIPS = "DescribeInstancePatchStates"
+
+PATCH_ORCHESTRATOR_FILTER: StaticSchema = (
+    18,
+    n0,
+    _POF,
+    0,
+    (_K, _Va),
+    (
+        (lambda: schemas.PATCH_ORCHESTRATOR_FILTER_KEY, 0),
+        (lambda: schemas.PATCH_ORCHESTRATOR_FILTER_VALUES, 0),
+    ),
+)
+
+PATCH_ORCHESTRATOR_FILTER_LIST: StaticSchema = (
+    16,
+    n0,
+    _POFL,
+    0,
+    (_m,),
+    ((PATCH_ORCHESTRATOR_FILTER, 0),),
+)
+
+PATCH_BASELINE_MAX_RESULTS: StaticSchema = (7, n0, _PBMR, 0)
 
 DESCRIBE_AVAILABLE_PATCHES_INPUT: StaticSchema = (
     18,
@@ -276,8 +299,8 @@ DESCRIBE_AVAILABLE_PATCHES_INPUT: StaticSchema = (
     {_sSI: _cDAPR, _smith: None},
     (_Fi, _MR, _NT),
     (
-        (lambda: schemas.PATCH_ORCHESTRATOR_FILTER_LIST, 0),
-        (lambda: schemas.PATCH_BASELINE_MAX_RESULTS, 0),
+        (PATCH_ORCHESTRATOR_FILTER_LIST, 0),
+        (PATCH_BASELINE_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -517,10 +540,10 @@ INVALID_PERMISSION_TYPE: StaticSchema = (
     n0,
     _IPT,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidPermissionType", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -595,7 +618,7 @@ DESCRIBE_EFFECTIVE_PATCHES_FOR_PATCH_BASELINE_INPUT: StaticSchema = (
     (_BIa, _MR, _NT),
     (
         (lambda: schemas.BASELINE_ID, 1),
-        (lambda: schemas.PATCH_BASELINE_MAX_RESULTS, 0),
+        (PATCH_BASELINE_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -981,10 +1004,10 @@ INVALID_INSTANCE_INFORMATION_FILTER_VALUE: StaticSchema = (
     n0,
     _IIIFV,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidInstanceInformationFilterValue", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1000,7 +1023,7 @@ DESCRIBE_INSTANCE_PATCHES_INPUT: StaticSchema = (
     (_II, _Fi, _NT, _MR),
     (
         (lambda: schemas.INSTANCE_ID, 1),
-        (lambda: schemas.PATCH_ORCHESTRATOR_FILTER_LIST, 0),
+        (PATCH_ORCHESTRATOR_FILTER_LIST, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
         (PATCH_COMPLIANCE_MAX_RESULTS, 0),
     ),
@@ -1115,5 +1138,3 @@ PATCH_CRITICAL_NON_COMPLIANT_COUNT: StaticSchema = (7, n0, _PCNCC, {_smit: 0})
 PATCH_FAILED_COUNT: StaticSchema = (7, n0, _PFC, {_smit: 0})
 
 PATCH_INSTALLED_COUNT: StaticSchema = (7, n0, _PIC, {_smit: 0})
-
-PATCH_INSTALLED_OTHER_COUNT: StaticSchema = (7, n0, _PIOC, {_smit: 0})

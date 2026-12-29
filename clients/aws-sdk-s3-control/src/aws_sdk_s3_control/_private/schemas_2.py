@@ -27,9 +27,8 @@ _xaai = "x-amz-account-id"
 _sP = "smithy.rules#contextParam"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _M = "Message"
 _CMRAP = "CreateMultiRegionAccessPoint"
 _DMRAP = "DeleteMultiRegionAccessPoint"
@@ -42,7 +41,6 @@ _sLm = "smithy.api#httpLabel"
 _St = "Status"
 _smithya = "smithy.api#error"
 _c = "client"
-_EM = "ExceptionMessage"
 _BRE = "BadRequestException"
 _CR = "ConfirmationRequired"
 _F = "Format"
@@ -108,7 +106,6 @@ _CJI = "CreateJobInput"
 _cCJR = "com.amazonaws.s3control#CreateJobRequest"
 _Rep = "Report"
 _CRT = "ClientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _Ma = "Manifest"
 _Des = "Description"
 _Pri = "Priority"
@@ -219,15 +216,13 @@ _cDPABR = "com.amazonaws.s3control#DeletePublicAccessBlockRequest"
 _DPABO = "DeletePublicAccessBlockOutput"
 _DPAB = "DeletePublicAccessBlock"
 
-EXCEPTION_MESSAGE: StaticSchema = (3, n0, _EM, 0)
-
 BAD_REQUEST_EXCEPTION: StaticSchema = (
     18,
     n0,
     _BRE,
     {_smithya: _c},
     (_M,),
-    ((EXCEPTION_MESSAGE, 0),),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 S3_OBJECT_LOCK_LEGAL_HOLD: StaticSchema = (
@@ -441,11 +436,11 @@ CREATE_JOB: StaticOperationSchema = (
     n0,
     _CJ,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/jobs", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     CREATE_JOB_INPUT,
@@ -466,7 +461,7 @@ IDEMPOTENCY_EXCEPTION: StaticSchema = (
     _IEd,
     {_smithya: _c},
     (_M,),
-    ((EXCEPTION_MESSAGE, 0),),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 INTERNAL_SERVICE_EXCEPTION: StaticSchema = (
@@ -475,7 +470,7 @@ INTERNAL_SERVICE_EXCEPTION: StaticSchema = (
     _ISE,
     {_smithya: _ser},
     (_M,),
-    ((EXCEPTION_MESSAGE, 0),),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 TOO_MANY_REQUESTS_EXCEPTION: StaticSchema = (
@@ -484,7 +479,7 @@ TOO_MANY_REQUESTS_EXCEPTION: StaticSchema = (
     _TMRE,
     {_smithya: _c},
     (_M,),
-    ((EXCEPTION_MESSAGE, 0),),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 CREATE_MULTI_REGION_ACCESS_POINT_OPERATION_INPUT: StaticSchema = (
@@ -522,9 +517,6 @@ CREATE_MULTI_REGION_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _CMRAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -532,7 +524,9 @@ CREATE_MULTI_REGION_ACCESS_POINT: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     CREATE_MULTI_REGION_ACCESS_POINT_OPERATION_INPUT,
     CREATE_MULTI_REGION_ACCESS_POINT_OUTPUT,
@@ -676,11 +670,11 @@ CREATE_STORAGE_LENS_GROUP: StaticOperationSchema = (
     n0,
     _CSLG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/storagelensgroup", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     CREATE_STORAGE_LENS_GROUP_INPUT,
@@ -715,9 +709,6 @@ DELETE_ACCESS_GRANT: StaticOperationSchema = (
     n0,
     _DAG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
@@ -725,7 +716,9 @@ DELETE_ACCESS_GRANT: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DELETE_ACCESS_GRANT_INPUT,
     DELETE_ACCESS_GRANT_OUTPUT,
@@ -763,13 +756,12 @@ DELETE_ACCESS_GRANTS_INSTANCE: StaticOperationSchema = (
     n0,
     _DAGIe,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "DELETE", "uri": "/v20180820/accessgrantsinstance", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DELETE_ACCESS_GRANTS_INSTANCE_INPUT,
     DELETE_ACCESS_GRANTS_INSTANCE_OUTPUT,
@@ -807,9 +799,6 @@ DELETE_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
     n0,
     _DAGIRP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
@@ -817,7 +806,9 @@ DELETE_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DELETE_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_INPUT,
     DELETE_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_OUTPUT,
@@ -856,9 +847,6 @@ DELETE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
     n0,
     _DAGL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
@@ -866,7 +854,9 @@ DELETE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DELETE_ACCESS_GRANTS_LOCATION_INPUT,
     DELETE_ACCESS_GRANTS_LOCATION_OUTPUT,
@@ -891,7 +881,7 @@ DELETE_ACCESS_POINT_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -903,11 +893,11 @@ DELETE_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _DAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "DELETE", "uri": "/v20180820/accesspoint/{Name}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_ACCESS_POINT_INPUT,
@@ -947,15 +937,15 @@ DELETE_ACCESS_POINT_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _DAPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_ACCESS_POINT_FOR_OBJECT_LAMBDA_INPUT,
@@ -981,7 +971,7 @@ DELETE_ACCESS_POINT_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -998,15 +988,15 @@ DELETE_ACCESS_POINT_POLICY: StaticOperationSchema = (
     n0,
     _DAPP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/accesspoint/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_ACCESS_POINT_POLICY_INPUT,
@@ -1046,15 +1036,15 @@ DELETE_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _DAPPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA_INPUT,
@@ -1080,7 +1070,7 @@ DELETE_ACCESS_POINT_SCOPE_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1097,17 +1087,17 @@ DELETE_ACCESS_POINT_SCOPE: StaticOperationSchema = (
     n0,
     _DAPS,
     {
-        _sCP: MappingProxyType(
-            {
-                "RequiresAccountId": MappingProxyType({"value": True}),
-                "UseS3ExpressControlEndpoint": MappingProxyType({"value": True}),
-            }
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/accesspoint/{Name}/scope",
                 "code": 200,
+            }
+        ),
+        _sCP: MappingProxyType(
+            {
+                "RequiresAccountId": MappingProxyType({"value": True}),
+                "UseS3ExpressControlEndpoint": MappingProxyType({"value": True}),
             }
         ),
     },
@@ -1134,7 +1124,7 @@ DELETE_BUCKET_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1146,11 +1136,11 @@ DELETE_BUCKET: StaticOperationSchema = (
     n0,
     _DB,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "DELETE", "uri": "/v20180820/bucket/{Bucket}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_INPUT,
@@ -1176,7 +1166,7 @@ DELETE_BUCKET_LIFECYCLE_CONFIGURATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1193,15 +1183,15 @@ DELETE_BUCKET_LIFECYCLE_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBLC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/bucket/{Bucket}/lifecycleconfiguration",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_LIFECYCLE_CONFIGURATION_INPUT,
@@ -1227,7 +1217,7 @@ DELETE_BUCKET_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1239,15 +1229,15 @@ DELETE_BUCKET_POLICY: StaticOperationSchema = (
     n0,
     _DBP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/bucket/{Bucket}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_POLICY_INPUT,
@@ -1273,7 +1263,7 @@ DELETE_BUCKET_REPLICATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1290,15 +1280,15 @@ DELETE_BUCKET_REPLICATION: StaticOperationSchema = (
     n0,
     _DBR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/bucket/{Bucket}/replication",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_REPLICATION_INPUT,
@@ -1324,7 +1314,7 @@ DELETE_BUCKET_TAGGING_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1336,15 +1326,15 @@ DELETE_BUCKET_TAGGING: StaticOperationSchema = (
     n0,
     _DBT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/bucket/{Bucket}/tagging",
                 "code": 204,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_TAGGING_INPUT,
@@ -1379,11 +1369,11 @@ DELETE_JOB_TAGGING: StaticOperationSchema = (
     n0,
     _DJT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "DELETE", "uri": "/v20180820/jobs/{JobId}/tagging", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_JOB_TAGGING_INPUT,
@@ -1401,7 +1391,7 @@ NOT_FOUND_EXCEPTION: StaticSchema = (
     _NFE,
     {_smithya: _c},
     (_M,),
-    ((EXCEPTION_MESSAGE, 0),),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 DELETE_MULTI_REGION_ACCESS_POINT_OPERATION_INPUT: StaticSchema = (
@@ -1439,9 +1429,6 @@ DELETE_MULTI_REGION_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _DMRAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -1449,7 +1436,9 @@ DELETE_MULTI_REGION_ACCESS_POINT: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DELETE_MULTI_REGION_ACCESS_POINT_OPERATION_INPUT,
     DELETE_MULTI_REGION_ACCESS_POINT_OUTPUT,
@@ -1487,15 +1476,15 @@ DELETE_PUBLIC_ACCESS_BLOCK: StaticOperationSchema = (
     n0,
     _DPAB,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/configuration/publicAccessBlock",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_PUBLIC_ACCESS_BLOCK_INPUT,

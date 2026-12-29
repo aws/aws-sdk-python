@@ -15,9 +15,9 @@ _RP = "RequestPayer"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _B = "Bucket"
-_sP = "smithy.rules#contextParam"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _K = "Key"
 _UI = "UploadId"
 _sQ = "smithy.api#httpQuery"
@@ -40,7 +40,6 @@ _m = "member"
 _CT = "ChecksumType"
 _SSECA = "SSECustomerAlgorithm"
 _SSECK = "SSECustomerKey"
-_smithy = "smithy.api#sensitive"
 _SSECKMD = "SSECustomerKeyMD5"
 _sPm = "smithy.api#httpPayload"
 _xact = "x-amz-checksum-type"
@@ -328,6 +327,11 @@ _cDBTR = "com.amazonaws.s3#DeleteBucketTaggingRequest"
 _DBTO = "DeleteBucketTaggingOutput"
 _DBT = "DeleteBucketTagging"
 _Dat = "Date"
+_EHD = "EventHoldDuration"
+_Mo = "Mode"
+_OLRb = "ObjectLockRetention"
+_RUD = "RetainUntilDate"
+_EHv = "EventHold"
 _IR = "InvalidRequest"
 
 BUCKET_LOCATION_CONSTRAINT: StaticSchema = (
@@ -467,7 +471,7 @@ CREATE_BUCKET_INPUT: StaticSchema = (
         (lambda: schemas.BUCKET_CANNED_ACL, {_sH: _xaa}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (CREATE_BUCKET_CONFIGURATION, {_sN: _CBC, _sPm: None}),
         (lambda: schemas.GRANT_FULL_CONTROL, {_sH: _xagfc}),
@@ -498,13 +502,13 @@ CREATE_BUCKET: StaticOperationSchema = (
     n0,
     _CB,
     {
+        _smith: MappingProxyType({"method": "PUT", "uri": "/", "code": 200}),
         _sCP: MappingProxyType(
             {
                 "UseS3ExpressControlEndpoint": MappingProxyType({"value": True}),
                 "DisableAccessPoints": MappingProxyType({"value": True}),
             }
         ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/", "code": 200}),
     },
     CREATE_BUCKET_INPUT,
     CREATE_BUCKET_OUTPUT,
@@ -629,11 +633,11 @@ CREATE_BUCKET_METADATA_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (METADATA_CONFIGURATION, {_sN: _MC, _sm: None, _sPm: None}),
+        (METADATA_CONFIGURATION, {_sN: _MC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -656,11 +660,11 @@ CREATE_BUCKET_METADATA_CONFIGURATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "POST", "uri": "/?metadataConfiguration", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     CREATE_BUCKET_METADATA_CONFIGURATION_INPUT,
@@ -699,11 +703,11 @@ CREATE_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (METADATA_TABLE_CONFIGURATION, {_sN: _MTC, _sm: None, _sPm: None}),
+        (METADATA_TABLE_CONFIGURATION, {_sN: _MTC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -726,11 +730,11 @@ CREATE_BUCKET_METADATA_TABLE_CONFIGURATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "POST", "uri": "/?metadataTable", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     CREATE_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT,
@@ -783,7 +787,7 @@ CREATE_MULTIPART_UPLOAD_INPUT: StaticSchema = (
         (lambda: schemas.OBJECT_CANNED_ACL, {_sH: _xaa}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CACHE_CONTROL, {_sH: _CC_}),
         (lambda: schemas.CONTENT_DISPOSITION, {_sH: _CD_}),
@@ -797,7 +801,7 @@ CREATE_MULTIPART_UPLOAD_INPUT: StaticSchema = (
         (lambda: schemas.GRANT_WRITE_ACP, {_sH: _xagwa}),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.METADATA, {_sPH: _xam}),
         (lambda: schemas.SERVER_SIDE_ENCRYPTION, {_sH: _xasse}),
@@ -897,7 +901,7 @@ CREATE_SESSION_INPUT: StaticSchema = (
         (SESSION_MODE, {_sH: _xacsm}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.SERVER_SIDE_ENCRYPTION, {_sH: _xasse}),
         (lambda: schemas.SSEKMS_KEY_ID, {_sH: _xasseakki}),
@@ -926,10 +930,10 @@ CREATE_SESSION: StaticOperationSchema = (
     n0,
     _CSr,
     {
+        _smith: MappingProxyType({"method": "GET", "uri": "/?session", "code": 200}),
         _sCP: MappingProxyType(
             {"DisableS3ExpressSessionAuth": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "GET", "uri": "/?session", "code": 200}),
     },
     CREATE_SESSION_INPUT,
     CREATE_SESSION_OUTPUT,
@@ -963,7 +967,7 @@ DELETE_BUCKET_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -976,10 +980,10 @@ DELETE_BUCKET: StaticOperationSchema = (
     n0,
     _DB,
     {
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/", "code": 204}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/", "code": 204}),
     },
     DELETE_BUCKET_INPUT,
     DELETE_BUCKET_OUTPUT,
@@ -997,7 +1001,7 @@ DELETE_BUCKET_ANALYTICS_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (ANALYTICS_ID, {_sQ: _i, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
@@ -1016,11 +1020,11 @@ DELETE_BUCKET_ANALYTICS_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBAC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?analytics", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_ANALYTICS_CONFIGURATION_INPUT,
@@ -1037,7 +1041,7 @@ DELETE_BUCKET_CORS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1050,10 +1054,10 @@ DELETE_BUCKET_CORS: StaticOperationSchema = (
     n0,
     _DBC,
     {
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/?cors", "code": 204}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/?cors", "code": 204}),
     },
     DELETE_BUCKET_CORS_INPUT,
     DELETE_BUCKET_CORS_OUTPUT,
@@ -1069,7 +1073,7 @@ DELETE_BUCKET_ENCRYPTION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1082,11 +1086,11 @@ DELETE_BUCKET_ENCRYPTION: StaticOperationSchema = (
     n0,
     _DBE,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?encryption", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_ENCRYPTION_INPUT,
@@ -1105,7 +1109,7 @@ DELETE_BUCKET_INTELLIGENT_TIERING_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (INTELLIGENT_TIERING_ID, {_sQ: _i, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
@@ -1124,11 +1128,11 @@ DELETE_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBITC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?intelligent-tiering", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_INTELLIGENT_TIERING_CONFIGURATION_INPUT,
@@ -1145,7 +1149,7 @@ DELETE_BUCKET_INVENTORY_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.INVENTORY_ID, {_sQ: _i, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
@@ -1164,11 +1168,11 @@ DELETE_BUCKET_INVENTORY_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBIC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?inventory", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_INVENTORY_CONFIGURATION_INPUT,
@@ -1185,7 +1189,7 @@ DELETE_BUCKET_LIFECYCLE_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1198,11 +1202,11 @@ DELETE_BUCKET_LIFECYCLE: StaticOperationSchema = (
     n0,
     _DBL,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?lifecycle", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_LIFECYCLE_INPUT,
@@ -1219,7 +1223,7 @@ DELETE_BUCKET_METADATA_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1237,11 +1241,11 @@ DELETE_BUCKET_METADATA_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBMC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?metadataConfiguration", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_METADATA_CONFIGURATION_INPUT,
@@ -1258,7 +1262,7 @@ DELETE_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1276,11 +1280,11 @@ DELETE_BUCKET_METADATA_TABLE_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBMTC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?metadataTable", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT,
@@ -1299,7 +1303,7 @@ DELETE_BUCKET_METRICS_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (METRICS_ID, {_sQ: _i, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
@@ -1318,10 +1322,10 @@ DELETE_BUCKET_METRICS_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DBMCe,
     {
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/?metrics", "code": 204}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/?metrics", "code": 204}),
     },
     DELETE_BUCKET_METRICS_CONFIGURATION_INPUT,
     DELETE_BUCKET_METRICS_CONFIGURATION_OUTPUT,
@@ -1337,7 +1341,7 @@ DELETE_BUCKET_OWNERSHIP_CONTROLS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1355,11 +1359,11 @@ DELETE_BUCKET_OWNERSHIP_CONTROLS: StaticOperationSchema = (
     n0,
     _DBOC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?ownershipControls", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_OWNERSHIP_CONTROLS_INPUT,
@@ -1376,7 +1380,7 @@ DELETE_BUCKET_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1389,10 +1393,10 @@ DELETE_BUCKET_POLICY: StaticOperationSchema = (
     n0,
     _DBP,
     {
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/?policy", "code": 204}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/?policy", "code": 204}),
     },
     DELETE_BUCKET_POLICY_INPUT,
     DELETE_BUCKET_POLICY_OUTPUT,
@@ -1408,7 +1412,7 @@ DELETE_BUCKET_REPLICATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1426,11 +1430,11 @@ DELETE_BUCKET_REPLICATION: StaticOperationSchema = (
     n0,
     _DBR,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/?replication", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     DELETE_BUCKET_REPLICATION_INPUT,
@@ -1447,7 +1451,7 @@ DELETE_BUCKET_TAGGING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1460,10 +1464,10 @@ DELETE_BUCKET_TAGGING: StaticOperationSchema = (
     n0,
     _DBT,
     {
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/?tagging", "code": 204}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/?tagging", "code": 204}),
     },
     DELETE_BUCKET_TAGGING_INPUT,
     DELETE_BUCKET_TAGGING_OUTPUT,
@@ -1473,5 +1477,19 @@ DELETE_BUCKET_TAGGING: StaticOperationSchema = (
 DATE: StaticSchema = (4, n0, _Dat, {_sF: _dt})
 
 DAYS: StaticSchema = (7, n0, _Da, 0)
+
+OBJECT_LOCK_RETENTION: StaticSchema = (
+    18,
+    n0,
+    _OLRb,
+    0,
+    (_Mo, _RUD, _EHv, _EHD),
+    (
+        (lambda: schemas.OBJECT_LOCK_RETENTION_MODE, 0),
+        (DATE, 0),
+        (lambda: schemas.OBJECT_LOCK_EVENT_HOLD, 0),
+        (lambda: schemas.EVENT_HOLD_DURATION, 0),
+    ),
+)
 
 INVALID_REQUEST: StaticSchema = (18, n0, _IR, {_smit: _c, _sE: 400})

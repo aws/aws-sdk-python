@@ -40,9 +40,12 @@ import argparse
 import ast
 import importlib
 import inspect
+import multiprocessing
+import os
 import re
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
@@ -127,7 +130,20 @@ def check(src_dirs: list[Path]) -> list[Finding]:
 
 def dual_mode_report() -> str:
     """Render the dual-mode symbol tree for the default package source roots."""
-    _, modules = _load([src.resolve() for src in _default_src_dirs()])
+    # Twins come from the same import root (see _twin_pairs), so only src dirs
+    # that ship a packages/ root can add a line.
+    roots = {
+        root.name
+        for src in PACKAGES_DIR.glob("*/src")
+        for root in src.iterdir()
+        if _is_source_dir(root)
+    }
+    src_dirs = [
+        src
+        for src in _default_src_dirs()
+        if any((src / root).is_dir() for root in roots)
+    ]
+    _, modules = _load([src.resolve() for src in src_dirs])
     return dual_mode_tree(modules)
 
 
@@ -175,39 +191,65 @@ def _default_src_dirs() -> list[Path]:
 
 
 def _load(src_dirs: list[Path]) -> "tuple[list[Finding], list[_Module]]":
-    findings: list[Finding] = []
-    modules: list[_Module] = []
-    for src in src_dirs:
-        for root in sorted(p for p in src.iterdir() if _is_source_dir(p)):
+    roots = [
+        root
+        for src in src_dirs
+        for root in sorted(p for p in src.iterdir() if _is_source_dir(p))
+    ]
+    paths = {
+        root: [
+            path
+            for path in sorted(root.rglob("*.py"))
+            if "__pycache__" not in path.relative_to(root).parts
+        ]
+        for root in roots
+    }
+    files = [(root, path) for root in roots for path in paths[root]]
+    workers = os.cpu_count() or 4
+    # CAUTION: fork, since api_snapshot loads this file by path, which spawn can't import.
+    with ProcessPoolExecutor(
+        max_workers=workers, mp_context=multiprocessing.get_context("fork")
+    ) as pool:
+        loaded = iter(
+            pool.map(
+                _load_module,
+                [root for root, _ in files],
+                [path for _, path in files],
+                chunksize=max(1, len(files) // (workers * 4)),
+            )
+        )
+        findings: list[Finding] = []
+        modules: list[_Module] = []
+        for root in roots:
             findings.extend(_misplaced_aio(root))
-            for path in sorted(root.rglob("*.py")):
-                if "__pycache__" in path.relative_to(root).parts:
-                    continue
-                try:
-                    modules.append(_Module.load(root, path))
-                except SyntaxError as e:
-                    findings.append(
-                        Finding(
-                            path,
-                            e.lineno or 0,
-                            e.offset or 0,
-                            "error",
-                            f"syntax: {e.msg}",
-                        )
-                    )
+            for _ in paths[root]:
+                match next(loaded):
+                    case _Module() as module:
+                        modules.append(module)
+                    case Finding() as finding:
+                        findings.append(finding)
     return findings, modules
 
 
+def _load_module(root: Path, path: Path) -> "_Module | Finding":
+    try:
+        return _Module.load(root, path)
+    except SyntaxError as e:
+        return Finding(path, e.lineno or 0, e.offset or 0, "error", f"syntax: {e.msg}")
+
+
 def _check_modules(modules: "list[_Module]") -> list[Finding]:
-    findings: list[Finding] = []
+    """Each module's findings, dropping those about classes that turn out async.
+
+    A class's bases can live in modules loaded after it, so this waits for all of them.
+    """
     index = _Index(modules)
-    for module in modules:
-        checker = (_AioChecker if module.in_aio else _SyncChecker)(module, index)
-        checker.visit_body(module.tree.body, in_class=False, private=module.private)
-        if not module.in_aio:
-            findings.extend(_aio_imports(module))
-        findings.extend(checker.findings)
-    return findings
+    return [
+        finding
+        for module in modules
+        for finding, unless_async in module.findings
+        if unless_async is None or not index.is_async(unless_async)
+    ]
 
 
 def _check_parity(modules: "list[_Module]") -> list[Finding]:
@@ -216,15 +258,7 @@ def _check_parity(modules: "list[_Module]") -> list[Finding]:
         async_obj = getattr(importlib.import_module(pair.aio.name), pair.name)
         sync_obj = getattr(importlib.import_module(pair.sync.name), pair.twin)
         label = f"{pair.aio.name}.{pair.name} / {pair.sync.name}.{pair.twin}"
-        line = next(
-            (
-                n.lineno
-                for n in pair.aio.tree.body
-                if isinstance(n, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef)
-                and n.name == pair.name
-            ),
-            0,
-        )
+        line = next((lineno for name, lineno in pair.aio.defs if name == pair.name), 0)
         findings.extend(
             Finding(pair.aio.path, line, 1, "error", message)
             for message in _parity_differences(label, async_obj, sync_obj)
@@ -312,17 +346,45 @@ def _signature(obj: Any) -> tuple[str, ...] | None:
     )
 
 
+@dataclass(frozen=True)
+class _Base:
+    """A base class expression, resolved as far as its own module's imports allow."""
+
+    # The module to look the base's name up in, if known.
+    module: str | None
+    name: str
+    # The module the base was imported from, if it was.
+    origin: str | None
+
+
+@dataclass(eq=False)
+class _Class:
+    """What deciding whether a class is async needs, kept instead of its AST."""
+
+    has_async_method: bool
+    bases: list[_Base]
+    names_async_type: bool
+    holds_only_data: bool
+
+
 @dataclass
 class _Module:
+    """A module's findings and the facts other modules read; its tree is dropped after loading."""
+
     name: str
     path: Path
-    tree: ast.Module
     in_aio: bool
     private: bool
-    classes: dict[str, ast.ClassDef] = field(default_factory=dict[str, ast.ClassDef])
+    # Top-level class and function names with their lines, in source order.
+    defs: list[tuple[str, int]]
+    classes: dict[str, _Class] = field(default_factory=dict[str, _Class])
     # Bound name -> (source module, attribute); attribute is None for `import x`.
     imports: dict[str, tuple[str, str | None]] = field(
         default_factory=dict[str, tuple[str, str | None]]
+    )
+    # In report order, each with the class whose being async withdraws it, if any.
+    findings: list[tuple[Finding, _Class | None]] = field(
+        default_factory=list[tuple[Finding, _Class | None]]
     )
 
     @classmethod
@@ -331,30 +393,91 @@ class _Module:
         parts = [root.name, *rel.parts[:-1]]
         if path.stem != "__init__":
             parts.append(path.stem)
+        tree = ast.parse(path.read_bytes(), filename=str(path))
         module = cls(
             name=".".join(parts),
             path=path,
-            tree=ast.parse(path.read_bytes(), filename=str(path)),
             in_aio=rel.parts[0] == AIO,
             private=any(p.startswith("_") for p in parts),
+            defs=[
+                (node.name, node.lineno)
+                for node in tree.body
+                if isinstance(
+                    node, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
+                )
+            ],
         )
-        module._index_classes()
-        module._index_imports(is_package=path.stem == "__init__")
+        module._index_imports(tree, is_package=path.stem == "__init__")
+        described: dict[int, _Class] = {}
+
+        def describe(node: ast.ClassDef) -> _Class:
+            # One per node, so a class reached twice shares its verdict.
+            if id(node) not in described:
+                described[id(node)] = module._describe(node)
+            return described[id(node)]
+
+        module._index_classes(tree, describe)
+        checker = (_AioChecker if module.in_aio else _SyncChecker)(module, describe)
+        checker.visit_body(tree.body, in_class=False, private=module.private)
+        if not module.in_aio:
+            module.findings.extend((f, None) for f in _aio_imports(module, tree))
+        module.findings.extend(checker.findings)
         return module
 
-    def _index_classes(self) -> None:
-        stack: list[ast.AST] = list(self.tree.body)
+    def _index_classes(
+        self, tree: ast.Module, describe: Callable[[ast.ClassDef], _Class]
+    ) -> None:
+        stack: list[ast.AST] = list(tree.body)
         while stack:
             match node := stack.pop():
                 case ast.ClassDef():
-                    self.classes.setdefault(node.name, node)
+                    if node.name not in self.classes:
+                        self.classes[node.name] = describe(node)
                 case ast.FunctionDef() | ast.AsyncFunctionDef():
                     pass
                 case _:
                     stack.extend(ast.iter_child_nodes(node))
 
-    def _index_imports(self, *, is_package: bool) -> None:
-        for node in ast.walk(self.tree):
+    def _describe(self, cls: ast.ClassDef) -> _Class:
+        bases: list[_Base] = []
+        for base in cls.bases:
+            if isinstance(base, ast.Subscript):
+                base = base.value
+            match base:
+                case ast.Name():
+                    origin = self.imports.get(base.id)
+                    bases.append(
+                        _Base(self.name, base.id, origin[0] if origin else None)
+                    )
+                case ast.Attribute():
+                    origin = self._dotted(base.value)
+                    bases.append(_Base(origin, base.attr, origin))
+                case _:
+                    pass
+        return _Class(
+            has_async_method=any(
+                isinstance(m, ast.AsyncFunctionDef) for m in _methods(cls)
+            ),
+            bases=bases,
+            names_async_type=_names_async_type(cls),
+            holds_only_data=_holds_only_data(cls),
+        )
+
+    def _dotted(self, expr: ast.expr) -> str | None:
+        match expr:
+            case ast.Name():
+                source = self.imports.get(expr.id)
+                if source is None:
+                    return None
+                return source[0] if source[1] is None else f"{source[0]}.{source[1]}"
+            case ast.Attribute():
+                parent = self._dotted(expr.value)
+                return f"{parent}.{expr.attr}" if parent else None
+            case _:
+                return None
+
+    def _index_imports(self, tree: ast.Module, *, is_package: bool) -> None:
+        for node in ast.walk(tree):
             match node:
                 case ast.Import():
                     for alias in node.names:
@@ -387,75 +510,49 @@ class _Index:
         self._modules = {m.name: m for m in modules}
         self._async: dict[int, bool] = {}
 
-    def is_async(self, module: _Module, cls: ast.ClassDef) -> bool:
+    def is_async(self, cls: _Class) -> bool:
         key = id(cls)
         if key not in self._async:
             # Seeded False so an inheritance cycle terminates.
             self._async[key] = False
             self._async[key] = (
-                any(isinstance(m, ast.AsyncFunctionDef) for m in _methods(cls))
-                or any(self._base_is_async(module, base) for base in cls.bases)
-                or _names_async_type(cls)
-                or _holds_only_data(cls)
+                cls.has_async_method
+                or any(self._base_is_async(base) for base in cls.bases)
+                or cls.names_async_type
+                or cls.holds_only_data
             )
         return self._async[key]
 
-    def _base_is_async(self, module: _Module, base: ast.expr) -> bool:
-        if isinstance(base, ast.Subscript):
-            base = base.value
-        match base:
-            case ast.Name():
-                origin = module.imports.get(base.id)
-                found = self._lookup(module.name, base.id)
-                origin_module = origin[0] if origin else None
-            case ast.Attribute():
-                origin_module = self._dotted(module, base.value)
-                found = (
-                    self._lookup(origin_module, base.attr) if origin_module else None
-                )
-            case _:
-                return False
+    def _base_is_async(self, base: _Base) -> bool:
+        found = self._lookup(base.module, base.name) if base.module else None
         if found is not None:
-            return self.is_async(*found)
+            return self.is_async(found)
         # A base from an unscanned package counts as async if it lives under aio.
         return (
-            origin_module is not None
-            and origin_module not in self._modules
-            and AIO in origin_module.split(".")
+            base.origin is not None
+            and base.origin not in self._modules
+            and AIO in base.origin.split(".")
         )
 
-    def _lookup(
-        self, module_name: str, name: str, depth: int = 0
-    ) -> tuple[_Module, ast.ClassDef] | None:
+    def _lookup(self, module_name: str, name: str, depth: int = 0) -> _Class | None:
         module = self._modules.get(module_name)
         if module is None or depth > 16:
             return None
         if (cls := module.classes.get(name)) is not None:
-            return module, cls
+            return cls
         source = module.imports.get(name)
         if source is None or source[1] is None:
             return None
         return self._lookup(source[0], source[1], depth + 1)
 
-    def _dotted(self, module: _Module, expr: ast.expr) -> str | None:
-        match expr:
-            case ast.Name():
-                source = module.imports.get(expr.id)
-                if source is None:
-                    return None
-                return source[0] if source[1] is None else f"{source[0]}.{source[1]}"
-            case ast.Attribute():
-                parent = self._dotted(module, expr.value)
-                return f"{parent}.{expr.attr}" if parent else None
-            case _:
-                return None
-
 
 class _Checker:
-    def __init__(self, module: _Module, index: _Index) -> None:
+    def __init__(
+        self, module: _Module, describe: Callable[[ast.ClassDef], _Class]
+    ) -> None:
         self.module = module
-        self.index = index
-        self.findings: list[Finding] = []
+        self.describe = describe
+        self.findings: list[tuple[Finding, _Class | None]] = []
 
     def visit_body(
         self, nodes: list[ast.stmt], *, in_class: bool, private: bool
@@ -485,13 +582,17 @@ class _Checker:
                     self._visit(child, in_class=in_class, private=private)
 
     def _report(
-        self, node: ast.stmt, severity: Literal["error", "warning"], message: str
+        self,
+        node: ast.stmt,
+        severity: Literal["error", "warning"],
+        message: str,
+        *,
+        unless_async: _Class | None = None,
     ) -> None:
-        self.findings.append(
-            Finding(
-                self.module.path, node.lineno, node.col_offset + 1, severity, message
-            )
+        finding = Finding(
+            self.module.path, node.lineno, node.col_offset + 1, severity, message
         )
+        self.findings.append((finding, unless_async))
 
 
 class _AioChecker(_Checker):
@@ -504,10 +605,12 @@ class _AioChecker(_Checker):
             self._report(
                 node, "error", f"aio class '{node.name}' must start with Async"
             )
-        if not self.index.is_async(self.module, node):
-            self._report(
-                node, "error", f"aio class '{node.name}' must have an async method"
-            )
+        self._report(
+            node,
+            "error",
+            f"aio class '{node.name}' must have an async method",
+            unless_async=self.describe(node),
+        )
 
     def check_def(self, node: _Def, *, is_method: bool, private: bool) -> None:
         if is_method or private:
@@ -562,9 +665,9 @@ class _SyncChecker(_Checker):
             )
 
 
-def _aio_imports(module: "_Module") -> Iterator[Finding]:
+def _aio_imports(module: "_Module", tree: ast.Module) -> Iterator[Finding]:
     is_package = module.path.stem == "__init__"
-    for node in ast.walk(module.tree):
+    for node in ast.walk(tree):
         match node:
             case ast.Import():
                 sources = [alias.name for alias in node.names]
@@ -652,12 +755,7 @@ def _holds_only_data(cls: ast.ClassDef) -> bool:
 
 
 def _public_defs(module: "_Module") -> list[str]:
-    return [
-        node.name
-        for node in module.tree.body
-        if isinstance(node, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef)
-        and not node.name.startswith("_")
-    ]
+    return [name for name, _ in module.defs if not name.startswith("_")]
 
 
 def _sync_name(name: str) -> str | None:

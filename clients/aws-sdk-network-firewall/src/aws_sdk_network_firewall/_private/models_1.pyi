@@ -62,10 +62,10 @@ class StatefulEngineOptions(_SerdeShape):
     firewall policy.
 
     Warning:
-        Updating any setting in `StatefulEngineOptions` may require a restart of
-        the stateful engine in order to apply the changes. When this occurs,
-        existing connections will be treated according to your stream exception
-        policy configuration.
+        Updating any setting in `StatefulEngineOptions` may require a
+        restart of the stateful engine in order to apply the changes. When
+        this occurs, existing connections will be treated according to your
+        stream exception policy configuration.
     """
 
     rule_order: str | None = ...
@@ -74,8 +74,8 @@ class StatefulEngineOptions(_SerdeShape):
     policy. `STRICT_ORDER` is the recommended option, but
     `DEFAULT_ACTION_ORDER` is the default option. With `STRICT_ORDER`,
     provide your rules in the order that you want them to be evaluated. You
-    can then choose one or more default actions for packets that don't
-    match any rules. Choose `STRICT_ORDER` to have the stateful rules engine
+    can then choose one or more default actions for packets that don't match
+    any rules. Choose `STRICT_ORDER` to have the stateful rules engine
     determine the evaluation order of your rules. The default action for
     this rule order is `PASS`, followed by `DROP`, `REJECT`, and `ALERT`
     actions. Stateful rules are provided to the rule engine as Suricata
@@ -92,7 +92,6 @@ class StatefulEngineOptions(_SerdeShape):
 
     - `DROP` - Network Firewall fails closed and drops all subsequent
       traffic going to the firewall. This is the default behavior.
-
     - `CONTINUE` - Network Firewall continues to apply rules to the
       subsequent traffic without context from traffic before the break. This
       impacts the behavior of rules that depend on this context. For
@@ -100,9 +99,8 @@ class StatefulEngineOptions(_SerdeShape):
       Firewall won't match the traffic for this rule because the service
       won't have the context from session initialization defining the
       application layer protocol as HTTP. However, this behavior is rule
-      dependent---a TCP-layer rule using a `flow:stateless` rule would still
+      dependent—a TCP-layer rule using a `flow:stateless` rule would still
       match, as would the `aws:drop_strict` default action.
-
     - `REJECT` - Network Firewall fails closed and drops all subsequent
       traffic going to the firewall. Network Firewall also sends a TCP
       reject packet back to your client so that the client can immediately
@@ -125,8 +123,8 @@ class StatefulEngineOptionsDict(TypedDict, total=False):
     policy. `STRICT_ORDER` is the recommended option, but
     `DEFAULT_ACTION_ORDER` is the default option. With `STRICT_ORDER`,
     provide your rules in the order that you want them to be evaluated. You
-    can then choose one or more default actions for packets that don't
-    match any rules. Choose `STRICT_ORDER` to have the stateful rules engine
+    can then choose one or more default actions for packets that don't match
+    any rules. Choose `STRICT_ORDER` to have the stateful rules engine
     determine the evaluation order of your rules. The default action for
     this rule order is `PASS`, followed by `DROP`, `REJECT`, and `ALERT`
     actions. Stateful rules are provided to the rule engine as Suricata
@@ -143,7 +141,6 @@ class StatefulEngineOptionsDict(TypedDict, total=False):
 
     - `DROP` - Network Firewall fails closed and drops all subsequent
       traffic going to the firewall. This is the default behavior.
-
     - `CONTINUE` - Network Firewall continues to apply rules to the
       subsequent traffic without context from traffic before the break. This
       impacts the behavior of rules that depend on this context. For
@@ -151,9 +148,8 @@ class StatefulEngineOptionsDict(TypedDict, total=False):
       Firewall won't match the traffic for this rule because the service
       won't have the context from session initialization defining the
       application layer protocol as HTTP. However, this behavior is rule
-      dependent---a TCP-layer rule using a `flow:stateless` rule would still
+      dependent—a TCP-layer rule using a `flow:stateless` rule would still
       match, as would the `aws:drop_strict` default action.
-
     - `REJECT` - Network Firewall fails closed and drops all subsequent
       traffic going to the firewall. Network Firewall also sends a TCP
       reject packet back to your client so that the client can immediately
@@ -365,10 +361,11 @@ class StatefulRuleGroupReference(_SerdeShape):
     protect the security of Amazon Web Services customers and services.
 
     Note:
-        Customers can opt-out of deep threat inspection at any time through the
-        Network Firewall console or API. When customers opt out, Network
-        Firewall will not use the network traffic processed by those customers'
-        active threat defense rule groups for rule group improvement.
+        Customers can opt-out of deep threat inspection at any time through
+        the Network Firewall console or API. When customers opt out, Network
+        Firewall will not use the network traffic processed by those
+        customers' active threat defense rule groups for rule group
+        improvement.
     """
 
 class StatefulRuleGroupReferenceDict(TypedDict, total=False):
@@ -407,10 +404,11 @@ class StatefulRuleGroupReferenceDict(TypedDict, total=False):
     protect the security of Amazon Web Services customers and services.
 
     Note:
-        Customers can opt-out of deep threat inspection at any time through the
-        Network Firewall console or API. When customers opt out, Network
-        Firewall will not use the network traffic processed by those customers'
-        active threat defense rule groups for rule group improvement.
+        Customers can opt-out of deep threat inspection at any time through
+        the Network Firewall console or API. When customers opt out, Network
+        Firewall will not use the network traffic processed by those
+        customers' active threat defense rule groups for rule group
+        improvement.
     """
 
 @dataclass(kw_only=True)
@@ -612,8 +610,8 @@ class SubnetMapping(_SerdeShape):
     """The unique identifier for the subnet."""
     ip_address_type: str | None = ...
     """
-    The subnet's IP address type. You can't change the IP address type
-    after you create the subnet.
+    The subnet's IP address type. You can't change the IP address type after
+    you create the subnet.
     """
 
 class SubnetMappingDict(TypedDict, total=False):
@@ -623,8 +621,8 @@ class SubnetMappingDict(TypedDict, total=False):
     """The unique identifier for the subnet."""
     ip_address_type: str | None
     """
-    The subnet's IP address type. You can't change the IP address type
-    after you create the subnet.
+    The subnet's IP address type. You can't change the IP address type after
+    you create the subnet.
     """
 
 class SubscriptionStatus(UnknownEnumMixin, StrEnum):
@@ -692,7 +690,6 @@ class SyncState(_SerdeShape):
     does the following:
 
     - Instantiates a firewall endpoint in the subnet, ready to take traffic.
-
     - Configures the endpoint with the current firewall policy settings, to
       provide the filtering behavior for the endpoint.
 
@@ -740,23 +737,23 @@ class Tag(_SerdeShape):
     """
     A key:value pair associated with an Amazon Web Services resource. The
     key:value pair can be anything you define. Typically, the tag key
-    represents a category (such as \"environment\") and the tag value
-    represents a specific value within that category (such as \"test,\"
-    \"development,\" or \"production\"). You can add up to 50 tags to each
+    represents a category (such as "environment") and the tag value
+    represents a specific value within that category (such as "test,"
+    "development," or "production"). You can add up to 50 tags to each
     Amazon Web Services resource.
     """
 
     key: str
     """
     The part of the key:value pair that defines a tag. You can use a tag key
-    to describe a category of information, such as \"customer.\" Tag keys
-    are case-sensitive.
+    to describe a category of information, such as "customer." Tag keys are
+    case-sensitive.
     """
     value: str
     """
     The part of the key:value pair that defines a tag. You can use a tag
-    value to describe a specific value within a category, such as
-    \"companyA\" or \"companyB.\" Tag values are case-sensitive.
+    value to describe a specific value within a category, such as "companyA"
+    or "companyB." Tag values are case-sensitive.
     """
 
 class TagDict(TypedDict, total=False):
@@ -765,14 +762,14 @@ class TagDict(TypedDict, total=False):
     key: Required[str]
     """
     The part of the key:value pair that defines a tag. You can use a tag key
-    to describe a category of information, such as \"customer.\" Tag keys
-    are case-sensitive.
+    to describe a category of information, such as "customer." Tag keys are
+    case-sensitive.
     """
     value: Required[str]
     """
     The part of the key:value pair that defines a tag. You can use a tag
-    value to describe a specific value within a category, such as
-    \"companyA\" or \"companyB.\" Tag values are case-sensitive.
+    value to describe a specific value within a category, such as "companyA"
+    or "companyB." Tag values are case-sensitive.
     """
 
 @dataclass(kw_only=True)
@@ -782,7 +779,6 @@ class TagResourceInput(_SerdeShape):
     resource_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the resource."""
     tags: list[Tag] | None = ...
-    """"""
 
 class TagResourceInputDict(TypedDict, total=False):
     """Dictionary form of `TagResourceInput`."""
@@ -790,7 +786,6 @@ class TagResourceInputDict(TypedDict, total=False):
     resource_arn: Required[str]
     """The Amazon Resource Name (ARN) of the resource."""
     tags: Required[Sequence[Tag | TagDict]]
-    """"""
 
 @dataclass(kw_only=True)
 class TagResourceOutput(_SerdeShape):
@@ -837,7 +832,6 @@ class TCPFlagField(_SerdeShape):
     must be true for the packet to match:
 
     - The ones that are set in this flags setting must be set in the packet.
-
     - The ones that are not set in this flags setting must also not be set
       in the packet.
     """
@@ -861,7 +855,6 @@ class TCPFlagFieldDict(TypedDict, total=False):
     must be true for the packet to match:
 
     - The ones that are set in this flags setting must be set in the packet.
-
     - The ones that are not set in this flags setting must also not be set
       in the packet.
     """
@@ -1062,22 +1055,14 @@ class TransitGatewayAttachmentSyncState(_SerdeShape):
     Valid values are:
 
     - `CREATING` - The attachment is being created
-
     - `DELETING` - The attachment is being deleted
-
     - `DELETED` - The attachment has been deleted
-
     - `FAILED` - The attachment creation has failed and cannot be recovered
-
     - `ERROR` - The attachment is in an error state that might be
       recoverable
-
     - `READY` - The attachment is active and processing traffic
-
     - `PENDING_ACCEPTANCE` - The attachment is waiting to be accepted
-
     - `REJECTING` - The attachment is in the process of being rejected
-
     - `REJECTED` - The attachment has been rejected
     """
     status_message: str | None = ...
@@ -1089,22 +1074,14 @@ class TransitGatewayAttachmentSyncState(_SerdeShape):
     Valid values are:
 
     - `CREATING` - The attachment is being created
-
     - `DELETING` - The attachment is being deleted
-
     - `DELETED` - The attachment has been deleted
-
     - `FAILED` - The attachment creation has failed and cannot be recovered
-
     - `ERROR` - The attachment is in an error state that might be
       recoverable
-
     - `READY` - The attachment is active and processing traffic
-
     - `PENDING_ACCEPTANCE` - The attachment is waiting to be accepted
-
     - `REJECTING` - The attachment is in the process of being rejected
-
     - `REJECTED` - The attachment has been rejected
 
     For information about troubleshooting endpoint failures, see
@@ -1143,7 +1120,6 @@ class UntagResourceInput(_SerdeShape):
     resource_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the resource."""
     tag_keys: list[str] | None = ...
-    """"""
 
 class UntagResourceInputDict(TypedDict, total=False):
     """Dictionary form of `UntagResourceInput`."""
@@ -1151,7 +1127,6 @@ class UntagResourceInputDict(TypedDict, total=False):
     resource_arn: Required[str]
     """The Amazon Resource Name (ARN) of the resource."""
     tag_keys: Required[Sequence[str]]
-    """"""
 
 @dataclass(kw_only=True)
 class UntagResourceOutput(_SerdeShape):
@@ -1327,11 +1302,10 @@ class UpdateContainerAssociationInput(_SerdeShape):
     """
     type: str | None = ...
     """
-    The container type. This value must match the existing type and can't
-    be changed. Valid values:
+    The container type. This value must match the existing type and can't be
+    changed. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: (
@@ -1382,11 +1356,10 @@ class UpdateContainerAssociationInputDict(TypedDict, total=False):
     """
     type: Required[str]
     """
-    The container type. This value must match the existing type and can't
-    be changed. Valid values:
+    The container type. This value must match the existing type and can't be
+    changed. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: Required[
@@ -1431,7 +1404,6 @@ class UpdateContainerAssociationOutput(_SerdeShape):
     The container type. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: (
@@ -1513,7 +1485,6 @@ class UpdateFirewallAnalysisSettingsInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -1570,7 +1541,6 @@ class UpdateFirewallAnalysisSettingsInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -1681,7 +1651,6 @@ class UpdateFirewallDeleteProtectionInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -1741,7 +1710,6 @@ class UpdateFirewallDeleteProtectionInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -1846,7 +1814,6 @@ class UpdateFirewallDescriptionInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -1903,7 +1870,6 @@ class UpdateFirewallDescriptionInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2004,7 +1970,6 @@ class UpdateFirewallEncryptionConfigurationInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2065,7 +2030,6 @@ class UpdateFirewallEncryptionConfigurationInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2178,7 +2142,6 @@ class UpdateFirewallPolicyChangeProtectionInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2238,7 +2201,6 @@ class UpdateFirewallPolicyChangeProtectionInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2305,12 +2267,12 @@ class UpdateFirewallPolicyInput(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_arn: str | None = ...
     """
@@ -2366,12 +2328,12 @@ class UpdateFirewallPolicyInputDict(TypedDict, total=False):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_arn: str | None
     """
@@ -2430,12 +2392,12 @@ class UpdateFirewallPolicyOutput(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_response: FirewallPolicyResponse
     """
@@ -2462,12 +2424,12 @@ class UpdateFirewallPolicyV2Input(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_v2_arn: str | None = ...
     """
@@ -2477,8 +2439,8 @@ class UpdateFirewallPolicyV2Input(_SerdeShape):
     """
     firewall_policy_v2_name: str | None = ...
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -2521,12 +2483,12 @@ class UpdateFirewallPolicyV2InputDict(TypedDict, total=False):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_v2_arn: str | None
     """
@@ -2536,8 +2498,8 @@ class UpdateFirewallPolicyV2InputDict(TypedDict, total=False):
     """
     firewall_policy_v2_name: str | None
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -2583,12 +2545,12 @@ class UpdateFirewallPolicyV2Output(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_v2_response: FirewallPolicyV2Response
     """
@@ -2629,7 +2591,6 @@ class UpdateLoggingConfigurationInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2680,7 +2641,6 @@ class UpdateLoggingConfigurationInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -2906,8 +2866,8 @@ class UpdateRuleGroupInput(_SerdeShape):
     An object that defines the rule group rules.
 
     Note:
-        You must provide either this rule group setting or a `Rules` setting,
-        but not both.
+        You must provide either this rule group setting or a `Rules`
+        setting, but not both.
     """
     firewall_rule_group: FirewallRuleGroup | None = ...
     """
@@ -2926,8 +2886,8 @@ class UpdateRuleGroupInput(_SerdeShape):
     Suricata compatible rule groups.
 
     Note:
-        You must provide either this rules setting or a populated `RuleGroup`
-        setting, but not both.
+        You must provide either this rules setting or a populated
+        `RuleGroup` setting, but not both.
 
     You can provide your rule group specification in Suricata flat format
     through this setting when you create or update your rule group. The call
@@ -2940,13 +2900,10 @@ class UpdateRuleGroupInput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -3032,8 +2989,8 @@ class UpdateRuleGroupInputDict(TypedDict, total=False):
     An object that defines the rule group rules.
 
     Note:
-        You must provide either this rule group setting or a `Rules` setting,
-        but not both.
+        You must provide either this rule group setting or a `Rules`
+        setting, but not both.
     """
     firewall_rule_group: FirewallRuleGroup | FirewallRuleGroupDict | None
     """
@@ -3052,8 +3009,8 @@ class UpdateRuleGroupInputDict(TypedDict, total=False):
     Suricata compatible rule groups.
 
     Note:
-        You must provide either this rules setting or a populated `RuleGroup`
-        setting, but not both.
+        You must provide either this rules setting or a populated
+        `RuleGroup` setting, but not both.
 
     You can provide your rule group specification in Suricata flat format
     through this setting when you create or update your rule group. The call
@@ -3066,13 +3023,10 @@ class UpdateRuleGroupInputDict(TypedDict, total=False):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -3344,8 +3298,8 @@ class UpdateTLSInspectionConfigurationInput(_SerdeShape):
 
     To make changes to the TLS inspection configuration, you provide the
     token in your request. Network Firewall uses the token to ensure that
-    the TLS inspection configuration hasn't changed since you last
-    retrieved it. If it has changed, the operation fails with an
+    the TLS inspection configuration hasn't changed since you last retrieved
+    it. If it has changed, the operation fails with an
     `InvalidTokenException`. If this happens, retrieve the TLS inspection
     configuration again to get a current copy of it with a current token.
     Reapply your changes as needed, then try the operation again using the
@@ -3404,8 +3358,8 @@ class UpdateTLSInspectionConfigurationInputDict(TypedDict, total=False):
 
     To make changes to the TLS inspection configuration, you provide the
     token in your request. Network Firewall uses the token to ensure that
-    the TLS inspection configuration hasn't changed since you last
-    retrieved it. If it has changed, the operation fails with an
+    the TLS inspection configuration hasn't changed since you last retrieved
+    it. If it has changed, the operation fails with an
     `InvalidTokenException`. If this happens, retrieve the TLS inspection
     configuration again to get a current copy of it with a current token.
     Reapply your changes as needed, then try the operation again using the
@@ -3425,8 +3379,8 @@ class UpdateTLSInspectionConfigurationOutput(_SerdeShape):
 
     To make changes to the TLS inspection configuration, you provide the
     token in your request. Network Firewall uses the token to ensure that
-    the TLS inspection configuration hasn't changed since you last
-    retrieved it. If it has changed, the operation fails with an
+    the TLS inspection configuration hasn't changed since you last retrieved
+    it. If it has changed, the operation fails with an
     `InvalidTokenException`. If this happens, retrieve the TLS inspection
     configuration again to get a current copy of it with a current token.
     Reapply your changes as needed, then try the operation again using the
@@ -3494,8 +3448,8 @@ class VpcEndpointAssociation(_SerdeShape):
     the `Firewall` resource.
 
     Note:
-        You can retrieve the list of Availability Zones that are available for
-        use by calling `DescribeFirewallMetadata`.
+        You can retrieve the list of Availability Zones that are available
+        for use by calling `DescribeFirewallMetadata`.
 
     To manage firewall endpoints, first, in the `Firewall` specification,
     you specify a single VPC and one subnet for each of the Availability
@@ -3510,7 +3464,6 @@ class VpcEndpointAssociation(_SerdeShape):
       where the firewall is shared. You can only specify Availability Zones
       that already have a firewall endpoint defined in the `Firewall` subnet
       mappings.
-
     - **Define multiple firewall endpoints for a VPC in an Availability
       Zone** - You can create additional firewall endpoints for the VPC that
       you have defined in the firewall, in any Availability Zone that
@@ -3526,8 +3479,8 @@ class VpcEndpointAssociation(_SerdeShape):
     resources](https://docs.aws.amazon.com/network-firewall/latest/developerguide/sharing.html)
     in the *Network Firewall Developer Guide*.
 
-    The status of the VPC endpoint association, which indicates whether
-    it's ready to filter network traffic, is provided in the corresponding
+    The status of the VPC endpoint association, which indicates whether it's
+    ready to filter network traffic, is provided in the corresponding
     VpcEndpointAssociationStatus. You can retrieve both the association and
     its status by calling DescribeVpcEndpointAssociation.
     """

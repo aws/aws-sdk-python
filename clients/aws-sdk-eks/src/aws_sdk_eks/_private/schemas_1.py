@@ -32,12 +32,7 @@ _a = "arn"
 _na = "namespace"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
-_IP = "IN_PROGRESS"
-_FAILED = "FAILED"
 _DELETING = "DELETING"
 _i = "id"
 _st = "status"
@@ -45,7 +40,6 @@ _AD = "ACCESS_DENIED"
 _ADc = "AccessDenied"
 _CU = "CLUSTER_UNREACHABLE"
 _CUl = "ClusterUnreachable"
-_IPCd = "IdentityProviderConfig"
 _ECn = "EncryptionConfig"
 _RCe = "ResolveConflicts"
 _RAo = "RoleArn"
@@ -74,6 +68,30 @@ _pIA = "podIdentityAssociations"
 _nC = "namespaceConfig"
 _smithy = "smithy.api#default"
 _rA = "roleArn"
+_AMIT = "AMITypes"
+_Ax = "AL2_x86_64"
+_AxG = "AL2_x86_64_GPU"
+_AA = "AL2_ARM_64"
+_CUSTOM = "CUSTOM"
+_BA = "BOTTLEROCKET_ARM_64"
+_Bx = "BOTTLEROCKET_x86_64"
+_BAF = "BOTTLEROCKET_ARM_64_FIPS"
+_BxF = "BOTTLEROCKET_x86_64_FIPS"
+_BAN = "BOTTLEROCKET_ARM_64_NVIDIA"
+_BxN = "BOTTLEROCKET_x86_64_NVIDIA"
+_BANF = "BOTTLEROCKET_ARM_64_NVIDIA_FIPS"
+_BxNF = "BOTTLEROCKET_x86_64_NVIDIA_FIPS"
+_WCx = "WINDOWS_CORE_2019_x86_64"
+_WFx = "WINDOWS_FULL_2019_x86_64"
+_WCx_ = "WINDOWS_CORE_2022_x86_64"
+_WFx_ = "WINDOWS_FULL_2022_x86_64"
+_WCx__ = "WINDOWS_CORE_2025_x86_64"
+_WFx__ = "WINDOWS_FULL_2025_x86_64"
+_AxS = "AL2023_x86_64_STANDARD"
+_AAS = "AL2023_ARM_64_STANDARD"
+_AxN = "AL2023_x86_64_NEURON"
+_AxN_ = "AL2023_x86_64_NVIDIA"
+_AAN = "AL2023_ARM_64_NVIDIA"
 _ACAICR = "ArgoCdAwsIdcConfigRequest"
 _iIA = "idcInstanceArn"
 _iR = "idcRegion"
@@ -296,29 +314,65 @@ _cPIT = "controlPlaneInstanceType"
 _cPP = "controlPlanePlacement"
 _eIT = "etcdInstanceType"
 _ePt = "etcdPlacement"
-_RNN = "RemoteNodeNetwork"
-_ci = "cidrs"
-_RNNL = "RemoteNodeNetworkList"
-_RPN = "RemotePodNetwork"
-_RPNL = "RemotePodNetworkList"
-_RNCR = "RemoteNetworkConfigRequest"
-_rNN = "remoteNodeNetworks"
-_rPN = "remotePodNetworks"
-_CPEMT = "ControlPlaneEgressModeType"
-_AM__ = "AWS_MANAGED"
-_CR = "CUSTOMER_ROUTED"
-_CI_ = "CUSTOMER_ISOLATED"
-_VCR = "VpcConfigRequest"
-_sIu = "subnetIds"
-_sGI = "securityGroupIds"
-_ePA = "endpointPublicAccess"
-_ePAn = "endpointPrivateAccess"
-_pAC = "publicAccessCidrs"
-_cPEM = "controlPlaneEgressMode"
 _BI = "BoxedInteger"
 _LTS = "LaunchTemplateSpecification"
-_IRS = "InsightsRefreshStatus"
-_COMPLETED = "COMPLETED"
+
+AMI_TYPES: StaticSchema = (
+    14,
+    n0,
+    _AMIT,
+    0,
+    (
+        _Ax,
+        _AxG,
+        _AA,
+        _CUSTOM,
+        _BA,
+        _Bx,
+        _BAF,
+        _BxF,
+        _BAN,
+        _BxN,
+        _BANF,
+        _BxNF,
+        _WCx,
+        _WFx,
+        _WCx_,
+        _WFx_,
+        _WCx__,
+        _WFx__,
+        _AxS,
+        _AAS,
+        _AxN,
+        _AxN_,
+        _AAN,
+    ),
+    (
+        (-1, {_sV: _Ax}),
+        (-1, {_sV: _AxG}),
+        (-1, {_sV: _AA}),
+        (-1, {_sV: _CUSTOM}),
+        (-1, {_sV: _BA}),
+        (-1, {_sV: _Bx}),
+        (-1, {_sV: _BAF}),
+        (-1, {_sV: _BxF}),
+        (-1, {_sV: _BAN}),
+        (-1, {_sV: _BxN}),
+        (-1, {_sV: _BANF}),
+        (-1, {_sV: _BxNF}),
+        (-1, {_sV: _WCx}),
+        (-1, {_sV: _WFx}),
+        (-1, {_sV: _WCx_}),
+        (-1, {_sV: _WFx_}),
+        (-1, {_sV: _WCx__}),
+        (-1, {_sV: _WFx__}),
+        (-1, {_sV: _AxS}),
+        (-1, {_sV: _AAS}),
+        (-1, {_sV: _AxN}),
+        (-1, {_sV: _AxN_}),
+        (-1, {_sV: _AAN}),
+    ),
+)
 
 ARGO_CD_AWS_IDC_CONFIG_REQUEST: StaticSchema = (
     18,
@@ -1383,76 +1437,6 @@ OUTPOST_CONFIG_REQUEST: StaticSchema = (
     ),
 )
 
-REMOTE_NODE_NETWORK: StaticSchema = (
-    18,
-    n0,
-    _RNN,
-    0,
-    (_ci,),
-    ((lambda: schemas.STRING_LIST, 0),),
-)
-
-REMOTE_NODE_NETWORK_LIST: StaticSchema = (
-    16,
-    n0,
-    _RNNL,
-    0,
-    (_me,),
-    ((REMOTE_NODE_NETWORK, 0),),
-)
-
-REMOTE_POD_NETWORK: StaticSchema = (
-    18,
-    n0,
-    _RPN,
-    0,
-    (_ci,),
-    ((lambda: schemas.STRING_LIST, 0),),
-)
-
-REMOTE_POD_NETWORK_LIST: StaticSchema = (
-    16,
-    n0,
-    _RPNL,
-    0,
-    (_me,),
-    ((REMOTE_POD_NETWORK, 0),),
-)
-
-REMOTE_NETWORK_CONFIG_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _RNCR,
-    0,
-    (_rNN, _rPN),
-    ((REMOTE_NODE_NETWORK_LIST, 0), (REMOTE_POD_NETWORK_LIST, 0)),
-)
-
-CONTROL_PLANE_EGRESS_MODE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CPEMT,
-    0,
-    (_AM__, _CR, _CI_),
-    ((-1, {_sV: _AM__}), (-1, {_sV: _CR}), (-1, {_sV: _CI_})),
-)
-
-VPC_CONFIG_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _VCR,
-    0,
-    (_sIu, _sGI, _ePA, _ePAn, _pAC, _cPEM),
-    (
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.BOXED_BOOLEAN, 0),
-        (lambda: schemas.BOXED_BOOLEAN, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (CONTROL_PLANE_EGRESS_MODE_TYPE, 0),
-    ),
-)
-
 BOXED_INTEGER: StaticSchema = (7, n0, _BI, 0)
 
 LAUNCH_TEMPLATE_SPECIFICATION: StaticSchema = (
@@ -1466,22 +1450,4 @@ LAUNCH_TEMPLATE_SPECIFICATION: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
     ),
-)
-
-IDENTITY_PROVIDER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _IPCd,
-    0,
-    (_ty, _n),
-    ((lambda: schemas.STRING, 1), (lambda: schemas.STRING, 1)),
-)
-
-INSIGHTS_REFRESH_STATUS: StaticSchema = (
-    14,
-    n0,
-    _IRS,
-    0,
-    (_IP, _FAILED, _COMPLETED),
-    ((-1, {_sV: _IP}), (-1, {_sV: _FAILED}), (-1, {_sV: _COMPLETED})),
 )

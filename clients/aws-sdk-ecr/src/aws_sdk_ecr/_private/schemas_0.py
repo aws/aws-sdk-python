@@ -19,7 +19,6 @@ _cBCLAR = "com.amazonaws.ecr#BatchCheckLayerAvailabilityRequest"
 _s = "smithy.api#input"
 _rI = "registryId"
 _rN = "repositoryName"
-_sm = "smithy.api#required"
 _lD = "layerDigests"
 _LFC = "LayerFailureCode"
 _ILD = "InvalidLayerDigest"
@@ -230,8 +229,6 @@ _rU = "repositoryUri"
 _CRO = "CreateRepositoryOutput"
 _cCRRo = "com.amazonaws.ecr#CreateRepositoryResponse"
 _r = "repository"
-_ITPE = "InvalidTagParameterException"
-_TMTE = "TooManyTagsException"
 _CR = "CreateRepository"
 _D = "Date"
 _ETv = "EvaluationTimestamp"
@@ -1043,12 +1040,12 @@ CREATE_REPOSITORY: StaticOperationSchema = (
     CREATE_REPOSITORY_OUTPUT,
     (
         INVALID_PARAMETER_EXCEPTION,
-        lambda: INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: schemas.INVALID_TAG_PARAMETER_EXCEPTION,
         KMS_EXCEPTION,
         LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.REPOSITORY_ALREADY_EXISTS_EXCEPTION,
         SERVER_EXCEPTION,
-        lambda: TOO_MANY_TAGS_EXCEPTION,
+        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
     ),
 )
 
@@ -1069,24 +1066,6 @@ REPOSITORY: StaticSchema = (
         (IMAGE_SCANNING_CONFIGURATION, 0),
         (ENCRYPTION_CONFIGURATION, 0),
     ),
-)
-
-INVALID_TAG_PARAMETER_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _ITPE,
-    {_smit: _c},
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TMTE,
-    {_smit: _c},
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
 )
 
 DATE: StaticSchema = (4, n0, _D, 0)

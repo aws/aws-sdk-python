@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "b06a517a5b84e7c5ec262f97a0e2bd16b1ac71dc007e9dc88667498a23acd4fb",
+    "pyproject.toml": "5efc54e17757118c3c0ddc3bdf7b5e29cbfed4efc0722b2e862ecbbf5d4768ba",
+    "src/aws_sdk_codeguru_security/__init__.py": "690ff6e31f1c90aa8340c40f9ece39ac18869b21db32d1d09c9de7c1d890688f",
+    "src/aws_sdk_codeguru_security/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_codeguru_security/_private/endpoints.py": "677d2116fa37d9d333a8b94ab8661f9c3350f49e4cee9b2bd0eb747539b57137",
+    "src/aws_sdk_codeguru_security/_private/schemas.py": "b768b8f67a98a9161b2a50b702b0d2057381531ceb6d1f30c72caf092752357a",
+    "src/aws_sdk_codeguru_security/_private/schemas_0.py": "0586debf09c6513752ea698a1078332823469f6a82afc9f31a2966c93e1e2f50",
+    "src/aws_sdk_codeguru_security/_private/schemas_1.py": "6908770d930b2b5a558f2175fd2193be7955cdd0e1b990015b87ca8fd5abdfed",
+    "src/aws_sdk_codeguru_security/aio/__init__.py": "93390ebc2345e23cbcbc596485ac309e45063a7a0b0fc54141d82e1823b27522",
+    "src/aws_sdk_codeguru_security/aio/client.py": "6ed716fc54c41c20b065e624ca07a0ad889126342750a02bf2df5691f44238cb",
+    "src/aws_sdk_codeguru_security/aio/config.py": "ec46fc5307aab89c59c223b24f43dbfa2d34f92cfd1158b0a3e66cf48c0ffa10",
+    "src/aws_sdk_codeguru_security/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_codeguru_security/client.py": "d659e429b972ea15248d42d6a7f251d77a7759b67e74c51fd4807f8f9c5d7f45",
+    "src/aws_sdk_codeguru_security/config.py": "0eda5ffc1baf014d18853aa53b8270844b2da627e4f5713768c8c67b8b0efcda",
+    "src/aws_sdk_codeguru_security/models.py": "47890654d809df84e59fa3a06f7f6bbb10fbfc59c39ff763acfab4c8a6f19381",
+    "src/aws_sdk_codeguru_security/models.pyi": "b9733a65802b2a27643bee1bc8cb453b3a7af5add338a8fc09e8bbabfd5ce31a",
+    "src/aws_sdk_codeguru_security/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "ea18a329d1782f072e1095923281c8a33851a276437e177a39ef9fa53988232f",
+    "tests/test_endpoints.py": "37e7b3cb843b9ce5d3e35b1d3546e877e1a9e422048c28f2358a59d15089e5c0",
+    "tests/test_model_conformance.py": "b2ca555aa42c6f59b07cb3cc551ec73bab7bb06f2a861398910e4339cf98d92b",
+    "tests/test_restjson_protocol.py": "7e77ee76e24c56c14a93c2a2dad5b6df9057ac3dcc382f317804c1f0862fb16b"
+  },
+  "version": 1
+}

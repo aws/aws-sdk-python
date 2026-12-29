@@ -46,6 +46,10 @@ _LOCATION = re.compile(
 
 
 def check() -> list[Finding]:
+    # _inherits_docstring imports the modules whose findings it judges.
+    for package in packages():
+        if str(package.src) not in sys.path:
+            sys.path.insert(0, str(package.src))
     return [
         *(f for f in _ruff_findings() if not _inherits_docstring(f)),
         *module_findings(_constant_findings, analyzed_modules()),
@@ -97,9 +101,6 @@ def _inherits_docstring(finding: Finding) -> bool:
     qualname = _method_qualname(module.tree, finding.line)
     if qualname is None:
         return False
-    for package in packages():
-        if str(package.src) not in sys.path:
-            sys.path.insert(0, str(package.src))
     try:
         obj: object = importlib.import_module(module.name)
         for part in qualname:

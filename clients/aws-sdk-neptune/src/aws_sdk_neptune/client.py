@@ -555,12 +555,12 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         A DB cluster parameter group is initially created with the default
         parameters for the database engine used by instances in the DB cluster.
         To provide custom values for any of the parameters, you must modify the
-        group after creating it using ModifyDBClusterParameterGroup. Once
-        you've created a DB cluster parameter group, you need to associate it
-        with your DB cluster using ModifyDBCluster. When you associate a new DB
-        cluster parameter group with a running DB cluster, you need to reboot
-        the DB instances in the DB cluster without failover for the new DB
-        cluster parameter group and associated settings to take effect.
+        group after creating it using ModifyDBClusterParameterGroup. Once you've
+        created a DB cluster parameter group, you need to associate it with your
+        DB cluster using ModifyDBCluster. When you associate a new DB cluster
+        parameter group with a running DB cluster, you need to reboot the DB
+        instances in the DB cluster without failover for the new DB cluster
+        parameter group and associated settings to take effect.
 
         Args:
             plugins:
@@ -700,14 +700,14 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
             After you create a DB parameter group, you should wait at least 5
             minutes before creating your first DB instance that uses that DB
             parameter group as the default parameter group. This allows Amazon
-            Neptune to fully complete the create action before the parameter group
-            is used as the default for a new DB instance. This is especially
-            important for parameters that are critical when creating the default
-            database for a DB instance, such as the character set for the default
-            database defined by the `character_set_database` parameter. You can use
-            the *Parameter Groups* option of the Amazon Neptune console or the
-            *DescribeDBParameters* command to verify that your DB parameter group
-            has been created or modified.
+            Neptune to fully complete the create action before the parameter
+            group is used as the default for a new DB instance. This is
+            especially important for parameters that are critical when creating
+            the default database for a DB instance, such as the character set
+            for the default database defined by the `character_set_database`
+            parameter. You can use the *Parameter Groups* option of the Amazon
+            Neptune console or the *DescribeDBParameters* command to verify that
+            your DB parameter group has been created or modified.
 
         Args:
             plugins:
@@ -1043,7 +1043,8 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         operation is terminated.
 
         Note:
-            The DB cluster snapshot must be in the `available` state to be deleted.
+            The DB cluster snapshot must be in the `available` state to be
+            deleted.
 
         Args:
             plugins:
@@ -1187,8 +1188,8 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         Deletes a DB subnet group.
 
         Note:
-            The specified database subnet group must not be associated with any DB
-            instances.
+            The specified database subnet group must not be associated with any
+            DB instances.
 
         Args:
             plugins:
@@ -1318,8 +1319,8 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         Returns information about endpoints for an Amazon Neptune DB cluster.
 
         Note:
-            This operation can also return information for Amazon RDS clusters and
-            Amazon DocDB clusters.
+            This operation can also return information for Amazon RDS clusters
+            and Amazon DocDB clusters.
 
         Args:
             plugins:
@@ -1658,8 +1659,8 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         pagination.
 
         Note:
-            This operation can also return information for Amazon RDS clusters and
-            Amazon DocDB clusters.
+            This operation can also return information for Amazon RDS clusters
+            and Amazon DocDB clusters.
 
         Args:
             plugins:
@@ -2039,8 +2040,8 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         pagination.
 
         Note:
-            This operation can also return information for Amazon RDS instances and
-            Amazon DocDB instances.
+            This operation can also return information for Amazon RDS instances
+            and Amazon DocDB instances.
 
         Args:
             plugins:
@@ -3607,10 +3608,11 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         database.
 
         Note:
-            This action applies **only** to Neptune global databases. This action is
-            only intended for use on healthy Neptune global databases with healthy
-            Neptune DB clusters and no region-wide outages, to test disaster
-            recovery scenarios or to reconfigure the global database topology.
+            This action applies **only** to Neptune global databases. This
+            action is only intended for use on healthy Neptune global databases
+            with healthy Neptune DB clusters and no region-wide outages, to test
+            disaster recovery scenarios or to reconfigure the global database
+            topology.
 
         Args:
             plugins:
@@ -3785,21 +3787,23 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         modified in a single request.
 
         Note:
-            Changes to dynamic parameters are applied immediately. Changes to static
-            parameters require a reboot without failover to the DB cluster
-            associated with the parameter group before the change can take effect.
+            Changes to dynamic parameters are applied immediately. Changes to
+            static parameters require a reboot without failover to the DB
+            cluster associated with the parameter group before the change can
+            take effect.
+
         Warning:
-            After you create a DB cluster parameter group, you should wait at least
-            5 minutes before creating your first DB cluster that uses that DB
-            cluster parameter group as the default parameter group. This allows
-            Amazon Neptune to fully complete the create action before the parameter
-            group is used as the default for a new DB cluster. This is especially
-            important for parameters that are critical when creating the default
-            database for a DB cluster, such as the character set for the default
-            database defined by the `character_set_database` parameter. You can use
-            the *Parameter Groups* option of the Amazon Neptune console or the
-            DescribeDBClusterParameters command to verify that your DB cluster
-            parameter group has been created or modified.
+            After you create a DB cluster parameter group, you should wait at
+            least 5 minutes before creating your first DB cluster that uses that
+            DB cluster parameter group as the default parameter group. This
+            allows Amazon Neptune to fully complete the create action before the
+            parameter group is used as the default for a new DB cluster. This is
+            especially important for parameters that are critical when creating
+            the default database for a DB cluster, such as the character set for
+            the default database defined by the `character_set_database`
+            parameter. You can use the *Parameter Groups* option of the Amazon
+            Neptune console or the DescribeDBClusterParameters command to verify
+            that your DB cluster parameter group has been created or modified.
 
         Args:
             plugins:
@@ -3954,21 +3958,23 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         modified in a single request.
 
         Note:
-            Changes to dynamic parameters are applied immediately. Changes to static
-            parameters require a reboot without failover to the DB instance
-            associated with the parameter group before the change can take effect.
+            Changes to dynamic parameters are applied immediately. Changes to
+            static parameters require a reboot without failover to the DB
+            instance associated with the parameter group before the change can
+            take effect.
+
         Warning:
             After you modify a DB parameter group, you should wait at least 5
             minutes before creating your first DB instance that uses that DB
             parameter group as the default parameter group. This allows Amazon
-            Neptune to fully complete the modify action before the parameter group
-            is used as the default for a new DB instance. This is especially
-            important for parameters that are critical when creating the default
-            database for a DB instance, such as the character set for the default
-            database defined by the `character_set_database` parameter. You can use
-            the *Parameter Groups* option of the Amazon Neptune console or the
-            *DescribeDBParameters* command to verify that your DB parameter group
-            has been created or modified.
+            Neptune to fully complete the modify action before the parameter
+            group is used as the default for a new DB instance. This is
+            especially important for parameters that are critical when creating
+            the default database for a DB instance, such as the character set
+            for the default database defined by the `character_set_database`
+            parameter. You can use the *Parameter Groups* option of the Amazon
+            Neptune console or the *DescribeDBParameters* command to verify that
+            your DB parameter group has been created or modified.
 
         Args:
             plugins:
@@ -4571,12 +4577,13 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         security group.
 
         Note:
-            This action only restores the DB cluster, not the DB instances for that
-            DB cluster. You must invoke the CreateDBInstance action to create DB
-            instances for the restored DB cluster, specifying the identifier of the
-            restored DB cluster in `DBClusterIdentifier`. You can create DB
-            instances only after the `RestoreDBClusterToPointInTime` action has
-            completed and the DB cluster is available.
+            This action only restores the DB cluster, not the DB instances for
+            that DB cluster. You must invoke the CreateDBInstance action to
+            create DB instances for the restored DB cluster, specifying the
+            identifier of the restored DB cluster in `DBClusterIdentifier`. You
+            can create DB instances only after the
+            `RestoreDBClusterToPointInTime` action has completed and the DB
+            cluster is available.
 
         Args:
             plugins:
@@ -4723,9 +4730,9 @@ class NeptuneClient(AwsClient[NeptuneConfig]):
         assuming their new roles.
 
         Note:
-            This operation is intended for controlled environments, for operations
-            such as \"regional rotation\" or to fall back to the original primary
-            after a global database failover.
+            This operation is intended for controlled environments, for
+            operations such as \"regional rotation\" or to fall back to the
+            original primary after a global database failover.
 
         Args:
             plugins:

@@ -874,7 +874,6 @@ class EMRClient(AwsClient[EMRConfig]):
         following criteria are returned:
 
         - Job flows created and completed in the last two weeks
-
         - Job flows created within the last two months that are in one of the
           following states: `RUNNING`, `WAITING`, `SHUTTING_DOWN`, `STARTING`
 
@@ -3251,9 +3250,10 @@ class EMRClient(AwsClient[EMRConfig]):
     ) -> PutAutoTerminationPolicyOutput:
         """
         Note:
-            Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0
-            and later. For more information, see [Using an auto-termination
-            policy](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html).
+            Auto-termination is supported in Amazon EMR releases 5.30.0 and
+            6.1.0 and later. For more information, see [Using an
+            auto-termination
+        policy](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html).
 
         Creates or updates an auto-termination policy for an Amazon EMR cluster.
         An auto-termination policy defines the amount of idle time in seconds
@@ -3399,10 +3399,10 @@ class EMRClient(AwsClient[EMRConfig]):
         in your account in the current Region. System tables store Amazon EMR
         operational data as Apache Iceberg tables in Amazon S3 Tables in your
         account. For each platform in the request, the operation replaces that
-        platform's system tables configuration; platforms that you don't
-        specify are unchanged. The operation isn't atomic across platforms: if
-        it returns an error, some of the platforms in the request might already
-        be updated. Call `GetSystemTablesConfiguration` to see the current
+        platform's system tables configuration; platforms that you don't specify
+        are unchanged. The operation isn't atomic across platforms: if it
+        returns an error, some of the platforms in the request might already be
+        updated. Call `GetSystemTablesConfiguration` to see the current
         configuration of each platform before you retry. Tables are set up
         asynchronously: a table that you enable reports `PROVISIONING` until it
         is ready. Use `GetSystemTablesConfiguration` to check its status. If the
@@ -3867,16 +3867,17 @@ class EMRClient(AwsClient[EMRConfig]):
     ) -> SetVisibleToAllUsersOutput:
         """
         Warning:
-            The SetVisibleToAllUsers parameter is no longer supported. Your cluster
-            may be visible to all users in your account. To restrict cluster access
-            using an IAM policy, see [Identity and Access Management for Amazon
-            EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-access-IAM.html).
+            The SetVisibleToAllUsers parameter is no longer supported. Your
+            cluster may be visible to all users in your account. To restrict
+            cluster access using an IAM policy, see [Identity and Access
+            Management for Amazon
+        EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-access-IAM.html).
 
-        Sets the Cluster$VisibleToAllUsers value for an Amazon EMR cluster.
-        When `true`, IAM principals in the Amazon Web Services account can
-        perform Amazon EMR cluster actions that their IAM policies allow. When
-        `false`, only the IAM principal that created the cluster and the Amazon
-        Web Services account root user can perform Amazon EMR actions on the
+        Sets the Cluster$VisibleToAllUsers value for an Amazon EMR cluster. When
+        `true`, IAM principals in the Amazon Web Services account can perform
+        Amazon EMR cluster actions that their IAM policies allow. When `false`,
+        only the IAM principal that created the cluster and the Amazon Web
+        Services account root user can perform Amazon EMR actions on the
         cluster, regardless of IAM permissions policies attached to other IAM
         principals.
 

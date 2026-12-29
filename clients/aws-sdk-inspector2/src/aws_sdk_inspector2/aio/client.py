@@ -146,7 +146,7 @@ class AsyncInspector2Client(AsyncAwsClient[AsyncInspector2Config]):
         """
         Associates an Amazon Web Services account with an Amazon Inspector
         delegated administrator. An HTTP 200 response indicates the association
-        was successfully started, but doesn't indicate whether it was completed.
+        was successfully started, but doesn’t indicate whether it was completed.
         You can check if the association completed by using
         [ListMembers](https://docs.aws.amazon.com/inspector/v2/APIReference/API_ListMembers.html)
         for multiple accounts or
@@ -251,7 +251,8 @@ class AsyncInspector2Client(AsyncAwsClient[AsyncInspector2Config]):
                 invocations.
 
         Returns:
-            An instance of `BatchDisassociateCodeSecurityScanConfigurationOutput`.
+            An instance of
+            `BatchDisassociateCodeSecurityScanConfigurationOutput`.
         """
 
     async def batch_disassociate_code_security_scan_configuration(
@@ -2748,7 +2749,8 @@ class AsyncInspector2Client(AsyncAwsClient[AsyncInspector2Config]):
                 invocations.
 
         Returns:
-            An instance of `ListCodeSecurityScanConfigurationAssociationsOutput`.
+            An instance of
+            `ListCodeSecurityScanConfigurationAssociationsOutput`.
         """
 
     async def list_code_security_scan_configuration_associations(

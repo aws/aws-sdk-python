@@ -149,9 +149,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LIST_INSTANCES_OUTPUT",
         "LIST_INSTANCES",
         "NAMESPACE_FILTER_NAME",
-        "NAMESPACE_FILTER",
     ),
     (
+        "NAMESPACE_FILTER",
         "NAMESPACE_FILTERS",
         "LIST_NAMESPACES_INPUT",
         "LIST_NAMESPACES_OUTPUT",

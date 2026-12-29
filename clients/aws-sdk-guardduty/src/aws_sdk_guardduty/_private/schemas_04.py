@@ -12,7 +12,6 @@ _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _smi = "smithy.api#output"
@@ -98,7 +97,6 @@ _cA = "createdAt"
 _UAp = "UpdatedAt"
 _uAp = "updatedAt"
 _ta = "tactic"
-_AEM = "AutoEnableMembers"
 _NEW = "NEW"
 _ALL = "ALL"
 _NONE = "NONE"
@@ -147,6 +145,7 @@ _ETn = "EncryptionType"
 _eTn = "encryptionType"
 _AE = "AutoEnable"
 _aE = "autoEnable"
+_OSLCR = "OrganizationS3LogsConfigurationResult"
 _ODSCR = "OrganizationDataSourceConfigurationsResult"
 _OFS = "OrgFeatureStatus"
 _OFAC = "OrgFeatureAdditionalConfiguration"
@@ -426,15 +425,14 @@ _SEVERITY = "SEVERITY"
 _TACTIC = "TACTIC"
 _TECHNIQUE = "TECHNIQUE"
 _SERVICE = "SERVICE"
-_DRFV = "DetectionRuleFilterValue"
 
-AUTO_ENABLE_MEMBERS: StaticSchema = (
-    14,
+ORGANIZATION_S3_LOGS_CONFIGURATION_RESULT: StaticSchema = (
+    18,
     n0,
-    _AEM,
+    _OSLCR,
     0,
-    (_NEW, _ALL, _NONE),
-    ((-1, {_sV: _NEW}), (-1, {_sV: _ALL}), (-1, {_sV: _NONE})),
+    (_AE,),
+    ((lambda: schemas.BOOLEAN, {_sO: None, _sN: _aE, _sm: None}),),
 )
 
 ORGANIZATION_DATA_SOURCE_CONFIGURATIONS_RESULT: StaticSchema = (
@@ -444,10 +442,7 @@ ORGANIZATION_DATA_SOURCE_CONFIGURATIONS_RESULT: StaticSchema = (
     0,
     (_SL, _K, _MP),
     (
-        (
-            lambda: schemas.ORGANIZATION_S3_LOGS_CONFIGURATION_RESULT,
-            {_sO: None, _sN: _sLo, _sm: None},
-        ),
+        (ORGANIZATION_S3_LOGS_CONFIGURATION_RESULT, {_sO: None, _sN: _sLo, _sm: None}),
         (lambda: schemas.ORGANIZATION_KUBERNETES_CONFIGURATION_RESULT, {_sN: _k}),
         (
             lambda: schemas.ORGANIZATION_MALWARE_PROTECTION_CONFIGURATION_RESULT,
@@ -1424,5 +1419,3 @@ FILTER_FIELD_NAME: StaticSchema = (
         (-1, {_sV: _ser}),
     ),
 )
-
-DETECTION_RULE_FILTER_VALUE: StaticSchema = (3, n0, _DRFV, 0)

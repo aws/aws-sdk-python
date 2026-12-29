@@ -38,7 +38,14 @@ def _assert_expected_credentials(
 
 @pytest.mark.parametrize(
     "host",
-    ["169.254.170.2", "169.254.170.23", "fd00:ec2::23", "localhost", "127.0.0.2"],
+    [
+        "169.254.170.2",
+        "169.254.170.23",
+        "fd00:ec2::23",
+        "fd00:ec2:0:0:0:0:0:23",
+        "localhost",
+        "127.0.0.2",
+    ],
 )
 def test_client_valid_host(host: str) -> None:
     response_body = json.dumps(DEFAULT_RESPONSE_DATA)

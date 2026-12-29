@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagentcorecontrol"
 _sV = "schemaVersion"
 _iC = "inlineContent"
-_sm = "smithy.api#required"
 _k = "key"
 _v = "value"
 _n = "name"
@@ -20,9 +19,7 @@ _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _ACTIVE = "ACTIVE"
@@ -40,7 +37,6 @@ _nT = "nextToken"
 _MCP = "MCP"
 _AA_ = "A2A"
 _rA = "roleArn"
-_aCu = "authorizerConfiguration"
 _sMk = "skillMd"
 _sD = "skillDefinition"
 _CUSTOM = "CUSTOM"
@@ -52,7 +48,6 @@ _de = "definition"
 _CJ = "CUSTOM_JWT"
 _AI = "AWS_IAM"
 _mc = "mcp"
-_aT = "authorizerType"
 _sRta = "statusReasons"
 _pAr = "providerArn"
 _ser = "service"
@@ -68,6 +63,7 @@ _cPre = "credentialProvider"
 _pol = "policy"
 _ur = "url"
 _too = "tools"
+_smithyw = "smithy.waiters#waitable"
 _cPCr = "credentialProviderConfigurations"
 _pEI = "policyEngineId"
 _FOAF = "FAIL_ON_ANY_FINDINGS"
@@ -75,6 +71,11 @@ _vM = "validationMode"
 _eM = "enforcementMode"
 _pIo = "policyId"
 _pAo = "policyArn"
+_GPI = "GetPolicyInput"
+_cGPR = "com.amazonaws.bedrockagentcorecontrol#GetPolicyRequest"
+_GPO = "GetPolicyOutput"
+_cGPRo = "com.amazonaws.bedrockagentcorecontrol#GetPolicyResponse"
+_GPe = "GetPolicy"
 _GPSI = "GetPolicySummaryInput"
 _cGPSR = "com.amazonaws.bedrockagentcorecontrol#GetPolicySummaryRequest"
 _GPSO = "GetPolicySummaryOutput"
@@ -219,12 +220,186 @@ _ACp = "ApprovalConfiguration"
 _aAu = "autoApproval"
 _RAT = "RegistryAuthorizerType"
 _RN = "RegistryName"
-_CRIr = "CreateRegistryInput"
-_cCRR = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryRequest"
-_aCp = "approvalConfiguration"
-_CROr = "CreateRegistryOutput"
-_cCRRo = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryResponse"
-_CR = "CreateRegistry"
+
+GET_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GPI,
+    {_sSI: _cGPR, _smith: None},
+    (_pEI, _pIo),
+    ((lambda: schemas.RESOURCE_ID, 9), (lambda: schemas.RESOURCE_ID, 9)),
+)
+
+GET_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GPO,
+    {_sSI: _cGPRo, _smithy: None},
+    (_pIo, _n, _pEI, _cA, _uA, _pAo, _st, _eM, _de, _d, _sRta),
+    (
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.POLICY_NAME, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.POLICY_ARN, 1),
+        (lambda: schemas.POLICY_STATUS, 1),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: _ACTIVE}),
+        (lambda: schemas.POLICY_DEFINITION, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.POLICY_STATUS_REASONS, 1),
+    ),
+)
+
+GET_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GPe,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/policy-engines/{policyEngineId}/policies/{policyId}",
+                "code": 200,
+            }
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "PolicyActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until a Policy is active",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "CREATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "UPDATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 120,
+                    }
+                ),
+                "PolicyDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until a Policy is deleted",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 2,
+                        "maxDelay": 120,
+                    }
+                ),
+            }
+        ),
+    },
+    GET_POLICY_INPUT,
+    GET_POLICY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 GET_POLICY_SUMMARY_INPUT: StaticSchema = (
     18,
@@ -1256,45 +1431,3 @@ REGISTRY_AUTHORIZER_TYPE: StaticSchema = (
 )
 
 REGISTRY_NAME: StaticSchema = (3, n0, _RN, 0)
-
-CREATE_REGISTRY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CRIr,
-    {_sSI: _cCRR, _smith: None},
-    (_n, _d, _aT, _aCu, _cT, _aCp),
-    (
-        (REGISTRY_NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (REGISTRY_AUTHORIZER_TYPE, 0),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (APPROVAL_CONFIGURATION, 0),
-    ),
-)
-
-CREATE_REGISTRY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CROr,
-    {_sSI: _cCRRo, _smithy: None},
-    (_rAeg,),
-    ((REGISTRY_ARN, 1),),
-)
-
-CREATE_REGISTRY: StaticOperationSchema = (
-    23,
-    n0,
-    _CR,
-    {_smithya: MappingProxyType({"code": 202, "method": "POST", "uri": "/registries"})},
-    CREATE_REGISTRY_INPUT,
-    CREATE_REGISTRY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)

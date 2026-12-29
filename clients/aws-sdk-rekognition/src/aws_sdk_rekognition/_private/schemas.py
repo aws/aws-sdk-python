@@ -103,7 +103,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CHALLENGE",
         "VERSIONS",
         "CHALLENGE_PREFERENCE",
-        "CHALLENGE_PREFERENCES",
         "PROJECT_ARN",
         "KMS_KEY_ID",
         "TAG_KEY",
@@ -118,6 +117,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "RESOURCE_ARN",
     ),
     (
+        "CHALLENGE_PREFERENCES",
         "COLLECTION_ID_LIST",
         "COMPARED_FACE_LIST",
         "COMPARED_SOURCE_IMAGE_FACE",
@@ -212,7 +212,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CREATE_USER_OUTPUT",
         "CREATE_USER",
         "CUSTOMIZATION_FEATURES",
-        "GEOMETRY",
         "PROJECT_VERSION_STATUS",
         "INFERENCE_UNITS",
         "DETECTION_FILTER",
@@ -302,6 +301,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "STREAM_PROCESSOR_STATUS",
     ),
     (
+        "GEOMETRY",
         "DETECT_CUSTOM_LABELS_INPUT",
         "DETECT_CUSTOM_LABELS_OUTPUT",
         "DETECT_CUSTOM_LABELS",

@@ -172,14 +172,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         Warning:
             To deny all inference access to resources that you specify in the
-            modelId field, you need to deny access to the `bedrock:InvokeModel` and
-            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
-            access to the resource through the base inference actions
-            ([InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)
+            modelId field, you need to deny access to the `bedrock:InvokeModel`
+            and `bedrock:InvokeModelWithResponseStream` actions. Doing this also
+            denies access to the resource through the base inference actions
+        ([InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)
             and
-            [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)).
+        [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)).
             For more information see [Deny access for inference on specific
-            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+        models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
 
         For troubleshooting some of the common errors you might encounter when
         using the `Converse` API, see [Troubleshooting Amazon Bedrock API Error
@@ -277,14 +277,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         Warning:
             To deny all inference access to resources that you specify in the
-            modelId field, you need to deny access to the `bedrock:InvokeModel` and
-            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
-            access to the resource through the base inference actions
-            ([InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)
+            modelId field, you need to deny access to the `bedrock:InvokeModel`
+            and `bedrock:InvokeModelWithResponseStream` actions. Doing this also
+            denies access to the resource through the base inference actions
+        ([InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)
             and
-            [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)).
+        [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)).
             For more information see [Deny access for inference on specific
-            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+        models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
 
         For troubleshooting some of the common errors you might encounter when
         using the `ConverseStream` API, see [Troubleshooting Amazon Bedrock API
@@ -348,9 +348,7 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
         You can use this operation to:
 
         - Estimate costs before sending inference requests.
-
         - Optimize prompts to fit within token limits.
-
         - Plan for token usage in your applications.
 
         This operation accepts the same input formats as `InvokeModel` and
@@ -359,11 +357,12 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         The following operations are related to `CountTokens`:
 
-        - [InvokeModel](https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_InvokeModel.html) -
-          Sends inference requests to foundation models
-
-        - [Converse](https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_Converse.html) -
-          Sends conversation-based inference requests to foundation models
+        -
+        [InvokeModel](https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_InvokeModel.html)
+        - Sends inference requests to foundation models
+        -
+        [Converse](https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_Converse.html)
+        - Sends conversation-based inference requests to foundation models
 
         Args:
             plugins:
@@ -503,14 +502,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         Warning:
             To deny all inference access to resources that you specify in the
-            modelId field, you need to deny access to the `bedrock:InvokeModel` and
-            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
-            access to the resource through the Converse API actions
-            ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+            modelId field, you need to deny access to the `bedrock:InvokeModel`
+            and `bedrock:InvokeModelWithResponseStream` actions. Doing this also
+            denies access to the resource through the Converse API actions
+        ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
             and
-            [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
+        [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
             For more information see [Deny access for inference on specific
-            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+        models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
 
         For troubleshooting some of the common errors you might encounter when
         using the `InvokeModel` API, see [Troubleshooting Amazon Bedrock API
@@ -655,14 +654,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         Warning:
             To deny all inference access to resources that you specify in the
-            modelId field, you need to deny access to the `bedrock:InvokeModel` and
-            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
-            access to the resource through the Converse API actions
-            ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+            modelId field, you need to deny access to the `bedrock:InvokeModel`
+            and `bedrock:InvokeModelWithResponseStream` actions. Doing this also
+            denies access to the resource through the Converse API actions
+        ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
             and
-            [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
+        [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
             For more information see [Deny access for inference on specific
-            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+        models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
 
         For troubleshooting some of the common errors you might encounter when
         using the `InvokeModelWithResponseStream` API, see [Troubleshooting
@@ -822,14 +821,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
 
         Warning:
             To deny all inference access to resources that you specify in the
-            modelId field, you need to deny access to the `bedrock:InvokeModel` and
-            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
-            access to the resource through the Converse API actions
-            ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+            modelId field, you need to deny access to the `bedrock:InvokeModel`
+            and `bedrock:InvokeModelWithResponseStream` actions. Doing this also
+            denies access to the resource through the Converse API actions
+        ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
             and
-            [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
+        [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
             For more information see [Deny access for inference on specific
-            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+        models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
 
         Args:
             plugins:

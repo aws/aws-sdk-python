@@ -20,14 +20,15 @@ _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
 _E = "Enabled"
+_ATS = "ActiveTrustedSigners"
 _A = "Aliases"
+_St = "Status"
 _Id = "Id"
 _N = "Name"
 _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _sH = "smithy.api#httpHeader"
@@ -50,14 +51,23 @@ _Comm = "Comment"
 _Di = "Disabled"
 _CR = "CallerReference"
 _Pre = "Prefix"
+_DN = "DomainName"
 _PC = "PriceClass"
 _L = "Location"
 _Lo = "Logging"
 _ARN = "ARN"
 _sP = "smithy.api#httpPayload"
 _Va = "Value"
+_Tag = "Tags"
 _DI = "DistributionId"
 _PK = "PublicKey"
+_ISm = "ImportSource"
+_CKVSI = "CreateKeyValueStoreInput"
+_cCKVSR = "com.amazonaws.cloudfront#CreateKeyValueStoreRequest"
+_KVS = "KeyValueStore"
+_CKVSO = "CreateKeyValueStoreOutput"
+_cCKVSRo = "com.amazonaws.cloudfront#CreateKeyValueStoreResult"
+_CKVS = "CreateKeyValueStore"
 _RMSS = "RealtimeMetricsSubscriptionStatus"
 _RMSC = "RealtimeMetricsSubscriptionConfig"
 _MS = "MonitoringSubscription"
@@ -73,7 +83,7 @@ _me = "mediastore"
 _med = "mediapackagev2"
 _la = "lambda"
 _OACSB = "OriginAccessControlSigningBehaviors"
-_ne = "never"
+_nev = "never"
 _alw = "always"
 _no = "no_override"
 _no_ = "no-override"
@@ -135,7 +145,7 @@ _CRLCI = "CreateRealtimeLogConfigInput"
 _cCRLCR = "com.amazonaws.cloudfront#CreateRealtimeLogConfigRequest"
 _EPn = "EndPoints"
 _Fie = "Fields"
-_SR = "SamplingRate"
+_SRa = "SamplingRate"
 _RLC = "RealtimeLogConfig"
 _CRLCO = "CreateRealtimeLogConfigOutput"
 _cCRLCRo = "com.amazonaws.cloudfront#CreateRealtimeLogConfigResult"
@@ -220,13 +230,58 @@ _CRHP = "CreateResponseHeadersPolicy"
 _SLC = "StreamingLoggingConfig"
 _SOr = "S3Origin"
 _SDC = "StreamingDistributionConfig"
-_CSDI = "CreateStreamingDistributionInput"
-_cCSDR = "com.amazonaws.cloudfront#CreateStreamingDistributionRequest"
 _SD = "StreamingDistribution"
-_CSDO = "CreateStreamingDistributionOutput"
-_cCSDRo = "com.amazonaws.cloudfront#CreateStreamingDistributionResult"
-_CSD = "CreateStreamingDistribution"
+_TMSDCNAME = "TooManyStreamingDistributionCNAMEs"
 _NSOAC = "NoSuchOriginAccessControl"
+_NSSD = "NoSuchStreamingDistribution"
+
+CREATE_KEY_VALUE_STORE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CKVSI,
+    {_sSI: _cCKVSR, _smit: None},
+    (_N, _Comm, _ISm, _Tag),
+    (
+        (lambda: schemas.KEY_VALUE_STORE_NAME, 1),
+        (lambda: schemas.KEY_VALUE_STORE_COMMENT, 0),
+        (lambda: schemas.IMPORT_SOURCE, 0),
+        (lambda: schemas.TAGS, 0),
+    ),
+)
+
+CREATE_KEY_VALUE_STORE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CKVSO,
+    {_sSI: _cCKVSRo, _smith: None},
+    (_KVS, _ET, _L),
+    (
+        (lambda: schemas.KEY_VALUE_STORE, 16),
+        (lambda: schemas.STRING, {_sH: _ET}),
+        (lambda: schemas.STRING, {_sH: _L}),
+    ),
+)
+
+CREATE_KEY_VALUE_STORE: StaticOperationSchema = (
+    23,
+    n0,
+    _CKVS,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/2020-05-31/key-value-store", "code": 201}
+        )
+    },
+    CREATE_KEY_VALUE_STORE_INPUT,
+    CREATE_KEY_VALUE_STORE_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.ENTITY_ALREADY_EXISTS,
+        lambda: schemas.ENTITY_LIMIT_EXCEEDED,
+        lambda: schemas.ENTITY_SIZE_LIMIT_EXCEEDED,
+        lambda: schemas.INVALID_ARGUMENT,
+        lambda: schemas.UNSUPPORTED_OPERATION,
+    ),
+)
 
 REALTIME_METRICS_SUBSCRIPTION_STATUS: StaticSchema = (
     14,
@@ -263,7 +318,7 @@ CREATE_MONITORING_SUBSCRIPTION_INPUT: StaticSchema = (
     (_DI, _MS),
     (
         (lambda: schemas.STRING, 9),
-        (MONITORING_SUBSCRIPTION, {_sN: _MS, _smi: None, _sP: None}),
+        (MONITORING_SUBSCRIPTION, {_sN: _MS, _sP: None, _smi: None}),
     ),
 )
 
@@ -322,8 +377,8 @@ ORIGIN_ACCESS_CONTROL_SIGNING_BEHAVIORS: StaticSchema = (
     n0,
     _OACSB,
     0,
-    (_ne, _alw, _no, _aaa),
-    ((-1, {_sV: _ne}), (-1, {_sV: _alw}), (-1, {_sV: _no_}), (-1, {_sV: _aaa_})),
+    (_nev, _alw, _no, _aaa),
+    ((-1, {_sV: _nev}), (-1, {_sV: _alw}), (-1, {_sV: _no_}), (-1, {_sV: _aaa_})),
 )
 
 ORIGIN_ACCESS_CONTROL_SIGNING_PROTOCOLS: StaticSchema = (
@@ -356,7 +411,7 @@ CREATE_ORIGIN_ACCESS_CONTROL_INPUT: StaticSchema = (
     _COACI,
     {_sSI: _cCOACR, _smit: None},
     (_OACC,),
-    ((ORIGIN_ACCESS_CONTROL_CONFIG, {_sN: _OACC, _smi: None, _sP: None}),),
+    ((ORIGIN_ACCESS_CONTROL_CONFIG, {_sN: _OACC, _sP: None, _smi: None}),),
 )
 
 CREATE_ORIGIN_ACCESS_CONTROL_OUTPUT: StaticSchema = (
@@ -501,7 +556,7 @@ CREATE_ORIGIN_REQUEST_POLICY_INPUT: StaticSchema = (
     _CORPI,
     {_sSI: _cCORPR, _smit: None},
     (_ORPC,),
-    ((ORIGIN_REQUEST_POLICY_CONFIG, {_sN: _ORPC, _smi: None, _sP: None}),),
+    ((ORIGIN_REQUEST_POLICY_CONFIG, {_sN: _ORPC, _sP: None, _smi: None}),),
 )
 
 CREATE_ORIGIN_REQUEST_POLICY_OUTPUT: StaticSchema = (
@@ -604,7 +659,7 @@ CREATE_PUBLIC_KEY_INPUT: StaticSchema = (
     _CPKI,
     {_sSI: _cCPKR, _smit: None},
     (_PKC,),
-    ((lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _smi: None, _sP: None}),),
+    ((lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _sP: None, _smi: None}),),
 )
 
 CREATE_PUBLIC_KEY_OUTPUT: StaticSchema = (
@@ -690,7 +745,7 @@ CREATE_REALTIME_LOG_CONFIG_INPUT: StaticSchema = (
     n0,
     _CRLCI,
     {_sSI: _cCRLCR, _smit: None},
-    (_EPn, _Fie, _N, _SR),
+    (_EPn, _Fie, _N, _SRa),
     (
         (END_POINT_LIST, 1),
         (FIELD_LIST, 1),
@@ -732,7 +787,7 @@ REALTIME_LOG_CONFIG: StaticSchema = (
     n0,
     _RLC,
     0,
-    (_ARN, _N, _SR, _EPn, _Fie),
+    (_ARN, _N, _SRa, _EPn, _Fie),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
@@ -990,14 +1045,14 @@ RESPONSE_HEADERS_POLICY_SECURITY_HEADERS_CONFIG: StaticSchema = (
     ),
 )
 
-SAMPLING_RATE: StaticSchema = (10, n0, _SR, 0)
+SAMPLING_RATE: StaticSchema = (10, n0, _SRa, 0)
 
 RESPONSE_HEADERS_POLICY_SERVER_TIMING_HEADERS_CONFIG: StaticSchema = (
     18,
     n0,
     _RHPSTHC,
     0,
-    (_E, _SR),
+    (_E, _SRa),
     ((lambda: schemas.BOOLEAN, 1), (SAMPLING_RATE, 0)),
 )
 
@@ -1024,7 +1079,7 @@ CREATE_RESPONSE_HEADERS_POLICY_INPUT: StaticSchema = (
     _CRHPI,
     {_sSI: _cCRHPR, _smit: None},
     (_RHPC,),
-    ((RESPONSE_HEADERS_POLICY_CONFIG, {_sN: _RHPC, _smi: None, _sP: None}),),
+    ((RESPONSE_HEADERS_POLICY_CONFIG, {_sN: _RHPC, _sP: None, _smi: None}),),
 )
 
 CREATE_RESPONSE_HEADERS_POLICY_OUTPUT: StaticSchema = (
@@ -1156,60 +1211,45 @@ STREAMING_DISTRIBUTION_CONFIG: StaticSchema = (
     ),
 )
 
-CREATE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
+STREAMING_DISTRIBUTION: StaticSchema = (
     18,
     n0,
-    _CSDI,
-    {_sSI: _cCSDR, _smit: None},
-    (_SDC,),
-    ((STREAMING_DISTRIBUTION_CONFIG, {_sN: _SDC, _smi: None, _sP: None}),),
-)
-
-CREATE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CSDO,
-    {_sSI: _cCSDRo, _smith: None},
-    (_SD, _L, _ET),
+    _SD,
+    0,
+    (_Id, _ARN, _St, _LMT, _DN, _ATS, _SDC),
     (
-        (lambda: schemas.STREAMING_DISTRIBUTION, 16),
-        (lambda: schemas.STRING, {_sH: _L}),
-        (lambda: schemas.STRING, {_sH: _ET}),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.ACTIVE_TRUSTED_SIGNERS, 1),
+        (STREAMING_DISTRIBUTION_CONFIG, 1),
     ),
 )
 
-CREATE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
-    23,
+TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES: StaticSchema = (
+    18,
     n0,
-    _CSD,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/2020-05-31/streaming-distribution", "code": 201}
-        )
-    },
-    CREATE_STREAMING_DISTRIBUTION_INPUT,
-    CREATE_STREAMING_DISTRIBUTION_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.CNAME_ALREADY_EXISTS,
-        lambda: schemas.INCONSISTENT_QUANTITIES,
-        lambda: schemas.INVALID_ARGUMENT,
-        lambda: schemas.INVALID_ORIGIN,
-        lambda: schemas.INVALID_ORIGIN_ACCESS_CONTROL,
-        lambda: schemas.INVALID_ORIGIN_ACCESS_IDENTITY,
-        lambda: schemas.MISSING_BODY,
-        lambda: schemas.STREAMING_DISTRIBUTION_ALREADY_EXISTS,
-        lambda: schemas.TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
-        lambda: schemas.TOO_MANY_STREAMING_DISTRIBUTIONS,
-        lambda: schemas.TOO_MANY_TRUSTED_SIGNERS,
-        lambda: schemas.TRUSTED_SIGNER_DOES_NOT_EXIST,
-    ),
+    _TMSDCNAME,
+    {_sm: _c, _sE: 400},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
 )
 
 NO_SUCH_ORIGIN_ACCESS_CONTROL: StaticSchema = (
     18,
     n0,
     _NSOAC,
+    {_sm: _c, _sE: 404},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
+
+NO_SUCH_STREAMING_DISTRIBUTION: StaticSchema = (
+    18,
+    n0,
+    _NSSD,
     {_sm: _c, _sE: 404},
     (_Me,),
     ((lambda: schemas.STRING, 0),),

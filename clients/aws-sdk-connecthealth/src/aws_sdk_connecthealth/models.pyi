@@ -13,6 +13,197 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ACTIVATE_SUBSCRIPTION",
+    "AccessDeniedException",
+    "ActivateSubscriptionInput",
+    "ActivateSubscriptionOutput",
+    "AllBaseSections",
+    "ArtifactDetails",
+    "BaseSectionName",
+    "BaseSectionSelection",
+    "BaseSectionSelectionAllSections",
+    "BaseSectionSelectionSectionNames",
+    "BaseSectionSelectionUnknown",
+    "CREATE_DATASET",
+    "CREATE_DOMAIN",
+    "CREATE_SUBSCRIPTION",
+    "Checklist",
+    "ChecklistItem",
+    "ChecklistItemStatus",
+    "ClinicalNoteGenerationResult",
+    "ClinicalNoteGenerationSettings",
+    "ClinicalNoteGenerationSettingsResponse",
+    "ConflictException",
+    "CreateDatasetInput",
+    "CreateDatasetOutput",
+    "CreateDomainInput",
+    "CreateDomainOutput",
+    "CreateSubscriptionInput",
+    "CreateSubscriptionOutput",
+    "CreateWebAppConfiguration",
+    "CustomTemplate",
+    "CustomTemplateBase",
+    "CustomTemplateResponse",
+    "DEACTIVATE_SUBSCRIPTION",
+    "DELETE_DATASET",
+    "DELETE_DOMAIN",
+    "DatasetArtifacts",
+    "DatasetArtifactsMedicalCoding",
+    "DatasetArtifactsUnknown",
+    "DatasetConfig",
+    "DatasetConfigMedicalCoding",
+    "DatasetConfigUnknown",
+    "DatasetStatus",
+    "DatasetSummary",
+    "DatasetType",
+    "DeactivateSubscriptionInput",
+    "DeactivateSubscriptionOutput",
+    "DeleteDatasetInput",
+    "DeleteDatasetOutput",
+    "DeleteDomainInput",
+    "DeleteDomainOutput",
+    "DomainStatus",
+    "DomainSummary",
+    "EncounterContext",
+    "EncounterType",
+    "EncryptionContext",
+    "EncryptionType",
+    "FHIRServer",
+    "FeedbackArtifactType",
+    "GET_DATASET",
+    "GET_DOMAIN",
+    "GET_MEDICAL_CODING_JOB",
+    "GET_MEDICAL_SCRIBE_LISTENING_SESSION",
+    "GET_PATIENT_INSIGHTS_JOB",
+    "GET_SUBSCRIPTION",
+    "GetDatasetInput",
+    "GetDatasetOutput",
+    "GetDomainInput",
+    "GetDomainOutput",
+    "GetMedicalCodingJobInput",
+    "GetMedicalCodingJobOutput",
+    "GetMedicalScribeListeningSessionInput",
+    "GetMedicalScribeListeningSessionOutput",
+    "GetPatientInsightsJobInput",
+    "GetPatientInsightsJobOutput",
+    "GetSubscriptionInput",
+    "GetSubscriptionOutput",
+    "InputDataConfig",
+    "InsightsContext",
+    "InsightsOutput",
+    "InsightsType",
+    "InternalServerException",
+    "JobStatus",
+    "LIST_DATASETS",
+    "LIST_DOMAINS",
+    "LIST_SUBSCRIPTIONS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListDatasetsInput",
+    "ListDatasetsOutput",
+    "ListDomainsInput",
+    "ListDomainsOutput",
+    "ListSubscriptionsInput",
+    "ListSubscriptionsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ManagedNoteTemplate",
+    "ManagedTemplate",
+    "ManagedTemplateResponse",
+    "MedicalCodeGenerationResult",
+    "MedicalCodeGenerationSettings",
+    "MedicalCodeGenerationSettingsResponse",
+    "MedicalCodesEncounterContext",
+    "MedicalCodesPatientContext",
+    "MedicalCodingContext",
+    "MedicalCodingDatasetArtifacts",
+    "MedicalCodingDatasetConfig",
+    "MedicalCodingOutput",
+    "MedicalCodingOutputDataConfig",
+    "MedicalScribeAudioEvent",
+    "MedicalScribeBinaryAudioEvent",
+    "MedicalScribeChannelDefinition",
+    "MedicalScribeChecklistEvent",
+    "MedicalScribeConfigurationEvent",
+    "MedicalScribeInputStream",
+    "MedicalScribeInputStreamAudioEvent",
+    "MedicalScribeInputStreamBinaryAudioEvent",
+    "MedicalScribeInputStreamConfigurationEvent",
+    "MedicalScribeInputStreamSessionControlEvent",
+    "MedicalScribeInputStreamUnknown",
+    "MedicalScribeLanguageCode",
+    "MedicalScribeListeningSessionDetails",
+    "MedicalScribeMediaEncoding",
+    "MedicalScribeOutputStream",
+    "MedicalScribeOutputStreamChecklistEvent",
+    "MedicalScribeOutputStreamInternalFailureException",
+    "MedicalScribeOutputStreamPeriodontalChartEvent",
+    "MedicalScribeOutputStreamTranscriptEvent",
+    "MedicalScribeOutputStreamUnknown",
+    "MedicalScribeOutputStreamValidationException",
+    "MedicalScribeParticipantRole",
+    "MedicalScribePeriodontalChartEvent",
+    "MedicalScribePostStreamActionSettings",
+    "MedicalScribePostStreamActionSettingsResponse",
+    "MedicalScribePostStreamActionsResult",
+    "MedicalScribeSessionControlEvent",
+    "MedicalScribeSessionControlEventType",
+    "MedicalScribeStreamStatus",
+    "MedicalScribeTranscriptEvent",
+    "MedicalScribeTranscriptSegment",
+    "NoteTemplateSettings",
+    "NoteTemplateSettingsCustomTemplate",
+    "NoteTemplateSettingsManagedTemplate",
+    "NoteTemplateSettingsResponse",
+    "NoteTemplateSettingsResponseCustomTemplate",
+    "NoteTemplateSettingsResponseManagedTemplate",
+    "NoteTemplateSettingsResponseUnknown",
+    "NoteTemplateSettingsUnknown",
+    "OutputDataConfig",
+    "PatientInsightsEncounterContext",
+    "PatientInsightsPatientContext",
+    "PatientStatus",
+    "PeriodontalReview",
+    "PeriodontalReviewReason",
+    "PeriodontalSite",
+    "PeriodontalSiteName",
+    "PeriodontalTooth",
+    "PostStreamArtifactGenerationStatus",
+    "Pronouns",
+    "ProviderRole",
+    "ResourceNotFoundException",
+    "S3Source",
+    "START_MEDICAL_CODING_JOB",
+    "START_MEDICAL_SCRIBE_LISTENING_SESSION",
+    "START_PATIENT_INSIGHTS_JOB",
+    "SUBMIT_FEEDBACK",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "Sex",
+    "Specialty",
+    "StartMedicalCodingJobInput",
+    "StartMedicalCodingJobOutput",
+    "StartMedicalScribeListeningSessionInput",
+    "StartMedicalScribeListeningSessionOutput",
+    "StartPatientInsightsJobInput",
+    "StartPatientInsightsJobOutput",
+    "SubmitFeedbackInput",
+    "SubmitFeedbackOutput",
+    "SubscriptionDescription",
+    "SubscriptionStatus",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TemplateSectionInstruction",
+    "ThrottlingException",
+    "UNTAG_RESOURCE",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UserContext",
+    "ValidationException",
+    "WebAppConfiguration",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -64,7 +255,6 @@ class ActivateSubscriptionOutput(_SerdeShape):
     """Dataclass for ActivateSubscriptionOutput structure."""
 
     subscription: SubscriptionDescription | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -74,15 +264,92 @@ class ActivateSubscriptionOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class AllBaseSections(_SerdeShape):
+    """
+    An empty structure. Set `allSections` to this structure to keep every
+    standard section of the base template without listing the sections by
+    name.
+    """
+
+@dataclass(kw_only=True)
 class ArtifactDetails(_SerdeShape):
     """Details about a generated artifact including location and status"""
 
     output_location: str | None = ...
-    """"""
     status: str | None = ...
     """The generation status of the artifact"""
     failure_reason: str | None = ...
     """The reason for failure if the artifact generation failed"""
+
+class BaseSectionName(UnknownEnumMixin, StrEnum):
+    CHIEF_COMPLAINT = "CHIEF_COMPLAINT"
+    HISTORY_OF_PRESENT_ILLNESS = "HISTORY_OF_PRESENT_ILLNESS"
+    REVIEW_OF_SYSTEMS = "REVIEW_OF_SYSTEMS"
+    PAST_MEDICAL_HISTORY = "PAST_MEDICAL_HISTORY"
+    PAST_FAMILY_HISTORY = "PAST_FAMILY_HISTORY"
+    PAST_SOCIAL_HISTORY = "PAST_SOCIAL_HISTORY"
+    PHYSICAL_EXAMINATION = "PHYSICAL_EXAMINATION"
+    DIAGNOSTIC_TESTING = "DIAGNOSTIC_TESTING"
+    ASSESSMENT = "ASSESSMENT"
+    PLAN = "PLAN"
+    DATA = "DATA"
+    GOAL = "GOAL"
+    PROGRESS = "PROGRESS"
+    INTERVENTION = "INTERVENTION"
+    RESPONSE = "RESPONSE"
+    SITUATION = "SITUATION"
+    BEHAVIOR = "BEHAVIOR"
+    SUBJECTIVE = "SUBJECTIVE"
+    OBJECTIVE = "OBJECTIVE"
+
+@dataclass
+class BaseSectionSelectionAllSections(_SerdeShape):
+    """
+    Specifies that the note keeps every standard section of the base
+    template.
+    """
+
+    value: AllBaseSections
+
+@dataclass
+class BaseSectionSelectionSectionNames(_SerdeShape):
+    """
+    The standard sections of the base template to keep in the note. The note
+    leaves out the standard sections that you don't list. Specify 1 to 50
+    names, with no duplicates. Names are case sensitive.
+
+    Each name must be a standard section of `HISTORY_AND_PHYSICAL`:
+    `CHIEF_COMPLAINT`, `HISTORY_OF_PRESENT_ILLNESS`, `REVIEW_OF_SYSTEMS`,
+    `PAST_MEDICAL_HISTORY`, `PAST_FAMILY_HISTORY`, `PAST_SOCIAL_HISTORY`,
+    `PHYSICAL_EXAMINATION`, `DIAGNOSTIC_TESTING`, `ASSESSMENT`, or `PLAN`.
+    """
+
+    value: list[str]
+
+@dataclass
+class BaseSectionSelectionUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+BaseSectionSelection = Union[
+    BaseSectionSelectionAllSections
+    | BaseSectionSelectionSectionNames
+    | BaseSectionSelectionUnknown
+]
+"""
+The standard sections of the base template to keep in the note. Specify
+exactly one of `allSections` or `sectionNames`. Neither member has a
+default. If you omit `baseSectionsToInclude`, the note contains only the
+sections that `templateInstructions` define.
+"""
+
+class _BaseSectionSelectionDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> BaseSectionSelection: ...
 
 @dataclass(kw_only=True)
 class Checklist(_SerdeShape):
@@ -121,9 +388,7 @@ class ChecklistItem(_SerdeShape):
     valid:
 
     - `DISCUSSED`: The conversation has covered the item.
-
     - `PARTIALLY_DISCUSSED`: The conversation has covered part of the item.
-
     - `NOT_DISCUSSED`: The conversation has not covered the item.
 
     The status usually progresses toward `DISCUSSED`, but it can return to
@@ -292,23 +557,14 @@ class CreateDomainOutput(_SerdeShape):
     """Dataclass for CreateDomainOutput structure."""
 
     domain_id: str
-    """"""
     arn: str
-    """"""
     name: str
-    """"""
     kms_key_arn: str | None = ...
-    """"""
     encryption_context: EncryptionContext | None = ...
-    """"""
     status: str
-    """"""
     web_app_url: str | None = ...
-    """"""
     web_app_configuration: WebAppConfiguration | None = ...
-    """"""
     created_at: datetime
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -335,21 +591,13 @@ class CreateSubscriptionOutput(_SerdeShape):
     """Dataclass for CreateSubscriptionOutput structure."""
 
     domain_id: str
-    """"""
     subscription_id: str
-    """"""
     arn: str
-    """"""
     status: str
-    """"""
     created_at: datetime
-    """"""
     last_updated_at: datetime
-    """"""
     activated_at: datetime | None = ...
-    """"""
     deactivated_at: datetime | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -391,8 +639,36 @@ class CustomTemplate(_SerdeShape):
 
     template_type: str
     """The base template type to customize"""
-    template_instructions: list[TemplateSectionInstruction]
-    """Custom instructions for each section of the template"""
+    template_instructions: list[TemplateSectionInstruction] | None = ...
+    """
+    Custom instructions for each section of the template. If you provide
+    instructions, specify 1 to 20. If you omit them, you must set
+    `baseSectionsToInclude`, and the note contains only the standard
+    sections that you keep.
+
+    Without `baseSectionsToInclude`, the note contains exactly the sections
+    that these instructions define.
+
+    With `baseSectionsToInclude`, an instruction whose `sectionHeader` is
+    the name of a standard section that you keep rewrites that section. An
+    instruction with any other header adds a section to the note. The
+    service rejects a header that names a standard section that you don't
+    keep. It also rejects a header that matches a standard section name
+    except for case or underscores, for example `plan` or
+    `HistoryOfPresentIllness`. Section headers must be unique.
+    """
+    base_sections_to_include: BaseSectionSelection | None = ...
+    """
+    Additive template customization is in preview release for Amazon Connect
+    Health and is subject to change. To request access to this feature,
+    contact your AWS account team.
+
+    The standard sections of the base template (`templateType`) to keep in
+    the note. The service generates the sections that you keep as it does
+    for the base template, so you only need to provide instructions for the
+    sections that you add or rewrite. You can use this only when
+    `templateType` is `HISTORY_AND_PHYSICAL`.
+    """
 
 class CustomTemplateBase(UnknownEnumMixin, StrEnum):
     HISTORY_AND_PHYSICAL = "HISTORY_AND_PHYSICAL"
@@ -554,7 +830,6 @@ class DeactivateSubscriptionOutput(_SerdeShape):
     """Dataclass for DeactivateSubscriptionOutput structure."""
 
     subscription: SubscriptionDescription | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -644,11 +919,8 @@ class DomainSummary(_SerdeShape):
     domain_id: str
     """The unique identifier of the Domain."""
     arn: str
-    """"""
     name: str
-    """"""
     status: str
-    """"""
     created_at: datetime
     """The timestamp when the Domain was created."""
 
@@ -666,7 +938,6 @@ class EncounterContext(_SerdeShape):
       current medications, and allergies. After the session, the service
       uses this context together with the transcript to generate the
       clinical documentation.
-
     - Real-time periodontal charting: You can include a periodontal exam
       setup block, described below, to specify which teeth are missing and
       the charting order. The block can share this field with other context.
@@ -694,11 +965,9 @@ class EncounterContext(_SerdeShape):
     - `numbering`: The tooth numbering system, for example
       `numbering: universal`. The only valid value is `universal`, which is
       the default.
-
     - `route`: The order in which the clinician charts the mouth, for
       example `route: quadrant_by_quadrant`. The default is
       `quadrant_by_quadrant`. For the valid values, see the next list.
-
     - `missing_teeth`: A comma-separated list of the teeth that are missing,
       by tooth number from 1 to 32, for example `missing_teeth: 1,16,17,32`.
       These teeth appear in the periodontal chart with `missing` set to
@@ -712,18 +981,14 @@ class EncounterContext(_SerdeShape):
       to 8, 9 to 16, 17 to 24, and 25 to 32. In each quadrant, the buccal
       surfaces in ascending tooth order, then the lingual surfaces in
       descending order.
-
     - `arch_buccal_then_lingual`: The upper arch (teeth 1 to 16), then the
       lower arch (teeth 17 to 32). In each arch, the buccal surfaces in
       ascending tooth order, then the lingual surfaces in descending order.
-
     - `reverse_start_upper_left`: The upper arch, then the lower arch. In
       each arch, the buccal surfaces in descending tooth order, then the
       lingual surfaces in ascending order.
-
     - `all_buccal_then_all_lingual`: The buccal surfaces of all teeth from 1
       to 32, then the lingual surfaces from 32 to 1.
-
     - `sextant_serpentine`: One sextant at a time, in the order teeth 1 to
       5, 6 to 11, 12 to 16, 17 to 21, 22 to 27, and 28 to 32. In each
       sextant, the buccal surfaces, then the lingual surfaces, with the
@@ -732,9 +997,9 @@ class EncounterContext(_SerdeShape):
     The block, including the marker lines, can contain up to 1,024
     characters. The service ignores a longer block. If this field contains
     more than one block, the service uses only the first. If the service
-    can't read the block, for example because it contains a value that
-    isn't valid, it charts the session as if the block were absent and adds
-    a review item with the reason `SESSION_ISSUE` to the first periodontal
+    can't read the block, for example because it contains a value that isn't
+    valid, it charts the session as if the block were absent and adds a
+    review item with the reason `SESSION_ISSUE` to the first periodontal
     chart event.
     """
     medical_coding_context: MedicalCodingContext | None = ...
@@ -854,23 +1119,14 @@ class GetDomainOutput(_SerdeShape):
     """Dataclass for GetDomainOutput structure."""
 
     domain_id: str
-    """"""
     arn: str
-    """"""
     name: str
-    """"""
     kms_key_arn: str | None = ...
-    """"""
     encryption_context: EncryptionContext | None = ...
-    """"""
     status: str
-    """"""
     web_app_url: str | None = ...
-    """"""
     web_app_configuration: WebAppConfiguration | None = ...
-    """"""
     created_at: datetime
-    """"""
     tags: dict[str, str] | None = ...
     """Tags associated with the Domain"""
     response_metadata: ResponseMetadata = ...
@@ -979,48 +1235,34 @@ class GetPatientInsightsJobInput(_SerdeShape):
     """Dataclass for GetPatientInsightsJobInput structure."""
 
     domain_id: str | None = ...
-    """"""
     job_id: str | None = ...
-    """"""
 
 class GetPatientInsightsJobInputDict(TypedDict, total=False):
     """Dictionary form of `GetPatientInsightsJobInput`."""
 
     domain_id: Required[str]
-    """"""
     job_id: Required[str]
-    """"""
 
 @dataclass(kw_only=True)
 class GetPatientInsightsJobOutput(_SerdeShape):
     """Dataclass for GetPatientInsightsJobOutput structure."""
 
     job_id: str
-    """"""
     job_arn: str
-    """"""
     job_status: str
-    """"""
     creation_time: datetime | None = ...
     """Date and time the patient insights job was submitted."""
     updated_time: datetime | None = ...
     """Date and time the patient insights job was last updated."""
     insights_output: InsightsOutput | None = ...
-    """"""
     status_details: str | None = ...
     """Contains information about the status of a job."""
     patient_context: PatientInsightsPatientContext
-    """"""
     insights_context: InsightsContext
-    """"""
     encounter_context: PatientInsightsEncounterContext
-    """"""
     user_context: UserContext
-    """"""
     input_data_config: InputDataConfig
-    """"""
     output_data_config: OutputDataConfig
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1051,7 +1293,6 @@ class GetSubscriptionOutput(_SerdeShape):
     """Dataclass for GetSubscriptionOutput structure."""
 
     subscription: SubscriptionDescription | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1082,20 +1323,17 @@ class InsightsContext(_SerdeShape):
     """Details for insights that user wants to generate"""
 
     insights_type: str
-    """"""
 
 class InsightsContextDict(TypedDict, total=False):
     """Dictionary form of `InsightsContext`."""
 
     insights_type: Required[str]
-    """"""
 
 @dataclass(kw_only=True)
 class InsightsOutput(_SerdeShape):
     """Output of patient insights job"""
 
     uri: str
-    """"""
 
 class InsightsType(UnknownEnumMixin, StrEnum):
     PRE_VISIT = "PRE_VISIT"
@@ -1603,8 +1841,6 @@ class MedicalScribeConfigurationEvent(_SerdeShape):
 
 @dataclass
 class MedicalScribeInputStreamAudioEvent(_SerdeShape):
-    """"""
-
     value: MedicalScribeAudioEvent
 
 @dataclass
@@ -1619,14 +1855,10 @@ class MedicalScribeInputStreamBinaryAudioEvent(_SerdeShape):
 
 @dataclass
 class MedicalScribeInputStreamSessionControlEvent(_SerdeShape):
-    """"""
-
     value: MedicalScribeSessionControlEvent
 
 @dataclass
 class MedicalScribeInputStreamConfigurationEvent(_SerdeShape):
-    """"""
-
     value: MedicalScribeConfigurationEvent
 
 @dataclass
@@ -1701,20 +1933,14 @@ class MedicalScribeMediaEncoding(UnknownEnumMixin, StrEnum):
 
 @dataclass
 class MedicalScribeOutputStreamTranscriptEvent(_SerdeShape):
-    """"""
-
     value: MedicalScribeTranscriptEvent
 
 @dataclass
 class MedicalScribeOutputStreamInternalFailureException(_SerdeShape):
-    """"""
-
     value: InternalServerException
 
 @dataclass
 class MedicalScribeOutputStreamValidationException(_SerdeShape):
-    """"""
-
     value: ValidationException
 
 @dataclass
@@ -1809,7 +2035,6 @@ class MedicalScribePostStreamActionSettings(_SerdeShape):
     """Settings for actions to perform after the audio stream ends"""
 
     output_s3_uri: str
-    """"""
     clinical_note_generation_settings: ClinicalNoteGenerationSettings
     """Settings for clinical note generation"""
     medical_code_generation_settings: MedicalCodeGenerationSettings | None = ...
@@ -1823,7 +2048,6 @@ class MedicalScribePostStreamActionSettingsResponse(_SerdeShape):
     """Response containing settings for post-stream actions"""
 
     output_s3_uri: str
-    """"""
     clinical_note_generation_settings: ClinicalNoteGenerationSettingsResponse
     """Settings for clinical note generation"""
     medical_code_generation_settings: MedicalCodeGenerationSettingsResponse | None = ...
@@ -1887,14 +2111,10 @@ class MedicalScribeTranscriptSegment(_SerdeShape):
 
 @dataclass
 class NoteTemplateSettingsManagedTemplate(_SerdeShape):
-    """"""
-
     value: ManagedTemplate
 
 @dataclass
 class NoteTemplateSettingsCustomTemplate(_SerdeShape):
-    """"""
-
     value: CustomTemplate
 
 @dataclass
@@ -1919,14 +2139,10 @@ class _NoteTemplateSettingsDeserializer:
 
 @dataclass
 class NoteTemplateSettingsResponseManagedTemplate(_SerdeShape):
-    """"""
-
     value: ManagedTemplateResponse
 
 @dataclass
 class NoteTemplateSettingsResponseCustomTemplate(_SerdeShape):
-    """"""
-
     value: CustomTemplateResponse
 
 @dataclass
@@ -2014,27 +2230,20 @@ class PeriodontalReview(_SerdeShape):
     The reason for review. The following values are valid:
 
     - `SITE_NOT_CHARTED`: One or more sites have no reading.
-
     - `VALUE_NOT_CHARTED`: A dictated value or charting instruction was not
       charted, for example because the value was out of range or not valid
       at its position.
-
     - `READING_COUNT_MISMATCH`: The number of dictated values did not match
       the number of open sites. The values were charted as dictated.
-
     - `LINE_UNCLEAR`: A line of dictation could not be interpreted and was
       not charted.
-
     - `TOOTH_UNCLEAR`: A line of dictation did not identify the tooth and
       was not charted.
-
     - `MISSING_TOOTH_CONFLICT`: The dictation conflicts with a tooth marked
       as missing.
-
     - `MEASUREMENT_NOT_CHARTED`: The dictation included a measurement that
       the chart does not record, such as plaque, calculus, or the
       mucogingival junction.
-
     - `SESSION_ISSUE`: The exam setup could not be used and all teeth were
       assumed to be present, or the earlier chart could not be restored and
       charting restarted.
@@ -2063,15 +2272,10 @@ class PeriodontalSite(_SerdeShape):
     The probing site. The following values are valid:
 
     - `DB`: Distobuccal.
-
     - `B`: Buccal.
-
     - `MB`: Mesiobuccal.
-
     - `DL`: Distolingual.
-
     - `L`: Lingual.
-
     - `ML`: Mesiolingual.
     """
     probing_depth: int | None = ...
@@ -2079,7 +2283,7 @@ class PeriodontalSite(_SerdeShape):
     recession: int | None = ...
     """
     The gingival recession, in millimeters. The value ranges from -5 to 15.
-    For example, `-1` represents \"plus one.\"
+    For example, `-1` represents "plus one."
     """
     bleeding: bool | None = ...
     """Specifies whether the site bled during probing."""
@@ -2335,19 +2539,12 @@ class StartPatientInsightsJobInput(_SerdeShape):
     """Dataclass for StartPatientInsightsJobInput structure."""
 
     domain_id: str | None = ...
-    """"""
     patient_context: PatientInsightsPatientContext | None = ...
-    """"""
     insights_context: InsightsContext | None = ...
-    """"""
     encounter_context: PatientInsightsEncounterContext | None = ...
-    """"""
     user_context: UserContext | None = ...
-    """"""
     input_data_config: InputDataConfig | None = ...
-    """"""
     output_data_config: OutputDataConfig | None = ...
-    """"""
     client_token: str | None = ...
     """
     Unique, case-sensitive identifier that you provide to ensure the
@@ -2360,23 +2557,16 @@ class StartPatientInsightsJobInputDict(TypedDict, total=False):
     """Dictionary form of `StartPatientInsightsJobInput`."""
 
     domain_id: Required[str]
-    """"""
     patient_context: Required[
         PatientInsightsPatientContext | PatientInsightsPatientContextDict
     ]
-    """"""
     insights_context: Required[InsightsContext | InsightsContextDict]
-    """"""
     encounter_context: Required[
         PatientInsightsEncounterContext | PatientInsightsEncounterContextDict
     ]
-    """"""
     user_context: Required[UserContext | UserContextDict]
-    """"""
     input_data_config: Required[InputDataConfig | InputDataConfigDict]
-    """"""
     output_data_config: Required[OutputDataConfig | OutputDataConfigDict]
-    """"""
     client_token: str | None
     """
     Unique, case-sensitive identifier that you provide to ensure the
@@ -2390,9 +2580,7 @@ class StartPatientInsightsJobOutput(_SerdeShape):
     """Dataclass for StartPatientInsightsJobOutput structure."""
 
     job_arn: str
-    """"""
     job_id: str
-    """"""
     creation_time: datetime | None = ...
     """Date and time the patient insights job was submitted."""
     response_metadata: ResponseMetadata = ...
@@ -2424,7 +2612,6 @@ class SubmitFeedbackInput(_SerdeShape):
 
     - CLINICAL_DOC is the clinical document generated for an ambient
       documentation session.
-
     - MEDICAL_CODES is the set of medical codes generated by a medical
       coding job.
     """
@@ -2470,7 +2657,6 @@ class SubmitFeedbackInputDict(TypedDict, total=False):
 
     - CLINICAL_DOC is the clinical document generated for an ambient
       documentation session.
-
     - MEDICAL_CODES is the set of medical codes generated by a medical
       coding job.
     """
@@ -2513,21 +2699,13 @@ class SubscriptionDescription(_SerdeShape):
     """Complete subscription resource data."""
 
     domain_id: str
-    """"""
     subscription_id: str
-    """"""
     arn: str
-    """"""
     status: str
-    """"""
     created_at: datetime
-    """"""
     last_updated_at: datetime
-    """"""
     activated_at: datetime | None = ...
-    """"""
     deactivated_at: datetime | None = ...
-    """"""
 
 class SubscriptionStatus(UnknownEnumMixin, StrEnum):
     ACTIVE = "ACTIVE"
@@ -2618,21 +2796,17 @@ class UserContext(_SerdeShape):
     """Details for user initiating insights job"""
 
     role: str
-    """"""
     user_id: str
     """Unique identifier of the user"""
     specialty: str | None = ...
-    """"""
 
 class UserContextDict(TypedDict, total=False):
     """Dictionary form of `UserContext`."""
 
     role: Required[str]
-    """"""
     user_id: Required[str]
     """Unique identifier of the user"""
     specialty: str | None
-    """"""
 
 @dataclass(kw_only=True)
 class ValidationException(ServiceError, _SerdeShape):

@@ -14,6 +14,10 @@ from ..models import (
     AccountConfigurationDict,
     AnywhereSettings,
     AnywhereSettingsDict,
+    ArchiveGroupSettings,
+    ArchiveGroupSettingsDict,
+    ArchiveOutputSettings,
+    ArchiveOutputSettingsDict,
     AudioChannelMapping,
     AudioChannelMappingDict,
     Av1Settings,
@@ -30,11 +34,19 @@ from ..models import (
     ClusterNetworkSettings,
     ClusterNetworkSettingsUpdateRequest,
     ClusterNetworkSettingsUpdateRequestDict,
+    CmafIngestGroupSettings,
+    CmafIngestGroupSettingsDict,
+    CmafIngestOutputSettings,
+    CmafIngestOutputSettingsDict,
     DescribeAnywhereSettings,
     DescribeInferenceSettings,
     DescribeLinkedChannelSettings,
+    DisabledLockingSettings,
+    DisabledLockingSettingsDict,
     EncoderSettings,
     EncoderSettingsDict,
+    EpochLockingSettings,
+    EpochLockingSettingsDict,
     EventBridgeRuleTemplateTarget,
     EventBridgeRuleTemplateTargetDict,
     FecOutputSettings,
@@ -43,6 +55,10 @@ from ..models import (
     FixedModeScheduleActionStartSettingsDict,
     FollowModeScheduleActionStartSettings,
     FollowModeScheduleActionStartSettingsDict,
+    FrameCaptureGroupSettings,
+    FrameCaptureGroupSettingsDict,
+    FrameCaptureOutputSettings,
+    FrameCaptureOutputSettingsDict,
     FrameCaptureSettings,
     FrameCaptureSettingsDict,
     H264Settings,
@@ -51,8 +67,12 @@ from ..models import (
     H265SettingsDict,
     Hdr10Settings,
     Hdr10SettingsDict,
+    HlsGroupSettings,
+    HlsGroupSettingsDict,
     HlsId3SegmentTaggingScheduleActionSettings,
     HlsId3SegmentTaggingScheduleActionSettingsDict,
+    HlsOutputSettings,
+    HlsOutputSettingsDict,
     HlsTimedMetadataScheduleActionSettings,
     HlsTimedMetadataScheduleActionSettingsDict,
     Id3SegmentTaggingScheduleActionSettings,
@@ -104,6 +124,15 @@ from ..models import (
     MaintenanceUpdateSettingsDict,
     MediaConnectFlowRequest,
     MediaConnectFlowRequestDict,
+    MediaConnectRouterGroupSettings,
+    MediaConnectRouterGroupSettingsDict,
+    MediaConnectRouterOutputConnection,
+    MediaConnectRouterOutputSettings,
+    MediaConnectRouterOutputSettingsDict,
+    MediaPackageGroupSettings,
+    MediaPackageGroupSettingsDict,
+    MediaPackageOutputSettings,
+    MediaPackageOutputSettingsDict,
     MediaResource,
     MonitorDeployment,
     MotionGraphicsActivateScheduleActionSettings,
@@ -112,10 +141,18 @@ from ..models import (
     MotionGraphicsDeactivateScheduleActionSettingsDict,
     Mpeg2Settings,
     Mpeg2SettingsDict,
+    MsSmoothGroupSettings,
+    MsSmoothGroupSettingsDict,
+    MsSmoothOutputSettings,
+    MsSmoothOutputSettingsDict,
     MulticastSettingsUpdateRequest,
     MulticastSettingsUpdateRequestDict,
     Multiplex,
+    MultiplexGroupSettings,
+    MultiplexGroupSettingsDict,
     MultiplexOutputDestination,
+    MultiplexOutputSettings,
+    MultiplexOutputSettingsDict,
     MultiplexProgram,
     MultiplexProgramPacketIdentifiersMap,
     MultiplexProgramPacketIdentifiersMapDict,
@@ -126,14 +163,274 @@ from ..models import (
     NodeInterfaceMapping,
     OutputDestination,
     OutputDestinationDict,
-    OutputLocationRef,
-    OutputLocationRefDict,
-    PauseStateScheduleActionSettings,
-    PauseStateScheduleActionSettingsDict,
-    PipelineDetail,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class OutputGroupSettings(_SerdeShape):
+    """Output Group Settings"""
+
+    archive_group_settings: ArchiveGroupSettings | None = ...
+    """Archive Group Settings"""
+    frame_capture_group_settings: FrameCaptureGroupSettings | None = ...
+    """Frame Capture Group Settings"""
+    hls_group_settings: HlsGroupSettings | None = ...
+    """Hls Group Settings"""
+    media_package_group_settings: MediaPackageGroupSettings | None = ...
+    """Media Package Group Settings"""
+    ms_smooth_group_settings: MsSmoothGroupSettings | None = ...
+    """Ms Smooth Group Settings"""
+    multiplex_group_settings: MultiplexGroupSettings | None = ...
+    """Multiplex Group Settings"""
+    rtmp_group_settings: RtmpGroupSettings | None = ...
+    """Rtmp Group Settings"""
+    udp_group_settings: UdpGroupSettings | None = ...
+    """Udp Group Settings"""
+    cmaf_ingest_group_settings: CmafIngestGroupSettings | None = ...
+    """Cmaf Ingest Group Settings"""
+    srt_group_settings: SrtGroupSettings | None = ...
+    """Srt Group Settings"""
+    media_connect_router_group_settings: MediaConnectRouterGroupSettings | None = ...
+    """Media Connect Router Group Settings"""
+
+class OutputGroupSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputGroupSettings`."""
+
+    archive_group_settings: ArchiveGroupSettings | ArchiveGroupSettingsDict | None
+    """Archive Group Settings"""
+    frame_capture_group_settings: (
+        FrameCaptureGroupSettings | FrameCaptureGroupSettingsDict | None
+    )
+    """Frame Capture Group Settings"""
+    hls_group_settings: HlsGroupSettings | HlsGroupSettingsDict | None
+    """Hls Group Settings"""
+    media_package_group_settings: (
+        MediaPackageGroupSettings | MediaPackageGroupSettingsDict | None
+    )
+    """Media Package Group Settings"""
+    ms_smooth_group_settings: MsSmoothGroupSettings | MsSmoothGroupSettingsDict | None
+    """Ms Smooth Group Settings"""
+    multiplex_group_settings: MultiplexGroupSettings | MultiplexGroupSettingsDict | None
+    """Multiplex Group Settings"""
+    rtmp_group_settings: RtmpGroupSettings | RtmpGroupSettingsDict | None
+    """Rtmp Group Settings"""
+    udp_group_settings: UdpGroupSettings | UdpGroupSettingsDict | None
+    """Udp Group Settings"""
+    cmaf_ingest_group_settings: (
+        CmafIngestGroupSettings | CmafIngestGroupSettingsDict | None
+    )
+    """Cmaf Ingest Group Settings"""
+    srt_group_settings: SrtGroupSettings | SrtGroupSettingsDict | None
+    """Srt Group Settings"""
+    media_connect_router_group_settings: (
+        MediaConnectRouterGroupSettings | MediaConnectRouterGroupSettingsDict | None
+    )
+    """Media Connect Router Group Settings"""
+
+@dataclass(kw_only=True)
+class OutputLocationRef(_SerdeShape):
+    """Reference to an OutputDestination ID defined in the channel"""
+
+    destination_ref_id: str | None = ...
+    """Placeholder documentation for __string"""
+
+class OutputLocationRefDict(TypedDict, total=False):
+    """Dictionary form of `OutputLocationRef`."""
+
+    destination_ref_id: str | None
+    """Placeholder documentation for __string"""
+
+@dataclass(kw_only=True)
+class OutputLockingSettings(_SerdeShape):
+    """Output Locking Settings"""
+
+    epoch_locking_settings: EpochLockingSettings | None = ...
+    """Epoch Locking Settings"""
+    pipeline_locking_settings: PipelineLockingSettings | None = ...
+    """Pipeline Locking Settings"""
+    disabled_locking_settings: DisabledLockingSettings | None = ...
+    """Disabled Locking Settings"""
+
+class OutputLockingSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputLockingSettings`."""
+
+    epoch_locking_settings: EpochLockingSettings | EpochLockingSettingsDict | None
+    """Epoch Locking Settings"""
+    pipeline_locking_settings: (
+        PipelineLockingSettings | PipelineLockingSettingsDict | None
+    )
+    """Pipeline Locking Settings"""
+    disabled_locking_settings: (
+        DisabledLockingSettings | DisabledLockingSettingsDict | None
+    )
+    """Disabled Locking Settings"""
+
+@dataclass(kw_only=True)
+class OutputSettings(_SerdeShape):
+    """Output Settings"""
+
+    archive_output_settings: ArchiveOutputSettings | None = ...
+    """Archive Output Settings"""
+    frame_capture_output_settings: FrameCaptureOutputSettings | None = ...
+    """Frame Capture Output Settings"""
+    hls_output_settings: HlsOutputSettings | None = ...
+    """Hls Output Settings"""
+    media_package_output_settings: MediaPackageOutputSettings | None = ...
+    """Media Package Output Settings"""
+    ms_smooth_output_settings: MsSmoothOutputSettings | None = ...
+    """Ms Smooth Output Settings"""
+    multiplex_output_settings: MultiplexOutputSettings | None = ...
+    """Multiplex Output Settings"""
+    rtmp_output_settings: RtmpOutputSettings | None = ...
+    """Rtmp Output Settings"""
+    udp_output_settings: UdpOutputSettings | None = ...
+    """Udp Output Settings"""
+    cmaf_ingest_output_settings: CmafIngestOutputSettings | None = ...
+    """Cmaf Ingest Output Settings"""
+    srt_output_settings: SrtOutputSettings | None = ...
+    """Srt Output Settings"""
+    media_connect_router_output_settings: MediaConnectRouterOutputSettings | None = ...
+    """Media Connect Router Output Settings"""
+
+class OutputSettingsDict(TypedDict, total=False):
+    """Dictionary form of `OutputSettings`."""
+
+    archive_output_settings: ArchiveOutputSettings | ArchiveOutputSettingsDict | None
+    """Archive Output Settings"""
+    frame_capture_output_settings: (
+        FrameCaptureOutputSettings | FrameCaptureOutputSettingsDict | None
+    )
+    """Frame Capture Output Settings"""
+    hls_output_settings: HlsOutputSettings | HlsOutputSettingsDict | None
+    """Hls Output Settings"""
+    media_package_output_settings: (
+        MediaPackageOutputSettings | MediaPackageOutputSettingsDict | None
+    )
+    """Media Package Output Settings"""
+    ms_smooth_output_settings: (
+        MsSmoothOutputSettings | MsSmoothOutputSettingsDict | None
+    )
+    """Ms Smooth Output Settings"""
+    multiplex_output_settings: (
+        MultiplexOutputSettings | MultiplexOutputSettingsDict | None
+    )
+    """Multiplex Output Settings"""
+    rtmp_output_settings: RtmpOutputSettings | RtmpOutputSettingsDict | None
+    """Rtmp Output Settings"""
+    udp_output_settings: UdpOutputSettings | UdpOutputSettingsDict | None
+    """Udp Output Settings"""
+    cmaf_ingest_output_settings: (
+        CmafIngestOutputSettings | CmafIngestOutputSettingsDict | None
+    )
+    """Cmaf Ingest Output Settings"""
+    srt_output_settings: SrtOutputSettings | SrtOutputSettingsDict | None
+    """Srt Output Settings"""
+    media_connect_router_output_settings: (
+        MediaConnectRouterOutputSettings | MediaConnectRouterOutputSettingsDict | None
+    )
+    """Media Connect Router Output Settings"""
+
+class OutputUsage(UnknownEnumMixin, StrEnum):
+    """Output Usage"""
+
+    MULTIVIEW_EQUAL_SIZE_VIEW = "MULTIVIEW_EQUAL_SIZE_VIEW"
+    MULTIVIEW_PRIMARY_VIEW = "MULTIVIEW_PRIMARY_VIEW"
+    MULTIVIEW_SECONDARY_VIEW = "MULTIVIEW_SECONDARY_VIEW"
+
+@dataclass(kw_only=True)
+class PassThroughSettings(_SerdeShape):
+    """Pass Through Settings"""
+
+class PassThroughSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PassThroughSettings`."""
+
+@dataclass(kw_only=True)
+class PauseStateScheduleActionSettings(_SerdeShape):
+    """Settings for the action to set pause state of a channel."""
+
+    pipelines: list[PipelinePauseStateSettings] | None = ...
+    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
+
+class PauseStateScheduleActionSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PauseStateScheduleActionSettings`."""
+
+    pipelines: (
+        Sequence[PipelinePauseStateSettings | PipelinePauseStateSettingsDict] | None
+    )
+    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
+
+@dataclass(kw_only=True)
+class PerceptualFilterSettings(_SerdeShape):
+    """Perceptual Filter Settings"""
+
+    strength: str | None = ...
+    """
+    Selects the perceptual noise filter strength. Strength 1 (perceptual
+    lite) is the recommended default and adds approximately 30% of an AVC
+    encode of compute on the highest rendition. Strength 2 adds
+    approximately 60% of an AVC encode of compute and can introduce slight
+    softening on noisy content.
+    """
+
+class PerceptualFilterSettingsDict(TypedDict, total=False):
+    """Dictionary form of `PerceptualFilterSettings`."""
+
+    strength: str | None
+    """
+    Selects the perceptual noise filter strength. Strength 1 (perceptual
+    lite) is the recommended default and adds approximately 30% of an AVC
+    encode of compute on the highest rendition. Strength 2 adds
+    approximately 60% of an AVC encode of compute and can introduce slight
+    softening on noisy content.
+    """
+
+class PerceptualFilterStrength(UnknownEnumMixin, StrEnum):
+    """Perceptual Filter Strength"""
+
+    STRENGTH_1 = "STRENGTH_1"
+    STRENGTH_2 = "STRENGTH_2"
+
+@dataclass(kw_only=True)
+class PipelineDetail(_SerdeShape):
+    """Runtime details of a pipeline when a channel is running."""
+
+    active_input_attachment_name: str | None = ...
+    """
+    The name of the active input attachment currently being ingested by this
+    pipeline.
+    """
+    active_input_switch_action_name: str | None = ...
+    """
+    The name of the input switch schedule action that occurred most recently
+    and that resulted in the switch to the current input attachment for this
+    pipeline.
+    """
+    active_motion_graphics_action_name: str | None = ...
+    """
+    The name of the motion graphics activate action that occurred most
+    recently and that resulted in the current graphics URI for this
+    pipeline.
+    """
+    active_motion_graphics_uri: str | None = ...
+    """The current URI being used for HTML5 motion graphics for this pipeline."""
+    pipeline_id: str | None = ...
+    """Pipeline ID"""
+    channel_engine_version: ChannelEngineVersionResponse | None = ...
+    """Current engine version of the encoder for this pipeline."""
+    media_connect_router_output_connection_map: (
+        dict[str, MediaConnectRouterOutputConnection] | None
+    ) = ...
+    """
+    A map of output names to the MediaConnect Router connection for this
+    pipeline. Only present for channels with MediaConnect Router outputs.
+    """
+
+class PipelineId(UnknownEnumMixin, StrEnum):
+    """Pipeline ID"""
+
+    PIPELINE_0 = "PIPELINE_0"
+    PIPELINE_1 = "PIPELINE_1"
 
 class PipelineLockingMethod(UnknownEnumMixin, StrEnum):
     """Pipeline Locking Method"""
@@ -189,21 +486,21 @@ class PipelinePauseStateSettings(_SerdeShape):
     """Settings for pausing a pipeline."""
 
     pipeline_id: str | None = ...
-    """Pipeline ID to pause (\"PIPELINE_0\" or \"PIPELINE_1\")."""
+    """Pipeline ID to pause ("PIPELINE_0" or "PIPELINE_1")."""
 
 class PipelinePauseStateSettingsDict(TypedDict, total=False):
     """Dictionary form of `PipelinePauseStateSettings`."""
 
     pipeline_id: str | None
-    """Pipeline ID to pause (\"PIPELINE_0\" or \"PIPELINE_1\")."""
+    """Pipeline ID to pause ("PIPELINE_0" or "PIPELINE_1")."""
 
 class PreferredChannelPipeline(UnknownEnumMixin, StrEnum):
     """
     Indicates which pipeline is preferred by the multiplex for program
-    ingest. If set to \\\"PIPELINE_0\\\" or \\\"PIPELINE_1\\\" and an
+    ingest. If set to \\"PIPELINE_0\\" or \\"PIPELINE_1\\" and an
     unhealthy ingest causes the multiplex to switch to the non-preferred
     pipeline, it will switch back once that ingest is healthy again. If set
-    to \\\"CURRENTLY_ACTIVE\\\", it will not switch back to the other
+    to \\"CURRENTLY_ACTIVE\\", it will not switch back to the other
     pipeline based on it recovering to a healthy state, it will only switch
     if the active pipeline becomes unhealthy.
     """
@@ -240,8 +537,9 @@ class PurchaseOfferingInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     start: str | None = ...
     """
@@ -266,8 +564,9 @@ class PurchaseOfferingInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     start: str | None
     """
@@ -1312,8 +1611,8 @@ class Scte20SourceSettings(_SerdeShape):
 
     convert608_to708: str | None = ...
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     source608_channel_number: int | None = ...
@@ -1327,8 +1626,8 @@ class Scte20SourceSettingsDict(TypedDict, total=False):
 
     convert608_to708: str | None
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     source608_channel_number: int | None
@@ -1368,7 +1667,7 @@ class Scte27SourceSettings(_SerdeShape):
     """
     The pid field is used in conjunction with the caption selector
     languageCode field as follows: - Specify PID and Language: Extracts
-    captions from that PID; the language is \"informational\". - Specify PID
+    captions from that PID; the language is "informational". - Specify PID
     and omit Language: Extracts the specified PID. - Omit PID and specify
     Language: Extracts the specified language, whichever PID that happens to
     be. - Omit PID and omit Language: Valid only if source is DVB-Sub that
@@ -1388,7 +1687,7 @@ class Scte27SourceSettingsDict(TypedDict, total=False):
     """
     The pid field is used in conjunction with the caption selector
     languageCode field as follows: - Specify PID and Language: Extracts
-    captions from that PID; the language is \"informational\". - Specify PID
+    captions from that PID; the language is "informational". - Specify PID
     and omit Language: Extracts the specified PID. - Omit PID and specify
     Language: Extracts the specified language, whichever PID that happens to
     be. - Omit PID and omit Language: Valid only if source is DVB-Sub that
@@ -1411,7 +1710,7 @@ class Scte35ArchiveAllowedFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the archive_allowed parameter. A value of
     ARCHIVE_NOT_ALLOWED corresponds to 0 (false) in the SCTE-35
-    specification. If you include one of the \"restriction\" flags then you
+    specification. If you include one of the "restriction" flags then you
     must include all four of them.
     """
 
@@ -1423,7 +1722,7 @@ class Scte35DeliveryRestrictions(_SerdeShape):
     """
     Corresponds to SCTE-35 delivery_not_restricted_flag parameter. To
     declare delivery restrictions, include this element and its four
-    \"restriction\" flags. To declare that there are no restrictions, omit
+    "restriction" flags. To declare that there are no restrictions, omit
     this element.
     """
 
@@ -1483,7 +1782,7 @@ class Scte35DescriptorSettingsDict(TypedDict, total=False):
 class Scte35DeviceRestrictions(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the device_restrictions parameter in a
-    segmentation_descriptor. If you include one of the \"restriction\" flags
+    segmentation_descriptor. If you include one of the "restriction" flags
     then you must include all four of them.
     """
 
@@ -1505,7 +1804,7 @@ class Scte35InputScheduleActionSettings(_SerdeShape):
     input_attachment_name_reference: str | None = ...
     """
     In fixed mode, enter the name of the input attachment that you want to
-    use as a SCTE-35 input. (Don't enter the ID of the input.)\"
+    use as a SCTE-35 input. (Don't enter the ID of the input.)"
     """
     mode: str | None = ...
     """Whether the SCTE-35 input should be the active input or a fixed input."""
@@ -1516,7 +1815,7 @@ class Scte35InputScheduleActionSettingsDict(TypedDict, total=False):
     input_attachment_name_reference: str | None
     """
     In fixed mode, enter the name of the input attachment that you want to
-    use as a SCTE-35 input. (Don't enter the ID of the input.)\"
+    use as a SCTE-35 input. (Don't enter the ID of the input.)"
     """
     mode: str | None
     """Whether the SCTE-35 input should be the active input or a fixed input."""
@@ -1525,7 +1824,7 @@ class Scte35NoRegionalBlackoutFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the no_regional_blackout_flag parameter. A value of
     REGIONAL_BLACKOUT corresponds to 0 (false) in the SCTE-35 specification.
-    If you include one of the \"restriction\" flags then you must include
+    If you include one of the "restriction" flags then you must include
     all four of them.
     """
 
@@ -1591,9 +1890,9 @@ class Scte35SegmentationDescriptor(_SerdeShape):
     """
     Corresponds to SCTE-35 segmentation_type_id. One of the
     segmentation_type_id values listed in the SCTE-35 specification. On the
-    console, enter the ID in decimal (for example, \"52\"). In the CLI, API,
-    or an SDK, enter the ID in hex (for example, \"0x34\") or decimal (for
-    example, \"52\").
+    console, enter the ID in decimal (for example, "52"). In the CLI, API,
+    or an SDK, enter the ID in hex (for example, "0x34") or decimal (for
+    example, "52").
     """
     segmentation_upid: str | None = ...
     """
@@ -1601,16 +1900,16 @@ class Scte35SegmentationDescriptor(_SerdeShape):
     hexadecimal representation of the characters that make up the SCTE-35
     segmentation_upid value. Must contain an even number of hex characters.
     Do not include spaces between each hex pair. For example, the ASCII
-    \"ADS Information\" becomes hex \"41445320496e666f726d6174696f6e.
+    "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
     """
     segmentation_upid_type: int | None = ...
     """
     Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one
     of the types listed in the SCTE-35 specification, converted to a
-    decimal. For example, \"0x0C\" hex from the specification is \"12\" in
+    decimal. For example, "0x0C" hex from the specification is "12" in
     decimal. In the CLI, API, or an SDK, enter one of the types listed in
-    the SCTE-35 specification, in either hex (for example, \"0x0C\" ) or in
-    decimal (for example, \"12\").
+    the SCTE-35 specification, in either hex (for example, "0x0C" ) or in
+    decimal (for example, "12").
     """
     segments_expected: int | None = ...
     """
@@ -1656,9 +1955,9 @@ class Scte35SegmentationDescriptorDict(TypedDict, total=False):
     """
     Corresponds to SCTE-35 segmentation_type_id. One of the
     segmentation_type_id values listed in the SCTE-35 specification. On the
-    console, enter the ID in decimal (for example, \"52\"). In the CLI, API,
-    or an SDK, enter the ID in hex (for example, \"0x34\") or decimal (for
-    example, \"52\").
+    console, enter the ID in decimal (for example, "52"). In the CLI, API,
+    or an SDK, enter the ID in hex (for example, "0x34") or decimal (for
+    example, "52").
     """
     segmentation_upid: str | None
     """
@@ -1666,16 +1965,16 @@ class Scte35SegmentationDescriptorDict(TypedDict, total=False):
     hexadecimal representation of the characters that make up the SCTE-35
     segmentation_upid value. Must contain an even number of hex characters.
     Do not include spaces between each hex pair. For example, the ASCII
-    \"ADS Information\" becomes hex \"41445320496e666f726d6174696f6e.
+    "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
     """
     segmentation_upid_type: int | None
     """
     Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one
     of the types listed in the SCTE-35 specification, converted to a
-    decimal. For example, \"0x0C\" hex from the specification is \"12\" in
+    decimal. For example, "0x0C" hex from the specification is "12" in
     decimal. In the CLI, API, or an SDK, enter one of the types listed in
-    the SCTE-35 specification, in either hex (for example, \"0x0C\" ) or in
-    decimal (for example, \"12\").
+    the SCTE-35 specification, in either hex (for example, "0x0C" ) or in
+    decimal (for example, "12").
     """
     segments_expected: int | None
     """
@@ -1862,7 +2161,7 @@ class Scte35WebDeliveryAllowedFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the web_delivery_allowed_flag parameter. A value of
     WEB_DELIVERY_NOT_ALLOWED corresponds to 0 (false) in the SCTE-35
-    specification. If you include one of the \"restriction\" flags then you
+    specification. If you include one of the "restriction" flags then you
     must include all four of them.
     """
 
@@ -3769,7 +4068,7 @@ class TeletextSourceSettings(_SerdeShape):
     """
     Specifies the teletext page number within the data stream from which to
     extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for
-    passthrough. Should be specified as a hexadecimal string with no \"0x\"
+    passthrough. Should be specified as a hexadecimal string with no "0x"
     prefix.
     """
 
@@ -3782,7 +4081,7 @@ class TeletextSourceSettingsDict(TypedDict, total=False):
     """
     Specifies the teletext page number within the data stream from which to
     extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for
-    passthrough. Should be specified as a hexadecimal string with no \"0x\"
+    passthrough. Should be specified as a hexadecimal string with no "0x"
     prefix.
     """
 
@@ -3978,7 +4277,7 @@ class TimecodeConfig(_SerdeShape):
     Identifies the source for the timecode that will be associated with the
     events outputs. -Embedded (embedded): Initialize the output timecode
     with timecode from the the source. If no embedded timecode is detected
-    in the source, the system falls back to using \"Start at 0\"
+    in the source, the system falls back to using "Start at 0"
     (zerobased). -System Clock (systemclock): Use the UTC time. -Start at 0
     (zerobased): The time of the first frame of the event will be
     00:00:00:00.
@@ -3999,7 +4298,7 @@ class TimecodeConfigDict(TypedDict, total=False):
     Identifies the source for the timecode that will be associated with the
     events outputs. -Embedded (embedded): Initialize the output timecode
     with timecode from the the source. If no embedded timecode is detected
-    in the source, the system falls back to using \"Start at 0\"
+    in the source, the system falls back to using "Start at 0"
     (zerobased). -System Clock (systemclock): Use the UTC time. -Start at 0
     (zerobased): The time of the first frame of the event will be
     00:00:00:00.
@@ -5916,7 +6215,7 @@ class VideoDescription(_SerdeShape):
     around the edge of the encoded picture. Must be an even integer from 0
     (no border, the default) up to 100. The width and height of the
     VideoDescription must each be greater than twice this value. Cannot be
-    used together with {@link outputPositionRectangle} \\-- both govern the
+    used together with {@link outputPositionRectangle} -- both govern the
     position of the encoded content within the output frame.
     """
 
@@ -6003,7 +6302,7 @@ class VideoDescriptionDict(TypedDict, total=False):
     around the edge of the encoded picture. Must be an even integer from 0
     (no border, the default) up to 100. The width and height of the
     VideoDescription must each be greater than twice this value. Cannot be
-    used together with {@link outputPositionRectangle} \\-- both govern the
+    used together with {@link outputPositionRectangle} -- both govern the
     position of the encoded content within the output frame.
     """
 
@@ -6361,7 +6660,7 @@ class WebvttSourceSettings(_SerdeShape):
 
     group_id: str | None = ...
     """
-    Optional. The \"GROUP-ID\" attribute of the #EXT-X-MEDIA subtitle
+    Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle
     rendition to use from the HLS source. Specify it together with name; the
     pair must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6372,7 +6671,7 @@ class WebvttSourceSettings(_SerdeShape):
     """
     name: str | None = ...
     """
-    Optional. The \"NAME\" attribute of the #EXT-X-MEDIA subtitle rendition
+    Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition
     to use from the HLS source. Specify it together with groupId; the pair
     must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6387,7 +6686,7 @@ class WebvttSourceSettingsDict(TypedDict, total=False):
 
     group_id: str | None
     """
-    Optional. The \"GROUP-ID\" attribute of the #EXT-X-MEDIA subtitle
+    Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle
     rendition to use from the HLS source. Specify it together with name; the
     pair must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6398,7 +6697,7 @@ class WebvttSourceSettingsDict(TypedDict, total=False):
     """
     name: str | None
     """
-    Optional. The \"NAME\" attribute of the #EXT-X-MEDIA subtitle rendition
+    Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition
     to use from the HLS source. Specify it together with groupId; the pair
     must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,

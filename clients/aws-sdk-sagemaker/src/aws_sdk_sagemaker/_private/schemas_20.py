@@ -9,9 +9,13 @@ n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
+_IT = "InstanceType"
 _me = "member"
+_AE = "AcceptEula"
+_RA = "RoleArn"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _S = "Status"
-_AAc = "ActionArn"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
@@ -22,25 +26,16 @@ _STOPPING = "STOPPING"
 _Sto = "Stopping"
 _STOPPED = "STOPPED"
 _Stop = "Stopped"
-_AN = "ActionName"
-_So = "Source"
-_LMT = "LastModifiedTime"
 _E = "Enabled"
 _D = "Disabled"
 _k = "key"
 _v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_SAo = "SourceArn"
-_DA = "DestinationArn"
 _smi = "smithy.api#output"
 _Me = "Message"
 _V = "Value"
-_LA = "LeaderboardArn"
 _DN = "DisplayName"
-_CI = "CandidateId"
-_IGN = "InstanceGroupName"
-_CA = "ClusterArn"
 _N = "Namespace"
 _No = "None"
 _NONE = "NONE"
@@ -48,59 +43,66 @@ _En = "Environment"
 _De = "Description"
 _Tag = "Tags"
 _Su = "Sum"
-_AIBJA = "AIBenchmarkJobArn"
-_AIBJN = "AIBenchmarkJobName"
 _ETn = "EndTime"
-_AIWCN = "AIWorkloadConfigName"
 _Sub = "Subnets"
+_VCp = "VpcConfig"
 _SGIe = "SecurityGroupIds"
-_AIRJA = "AIRecommendationJobArn"
-_AIRJN = "AIRecommendationJobName"
-_AIWCA = "AIWorkloadConfigArn"
-_MN = "MetricName"
-_ANlg = "AlgorithmName"
+_MRA = "MlflowResourceArn"
+_MEN = "MlflowExperimentName"
+_MRN = "MlflowRunName"
+_MCl = "MlflowConfig"
+_IDC = "InputDataConfig"
+_AVERAGE = "AVERAGE"
+_MNe = "MetricName"
+_ASl = "AlgorithmSpecification"
+_DELETING = "DELETING"
+_Del = "Deleting"
+_HPy = "HyperParameters"
+_ODC = "OutputDataConfig"
+_SOP = "S3OutputPath"
+_TPA = "TrainingPlanArn"
+_RCe = "ResourceConfig"
+_VSIGB = "VolumeSizeInGB"
+_SCt = "StoppingCondition"
 _BS = "BatchStrategy"
 _MCTa = "MaxConcurrentTransforms"
 _MPIMB = "MaxPayloadInMB"
 _TIr = "TransformInput"
 _TO = "TransformOutput"
 _TR = "TransformResources"
-_ANp = "AppName"
-_ATp = "AppType"
 _DI = "DomainId"
-_SN = "SpaceName"
 _UPN = "UserProfileName"
-_AICNp = "AppImageConfigName"
-_AAr = "ArtifactArn"
 _TCN = "TrialComponentName"
 _TN = "TrialName"
 _TA = "TrialArn"
 _TCAri = "TrialComponentArn"
 _UPA = "UserProfileArn"
-_CNl = "ClusterName"
+_OCu = "OutputConfig"
 _AREP = "AuthenticationRequestExtraParams"
+_LP = "LocalPath"
+_EICTE = "EnableInterContainerTrafficEncryption"
+_BMA = "BaseModelArn"
+_RUNNING = "RUNNING"
+_Ru = "Running"
+_SCHEDULED = "SCHEDULED"
+_Sch = "Scheduled"
+_EXPIRED = "EXPIRED"
+_Exp = "Expired"
 _STt = "StartTime"
 _INPUT = "INPUT"
 _Inp = "Input"
 _Par = "Parameters"
+_CCh = "CheckpointConfig"
 _Cid = "Cidrs"
 _CIl = "ClientId"
 _CSli = "ClientSecret"
-_ERROR = "ERROR"
-_Er = "Error"
-_CSCI = "ClusterSchedulerConfigId"
-_CRN = "CodeRepositoryName"
+_CREATED = "CREATED"
+_Cre = "Created"
 _CCog = "CognitoConfig"
 _CMD = "CognitoMemberDefinition"
-_CJN = "CompilationJobName"
-_CQI = "ComputeQuotaId"
-_CAont = "ContextArn"
-_CNon = "ContextName"
+_CColle = "CollectionConfigurations"
 _MPe = "MetadataProperties"
-_EA = "ExtensionArn"
-_JDN = "JobDefinitionName"
-_DFN = "DeviceFleetName"
-_sU = "smithy.api#Unit"
+_ENI = "EnableNetworkIsolation"
 _US = "UserSettings"
 _ip = "ipv4"
 _du = "dualstack"
@@ -110,8 +112,108 @@ _MNod = "ModelName"
 _DCC = "DataCaptureConfig"
 _ENxp = "ExperimentName"
 _WA = "WorkteamArn"
+_RSet = "RetryStrategy"
+_EMST = "EnableManagedSpotTraining"
+_JTo = "JobType"
+_ADVANCED = "ADVANCED"
+_MPGA = "ModelPackageGroupArn"
 _ECxp = "ExperimentConfig"
+_HPo = "HookParameters"
+_DHCeb = "DebugHookConfig"
 _RCN = "RuleConfigurationName"
+_RPu = "RuleParameters"
+_DRC = "DebugRuleConfiguration"
+_REI = "RuleEvaluatorImage"
+_DRCe = "DebugRuleConfigurations"
+_DML = "DcgmMetricLevel"
+_BASIC = "BASIC"
+_DMc = "DcgmMetrics"
+_MLe = "MetricLevel"
+_HML = "HostMetricLevel"
+_HM = "HostMetrics"
+_NML = "NcclMetricLevel"
+_NMc = "NcclMetrics"
+_NMLe = "NetworkMetricLevel"
+_NMe = "NetworkMetrics"
+_DOC = "DetailedObservabilityConfig"
+_TEKr = "TrainingEnvironmentKey"
+_TEVr = "TrainingEnvironmentValue"
+_TEMr = "TrainingEnvironmentMap"
+_EICna = "EnableInfraCheck"
+_ICC = "InfraCheckConfig"
+_MFRA = "MlFlowResourceArn"
+_MPC = "ModelPackageConfig"
+_SMPA = "SourceModelPackageArn"
+_DPi = "DisableProfiler"
+_PIIM = "ProfilingIntervalInMilliseconds"
+_PPro = "ProfilingParameters"
+_PCrof = "ProfilerConfig"
+_PRC = "ProfilerRuleConfiguration"
+_PRCr = "ProfilerRuleConfigurations"
+_ERD = "EnableRemoteDebug"
+_RDC = "RemoteDebugConfig"
+_SJBMA = "ServerlessJobBaseModelArn"
+_CTus = "CustomizationTechnique"
+_SFT = "SFT"
+_DPO = "DPO"
+_RLVR = "RLVR"
+_RLAIF = "RLAIF"
+_ETva = "EvaluationType"
+_LE = "LLMAJ_EVALUATION"
+_LLMAJE = "LLMAJEvaluation"
+_CSE_ = "CUSTOM_SCORER_EVALUATION"
+_CSEu = "CustomScorerEvaluation"
+_BE = "BENCHMARK_EVALUATION"
+_BEe = "BenchmarkEvaluation"
+_EAv = "EvaluatorArn"
+_SJT = "ServerlessJobType"
+_FT__ = "FINE_TUNING"
+_FTin = "FineTuning"
+_EVALUATION = "EVALUATION"
+_Eva = "Evaluation"
+_Pef = "Peft"
+_LORA = "LORA"
+_SL = "SequenceLength"
+_SJC = "ServerlessJobConfig"
+_ESTC = "EnableSessionTagChaining"
+_SCC = "SessionChainingConfig"
+_TBOC = "TensorBoardOutputConfig"
+_TJN = "TrainingJobName"
+_CTJI = "CreateTrainingJobInput"
+_cCTJR = "com.amazonaws.sagemaker#CreateTrainingJobRequest"
+_TJA = "TrainingJobArn"
+_CTJO = "CreateTrainingJobOutput"
+_cCTJRo = "com.amazonaws.sagemaker#CreateTrainingJobResponse"
+_CTJ = "CreateTrainingJob"
+_SICPUS = "SpareInstanceCountPerUltraServer"
+_TPN = "TrainingPlanName"
+_TPOI = "TrainingPlanOfferingId"
+_CTPI = "CreateTrainingPlanInput"
+_cCTPR = "com.amazonaws.sagemaker#CreateTrainingPlanRequest"
+_CTPOr = "CreateTrainingPlanOutput"
+_cCTPRo = "com.amazonaws.sagemaker#CreateTrainingPlanResponse"
+_CTPr = "CreateTrainingPlan"
+_LAo = "LoraAlpha"
+_Rank = "Rank"
+_LC = "LoraConfig"
+_Alp = "Alpha"
+_JB = "JavaBoolean"
+_TSMC = "TrainingSessionModelConfig"
+_CKKA = "CustomerKmsKeyArn"
+_OSP = "OutputS3Path"
+_TSSL = "TrainingSessionS3Location"
+_Pat = "Path"
+_KKA = "KmsKeyArn"
+_TSOC = "TrainingSessionOutputConfig"
+_SLo = "S3Location"
+_TSNr = "TrainingSessionName"
+_CTSI = "CreateTrainingSessionInput"
+_cCTSR = "com.amazonaws.sagemaker#CreateTrainingSessionRequest"
+_MCode = "ModelConfig"
+_TSAr = "TrainingSessionArn"
+_CTSO = "CreateTrainingSessionOutput"
+_cCTSRo = "com.amazonaws.sagemaker#CreateTrainingSessionResponse"
+_CTS = "CreateTrainingSession"
 _JP = "JsonPath"
 _JSo = "JoinSource"
 _DPa = "DataProcessing"
@@ -167,7 +269,7 @@ _Sco = "Scope"
 _OCi = "OidcConfig"
 _Is = "Issuer"
 _AEu = "AuthorizationEndpoint"
-_TE = "TokenEndpoint"
+_TEo = "TokenEndpoint"
 _UIE = "UserInfoEndpoint"
 _LEo = "LogoutEndpoint"
 _JU = "JwksUri"
@@ -208,7 +310,6 @@ _cCWRoma = "com.amazonaws.sagemaker#CreateWorkteamResponse"
 _CWr = "CreateWorkteam"
 _CMKL = "CustomerMetadataKeyList"
 _Statis = "Statistic"
-_AVERAGE = "AVERAGE"
 _Ave = "Average"
 _MINIMUM = "MINIMUM"
 _Mini = "Minimum"
@@ -218,118 +319,576 @@ _SC__ = "SAMPLE_COUNT"
 _SCa = "SampleCount"
 _SUM_ = "SUM"
 _CMSu = "CustomizedMetricSpecification"
-_RES = "RuleEvaluationStatus"
-_NIF = "NO_ISSUES_FOUND"
-_NIFo = "NoIssuesFound"
-_IF_ = "ISSUES_FOUND"
-_IFs = "IssuesFound"
-_SDtat = "StatusDetails"
-_DRES = "DebugRuleEvaluationStatus"
-_REJA = "RuleEvaluationJobArn"
-_DRESe = "DebugRuleEvaluationStatuses"
-_DHCee = "DeepHealthChecks"
-_IIns = "InstanceIds"
-_IGHCC = "InstanceGroupHealthCheckConfiguration"
-_DHCC = "DeepHealthCheckConfigurations"
-_DAIe = "DeleteActionInput"
-_cDAR = "com.amazonaws.sagemaker#DeleteActionRequest"
-_DAO = "DeleteActionOutput"
-_cDARo = "com.amazonaws.sagemaker#DeleteActionResponse"
-_DAe = "DeleteAction"
-_DAIBJI = "DeleteAIBenchmarkJobInput"
-_cDAIBJR = "com.amazonaws.sagemaker#DeleteAIBenchmarkJobRequest"
-_DAIBJO = "DeleteAIBenchmarkJobOutput"
-_cDAIBJRo = "com.amazonaws.sagemaker#DeleteAIBenchmarkJobResponse"
-_DAIBJ = "DeleteAIBenchmarkJob"
-_DAIRJI = "DeleteAIRecommendationJobInput"
-_cDAIRJR = "com.amazonaws.sagemaker#DeleteAIRecommendationJobRequest"
-_DAIRJO = "DeleteAIRecommendationJobOutput"
-_cDAIRJRo = "com.amazonaws.sagemaker#DeleteAIRecommendationJobResponse"
-_DAIRJ = "DeleteAIRecommendationJob"
-_DAIWCI = "DeleteAIWorkloadConfigInput"
-_cDAIWCR = "com.amazonaws.sagemaker#DeleteAIWorkloadConfigRequest"
-_DAIWCO = "DeleteAIWorkloadConfigOutput"
-_cDAIWCRo = "com.amazonaws.sagemaker#DeleteAIWorkloadConfigResponse"
-_DAIWC = "DeleteAIWorkloadConfig"
-_DAIel = "DeleteAlgorithmInput"
-_DAOe = "DeleteAlgorithmOutput"
-_DAel = "DeleteAlgorithm"
-_DAIele = "DeleteAppInput"
-_cDARom = "com.amazonaws.sagemaker#DeleteAppRequest"
-_DAOel = "DeleteAppOutput"
-_DAele = "DeleteApp"
-_DAICI = "DeleteAppImageConfigInput"
-_cDAICR = "com.amazonaws.sagemaker#DeleteAppImageConfigRequest"
-_DAICO = "DeleteAppImageConfigOutput"
-_DAIC = "DeleteAppImageConfig"
-_DAIelet = "DeleteArtifactInput"
-_cDARoma = "com.amazonaws.sagemaker#DeleteArtifactRequest"
-_DAOele = "DeleteArtifactOutput"
-_cDARomam = "com.amazonaws.sagemaker#DeleteArtifactResponse"
-_DAelet = "DeleteArtifact"
-_DAIelete = "DeleteAssociationInput"
-_cDARomama = "com.amazonaws.sagemaker#DeleteAssociationRequest"
-_DAOelet = "DeleteAssociationOutput"
-_cDARomamaz = "com.amazonaws.sagemaker#DeleteAssociationResponse"
-_DAelete = "DeleteAssociation"
-_DCI = "DeleteCandidateInput"
-_cDCR = "com.amazonaws.sagemaker#DeleteCandidateRequest"
-_DCO = "DeleteCandidateOutput"
-_cDCRo = "com.amazonaws.sagemaker#DeleteCandidateResponse"
-_DCel = "DeleteCandidate"
-_DCIe = "DeleteClusterInput"
-_cDCRom = "com.amazonaws.sagemaker#DeleteClusterRequest"
-_DCOe = "DeleteClusterOutput"
-_cDCRoma = "com.amazonaws.sagemaker#DeleteClusterResponse"
-_DCele = "DeleteCluster"
-_DCEI = "DeleteClusterExtensionInput"
-_cDCER = "com.amazonaws.sagemaker#DeleteClusterExtensionRequest"
-_DCEO = "DeleteClusterExtensionOutput"
-_cDCERo = "com.amazonaws.sagemaker#DeleteClusterExtensionResponse"
-_DCEe = "DeleteClusterExtension"
-_DCSCI = "DeleteClusterSchedulerConfigInput"
-_cDCSCR = "com.amazonaws.sagemaker#DeleteClusterSchedulerConfigRequest"
-_DCSCO = "DeleteClusterSchedulerConfigOutput"
-_DCSC = "DeleteClusterSchedulerConfig"
-_DCRI = "DeleteCodeRepositoryInput"
-_DCRO = "DeleteCodeRepositoryOutput"
-_DCRe = "DeleteCodeRepository"
-_DCJI = "DeleteCompilationJobInput"
-_cDCJR = "com.amazonaws.sagemaker#DeleteCompilationJobRequest"
-_DCJO = "DeleteCompilationJobOutput"
-_DCJ = "DeleteCompilationJob"
-_DCQI = "DeleteComputeQuotaInput"
-_cDCQR = "com.amazonaws.sagemaker#DeleteComputeQuotaRequest"
-_DCQO = "DeleteComputeQuotaOutput"
-_DCQ = "DeleteComputeQuota"
-_DCIel = "DeleteContextInput"
-_cDCRomam = "com.amazonaws.sagemaker#DeleteContextRequest"
-_DCOel = "DeleteContextOutput"
-_cDCRomama = "com.amazonaws.sagemaker#DeleteContextResponse"
-_DCelet = "DeleteContext"
-_DDQJDI = "DeleteDataQualityJobDefinitionInput"
-_cDDQJDR = "com.amazonaws.sagemaker#DeleteDataQualityJobDefinitionRequest"
-_DDQJDO = "DeleteDataQualityJobDefinitionOutput"
-_DDQJD = "DeleteDataQualityJobDefinition"
-_DDFI = "DeleteDeviceFleetInput"
-_cDDFR = "com.amazonaws.sagemaker#DeleteDeviceFleetRequest"
-_DDFO = "DeleteDeviceFleetOutput"
-_DDF = "DeleteDeviceFleet"
-_RTet = "RetentionType"
-_Ret = "Retain"
-_Delet = "Delete"
-_RPe = "RetentionPolicy"
-_HEFS = "HomeEfsFileSystem"
-_DDI = "DeleteDomainInput"
-_cDDR = "com.amazonaws.sagemaker#DeleteDomainRequest"
-_DDO = "DeleteDomainOutput"
-_DDe = "DeleteDomain"
+_BLOCKED = "BLOCKED"
+_Bl = "Blocked"
+_TJS = "TrainingJobStatus"
 _SW = "SubscribedWorkteam"
 _MTa = "MarketplaceTitle"
 _SNe = "SellerName"
 _MDa = "MarketplaceDescription"
 _LIi = "ListingId"
+_TSSra = "TrainingSessionStatus"
+_DF____ = "DELETION_FAILED"
+_DFele = "DeletionFailed"
 _TJSr = "TransformJobStatus"
+
+HOOK_PARAMETERS: StaticSchema = (
+    17,
+    n0,
+    _HPo,
+    0,
+    (_k, _v),
+    ((lambda: schemas.CONFIG_KEY, 0), (lambda: schemas.CONFIG_VALUE, 0)),
+)
+
+DEBUG_HOOK_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _DHCeb,
+    0,
+    (_LP, _SOP, _HPo, _CColle),
+    (
+        (lambda: schemas.DIRECTORY_PATH, 0),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (HOOK_PARAMETERS, 0),
+        (lambda: schemas.COLLECTION_CONFIGURATIONS, 0),
+    ),
+)
+
+RULE_CONFIGURATION_NAME: StaticSchema = (3, n0, _RCN, 0)
+
+RULE_PARAMETERS: StaticSchema = (
+    17,
+    n0,
+    _RPu,
+    0,
+    (_k, _v),
+    ((lambda: schemas.CONFIG_KEY, 0), (lambda: schemas.CONFIG_VALUE, 0)),
+)
+
+DEBUG_RULE_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _DRC,
+    0,
+    (_RCN, _LP, _SOP, _REI, _IT, _VSIGB, _RPu),
+    (
+        (RULE_CONFIGURATION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.DIRECTORY_PATH, 0),
+        (lambda: schemas.S3_URI, 0),
+        (lambda: schemas.ALGORITHM_IMAGE, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_INSTANCE_TYPE, 0),
+        (lambda: schemas.OPTIONAL_VOLUME_SIZE_IN_GB, 0),
+        (RULE_PARAMETERS, 0),
+    ),
+)
+
+DEBUG_RULE_CONFIGURATIONS: StaticSchema = (
+    16,
+    n0,
+    _DRCe,
+    0,
+    (_me,),
+    ((DEBUG_RULE_CONFIGURATION, 0),),
+)
+
+DCGM_METRIC_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _DML,
+    0,
+    (_DISABLED, _BASIC, _ADVANCED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _BASIC}), (-1, {_sV: _ADVANCED})),
+)
+
+DCGM_METRICS: StaticSchema = (
+    18,
+    n0,
+    _DMc,
+    0,
+    (_MLe,),
+    ((DCGM_METRIC_LEVEL, {_sO: None, _s: None}),),
+)
+
+HOST_METRIC_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _HML,
+    0,
+    (_DISABLED, _BASIC, _ADVANCED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _BASIC}), (-1, {_sV: _ADVANCED})),
+)
+
+HOST_METRICS: StaticSchema = (
+    18,
+    n0,
+    _HM,
+    0,
+    (_MLe,),
+    ((HOST_METRIC_LEVEL, {_sO: None, _s: None}),),
+)
+
+NCCL_METRIC_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _NML,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+NCCL_METRICS: StaticSchema = (
+    18,
+    n0,
+    _NMc,
+    0,
+    (_MLe,),
+    ((NCCL_METRIC_LEVEL, {_sO: None, _s: None}),),
+)
+
+NETWORK_METRIC_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _NMLe,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+NETWORK_METRICS: StaticSchema = (
+    18,
+    n0,
+    _NMe,
+    0,
+    (_MLe,),
+    ((NETWORK_METRIC_LEVEL, {_sO: None, _s: None}),),
+)
+
+DETAILED_OBSERVABILITY_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _DOC,
+    0,
+    (_DMc, _HM, _NMc, _NMe),
+    ((DCGM_METRICS, 0), (HOST_METRICS, 0), (NCCL_METRICS, 0), (NETWORK_METRICS, 0)),
+)
+
+TRAINING_ENVIRONMENT_KEY: StaticSchema = (3, n0, _TEKr, 0)
+
+TRAINING_ENVIRONMENT_VALUE: StaticSchema = (3, n0, _TEVr, 0)
+
+TRAINING_ENVIRONMENT_MAP: StaticSchema = (
+    17,
+    n0,
+    _TEMr,
+    0,
+    (_k, _v),
+    ((TRAINING_ENVIRONMENT_KEY, 0), (TRAINING_ENVIRONMENT_VALUE, 0)),
+)
+
+ENABLE_INFRA_CHECK: StaticSchema = (2, n0, _EICna, 0)
+
+INFRA_CHECK_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _ICC,
+    0,
+    (_EICna,),
+    ((ENABLE_INFRA_CHECK, 0),),
+)
+
+MLFLOW_EXPERIMENT_NAME: StaticSchema = (3, n0, _MEN, 0)
+
+ML_FLOW_RESOURCE_ARN: StaticSchema = (3, n0, _MFRA, 0)
+
+MLFLOW_RUN_NAME: StaticSchema = (3, n0, _MRN, 0)
+
+MLFLOW_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _MCl,
+    0,
+    (_MRA, _MEN, _MRN),
+    ((ML_FLOW_RESOURCE_ARN, 1), (MLFLOW_EXPERIMENT_NAME, 0), (MLFLOW_RUN_NAME, 0)),
+)
+
+MODEL_PACKAGE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _MPC,
+    0,
+    (_MPGA, _SMPA),
+    (
+        (lambda: schemas.MODEL_PACKAGE_GROUP_ARN, 1),
+        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
+    ),
+)
+
+DISABLE_PROFILER: StaticSchema = (2, n0, _DPi, 0)
+
+PROFILING_INTERVAL_IN_MILLISECONDS: StaticSchema = (8, n0, _PIIM, 0)
+
+PROFILING_PARAMETERS: StaticSchema = (
+    17,
+    n0,
+    _PPro,
+    0,
+    (_k, _v),
+    ((lambda: schemas.CONFIG_KEY, 0), (lambda: schemas.CONFIG_VALUE, 0)),
+)
+
+PROFILER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PCrof,
+    0,
+    (_SOP, _PIIM, _PPro, _DPi),
+    (
+        (lambda: schemas.S3_URI, 0),
+        (PROFILING_INTERVAL_IN_MILLISECONDS, 0),
+        (PROFILING_PARAMETERS, 0),
+        (DISABLE_PROFILER, 0),
+    ),
+)
+
+PROFILER_RULE_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _PRC,
+    0,
+    (_RCN, _LP, _SOP, _REI, _IT, _VSIGB, _RPu),
+    (
+        (RULE_CONFIGURATION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.DIRECTORY_PATH, 0),
+        (lambda: schemas.S3_URI, 0),
+        (lambda: schemas.ALGORITHM_IMAGE, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_INSTANCE_TYPE, 0),
+        (lambda: schemas.OPTIONAL_VOLUME_SIZE_IN_GB, 0),
+        (RULE_PARAMETERS, 0),
+    ),
+)
+
+PROFILER_RULE_CONFIGURATIONS: StaticSchema = (
+    16,
+    n0,
+    _PRCr,
+    0,
+    (_me,),
+    ((PROFILER_RULE_CONFIGURATION, 0),),
+)
+
+ENABLE_REMOTE_DEBUG: StaticSchema = (2, n0, _ERD, 0)
+
+REMOTE_DEBUG_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RDC,
+    0,
+    (_ERD,),
+    ((ENABLE_REMOTE_DEBUG, 0),),
+)
+
+SERVERLESS_JOB_BASE_MODEL_ARN: StaticSchema = (3, n0, _SJBMA, 0)
+
+CUSTOMIZATION_TECHNIQUE: StaticSchema = (
+    14,
+    n0,
+    _CTus,
+    0,
+    (_SFT, _DPO, _RLVR, _RLAIF),
+    ((-1, {_sV: _SFT}), (-1, {_sV: _DPO}), (-1, {_sV: _RLVR}), (-1, {_sV: _RLAIF})),
+)
+
+EVALUATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ETva,
+    0,
+    (_LE, _CSE_, _BE),
+    ((-1, {_sV: _LLMAJE}), (-1, {_sV: _CSEu}), (-1, {_sV: _BEe})),
+)
+
+EVALUATOR_ARN: StaticSchema = (3, n0, _EAv, 0)
+
+SERVERLESS_JOB_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SJT,
+    0,
+    (_FT__, _EVALUATION),
+    ((-1, {_sV: _FTin}), (-1, {_sV: _Eva})),
+)
+
+PEFT: StaticSchema = (14, n0, _Pef, 0, (_LORA,), ((-1, {_sV: _LORA}),))
+
+SEQUENCE_LENGTH: StaticSchema = (3, n0, _SL, 0)
+
+SERVERLESS_JOB_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _SJC,
+    0,
+    (_BMA, _AE, _JTo, _CTus, _Pef, _ETva, _EAv, _SL),
+    (
+        (SERVERLESS_JOB_BASE_MODEL_ARN, 1),
+        (lambda: schemas.ACCEPT_EULA, 0),
+        (SERVERLESS_JOB_TYPE, 1),
+        (CUSTOMIZATION_TECHNIQUE, 0),
+        (PEFT, 0),
+        (EVALUATION_TYPE, 0),
+        (EVALUATOR_ARN, 0),
+        (SEQUENCE_LENGTH, 0),
+    ),
+)
+
+ENABLE_SESSION_TAG_CHAINING: StaticSchema = (2, n0, _ESTC, 0)
+
+SESSION_CHAINING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _SCC,
+    0,
+    (_ESTC,),
+    ((ENABLE_SESSION_TAG_CHAINING, 0),),
+)
+
+TENSOR_BOARD_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TBOC,
+    0,
+    (_LP, _SOP),
+    (
+        (lambda: schemas.DIRECTORY_PATH, 0),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+    ),
+)
+
+TRAINING_JOB_NAME: StaticSchema = (3, n0, _TJN, 0)
+
+CREATE_TRAINING_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTJI,
+    {_sSI: _cCTJR, _sm: None},
+    (
+        _TJN,
+        _HPy,
+        _ASl,
+        _RA,
+        _IDC,
+        _ODC,
+        _RCe,
+        _VCp,
+        _SCt,
+        _Tag,
+        _ENI,
+        _EICTE,
+        _EMST,
+        _CCh,
+        _DHCeb,
+        _DRCe,
+        _TBOC,
+        _ECxp,
+        _PCrof,
+        _PRCr,
+        _En,
+        _RSet,
+        _RDC,
+        _ICC,
+        _SCC,
+        _SJC,
+        _MCl,
+        _MPC,
+        _DOC,
+    ),
+    (
+        (TRAINING_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.HYPER_PARAMETERS, 0),
+        (lambda: schemas.ALGORITHM_SPECIFICATION, {_sO: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.INPUT_DATA_CONFIG, 0),
+        (lambda: schemas.OUTPUT_DATA_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.RESOURCE_CONFIG, {_sO: None}),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (lambda: schemas.STOPPING_CONDITION, {_sO: None}),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.CHECKPOINT_CONFIG, 0),
+        (DEBUG_HOOK_CONFIG, 0),
+        (DEBUG_RULE_CONFIGURATIONS, 0),
+        (TENSOR_BOARD_OUTPUT_CONFIG, 0),
+        (lambda: schemas.EXPERIMENT_CONFIG, 0),
+        (PROFILER_CONFIG, 0),
+        (PROFILER_RULE_CONFIGURATIONS, 0),
+        (TRAINING_ENVIRONMENT_MAP, 0),
+        (lambda: schemas.RETRY_STRATEGY, 0),
+        (REMOTE_DEBUG_CONFIG, 0),
+        (INFRA_CHECK_CONFIG, 0),
+        (SESSION_CHAINING_CONFIG, 0),
+        (SERVERLESS_JOB_CONFIG, 0),
+        (MLFLOW_CONFIG, 0),
+        (MODEL_PACKAGE_CONFIG, 0),
+        (DETAILED_OBSERVABILITY_CONFIG, 0),
+    ),
+)
+
+CREATE_TRAINING_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTJO,
+    {_sSI: _cCTJRo, _smi: None},
+    (_TJA,),
+    ((lambda: TRAINING_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_TRAINING_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CTJ,
+    0,
+    CREATE_TRAINING_JOB_INPUT,
+    CREATE_TRAINING_JOB_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_IN_USE,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+        lambda: schemas.RESOURCE_NOT_FOUND,
+    ),
+)
+
+TRAINING_JOB_ARN: StaticSchema = (3, n0, _TJA, 0)
+
+SPARE_INSTANCE_COUNT_PER_ULTRA_SERVER: StaticSchema = (7, n0, _SICPUS, 0)
+
+CREATE_TRAINING_PLAN_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTPI,
+    {_sSI: _cCTPR, _sm: None},
+    (_TPN, _TPOI, _SICPUS, _Tag),
+    (
+        (lambda: schemas.TRAINING_PLAN_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.TRAINING_PLAN_OFFERING_ID, {_sO: None, _s: None}),
+        (SPARE_INSTANCE_COUNT_PER_ULTRA_SERVER, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_TRAINING_PLAN_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTPOr,
+    {_sSI: _cCTPRo, _smi: None},
+    (_TPA,),
+    ((lambda: schemas.TRAINING_PLAN_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_TRAINING_PLAN: StaticOperationSchema = (
+    23,
+    n0,
+    _CTPr,
+    0,
+    CREATE_TRAINING_PLAN_INPUT,
+    CREATE_TRAINING_PLAN_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_IN_USE,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+        lambda: schemas.RESOURCE_NOT_FOUND,
+    ),
+)
+
+LORA_ALPHA: StaticSchema = (7, n0, _LAo, 0)
+
+RANK: StaticSchema = (7, n0, _Rank, 0)
+
+LORA_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _LC,
+    0,
+    (_Rank, _Alp),
+    ((RANK, {_sO: None, _s: None}), (LORA_ALPHA, {_sO: None, _s: None})),
+)
+
+JAVA_BOOLEAN: StaticSchema = (2, n0, _JB, 0)
+
+TRAINING_SESSION_MODEL_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TSMC,
+    0,
+    (_BMA, _AE),
+    ((lambda: schemas.BASE_MODEL_ARN, {_sO: None, _s: None}), (JAVA_BOOLEAN, 0)),
+)
+
+CUSTOMER_KMS_KEY_ARN: StaticSchema = (3, n0, _CKKA, 0)
+
+OUTPUT_S3_PATH: StaticSchema = (3, n0, _OSP, 0)
+
+TRAINING_SESSION_S3_LOCATION: StaticSchema = (
+    18,
+    n0,
+    _TSSL,
+    0,
+    (_Pat, _KKA),
+    ((OUTPUT_S3_PATH, {_sO: None, _s: None}), (CUSTOMER_KMS_KEY_ARN, 0)),
+)
+
+TRAINING_SESSION_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TSOC,
+    0,
+    (_SLo,),
+    ((TRAINING_SESSION_S3_LOCATION, {_sO: None, _s: None}),),
+)
+
+TRAINING_SESSION_NAME: StaticSchema = (3, n0, _TSNr, 0)
+
+CREATE_TRAINING_SESSION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTSI,
+    {_sSI: _cCTSR, _sm: None},
+    (_TSNr, _MPGA, _LC, _RA, _VCp, _MCode, _OCu, _Tag),
+    (
+        (TRAINING_SESSION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_PACKAGE_GROUP_ARN, {_sO: None}),
+        (LORA_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (TRAINING_SESSION_MODEL_CONFIG, {_sO: None, _s: None}),
+        (TRAINING_SESSION_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_TRAINING_SESSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTSO,
+    {_sSI: _cCTSRo, _smi: None},
+    (_TSAr,),
+    ((lambda: TRAINING_SESSION_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_TRAINING_SESSION: StaticOperationSchema = (
+    23,
+    n0,
+    _CTS,
+    0,
+    CREATE_TRAINING_SESSION_INPUT,
+    CREATE_TRAINING_SESSION_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_IN_USE,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+        lambda: schemas.RESOURCE_NOT_FOUND,
+    ),
+)
+
+TRAINING_SESSION_ARN: StaticSchema = (3, n0, _TSAr, 0)
 
 JSON_PATH: StaticSchema = (3, n0, _JP, 0)
 
@@ -628,7 +1187,7 @@ OIDC_CONFIG: StaticSchema = (
     n0,
     _OCi,
     0,
-    (_CIl, _CSli, _Is, _AEu, _TE, _UIE, _LEo, _JU, _Sco, _AREP),
+    (_CIl, _CSli, _Is, _AEu, _TEo, _UIE, _LEo, _JU, _Sco, _AREP),
     (
         (lambda: schemas.CLIENT_ID, {_sO: None, _s: None}),
         (lambda: schemas.CLIENT_SECRET, {_sO: None, _s: None}),
@@ -858,616 +1417,24 @@ CUSTOMIZED_METRIC_SPECIFICATION: StaticSchema = (
     n0,
     _CMSu,
     0,
-    (_MN, _N, _Statis),
+    (_MNe, _N, _Statis),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0), (STATISTIC, 0)),
 )
 
-RULE_EVALUATION_STATUS: StaticSchema = (
+TRAINING_JOB_STATUS: StaticSchema = (
     14,
     n0,
-    _RES,
+    _TJS,
     0,
-    (_IP, _NIF, _IF_, _ERROR, _STOPPING, _STOPPED),
+    (_IP, _COMPLETED, _FAILED, _STOPPING, _STOPPED, _DELETING),
     (
         (-1, {_sV: _IPn}),
-        (-1, {_sV: _NIFo}),
-        (-1, {_sV: _IFs}),
-        (-1, {_sV: _Er}),
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _F}),
         (-1, {_sV: _Sto}),
         (-1, {_sV: _Stop}),
+        (-1, {_sV: _Del}),
     ),
-)
-
-STATUS_DETAILS: StaticSchema = (3, n0, _SDtat, 0)
-
-DEBUG_RULE_EVALUATION_STATUS: StaticSchema = (
-    18,
-    n0,
-    _DRES,
-    0,
-    (_RCN, _REJA, _RES, _SDtat, _LMT),
-    (
-        (lambda: schemas.RULE_CONFIGURATION_NAME, 0),
-        (lambda: schemas.PROCESSING_JOB_ARN, 0),
-        (RULE_EVALUATION_STATUS, 0),
-        (STATUS_DETAILS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-DEBUG_RULE_EVALUATION_STATUSES: StaticSchema = (
-    16,
-    n0,
-    _DRESe,
-    0,
-    (_me,),
-    ((DEBUG_RULE_EVALUATION_STATUS, 0),),
-)
-
-DEEP_HEALTH_CHECKS: StaticSchema = (
-    16,
-    n0,
-    _DHCee,
-    0,
-    (_me,),
-    ((lambda: schemas.DEEP_HEALTH_CHECK_TYPE, 0),),
-)
-
-INSTANCE_IDS: StaticSchema = (
-    16,
-    n0,
-    _IIns,
-    0,
-    (_me,),
-    ((lambda: schemas.CLUSTER_NODE_ID, 0),),
-)
-
-INSTANCE_GROUP_HEALTH_CHECK_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _IGHCC,
-    0,
-    (_IGN, _IIns, _DHCee),
-    (
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 1),
-        (INSTANCE_IDS, 0),
-        (DEEP_HEALTH_CHECKS, 1),
-    ),
-)
-
-DEEP_HEALTH_CHECK_CONFIGURATIONS: StaticSchema = (
-    16,
-    n0,
-    _DHCC,
-    0,
-    (_me,),
-    ((INSTANCE_GROUP_HEALTH_CHECK_CONFIGURATION, 0),),
-)
-
-DELETE_ACTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIe,
-    {_sSI: _cDAR, _sm: None},
-    (_AN,),
-    ((lambda: schemas.EXPERIMENT_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_ACTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAO,
-    {_sSI: _cDARo, _smi: None},
-    (_AAc,),
-    ((lambda: schemas.ACTION_ARN, 0),),
-)
-
-DELETE_ACTION: StaticOperationSchema = (
-    23,
-    n0,
-    _DAe,
-    0,
-    DELETE_ACTION_INPUT,
-    DELETE_ACTION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_AI_BENCHMARK_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIBJI,
-    {_sSI: _cDAIBJR, _sm: None},
-    (_AIBJN,),
-    ((lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_AI_BENCHMARK_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIBJO,
-    {_sSI: _cDAIBJRo, _smi: None},
-    (_AIBJA,),
-    ((lambda: schemas.AI_BENCHMARK_JOB_ARN, 0),),
-)
-
-DELETE_AI_BENCHMARK_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIBJ,
-    0,
-    DELETE_AI_BENCHMARK_JOB_INPUT,
-    DELETE_AI_BENCHMARK_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_AI_RECOMMENDATION_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIRJI,
-    {_sSI: _cDAIRJR, _sm: None},
-    (_AIRJN,),
-    ((lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_AI_RECOMMENDATION_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIRJO,
-    {_sSI: _cDAIRJRo, _smi: None},
-    (_AIRJA,),
-    ((lambda: schemas.AI_RECOMMENDATION_JOB_ARN, 0),),
-)
-
-DELETE_AI_RECOMMENDATION_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIRJ,
-    0,
-    DELETE_AI_RECOMMENDATION_JOB_INPUT,
-    DELETE_AI_RECOMMENDATION_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_AI_WORKLOAD_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIWCI,
-    {_sSI: _cDAIWCR, _sm: None},
-    (_AIWCN,),
-    ((lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_AI_WORKLOAD_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIWCO,
-    {_sSI: _cDAIWCRo, _smi: None},
-    (_AIWCA,),
-    ((lambda: schemas.AI_WORKLOAD_CONFIG_ARN, 0),),
-)
-
-DELETE_AI_WORKLOAD_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIWC,
-    0,
-    DELETE_AI_WORKLOAD_CONFIG_INPUT,
-    DELETE_AI_WORKLOAD_CONFIG_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-DELETE_ALGORITHM_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIel,
-    {_sm: None},
-    (_ANlg,),
-    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_ALGORITHM_OUTPUT: StaticSchema = (18, n0, _DAOe, {_sSI: _sU, _smi: None})
-
-DELETE_ALGORITHM: StaticOperationSchema = (
-    23,
-    n0,
-    _DAel,
-    0,
-    DELETE_ALGORITHM_INPUT,
-    DELETE_ALGORITHM_OUTPUT,
-    (lambda: schemas.CONFLICT_EXCEPTION,),
-)
-
-DELETE_APP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIele,
-    {_sSI: _cDARom, _sm: None},
-    (_DI, _UPN, _SN, _ATp, _ANp),
-    (
-        (lambda: schemas.DOMAIN_ID, {_sO: None, _s: None}),
-        (lambda: schemas.USER_PROFILE_NAME, 0),
-        (lambda: schemas.SPACE_NAME, 0),
-        (lambda: schemas.APP_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.APP_NAME, {_sO: None, _s: None}),
-    ),
-)
-
-DELETE_APP_OUTPUT: StaticSchema = (18, n0, _DAOel, {_sSI: _sU, _smi: None})
-
-DELETE_APP: StaticOperationSchema = (
-    23,
-    n0,
-    _DAele,
-    0,
-    DELETE_APP_INPUT,
-    DELETE_APP_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-DELETE_APP_IMAGE_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAICI,
-    {_sSI: _cDAICR, _sm: None},
-    (_AICNp,),
-    ((lambda: schemas.APP_IMAGE_CONFIG_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_APP_IMAGE_CONFIG_OUTPUT: StaticSchema = (18, n0, _DAICO, {_sSI: _sU, _smi: None})
-
-DELETE_APP_IMAGE_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIC,
-    0,
-    DELETE_APP_IMAGE_CONFIG_INPUT,
-    DELETE_APP_IMAGE_CONFIG_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_ARTIFACT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIelet,
-    {_sSI: _cDARoma, _sm: None},
-    (_AAr, _So),
-    ((lambda: schemas.ARTIFACT_ARN, 0), (lambda: schemas.ARTIFACT_SOURCE, 0)),
-)
-
-DELETE_ARTIFACT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAOele,
-    {_sSI: _cDARomam, _smi: None},
-    (_AAr,),
-    ((lambda: schemas.ARTIFACT_ARN, 0),),
-)
-
-DELETE_ARTIFACT: StaticOperationSchema = (
-    23,
-    n0,
-    _DAelet,
-    0,
-    DELETE_ARTIFACT_INPUT,
-    DELETE_ARTIFACT_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_ASSOCIATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAIelete,
-    {_sSI: _cDARomama, _sm: None},
-    (_SAo, _DA),
-    (
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, {_sO: None, _s: None}),
-    ),
-)
-
-DELETE_ASSOCIATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAOelet,
-    {_sSI: _cDARomamaz, _smi: None},
-    (_SAo, _DA),
-    (
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
-    ),
-)
-
-DELETE_ASSOCIATION: StaticOperationSchema = (
-    23,
-    n0,
-    _DAelete,
-    0,
-    DELETE_ASSOCIATION_INPUT,
-    DELETE_ASSOCIATION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_CANDIDATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCI,
-    {_sSI: _cDCR, _sm: None},
-    (_LA, _CI),
-    (
-        (lambda: schemas.LEADERBOARD_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.LEADERBOARD_CANDIDATE_ID, {_sO: None, _s: None}),
-    ),
-)
-
-DELETE_CANDIDATE_OUTPUT: StaticSchema = (18, n0, _DCO, {_sSI: _cDCRo, _smi: None})
-
-DELETE_CANDIDATE: StaticOperationSchema = (
-    23,
-    n0,
-    _DCel,
-    0,
-    DELETE_CANDIDATE_INPUT,
-    DELETE_CANDIDATE_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_CLUSTER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCIe,
-    {_sSI: _cDCRom, _sm: None},
-    (_CNl,),
-    ((lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),),
-)
-
-DELETE_CLUSTER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCOe,
-    {_sSI: _cDCRoma, _smi: None},
-    (_CA,),
-    ((lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),),
-)
-
-DELETE_CLUSTER: StaticOperationSchema = (
-    23,
-    n0,
-    _DCele,
-    0,
-    DELETE_CLUSTER_INPUT,
-    DELETE_CLUSTER_OUTPUT,
-    (lambda: schemas.CONFLICT_EXCEPTION, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-DELETE_CLUSTER_EXTENSION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCEI,
-    {_sSI: _cDCER, _sm: None},
-    (_CA, _EA),
-    (
-        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.EXTENSION_ARN, {_sO: None, _s: None}),
-    ),
-)
-
-DELETE_CLUSTER_EXTENSION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCEO,
-    {_sSI: _cDCERo, _smi: None},
-    (_EA,),
-    ((lambda: schemas.EXTENSION_ARN, {_sO: None, _s: None}),),
-)
-
-DELETE_CLUSTER_EXTENSION: StaticOperationSchema = (
-    23,
-    n0,
-    _DCEe,
-    0,
-    DELETE_CLUSTER_EXTENSION_INPUT,
-    DELETE_CLUSTER_EXTENSION_OUTPUT,
-    (
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_IN_USE,
-        lambda: schemas.RESOURCE_NOT_FOUND,
-    ),
-)
-
-DELETE_CLUSTER_SCHEDULER_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSCI,
-    {_sSI: _cDCSCR, _sm: None},
-    (_CSCI,),
-    ((lambda: schemas.CLUSTER_SCHEDULER_CONFIG_ID, {_sO: None, _s: None}),),
-)
-
-DELETE_CLUSTER_SCHEDULER_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSCO,
-    {_sSI: _sU, _smi: None},
-)
-
-DELETE_CLUSTER_SCHEDULER_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _DCSC,
-    0,
-    DELETE_CLUSTER_SCHEDULER_CONFIG_INPUT,
-    DELETE_CLUSTER_SCHEDULER_CONFIG_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_CODE_REPOSITORY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCRI,
-    {_sm: None},
-    (_CRN,),
-    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_CODE_REPOSITORY_OUTPUT: StaticSchema = (18, n0, _DCRO, {_sSI: _sU, _smi: None})
-
-DELETE_CODE_REPOSITORY: StaticOperationSchema = (
-    23,
-    n0,
-    _DCRe,
-    0,
-    DELETE_CODE_REPOSITORY_INPUT,
-    DELETE_CODE_REPOSITORY_OUTPUT,
-    (),
-)
-
-DELETE_COMPILATION_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCJI,
-    {_sSI: _cDCJR, _sm: None},
-    (_CJN,),
-    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_COMPILATION_JOB_OUTPUT: StaticSchema = (18, n0, _DCJO, {_sSI: _sU, _smi: None})
-
-DELETE_COMPILATION_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _DCJ,
-    0,
-    DELETE_COMPILATION_JOB_INPUT,
-    DELETE_COMPILATION_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_COMPUTE_QUOTA_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCQI,
-    {_sSI: _cDCQR, _sm: None},
-    (_CQI,),
-    ((lambda: schemas.COMPUTE_QUOTA_ID, {_sO: None, _s: None}),),
-)
-
-DELETE_COMPUTE_QUOTA_OUTPUT: StaticSchema = (18, n0, _DCQO, {_sSI: _sU, _smi: None})
-
-DELETE_COMPUTE_QUOTA: StaticOperationSchema = (
-    23,
-    n0,
-    _DCQ,
-    0,
-    DELETE_COMPUTE_QUOTA_INPUT,
-    DELETE_COMPUTE_QUOTA_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_CONTEXT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCIel,
-    {_sSI: _cDCRomam, _sm: None},
-    (_CNon,),
-    ((lambda: schemas.CONTEXT_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_CONTEXT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCOel,
-    {_sSI: _cDCRomama, _smi: None},
-    (_CAont,),
-    ((lambda: schemas.CONTEXT_ARN, 0),),
-)
-
-DELETE_CONTEXT: StaticOperationSchema = (
-    23,
-    n0,
-    _DCelet,
-    0,
-    DELETE_CONTEXT_INPUT,
-    DELETE_CONTEXT_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_DATA_QUALITY_JOB_DEFINITION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDQJDI,
-    {_sSI: _cDDQJDR, _sm: None},
-    (_JDN,),
-    ((lambda: schemas.MONITORING_JOB_DEFINITION_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_DATA_QUALITY_JOB_DEFINITION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDQJDO,
-    {_sSI: _sU, _smi: None},
-)
-
-DELETE_DATA_QUALITY_JOB_DEFINITION: StaticOperationSchema = (
-    23,
-    n0,
-    _DDQJD,
-    0,
-    DELETE_DATA_QUALITY_JOB_DEFINITION_INPUT,
-    DELETE_DATA_QUALITY_JOB_DEFINITION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DELETE_DEVICE_FLEET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDFI,
-    {_sSI: _cDDFR, _sm: None},
-    (_DFN,),
-    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DELETE_DEVICE_FLEET_OUTPUT: StaticSchema = (18, n0, _DDFO, {_sSI: _sU, _smi: None})
-
-DELETE_DEVICE_FLEET: StaticOperationSchema = (
-    23,
-    n0,
-    _DDF,
-    0,
-    DELETE_DEVICE_FLEET_INPUT,
-    DELETE_DEVICE_FLEET_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE,),
-)
-
-RETENTION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _RTet,
-    0,
-    (_Ret, _Delet),
-    ((-1, {_sV: _Ret}), (-1, {_sV: _Delet})),
-)
-
-RETENTION_POLICY: StaticSchema = (18, n0, _RPe, 0, (_HEFS,), ((RETENTION_TYPE, 0),))
-
-DELETE_DOMAIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDI,
-    {_sSI: _cDDR, _sm: None},
-    (_DI, _RPe),
-    ((lambda: schemas.DOMAIN_ID, {_sO: None, _s: None}), (RETENTION_POLICY, 0)),
-)
-
-DELETE_DOMAIN_OUTPUT: StaticSchema = (18, n0, _DDO, {_sSI: _sU, _smi: None})
-
-DELETE_DOMAIN: StaticOperationSchema = (
-    23,
-    n0,
-    _DDe,
-    0,
-    DELETE_DOMAIN_INPUT,
-    DELETE_DOMAIN_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_NOT_FOUND),
 )
 
 SUBSCRIBED_WORKTEAM: StaticSchema = (
@@ -1482,6 +1449,37 @@ SUBSCRIBED_WORKTEAM: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (STRING200, 0),
         (lambda: schemas.STRING, 0),
+    ),
+)
+
+TRAINING_SESSION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TSSra,
+    0,
+    (
+        _CREATED,
+        _BLOCKED,
+        _RUNNING,
+        _FAILED,
+        _SCHEDULED,
+        _STOPPING,
+        _STOPPED,
+        _EXPIRED,
+        _DELETING,
+        _DF____,
+    ),
+    (
+        (-1, {_sV: _Cre}),
+        (-1, {_sV: _Bl}),
+        (-1, {_sV: _Ru}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Sch}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _Exp}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _DFele}),
     ),
 )
 

@@ -339,7 +339,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         previous stack configuration.
 
         Note:
-            You can cancel only stacks that are in the `UPDATE_IN_PROGRESS` state.
+            You can cancel only stacks that are in the `UPDATE_IN_PROGRESS`
+            state.
 
         Args:
             plugins:
@@ -446,9 +447,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         """
         Creates a list of changes that will be applied to a stack so that you
         can review the changes before executing them. You can create a change
-        set for a stack that doesn't exist or an existing stack. If you create
-        a change set for a stack that doesn't exist, the change set shows all
-        of the resources that CloudFormation will create. If you create a change
+        set for a stack that doesn't exist or an existing stack. If you create a
+        change set for a stack that doesn't exist, the change set shows all of
+        the resources that CloudFormation will create. If you create a change
         set for an existing stack, CloudFormation compares the stack's
         information with the information that you submit in the change set and
         lists the differences. Use change sets to understand which resources
@@ -617,11 +618,10 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             If you need more than 50, consider the following options:
 
             - *Batch processing:* If you don't want to expose your OU hierarchy,
-            split up the operations into multiple calls with less than 50 OUs
-            each.
-
+              split up the operations into multiple calls with less than 50 OUs
+              each.
             - *Parent OU strategy:* If you don't mind exposing the OU hierarchy,
-            target a parent OU that contains all desired child OUs.
+              target a parent OU that contains all desired child OUs.
 
         Args:
             plugins:
@@ -997,11 +997,10 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             If you need more than 50, consider the following options:
 
             - *Batch processing:* If you don't want to expose your OU hierarchy,
-            split up the operations into multiple calls with less than 50 OUs
-            each.
-
+              split up the operations into multiple calls with less than 50 OUs
+              each.
             - *Parent OU strategy:* If you don't mind exposing the OU hierarchy,
-            target a parent OU that contains all desired child OUs.
+              target a parent OU that contains all desired child OUs.
 
         Args:
             plugins:
@@ -1552,18 +1551,15 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         Returns different types of events including:
 
         - **Progress events** - Status updates during stack operation execution.
-
         - **Validation errors** - Failures from CloudFormation Early
           Validations.
-
         - **Provisioning errors** - Resource creation and update failures.
-
         - **Hook invocation errors** - Failures from CloudFormation Hook during
           stack operations.
 
         Note:
-            One of `ChangeSetName`, `OperationId` or `StackName` must be specified
-            as input.
+            One of `ChangeSetName`, `OperationId` or `StackName` must be
+            specified as input.
 
         Args:
             plugins:
@@ -1763,10 +1759,10 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
 
         For more information about registering as a publisher, see:
 
-        - [RegisterPublisher](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterPublisher.html)
-
+        -
+        [RegisterPublisher](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterPublisher.html)
         - [Publishing extensions to make them available for public
-          use](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html)
+        use](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html)
           in the *CloudFormation Command Line Interface (CLI) User Guide*
 
         Args:
@@ -1852,13 +1848,13 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
     ) -> DescribeStackDriftDetectionStatusOutput:
         """
         Returns information about a stack drift detection operation. A stack
-        drift detection operation detects whether a stack's actual
-        configuration differs, or has *drifted*, from its expected
-        configuration, as defined in the stack template and any values specified
-        as template parameters. A stack is considered to have drifted if one or
-        more of its resources have drifted. For more information about stack and
-        resource drift, see [Detect unmanaged configuration changes to stacks
-        and resources with drift
+        drift detection operation detects whether a stack's actual configuration
+        differs, or has *drifted*, from its expected configuration, as defined
+        in the stack template and any values specified as template parameters. A
+        stack is considered to have drifted if one or more of its resources have
+        drifted. For more information about stack and resource drift, see
+        [Detect unmanaged configuration changes to stacks and resources with
+        drift
         detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html).
 
         Use DetectStackDrift to initiate a stack drift detection operation.
@@ -1911,14 +1907,14 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
     ) -> DescribeStackEventsOutput:
         """
         Returns all stack related events for a specified stack in reverse
-        chronological order. For more information about a stack's event
-        history, see [Understand CloudFormation stack creation
+        chronological order. For more information about a stack's event history,
+        see [Understand CloudFormation stack creation
         events](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-resource-configuration-complete.html)
         in the *CloudFormation User Guide*.
 
         Note:
-            You can list events for stacks that have failed to create or have been
-            deleted by specifying the unique stack identifier (stack ID).
+            You can list events for stacks that have failed to create or have
+            been deleted by specifying the unique stack identifier (stack ID).
 
         Args:
             plugins:
@@ -2432,8 +2428,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         that the resource belongs to are returned.
 
         Note:
-            Only the first 100 resources will be returned. If your stack has more
-            resources than this, you should use `ListStackResources` instead.
+            Only the first 100 resources will be returned. If your stack has
+            more resources than this, you should use `ListStackResources`
+            instead.
 
         For deleted stacks, `DescribeStackResources` returns resource
         information for up to 90 days after the stack has been deleted.
@@ -3396,9 +3393,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         or DetectStackDrift to detect drift on all resources in a given stack
         that support drift detection.
 
-        Resources that don't currently support drift detection can't be
-        checked. For a list of resources that support drift detection, see
-        [Resource type support for imports and drift
+        Resources that don't currently support drift detection can't be checked.
+        For a list of resources that support drift detection, see [Resource type
+        support for imports and drift
         detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
 
         Args:
@@ -3461,11 +3458,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
           set, including detailed information about the last *completed* drift
           operation performed on the StackSet. (Information about drift
           operations that are in progress isn't included.)
-
         - Use ListStackInstances to return a list of stack instances belonging
           to the StackSet, including the drift status and last drift time
           checked of each instance.
-
         - Use DescribeStackInstance to return detailed information about a
           specific stack instance, including its drift status and last drift
           time checked.
@@ -3564,12 +3559,12 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         to view the status of the update.
 
         When you execute a change set, CloudFormation deletes all other change
-        sets associated with the stack because they aren't valid for the
-        updated stack.
+        sets associated with the stack because they aren't valid for the updated
+        stack.
 
         If a stack policy is associated with the stack, CloudFormation enforces
-        the policy during the update. You can't specify a temporary stack
-        policy that overrides the current policy.
+        the policy during the update. You can't specify a temporary stack policy
+        that overrides the current policy.
 
         To create a change set for the entire stack hierarchy,
         `IncludeNestedStacks` must have been set to `True`.
@@ -4318,17 +4313,12 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         This operation supports the following parameter combinations:
 
         - No parameters: Returns all Hook invocation summaries.
-
         - `TypeArn` only: Returns summaries for a specific Hook.
-
         - `TypeArn` and `Status`: Returns summaries for a specific Hook filtered
           by status.
-
         - `TargetId` and `TargetType`: Returns summaries for a specific Hook
           invocation target.
-
         - `HookCategory` only: Returns summaries for the specified category.
-
         - `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`:
           Returns summaries for the specified category and change set.
 
@@ -4826,9 +4816,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         Returns drift information for resources in a stack instance.
 
         Note:
-            `ListStackInstanceResourceDrifts` returns drift information for the most
-            recent drift detection operation. If an operation is in progress, it may
-            only return partial results.
+            `ListStackInstanceResourceDrifts` returns drift information for the
+            most recent drift detection operation. If an operation is in
+            progress, it may only return partial results.
 
         Args:
             plugins:
@@ -5466,8 +5456,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         Returns summary information about the results of a StackSet operation.
 
         Note:
-            This API provides *eventually consistent* reads meaning it may take some
-            time but will eventually return the most up-to-date data.
+            This API provides *eventually consistent* reads meaning it may take
+            some time but will eventually return the most up-to-date data.
 
         Args:
             plugins:
@@ -5589,8 +5579,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         Region is available only from DescribeStackSetOperation.
 
         Note:
-            This API provides *eventually consistent* reads meaning it may take some
-            time but will eventually return the most up-to-date data.
+            This API provides *eventually consistent* reads meaning it may take
+            some time but will eventually return the most up-to-date data.
 
         Args:
             plugins:
@@ -5706,15 +5696,13 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             This API provides *strongly consistent* reads meaning it will always
             return the most up-to-date data.
 
-        - [Self-managed permissions] If you set the `CallAs` parameter to
-          `SELF` while signed in to your Amazon Web Services account,
-          `ListStackSets` returns all self-managed StackSets in your Amazon Web
-          Services account.
-
+        - [Self-managed permissions] If you set the `CallAs` parameter to `SELF`
+          while signed in to your Amazon Web Services account, `ListStackSets`
+          returns all self-managed StackSets in your Amazon Web Services
+          account.
         - [Service-managed permissions] If you set the `CallAs` parameter to
           `SELF` while signed in to the organization's management account,
           `ListStackSets` returns all StackSets in the management account.
-
         - [Service-managed permissions] If you set the `CallAs` parameter to
           `DELEGATED_ADMIN` while signed in to your member account,
           `ListStackSets` returns all StackSets with service-managed permissions
@@ -6184,9 +6172,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         They refer to it by its type name. They don't need to register or
         activate it.
 
-        You must call this action as the organization's management account.
-        That account must own the type. To register the type, use RegisterType.
-        You can share only private resource types (`RESOURCE`). You can't share
+        You must call this action as the organization's management account. That
+        account must own the type. To register the type, use RegisterType. You
+        can share only private resource types (`RESOURCE`). You can't share
         modules or Hooks. You can't share a type with accounts outside the
         organization. A type policy works only in the Region where you create
         it.
@@ -6199,22 +6187,17 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         must meet the following requirements:
 
         - `Version` must be `2012-10-17`.
-
         - `Effect` must be `Allow` or `Deny`. An explicit `Deny` beats any
           `Allow`.
-
         - `Action` must be exactly `cloudformation:DescribeType`.
-
         - `Resource` must be the unversioned ARN of the type. Use the ARN in the
           management account and current Region. For example:
-          `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`.
+        `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`.
           Don't add a version ID. Don't add a trailing wildcard such as `/*`.
-
-        - `Principal` must be `"*"` or an `AWS` principal. An `AWS` principal
-          lists 1 to 50 account IDs or account root ARNs. A `"*"` principal must
+        - `Principal` must be `\"*\"` or an `AWS` principal. An `AWS` principal
+          lists 1 to 50 account IDs or account root ARNs. A `\"*\"` principal must
           also include a `Condition`. The condition must use
           `aws:PrincipalOrgID` or `aws:PrincipalOrgPaths`.
-
         - `Condition` supports only a few operators and keys. Use `StringEquals`
           with `aws:PrincipalOrgID`. Or use `ForAnyValue:StringEquals` or
           `ForAnyValue:StringLike` with `aws:PrincipalOrgPaths`. Condition
@@ -6222,14 +6205,13 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
           matches an account's full path. To cover an organizational unit (OU),
           use `ForAnyValue:StringLike`. This also covers its child OUs. Use a
           path that ends in `/*`.
-
-        - `NotAction`, `NotResource`, and `NotPrincipal` aren't supported.
-          `Sid` values must be alphanumeric.
+        - `NotAction`, `NotResource`, and `NotPrincipal` aren't supported. `Sid`
+          values must be alphanumeric.
 
         A shared type has these security notes:
 
-        - **Credentials in member accounts** -- The type's execution role
-          isn't shared. The management account set that role. It did so when it
+        - **Credentials in member accounts** – The type's execution role isn't
+          shared. The management account set that role. It did so when it
           registered the type. In a member account, the type's handlers need
           Amazon Web Services credentials. They get them from the stack
           operation's `RoleARN` parameter. The caller sets this service role.
@@ -6237,22 +6219,19 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
           doesn't pass the caller's credentials to them. The shared type might
           call Amazon Web Services services. Then the member account must set a
           `RoleARN`. That role must grant the permissions the type needs.
-
-        - **Handler logs** -- The management account can set a logging
+        - **Handler logs** – The management account can set a logging
           configuration (`LoggingConfig`). It sets this when it registers the
           type. If it does, CloudFormation sends handler logs to the management
           account's log group. These logs come from stack operations in member
           accounts. They can include resource property values. They can also
           include error messages.
-
-        - **Name precedence** -- Templates refer to types by name. A member
+        - **Name precedence** – Templates refer to types by name. A member
           account might have its own private type with the same name. A public
           or Amazon Web Services type might also share the name. In either case,
           CloudFormation uses that type instead of the shared type. To prevent
           this, deny `cloudformation:RegisterType` for those accounts. Use IAM
           policies or service control policies (SCPs).
-
-        - **Monitoring** -- CloudFormation records `PutTypePolicy` and
+        - **Monitoring** – CloudFormation records `PutTypePolicy` and
           `DeleteTypePolicy` calls as events in CloudTrail. These events appear
           in the management account. Watch them. They track which accounts can
           use your types.
@@ -6403,10 +6382,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         Amazon Web Services account, and includes:
 
         - Validating the extension schema.
-
         - Determining which handlers, if any, have been specified for the
           extension.
-
         - Making the extension available for use in your account.
 
         For more information about how to develop extensions and ready them for
@@ -6524,13 +6501,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         `*_COMPLETE`. This includes the following stack statuses.
 
         - `CREATE_COMPLETE`
-
         - `UPDATE_COMPLETE`
-
         - `UPDATE_ROLLBACK_COMPLETE`
-
         - `IMPORT_COMPLETE`
-
         - `IMPORT_ROLLBACK_COMPLETE`
 
         Args:
@@ -6582,8 +6555,9 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         ARN, physical resource IDs, or any deployed resources.
 
         Note:
-            Each stack can have at most one alias. To change a stack's alias, first
-            remove the existing alias using RemoveAlias, then set a new one.
+            Each stack can have at most one alias. To change a stack's alias,
+            first remove the existing alias using RemoveAlias, then set a new
+            one.
 
         Args:
             plugins:
@@ -6679,11 +6653,11 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
         [DescribeType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DescribeType.html).
 
         Warning:
-            It's strongly recommended that you use dynamic references to restrict
-            sensitive configuration definitions, such as third-party credentials.
-            For more information, see [Specify values stored in other services using
-            dynamic
-            references](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html)
+            It's strongly recommended that you use dynamic references to
+            restrict sensitive configuration definitions, such as third-party
+            credentials. For more information, see [Specify values stored in
+            other services using dynamic
+        references](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html)
             in the *CloudFormation User Guide*.
 
         For more information about setting the configuration data for resource
@@ -6914,9 +6888,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
 
         - For resource types, this includes passing all contracts tests defined
           for the type.
-
-        - For modules, this includes determining if the module's model meets
-          all necessary requirements.
+        - For modules, this includes determining if the module's model meets all
+          necessary requirements.
 
         For more information, see [Testing your public extension before
         publishing](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-testing)
@@ -7110,11 +7083,10 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             If you need more than 50, consider the following options:
 
             - *Batch processing:* If you don't want to expose your OU hierarchy,
-            split up the operations into multiple calls with less than 50 OUs
-            each.
-
+              split up the operations into multiple calls with less than 50 OUs
+              each.
             - *Parent OU strategy:* If you don't mind exposing the OU hierarchy,
-            target a parent OU that contains all desired child OUs.
+              target a parent OU that contains all desired child OUs.
 
         Args:
             plugins:
@@ -7171,11 +7143,10 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             If you need more than 50, consider the following options:
 
             - *Batch processing:* If you don't want to expose your OU hierarchy,
-            split up the operations into multiple calls with less than 50 OUs
-            each.
-
+              split up the operations into multiple calls with less than 50 OUs
+              each.
             - *Parent OU strategy:* If you don't mind exposing the OU hierarchy,
-            target a parent OU that contains all desired child OUs.
+              target a parent OU that contains all desired child OUs.
 
         Args:
             plugins:

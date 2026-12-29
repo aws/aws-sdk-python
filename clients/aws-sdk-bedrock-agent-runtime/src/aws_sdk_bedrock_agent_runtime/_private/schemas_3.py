@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagentruntime"
 _m = "message"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#sensitive"
 _n = "name"
 _t = "type"
 _me = "member"
@@ -40,11 +39,13 @@ _tI = "traceId"
 _kBI = "knowledgeBaseId"
 _rRa = "rawResponse"
 _rCea = "reasoningContent"
+_OT = "OrchestrationTrace"
 _ra = "rationale"
 _iInv = "invocationInput"
 _ob = "observation"
 _mII = "modelInvocationInput"
 _mIO = "modelInvocationOutput"
+_OS = "OutputString"
 _PPPR = "PostProcessingParsedResponse"
 _PPMIO = "PostProcessingModelInvocationOutput"
 _pR = "parsedResponse"
@@ -76,7 +77,6 @@ _KBIn = "KnowledgeBaseIdentifier"
 _CIDAI = "CheckIngestedDocumentAclInput"
 _cCIDAR = "com.amazonaws.bedrockagentruntime#CheckIngestedDocumentAclRequest"
 _smithya = "smithy.api#input"
-_sLm = "smithy.api#httpLabel"
 _dSI = "dataSourceId"
 _uC = "userContext"
 _CIDAO = "CheckIngestedDocumentAclOutput"
@@ -233,13 +233,27 @@ _LFEI = "ListFlowExecutionsInput"
 _cLFER = "com.amazonaws.bedrockagentruntime#ListFlowExecutionsRequest"
 _FESl = "FlowExecutionSummary"
 _cA = "createdAt"
-_FESlo = "FlowExecutionSummaries"
 _LFEO = "ListFlowExecutionsOutput"
 _cLFERo = "com.amazonaws.bedrockagentruntime#ListFlowExecutionsResponse"
 _fES = "flowExecutionSummaries"
 _LFE = "ListFlowExecutions"
-_FEN = "FlowExecutionName"
-_FIC = "FlowInputContent"
+
+ORCHESTRATION_TRACE: StaticSchema = (
+    19,
+    n0,
+    _OT,
+    4,
+    (_ra, _iInv, _ob, _mII, _mIO),
+    (
+        (lambda: schemas.RATIONALE, 0),
+        (lambda: schemas.INVOCATION_INPUT, 0),
+        (lambda: schemas.OBSERVATION, 0),
+        (lambda: schemas.MODEL_INVOCATION_INPUT, 0),
+        (lambda: schemas.ORCHESTRATION_MODEL_INVOCATION_OUTPUT, 0),
+    ),
+)
+
+OUTPUT_STRING: StaticSchema = (3, n0, _OS, 4)
 
 POST_PROCESSING_PARSED_RESPONSE: StaticSchema = (
     18,
@@ -247,7 +261,7 @@ POST_PROCESSING_PARSED_RESPONSE: StaticSchema = (
     _PPPR,
     4,
     (_te,),
-    ((lambda: schemas.OUTPUT_STRING, 0),),
+    ((OUTPUT_STRING, 0),),
 )
 
 POST_PROCESSING_MODEL_INVOCATION_OUTPUT: StaticSchema = (
@@ -349,7 +363,7 @@ TRACE: StaticSchema = (
     (
         (lambda: schemas.GUARDRAIL_TRACE, 0),
         (PRE_PROCESSING_TRACE, 0),
-        (lambda: schemas.ORCHESTRATION_TRACE, 0),
+        (ORCHESTRATION_TRACE, 0),
         (POST_PROCESSING_TRACE, 0),
         (ROUTING_CLASSIFIER_TRACE, 0),
         (lambda: schemas.FAILURE_TRACE, 0),
@@ -958,7 +972,7 @@ LIST_FLOW_EXECUTIONS_OUTPUT: StaticSchema = (
     _LFEO,
     {_sSI: _cLFERo, _smithy: None},
     (_fES, _nT),
-    ((lambda: FLOW_EXECUTION_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: schemas.FLOW_EXECUTION_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 LIST_FLOW_EXECUTIONS: StaticOperationSchema = (
@@ -997,16 +1011,3 @@ FLOW_EXECUTION_SUMMARY: StaticSchema = (
         (lambda: schemas.DATE_TIMESTAMP, 0),
     ),
 )
-
-FLOW_EXECUTION_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _FESlo,
-    0,
-    (_me,),
-    ((FLOW_EXECUTION_SUMMARY, 0),),
-)
-
-FLOW_EXECUTION_NAME: StaticSchema = (3, n0, _FEN, 0)
-
-FLOW_INPUT_CONTENT: StaticSchema = (19, n0, _FIC, 4, (_doc,), ((13, 0),))

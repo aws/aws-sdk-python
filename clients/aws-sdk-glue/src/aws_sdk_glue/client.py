@@ -545,10 +545,10 @@ class GlueClient(AwsClient[GlueConfig]):
         Deletes multiple tables at once.
 
         Note:
-            After completing this operation, you no longer have access to the table
-            versions and partitions that belong to the deleted table. Glue deletes
-            these \"orphaned\" resources asynchronously in a timely manner, at the
-            discretion of the service.
+            After completing this operation, you no longer have access to the
+            table versions and partitions that belong to the deleted table. Glue
+            deletes these \"orphaned\" resources asynchronously in a timely
+            manner, at the discretion of the service.
 
             To ensure the immediate deletion of all related resources, before
             calling `BatchDeleteTable`, use `DeleteTableVersion` or
@@ -2540,8 +2540,8 @@ class GlueClient(AwsClient[GlueConfig]):
         `RegisterSchemaVersion` API is used.
 
         When this API is called without a `RegistryId`, this will create an
-        entry for a \"default-registry\" in the registry database tables, if it
-        is not already present.
+        entry for a \"default-registry\" in the registry database tables, if it is
+        not already present.
 
         Args:
             plugins:
@@ -3495,17 +3495,18 @@ class GlueClient(AwsClient[GlueConfig]):
         Removes a specified database from a Data Catalog.
 
         Note:
-            After completing this operation, you no longer have access to the tables
-            (and all table versions and partitions that might belong to the tables)
-            and the user-defined functions in the deleted database. Glue deletes
-            these \"orphaned\" resources asynchronously in a timely manner, at the
-            discretion of the service.
+            After completing this operation, you no longer have access to the
+            tables (and all table versions and partitions that might belong to
+            the tables) and the user-defined functions in the deleted database.
+            Glue deletes these \"orphaned\" resources asynchronously in a timely
+            manner, at the discretion of the service.
 
             To ensure the immediate deletion of all related resources, before
             calling `DeleteDatabase`, use `DeleteTableVersion` or
-            `BatchDeleteTableVersion`, `DeletePartition` or `BatchDeletePartition`,
-            `DeleteUserDefinedFunction`, and `DeleteTable` or `BatchDeleteTable`, to
-            delete any resources that belong to the database.
+            `BatchDeleteTableVersion`, `DeletePartition` or
+            `BatchDeletePartition`, `DeleteUserDefinedFunction`, and
+            `DeleteTable` or `BatchDeleteTable`, to delete any resources that
+            belong to the database.
 
         Args:
             plugins:
@@ -4430,10 +4431,10 @@ class GlueClient(AwsClient[GlueConfig]):
         Removes a table definition from the Data Catalog.
 
         Note:
-            After completing this operation, you no longer have access to the table
-            versions and partitions that belong to the deleted table. Glue deletes
-            these \"orphaned\" resources asynchronously in a timely manner, at the
-            discretion of the service.
+            After completing this operation, you no longer have access to the
+            table versions and partitions that belong to the deleted table. Glue
+            deletes these \"orphaned\" resources asynchronously in a timely
+            manner, at the discretion of the service.
 
             To ensure the immediate deletion of all related resources, before
             calling `DeleteTable`, use `DeleteTableVersion` or
@@ -6965,10 +6966,10 @@ class GlueClient(AwsClient[GlueConfig]):
         Retrieves information about a specified development endpoint.
 
         Note:
-            When you create a development endpoint in a virtual private cloud (VPC),
-            Glue returns only a private IP address, and the public IP address field
-            is not populated. When you create a non-VPC development endpoint, Glue
-            returns only a public IP address.
+            When you create a development endpoint in a virtual private cloud
+            (VPC), Glue returns only a private IP address, and the public IP
+            address field is not populated. When you create a non-VPC
+            development endpoint, Glue returns only a public IP address.
 
         Args:
             plugins:
@@ -7013,10 +7014,10 @@ class GlueClient(AwsClient[GlueConfig]):
         account.
 
         Note:
-            When you create a development endpoint in a virtual private cloud (VPC),
-            Glue returns only a private IP address and the public IP address field
-            is not populated. When you create a non-VPC development endpoint, Glue
-            returns only a public IP address.
+            When you create a development endpoint in a virtual private cloud
+            (VPC), Glue returns only a private IP address and the public IP
+            address field is not populated. When you create a non-VPC
+            development endpoint, Glue returns only a public IP address.
 
         Args:
             plugins:
@@ -7469,13 +7470,11 @@ class GlueClient(AwsClient[GlueConfig]):
         For more information about enabling and using job bookmarks, see:
 
         - [Tracking processed data using job
-          bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)
-
+        bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)
         - [Job parameters used by
-          Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html)
-
+        Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html)
         - [Job
-          structure](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job)
+        structure](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job)
 
         Args:
             plugins:
@@ -8770,7 +8769,7 @@ class GlueClient(AwsClient[GlueConfig]):
         Retrieves a schema by the `SchemaDefinition`. The schema definition is
         sent to the Schema Registry, canonicalized, and hashed. If the hash is
         matched within the scope of the `SchemaName` or ARN (or the default
-        registry, if none is supplied), that schema's metadata is returned.
+        registry, if none is supplied), that schema’s metadata is returned.
         Otherwise, a 404 or NotFound error is returned. Schema versions in
         `Deleted` statuses will not be included in the results.
 
@@ -11015,12 +11014,9 @@ class GlueClient(AwsClient[GlueConfig]):
         You may use this API to:
 
         - Retrive all the crawls of a specified crawler.
-
         - Retrieve all the crawls of a specified crawler within a limited count.
-
         - Retrieve all the crawls of a specified crawler in a specific time
           range.
-
         - Retrieve all the crawls of a specified crawler with a particular
           state, crawl ID, or DPU hour value.
 
@@ -13915,7 +13911,8 @@ class GlueClient(AwsClient[GlueConfig]):
     ) -> PublishDataQualityResultV2Output:
         """
         Note:
-            This operation is intended for internal use. Do not call it directly.
+            This operation is intended for internal use. Do not call it
+            directly.
 
         AWS Glue Data Quality uses this operation to publish a data quality
         result.
@@ -14602,13 +14599,11 @@ class GlueClient(AwsClient[GlueConfig]):
         For more information about enabling and using job bookmarks, see:
 
         - [Tracking processed data using job
-          bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)
-
+        bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)
         - [Job parameters used by
-          Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html)
-
+        Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html)
         - [Job
-          structure](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job)
+        structure](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job)
 
         Args:
             plugins:
@@ -15321,8 +15316,8 @@ class GlueClient(AwsClient[GlueConfig]):
         learning will have generated a series of questions for humans to answer.
         (Answering these questions is often called 'labeling' in the machine
         learning workflows). In the case of the `FindMatches` transform, these
-        questions are of the form, "What is the correct way to group these rows
-        together into groups composed entirely of matching records?" After the
+        questions are of the form, “What is the correct way to group these rows
+        together into groups composed entirely of matching records?” After the
         labeling process is finished, users upload their answers/labels with a
         call to `StartImportLabelsTaskRun`. After `StartImportLabelsTaskRun`
         finishes, all future runs of the machine learning transform use the new
@@ -15564,8 +15559,8 @@ class GlueClient(AwsClient[GlueConfig]):
         generated a \"labeling set\" or a set of questions for humans to answer.
 
         In the case of the `FindMatches` transform, these questions are of the
-        form, "What is the correct way to group these rows together into groups
-        composed entirely of matching records?"
+        form, “What is the correct way to group these rows together into groups
+        composed entirely of matching records?”
 
         After the labeling process is finished, you can upload your labels with
         a call to `StartImportLabelsTaskRun`. After `StartImportLabelsTaskRun`

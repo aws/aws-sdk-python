@@ -16,10 +16,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _DBII = "DBInstanceIdentifier"
@@ -38,7 +38,6 @@ _En = "Engine"
 _Sta = "State"
 _SA = "SourceArn"
 _DBPGF = "DBParameterGroupFamily"
-_smithy = "smithy.api#sensitive"
 _P = "Port"
 _MU = "MasterUsername"
 _STna = "SnapshotType"
@@ -63,6 +62,7 @@ _Me = "Message"
 _Pa = "Parameters"
 _DBSGe = "DBSecurityGroups"
 _NCSN = "NcharCharacterSetName"
+_DBI = "DBInstance"
 _DBPGa = "DBParameterGroups"
 _DBPN = "DBProxyName"
 _CDr = "CreatedDate"
@@ -92,6 +92,7 @@ _ISnc = "IncludeShared"
 _AN = "AttributeName"
 _AVtt = "AttributeValues"
 _IP = "IncludePublic"
+_DBIL = "DBInstanceList"
 _DBINRF = "DBInstanceNotReadyFault"
 _DDBLFI = "DescribeDBLogFilesInput"
 _cDDBLFM = "com.amazonaws.rds#DescribeDBLogFilesMessage"
@@ -369,14 +370,23 @@ _DESOe = "DescribeEventSubscriptionsOutput"
 _cESM = "com.amazonaws.rds#EventSubscriptionsMessage"
 _DESe = "DescribeEventSubscriptions"
 
+DB_INSTANCE_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBIL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_INSTANCE, {_sN: _DBI}),),
+)
+
 DB_INSTANCE_NOT_READY_FAULT: StaticSchema = (
     18,
     n0,
     _DBINRF,
     {
+        _aQE: MappingProxyType({"code": "DBInstanceNotReady", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "DBInstanceNotReady", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

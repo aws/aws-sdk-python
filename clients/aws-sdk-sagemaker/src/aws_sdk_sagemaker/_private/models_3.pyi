@@ -31,11 +31,17 @@ from ..models import (
     ClusterMetadata,
     CollectionConfig,
     CollectionConfigDict,
+    ComputeQuotaConfig,
+    ComputeQuotaTarget,
     ContainerDefinition,
+    ContextSource,
     CrossRegionTrafficConfig,
     DataCaptureConfig,
     DataCaptureConfigSummary,
     DataProcessing,
+    DataQualityAppSpecification,
+    DataQualityBaselineConfig,
+    DataQualityJobInput,
     DatabaseConfigurationMetadata,
     DcgmMetrics,
     DcgmMetricsDict,
@@ -46,8 +52,13 @@ from ..models import (
     DeploymentConfig,
     DeploymentRecommendation,
     DeploymentStageStatusSummary,
+    DerivedInformation,
     FSxLustreConfig,
     FSxLustreConfigDict,
+    FileSource,
+    FileSourceDict,
+    FlowDefinitionOutputConfig,
+    GitConfig,
     GlobalInferenceGatewayRouting,
     HostMetrics,
     HostMetricsDict,
@@ -74,6 +85,7 @@ from ..models import (
     InferenceRecommendation,
     InferenceSpecification,
     InfraCheckConfig,
+    InputConfig,
     InstanceGroupMetadata,
     InstanceGroupScalingMetadata,
     InstanceMetadata,
@@ -103,6 +115,7 @@ from ..models import (
     ModelCardExportOutputConfig,
     ModelCardSecurityConfig,
     ModelClientConfig,
+    ModelDigests,
     ModelExplainabilityAppSpecification,
     ModelExplainabilityBaselineConfig,
     ModelExplainabilityJobInput,
@@ -128,6 +141,7 @@ from ..models import (
     MonitoringStoppingCondition,
     NcclMetrics,
     NcclMetricsDict,
+    NeoVpcConfig,
     NetworkConfig,
     NetworkMetrics,
     NetworkMetricsDict,
@@ -141,6 +155,7 @@ from ..models import (
     OptimizationJobOutputConfig,
     OptimizationOutput,
     OptimizationVpcConfig,
+    OutputConfig,
     OutputDataConfig,
     OwnershipSettings,
     ParallelismConfiguration,
@@ -175,6 +190,7 @@ from ..models import (
     RetryStrategy,
     RoutingTarget,
     ScalingPolicy,
+    SchedulerConfig,
     SecondaryStatusTransition,
     SelectiveExecutionConfig,
     ServerlessJobConfig,
@@ -219,6 +235,507 @@ from ..models import (
     Workteam,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DescribeClusterSchedulerConfigInput(_SerdeShape):
+    """Dataclass for DescribeClusterSchedulerConfigInput structure."""
+
+    cluster_scheduler_config_id: str | None = ...
+    """ID of the cluster policy."""
+    cluster_scheduler_config_version: int | None = ...
+    """Version of the cluster policy."""
+
+class DescribeClusterSchedulerConfigInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeClusterSchedulerConfigInput`."""
+
+    cluster_scheduler_config_id: str | None
+    """ID of the cluster policy."""
+    cluster_scheduler_config_version: int | None
+    """Version of the cluster policy."""
+
+@dataclass(kw_only=True)
+class DescribeClusterSchedulerConfigOutput(_SerdeShape):
+    """Dataclass for DescribeClusterSchedulerConfigOutput structure."""
+
+    cluster_scheduler_config_arn: str | None = ...
+    """ARN of the cluster policy."""
+    cluster_scheduler_config_id: str | None = ...
+    """ID of the cluster policy."""
+    name: str | None = ...
+    """Name of the cluster policy."""
+    cluster_scheduler_config_version: int | None = ...
+    """Version of the cluster policy."""
+    status: str | None = ...
+    """Status of the cluster policy."""
+    failure_reason: str | None = ...
+    """Failure reason of the cluster policy."""
+    status_details: dict[str, str] | None = ...
+    """
+    Additional details about the status of the cluster policy. This field
+    provides context when the policy is in a non-active state, such as
+    during creation, updates, or if failures occur.
+    """
+    cluster_arn: str | None = ...
+    """ARN of the cluster where the cluster policy is applied."""
+    scheduler_config: SchedulerConfig | None = ...
+    """
+    Cluster policy configuration. This policy is used for task
+    prioritization and fair-share allocation. This helps prioritize critical
+    workloads and distributes idle compute across entities.
+    """
+    description: str | None = ...
+    """Description of the cluster policy."""
+    creation_time: datetime | None = ...
+    """Creation time of the cluster policy."""
+    created_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    last_modified_time: datetime | None = ...
+    """Last modified time of the cluster policy."""
+    last_modified_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeCodeRepositoryInput(_SerdeShape):
+    """Dataclass for DescribeCodeRepositoryInput structure."""
+
+    code_repository_name: str | None = ...
+    """The name of the Git repository to describe."""
+
+class DescribeCodeRepositoryInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeCodeRepositoryInput`."""
+
+    code_repository_name: str | None
+    """The name of the Git repository to describe."""
+
+@dataclass(kw_only=True)
+class DescribeCodeRepositoryOutput(_SerdeShape):
+    """Dataclass for DescribeCodeRepositoryOutput structure."""
+
+    code_repository_name: str | None = ...
+    """The name of the Git repository."""
+    code_repository_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Git repository."""
+    creation_time: datetime | None = ...
+    """The date and time that the repository was created."""
+    last_modified_time: datetime | None = ...
+    """The date and time that the repository was last changed."""
+    git_config: GitConfig | None = ...
+    """
+    Configuration details about the repository, including the URL where the
+    repository is located, the default branch, and the Amazon Resource Name
+    (ARN) of the Amazon Web Services Secrets Manager secret that contains
+    the credentials used to access the repository.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeCompilationJobInput(_SerdeShape):
+    """Dataclass for DescribeCompilationJobInput structure."""
+
+    compilation_job_name: str | None = ...
+    """The name of the model compilation job that you want information about."""
+
+class DescribeCompilationJobInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeCompilationJobInput`."""
+
+    compilation_job_name: str | None
+    """The name of the model compilation job that you want information about."""
+
+@dataclass(kw_only=True)
+class DescribeCompilationJobOutput(_SerdeShape):
+    """Dataclass for DescribeCompilationJobOutput structure."""
+
+    compilation_job_name: str | None = ...
+    """The name of the model compilation job."""
+    compilation_job_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the model compilation job."""
+    compilation_job_status: str | None = ...
+    """The status of the model compilation job."""
+    compilation_start_time: datetime | None = ...
+    """
+    The time when the model compilation job started the `CompilationJob`
+    instances.
+
+    You are billed for the time between this timestamp and the timestamp in
+    the `CompilationEndTime` field. In Amazon CloudWatch Logs, the start
+    time might be later than this time. That's because it takes time to
+    download the compilation job, which depends on the size of the
+    compilation job container.
+    """
+    compilation_end_time: datetime | None = ...
+    """
+    The time when the model compilation job on a compilation job instance
+    ended. For a successful or stopped job, this is when the job's model
+    artifacts have finished uploading. For a failed job, this is when Amazon
+    SageMaker AI detected that the job failed.
+    """
+    stopping_condition: StoppingCondition | None = ...
+    """
+    Specifies a limit to how long a model compilation job can run. When the
+    job reaches the time limit, Amazon SageMaker AI ends the compilation
+    job. Use this API to cap model training costs.
+    """
+    inference_image: str | None = ...
+    """
+    The inference image to use when compiling a model. Specify an image only
+    if the target device is a cloud instance.
+    """
+    model_package_version_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the versioned model package that was
+    provided to SageMaker Neo when you initiated a compilation job.
+    """
+    creation_time: datetime | None = ...
+    """The time that the model compilation job was created."""
+    last_modified_time: datetime | None = ...
+    """The time that the status of the model compilation job was last modified."""
+    failure_reason: str | None = ...
+    """If a model compilation job failed, the reason it failed."""
+    model_artifacts: ModelArtifacts | None = ...
+    """
+    Information about the location in Amazon S3 that has been configured for
+    storing the model artifacts used in the compilation job.
+    """
+    model_digests: ModelDigests | None = ...
+    """
+    Provides a BLAKE2 hash value that identifies the compiled model
+    artifacts in Amazon S3.
+    """
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI
+    assumes to perform the model compilation job.
+    """
+    input_config: InputConfig | None = ...
+    """
+    Information about the location in Amazon S3 of the input model
+    artifacts, the name and shape of the expected data inputs, and the
+    framework in which the model was trained.
+    """
+    output_config: OutputConfig | None = ...
+    """
+    Information about the output location for the compiled model and the
+    target device that the model runs on.
+    """
+    vpc_config: NeoVpcConfig | None = ...
+    """
+    A
+    [VpcConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_VpcConfig.html)
+    object that specifies the VPC that you want your compilation job to
+    connect to. Control access to your models by configuring the VPC. For
+    more information, see [Protect Compilation Jobs by Using an Amazon
+    Virtual Private
+    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/neo-vpc.html).
+    """
+    derived_information: DerivedInformation | None = ...
+    """Information that SageMaker Neo automatically derived about the model."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeComputeQuotaInput(_SerdeShape):
+    """Dataclass for DescribeComputeQuotaInput structure."""
+
+    compute_quota_id: str | None = ...
+    """ID of the compute allocation definition."""
+    compute_quota_version: int | None = ...
+    """Version of the compute allocation definition."""
+
+class DescribeComputeQuotaInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeComputeQuotaInput`."""
+
+    compute_quota_id: str | None
+    """ID of the compute allocation definition."""
+    compute_quota_version: int | None
+    """Version of the compute allocation definition."""
+
+@dataclass(kw_only=True)
+class DescribeComputeQuotaOutput(_SerdeShape):
+    """Dataclass for DescribeComputeQuotaOutput structure."""
+
+    compute_quota_arn: str | None = ...
+    """ARN of the compute allocation definition."""
+    compute_quota_id: str | None = ...
+    """ID of the compute allocation definition."""
+    name: str | None = ...
+    """Name of the compute allocation definition."""
+    description: str | None = ...
+    """Description of the compute allocation definition."""
+    compute_quota_version: int | None = ...
+    """Version of the compute allocation definition."""
+    status: str | None = ...
+    """Status of the compute allocation definition."""
+    failure_reason: str | None = ...
+    """Failure reason of the compute allocation definition."""
+    cluster_arn: str | None = ...
+    """ARN of the cluster."""
+    compute_quota_config: ComputeQuotaConfig | None = ...
+    """
+    Configuration of the compute allocation definition. This includes the
+    resource sharing option, and the setting to preempt low priority tasks.
+    """
+    compute_quota_target: ComputeQuotaTarget | None = ...
+    """The target entity to allocate compute resources to."""
+    activation_state: str | None = ...
+    """
+    The state of the compute allocation being described. Use to enable or
+    disable compute allocation.
+
+    Default is `Enabled`.
+    """
+    creation_time: datetime | None = ...
+    """Creation time of the compute allocation configuration."""
+    created_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    last_modified_time: datetime | None = ...
+    """Last modified time of the compute allocation configuration."""
+    last_modified_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeContextInput(_SerdeShape):
+    """Dataclass for DescribeContextInput structure."""
+
+    context_name: str | None = ...
+    """The name of the context to describe."""
+
+class DescribeContextInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeContextInput`."""
+
+    context_name: str | None
+    """The name of the context to describe."""
+
+@dataclass(kw_only=True)
+class DescribeContextOutput(_SerdeShape):
+    """Dataclass for DescribeContextOutput structure."""
+
+    context_name: str | None = ...
+    """The name of the context."""
+    context_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the context."""
+    source: ContextSource | None = ...
+    """The source of the context."""
+    context_type: str | None = ...
+    """The type of the context."""
+    description: str | None = ...
+    """The description of the context."""
+    properties: dict[str, str] | None = ...
+    """A list of the context's properties."""
+    creation_time: datetime | None = ...
+    """When the context was created."""
+    created_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    last_modified_time: datetime | None = ...
+    """When the context was last modified."""
+    last_modified_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    lineage_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the lineage group."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDataQualityJobDefinitionInput(_SerdeShape):
+    """Dataclass for DescribeDataQualityJobDefinitionInput structure."""
+
+    job_definition_name: str | None = ...
+    """The name of the data quality monitoring job definition to describe."""
+
+class DescribeDataQualityJobDefinitionInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDataQualityJobDefinitionInput`."""
+
+    job_definition_name: str | None
+    """The name of the data quality monitoring job definition to describe."""
+
+@dataclass(kw_only=True)
+class DescribeDataQualityJobDefinitionOutput(_SerdeShape):
+    """Dataclass for DescribeDataQualityJobDefinitionOutput structure."""
+
+    job_definition_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the data quality monitoring job
+    definition.
+    """
+    job_definition_name: str | None = ...
+    """The name of the data quality monitoring job definition."""
+    creation_time: datetime | None = ...
+    """The time that the data quality monitoring job definition was created."""
+    data_quality_baseline_config: DataQualityBaselineConfig | None = ...
+    """
+    The constraints and baselines for the data quality monitoring job
+    definition.
+    """
+    data_quality_app_specification: DataQualityAppSpecification | None = ...
+    """
+    Information about the container that runs the data quality monitoring
+    job.
+    """
+    data_quality_job_input: DataQualityJobInput | None = ...
+    """
+    The list of inputs for the data quality monitoring job. Currently
+    endpoints are supported.
+    """
+    data_quality_job_output_config: MonitoringOutputConfig | None = ...
+    """The output configuration for monitoring jobs."""
+    job_resources: MonitoringResources | None = ...
+    """Identifies the resources to deploy for a monitoring job."""
+    network_config: MonitoringNetworkConfig | None = ...
+    """The networking configuration for the data quality monitoring job."""
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI
+    can assume to perform tasks on your behalf.
+    """
+    stopping_condition: MonitoringStoppingCondition | None = ...
+    """
+    A time limit for how long the monitoring job is allowed to run before
+    stopping.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDeviceFleetInput(_SerdeShape):
+    """Dataclass for DescribeDeviceFleetInput structure."""
+
+    device_fleet_name: str | None = ...
+    """The name of the fleet."""
+
+class DescribeDeviceFleetInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDeviceFleetInput`."""
+
+    device_fleet_name: str | None
+    """The name of the fleet."""
+
+@dataclass(kw_only=True)
+class DescribeDeviceFleetOutput(_SerdeShape):
+    """Dataclass for DescribeDeviceFleetOutput structure."""
+
+    device_fleet_name: str | None = ...
+    """The name of the fleet."""
+    device_fleet_arn: str | None = ...
+    """The The Amazon Resource Name (ARN) of the fleet."""
+    output_config: EdgeOutputConfig | None = ...
+    """The output configuration for storing sampled data."""
+    description: str | None = ...
+    """A description of the fleet."""
+    creation_time: datetime | None = ...
+    """Timestamp of when the device fleet was created."""
+    last_modified_time: datetime | None = ...
+    """Timestamp of when the device fleet was last updated."""
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) that has access to Amazon Web Services
+    Internet of Things (IoT).
+    """
+    iot_role_alias: str | None = ...
+    """
+    The Amazon Resource Name (ARN) alias created in Amazon Web Services
+    Internet of Things (IoT).
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDeviceInput(_SerdeShape):
+    """Dataclass for DescribeDeviceInput structure."""
+
+    next_token: str | None = ...
+    """Next token of device description."""
+    device_name: str | None = ...
+    """The unique ID of the device."""
+    device_fleet_name: str | None = ...
+    """The name of the fleet the devices belong to."""
+
+class DescribeDeviceInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDeviceInput`."""
+
+    next_token: str | None
+    """Next token of device description."""
+    device_name: str | None
+    """The unique ID of the device."""
+    device_fleet_name: str | None
+    """The name of the fleet the devices belong to."""
+
+@dataclass(kw_only=True)
+class DescribeDeviceOutput(_SerdeShape):
+    """Dataclass for DescribeDeviceOutput structure."""
+
+    device_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the device."""
+    device_name: str | None = ...
+    """The unique identifier of the device."""
+    description: str | None = ...
+    """A description of the device."""
+    device_fleet_name: str | None = ...
+    """The name of the fleet the device belongs to."""
+    iot_thing_name: str | None = ...
+    """
+    The Amazon Web Services Internet of Things (IoT) object thing name
+    associated with the device.
+    """
+    registration_time: datetime | None = ...
+    """The timestamp of the last registration or de-reregistration."""
+    latest_heartbeat: datetime | None = ...
+    """The last heartbeat received from the device."""
+    models: list[EdgeModel] | None = ...
+    """Models on the device."""
+    max_models: int | None = ...
+    """The maximum number of models."""
+    next_token: str | None = ...
+    """
+    The response from the last list when returning a list large enough to
+    need tokening.
+    """
+    agent_version: str | None = ...
+    """Edge Manager agent version."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class DescribeDomainInput(_SerdeShape):
@@ -282,7 +799,6 @@ class DescribeDomainOutput(_SerdeShape):
 
     - `PublicInternetOnly` - Non-EFS traffic is through a VPC managed by
       Amazon SageMaker AI, which allows direct internet access
-
     - `VpcOnly` - All traffic is through the specified VPC and subnets
     """
     home_efs_file_system_kms_key_id: str | None = ...
@@ -569,52 +1085,44 @@ class DescribeEndpointOutput(_SerdeShape):
     The status of the endpoint.
 
     - `OutOfService`: Endpoint is not available to take incoming requests.
-
     - `Creating`:
-      [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
+    [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
       is executing.
-
     - `Updating`:
-      [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html)
+    [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html)
       or
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       is executing.
-
     - `SystemUpdating`: Endpoint is undergoing maintenance and cannot be
       updated or deleted or re-scaled until it has completed. This
       maintenance operation does not change any customer-specified values
       such as VPC config, KMS encryption, model, instance type, or instance
       count.
-
     - `RollingBack`: Endpoint fails to scale up or down or change its
       variant weight and is in the process of rolling back to its previous
       configuration. Once the rollback completes, endpoint returns to an
       `InService` status. This transitional status only applies to an
       endpoint that has autoscaling enabled and is undergoing variant weight
       or capacity changes as part of an
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       call or when the
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       operation is called explicitly.
-
     - `InService`: Endpoint is available to process incoming requests.
-
     - `Deleting`:
-      [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
+    [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
       is executing.
-
     - `Failed`: Endpoint could not be created, updated, or re-scaled. Use
       the `FailureReason` value returned by
-      [DescribeEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpoint.html)
+    [DescribeEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpoint.html)
       for information about the failure.
-      [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
+    [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
       is the only operation that can be performed on a failed endpoint.
-
     - `UpdateRollbackFailed`: Both the rolling deployment and auto-rollback
       failed. Your endpoint is in service with a mix of the old and new
       endpoint configurations. For information about how to remedy this
       issue and restore the endpoint's status to `InService`, see [Rolling
-      Deployments](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-rolling.html).
+    Deployments](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-rolling.html).
     """
     failure_reason: str | None = ...
     """If the status of the endpoint is `Failed`, the reason why it failed."""
@@ -777,14 +1285,10 @@ class DescribeFeatureGroupOutput(_SerdeShape):
     configurations:
 
     - Amazon S3 location of the offline store.
-
     - Configuration of the Glue data catalog.
-
     - Table format of the offline store.
-
     - Option to disable the automatic creation of a Glue table for the
       offline store.
-
     - Encryption configuration.
     """
     throughput_config: ThroughputConfigDescription | None = ...
@@ -828,7 +1332,6 @@ class DescribeFeatureGroupOutput(_SerdeShape):
     `OfflineStore`. This is failure can occur because:
 
     - The `FeatureGroup` could not be created in the `OfflineStore`.
-
     - The `FeatureGroup` could not be deleted from the `OfflineStore`.
     """
     description: str | None = ...
@@ -1437,13 +1940,10 @@ class DescribeImageVersionOutput(_SerdeShape):
 
     - `NOT_PROVIDED`: The maintainers did not provide a status for image
       version stability.
-
     - `STABLE`: The image version is stable.
-
     - `TO_BE_ARCHIVED`: The image version is set to be archived. Custom
       image versions that are set to be archived are automatically archived
       after three months.
-
     - `ARCHIVED`: The image version is archived. Archived image versions are
       not searchable and are no longer actively supported.
     """
@@ -1453,10 +1953,8 @@ class DescribeImageVersionOutput(_SerdeShape):
 
     - `TRAINING`: The image version is compatible with SageMaker AI training
       jobs.
-
     - `INFERENCE`: The image version is compatible with SageMaker AI
       inference jobs.
-
     - `NOTEBOOK_KERNEL`: The image version is compatible with SageMaker AI
       notebook kernels.
     """
@@ -1469,7 +1967,6 @@ class DescribeImageVersionOutput(_SerdeShape):
     Indicates CPU or GPU compatibility.
 
     - `CPU`: The image version is compatible with CPU.
-
     - `GPU`: The image version is compatible with GPU.
     """
     horovod: bool | None = ...
@@ -1586,23 +2083,16 @@ class DescribeInferenceExperimentOutput(_SerdeShape):
     statuses for an inference experiment:
 
     - `Creating` - Amazon SageMaker is creating your experiment.
-
     - `Created` - Amazon SageMaker has finished the creation of your
       experiment and will begin the experiment at the scheduled time.
-
     - `Updating` - When you make changes to your experiment, your experiment
       shows as updating.
-
     - `Starting` - Amazon SageMaker is beginning your experiment.
-
     - `Running` - Your experiment is in progress.
-
     - `Stopping` - Amazon SageMaker is stopping your experiment.
-
     - `Completed` - Your experiment has completed.
-
     - `Cancelled` - When you conclude your experiment early using the
-      [StopInferenceExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_StopInferenceExperiment.html)
+    [StopInferenceExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_StopInferenceExperiment.html)
       API, or if any operation fails with an unexpected error, it shows as
       cancelled.
     """
@@ -1950,7 +2440,6 @@ class DescribeLabelingJobOutput(_SerdeShape):
 
     - Semantic segmentation labeling jobs using automated labeling: 20
       labels
-
     - Box bounding labeling jobs (all): 10 labels
 
     The file is a JSON structure in the following format:
@@ -1963,13 +2452,13 @@ class DescribeLabelingJobOutput(_SerdeShape):
 
     ` {`
 
-    ` "label": "`*`label 1`*`"`
+    ` "label": "label 1"`
 
     ` },`
 
     ` {`
 
-    ` "label": "`*`label 2`*`"`
+    ` "label": "label 2"`
 
     ` },`
 
@@ -1977,7 +2466,7 @@ class DescribeLabelingJobOutput(_SerdeShape):
 
     ` {`
 
-    ` "label": "`*`label n`*`"`
+    ` "label": "label n"`
 
     ` }`
 
@@ -2307,9 +2796,7 @@ class DescribeModelCardExportJobOutput(_SerdeShape):
     The completion status of the model card export job.
 
     - `InProgress`: The model card export job is in progress.
-
     - `Completed`: The model card export job is complete.
-
     - `Failed`: The model card export job failed. To see the reason for the
       failure, see the `FailureReason` field in the response to a
       `DescribeModelCardExportJob` call.
@@ -2360,7 +2847,6 @@ class DescribeModelCardInput(_SerdeShape):
     - `AllData`: Returns the full model card `Content`. This option requires
       `kms:Decrypt` permission on the customer-managed key, if one is
       associated with the model card. This is the default.
-
     - `MetadataOnly`: Returns the model card with sanitized `Content` that
       includes only a small set of unencrypted metadata fields. This option
       does not require `kms:Decrypt` permission. For the list of fields
@@ -2389,7 +2875,6 @@ class DescribeModelCardInputDict(TypedDict, total=False):
     - `AllData`: Returns the full model card `Content`. This option requires
       `kms:Decrypt` permission on the customer-managed key, if one is
       associated with the model card. This is the default.
-
     - `MetadataOnly`: Returns the model card with sanitized `Content` that
       includes only a small set of unencrypted metadata fields. This option
       does not require `kms:Decrypt` permission. For the list of fields
@@ -2419,13 +2904,9 @@ class DescribeModelCardOutput(_SerdeShape):
     following JSON paths, when present in the model card:
 
     - `model_overview.model_id`
-
     - `model_overview.model_name`
-
     - `intended_uses.risk_rating`
-
     - `model_package_details.model_package_group_name`
-
     - `model_package_details.model_package_arn`
 
     All other fields are removed from `Content` when `IncludedData` is
@@ -2441,11 +2922,8 @@ class DescribeModelCardOutput(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -2466,16 +2944,11 @@ class DescribeModelCardOutput(_SerdeShape):
     steps.
 
     - `DeletePending`: Model card deletion request received.
-
     - `DeleteInProgress`: Model card deletion is in progress.
-
     - `ContentDeleted`: Deleted model card content.
-
     - `ExportJobsDeleted`: Deleted all export jobs associated with the model
       card.
-
     - `DeleteCompleted`: Successfully deleted the model card.
-
     - `DeleteFailed`: The model card failed to delete.
     """
     response_metadata: ResponseMetadata = ...
@@ -2682,7 +3155,6 @@ class DescribeModelPackageInput(_SerdeShape):
       unredacted `ModelCard.ModelCardContent`. This option requires
       `kms:Decrypt` permission on the customer-managed key, if one is
       associated with the embedded model card. This is the default.
-
     - `MetadataOnly`: Returns the full model package response, but with the
       embedded `ModelCard.ModelCardContent` sanitized to include only a
       small set of unencrypted metadata fields. This option does not require
@@ -2690,7 +3162,7 @@ class DescribeModelPackageInput(_SerdeShape):
       including `InferenceSpecification`, `ModelMetrics`,
       `DriftCheckBaselines`, and `SecurityConfig`, are returned unchanged.
       For the list of fields preserved within `ModelCardContent`, see
-      [ModelCard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeModelPackage.html#sagemaker-DescribeModelPackage-response-ModelCard).
+    [ModelCard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeModelPackage.html#sagemaker-DescribeModelPackage-response-ModelCard).
 
     If you don't specify a value, SageMaker returns `AllData`.
     """
@@ -2717,7 +3189,6 @@ class DescribeModelPackageInputDict(TypedDict, total=False):
       unredacted `ModelCard.ModelCardContent`. This option requires
       `kms:Decrypt` permission on the customer-managed key, if one is
       associated with the embedded model card. This is the default.
-
     - `MetadataOnly`: Returns the full model package response, but with the
       embedded `ModelCard.ModelCardContent` sanitized to include only a
       small set of unencrypted metadata fields. This option does not require
@@ -2725,7 +3196,7 @@ class DescribeModelPackageInputDict(TypedDict, total=False):
       including `InferenceSpecification`, `ModelMetrics`,
       `DriftCheckBaselines`, and `SecurityConfig`, are returned unchanged.
       For the list of fields preserved within `ModelCardContent`, see
-      [ModelCard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeModelPackage.html#sagemaker-DescribeModelPackage-response-ModelCard).
+    [ModelCard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeModelPackage.html#sagemaker-DescribeModelPackage-response-ModelCard).
 
     If you don't specify a value, SageMaker returns `AllData`.
     """
@@ -2851,13 +3322,9 @@ class DescribeModelPackageOutput(_SerdeShape):
     include only the following JSON paths, when present in the model card:
 
     - `model_overview.model_id`
-
     - `model_overview.model_name`
-
     - `intended_uses.risk_rating`
-
     - `model_package_details.model_package_group_name`
-
     - `model_package_details.model_package_arn`
 
     Because the `ModelPackageModelCard` schema does not include
@@ -2974,11 +3441,8 @@ class DescribeMonitoringScheduleOutput(_SerdeShape):
     the following values.
 
     - `DATA_QUALITY` - The schedule is for a data quality monitoring job.
-
     - `MODEL_QUALITY` - The schedule is for a model quality monitoring job.
-
     - `MODEL_BIAS` - The schedule is for a bias monitoring job.
-
     - `MODEL_EXPLAINABILITY` - The schedule is for an explainability
       monitoring job.
     """
@@ -3185,9 +3649,9 @@ class DescribeNotebookInstanceOutput(_SerdeShape):
 
     Note:
         Lifecycle configurations need root access to be able to set up a
-        notebook instance. Because of this, lifecycle configurations associated
-        with a notebook instance always run with root access even if you disable
-        root access for users.
+        notebook instance. Because of this, lifecycle configurations
+        associated with a notebook instance always run with root access even
+        if you disable root access for users.
     """
     platform_identifier: str | None = ...
     """The platform identifier of the notebook instance runtime environment."""
@@ -3340,22 +3804,15 @@ class DescribePartnerAppOutput(_SerdeShape):
 
     - Creating: SageMaker AI is creating the partner AI app. The partner AI
       app is not available during creation.
-
     - Updating: SageMaker AI is updating the partner AI app. The partner AI
       app is not available when updating.
-
     - Deleting: SageMaker AI is deleting the partner AI app. The partner AI
       app is not available during deletion.
-
     - Available: The partner AI app is provisioned and accessible.
-
     - Failed: The partner AI app is in a failed state and isn't available.
       SageMaker AI is investigating the issue. For further guidance, contact
       Amazon Web Services Support.
-
-    - UpdateFailed: The partner AI app couldn't be updated but is
-      available.
-
+    - UpdateFailed: The partner AI app couldn't be updated but is available.
     - Deleted: The partner AI app is permanently deleted and not available.
     """
     creation_time: datetime | None = ...
@@ -3392,7 +3849,6 @@ class DescribePartnerAppOutput(_SerdeShape):
 
     - `IAM`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM identity.
-
     - `IDC`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM Identity Center identity.
     """
@@ -3964,9 +4420,7 @@ class DescribeSpaceOutput(_SerdeShape):
     The following application types are supported:
 
     - Studio Classic: `&redirect=JupyterServer`
-
     - JupyterLab: `&redirect=JupyterLab`
-
     - Code Editor, based on Code-OSS, Visual Studio Code - Open Source:
       `&redirect=CodeEditor`
     """
@@ -4105,15 +4559,11 @@ class DescribeTrainingJobOutput(_SerdeShape):
     SageMaker provides the following training job statuses:
 
     - `InProgress` - The training is in progress.
-
     - `Completed` - The training job has completed.
-
     - `Failed` - The training job has failed. To see the reason for the
       failure, see the `FailureReason` field in the response to a
       `DescribeTrainingJobResponse` call.
-
     - `Stopping` - The training job is stopping.
-
     - `Stopped` - The training job has stopped.
 
     For more detailed information, see `SecondaryStatus`.
@@ -4131,19 +4581,14 @@ class DescribeTrainingJobOutput(_SerdeShape):
     InProgress
 
     :   - `Starting` - Starting the training job.
-
         - `Pending` - The training job is waiting for compute capacity or
           compute resource provision.
-
         - `Downloading` - An optional stage for algorithms that support
           `File` training input mode. It indicates that data is being
           downloaded to the ML storage volumes.
-
         - `Training` - Training is in progress.
-
         - `Interrupted` - The job stopped because the managed spot training
           instances were interrupted.
-
         - `Uploading` - Training is complete and the model artifacts are
           being uploaded to the S3 location.
 
@@ -4161,10 +4606,8 @@ class DescribeTrainingJobOutput(_SerdeShape):
 
     :   - `MaxRuntimeExceeded` - The job stopped because it exceeded the
           maximum allowed runtime.
-
         - `MaxWaitTimeExceeded` - The job stopped because it exceeded the
           maximum allowed wait time.
-
         - `Stopped` - The training job has stopped.
 
     Stopping
@@ -4177,9 +4620,7 @@ class DescribeTrainingJobOutput(_SerdeShape):
     We no longer support the following secondary statuses:
 
     - `LaunchingMLInstances`
-
     - `PreparingTraining`
-
     - `DownloadingTrainingImage`
     """
     failure_reason: str | None = ...
@@ -4326,11 +4767,12 @@ class DescribeTrainingJobOutput(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     debug_rule_configurations: list[DebugRuleConfiguration] | None = ...
     """
@@ -4370,11 +4812,11 @@ class DescribeTrainingJobOutput(_SerdeShape):
 
     Warning:
         Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of the
-        shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by security-sensitive information included in the request
-        environment variable or plain text fields.
+        access IDs, secrets, or tokens in any environment fields. As part of
+        the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by security-sensitive information included
+        in the request environment variable or plain text fields.
     """
     retry_strategy: RetryStrategy | None = ...
     """
@@ -4487,8 +4929,7 @@ class DescribeTrainingPlanOutput(_SerdeShape):
     The current status of the training plan (e.g., Pending, Active,
     Expired). To see the complete list of status values available for a
     training plan, refer to the `Status` attribute within the
-    ` `[`TrainingPlanSummary`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_TrainingPlanSummary.html)` `
-    object.
+    ` TrainingPlanSummary ` object.
     """
     status_message: str | None = ...
     """
@@ -4539,13 +4980,10 @@ class DescribeTrainingPlanOutput(_SerdeShape):
 
     - SageMaker training jobs use the capacity to schedule and run training
       jobs.
-
     - HyperPod clusters use the capacity to provide compute resources to a
       cluster's instance group.
-
     - SageMaker endpoints use the capacity to provide compute resources for
       model deployment.
-
     - Studio apps use the capacity to launch JupyterLab and Code Editor
       apps.
 
@@ -4556,10 +4994,9 @@ class DescribeTrainingPlanOutput(_SerdeShape):
     resource_associations: list[ResourceAssociation] | None = ...
     """
     The target resources that the training plan is associated with by using
-    ` `[`UpdateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html)` `,
-    and the status of each association. The target resource that the plan
-    was bought for isn't included. A target resource that can use the
-    plan's capacity without an association appears only in
+    ` UpdateTrainingPlan `, and the status of each association. The target
+    resource that the plan was bought for isn't included. A target resource
+    that can use the plan's capacity without an association appears only in
     `TargetResources`.
     """
     reserved_capacity_summaries: list[ReservedCapacitySummary] | None = ...
@@ -4720,11 +5157,12 @@ class DescribeTransformJobOutput(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4770,9 +5208,7 @@ class DescribeTrialComponentOutput(_SerdeShape):
     The status of the component. States include:
 
     - InProgress
-
     - Completed
-
     - Failed
     """
     start_time: datetime | None = ...
@@ -5052,8 +5488,8 @@ class Destination(_SerdeShape):
 
     Unknown
 
-    :   SageMaker AI couldn't check the destination, for example because
-        you aren't allowed to describe it or the check timed out. The
+    :   SageMaker AI couldn't check the destination, for example because you
+        aren't allowed to describe it or the check timed out. The
         destination might still be serving.
     """
 
@@ -5089,8 +5525,8 @@ class DestinationDict(TypedDict, total=False):
 
     Unknown
 
-    :   SageMaker AI couldn't check the destination, for example because
-        you aren't allowed to describe it or the check timed out. The
+    :   SageMaker AI couldn't check the destination, for example because you
+        aren't allowed to describe it or the check timed out. The
         destination might still be serving.
     """
 
@@ -5199,17 +5635,18 @@ class DetailedObservabilityConfig(_SerdeShape):
     for example because the role lacks this permission, SageMaker drops the
     metrics, and the training job continues.
 
-    For the Regions where detailed metrics are available, see [Supported AWS
+    For the Regions where detailed metrics are available, see [Supported
+    Amazon Web Services
     Regions](https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions).
     Detailed metrics aren't supported for serverless training jobs, Amazon
     Nova training jobs, or training jobs that use a built-in algorithm or an
-    AWS Marketplace algorithm. They also aren't supported for training jobs
-    that another job or platform creates, such as hyperparameter tuning
-    jobs.
+    Amazon Web Services Marketplace algorithm. They also aren't supported
+    for training jobs that another job or platform creates, such as
+    hyperparameter tuning jobs.
 
     If a training job uses more than one instance type, at least one of them
-    must meet a metric group's instance type requirement. Only the
-    instances that meet it collect that metric group.
+    must meet a metric group's instance type requirement. Only the instances
+    that meet it collect that metric group.
 
     For more information, see [Amazon SageMaker AI detailed observability
     for training
@@ -5403,11 +5840,12 @@ class DirectDeploySettings(_SerdeShape):
     The model deployment settings for the SageMaker Canvas application.
 
     Note:
-        In order to enable model deployment for Canvas, the SageMaker Domain's
-        or user profile's Amazon Web Services IAM execution role must have the
-        `AmazonSageMakerCanvasDirectDeployAccess` policy attached. You can also
-        turn on model deployment permissions through the SageMaker Domain's or
-        user profile's settings in the SageMaker console.
+        In order to enable model deployment for Canvas, the SageMaker
+        Domain's or user profile's Amazon Web Services IAM execution role
+        must have the `AmazonSageMakerCanvasDirectDeployAccess` policy
+        attached. You can also turn on model deployment permissions through
+        the SageMaker Domain's or user profile's settings in the SageMaker
+        console.
     """
 
     status: str | None = ...
@@ -5488,10 +5926,7 @@ class DisassociateTrialComponentOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DockerSettings(_SerdeShape):
-    """
-    A collection of settings that configure the domain's Docker
-    interaction.
-    """
+    """A collection of settings that configure the domain's Docker interaction."""
 
     enable_docker_access: str | None = ...
     """Indicates whether the domain can access Docker."""
@@ -5568,10 +6003,7 @@ class DomainSettings(_SerdeShape):
     Services services.
     """
     docker_settings: DockerSettings | None = ...
-    """
-    A collection of settings that configure the domain's Docker
-    interaction.
-    """
+    """A collection of settings that configure the domain's Docker interaction."""
     amazon_q_settings: AmazonQSettings | None = ...
     """
     A collection of settings that configure the Amazon Q experience within
@@ -5624,10 +6056,7 @@ class DomainSettingsDict(TypedDict, total=False):
     Services services.
     """
     docker_settings: DockerSettings | DockerSettingsDict | None
-    """
-    A collection of settings that configure the domain's Docker
-    interaction.
-    """
+    """A collection of settings that configure the domain's Docker interaction."""
     amazon_q_settings: AmazonQSettings | AmazonQSettingsDict | None
     """
     A collection of settings that configure the Amazon Q experience within
@@ -5681,10 +6110,7 @@ class DomainSettingsForUpdate(_SerdeShape):
     Services services.
     """
     docker_settings: DockerSettings | None = ...
-    """
-    A collection of settings that configure the domain's Docker
-    interaction.
-    """
+    """A collection of settings that configure the domain's Docker interaction."""
     amazon_q_settings: AmazonQSettings | None = ...
     """
     A collection of settings that configure the Amazon Q experience within
@@ -5739,10 +6165,7 @@ class DomainSettingsForUpdateDict(TypedDict, total=False):
     Services services.
     """
     docker_settings: DockerSettings | DockerSettingsDict | None
-    """
-    A collection of settings that configure the domain's Docker
-    interaction.
-    """
+    """A collection of settings that configure the domain's Docker interaction."""
     amazon_q_settings: AmazonQSettings | AmazonQSettingsDict | None
     """
     A collection of settings that configure the Amazon Q experience within
@@ -5950,8 +6373,8 @@ class Ec2CapacityReservation(_SerdeShape):
 
     ec2_capacity_reservation_id: str | None = ...
     """
-    The unique identifier for an EC2 capacity reservation that's part of
-    the ML capacity reservation.
+    The unique identifier for an EC2 capacity reservation that's part of the
+    ML capacity reservation.
     """
     total_instance_count: int | None = ...
     """
@@ -6152,7 +6575,7 @@ class EdgeOutputConfig(_SerdeShape):
 
     - `ComponentName` (optional) - Name of the GreenGrass V2 component. If
       not specified, the default name generated consists of
-      \"SagemakerEdgeManager\" and the name of your SageMaker Edge Manager
+      "SagemakerEdgeManager" and the name of your SageMaker Edge Manager
       packaging job.
 
     - `ComponentDescription` (optional) - Description of the component.
@@ -6160,11 +6583,11 @@ class EdgeOutputConfig(_SerdeShape):
     - `ComponentVersion` (optional) - The version of the component.
 
       Note:
-        Amazon Web Services IoT Greengrass uses semantic versions for
-        components. Semantic versions follow a *major.minor.patch* number
-        system. For example, version 1.0.0 represents the first major release
-        for a component. For more information, see the [semantic version
-        specification](https://semver.org/).
+          Amazon Web Services IoT Greengrass uses semantic versions for
+          components. Semantic versions follow a *major.minor.patch* number
+          system. For example, version 1.0.0 represents the first major
+          release for a component. For more information, see the [semantic
+          version specification](https://semver.org/).
 
     - `PlatformOS` (optional) - The name of the operating system for the
       platform. Supported platforms include Windows and Linux.
@@ -6203,7 +6626,7 @@ class EdgeOutputConfigDict(TypedDict, total=False):
 
     - `ComponentName` (optional) - Name of the GreenGrass V2 component. If
       not specified, the default name generated consists of
-      \"SagemakerEdgeManager\" and the name of your SageMaker Edge Manager
+      "SagemakerEdgeManager" and the name of your SageMaker Edge Manager
       packaging job.
 
     - `ComponentDescription` (optional) - Description of the component.
@@ -6211,11 +6634,11 @@ class EdgeOutputConfigDict(TypedDict, total=False):
     - `ComponentVersion` (optional) - The version of the component.
 
       Note:
-        Amazon Web Services IoT Greengrass uses semantic versions for
-        components. Semantic versions follow a *major.minor.patch* number
-        system. For example, version 1.0.0 represents the first major release
-        for a component. For more information, see the [semantic version
-        specification](https://semver.org/).
+          Amazon Web Services IoT Greengrass uses semantic versions for
+          components. Semantic versions follow a *major.minor.patch* number
+          system. For example, version 1.0.0 represents the first major
+          release for a component. For more information, see the [semantic
+          version specification](https://semver.org/).
 
     - `PlatformOS` (optional) - The name of the operating system for the
       platform. Supported platforms include Windows and Linux.
@@ -6329,8 +6752,8 @@ class EFSFileSystemConfigDict(TypedDict, total=False):
 class EmrServerlessComputeConfig(_SerdeShape):
     """
     Note:
-        This data type is intended for use exclusively by SageMaker Canvas and
-        cannot be used in other contexts at the moment.
+        This data type is intended for use exclusively by SageMaker Canvas
+        and cannot be used in other contexts at the moment.
 
     Specifies the compute configuration for the EMR Serverless job.
     """
@@ -6340,8 +6763,8 @@ class EmrServerlessComputeConfig(_SerdeShape):
     The ARN of the IAM role granting the AutoML job V2 the necessary
     permissions access policies to list, connect to, or manage EMR
     Serverless jobs. For detailed information about the required permissions
-    of this role, see \"How to configure AutoML to initiate a remote job on
-    EMR Serverless for large datasets\" in [Create a regression or
+    of this role, see "How to configure AutoML to initiate a remote job on
+    EMR Serverless for large datasets" in [Create a regression or
     classification job for tabular data using the AutoML
     API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html)
     or [Create an AutoML job for time-series forecasting using the
@@ -6356,8 +6779,8 @@ class EmrServerlessComputeConfigDict(TypedDict, total=False):
     The ARN of the IAM role granting the AutoML job V2 the necessary
     permissions access policies to list, connect to, or manage EMR
     Serverless jobs. For detailed information about the required permissions
-    of this role, see \"How to configure AutoML to initiate a remote job on
-    EMR Serverless for large datasets\" in [Create a regression or
+    of this role, see "How to configure AutoML to initiate a remote job on
+    EMR Serverless for large datasets" in [Create a regression or
     classification job for tabular data using the AutoML
     API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html)
     or [Create an AutoML job for time-series forecasting using the
@@ -6837,44 +7260,37 @@ class EndpointSummary(_SerdeShape):
     The status of the endpoint.
 
     - `OutOfService`: Endpoint is not available to take incoming requests.
-
     - `Creating`:
-      [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
+    [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
       is executing.
-
     - `Updating`:
-      [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html)
+    [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html)
       or
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       is executing.
-
     - `SystemUpdating`: Endpoint is undergoing maintenance and cannot be
       updated or deleted or re-scaled until it has completed. This
       maintenance operation does not change any customer-specified values
       such as VPC config, KMS encryption, model, instance type, or instance
       count.
-
     - `RollingBack`: Endpoint fails to scale up or down or change its
       variant weight and is in the process of rolling back to its previous
       configuration. Once the rollback completes, endpoint returns to an
       `InService` status. This transitional status only applies to an
       endpoint that has autoscaling enabled and is undergoing variant weight
       or capacity changes as part of an
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       call or when the
-      [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+    [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
       operation is called explicitly.
-
     - `InService`: Endpoint is available to process incoming requests.
-
     - `Deleting`:
-      [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
+    [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
       is executing.
-
     - `Failed`: Endpoint could not be created, updated, or re-scaled. Use
       `DescribeEndpointOutput$FailureReason` for information about the
       failure.
-      [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
+    [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html)
       is the only operation that can be performed on a failed endpoint.
 
     To get a list of endpoints with a specified status, use the
@@ -7204,11 +7620,12 @@ class ExperimentConfig(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
 
     experiment_name: str | None = ...
@@ -7405,8 +7822,8 @@ class ExtensionDetails(_SerdeShape):
 
     UpdateFailed
 
-    :   SageMaker HyperPod couldn't apply the update on any of the
-        cluster's nodes.
+    :   SageMaker HyperPod couldn't apply the update on any of the cluster's
+        nodes.
 
     Deleting
 
@@ -7480,8 +7897,8 @@ class ExtensionHealthIssueCode(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class ExtensionNodeSummary(_SerdeShape):
     """
-    A summary of an extension's installation across the nodes of a
-    SageMaker HyperPod cluster.
+    A summary of an extension's installation across the nodes of a SageMaker
+    HyperPod cluster.
     """
 
     total_count: int | None = ...
@@ -7492,8 +7909,8 @@ class ExtensionNodeSummary(_SerdeShape):
     """
     active_count: int | None = ...
     """
-    The number of nodes that are running the extension's current version
-    and configuration. Nodes that report the extension as unhealthy aren't
+    The number of nodes that are running the extension's current version and
+    configuration. Nodes that report the extension as unhealthy aren't
     counted. While SageMaker HyperPod creates or updates the extension,
     `ActiveCount` is lower than `TotalCount`. To see why nodes aren't
     counted, see `Health` in `DescribeClusterExtension`.
@@ -7574,7 +7991,6 @@ class FeatureDefinition(_SerdeShape):
     The name:
 
     - Must start with an alphanumeric character.
-
     - Can only include alphanumeric characters, underscores, and hyphens.
       Spaces are not allowed.
     """
@@ -7589,9 +8005,7 @@ class FeatureDefinition(_SerdeShape):
     have the same feature type (`String`, `Integral`, or `Fractional`).
 
     - `List`: An ordered collection of elements.
-
     - `Set`: An unordered collection of unique elements.
-
     - `Vector`: A specialized list that represents a fixed-size array of
       elements. The vector dimension is determined by you. Must have
       elements with fractional feature types.
@@ -7611,7 +8025,6 @@ class FeatureDefinitionDict(TypedDict, total=False):
     The name:
 
     - Must start with an alphanumeric character.
-
     - Can only include alphanumeric characters, underscores, and hyphens.
       Spaces are not allowed.
     """
@@ -7626,9 +8039,7 @@ class FeatureDefinitionDict(TypedDict, total=False):
     have the same feature type (`String`, `Integral`, or `Fractional`).
 
     - `List`: An ordered collection of elements.
-
     - `Set`: An unordered collection of unique elements.
-
     - `Vector`: A specialized list that represents a fixed-size array of
       elements. The vector dimension is determined by you. Must have
       elements with fractional feature types.
@@ -7818,528 +8229,3 @@ class FeatureType(UnknownEnumMixin, StrEnum):
     INTEGRAL = "Integral"
     FRACTIONAL = "Fractional"
     STRING = "String"
-
-@dataclass(kw_only=True)
-class FileSource(_SerdeShape):
-    """Contains details regarding the file source."""
-
-    content_type: str | None = ...
-    """The type of content stored in the file source."""
-    content_digest: str | None = ...
-    """The digest of the file source."""
-    s3_uri: str | None = ...
-    """The Amazon S3 URI for the file source."""
-
-class FileSourceDict(TypedDict, total=False):
-    """Dictionary form of `FileSource`."""
-
-    content_type: str | None
-    """The type of content stored in the file source."""
-    content_digest: str | None
-    """The digest of the file source."""
-    s3_uri: str | None
-    """The Amazon S3 URI for the file source."""
-
-class FileSystemAccessMode(UnknownEnumMixin, StrEnum):
-    RW = "rw"
-    RO = "ro"
-
-@dataclass(kw_only=True)
-class FileSystemConfig(_SerdeShape):
-    """
-    The Amazon Elastic File System storage configuration for a SageMaker AI
-    image.
-    """
-
-    mount_path: str | None = ...
-    """
-    The path within the image to mount the user's EFS home directory. The
-    directory should be empty. If not specified, defaults to
-    */home/sagemaker-user*.
-    """
-    default_uid: int | None = ...
-    """The default POSIX user ID (UID). If not specified, defaults to `1000`."""
-    default_gid: int | None = ...
-    """The default POSIX group ID (GID). If not specified, defaults to `100`."""
-
-class FileSystemConfigDict(TypedDict, total=False):
-    """Dictionary form of `FileSystemConfig`."""
-
-    mount_path: str | None
-    """
-    The path within the image to mount the user's EFS home directory. The
-    directory should be empty. If not specified, defaults to
-    */home/sagemaker-user*.
-    """
-    default_uid: int | None
-    """The default POSIX user ID (UID). If not specified, defaults to `1000`."""
-    default_gid: int | None
-    """The default POSIX group ID (GID). If not specified, defaults to `100`."""
-
-@dataclass(kw_only=True)
-class FileSystemDataSource(_SerdeShape):
-    """Specifies a file system data source for a channel."""
-
-    file_system_id: str | None = ...
-    """The file system id."""
-    file_system_access_mode: str | None = ...
-    """
-    The access mode of the mount of the directory associated with the
-    channel. A directory can be mounted either in `ro` (read-only) or `rw`
-    (read-write) mode.
-    """
-    file_system_type: str | None = ...
-    """The file system type."""
-    directory_path: str | None = ...
-    """The full path to the directory to associate with the channel."""
-
-class FileSystemDataSourceDict(TypedDict, total=False):
-    """Dictionary form of `FileSystemDataSource`."""
-
-    file_system_id: str | None
-    """The file system id."""
-    file_system_access_mode: str | None
-    """
-    The access mode of the mount of the directory associated with the
-    channel. A directory can be mounted either in `ro` (read-only) or `rw`
-    (read-write) mode.
-    """
-    file_system_type: str | None
-    """The file system type."""
-    directory_path: str | None
-    """The full path to the directory to associate with the channel."""
-
-class FileSystemType(UnknownEnumMixin, StrEnum):
-    EFS = "EFS"
-    FSXLUSTRE = "FSxLustre"
-
-class FillingType(UnknownEnumMixin, StrEnum):
-    FRONTFILL = "frontfill"
-    MIDDLEFILL = "middlefill"
-    BACKFILL = "backfill"
-    FUTUREFILL = "futurefill"
-    FRONTFILL_VALUE = "frontfill_value"
-    MIDDLEFILL_VALUE = "middlefill_value"
-    BACKFILL_VALUE = "backfill_value"
-    FUTUREFILL_VALUE = "futurefill_value"
-
-@dataclass(kw_only=True)
-class Filter(_SerdeShape):
-    """
-    A conditional statement for a search expression that includes a resource
-    property, a Boolean operator, and a value. Resources that match the
-    statement are returned in the results from the
-    [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html)
-    API.
-
-    If you specify a `Value`, but not an `Operator`, SageMaker uses the
-    equals operator.
-
-    In search, there are several property types:
-
-    Metrics
-
-    :   To define a metric filter, enter a value using the form
-        `"Metrics.<name>"`, where `<name>` is a metric name. For example,
-        the following filter searches for training jobs with an `"accuracy"`
-        metric greater than `"0.9"`:
-
-        `{`
-
-        `"Name": "Metrics.accuracy",`
-
-        `"Operator": "GreaterThan",`
-
-        `"Value": "0.9"`
-
-        `}`
-
-    HyperParameters
-
-    :   To define a hyperparameter filter, enter a value with the form
-        `"HyperParameters.<name>"`. Decimal hyperparameter values are
-        treated as a decimal in a comparison if the specified `Value` is
-        also a decimal value. If the specified `Value` is an integer, the
-        decimal hyperparameter values are treated as integers. For example,
-        the following filter is satisfied by training jobs with a
-        `"learning_rate"` hyperparameter that is less than `"0.5"`:
-
-        ` {`
-
-        ` "Name": "HyperParameters.learning_rate",`
-
-        ` "Operator": "LessThan",`
-
-        ` "Value": "0.5"`
-
-        ` }`
-
-    Tags
-
-    :   To define a tag filter, enter a value with the form `Tags.<key>`.
-    """
-
-    name: str | None = ...
-    """
-    A resource property name. For example, `TrainingJobName`. For valid
-    property names, see
-    [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html).
-    You must specify a valid property for the resource.
-    """
-    operator: str | None = ...
-    """
-    A Boolean binary operator that is used to evaluate the filter. The
-    operator field contains one of the following values:
-
-    Equals
-
-    :   The value of `Name` equals `Value`.
-
-    NotEquals
-
-    :   The value of `Name` doesn't equal `Value`.
-
-    Exists
-
-    :   The `Name` property exists.
-
-    NotExists
-
-    :   The `Name` property does not exist.
-
-    GreaterThan
-
-    :   The value of `Name` is greater than `Value`. Not supported for text
-        properties.
-
-    GreaterThanOrEqualTo
-
-    :   The value of `Name` is greater than or equal to `Value`. Not
-        supported for text properties.
-
-    LessThan
-
-    :   The value of `Name` is less than `Value`. Not supported for text
-        properties.
-
-    LessThanOrEqualTo
-
-    :   The value of `Name` is less than or equal to `Value`. Not supported
-        for text properties.
-
-    In
-
-    :   The value of `Name` is one of the comma delimited strings in
-        `Value`. Only supported for text properties.
-
-    Contains
-
-    :   The value of `Name` contains the string `Value`. Only supported for
-        text properties.
-
-        A `SearchExpression` can include the `Contains` operator multiple
-        times when the value of `Name` is one of the following:
-
-        - `Experiment.DisplayName`
-
-        - `Experiment.ExperimentName`
-
-        - `Experiment.Tags`
-
-        - `Trial.DisplayName`
-
-        - `Trial.TrialName`
-
-        - `Trial.Tags`
-
-        - `TrialComponent.DisplayName`
-
-        - `TrialComponent.TrialComponentName`
-
-        - `TrialComponent.Tags`
-
-        - `TrialComponent.InputArtifacts`
-
-        - `TrialComponent.OutputArtifacts`
-
-        A `SearchExpression` can include only one `Contains` operator for
-        all other values of `Name`. In these cases, if you include multiple
-        `Contains` operators in the `SearchExpression`, the result is the
-        following error message:
-        \"`'CONTAINS' operator usage limit of 1 exceeded.`\"
-    """
-    value: str | None = ...
-    """
-    A value used with `Name` and `Operator` to determine which resources
-    satisfy the filter's condition. For numerical properties, `Value` must
-    be an integer or floating-point decimal. For timestamp properties,
-    `Value` must be an ISO 8601 date-time string of the following format:
-    `YYYY-mm-dd'T'HH:MM:SS`.
-    """
-
-class FilterDict(TypedDict, total=False):
-    """Dictionary form of `Filter`."""
-
-    name: str | None
-    """
-    A resource property name. For example, `TrainingJobName`. For valid
-    property names, see
-    [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html).
-    You must specify a valid property for the resource.
-    """
-    operator: str | None
-    """
-    A Boolean binary operator that is used to evaluate the filter. The
-    operator field contains one of the following values:
-
-    Equals
-
-    :   The value of `Name` equals `Value`.
-
-    NotEquals
-
-    :   The value of `Name` doesn't equal `Value`.
-
-    Exists
-
-    :   The `Name` property exists.
-
-    NotExists
-
-    :   The `Name` property does not exist.
-
-    GreaterThan
-
-    :   The value of `Name` is greater than `Value`. Not supported for text
-        properties.
-
-    GreaterThanOrEqualTo
-
-    :   The value of `Name` is greater than or equal to `Value`. Not
-        supported for text properties.
-
-    LessThan
-
-    :   The value of `Name` is less than `Value`. Not supported for text
-        properties.
-
-    LessThanOrEqualTo
-
-    :   The value of `Name` is less than or equal to `Value`. Not supported
-        for text properties.
-
-    In
-
-    :   The value of `Name` is one of the comma delimited strings in
-        `Value`. Only supported for text properties.
-
-    Contains
-
-    :   The value of `Name` contains the string `Value`. Only supported for
-        text properties.
-
-        A `SearchExpression` can include the `Contains` operator multiple
-        times when the value of `Name` is one of the following:
-
-        - `Experiment.DisplayName`
-
-        - `Experiment.ExperimentName`
-
-        - `Experiment.Tags`
-
-        - `Trial.DisplayName`
-
-        - `Trial.TrialName`
-
-        - `Trial.Tags`
-
-        - `TrialComponent.DisplayName`
-
-        - `TrialComponent.TrialComponentName`
-
-        - `TrialComponent.Tags`
-
-        - `TrialComponent.InputArtifacts`
-
-        - `TrialComponent.OutputArtifacts`
-
-        A `SearchExpression` can include only one `Contains` operator for
-        all other values of `Name`. In these cases, if you include multiple
-        `Contains` operators in the `SearchExpression`, the result is the
-        following error message:
-        \"`'CONTAINS' operator usage limit of 1 exceeded.`\"
-    """
-    value: str | None
-    """
-    A value used with `Name` and `Operator` to determine which resources
-    satisfy the filter's condition. For numerical properties, `Value` must
-    be an integer or floating-point decimal. For timestamp properties,
-    `Value` must be an ISO 8601 date-time string of the following format:
-    `YYYY-mm-dd'T'HH:MM:SS`.
-    """
-
-@dataclass(kw_only=True)
-class FinalAutoMLJobObjectiveMetric(_SerdeShape):
-    """The best candidate result from an AutoML training job."""
-
-    type: str | None = ...
-    """The type of metric with the best result."""
-    metric_name: str | None = ...
-    """
-    The name of the metric with the best result. For a description of the
-    possible objective metrics, see
-    [AutoMLJobObjective$MetricName](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLJobObjective.html).
-    """
-    value: float | None = ...
-    """The value of the metric with the best result."""
-    standard_metric_name: str | None = ...
-    """
-    The name of the standard metric. For a description of the standard
-    metrics, see [Autopilot candidate
-    metrics](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html#autopilot-metrics).
-    """
-
-@dataclass(kw_only=True)
-class FinalHyperParameterTuningJobObjectiveMetric(_SerdeShape):
-    """
-    Shows the latest objective metric emitted by a training job that was
-    launched by a hyperparameter tuning job. You define the objective metric
-    in the `HyperParameterTuningJobObjective` parameter of
-    [HyperParameterTuningJobConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html).
-    """
-
-    type: str | None = ...
-    """
-    Select if you want to minimize or maximize the objective metric during
-    hyperparameter tuning.
-    """
-    metric_name: str | None = ...
-    """
-    The name of the objective metric. For SageMaker built-in algorithms,
-    metrics are defined per algorithm. See the [metrics for
-    XGBoost](https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost-tuning.html)
-    as an example. You can also use a custom algorithm for training and
-    define your own metrics. For more information, see [Define metrics and
-    environment
-    variables](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-metrics-variables.html).
-    """
-    value: float | None = ...
-    """The value of the objective metric."""
-
-class FlatInvocations(UnknownEnumMixin, StrEnum):
-    CONTINUE_ = "Continue"
-    STOP = "Stop"
-
-@dataclass(kw_only=True)
-class FlowDefinitionOutputConfig(_SerdeShape):
-    """Contains information about where human output will be stored."""
-
-    s3_output_path: str | None = ...
-    """
-    The Amazon S3 path where the object containing human output will be made
-    available.
-
-    To learn more about the format of Amazon A2I output data, see [Amazon
-    A2I Output
-    Data](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-output-data.html).
-    """
-    kms_key_id: str | None = ...
-    """
-    The Amazon Key Management Service (KMS) key ID for server-side
-    encryption.
-    """
-
-class FlowDefinitionOutputConfigDict(TypedDict, total=False):
-    """Dictionary form of `FlowDefinitionOutputConfig`."""
-
-    s3_output_path: str | None
-    """
-    The Amazon S3 path where the object containing human output will be made
-    available.
-
-    To learn more about the format of Amazon A2I output data, see [Amazon
-    A2I Output
-    Data](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-output-data.html).
-    """
-    kms_key_id: str | None
-    """
-    The Amazon Key Management Service (KMS) key ID for server-side
-    encryption.
-    """
-
-class FlowDefinitionStatus(UnknownEnumMixin, StrEnum):
-    INITIALIZING = "Initializing"
-    ACTIVE = "Active"
-    FAILED = "Failed"
-    DELETING = "Deleting"
-
-@dataclass(kw_only=True)
-class FlowDefinitionSummary(_SerdeShape):
-    """Contains summary information about the flow definition."""
-
-    flow_definition_name: str | None = ...
-    """The name of the flow definition."""
-    flow_definition_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the flow definition."""
-    flow_definition_status: str | None = ...
-    """The status of the flow definition. Valid values:"""
-    creation_time: datetime | None = ...
-    """The timestamp when SageMaker created the flow definition."""
-    failure_reason: str | None = ...
-    """
-    The reason why the flow definition creation failed. A failure reason is
-    returned only when the flow definition status is `Failed`.
-    """
-
-@dataclass(kw_only=True)
-class ForEachSelectorResult(_SerdeShape):
-    """
-    The result of the selector that identifies an iteration of a ForEach
-    step.
-    """
-
-    step_name: str | None = ...
-    """The name of the step associated with the iteration."""
-    index: int | None = ...
-    """The index of the iteration within the ForEach step."""
-
-class ForEachStatus(UnknownEnumMixin, StrEnum):
-    """
-    The status of a ForEach step execution. Valid values are:
-
-    - `Succeeded` indicates that the ForEach step execution completed
-      successfully.
-
-    - `Failed` indicates that the ForEach step execution failed.
-
-    - `Stopped` indicates that the ForEach step execution was stopped.
-    """
-
-    SUCCEEDED = "Succeeded"
-    FAILED = "Failed"
-    STOPPED = "Stopped"
-
-@dataclass(kw_only=True)
-class ForEachStepMetadata(_SerdeShape):
-    """
-    The status, the iteration-step counts, and the selector information for
-    a ForEach step execution.
-    """
-
-    status: str | None = ...
-    """The status of the ForEach step execution."""
-    input_item_count: int | None = ...
-    """The number of input items that the ForEach step iterates over."""
-    total_step_count: int | None = ...
-    """
-    The total number of steps generated across all iterations of the ForEach
-    step.
-    """
-    succeeded_step_count: int | None = ...
-    """The number of iteration steps that completed successfully."""
-    failed_step_count: int | None = ...
-    """The number of iteration steps that failed."""
-    stopped_step_count: int | None = ...
-    """The number of iteration steps that were stopped."""
-    selector: ForEachSelectorResult | None = ...
-    """Identifies the body step and iteration selected within the ForEach step."""

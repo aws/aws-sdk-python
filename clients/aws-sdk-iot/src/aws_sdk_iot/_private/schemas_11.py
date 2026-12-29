@@ -17,7 +17,6 @@ _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _me = "message"
@@ -264,8 +263,6 @@ _GPIe = "GetPercentilesInput"
 _cGPRom = "com.amazonaws.iot#GetPercentilesRequest"
 _per = "percents"
 _PVe = "PercentValue"
-_PP = "PercentPair"
-_perc = "percent"
 _GPOe = "GetPercentilesOutput"
 _cGPRoma = "com.amazonaws.iot#GetPercentilesResponse"
 _perce = "percentiles"
@@ -1206,12 +1203,3 @@ GET_PERCENTILES: StaticOperationSchema = (
 )
 
 PERCENT_VALUE: StaticSchema = (10, n0, _PVe, {_sm: 0})
-
-PERCENT_PAIR: StaticSchema = (
-    18,
-    n0,
-    _PP,
-    0,
-    (_perc, _v),
-    ((PERCENT, {_sm: 0}), (PERCENT_VALUE, {_sm: 0})),
-)

@@ -16,10 +16,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _RA = "RoleArn"
@@ -322,11 +322,11 @@ DB_SUBNET_GROUP_NOT_ALLOWED_FAULT: StaticSchema = (
     n0,
     _DBSGNAF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSubnetGroupNotAllowedFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -604,11 +604,11 @@ DB_PROXY_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBPAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBProxyAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -619,11 +619,11 @@ DB_PROXY_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBPQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBProxyQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -725,11 +725,11 @@ DB_PROXY_ENDPOINT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBPEAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBProxyEndpointAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -740,11 +740,11 @@ DB_PROXY_ENDPOINT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBPEQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBProxyEndpointQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -755,11 +755,11 @@ INVALID_DB_PROXY_STATE_FAULT: StaticSchema = (
     n0,
     _IDBPSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBProxyStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -806,11 +806,11 @@ DB_SECURITY_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBSGAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSecurityGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -821,11 +821,11 @@ DB_SECURITY_GROUP_NOT_SUPPORTED_FAULT: StaticSchema = (
     n0,
     _DBSGNSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSecurityGroupNotSupported", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -836,11 +836,11 @@ DB_SECURITY_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBSGQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "QuotaExceeded.DBSecurityGroup", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -907,11 +907,11 @@ MAX_DB_SHARD_GROUP_LIMIT_REACHED: StaticSchema = (
     n0,
     _MDBSGLR,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MaxDBShardGroupLimitReached", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -922,11 +922,11 @@ UNSUPPORTED_DB_ENGINE_VERSION_FAULT: StaticSchema = (
     n0,
     _UDBEVF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedDBEngineVersion", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1013,11 +1013,11 @@ DB_SUBNET_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBSGAEFu,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSubnetGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1028,11 +1028,11 @@ DB_SUBNET_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBSGQEFu,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSubnetGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1087,11 +1087,11 @@ EVENT_SUBSCRIPTION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _ESQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventSubscriptionQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1102,9 +1102,9 @@ SNS_INVALID_TOPIC_FAULT: StaticSchema = (
     n0,
     _SNSITF,
     {
+        _aQE: MappingProxyType({"code": "SNSInvalidTopic", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SNSInvalidTopic", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1115,9 +1115,9 @@ SNS_NO_AUTHORIZATION_FAULT: StaticSchema = (
     n0,
     _SNSNAF,
     {
+        _aQE: MappingProxyType({"code": "SNSNoAuthorization", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SNSNoAuthorization", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1128,11 +1128,11 @@ SNS_TOPIC_ARN_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNSTANFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SNSTopicArnNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1143,11 +1143,11 @@ SUBSCRIPTION_ALREADY_EXIST_FAULT: StaticSchema = (
     n0,
     _SAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SubscriptionAlreadyExist", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1158,11 +1158,11 @@ SUBSCRIPTION_CATEGORY_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SCNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SubscriptionCategoryNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1324,11 +1324,11 @@ GLOBAL_CLUSTER_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _GCAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "GlobalClusterAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1339,11 +1339,11 @@ GLOBAL_CLUSTER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _GCQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "GlobalClusterQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1494,11 +1494,11 @@ INTEGRATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _IAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1509,11 +1509,11 @@ INTEGRATION_CONFLICT_OPERATION_FAULT: StaticSchema = (
     n0,
     _ICOF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationConflictOperationFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1524,11 +1524,11 @@ INTEGRATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _IQEFn,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1668,11 +1668,11 @@ TENANT_DATABASE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _TDAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TenantDatabaseAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

@@ -44,7 +44,6 @@ _EF = "ExportFormat"
 _ETx = "ExportTime"
 _ETxp = "ExportType"
 _IES = "IncrementalExportSpecification"
-_sT = "smithy.api#idempotencyToken"
 _sCP = "smithy.rules#operationContextParams"
 _Li = "Limit"
 _Se = "Select"
@@ -158,9 +157,8 @@ _TWIL = "TransactWriteItemList"
 _TWII = "TransactWriteItemsInput"
 _TWIr = "TransactWriteItems"
 _D_ = "DynamoDB_20120810"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_0"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 EXPORT_TABLE_TO_POINT_IN_TIME_INPUT: StaticSchema = (
@@ -1131,9 +1129,7 @@ DYNAMO_DB_20120810: StaticSchema = (
     n0,
     _D_,
     {
-        _a: MappingProxyType({"name": "dynamodb"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "DynamoDB",
                 "arnNamespace": "dynamodb",
@@ -1142,6 +1138,7 @@ DYNAMO_DB_20120810: StaticSchema = (
                 "endpointPrefix": "dynamodb",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "http://dynamodb.amazonaws.com/doc/2012-08-10/"}),
     },
 )

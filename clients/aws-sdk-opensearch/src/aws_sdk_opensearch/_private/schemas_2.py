@@ -427,9 +427,6 @@ _SU = "ServiceUrl"
 _EMnd = "EndpointsMap"
 _ICAARN = "IdentityCenterApplicationARN"
 _ISI = "IdentityStoreId"
-_PVT = "PropertyValueType"
-_PT_ = "PLAIN_TEXT"
-_SJ = "STRINGIFIED_JSON"
 _DSo = "DomainStatus"
 _CDO = "CreateDomainOutput"
 _cCDRo = "com.amazonaws.opensearch#CreateDomainResponse"
@@ -1245,15 +1242,6 @@ IDENTITY_CENTER_OPTIONS: StaticSchema = (
         (IDENTITY_CENTER_APPLICATION_ARN, 0),
         (IDENTITY_STORE_ID, 0),
     ),
-)
-
-PROPERTY_VALUE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PVT,
-    0,
-    (_PT_, _SJ),
-    ((-1, {_sV: _PT_}), (-1, {_sV: _SJ})),
 )
 
 VERSION_LIST: StaticSchema = (16, n0, _VL, 0, (_m,), ((VERSION_STRING, 0),))

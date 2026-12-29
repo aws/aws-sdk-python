@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "41197b6adbae8c80d07f03c6d57a6cf409326406071abc3331db896dd88ca902",
+    "pyproject.toml": "46b31a3cbf1c70798db97fe219b18b0401ad09cc13121e80be7dae29387bc8b3",
+    "src/aws_sdk_ssm_incidents/__init__.py": "c47bd6d4c581ce32141e689cb71beb9c3bb6815ba769e324dd46280e0e0f6fce",
+    "src/aws_sdk_ssm_incidents/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_ssm_incidents/_private/endpoints.py": "2e6057eb34d35301d43ffc0c7f97736894abc842967391d14361fde8d0753dcb",
+    "src/aws_sdk_ssm_incidents/_private/schemas.py": "1d08ed9414828af811cdda4ace6182b0237e8c1286747761b04888fe36cacadd",
+    "src/aws_sdk_ssm_incidents/_private/schemas_0.py": "08452b3cba0ec9098966663a6556b0327d6a9e01e071fa9ce91ddc024139c9ef",
+    "src/aws_sdk_ssm_incidents/_private/schemas_1.py": "e8431d9dfda2b70c0ceac8238850508aa1ecaa565a8291519789915a6b213506",
+    "src/aws_sdk_ssm_incidents/_private/schemas_2.py": "b4b3d21969c1fd32b05dcf3afbf9a836b1ddd5fd21756098cd34eb4d739d732a",
+    "src/aws_sdk_ssm_incidents/aio/__init__.py": "6caf54c61883f63e425b5106cda942381bc520d59dfb83daa14226c0972c911c",
+    "src/aws_sdk_ssm_incidents/aio/client.py": "31e43ad89c2a63ee2ac9d2456cbd922f81d447769ea89827e4e86e0ce8f777c8",
+    "src/aws_sdk_ssm_incidents/aio/config.py": "4d7ab4622beb33cbed36c389deb651a720522459ffab39cee2e9ed7d28de5305",
+    "src/aws_sdk_ssm_incidents/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_ssm_incidents/client.py": "3d42b1084d211fe354cee0fc40ecc7cc30fab8ee52e9c383af5e5b170881d53f",
+    "src/aws_sdk_ssm_incidents/config.py": "aaa1e8dfaf4d6323fc96d1548dc18d81f4b62b44e945312513eefed348e617e5",
+    "src/aws_sdk_ssm_incidents/models.py": "882ffae7d29ecb1d6230e11d2fb107c8bccd9e190d67cd34537f1393d9e06cc3",
+    "src/aws_sdk_ssm_incidents/models.pyi": "72b5d9b107a35c4700baaac3fed2dc6dfb82086a1c9d8531b088657034053167",
+    "src/aws_sdk_ssm_incidents/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "2b2b84d73bb9bce4b8b1613f6d181caee84e0e6a70f7a977cab1b6d25d79015b",
+    "tests/test_endpoints.py": "46fc487f4506d8c03cc5d1d2c5006a89cba3b470f7e62d6b57fe7f8cba6dc82f",
+    "tests/test_model_conformance.py": "f45f1893e51a7f57cffd665a795a0315418493f7f267e8b0514d3e81cd34c2eb",
+    "tests/test_restjson_protocol.py": "7e9596935ebc8dc42e69decd5ccbcf46e5561193d8d7bcbc2dd9230961511bb4"
+  },
+  "version": 1
+}

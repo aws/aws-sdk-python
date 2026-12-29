@@ -18,14 +18,16 @@ _V = "Value"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
 _AN = "AliasName"
+_SSARN = "StackSetARN"
+_AD = "AutoDeployment"
 _Ti = "Timestamp"
 _IP = "IN_PROGRESS"
 _CA = "CallAs"
@@ -65,15 +67,22 @@ _NARNo = "NotificationARNs"
 _Para = "Parameters"
 _RCo = "RollbackConfiguration"
 _K = "Key"
+_TB = "TemplateBody"
 _ETP = "EnableTerminationProtection"
 _REOC = "RetainExceptOnCreate"
 _TIM = "TimeoutInMinutes"
 _OI = "OperationId"
 _OUI = "OrganizationalUnitId"
+_OUIr = "OrganizationalUnitIds"
 _Reg = "Region"
 _SSN = "StackSetName"
+_Regi = "Regions"
 _PO = "ParameterOverrides"
 _SRI = "StackRefactorId"
+_ERN = "ExecutionRoleName"
+_ME = "ManagedExecution"
+_ARARN = "AdministrationRoleARN"
+_PMe = "PermissionModel"
 _SSI = "StackSetId"
 _DMel = "DeletionMode"
 _NT = "NextToken"
@@ -102,10 +111,6 @@ _RSR = "ResourceStatusReason"
 _LUT = "LastUpdatedTime"
 _PENDING = "PENDING"
 _PPr = "PropertyPath"
-_SEta = "StackEvents"
-_DSIIe = "DescribeStackInstanceInput"
-_SIA = "StackInstanceAccount"
-_SIR = "StackInstanceRegion"
 _SIDS = "StackInstanceDetailedStatus"
 _RUNNING = "RUNNING"
 _CANCELLED = "CANCELLED"
@@ -120,8 +125,6 @@ _SIt = "StackInstance"
 _DSr = "DriftStatus"
 _LDCT = "LastDriftCheckTimestamp"
 _LOI = "LastOperationId"
-_DSIOe = "DescribeStackInstanceOutput"
-_DSIes = "DescribeStackInstance"
 _DSRI = "DescribeStackRefactorInput"
 _SRES = "StackRefactorExecutionStatus"
 _ESR = "ExecutionStatusReason"
@@ -203,51 +206,6 @@ _SSOBP = "StackSetOutputBucketPath"
 _SSt = "StackSet"
 _DSSOe = "DescribeStackSetOutput"
 _DSSe = "DescribeStackSet"
-
-STACK_EVENTS: StaticSchema = (
-    16,
-    n0,
-    _SEta,
-    0,
-    (_m,),
-    ((lambda: schemas.STACK_EVENT, 0),),
-)
-
-DESCRIBE_STACK_INSTANCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DSIIe,
-    {_s: None},
-    (_SSN, _SIA, _SIR, _CA),
-    (
-        (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
-        (lambda: schemas.ACCOUNT, {_sO: None, _smit: None}),
-        (lambda: schemas.REGION, {_sO: None, _smit: None}),
-        (lambda: schemas.CALL_AS, 0),
-    ),
-)
-
-DESCRIBE_STACK_INSTANCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DSIOe,
-    {_sm: None},
-    (_SIt,),
-    ((lambda: STACK_INSTANCE, 0),),
-)
-
-DESCRIBE_STACK_INSTANCE: StaticOperationSchema = (
-    23,
-    n0,
-    _DSIes,
-    0,
-    DESCRIBE_STACK_INSTANCE_INPUT,
-    DESCRIBE_STACK_INSTANCE_OUTPUT,
-    (
-        lambda: schemas.STACK_INSTANCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.STACK_SET_NOT_FOUND_EXCEPTION,
-    ),
-)
 
 STACK_INSTANCE_DETAILED_STATUS: StaticSchema = (
     14,
@@ -506,11 +464,11 @@ STACK_REFACTOR_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SRNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "StackRefactorNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1673,7 +1631,7 @@ DESCRIBE_STACK_SET_OUTPUT: StaticSchema = (
     _DSSOe,
     {_sm: None},
     (_SSt,),
-    ((lambda: schemas.STACK_SET, 0),),
+    ((lambda: STACK_SET, 0),),
 )
 
 DESCRIBE_STACK_SET: StaticOperationSchema = (
@@ -1737,3 +1695,50 @@ STACK_SET_DRIFT_DETECTION_DETAILS: StaticSchema = (
 )
 
 STACK_SET_OUTPUT_BUCKET_PATH: StaticSchema = (3, n0, _SSOBP, 0)
+
+STACK_SET: StaticSchema = (
+    18,
+    n0,
+    _SSt,
+    0,
+    (
+        _SSN,
+        _SSI,
+        _Des,
+        _S,
+        _TB,
+        _Para,
+        _Cap,
+        _Ta,
+        _SSARN,
+        _ARARN,
+        _ERN,
+        _SSDDD,
+        _AD,
+        _PMe,
+        _OUIr,
+        _ME,
+        _Regi,
+        _SSOBP,
+    ),
+    (
+        (lambda: schemas.STACK_SET_NAME, 0),
+        (lambda: schemas.STACK_SET_ID, 0),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.STACK_SET_STATUS, 0),
+        (lambda: schemas.TEMPLATE_BODY, 0),
+        (lambda: schemas.PARAMETERS, 0),
+        (lambda: schemas.CAPABILITIES, 0),
+        (lambda: schemas.TAGS, 0),
+        (lambda: schemas.STACK_SET_ARN, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.EXECUTION_ROLE_NAME, 0),
+        (STACK_SET_DRIFT_DETECTION_DETAILS, 0),
+        (lambda: schemas.AUTO_DEPLOYMENT, 0),
+        (lambda: schemas.PERMISSION_MODELS, 0),
+        (lambda: schemas.ORGANIZATIONAL_UNIT_ID_LIST, 0),
+        (lambda: schemas.MANAGED_EXECUTION, 0),
+        (lambda: schemas.REGION_LIST, 0),
+        (STACK_SET_OUTPUT_BUCKET_PATH, 0),
+    ),
+)

@@ -9,7 +9,6 @@ _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
-_sm = "smithy.api#required"
 _AI = "AccountId"
 _S = "Status"
 _RS = "ResourceStatus"
@@ -210,8 +209,8 @@ _pNac = "packageName"
 _ACTIVE = "ACTIVE"
 _PENDING = "PENDING"
 _FAi = "FindingArn"
-_EDIS = "Ec2DeepInspectionStatus"
 _IP = "IN_PROGRESS"
+_CSCA = "CisScanConfigurationArn"
 _CTl = "ClientToken"
 _IS = "IntegrationStatus"
 _INACTIVE = "INACTIVE"
@@ -908,7 +907,7 @@ PACKAGE_AGGREGATION_RESPONSE: StaticSchema = (
 
 FINDING_ARN: StaticSchema = (3, n0, _FAi, 0)
 
-EC2_DEEP_INSPECTION_STATUS: StaticSchema = (3, n0, _EDIS, 0)
+CIS_SCAN_CONFIGURATION_ARN: StaticSchema = (3, n0, _CSCA, 0)
 
 CLIENT_TOKEN: StaticSchema = (3, n0, _CTl, 0)
 

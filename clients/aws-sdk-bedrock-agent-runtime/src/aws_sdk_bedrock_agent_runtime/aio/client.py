@@ -83,12 +83,12 @@ logger = logging.getLogger(__name__)
 class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConfig]):
     """
     Note:
-        Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer
-        open to new customers. For capabilities similar to Bedrock Agents
-        Classic, explore Amazon Bedrock AgentCore. Existing customers can
-        continue to use the service as normal. For more information, see [Amazon
-        Bedrock Agents Classic availability
-        change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+        Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no
+        longer open to new customers. For capabilities similar to Bedrock
+        Agents Classic, explore Amazon Bedrock AgentCore. Existing customers
+        can continue to use the service as normal. For more information, see
+        [Amazon Bedrock Agents Classic availability
+    change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
 
     Contains APIs related to model invocation and querying of knowledge
     bases.
@@ -237,11 +237,12 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
 
         Related APIs
 
-        - [ListInvocations](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
-
-        - [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListSessions.html)
-
-        - [GetSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html)
+        -
+        [ListInvocations](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
+        -
+        [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListSessions.html)
+        -
+        [GetSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html)
 
         Args:
             plugins:
@@ -296,22 +297,24 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         encryption](https://docs.aws.amazon.com/bedrock/latest/userguide/session-encryption.html).
 
         Note:
-            You use a session to store state and conversation history for generative
-            AI applications built with open-source frameworks. For Amazon Bedrock
-            Agents, the service automatically manages conversation context and
-            associates them with the agent-specific sessionId you specify in the
-            [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html)
+            You use a session to store state and conversation history for
+            generative AI applications built with open-source frameworks. For
+            Amazon Bedrock Agents, the service automatically manages
+            conversation context and associates them with the agent-specific
+            sessionId you specify in the
+        [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html)
             API operation.
 
         Related APIs:
 
-        - [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListSessions.html)
-
-        - [GetSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html)
-
-        - [EndSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_EndSession.html)
-
-        - [DeleteSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_DeleteSession.html)
+        -
+        [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListSessions.html)
+        -
+        [GetSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html)
+        -
+        [EndSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_EndSession.html)
+        -
+        [DeleteSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_DeleteSession.html)
 
         Args:
             plugins:
@@ -441,10 +444,10 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
     ) -> EndSessionOutput:
         """
         Ends the session. After you end a session, you can still access its
-        content but you can't add to it. To delete the session and it's
-        content, you use the DeleteSession API operation. For more information
-        about sessions, see [Store and retrieve conversation history and context
-        with Amazon Bedrock
+        content but you can’t add to it. To delete the session and it's content,
+        you use the DeleteSession API operation. For more information about
+        sessions, see [Store and retrieve conversation history and context with
+        Amazon Bedrock
         sessions](https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html).
 
         Args:
@@ -684,8 +687,8 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         remains unchanged.
 
         Note:
-            Flow executions is in preview release for Amazon Bedrock and is subject
-            to change.
+            Flow executions is in preview release for Amazon Bedrock and is
+            subject to change.
 
         Args:
             plugins:
@@ -903,28 +906,24 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
     ) -> AsyncOutputEventStream[ResponseStream, InvokeAgentOutput]:
         """
         Note:
-            Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer
-            open to new customers. For capabilities similar to Bedrock Agents
-            Classic, explore Amazon Bedrock AgentCore. Existing customers can
-            continue to use the service as normal. For more information, see [Amazon
-            Bedrock Agents Classic availability
-            change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
-        Note:
+            Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no
+            longer open to new customers. For capabilities similar to Bedrock
+            Agents Classic, explore Amazon Bedrock AgentCore. Existing customers
+            can continue to use the service as normal. For more information, see
+            [Amazon Bedrock Agents Classic availability
+        change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
 
         Sends a prompt for the agent to process and respond to. Note the
         following fields for the request:
 
         - To continue the same conversation with an agent, use the same
           `sessionId` value in the request.
-
         - To activate trace enablement, turn `enableTrace` to `true`. Trace
           enablement helps you follow the agent's reasoning process that led it
           to the information it processed, the actions it took, and the final
           result it yielded. For more information, see [Trace
-          enablement](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html#trace-events).
-
+        enablement](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html#trace-events).
         - End a conversation by setting `endSession` to `true`.
-
         - In the `sessionState` object, you can include attributes for the
           session or prompt or, if you configured an action group to return
           control, results from invocation of the action group.
@@ -935,14 +934,11 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         object. The `InvokeAgent` returns one chunk for the entire interaction.
 
         - The `attribution` object contains citations for parts of the response.
-
         - If you set `enableTrace` to `true` in the request, you can trace the
           agent's steps and reasoning process that led it to the response.
-
         - If the action predicted was configured to return control, the response
           returns parameters for the action, elicited from the user, in the
           `returnControl` field.
-
         - Errors are also surfaced in the response.
 
         Args:
@@ -1045,24 +1041,21 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
 
         - Specify the following fields for security purposes.
 
-          - (Optional) `customerEncryptionKeyArn` -- The Amazon Resource Name
+          - (Optional) `customerEncryptionKeyArn` – The Amazon Resource Name
             (ARN) of a KMS key to encrypt the creation of the agent.
-
-          - (Optional) `idleSessionTTLinSeconds` -- Specify the number of
-            seconds for which the agent should maintain session information.
-            After this time expires, the subsequent `InvokeInlineAgent` request
-            begins a new session.
+          - (Optional) `idleSessionTTLinSeconds` – Specify the number of seconds
+            for which the agent should maintain session information. After this
+            time expires, the subsequent `InvokeInlineAgent` request begins a
+            new session.
 
         - To override the default prompt behavior for agent orchestration and to
           use advanced prompts, include a `promptOverrideConfiguration` object.
           For more information, see [Advanced
-          prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html).
+        prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html).
 
         - The agent instructions will not be honored if your agent has only one
           knowledge base, uses default prompts, has no action group, and user
           input is disabled.
-
-        Note:
 
         Args:
             plugins:
@@ -1115,8 +1108,8 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         events.
 
         Note:
-            Flow executions is in preview release for Amazon Bedrock and is subject
-            to change.
+            Flow executions is in preview release for Amazon Bedrock and is
+            subject to change.
 
         Args:
             plugins:
@@ -1230,8 +1223,8 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         times, and the execution's Amazon Resource Name (ARN).
 
         Note:
-            Flow executions is in preview release for Amazon Bedrock and is subject
-            to change.
+            Flow executions is in preview release for Amazon Bedrock and is
+            subject to change.
 
         Args:
             plugins:
@@ -1764,13 +1757,14 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
 
         Related APIs:
 
-        - [GetInvocationStep](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetInvocationStep.html)
-
-        - [ListInvocationSteps](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocationSteps.html)
-
-        - [ListInvocations](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
-
-        - [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
+        -
+        [GetInvocationStep](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetInvocationStep.html)
+        -
+        [ListInvocationSteps](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocationSteps.html)
+        -
+        [ListInvocations](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
+        -
+        [ListSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListInvocations.html)
 
         Args:
             plugins:
@@ -2029,9 +2023,9 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
 
         Note:
             This API cannot be used with managed knowledge bases. Use
-            [AgenticRetrieveStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html)
+        [AgenticRetrieveStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html)
             or
-            [Retrieve](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html)
+        [Retrieve](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html)
             with managed knowledge bases.
 
         Args:
@@ -2083,10 +2077,11 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
 
         Note:
             This API cannot be used with managed knowledge bases. Use
-            [AgenticRetrieveStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html)
+        [AgenticRetrieveStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html)
             or
-            [Retrieve](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html)
+        [Retrieve](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html)
             with managed knowledge bases.
+
         Note:
             The CLI doesn't support streaming operations in Amazon Bedrock,
             including `InvokeModelWithResponseStream`.
@@ -2149,8 +2144,8 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
         track and manage your flow execution.
 
         Note:
-            Flow executions is in preview release for Amazon Bedrock and is subject
-            to change.
+            Flow executions is in preview release for Amazon Bedrock and is
+            subject to change.
 
         Args:
             plugins:

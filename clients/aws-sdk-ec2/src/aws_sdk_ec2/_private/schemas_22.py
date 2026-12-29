@@ -49,7 +49,6 @@ _nIASAI = "networkInsightsAccessScopeAnalysisId"
 _nIASI = "networkInsightsAccessScopeId"
 _IPI = "IpamPoolId"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _IEWI = "InstanceEventWindowId"
 _IEWS = "InstanceEventWindowState"
@@ -129,10 +128,8 @@ _NAI = "NetworkAclId"
 _nAI = "networkAclId"
 _NIPI = "NetworkInsightsPathId"
 _nIPI = "networkInsightsPathId"
+_NIPIe = "NetworkInterfacePermissionId"
 _Fai = "Failed"
-_DFES = "DeleteFleetErrorSet"
-_VFLI = "VpcFlowLogId"
-_FLIL = "FlowLogIdList"
 _DFLI = "DeleteFlowLogsInput"
 _cDFLR = "com.amazonaws.ec2#DeleteFlowLogsRequest"
 _FLIl = "FlowLogId"
@@ -344,26 +341,11 @@ _DNII = "DeleteNetworkInterfaceInput"
 _cDNIR = "com.amazonaws.ec2#DeleteNetworkInterfaceRequest"
 _DNIO = "DeleteNetworkInterfaceOutput"
 _DNI = "DeleteNetworkInterface"
-
-DELETE_FLEET_ERROR_SET: StaticSchema = (
-    16,
-    n0,
-    _DFES,
-    0,
-    (_me,),
-    ((lambda: schemas.DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
-)
-
-VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
-
-FLOW_LOG_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _FLIL,
-    0,
-    (_me,),
-    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
-)
+_DNIPIe = "DeleteNetworkInterfacePermissionInput"
+_cDNIPRom = "com.amazonaws.ec2#DeleteNetworkInterfacePermissionRequest"
+_DNIPOe = "DeleteNetworkInterfacePermissionOutput"
+_cDNIPRoma = "com.amazonaws.ec2#DeleteNetworkInterfacePermissionResult"
+_DNIPe = "DeleteNetworkInterfacePermission"
 
 DELETE_FLOW_LOGS_INPUT: StaticSchema = (
     18,
@@ -373,7 +355,7 @@ DELETE_FLOW_LOGS_INPUT: StaticSchema = (
     (_DR, _FLI),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (FLOW_LOG_ID_LIST, {_sN: _FLIl, _sO: None, _smi: None}),
+        (lambda: schemas.FLOW_LOG_ID_LIST, {_sO: None, _sN: _FLIl, _smi: None}),
     ),
 )
 
@@ -498,7 +480,7 @@ DELETE_INSTANCE_EVENT_WINDOW_INPUT: StaticSchema = (
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INSTANCE_EVENT_WINDOW_ID, {_sN: _IEWI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_EVENT_WINDOW_ID, {_sO: None, _sN: _IEWI, _smi: None}),
     ),
 )
 
@@ -543,7 +525,7 @@ DELETE_INTERNET_GATEWAY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.INTERNET_GATEWAY_ID,
-            {_aQN: _IGI, _sN: _iGI, _sO: None, _smi: None},
+            {_aQN: _IGI, _sO: None, _sN: _iGI, _smi: None},
         ),
     ),
 )
@@ -975,7 +957,7 @@ DELETE_LAUNCH_TEMPLATE_VERSIONS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.LAUNCH_TEMPLATE_ID, 0),
         (lambda: schemas.LAUNCH_TEMPLATE_NAME, 0),
-        (lambda: schemas.VERSION_STRING_LIST, {_sN: _LTV, _sO: None, _smi: None}),
+        (lambda: schemas.VERSION_STRING_LIST, {_sO: None, _sN: _LTV, _smi: None}),
     ),
 )
 
@@ -1366,7 +1348,7 @@ DELETE_NAT_GATEWAY_INPUT: StaticSchema = (
     (_DR, _NGI),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.NAT_GATEWAY_ID, {_sN: _NGI, _sO: None, _smi: None}),
+        (lambda: schemas.NAT_GATEWAY_ID, {_sO: None, _sN: _NGI, _smi: None}),
     ),
 )
 
@@ -1399,7 +1381,7 @@ DELETE_NETWORK_ACL_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_ACL_ID,
-            {_aQN: _NAI, _sN: _nAI, _sO: None, _smi: None},
+            {_aQN: _NAI, _sO: None, _sN: _nAI, _smi: None},
         ),
     ),
 )
@@ -1426,10 +1408,10 @@ DELETE_NETWORK_ACL_ENTRY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_ACL_ID,
-            {_aQN: _NAI, _sN: _nAI, _sO: None, _smi: None},
+            {_aQN: _NAI, _sO: None, _sN: _nAI, _smi: None},
         ),
-        (lambda: schemas.INTEGER, {_aQN: _RN, _sN: _rN, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _Eg, _sN: _egr, _sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, {_aQN: _RN, _sO: None, _sN: _rN, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _Eg, _sO: None, _sN: _egr, _smi: None}),
     ),
 )
 
@@ -1638,7 +1620,7 @@ DELETE_NETWORK_INTERFACE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
     ),
 )
@@ -1657,5 +1639,39 @@ DELETE_NETWORK_INTERFACE: StaticOperationSchema = (
     0,
     DELETE_NETWORK_INTERFACE_INPUT,
     DELETE_NETWORK_INTERFACE_OUTPUT,
+    (),
+)
+
+NETWORK_INTERFACE_PERMISSION_ID: StaticSchema = (3, n0, _NIPIe, 0)
+
+DELETE_NETWORK_INTERFACE_PERMISSION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DNIPIe,
+    {_sSI: _cDNIPRom, _sm: None},
+    (_NIPIe, _Fo, _DR),
+    (
+        (NETWORK_INTERFACE_PERMISSION_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_NETWORK_INTERFACE_PERMISSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DNIPOe,
+    {_sSI: _cDNIPRoma, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+DELETE_NETWORK_INTERFACE_PERMISSION: StaticOperationSchema = (
+    23,
+    n0,
+    _DNIPe,
+    0,
+    DELETE_NETWORK_INTERFACE_PERMISSION_INPUT,
+    DELETE_NETWORK_INTERFACE_PERMISSION_OUTPUT,
     (),
 )

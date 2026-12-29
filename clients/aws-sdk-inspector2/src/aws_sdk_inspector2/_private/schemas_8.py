@@ -16,7 +16,6 @@ _sB = "sortBy"
 _sV = "smithy.api#enumValue"
 _mem = "member"
 _smi = "smithy.api#default"
-_vI = "vulnerabilityIds"
 _cPlo = "cloudProvider"
 _rIe = "resourceId"
 _ta = "tags"
@@ -194,7 +193,6 @@ _LODS = "ListOnDemandScans"
 _LTFRI = "ListTagsForResourceInput"
 _cLTFRR = "com.amazonaws.inspector2#ListTagsForResourceRequest"
 _rAe = "resourceArn"
-_sLm = "smithy.api#httpLabel"
 _LTFRO = "ListTagsForResourceOutput"
 _cLTFRRo = "com.amazonaws.inspector2#ListTagsForResourceResponse"
 _LTFR = "ListTagsForResource"
@@ -226,7 +224,6 @@ _cREKRo = "com.amazonaws.inspector2#ResetEncryptionKeyResponse"
 _REK = "ResetEncryptionKey"
 _VIul = "VulnId"
 _VILu = "VulnIdList"
-_SVFC = "SearchVulnerabilitiesFilterCriteria"
 
 OWNER_ID: StaticSchema = (3, n0, _OI, 0)
 
@@ -580,6 +577,9 @@ LIST_CONNECTORS: StaticOperationSchema = (
     n0,
     _LC,
     {
+        _smithya: MappingProxyType(
+            {"code": 200, "method": "POST", "uri": "/connector/list"}
+        ),
         _smithyw: MappingProxyType(
             {
                 "ConnectorEnabled": MappingProxyType(
@@ -738,9 +738,6 @@ LIST_CONNECTORS: StaticOperationSchema = (
                     }
                 ),
             }
-        ),
-        _smithya: MappingProxyType(
-            {"code": 200, "method": "POST", "uri": "/connector/list"}
         ),
     },
     LIST_CONNECTORS_INPUT,
@@ -1331,12 +1328,3 @@ RESET_ENCRYPTION_KEY: StaticOperationSchema = (
 VULN_ID: StaticSchema = (3, n0, _VIul, 0)
 
 VULN_ID_LIST: StaticSchema = (16, n0, _VILu, 0, (_mem,), ((VULN_ID, 0),))
-
-SEARCH_VULNERABILITIES_FILTER_CRITERIA: StaticSchema = (
-    18,
-    n0,
-    _SVFC,
-    0,
-    (_vI,),
-    ((VULN_ID_LIST, 1),),
-)

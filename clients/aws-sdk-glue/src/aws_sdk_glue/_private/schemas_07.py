@@ -14,7 +14,6 @@ _v = "value"
 _SC = "SecurityConfiguration"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#required"
 _N = "Name"
 _D = "Description"
 _smit = "smithy.api#default"
@@ -31,7 +30,6 @@ _CNo = "ConnectionName"
 _CTo = "ConnectionType"
 _CUSTOM = "CUSTOM"
 _ACuth = "AuthenticationConfiguration"
-_ATut = "AuthenticationTypes"
 _Par = "Parameters"
 _CI = "CatalogId"
 _DN = "DatabaseName"
@@ -332,15 +330,6 @@ _CCS = "CreateConnectionStatus"
 _CCreat = "CreateConnection"
 _IPME = "IdempotentParameterMismatchException"
 _CTSl = "ClientTokenString"
-
-AUTHENTICATION_TYPES: StaticSchema = (
-    16,
-    n0,
-    _ATut,
-    0,
-    (_m,),
-    ((lambda: schemas.AUTHENTICATION_TYPE, 0),),
-)
 
 CHECK_SCHEMA_VERSION_VALIDITY_INPUT: StaticSchema = (
     18,

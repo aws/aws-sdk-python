@@ -20,27 +20,15 @@ _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
-_p = "pending"
 _smit = "smithy.api#output"
-_de = "deleting"
-_del = "deleted"
 _St = "State"
 _st = "state"
-_CT = "CreationTime"
-_cT = "creationTime"
 _OIw = "OwnerId"
 _oI = "ownerId"
-_C = "Code"
-_co = "code"
-_Me = "Message"
-_mes = "message"
-_Sta = "Status"
-_sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _ICB = "Ipv6CidrBlock"
 _iCB = "ipv6CidrBlock"
-_act = "active"
 _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
@@ -49,12 +37,9 @@ _Des = "Description"
 _ipv = "ipv4"
 _ipv_ = "ipv6"
 _IPI = "IpamPoolId"
-_desc = "description"
 _iPI = "ipamPoolId"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
-_SGIe = "SecurityGroupIds"
 _INL = "Ipv6NetmaskLength"
 _INLp = "Ipv4NetmaskLength"
 _VAII = "VerifiedAccessInstanceId"
@@ -62,9 +47,6 @@ _DTPT = "DeviceTrustProviderType"
 _TPT = "TrustProviderType"
 _UTPT = "UserTrustProviderType"
 _VAI = "VerifiedAccessInstance"
-_vAII = "verifiedAccessInstanceId"
-_LUTa = "LastUpdatedTime"
-_lUTa = "lastUpdatedTime"
 _CECSD = "CidrEndpointsCustomSubDomain"
 _DO = "DeviceOptions"
 _TI = "TenantId"
@@ -82,18 +64,13 @@ _CSl = "ClientSecret"
 _VATPe = "VerifiedAccessTrustProvider"
 _PRN = "PolicyReferenceName"
 _SSs = "SseSpecification"
-_sSs = "sseSpecification"
 _vATP = "verifiedAccessTrustProvider"
 _vAI = "verifiedAccessInstance"
-_DTe = "DeletionTime"
-_dT = "deletionTime"
-_up = "updating"
 _We = "Weight"
 _we = "weight"
 _Ty = "Type"
 _df___ = "delete_failed"
 _df____ = "delete-failed"
-_SGIS = "SecurityGroupIdSet"
 _cip = "create_in_progress"
 _cip_ = "create-in-progress"
 _cc_ = "create_complete"
@@ -110,7 +87,6 @@ _uc = "update_complete"
 _uc_ = "update-complete"
 _uf = "update_failed"
 _uf_ = "update-failed"
-_sGIS = "securityGroupIdSet"
 _IApv = "Ipv6Address"
 _SSIe = "SecondarySubnetId"
 _iApv = "ipv6Address"
@@ -120,7 +96,9 @@ _Rou = "Route"
 _SRt = "StateReason"
 _sRt = "stateReason"
 _ASA = "AmazonSideAsn"
+_aSA = "amazonSideAsn"
 _RSE = "RouteServerEndpoint"
+_rSE = "routeServerEndpoint"
 _bf = "bfd"
 _bk = "bgp-keepalive"
 _PAee = "PeerAsn"
@@ -136,34 +114,7 @@ _sNI = "secondaryNetworkId"
 _ATdd = "AddressType"
 _aTdd = "addressType"
 _iCBp = "ipv4CidrBlock"
-_VAGI = "VerifiedAccessGroupId"
-_ETn = "EndpointType"
-_ATtta = "AttachmentType"
-_DCA = "DomainCertificateArn"
-_ADp = "ApplicationDomain"
-_LBO = "LoadBalancerOptions"
-_NIO = "NetworkInterfaceOptions"
 _PDo = "PolicyDocument"
-_ROd = "RdsOptions"
-_COi = "CidrOptions"
-_VAESC = "VerifiedAccessEndpointStatusCode"
-_VAES = "VerifiedAccessEndpointStatus"
-_VAE = "VerifiedAccessEndpoint"
-_vAGI = "verifiedAccessGroupId"
-_VAEI = "VerifiedAccessEndpointId"
-_vAEI = "verifiedAccessEndpointId"
-_aDp = "applicationDomain"
-_eTn = "endpointType"
-_aTtta = "attachmentType"
-_dCA = "domainCertificateArn"
-_EDnd = "EndpointDomain"
-_eDnd = "endpointDomain"
-_DVD = "DeviceValidationDomain"
-_dVD = "deviceValidationDomain"
-_lBO = "loadBalancerOptions"
-_nIO = "networkInterfaceOptions"
-_rOd = "rdsOptions"
-_cOi = "cidrOptions"
 _CVAGI = "CreateVerifiedAccessGroupInput"
 _cCVAGR = "com.amazonaws.ec2#CreateVerifiedAccessGroupRequest"
 _VAG = "VerifiedAccessGroup"
@@ -321,105 +272,19 @@ _mu = "multiplier"
 _VENRSPBO = "VirtualEdgeNetworkRouteServerPeerBgpOptions"
 _bCf = "bfdConfiguration"
 _VENRSPS = "VirtualEdgeNetworkRouteServerPeerState"
+_VENRSPI = "VirtualEdgeNetworkRouteServerPeerId"
 _VENRSP = "VirtualEdgeNetworkRouteServerPeer"
+_vENRSPI = "virtualEdgeNetworkRouteServerPeerId"
+_VENRSPA = "VirtualEdgeNetworkRouteServerPeerArn"
+_vENRSPA = "virtualEdgeNetworkRouteServerPeerArn"
+_iPAR = "ipv4PeerAddressRange"
+_iPARp = "ipv6PeerAddressRange"
 _CVENRSPO = "CreateVirtualEdgeNetworkRouteServerPeerOutput"
 _cCVENRSPRo = "com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerResult"
 _vENRSP = "virtualEdgeNetworkRouteServerPeer"
 _CVENRSP = "CreateVirtualEdgeNetworkRouteServerPeer"
 
 SECONDARY_SUBNET_ID: StaticSchema = (3, n0, _SSIe, 0)
-
-VERIFIED_ACCESS_ENDPOINT_STATUS_CODE: StaticSchema = (
-    14,
-    n0,
-    _VAESC,
-    0,
-    (_p, _act, _up, _de, _del),
-    (
-        (-1, {_sV: _p}),
-        (-1, {_sV: _act}),
-        (-1, {_sV: _up}),
-        (-1, {_sV: _de}),
-        (-1, {_sV: _del}),
-    ),
-)
-
-VERIFIED_ACCESS_ENDPOINT_STATUS: StaticSchema = (
-    18,
-    n0,
-    _VAES,
-    0,
-    (_C, _Me),
-    (
-        (VERIFIED_ACCESS_ENDPOINT_STATUS_CODE, {_aQN: _C, _sN: _co}),
-        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
-    ),
-)
-
-VERIFIED_ACCESS_ENDPOINT: StaticSchema = (
-    18,
-    n0,
-    _VAE,
-    0,
-    (
-        _VAII,
-        _VAGI,
-        _VAEI,
-        _ADp,
-        _ETn,
-        _ATtta,
-        _DCA,
-        _EDnd,
-        _DVD,
-        _SGIe,
-        _LBO,
-        _NIO,
-        _Sta,
-        _Des,
-        _CT,
-        _LUTa,
-        _DTe,
-        _Tag,
-        _SSs,
-        _ROd,
-        _COi,
-    ),
-    (
-        (lambda: schemas.STRING, {_aQN: _VAII, _sN: _vAII}),
-        (lambda: schemas.STRING, {_aQN: _VAGI, _sN: _vAGI}),
-        (lambda: schemas.STRING, {_aQN: _VAEI, _sN: _vAEI}),
-        (lambda: schemas.STRING, {_aQN: _ADp, _sN: _aDp}),
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_TYPE, {_aQN: _ETn, _sN: _eTn}),
-        (
-            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ATTACHMENT_TYPE,
-            {_aQN: _ATtta, _sN: _aTtta},
-        ),
-        (lambda: schemas.STRING, {_aQN: _DCA, _sN: _dCA}),
-        (lambda: schemas.STRING, {_aQN: _EDnd, _sN: _eDnd}),
-        (lambda: schemas.STRING, {_aQN: _DVD, _sN: _dVD}),
-        (lambda: schemas.SECURITY_GROUP_ID_LIST, {_aQN: _SGIS, _sN: _sGIS}),
-        (
-            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_LOAD_BALANCER_OPTIONS,
-            {_aQN: _LBO, _sN: _lBO},
-        ),
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ENI_OPTIONS, {_aQN: _NIO, _sN: _nIO}),
-        (VERIFIED_ACCESS_ENDPOINT_STATUS, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.STRING, {_aQN: _LUTa, _sN: _lUTa}),
-        (lambda: schemas.STRING, {_aQN: _DTe, _sN: _dT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (
-            lambda: schemas.VERIFIED_ACCESS_SSE_SPECIFICATION_RESPONSE,
-            {_aQN: _SSs, _sN: _sSs},
-        ),
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS, {_aQN: _ROd, _sN: _rOd}),
-        (
-            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_CIDR_OPTIONS,
-            {_aQN: _COi, _sN: _cOi},
-        ),
-    ),
-)
 
 CREATE_VERIFIED_ACCESS_GROUP_INPUT: StaticSchema = (
     18,
@@ -846,7 +711,7 @@ CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (
             VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_REQUEST_LIST,
-            {_sN: _Rou, _sO: None, _smi: None},
+            {_sO: None, _sN: _Rou, _smi: None},
         ),
     ),
 )
@@ -1229,10 +1094,7 @@ CREATE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_OUTPUT: StaticSchema = (
     {_sSI: _cCVENRSPRo, _smit: None},
     (_VENRSP, _CTl),
     (
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER,
-            {_aQN: _VENRSP, _sN: _vENRSP},
-        ),
+        (lambda: VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER, {_aQN: _VENRSP, _sN: _vENRSP}),
         (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
     ),
 )
@@ -1291,5 +1153,46 @@ VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE: StaticSchema = (
         (-1, {_sV: _dip__}),
         (-1, {_sV: _dc__}),
         (-1, {_sV: _df____}),
+    ),
+)
+
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID: StaticSchema = (3, n0, _VENRSPI, 0)
+
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: StaticSchema = (
+    18,
+    n0,
+    _VENRSP,
+    0,
+    (
+        _VENRSPI,
+        _VENRSPA,
+        _SSIe,
+        _OIw,
+        _AZI,
+        _AZ,
+        _ASA,
+        _IPAR,
+        _IPARp,
+        _BO,
+        _St,
+        _SRt,
+        _Tag,
+        _RSE,
+    ),
+    (
+        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID, {_aQN: _VENRSPI, _sN: _vENRSPI}),
+        (lambda: schemas.STRING, {_aQN: _VENRSPA, _sN: _vENRSPA}),
+        (SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
+        (lambda: schemas.STRING, {_aQN: _IPAR, _sN: _iPAR}),
+        (lambda: schemas.STRING, {_aQN: _IPARp, _sN: _iPARp}),
+        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS, {_aQN: _BO, _sN: _bO}),
+        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ENDPOINT, {_aQN: _RSE, _sN: _rSE}),
     ),
 )

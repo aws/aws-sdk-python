@@ -174,11 +174,8 @@ class UpgradeHistory(_SerdeShape):
     following values:
 
     - In Progress
-
     - Succeeded
-
     - Succeeded with Issues
-
     - Failed
     """
     steps_list: list[UpgradeStepItem] | None = ...
@@ -211,9 +208,7 @@ class UpgradeStepItem(_SerdeShape):
     through:
 
     - PreUpgradeCheck
-
     - Snapshot
-
     - Upgrade
     """
     upgrade_step_status: str | None = ...
@@ -222,11 +217,8 @@ class UpgradeStepItem(_SerdeShape):
     following values:
 
     - In Progress
-
     - Succeeded
-
     - Succeeded with Issues
-
     - Failed
     """
     issues: list[str] | None = ...

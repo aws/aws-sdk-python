@@ -26,7 +26,6 @@ _A = "Arn"
 _MR = "MaxResults"
 _NT = "NextToken"
 _U = "Url"
-_smith = "smithy.api#sensitive"
 _Ce = "Certificate"
 _CIe = "CertificateIds"
 _SC = "StatusCode"
@@ -72,6 +71,12 @@ _LF = "LogoFile"
 _FF = "FaviconFile"
 _KK = "KmsKey"
 _TI = "TransferId"
+_LHKI = "ListHostKeysInput"
+_cLHKR = "com.amazonaws.transfer#ListHostKeysRequest"
+_LHKO = "ListHostKeysOutput"
+_cLHKRo = "com.amazonaws.transfer#ListHostKeysResponse"
+_HKo = "HostKeys"
+_LHKis = "ListHostKeys"
 _LI = "ListingId"
 _LPIi = "ListProfilesInput"
 _cLPR = "com.amazonaws.transfer#ListProfilesRequest"
@@ -226,9 +231,50 @@ _UWAO = "UpdateWebAppOutput"
 _cUWARo = "com.amazonaws.transfer#UpdateWebAppResponse"
 _UWA = "UpdateWebApp"
 _TSr = "TransferService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
+
+LIST_HOST_KEYS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LHKI,
+    {_sSI: _cLHKR, _smi: None},
+    (_MR, _NT, _SI),
+    (
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.SERVER_ID, 1),
+    ),
+)
+
+LIST_HOST_KEYS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LHKO,
+    {_sSI: _cLHKRo, _smit: None},
+    (_NT, _SI, _HKo),
+    (
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.SERVER_ID, 1),
+        (lambda: schemas.LISTED_HOST_KEYS, 1),
+    ),
+)
+
+LIST_HOST_KEYS: StaticOperationSchema = (
+    23,
+    n0,
+    _LHKis,
+    0,
+    LIST_HOST_KEYS_INPUT,
+    LIST_HOST_KEYS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_SERVICE_ERROR,
+        lambda: schemas.INVALID_NEXT_TOKEN_EXCEPTION,
+        lambda: schemas.INVALID_REQUEST_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+    ),
+)
 
 LISTING_ID: StaticSchema = (3, n0, _LI, 0)
 
@@ -1264,9 +1310,7 @@ TRANSFER_SERVICE: StaticSchema = (
     n0,
     _TSr,
     {
-        _a: MappingProxyType({"name": "transfer"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Transfer",
                 "arnNamespace": "transfer",
@@ -1275,5 +1319,6 @@ TRANSFER_SERVICE: StaticSchema = (
                 "endpointPrefix": "transfer",
             }
         ),
+        _a_: None,
     },
 )

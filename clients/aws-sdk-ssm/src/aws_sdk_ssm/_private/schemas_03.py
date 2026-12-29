@@ -11,7 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _m = "member"
 _AIc = "ActivationId"
@@ -36,13 +35,11 @@ _Ve = "Version"
 _VN = "VersionName"
 _SLt = "StringList"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _WI = "WindowId"
 _OMA = "OpsMetadataArn"
 _me = "message"
 _BIa = "BaselineId"
 _RDSN = "ResourceDataSyncName"
-_RDSSRL = "ResourceDataSyncSourceRegionList"
 _RDSST = "ResourceDataSyncSourceType"
 _RDSS = "ResourceDataSyncSource"
 _STo = "SourceType"
@@ -224,19 +221,9 @@ _Fi = "Filters"
 _DAOes = "DescribeActivationsOutput"
 _cDARomama = "com.amazonaws.ssm#DescribeActivationsResult"
 _DAes = "DescribeActivations"
-_PBMR = "PatchBaselineMaxResults"
 _PSPV = "PSParameterVersion"
 
 RESOURCE_DATA_SYNC_NAME: StaticSchema = (3, n0, _RDSN, 0)
-
-RESOURCE_DATA_SYNC_SOURCE_REGION_LIST: StaticSchema = (
-    16,
-    n0,
-    _RDSSRL,
-    0,
-    (_m,),
-    ((lambda: schemas.RESOURCE_DATA_SYNC_SOURCE_REGION, 0),),
-)
 
 RESOURCE_DATA_SYNC_SOURCE_TYPE: StaticSchema = (3, n0, _RDSST, 0)
 
@@ -249,7 +236,7 @@ RESOURCE_DATA_SYNC_SOURCE: StaticSchema = (
     (
         (RESOURCE_DATA_SYNC_SOURCE_TYPE, 1),
         (lambda: schemas.RESOURCE_DATA_SYNC_AWS_ORGANIZATIONS_SOURCE, 0),
-        (RESOURCE_DATA_SYNC_SOURCE_REGION_LIST, 1),
+        (lambda: schemas.RESOURCE_DATA_SYNC_SOURCE_REGION_LIST, 1),
         (lambda: schemas.RESOURCE_DATA_SYNC_INCLUDE_FUTURE_REGIONS, {_smit: False}),
         (
             lambda: schemas.RESOURCE_DATA_SYNC_ENABLE_ALL_OPS_DATA_SOURCES,
@@ -301,10 +288,10 @@ RESOURCE_DATA_SYNC_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _RDSAEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceDataSyncAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_SNy,),
     ((RESOURCE_DATA_SYNC_NAME, 0),),
@@ -315,10 +302,10 @@ RESOURCE_DATA_SYNC_COUNT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RDSCEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceDataSyncCountExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -329,10 +316,10 @@ RESOURCE_DATA_SYNC_INVALID_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _RDSICE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceDataSyncInvalidConfiguration", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -369,8 +356,8 @@ INVALID_ACTIVATION: StaticSchema = (
     n0,
     _IA,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidActivation", "httpResponseCode": 404}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -381,10 +368,10 @@ INVALID_ACTIVATION_ID: StaticSchema = (
     n0,
     _IAI,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidActivationId", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -463,10 +450,10 @@ ASSOCIATED_INSTANCES: StaticSchema = (
     n0,
     _AIss,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociatedInstances", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -604,10 +591,10 @@ INVALID_DELETE_INVENTORY_PARAMETERS_EXCEPTION: StaticSchema = (
     n0,
     _IDIPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDeleteInventoryParameters", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -618,10 +605,10 @@ INVALID_INVENTORY_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _IIRE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidInventoryRequest", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -632,8 +619,8 @@ INVALID_OPTION_EXCEPTION: StaticSchema = (
     n0,
     _IOE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidOption", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -644,8 +631,8 @@ INVALID_TYPE_NAME_EXCEPTION: StaticSchema = (
     n0,
     _ITNE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidTypeName", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -761,8 +748,8 @@ PARAMETER_NOT_FOUND: StaticSchema = (
     n0,
     _PNF,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "ParameterNotFound", "httpResponseCode": 404}),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -831,10 +818,10 @@ RESOURCE_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _RIUE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -875,10 +862,10 @@ RESOURCE_DATA_SYNC_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RDSNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceDataSyncNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_SNy, _STy, _M),
     (
@@ -941,13 +928,13 @@ MALFORMED_RESOURCE_POLICY_DOCUMENT_EXCEPTION: StaticSchema = (
     n0,
     _MRPDE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {
                 "code": "MalformedResourcePolicyDocumentException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -958,10 +945,10 @@ RESOURCE_POLICY_CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _RPCE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyConflictException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -981,10 +968,10 @@ RESOURCE_POLICY_INVALID_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _RPIPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyInvalidParameterException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_PN, _M),
     ((RESOURCE_POLICY_PARAMETER_NAMES_LIST, 0), (lambda: schemas.STRING, 0)),
@@ -995,10 +982,10 @@ RESOURCE_POLICY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RPNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyNotFoundException", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1128,10 +1115,10 @@ TARGET_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _TIUE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "TargetInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1235,8 +1222,6 @@ DESCRIBE_ACTIVATIONS: StaticOperationSchema = (
         lambda: schemas.INVALID_NEXT_TOKEN,
     ),
 )
-
-PATCH_BASELINE_MAX_RESULTS: StaticSchema = (7, n0, _PBMR, 0)
 
 PS_PARAMETER_VERSION: StaticSchema = (8, n0, _PSPV, {_smit: 0})
 

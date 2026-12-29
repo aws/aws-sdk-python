@@ -45,7 +45,6 @@ _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
 _def = "default"
-_of = "off"
 _OA = "OutpostArn"
 _VIo = "VolumeId"
 _vIo = "volumeId"
@@ -60,11 +59,6 @@ _oper = "operator"
 _Vol = "Volumes"
 _VSo = "VolumeSet"
 _vS = "volumeSet"
-_bb = "block_bidirectional"
-_bb_ = "block-bidirectional"
-_bi = "block_ingress"
-_bi_ = "block-ingress"
-_IGBM = "InternetGatewayBlockMode"
 _lo = "local"
 _NA = "NotAfter"
 _nA = "notAfter"
@@ -101,7 +95,7 @@ _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _id_ = "insufficient-data"
 _ok = "ok"
@@ -109,7 +103,7 @@ _imp = "impaired"
 _Det = "Details"
 _smithy = "smithy.waiters#waitable"
 _id__ = "insufficient_data"
-_mR = "maxResults"
+_mRa = "maxResults"
 _ETnd = "EndTime"
 _eTnd = "endTime"
 _opt = "optimizing"
@@ -124,6 +118,11 @@ _nB = "notBefore"
 _Ev = "Events"
 _ESv = "EventsSet"
 _eSv = "eventsSet"
+_DVENGRIe = "DescribeVirtualEdgeNetworkGatewayRoutesInput"
+_cDVENGRRom = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest"
+_DVENGROe = "DescribeVirtualEdgeNetworkGatewayRoutesOutput"
+_cDVENGRRoma = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult"
+_DVENGRe = "DescribeVirtualEdgeNetworkGatewayRoutes"
 _DVENGRTAMR = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
 _VENGRTAIL = "VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
 _DVENGRTAIe = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput"
@@ -313,8 +312,8 @@ _VSASL = "VolumeStatusAttachmentStatusList"
 _VSE = "VolumeStatusEvent"
 _VSEL = "VolumeStatusEventsList"
 _ITni = "InitializationType"
-_pr_ = "provisioned_rate"
-_pr__ = "provisioned-rate"
+_pr___ = "provisioned_rate"
+_pr____ = "provisioned-rate"
 _vc____ = "volume_copy"
 _vc_____ = "volume-copy"
 _ISDn = "InitializationStatusDetails"
@@ -393,15 +392,50 @@ _vBPAES = "vpcBlockPublicAccessExclusionSet"
 _DVBPAEe = "DescribeVpcBlockPublicAccessExclusions"
 _DVBPAOI = "DescribeVpcBlockPublicAccessOptionsInput"
 _cDVBPAOR = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsRequest"
-_VBPAEA = "VpcBlockPublicAccessExclusionsAllowed"
-_allo = "allowed"
-_na_______ = "not_allowed"
-_na________ = "not-allowed"
 _VBPAO = "VpcBlockPublicAccessOptions"
 _DVBPAOO = "DescribeVpcBlockPublicAccessOptionsOutput"
 _cDVBPAORo = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsResult"
 _vBPAO = "vpcBlockPublicAccessOptions"
 _DVBPAO = "DescribeVpcBlockPublicAccessOptions"
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRIe,
+    {_sSI: _cDVENGRRom, _sm: None},
+    (_DR, _Fil, _MRa, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGROe,
+    {_sSI: _cDVENGRRoma, _smit: None},
+    (_VENGRi, _NTex),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_LIST,
+            {_aQN: _VENGRS, _sN: _vENGRS},
+        ),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGRe,
+    0,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT,
+    (),
+)
 
 DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_MAX_RESULTS: StaticSchema = (
     7,
@@ -429,7 +463,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_INPUT: StaticSche
     n0,
     _DVENGRTAIe,
     {_sSI: _cDVENGRTARom, _sm: None},
-    (_VENGRTAIi, _DR, _Fil, _MR, _NTex),
+    (_VENGRTAIi, _DR, _Fil, _MRa, _NTex),
     (
         (
             VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_ID_LIST,
@@ -586,7 +620,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB_INPUT: StaticSchema = (
     n0,
     _DVENGRTFI,
     {_sSI: _cDVENGRTFR, _sm: None},
-    (_VENGRTI, _DR, _Fil, _MR, _NTex),
+    (_VENGRTI, _DR, _Fil, _MRa, _NTex),
     (
         (
             lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ID,
@@ -666,7 +700,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB_INPUT: StaticSchema = (
     n0,
     _DVENGRTRI,
     {_sSI: _cDVENGRTRR, _sm: None},
-    (_VENGRTI, _DR, _Fil, _MR, _NTex),
+    (_VENGRTI, _DR, _Fil, _MRa, _NTex),
     (
         (
             lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ID,
@@ -861,7 +895,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES_INPUT: StaticSchema = (
     n0,
     _DVENGRTIe,
     {_sSI: _cDVENGRTRom, _sm: None},
-    (_VENGRTIi, _DR, _Fil, _MR, _NTex),
+    (_VENGRTIi, _DR, _Fil, _MRa, _NTex),
     (
         (VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ID_LIST, {_sN: _VENGRTI}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1014,7 +1048,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DVENGIe,
     {_sSI: _cDVENGRom, _sm: None},
-    (_VENGIi, _DR, _Fil, _MR, _NTex),
+    (_VENGIi, _DR, _Fil, _MRa, _NTex),
     (
         (VIRTUAL_EDGE_NETWORK_GATEWAY_ID_LIST, {_sN: _VENGI}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1169,7 +1203,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS_INPUT: StaticSchema = (
     n0,
     _DVENRSPIe,
     {_sSI: _cDVENRSPRom, _sm: None},
-    (_VENRSPIi, _DR, _Fil, _MR, _NTex),
+    (_VENRSPIi, _DR, _Fil, _MRa, _NTex),
     (
         (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID_LIST, {_sN: _VENRSPI}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1356,14 +1390,14 @@ DESCRIBE_VOLUMES_INPUT: StaticSchema = (
     n0,
     _DVIes,
     {_sSI: _cDVRom, _sm: None},
-    (_VIol, _IMR, _DR, _Fil, _NTex, _MR),
+    (_VIol, _IMR, _DR, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.VOLUME_ID_STRING_LIST, {_sN: _VIo}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 
@@ -1508,7 +1542,7 @@ DESCRIBE_VOLUMES_MODIFICATIONS_INPUT: StaticSchema = (
     n0,
     _DVMI,
     {_sSI: _cDVMR, _sm: None},
-    (_DR, _VIol, _Fil, _NTex, _MR, _IMR),
+    (_DR, _VIol, _Fil, _NTex, _MRa, _IMR),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VOLUME_ID_STRING_LIST, {_sN: _VIo}),
@@ -1623,7 +1657,7 @@ DESCRIBE_VOLUME_STATUS_INPUT: StaticSchema = (
     n0,
     _DVSI,
     {_sSI: _cDVSR, _sm: None},
-    (_MR, _NTex, _VIol, _IMR, _DR, _Fil),
+    (_MRa, _NTex, _VIol, _IMR, _DR, _Fil),
     (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
@@ -1730,8 +1764,8 @@ INITIALIZATION_TYPE: StaticSchema = (
     n0,
     _ITni,
     0,
-    (_def, _pr_, _vc____),
-    ((-1, {_sV: _def}), (-1, {_sV: _pr__}), (-1, {_sV: _vc_____})),
+    (_def, _pr___, _vc____),
+    ((-1, {_sV: _def}), (-1, {_sV: _pr____}), (-1, {_sV: _vc_____})),
 )
 
 INITIALIZATION_STATUS_DETAILS: StaticSchema = (
@@ -1934,7 +1968,7 @@ DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_INPUT: StaticSchema = (
     n0,
     _DVBPAEIe,
     {_sSI: _cDVBPAERom, _sm: None},
-    (_DR, _Fil, _EIxc, _NTex, _MR),
+    (_DR, _Fil, _EIxc, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -2004,22 +2038,4 @@ DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: StaticOperationSchema = (
     DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_INPUT,
     DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_OUTPUT,
     (),
-)
-
-VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED: StaticSchema = (
-    14,
-    n0,
-    _VBPAEA,
-    0,
-    (_allo, _na_______),
-    ((-1, {_sV: _allo}), (-1, {_sV: _na________})),
-)
-
-INTERNET_GATEWAY_BLOCK_MODE: StaticSchema = (
-    14,
-    n0,
-    _IGBM,
-    0,
-    (_of, _bb, _bi),
-    ((-1, {_sV: _of}), (-1, {_sV: _bb_}), (-1, {_sV: _bi_})),
 )

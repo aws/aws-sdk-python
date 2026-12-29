@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "eec35d7b72f0ddb5a6f380538a98cf1f68e9d9860ea006fa736b6bcc96d833b6",
+    "pyproject.toml": "60f52ce8c7410ce321135e54c4b8eec2c351a0f1e2b3ff922666c513ac5a772f",
+    "src/aws_sdk_connectcampaigns/__init__.py": "ac95f6ef311e731131b07c9c0fc03c5fb9a240a39de88f6d677d7488b93e175b",
+    "src/aws_sdk_connectcampaigns/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_connectcampaigns/_private/endpoints.py": "fa5e75f8cfa377f840e29c4ceb1143cff07f7cd9838d4a28de0cfb5d50e7edb0",
+    "src/aws_sdk_connectcampaigns/_private/schemas.py": "f07192a98b0efa869f859ab09739a25ea48e86d214a2d09d3ac181b55be4d826",
+    "src/aws_sdk_connectcampaigns/_private/schemas_0.py": "4a2aff400560059e19c24ce52650cc075a84274073a60be411c16075259fe669",
+    "src/aws_sdk_connectcampaigns/_private/schemas_1.py": "7420ca50f087fbb00e72ac148a372c842977a86dfd6746a9aa20ffc4ee79429d",
+    "src/aws_sdk_connectcampaigns/aio/__init__.py": "6c0164a21d72affefcdaf1502555143da02a1a2c31cba3dd7f1ae3195e22e03b",
+    "src/aws_sdk_connectcampaigns/aio/client.py": "8405deff91fbc391b7fade94a005d48809e0e3f790e6ad2b4292fd73cbeeb224",
+    "src/aws_sdk_connectcampaigns/aio/config.py": "271fd5cd311d2e0e0aa5d03918d32cf66c6a9c4a5030fa195b9aa21dd55529b6",
+    "src/aws_sdk_connectcampaigns/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_connectcampaigns/client.py": "e8a5b565be7afc3cee1faa5836cd375e488a15c43586df73ee8adba83b7b3850",
+    "src/aws_sdk_connectcampaigns/config.py": "30b45a3505532ffe66ef161e898e6a876f229ce15bcdd0b29895dab7667e398a",
+    "src/aws_sdk_connectcampaigns/models.py": "80427068de32bfc23820bc50a515507ed124138dab9e16649f4d077c78698d52",
+    "src/aws_sdk_connectcampaigns/models.pyi": "bafbcd3e883f47d8eb21f663b2effd429f820b40db7ba09d2651ff48b331ebb9",
+    "src/aws_sdk_connectcampaigns/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "ee220a172dcab10fdafc0f3b9cb541a12cb9dd14b2a23e4628fe5f90e0deeb06",
+    "tests/test_endpoints.py": "437a180294df85a553f25312b3883b6eb30fe827691fd5bde5928345cba9c473",
+    "tests/test_model_conformance.py": "e7976dfe6b8a8b1950197b6554e94eb6db6fc5d27068a7cc39c26df47555dae0",
+    "tests/test_restjson_protocol.py": "dc4ce7b65f943dd324cd3d624139b84dd692b843a88e6f18cfc2c077370e2b8a"
+  },
+  "version": 1
+}

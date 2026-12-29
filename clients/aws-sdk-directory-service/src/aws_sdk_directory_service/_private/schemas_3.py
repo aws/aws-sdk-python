@@ -11,7 +11,6 @@ n0 = "com.amazonaws.directoryservice"
 _DI = "DirectoryId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _CDT = "CreatedDateTime"
 _LUDT = "LastUpdatedDateTime"
 _sV = "smithy.api#enumValue"
@@ -208,7 +207,6 @@ _SIZE = "SIZE"
 _DUDI = "DescribeUpdateDirectoryInput"
 _cDUDR = "com.amazonaws.directoryservice#DescribeUpdateDirectoryRequest"
 _OSUS = "OSUpdateSettings"
-_UV = "UpdateValue"
 _DUDO = "DescribeUpdateDirectoryOutput"
 _cDUDRo = "com.amazonaws.directoryservice#DescribeUpdateDirectoryResult"
 _DUD = "DescribeUpdateDirectory"
@@ -1012,5 +1010,3 @@ OS_UPDATE_SETTINGS: StaticSchema = (
     (_OSV,),
     ((lambda: schemas.OS_VERSION, 0),),
 )
-
-UPDATE_VALUE: StaticSchema = (18, n0, _UV, 0, (_OSUS,), ((OS_UPDATE_SETTINGS, 0),))

@@ -62,7 +62,6 @@ _Des = "Description"
 _COIP = "CustomerOwnedIpv4Pool"
 _desc = "description"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _SIn = "SnapshotId"
 _VAII = "VerifiedAccessInstanceId"
@@ -178,9 +177,12 @@ _NGRS = "NatGatewayRuleSet"
 _nGRS = "natGatewayRuleSet"
 _PEo = "PolicyEnabled"
 _pEo = "policyEnabled"
+_Add_ = "Add"
+_Remo = "Remove"
 _OTp = "OperationType"
 _UG = "UserGroup"
 _UIse = "UserIds"
+_CVPM = "CreateVolumePermissionModifications"
 _MSAI = "ModifySnapshotAttributeInput"
 _cMSAR = "com.amazonaws.ec2#ModifySnapshotAttributeRequest"
 _MSAO = "ModifySnapshotAttributeOutput"
@@ -356,6 +358,18 @@ _MVATPO = "ModifyVerifiedAccessTrustProviderOutput"
 _cMVATPRo = "com.amazonaws.ec2#ModifyVerifiedAccessTrustProviderResult"
 _MVATP = "ModifyVerifiedAccessTrustProvider"
 
+CREATE_VOLUME_PERMISSION_MODIFICATIONS: StaticSchema = (
+    18,
+    n0,
+    _CVPM,
+    0,
+    (_Add_, _Remo),
+    (
+        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
+        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
+    ),
+)
+
 MODIFY_SNAPSHOT_ATTRIBUTE_INPUT: StaticSchema = (
     18,
     n0,
@@ -364,7 +378,7 @@ MODIFY_SNAPSHOT_ATTRIBUTE_INPUT: StaticSchema = (
     (_Attr, _CVP, _GNr, _OTp, _SIn, _UIse, _DR),
     (
         (lambda: schemas.SNAPSHOT_ATTRIBUTE_NAME, 0),
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_MODIFICATIONS, 0),
+        (CREATE_VOLUME_PERMISSION_MODIFICATIONS, 0),
         (lambda: schemas.GROUP_NAME_STRING_LIST, {_sN: _UG}),
         (lambda: schemas.OPERATION_TYPE, 0),
         (lambda: schemas.SNAPSHOT_ID, {_sO: None, _smi: None}),
@@ -439,7 +453,7 @@ MODIFY_SPOT_FLEET_REQUEST_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_ID,
-            {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None},
+            {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None},
         ),
         (lambda: schemas.INTEGER, {_aQN: _TCar, _sN: _tCar}),
         (lambda: schemas.EXCESS_CAPACITY_TERMINATION_POLICY, {_aQN: _ECTP, _sN: _eCTP}),
@@ -486,7 +500,7 @@ MODIFY_SUBNET_ATTRIBUTE_INPUT: StaticSchema = (
     (
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI, _sO: None, _smi: None}),
+        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sO: None, _sN: _sI, _smi: None}),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.COIP_POOL_ID, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),

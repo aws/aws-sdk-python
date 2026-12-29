@@ -12,6 +12,34 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import JsonString
 
+__all__ = [
+    "Action",
+    "ActionInteraction",
+    "Event",
+    "InvalidInputException",
+    "Item",
+    "MetricAttribution",
+    "PUT_ACTIONS",
+    "PUT_ACTION_INTERACTIONS",
+    "PUT_EVENTS",
+    "PUT_ITEMS",
+    "PUT_USERS",
+    "PutActionInteractionsInput",
+    "PutActionInteractionsOutput",
+    "PutActionsInput",
+    "PutActionsOutput",
+    "PutEventsInput",
+    "PutEventsOutput",
+    "PutItemsInput",
+    "PutItemsOutput",
+    "PutUsersInput",
+    "PutUsersOutput",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "ServiceError",
+    "User",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -140,15 +168,10 @@ class ActionInteraction(_SerdeShape):
     insensitive).
 
     - userId
-
     - sessionId
-
     - eventType
-
     - timestamp
-
     - recommendationId
-
     - impression
     """
 
@@ -223,15 +246,10 @@ class ActionInteractionDict(TypedDict, total=False):
     insensitive).
 
     - userId
-
     - sessionId
-
     - eventType
-
     - timestamp
-
     - recommendationId
-
     - impression
     """
 
@@ -253,8 +271,8 @@ class Event(_SerdeShape):
     event_type: str
     """
     The type of event, such as click or download. This property corresponds
-    to the `EVENT_TYPE` field of your Item interactions dataset's schema
-    and depends on the types of events you are tracking.
+    to the `EVENT_TYPE` field of your Item interactions dataset's schema and
+    depends on the types of events you are tracking.
     """
     event_value: float | None = ...
     """
@@ -286,15 +304,10 @@ class Event(_SerdeShape):
     insensitive).
 
     - userId
-
     - sessionId
-
     - eventType
-
     - timestamp
-
     - recommendationId
-
     - impression
     """
     sent_at: datetime
@@ -344,8 +357,8 @@ class EventDict(TypedDict, total=False):
     event_type: Required[str]
     """
     The type of event, such as click or download. This property corresponds
-    to the `EVENT_TYPE` field of your Item interactions dataset's schema
-    and depends on the types of events you are tracking.
+    to the `EVENT_TYPE` field of your Item interactions dataset's schema and
+    depends on the types of events you are tracking.
     """
     event_value: float | None
     """
@@ -377,15 +390,10 @@ class EventDict(TypedDict, total=False):
     insensitive).
 
     - userId
-
     - sessionId
-
     - eventType
-
     - timestamp
-
     - recommendationId
-
     - impression
     """
     sent_at: Required[datetime]

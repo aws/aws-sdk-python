@@ -13,6 +13,287 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ASSOCIATE_DATASET_KMS_KEY",
+    "ActionConfiguration",
+    "ActionsSuppressedBy",
+    "AlarmContributor",
+    "AlarmHistoryItem",
+    "AlarmMuteRuleStatus",
+    "AlarmMuteRuleSummary",
+    "AlarmPromQLCriteria",
+    "AlarmTagsPropagation",
+    "AlarmType",
+    "AnomalyDetector",
+    "AnomalyDetectorAdaptationSpeed",
+    "AnomalyDetectorConfiguration",
+    "AnomalyDetectorOutlierFilteringStrength",
+    "AnomalyDetectorStateValue",
+    "AnomalyDetectorType",
+    "AssociateDatasetKmsKeyInput",
+    "AssociateDatasetKmsKeyOutput",
+    "CREATE_RESOURCE_METRICS_CONFIGURATION",
+    "ComparisonOperator",
+    "CompositeAlarm",
+    "ConcurrentModificationException",
+    "ConflictException",
+    "CreateResourceMetricsConfigurationInput",
+    "CreateResourceMetricsConfigurationOutput",
+    "DELETE_ALARMS",
+    "DELETE_ALARM_MUTE_RULE",
+    "DELETE_ANOMALY_DETECTOR",
+    "DELETE_DASHBOARDS",
+    "DELETE_INSIGHT_RULES",
+    "DELETE_METRIC_DATA_QUERY_DEFINITION",
+    "DELETE_METRIC_STREAM",
+    "DELETE_RESOURCE_METRICS_CONFIGURATION",
+    "DESCRIBE_ALARMS",
+    "DESCRIBE_ALARMS_FOR_METRIC",
+    "DESCRIBE_ALARM_CONTRIBUTORS",
+    "DESCRIBE_ALARM_HISTORY",
+    "DESCRIBE_ANOMALY_DETECTORS",
+    "DESCRIBE_INSIGHT_RULES",
+    "DISABLE_ALARM_ACTIONS",
+    "DISABLE_INSIGHT_RULES",
+    "DISASSOCIATE_DATASET_KMS_KEY",
+    "DashboardEntry",
+    "DashboardInvalidInputError",
+    "DashboardNotFoundError",
+    "DashboardValidationMessage",
+    "Datapoint",
+    "DeleteAlarmMuteRuleInput",
+    "DeleteAlarmMuteRuleOutput",
+    "DeleteAlarmsInput",
+    "DeleteAlarmsOutput",
+    "DeleteAnomalyDetectorInput",
+    "DeleteAnomalyDetectorOutput",
+    "DeleteDashboardsInput",
+    "DeleteDashboardsOutput",
+    "DeleteInsightRulesInput",
+    "DeleteInsightRulesOutput",
+    "DeleteMetricDataQueryDefinitionInput",
+    "DeleteMetricDataQueryDefinitionOutput",
+    "DeleteMetricStreamInput",
+    "DeleteMetricStreamOutput",
+    "DeleteResourceMetricsConfigurationInput",
+    "DeleteResourceMetricsConfigurationOutput",
+    "DescribeAlarmContributorsInput",
+    "DescribeAlarmContributorsOutput",
+    "DescribeAlarmHistoryInput",
+    "DescribeAlarmHistoryOutput",
+    "DescribeAlarmsForMetricInput",
+    "DescribeAlarmsForMetricOutput",
+    "DescribeAlarmsInput",
+    "DescribeAlarmsOutput",
+    "DescribeAnomalyDetectorsInput",
+    "DescribeAnomalyDetectorsOutput",
+    "DescribeInsightRulesInput",
+    "DescribeInsightRulesOutput",
+    "Dimension",
+    "DimensionFilter",
+    "DisableAlarmActionsInput",
+    "DisableAlarmActionsOutput",
+    "DisableInsightRulesInput",
+    "DisableInsightRulesOutput",
+    "DisassociateDatasetKmsKeyInput",
+    "DisassociateDatasetKmsKeyOutput",
+    "ENABLE_ALARM_ACTIONS",
+    "ENABLE_INSIGHT_RULES",
+    "EnableAlarmActionsInput",
+    "EnableAlarmActionsOutput",
+    "EnableInsightRulesInput",
+    "EnableInsightRulesOutput",
+    "Entity",
+    "EntityMetricData",
+    "EvaluationCriteria",
+    "EvaluationCriteriaPromQLCriteria",
+    "EvaluationCriteriaUnknown",
+    "EvaluationState",
+    "EvaluationWindow",
+    "EvaluationWindowSlidingWindow",
+    "EvaluationWindowUnknown",
+    "EvaluationWindowWallClockWindow",
+    "GET_ALARM_MUTE_RULE",
+    "GET_DASHBOARD",
+    "GET_DATASET",
+    "GET_INSIGHT_RULE_REPORT",
+    "GET_METRIC_DATA",
+    "GET_METRIC_DATA_QUERY_DEFINITION",
+    "GET_METRIC_STATISTICS",
+    "GET_METRIC_STREAM",
+    "GET_METRIC_WIDGET_IMAGE",
+    "GET_O_TEL_ENRICHMENT",
+    "GET_RESOURCE_METRICS_CONFIGURATION",
+    "GetAlarmMuteRuleInput",
+    "GetAlarmMuteRuleOutput",
+    "GetDashboardInput",
+    "GetDashboardOutput",
+    "GetDatasetInput",
+    "GetDatasetOutput",
+    "GetInsightRuleReportInput",
+    "GetInsightRuleReportOutput",
+    "GetMetricDataInput",
+    "GetMetricDataOutput",
+    "GetMetricDataQueryDefinitionInput",
+    "GetMetricDataQueryDefinitionOutput",
+    "GetMetricStatisticsInput",
+    "GetMetricStatisticsOutput",
+    "GetMetricStreamInput",
+    "GetMetricStreamOutput",
+    "GetMetricWidgetImageInput",
+    "GetMetricWidgetImageOutput",
+    "GetOTelEnrichmentInput",
+    "GetOTelEnrichmentOutput",
+    "GetResourceMetricsConfigurationInput",
+    "GetResourceMetricsConfigurationOutput",
+    "HistoryItemType",
+    "InsightRule",
+    "InsightRuleContributor",
+    "InsightRuleContributorDatapoint",
+    "InsightRuleMetricDatapoint",
+    "InternalServiceFault",
+    "InvalidFormatFault",
+    "InvalidNextToken",
+    "InvalidParameterCombinationException",
+    "InvalidParameterValueException",
+    "KmsAccessDeniedException",
+    "KmsKeyDisabledException",
+    "KmsKeyNotFoundException",
+    "LIST_ALARM_MUTE_RULES",
+    "LIST_DASHBOARDS",
+    "LIST_MANAGED_INSIGHT_RULES",
+    "LIST_METRICS",
+    "LIST_METRIC_DATA_QUERY_DEFINITIONS",
+    "LIST_METRIC_STREAMS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LabelOptions",
+    "LimitExceededException",
+    "LimitExceededFault",
+    "ListAlarmMuteRulesInput",
+    "ListAlarmMuteRulesOutput",
+    "ListDashboardsInput",
+    "ListDashboardsOutput",
+    "ListManagedInsightRulesInput",
+    "ListManagedInsightRulesOutput",
+    "ListMetricDataQueryDefinitionsInput",
+    "ListMetricDataQueryDefinitionsOutput",
+    "ListMetricStreamsInput",
+    "ListMetricStreamsOutput",
+    "ListMetricsInput",
+    "ListMetricsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LogAlarm",
+    "ManagedRule",
+    "ManagedRuleDescription",
+    "ManagedRuleState",
+    "MessageData",
+    "Metric",
+    "MetricAlarm",
+    "MetricCharacteristics",
+    "MetricDataQuery",
+    "MetricDataQueryDefinitionSummary",
+    "MetricDataResult",
+    "MetricDatum",
+    "MetricMathAnomalyDetector",
+    "MetricStat",
+    "MetricStreamEntry",
+    "MetricStreamFilter",
+    "MetricStreamOutputFormat",
+    "MetricStreamStatisticsConfiguration",
+    "MetricStreamStatisticsMetric",
+    "MissingRequiredParameterException",
+    "MuteTargets",
+    "OTelEnrichmentMetricSelector",
+    "OTelEnrichmentStatus",
+    "PUT_ALARM_MUTE_RULE",
+    "PUT_ANOMALY_DETECTOR",
+    "PUT_COMPOSITE_ALARM",
+    "PUT_DASHBOARD",
+    "PUT_INSIGHT_RULE",
+    "PUT_LOG_ALARM",
+    "PUT_MANAGED_INSIGHT_RULES",
+    "PUT_METRIC_ALARM",
+    "PUT_METRIC_DATA",
+    "PUT_METRIC_DATA_QUERY_DEFINITION",
+    "PUT_METRIC_STREAM",
+    "PartialFailure",
+    "PutAlarmMuteRuleInput",
+    "PutAlarmMuteRuleOutput",
+    "PutAnomalyDetectorInput",
+    "PutAnomalyDetectorOutput",
+    "PutCompositeAlarmInput",
+    "PutCompositeAlarmOutput",
+    "PutDashboardInput",
+    "PutDashboardOutput",
+    "PutInsightRuleInput",
+    "PutInsightRuleOutput",
+    "PutLogAlarmInput",
+    "PutLogAlarmOutput",
+    "PutManagedInsightRulesInput",
+    "PutManagedInsightRulesOutput",
+    "PutMetricAlarmInput",
+    "PutMetricAlarmOutput",
+    "PutMetricDataInput",
+    "PutMetricDataOutput",
+    "PutMetricDataQueryDefinitionInput",
+    "PutMetricDataQueryDefinitionOutput",
+    "PutMetricStreamInput",
+    "PutMetricStreamOutput",
+    "QueryType",
+    "Range",
+    "RecentlyActive",
+    "ResourceConflict",
+    "ResourceMetricSelection",
+    "ResourceMetricsConfiguration",
+    "ResourceNotFound",
+    "ResourceNotFoundException",
+    "Rule",
+    "SET_ALARM_STATE",
+    "START_METRIC_STREAMS",
+    "START_O_TEL_ENRICHMENT",
+    "STOP_METRIC_STREAMS",
+    "STOP_O_TEL_ENRICHMENT",
+    "ScanBy",
+    "Schedule",
+    "ScheduleConfiguration",
+    "ScheduledQueryConfiguration",
+    "ServiceError",
+    "SetAlarmStateInput",
+    "SetAlarmStateOutput",
+    "SingleMetricAnomalyDetector",
+    "SlidingWindow",
+    "StandardUnit",
+    "StartMetricStreamsInput",
+    "StartMetricStreamsOutput",
+    "StartOTelEnrichmentInput",
+    "StartOTelEnrichmentOutput",
+    "StateValue",
+    "Statistic",
+    "StatisticSet",
+    "StatusCode",
+    "StopMetricStreamsInput",
+    "StopMetricStreamsOutput",
+    "StopOTelEnrichmentInput",
+    "StopOTelEnrichmentOutput",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "UNTAG_RESOURCE",
+    "UPDATE_O_TEL_ENRICHMENT",
+    "UPDATE_RESOURCE_METRICS_CONFIGURATION",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateOTelEnrichmentInput",
+    "UpdateOTelEnrichmentOutput",
+    "UpdateResourceMetricsConfigurationInput",
+    "UpdateResourceMetricsConfigurationOutput",
+    "ValidationException",
+    "WallClockWindow",
+    "WarmUpConfiguration",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -202,8 +483,8 @@ class AlarmTagsPropagation(_SerdeShape):
 
     To limit which tags are included, specify either `IncludedTagKeys` or
     `ExcludedTagKeys`. You can't specify both. If you specify neither, all
-    of the alarm's tags are included. This includes tags that you add to
-    the alarm later.
+    of the alarm's tags are included. This includes tags that you add to the
+    alarm later.
     """
 
     enabled: bool | None = ...
@@ -226,8 +507,8 @@ class AlarmTagsPropagation(_SerdeShape):
     """
     excluded_tag_keys: list[str] | None = ...
     """
-    The tag keys to exclude. All of the alarm's tags except those with
-    these keys are included.
+    The tag keys to exclude. All of the alarm's tags except those with these
+    keys are included.
 
     You can specify 1 to 50 tag keys. Each tag key must be 1 to 128
     characters long.
@@ -258,8 +539,8 @@ class AlarmTagsPropagationDict(TypedDict, total=False):
     """
     excluded_tag_keys: Sequence[str] | None
     """
-    The tag keys to exclude. All of the alarm's tags except those with
-    these keys are included.
+    The tag keys to exclude. All of the alarm's tags except those with these
+    keys are included.
 
     You can specify 1 to 50 tag keys. Each tag key must be 1 to 128
     characters long.
@@ -289,9 +570,9 @@ class AnomalyDetector(_SerdeShape):
     The unique identifier of the anomaly detector.
 
     Note:
-        The identifier does not restrict access to a specific anomaly detector
-        in an IAM policy. Permissions for anomaly detector operations apply to
-        all anomaly detectors in the account.
+        The identifier does not restrict access to a specific anomaly
+        detector in an IAM policy. Permissions for anomaly detector
+        operations apply to all anomaly detectors in the account.
     """
     namespace: str | None = ...
     """The namespace of the metric associated with the anomaly detection model."""
@@ -353,18 +634,16 @@ class AnomalyDetectorConfiguration(_SerdeShape):
     adaptation_speed: str | None = ...
     """
     The speed at which the anomaly detection model adapts to sustained
-    changes in the metric's baseline. Faster adaptation lets the model
-    track shifting workloads sooner, but increases the chance that the model
+    changes in the metric's baseline. Faster adaptation lets the model track
+    shifting workloads sooner, but increases the chance that the model
     treats a real, lasting change as normal.
 
     Valid values:
 
     - `FAST` - The model adapts quickly to sustained changes in the
       baseline.
-
     - `NORMAL` - The model adapts at a moderate pace. This is the default
       value.
-
     - `SLOW` - The model adapts slowly, reducing the risk of treating a real
       change as normal.
     """
@@ -378,10 +657,8 @@ class AnomalyDetectorConfiguration(_SerdeShape):
     Valid values:
 
     - `MINIMAL` - Excludes only the most extreme outliers.
-
     - `MODERATE` - Excludes a moderate range of outliers. This is the
       default value.
-
     - `STRICT` - Excludes a wider range of outliers, which can suppress
       legitimate spikes.
     """
@@ -409,18 +686,16 @@ class AnomalyDetectorConfigurationDict(TypedDict, total=False):
     adaptation_speed: str | None
     """
     The speed at which the anomaly detection model adapts to sustained
-    changes in the metric's baseline. Faster adaptation lets the model
-    track shifting workloads sooner, but increases the chance that the model
+    changes in the metric's baseline. Faster adaptation lets the model track
+    shifting workloads sooner, but increases the chance that the model
     treats a real, lasting change as normal.
 
     Valid values:
 
     - `FAST` - The model adapts quickly to sustained changes in the
       baseline.
-
     - `NORMAL` - The model adapts at a moderate pace. This is the default
       value.
-
     - `SLOW` - The model adapts slowly, reducing the risk of treating a real
       change as normal.
     """
@@ -434,10 +709,8 @@ class AnomalyDetectorConfigurationDict(TypedDict, total=False):
     Valid values:
 
     - `MINIMAL` - Excludes only the most extreme outliers.
-
     - `MODERATE` - Excludes a moderate range of outliers. This is the
       default value.
-
     - `STRICT` - Excludes a wider range of outliers, which can suppress
       legitimate spikes.
     """
@@ -465,7 +738,7 @@ class AssociateDatasetKmsKeyInput(_SerdeShape):
     Specifies the identifier of the dataset that you want to associate the
     KMS key with. For the `default` dataset, you can specify either
     `default` or the full dataset Amazon Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
     kms_key_arn: str | None = ...
     """
@@ -475,8 +748,8 @@ class AssociateDatasetKmsKeyInput(_SerdeShape):
     the dataset.
 
     The ARN must be in the format
-    `arn:aws:kms:`*`Region`*`:`*`account-id`*`:key/`*`key-id`*` `. Key IDs,
-    aliases, and alias ARNs are not accepted.
+    `arn:aws:kms:Region:account-id:key/key-id `. Key IDs, aliases, and alias
+    ARNs are not accepted.
 
     For more information about KMS key ARNs, see [Key
     ARN](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-ARN)
@@ -491,7 +764,7 @@ class AssociateDatasetKmsKeyInputDict(TypedDict, total=False):
     Specifies the identifier of the dataset that you want to associate the
     KMS key with. For the `default` dataset, you can specify either
     `default` or the full dataset Amazon Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
     kms_key_arn: str | None
     """
@@ -501,8 +774,8 @@ class AssociateDatasetKmsKeyInputDict(TypedDict, total=False):
     the dataset.
 
     The ARN must be in the format
-    `arn:aws:kms:`*`Region`*`:`*`account-id`*`:key/`*`key-id`*` `. Key IDs,
-    aliases, and alias ARNs are not accepted.
+    `arn:aws:kms:Region:account-id:key/key-id `. Key IDs, aliases, and alias
+    ARNs are not accepted.
 
     For more information about KMS key ARNs, see [Key
     ARN](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-ARN)
@@ -861,13 +1134,9 @@ class DeleteAnomalyDetectorInput(_SerdeShape):
     following parameters in the same operation:
 
     - `Dimensions`,
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `MetricMathAnomalyDetector` parameters of
       `DeleteAnomalyDetectorInput`
 
@@ -882,13 +1151,9 @@ class DeleteAnomalyDetectorInput(_SerdeShape):
     parameters in the same operation:
 
     - `Dimensions`,
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `SingleMetricAnomalyDetector` parameters of
       `DeleteAnomalyDetectorInput`
 
@@ -926,13 +1191,9 @@ class DeleteAnomalyDetectorInputDict(TypedDict, total=False):
     following parameters in the same operation:
 
     - `Dimensions`,
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `MetricMathAnomalyDetector` parameters of
       `DeleteAnomalyDetectorInput`
 
@@ -949,13 +1210,9 @@ class DeleteAnomalyDetectorInputDict(TypedDict, total=False):
     parameters in the same operation:
 
     - `Dimensions`,
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `SingleMetricAnomalyDetector` parameters of
       `DeleteAnomalyDetectorInput`
 
@@ -1360,7 +1617,7 @@ class DescribeAlarmsInput(_SerdeShape):
     children_of_alarm_name: str | None = ...
     """
     If you use this parameter and specify the name of a composite alarm, the
-    operation returns information about the \"children\" alarms of the alarm
+    operation returns information about the "children" alarms of the alarm
     you specify. These are the metric alarms and composite alarms referenced
     in the `AlarmRule` field of the composite alarm that you specify in
     `ChildrenOfAlarmName`. Information about the composite alarm that you
@@ -1371,16 +1628,17 @@ class DescribeAlarmsInput(_SerdeShape):
     you do so, you receive a validation error.
 
     Note:
-        Only the `Alarm Name`, `ARN`, `StateValue` (OK/ALARM/INSUFFICIENT_DATA),
-        and `StateUpdatedTimestamp` information are returned by this operation
-        when you use this parameter. To get complete information about these
-        alarms, perform another `DescribeAlarms` operation and specify the
-        parent alarm names in the `AlarmNames` parameter.
+        Only the `Alarm Name`, `ARN`, `StateValue`
+        (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp`
+        information are returned by this operation when you use this
+        parameter. To get complete information about these alarms, perform
+        another `DescribeAlarms` operation and specify the parent alarm
+        names in the `AlarmNames` parameter.
     """
     parents_of_alarm_name: str | None = ...
     """
     If you use this parameter and specify the name of a metric or composite
-    alarm, the operation returns information about the \"parent\" alarms of
+    alarm, the operation returns information about the "parent" alarms of
     the alarm you specify. These are the composite alarms that have
     `AlarmRule` parameters that reference the alarm named in
     `ParentsOfAlarmName`. Information about the alarm that you specify in
@@ -1391,10 +1649,10 @@ class DescribeAlarmsInput(_SerdeShape):
     you do so, you receive a validation error.
 
     Note:
-        Only the Alarm Name and ARN are returned by this operation when you use
-        this parameter. To get complete information about these alarms, perform
-        another `DescribeAlarms` operation and specify the parent alarm names in
-        the `AlarmNames` parameter.
+        Only the Alarm Name and ARN are returned by this operation when you
+        use this parameter. To get complete information about these alarms,
+        perform another `DescribeAlarms` operation and specify the parent
+        alarm names in the `AlarmNames` parameter.
     """
     state_value: str | None = ...
     """
@@ -1449,7 +1707,7 @@ class DescribeAlarmsInputDict(TypedDict, total=False):
     children_of_alarm_name: str | None
     """
     If you use this parameter and specify the name of a composite alarm, the
-    operation returns information about the \"children\" alarms of the alarm
+    operation returns information about the "children" alarms of the alarm
     you specify. These are the metric alarms and composite alarms referenced
     in the `AlarmRule` field of the composite alarm that you specify in
     `ChildrenOfAlarmName`. Information about the composite alarm that you
@@ -1460,16 +1718,17 @@ class DescribeAlarmsInputDict(TypedDict, total=False):
     you do so, you receive a validation error.
 
     Note:
-        Only the `Alarm Name`, `ARN`, `StateValue` (OK/ALARM/INSUFFICIENT_DATA),
-        and `StateUpdatedTimestamp` information are returned by this operation
-        when you use this parameter. To get complete information about these
-        alarms, perform another `DescribeAlarms` operation and specify the
-        parent alarm names in the `AlarmNames` parameter.
+        Only the `Alarm Name`, `ARN`, `StateValue`
+        (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp`
+        information are returned by this operation when you use this
+        parameter. To get complete information about these alarms, perform
+        another `DescribeAlarms` operation and specify the parent alarm
+        names in the `AlarmNames` parameter.
     """
     parents_of_alarm_name: str | None
     """
     If you use this parameter and specify the name of a metric or composite
-    alarm, the operation returns information about the \"parent\" alarms of
+    alarm, the operation returns information about the "parent" alarms of
     the alarm you specify. These are the composite alarms that have
     `AlarmRule` parameters that reference the alarm named in
     `ParentsOfAlarmName`. Information about the alarm that you specify in
@@ -1480,10 +1739,10 @@ class DescribeAlarmsInputDict(TypedDict, total=False):
     you do so, you receive a validation error.
 
     Note:
-        Only the Alarm Name and ARN are returned by this operation when you use
-        this parameter. To get complete information about these alarms, perform
-        another `DescribeAlarms` operation and specify the parent alarm names in
-        the `AlarmNames` parameter.
+        Only the Alarm Name and ARN are returned by this operation when you
+        use this parameter. To get complete information about these alarms,
+        perform another `DescribeAlarms` operation and specify the parent
+        alarm names in the `AlarmNames` parameter.
     """
     state_value: str | None
     """
@@ -1822,7 +2081,7 @@ class DisassociateDatasetKmsKeyInput(_SerdeShape):
     Specifies the identifier of the dataset from which to remove the KMS key
     association. For the `default` dataset, you can specify either `default`
     or the full dataset Amazon Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
 
 class DisassociateDatasetKmsKeyInputDict(TypedDict, total=False):
@@ -1833,7 +2092,7 @@ class DisassociateDatasetKmsKeyInputDict(TypedDict, total=False):
     Specifies the identifier of the dataset from which to remove the KMS key
     association. For the `default` dataset, you can specify either `default`
     or the full dataset Amazon Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
 
 @dataclass(kw_only=True)
@@ -2203,7 +2462,7 @@ class GetDatasetInput(_SerdeShape):
     Specifies the identifier of the dataset to retrieve. For the `default`
     dataset, you can specify either `default` or the full dataset Amazon
     Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
 
 class GetDatasetInputDict(TypedDict, total=False):
@@ -2214,7 +2473,7 @@ class GetDatasetInputDict(TypedDict, total=False):
     Specifies the identifier of the dataset to retrieve. For the `default`
     dataset, you can specify either `default` or the full dataset Amazon
     Resource Name (ARN) in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/default`.
+    `arn:aws:cloudwatch:Region:account-id:dataset/default`.
     """
 
 @dataclass(kw_only=True)
@@ -2226,7 +2485,7 @@ class GetDatasetOutput(_SerdeShape):
     arn: str | None = ...
     """
     Returns the Amazon Resource Name (ARN) of the dataset, in the format
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:dataset/`*`dataset-id`*` `.
+    `arn:aws:cloudwatch:Region:account-id:dataset/dataset-id `.
     """
     kms_key_arn: str | None = ...
     """
@@ -2277,31 +2536,31 @@ class GetInsightRuleReportInput(_SerdeShape):
     Specifies which metrics to use for aggregation of contributor values for
     the report. You can specify one or more of the following metrics:
 
-    - `UniqueContributors` \\-- the number of unique contributors for each
+    - `UniqueContributors` -- the number of unique contributors for each
       data point.
 
-    - `MaxContributorValue` \\-- the value of the top contributor for each
+    - `MaxContributorValue` -- the value of the top contributor for each
       data point. The identity of the contributor might change for each data
       point in the graph.
 
       If this rule aggregates by COUNT, the top contributor for each data
       point is the contributor with the most occurrences in that period. If
       the rule aggregates by SUM, the top contributor is the contributor
-      with the highest sum in the log field specified by the rule's
-      `Value`, during that period.
+      with the highest sum in the log field specified by the rule's `Value`,
+      during that period.
 
-    - `SampleCount` \\-- the number of data points matched by the rule.
+    - `SampleCount` -- the number of data points matched by the rule.
 
-    - `Sum` \\-- the sum of the values from all contributors during the time
+    - `Sum` -- the sum of the values from all contributors during the time
       period represented by that data point.
 
-    - `Minimum` \\-- the minimum value from a single observation during the
+    - `Minimum` -- the minimum value from a single observation during the
       time period represented by that data point.
 
-    - `Maximum` \\-- the maximum value from a single observation during the
+    - `Maximum` -- the maximum value from a single observation during the
       time period represented by that data point.
 
-    - `Average` \\-- the average value from all contributors during the time
+    - `Average` -- the average value from all contributors during the time
       period represented by that data point.
     """
     order_by: str | None = ...
@@ -2342,31 +2601,31 @@ class GetInsightRuleReportInputDict(TypedDict, total=False):
     Specifies which metrics to use for aggregation of contributor values for
     the report. You can specify one or more of the following metrics:
 
-    - `UniqueContributors` \\-- the number of unique contributors for each
+    - `UniqueContributors` -- the number of unique contributors for each
       data point.
 
-    - `MaxContributorValue` \\-- the value of the top contributor for each
+    - `MaxContributorValue` -- the value of the top contributor for each
       data point. The identity of the contributor might change for each data
       point in the graph.
 
       If this rule aggregates by COUNT, the top contributor for each data
       point is the contributor with the most occurrences in that period. If
       the rule aggregates by SUM, the top contributor is the contributor
-      with the highest sum in the log field specified by the rule's
-      `Value`, during that period.
+      with the highest sum in the log field specified by the rule's `Value`,
+      during that period.
 
-    - `SampleCount` \\-- the number of data points matched by the rule.
+    - `SampleCount` -- the number of data points matched by the rule.
 
-    - `Sum` \\-- the sum of the values from all contributors during the time
+    - `Sum` -- the sum of the values from all contributors during the time
       period represented by that data point.
 
-    - `Minimum` \\-- the minimum value from a single observation during the
+    - `Minimum` -- the minimum value from a single observation during the
       time period represented by that data point.
 
-    - `Maximum` \\-- the maximum value from a single observation during the
+    - `Maximum` -- the maximum value from a single observation during the
       time period represented by that data point.
 
-    - `Average` \\-- the average value from all contributors during the time
+    - `Average` -- the average value from all contributors during the time
       period represented by that data point.
     """
     order_by: str | None
@@ -2439,11 +2698,9 @@ class GetMetricDataInput(_SerdeShape):
 
     - Start time less than 15 days ago - Round down to the nearest whole
       minute. For example, 12:32:34 is rounded down to 12:32:00.
-
     - Start time between 15 and 63 days ago - Round down to the nearest
       5-minute clock interval. For example, 12:32:34 is rounded down to
       12:30:00.
-
     - Start time greater than 63 days ago - Round down to the nearest 1-hour
       clock interval. For example, 12:32:34 is rounded down to 12:00:00.
 
@@ -2523,11 +2780,9 @@ class GetMetricDataInputDict(TypedDict, total=False):
 
     - Start time less than 15 days ago - Round down to the nearest whole
       minute. For example, 12:32:34 is rounded down to 12:32:00.
-
     - Start time between 15 and 63 days ago - Round down to the nearest
       5-minute clock interval. For example, 12:32:34 is rounded down to
       12:30:00.
-
     - Start time greater than 63 days ago - Round down to the nearest 1-hour
       clock interval. For example, 12:32:34 is rounded down to 12:00:00.
 
@@ -2646,11 +2901,9 @@ class GetMetricDataQueryDefinitionOutput(_SerdeShape):
     """
     The language of the expression. Valid values are the following:
 
-    - `PROMQL` -- A PromQL query.
-
-    - `SQL` -- A CloudWatch Metrics Insights query.
-
-    - `METRIC_MATH` -- A metric math expression.
+    - `PROMQL` – A PromQL query.
+    - `SQL` – A CloudWatch Metrics Insights query.
+    - `METRIC_MATH` – A metric math expression.
     """
     created_at: datetime | None = ...
     """The date and time when you created the metric data query definition."""
@@ -2703,11 +2956,9 @@ class GetMetricStatisticsInput(_SerdeShape):
 
     - Start time less than 15 days ago - Round down to the nearest whole
       minute. For example, 12:32:34 is rounded down to 12:32:00.
-
     - Start time between 15 and 63 days ago - Round down to the nearest
       5-minute clock interval. For example, 12:32:34 is rounded down to
       12:30:00.
-
     - Start time greater than 63 days ago - Round down to the nearest 1-hour
       clock interval. For example, 12:32:34 is rounded down to 12:00:00.
 
@@ -2744,10 +2995,8 @@ class GetMetricStatisticsInput(_SerdeShape):
 
     - Start time between 3 hours and 15 days ago - Use a multiple of 60
       seconds (1 minute).
-
     - Start time between 15 and 63 days ago - Use a multiple of 300 seconds
       (5 minutes).
-
     - Start time greater than 63 days ago - Use a multiple of 3600 seconds
       (1 hour).
     """
@@ -2811,11 +3060,9 @@ class GetMetricStatisticsInputDict(TypedDict, total=False):
 
     - Start time less than 15 days ago - Round down to the nearest whole
       minute. For example, 12:32:34 is rounded down to 12:32:00.
-
     - Start time between 15 and 63 days ago - Round down to the nearest
       5-minute clock interval. For example, 12:32:34 is rounded down to
       12:30:00.
-
     - Start time greater than 63 days ago - Round down to the nearest 1-hour
       clock interval. For example, 12:32:34 is rounded down to 12:00:00.
 
@@ -2852,10 +3099,8 @@ class GetMetricStatisticsInputDict(TypedDict, total=False):
 
     - Start time between 3 hours and 15 days ago - Use a multiple of 60
       seconds (1 minute).
-
     - Start time between 15 and 63 days ago - Use a multiple of 300 seconds
       (5 minutes).
-
     - Start time greater than 63 days ago - Use a multiple of 3600 seconds
       (1 hour).
     """
@@ -2948,10 +3193,7 @@ class GetMetricStreamOutput(_SerdeShape):
     creation_date: datetime | None = ...
     """The date that the metric stream was created."""
     last_update_date: datetime | None = ...
-    """
-    The date of the most recent update to the metric stream's
-    configuration.
-    """
+    """The date of the most recent update to the metric stream's configuration."""
     output_format: str | None = ...
     """
     The output format for the stream. Valid values are `json`,
@@ -3007,25 +3249,25 @@ class GetMetricWidgetImageInput(_SerdeShape):
     response with the content-type set to `text/xml`. The image data is in a
     `MetricWidgetImage` field. For example:
 
-    ` ``<getmetricwidgetimageresponse xmlns="&lt;URLstring">`{=html}`>`
+    ` <GetMetricWidgetImageResponse xmlns=<URLstring>>`
 
-    ` ``<getmetricwidgetimageresult>`{=html}
+    ` <GetMetricWidgetImageResult>`
 
-    ` ``<metricwidgetimage>`{=html}
+    ` <MetricWidgetImage>`
 
     ` iVBORw0KGgoAAAANSUhEUgAAAlgAAAGQEAYAAAAip...`
 
-    ` ``</metricwidgetimage>`{=html}
+    ` </metricwidgetimage>`
 
-    ` ``</getmetricwidgetimageresult>`{=html}
+    ` </getmetricwidgetimageresult>`
 
-    ` ``<responsemetadata>`{=html}
+    ` <ResponseMetadata>`
 
-    ` ``<requestid>`{=html}`6f0d4192-4d42-11e8-82c1-f539a07e0e3b``</requestid>`{=html}
+    ` <RequestId>6f0d4192-4d42-11e8-82c1-f539a07e0e3b</requestid>`
 
-    ` ``</responsemetadata>`{=html}
+    ` </responsemetadata>`
 
-    `</getmetricwidgetimageresponse>`{=html}
+    `</getmetricwidgetimageresponse>`
 
     The `image/png` setting is intended only for custom HTTP requests. For
     most use cases, and all actions using an Amazon Web Services SDK, you
@@ -3060,25 +3302,25 @@ class GetMetricWidgetImageInputDict(TypedDict, total=False):
     response with the content-type set to `text/xml`. The image data is in a
     `MetricWidgetImage` field. For example:
 
-    ` ``<getmetricwidgetimageresponse xmlns="&lt;URLstring">`{=html}`>`
+    ` <GetMetricWidgetImageResponse xmlns=<URLstring>>`
 
-    ` ``<getmetricwidgetimageresult>`{=html}
+    ` <GetMetricWidgetImageResult>`
 
-    ` ``<metricwidgetimage>`{=html}
+    ` <MetricWidgetImage>`
 
     ` iVBORw0KGgoAAAANSUhEUgAAAlgAAAGQEAYAAAAip...`
 
-    ` ``</metricwidgetimage>`{=html}
+    ` </metricwidgetimage>`
 
-    ` ``</getmetricwidgetimageresult>`{=html}
+    ` </getmetricwidgetimageresult>`
 
-    ` ``<responsemetadata>`{=html}
+    ` <ResponseMetadata>`
 
-    ` ``<requestid>`{=html}`6f0d4192-4d42-11e8-82c1-f539a07e0e3b``</requestid>`{=html}
+    ` <RequestId>6f0d4192-4d42-11e8-82c1-f539a07e0e3b</requestid>`
 
-    ` ``</responsemetadata>`{=html}
+    ` </responsemetadata>`
 
-    `</getmetricwidgetimageresponse>`{=html}
+    `</getmetricwidgetimageresponse>`
 
     The `image/png` setting is intended only for custom HTTP requests. For
     most use cases, and all actions using an Amazon Web Services SDK, you
@@ -3208,8 +3450,8 @@ class HistoryItemType(UnknownEnumMixin, StrEnum):
 class InsightRule(_SerdeShape):
     """
     This structure contains the definition for a Contributor Insights rule.
-    For more information about this rule, see [Using Constributor Insights
-    to analyze high-cardinality
+    For more information about this rule, see[Using Constributor Insights to
+    analyze high-cardinality
     data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights.html)
     in the *Amazon CloudWatch User Guide*.
     """
@@ -3610,7 +3852,7 @@ class ListDashboardsInput(_SerdeShape):
     """
     If you specify this parameter, only the dashboards with names starting
     with the specified string are listed. The maximum length is 255, and
-    valid characters are A-Z, a-z, 0-9, \".\", \"-\", and \"_\".
+    valid characters are A-Z, a-z, 0-9, ".", "-", and "_".
     """
     next_token: str | None = ...
     """
@@ -3625,7 +3867,7 @@ class ListDashboardsInputDict(TypedDict, total=False):
     """
     If you specify this parameter, only the dashboards with names starting
     with the specified string are listed. The maximum length is 255, and
-    valid characters are A-Z, a-z, 0-9, \".\", \"-\", and \"_\".
+    valid characters are A-Z, a-z, 0-9, ".", "-", and "_".
     """
     next_token: str | None
     """
@@ -3954,16 +4196,16 @@ class ListTagsForResourceInput(_SerdeShape):
     The ARN of the CloudWatch resource that you want to view tags for.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -3979,16 +4221,16 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
     The ARN of the CloudWatch resource that you want to view tags for.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -4140,8 +4382,8 @@ class LogAlarm(_SerdeShape):
 @dataclass(kw_only=True)
 class ManagedRule(_SerdeShape):
     """
-    Contains the information that's required to enable a managed
-    Contributor Insights rule for an Amazon Web Services resource.
+    Contains the information that's required to enable a managed Contributor
+    Insights rule for an Amazon Web Services resource.
     """
 
     template_name: str | None = ...
@@ -4679,11 +4921,9 @@ class MetricDataQueryDefinitionSummary(_SerdeShape):
     """
     The language of the expression. Valid values are the following:
 
-    - `PROMQL` -- A PromQL query.
-
-    - `SQL` -- A CloudWatch Metrics Insights query.
-
-    - `METRIC_MATH` -- A metric math expression.
+    - `PROMQL` – A PromQL query.
+    - `SQL` – A CloudWatch Metrics Insights query.
+    - `METRIC_MATH` – A metric math expression.
     """
     updated_at: datetime | None = ...
     """
@@ -4751,8 +4991,8 @@ class MetricDatum(_SerdeShape):
 
     Although the parameter accepts numbers of type Double, CloudWatch
     rejects values that are either too small or too large. Values must be in
-    the range of -2^360 to 2^360. In addition, special values (for
-    example, NaN, +Infinity, -Infinity) are not supported.
+    the range of -2^360 to 2^360. In addition, special values (for example,
+    NaN, +Infinity, -Infinity) are not supported.
     """
     statistic_values: StatisticSet | None = ...
     """The statistical values for the metric."""
@@ -4766,8 +5006,8 @@ class MetricDatum(_SerdeShape):
 
     Although the `Values` array accepts numbers of type `Double`, CloudWatch
     rejects values that are either too small or too large. Values must be in
-    the range of -2^360 to 2^360. In addition, special values (for
-    example, NaN, +Infinity, -Infinity) are not supported.
+    the range of -2^360 to 2^360. In addition, special values (for example,
+    NaN, +Infinity, -Infinity) are not supported.
     """
     counts: list[float] | None = ...
     """
@@ -4821,8 +5061,8 @@ class MetricDatumDict(TypedDict, total=False):
 
     Although the parameter accepts numbers of type Double, CloudWatch
     rejects values that are either too small or too large. Values must be in
-    the range of -2^360 to 2^360. In addition, special values (for
-    example, NaN, +Infinity, -Infinity) are not supported.
+    the range of -2^360 to 2^360. In addition, special values (for example,
+    NaN, +Infinity, -Infinity) are not supported.
     """
     statistic_values: StatisticSet | StatisticSetDict | None
     """The statistical values for the metric."""
@@ -4836,8 +5076,8 @@ class MetricDatumDict(TypedDict, total=False):
 
     Although the `Values` array accepts numbers of type `Double`, CloudWatch
     rejects values that are either too small or too large. Values must be in
-    the range of -2^360 to 2^360. In addition, special values (for
-    example, NaN, +Infinity, -Infinity) are not supported.
+    the range of -2^360 to 2^360. In addition, special values (for example,
+    NaN, +Infinity, -Infinity) are not supported.
     """
     counts: Sequence[float] | None
     """
@@ -4936,10 +5176,8 @@ class MetricStat(_SerdeShape):
 
     - Start time between 3 hours and 15 days ago - Use a multiple of 60
       seconds (1 minute).
-
     - Start time between 15 and 63 days ago - Use a multiple of 300 seconds
       (5 minutes).
-
     - Start time greater than 63 days ago - Use a multiple of 3600 seconds
       (1 hour).
     """
@@ -4986,10 +5224,8 @@ class MetricStatDict(TypedDict, total=False):
 
     - Start time between 3 hours and 15 days ago - Use a multiple of 60
       seconds (1 minute).
-
     - Start time between 15 and 63 days ago - Use a multiple of 300 seconds
       (5 minutes).
-
     - Start time greater than 63 days ago - Use a multiple of 3600 seconds
       (1 hour).
     """
@@ -5053,11 +5289,11 @@ class MetricStreamFilter(_SerdeShape):
     metric names, to either include in a metric stream or exclude from a
     metric stream.
 
-    A metric stream's filters can include up to 1000 total names. This
-    limit applies to the sum of namespace names and metric names in the
-    filters. For example, this could include 10 metric namespace filters
-    with 99 metrics each, or 20 namespace filters with 49 metrics specified
-    in each filter.
+    A metric stream's filters can include up to 1000 total names. This limit
+    applies to the sum of namespace names and metric names in the filters.
+    For example, this could include 10 metric namespace filters with 99
+    metrics each, or 20 namespace filters with 49 metrics specified in each
+    filter.
     """
 
     namespace: str | None = ...
@@ -5137,7 +5373,7 @@ class MetricStreamStatisticsConfiguration(_SerdeShape):
     list can include as many as 20 statistics.
 
     If the `OutputFormat` for the stream is `opentelemetry1.0` or
-    `opentelemetry0.7`, the only valid values are `p`*`??`*` ` percentile
+    `opentelemetry0.7`, the only valid values are `p?? ` percentile
     statistics such as `p90`, `p99` and so on.
 
     If the `OutputFormat` for the stream is `json`, the valid values include
@@ -5168,7 +5404,7 @@ class MetricStreamStatisticsConfigurationDict(TypedDict, total=False):
     list can include as many as 20 statistics.
 
     If the `OutputFormat` for the stream is `opentelemetry1.0` or
-    `opentelemetry0.7`, the only valid values are `p`*`??`*` ` percentile
+    `opentelemetry0.7`, the only valid values are `p?? ` percentile
     statistics such as `p90`, `p99` and so on.
 
     If the `OutputFormat` for the stream is `json`, the valid values include
@@ -5431,13 +5667,9 @@ class PutAnomalyDetectorInput(_SerdeShape):
     following parameters in the same operation:
 
     - `Dimensions`
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `MetricMathAnomalyDetector` parameters of
       `PutAnomalyDetectorInput`
 
@@ -5452,13 +5684,9 @@ class PutAnomalyDetectorInput(_SerdeShape):
     parameters in the same operation:
 
     - `Dimensions`
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `SingleMetricAnomalyDetector` parameters of
       `PutAnomalyDetectorInput`
 
@@ -5503,13 +5731,9 @@ class PutAnomalyDetectorInputDict(TypedDict, total=False):
     following parameters in the same operation:
 
     - `Dimensions`
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `MetricMathAnomalyDetector` parameters of
       `PutAnomalyDetectorInput`
 
@@ -5526,13 +5750,9 @@ class PutAnomalyDetectorInputDict(TypedDict, total=False):
     parameters in the same operation:
 
     - `Dimensions`
-
     - `MetricName`
-
     - `Namespace`
-
     - `Stat`
-
     - the `SingleMetricAnomalyDetector` parameters of
       `PutAnomalyDetectorInput`
 
@@ -5576,26 +5796,26 @@ class PutCompositeAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **Systems Manager actions:**
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*` `
+    `arn:aws:ssm:region:account-id:opsitem:severity `
 
     **Start a Amazon Q Developer operational investigation**
 
-    `arn:aws:aiops:`*`region`*`:`*`account-id`*`:investigation-group:`*`investigation-group-id`*` `
+    `arn:aws:aiops:region:account-id:investigation-group:investigation-group-id
+    `
     """
     alarm_description: str | None = ...
     """The description for the composite alarm."""
@@ -5619,24 +5839,20 @@ class PutCompositeAlarmInput(_SerdeShape):
 
     Functions can include the following:
 
-    - `ALARM("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if the named
-      alarm is in ALARM state.
-
-    - `OK("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if the named alarm
-      is in OK state.
-
-    - `INSUFFICIENT_DATA("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if
-      the named alarm is in INSUFFICIENT_DATA state.
-
+    - `ALARM("alarm-name or alarm-ARN")` is TRUE if the named alarm is in
+      ALARM state.
+    - `OK("alarm-name or alarm-ARN")` is TRUE if the named alarm is in OK
+      state.
+    - `INSUFFICIENT_DATA("alarm-name or alarm-ARN")` is TRUE if the named
+      alarm is in INSUFFICIENT_DATA state.
     - `TRUE` always evaluates to TRUE.
-
     - `FALSE` always evaluates to FALSE.
 
     TRUE and FALSE are useful for testing a complex `AlarmRule` structure,
     and for testing your alarm actions.
 
     Alarm names specified in `AlarmRule` can be surrounded with
-    double-quotes (\"), but do not have to be.
+    double-quotes ("), but do not have to be.
 
     The following are some examples of `AlarmRule`:
 
@@ -5644,20 +5860,19 @@ class PutCompositeAlarmInput(_SerdeShape):
       that the composite alarm goes into ALARM state only if both
       CPUUtilizationTooHigh and DiskReadOpsTooHigh alarms are in ALARM
       state.
-
     - `ALARM(CPUUtilizationTooHigh) AND NOT ALARM(DeploymentInProgress)`
       specifies that the alarm goes to ALARM state if CPUUtilizationTooHigh
       is in ALARM state and DeploymentInProgress is not in ALARM state. This
       example reduces alarm noise during a known deployment window.
-
-    - `(ALARM(CPUUtilizationTooHigh) OR ALARM(DiskReadOpsTooHigh)) AND OK(NetworkOutTooHigh)`
+    - `(ALARM(CPUUtilizationTooHigh) OR ALARM(DiskReadOpsTooHigh)) AND
+    OK(NetworkOutTooHigh)`
       goes into ALARM state if CPUUtilizationTooHigh OR DiskReadOpsTooHigh
       is in ALARM state, and if NetworkOutTooHigh is in OK state. This
       provides another example of using a composite alarm to prevent noise.
       This rule ensures that you are not notified with an alarm action on
       high CPU or disk usage if a known network problem is also occurring.
 
-    The `AlarmRule` can specify as many as 100 \"children\" alarms. The
+    The `AlarmRule` can specify as many as 100 "children" alarms. The
     `AlarmRule` expression can have as many as 500 elements. Elements are
     child alarms, TRUE or FALSE statements, and parentheses.
     """
@@ -5671,18 +5886,17 @@ class PutCompositeAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     ok_actions: list[str] | None = ...
     """
@@ -5694,18 +5908,17 @@ class PutCompositeAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     tags: list[Tag] | None = ...
     """
@@ -5775,26 +5988,26 @@ class PutCompositeAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **Systems Manager actions:**
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*` `
+    `arn:aws:ssm:region:account-id:opsitem:severity `
 
     **Start a Amazon Q Developer operational investigation**
 
-    `arn:aws:aiops:`*`region`*`:`*`account-id`*`:investigation-group:`*`investigation-group-id`*` `
+    `arn:aws:aiops:region:account-id:investigation-group:investigation-group-id
+    `
     """
     alarm_description: str | None
     """The description for the composite alarm."""
@@ -5818,24 +6031,20 @@ class PutCompositeAlarmInputDict(TypedDict, total=False):
 
     Functions can include the following:
 
-    - `ALARM("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if the named
-      alarm is in ALARM state.
-
-    - `OK("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if the named alarm
-      is in OK state.
-
-    - `INSUFFICIENT_DATA("`*`alarm-name`*` or `*`alarm-ARN`*`")` is TRUE if
-      the named alarm is in INSUFFICIENT_DATA state.
-
+    - `ALARM("alarm-name or alarm-ARN")` is TRUE if the named alarm is in
+      ALARM state.
+    - `OK("alarm-name or alarm-ARN")` is TRUE if the named alarm is in OK
+      state.
+    - `INSUFFICIENT_DATA("alarm-name or alarm-ARN")` is TRUE if the named
+      alarm is in INSUFFICIENT_DATA state.
     - `TRUE` always evaluates to TRUE.
-
     - `FALSE` always evaluates to FALSE.
 
     TRUE and FALSE are useful for testing a complex `AlarmRule` structure,
     and for testing your alarm actions.
 
     Alarm names specified in `AlarmRule` can be surrounded with
-    double-quotes (\"), but do not have to be.
+    double-quotes ("), but do not have to be.
 
     The following are some examples of `AlarmRule`:
 
@@ -5843,20 +6052,19 @@ class PutCompositeAlarmInputDict(TypedDict, total=False):
       that the composite alarm goes into ALARM state only if both
       CPUUtilizationTooHigh and DiskReadOpsTooHigh alarms are in ALARM
       state.
-
     - `ALARM(CPUUtilizationTooHigh) AND NOT ALARM(DeploymentInProgress)`
       specifies that the alarm goes to ALARM state if CPUUtilizationTooHigh
       is in ALARM state and DeploymentInProgress is not in ALARM state. This
       example reduces alarm noise during a known deployment window.
-
-    - `(ALARM(CPUUtilizationTooHigh) OR ALARM(DiskReadOpsTooHigh)) AND OK(NetworkOutTooHigh)`
+    - `(ALARM(CPUUtilizationTooHigh) OR ALARM(DiskReadOpsTooHigh)) AND
+    OK(NetworkOutTooHigh)`
       goes into ALARM state if CPUUtilizationTooHigh OR DiskReadOpsTooHigh
       is in ALARM state, and if NetworkOutTooHigh is in OK state. This
       provides another example of using a composite alarm to prevent noise.
       This rule ensures that you are not notified with an alarm action on
       high CPU or disk usage if a known network problem is also occurring.
 
-    The `AlarmRule` can specify as many as 100 \"children\" alarms. The
+    The `AlarmRule` can specify as many as 100 "children" alarms. The
     `AlarmRule` expression can have as many as 500 elements. Elements are
     child alarms, TRUE or FALSE statements, and parentheses.
     """
@@ -5870,18 +6078,17 @@ class PutCompositeAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     ok_actions: Sequence[str] | None
     """
@@ -5893,18 +6100,17 @@ class PutCompositeAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -5977,7 +6183,7 @@ class PutDashboardInput(_SerdeShape):
     The name of the dashboard. If a dashboard with this name already exists,
     this call modifies that dashboard, replacing its current contents.
     Otherwise, a new dashboard is created. The maximum length is 255, and
-    valid characters are A-Z, a-z, 0-9, \"-\", and \"_\". This parameter is
+    valid characters are A-Z, a-z, 0-9, "-", and "_". This parameter is
     required.
     """
     dashboard_body: str | None = ...
@@ -6014,7 +6220,7 @@ class PutDashboardInputDict(TypedDict, total=False):
     The name of the dashboard. If a dashboard with this name already exists,
     this call modifies that dashboard, replacing its current contents.
     Otherwise, a new dashboard is created. The maximum length is 255, and
-    valid characters are A-Z, a-z, 0-9, \"-\", and \"_\". This parameter is
+    valid characters are A-Z, a-z, 0-9, "-", and "_". This parameter is
     required.
     """
     dashboard_body: str | None
@@ -6112,11 +6318,11 @@ class PutInsightRuleInput(_SerdeShape):
     The default is `false`
 
     Note:
-        If a log group has a transformer, and transformation fails for some log
-        events, those log events won't be evaluated by Contributor Insights.
-        For information about investigating log transformation failures, see
-        [Transformation metrics and
-        errors](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Transformation-Errors-Metrics.html).
+        If a log group has a transformer, and transformation fails for some
+        log events, those log events won't be evaluated by Contributor
+        Insights. For information about investigating log transformation
+        failures, see [Transformation metrics and
+    errors](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Transformation-Errors-Metrics.html).
     """
 
 class PutInsightRuleInputDict(TypedDict, total=False):
@@ -6163,11 +6369,11 @@ class PutInsightRuleInputDict(TypedDict, total=False):
     The default is `false`
 
     Note:
-        If a log group has a transformer, and transformation fails for some log
-        events, those log events won't be evaluated by Contributor Insights.
-        For information about investigating log transformation failures, see
-        [Transformation metrics and
-        errors](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Transformation-Errors-Metrics.html).
+        If a log group has a transformer, and transformation fails for some
+        log events, those log events won't be evaluated by Contributor
+        Insights. For information about investigating log transformation
+        failures, see [Transformation metrics and
+    errors](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Transformation-Errors-Metrics.html).
     """
 
 @dataclass(kw_only=True)
@@ -6226,18 +6432,17 @@ class PutLogAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     alarm_actions: list[str] | None = ...
     """
@@ -6249,22 +6454,21 @@ class PutLogAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **Systems Manager actions:**
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*` `
+    `arn:aws:ssm:region:account-id:opsitem:severity `
     """
     insufficient_data_actions: list[str] | None = ...
     """
@@ -6276,18 +6480,17 @@ class PutLogAlarmInput(_SerdeShape):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     query_results_to_evaluate: int | None = ...
     """
@@ -6386,18 +6589,17 @@ class PutLogAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     alarm_actions: Sequence[str] | None
     """
@@ -6409,22 +6611,21 @@ class PutLogAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **Systems Manager actions:**
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*` `
+    `arn:aws:ssm:region:account-id:opsitem:severity `
     """
     insufficient_data_actions: Sequence[str] | None
     """
@@ -6436,18 +6637,17 @@ class PutLogAlarmInputDict(TypedDict, total=False):
 
     **Amazon SNS actions:**
 
-    `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    `arn:aws:sns:region:account-id:sns-topic-name `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
     """
     query_results_to_evaluate: int | None
     """
@@ -6566,46 +6766,44 @@ class PutMetricAlarmInput(_SerdeShape):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
     """
     alarm_actions: list[str] | None = ...
     """
@@ -6615,50 +6813,49 @@ class PutMetricAlarmInput(_SerdeShape):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
 
     **Start a Amazon Q Developer operational investigation**
 
-    `arn:aws:aiops:`*`region`*`:`*`account-id`*`:investigation-group:`*`investigation-group-id`*` `
+    `arn:aws:aiops:region:account-id:investigation-group:investigation-group-id
+    `
     """
     insufficient_data_actions: list[str] | None = ...
     """
@@ -6668,46 +6865,44 @@ class PutMetricAlarmInput(_SerdeShape):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
     """
     metric_name: str | None = ...
     """
@@ -6738,26 +6933,16 @@ class PutMetricAlarmInput(_SerdeShape):
     If you specify `ExtendedStatistic`, the following are valid values:
 
     - `p90`
-
     - `tm90`
-
     - `tc90`
-
     - `ts90`
-
     - `wm90`
-
     - `IQM`
-
-    - `PR(`*`n`*`:`*`m`*`)` where n and m are values of the metric
-
-    - `TC(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `TM(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `TS(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `WM(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
+    - `PR(n:m)` where n and m are values of the metric
+    - `TC(X%:X%)` where X is between 10 and 90 inclusive.
+    - `TM(X%:X%)` where X is between 10 and 90 inclusive.
+    - `TS(X%:X%)` where X is between 10 and 90 inclusive.
+    - `WM(X%:X%)` where X is between 10 and 90 inclusive.
 
     For more information about these extended statistics, see [CloudWatch
     statistics
@@ -6810,8 +6995,8 @@ class PutMetricAlarmInput(_SerdeShape):
     intended.
 
     However, if the metric is published with multiple types of units and you
-    don't specify a unit, the alarm's behavior is not defined and it
-    behaves unpredictably.
+    don't specify a unit, the alarm's behavior is not defined and it behaves
+    unpredictably.
 
     We recommend omitting `Unit` so that you don't inadvertently specify an
     incorrect unit that is not published for this metric. Doing so causes
@@ -6822,13 +7007,13 @@ class PutMetricAlarmInput(_SerdeShape):
     The number of periods over which data is compared to the specified
     threshold. If you are setting an alarm that requires that a number of
     consecutive data points be breaching to trigger the alarm, this value
-    specifies that number. If you are setting an \"M out of N\" alarm, this
+    specifies that number. If you are setting an "M out of N" alarm, this
     value is the N.
     """
     datapoints_to_alarm: int | None = ...
     """
     The number of data points that must be breaching to trigger the alarm.
-    This is used only if you are setting an \"M out of N\" alarm. In that
+    This is used only if you are setting an "M out of N" alarm. In that
     case, this value is the M. For more information, see [Evaluating an
     Alarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html#alarm-evaluation)
     in the *Amazon CloudWatch User Guide*.
@@ -6865,6 +7050,7 @@ class PutMetricAlarmInput(_SerdeShape):
         `ignore` missing data even if you choose a different option for
         `TreatMissingData`. When an `AWS/DynamoDB` metric has missing data,
         alarms that evaluate that metric remain in their current state.
+
     Note:
         This parameter is not applicable to PromQL alarms.
     """
@@ -7019,46 +7205,44 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
     """
     alarm_actions: Sequence[str] | None
     """
@@ -7068,50 +7252,49 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
 
     **Start a Amazon Q Developer operational investigation**
 
-    `arn:aws:aiops:`*`region`*`:`*`account-id`*`:investigation-group:`*`investigation-group-id`*` `
+    `arn:aws:aiops:region:account-id:investigation-group:investigation-group-id
+    `
     """
     insufficient_data_actions: Sequence[str] | None
     """
@@ -7121,46 +7304,44 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
 
     **EC2 actions:**
 
-    - `arn:aws:automate:`*`region`*`:ec2:stop`
-
-    - `arn:aws:automate:`*`region`*`:ec2:terminate`
-
-    - `arn:aws:automate:`*`region`*`:ec2:reboot`
-
-    - `arn:aws:automate:`*`region`*`:ec2:recover`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Stop/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
-
-    - `arn:aws:swf:`*`region`*`:`*`account-id`*`:action/actions/AWS_EC2.InstanceId.Recover/1.0`
+    - `arn:aws:automate:region:ec2:stop`
+    - `arn:aws:automate:region:ec2:terminate`
+    - `arn:aws:automate:region:ec2:reboot`
+    - `arn:aws:automate:region:ec2:recover`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Stop/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Terminate/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Reboot/1.0`
+    -
+    `arn:aws:swf:region:account-id:action/actions/AWS_EC2.InstanceId.Recover/1.0`
 
     **Autoscaling action:**
 
-    - `arn:aws:autoscaling:`*`region`*`:`*`account-id`*`:scalingPolicy:`*`policy-id`*`:autoScalingGroupName/`*`group-friendly-name`*`:policyName/`*`policy-friendly-name`*` `
+    -
+    `arn:aws:autoscaling:region:account-id:scalingPolicy:policy-id:autoScalingGroupName/group-friendly-name:policyName/policy-friendly-name
+    `
 
     **Lambda actions:**
 
     - Invoke the latest version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*` `
-
+      `arn:aws:lambda:region:account-id:function:function-name `
     - Invoke a specific version of a Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`version-number`*` `
-
+    `arn:aws:lambda:region:account-id:function:function-name:version-number
+    `
     - Invoke a function by using an alias Lambda function:
-      `arn:aws:lambda:`*`region`*`:`*`account-id`*`:function:`*`function-name`*`:`*`alias-name`*` `
+      `arn:aws:lambda:region:account-id:function:function-name:alias-name `
 
     **SNS notification action:**
 
-    - `arn:aws:sns:`*`region`*`:`*`account-id`*`:`*`sns-topic-name`*` `
+    - `arn:aws:sns:region:account-id:sns-topic-name `
 
     **SSM integration actions:**
 
-    - `arn:aws:ssm:`*`region`*`:`*`account-id`*`:opsitem:`*`severity`*`#CATEGORY=`*`category-name`*` `
-
-    - `arn:aws:ssm-incidents::`*`account-id`*`:responseplan/`*`response-plan-name`*` `
+    - `arn:aws:ssm:region:account-id:opsitem:severity#CATEGORY=category-name
+    `
+    - `arn:aws:ssm-incidents::account-id:responseplan/response-plan-name `
     """
     metric_name: str | None
     """
@@ -7191,26 +7372,16 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
     If you specify `ExtendedStatistic`, the following are valid values:
 
     - `p90`
-
     - `tm90`
-
     - `tc90`
-
     - `ts90`
-
     - `wm90`
-
     - `IQM`
-
-    - `PR(`*`n`*`:`*`m`*`)` where n and m are values of the metric
-
-    - `TC(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `TM(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `TS(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
-
-    - `WM(`*`X`*`%:`*`X`*`%)` where X is between 10 and 90 inclusive.
+    - `PR(n:m)` where n and m are values of the metric
+    - `TC(X%:X%)` where X is between 10 and 90 inclusive.
+    - `TM(X%:X%)` where X is between 10 and 90 inclusive.
+    - `TS(X%:X%)` where X is between 10 and 90 inclusive.
+    - `WM(X%:X%)` where X is between 10 and 90 inclusive.
 
     For more information about these extended statistics, see [CloudWatch
     statistics
@@ -7263,8 +7434,8 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
     intended.
 
     However, if the metric is published with multiple types of units and you
-    don't specify a unit, the alarm's behavior is not defined and it
-    behaves unpredictably.
+    don't specify a unit, the alarm's behavior is not defined and it behaves
+    unpredictably.
 
     We recommend omitting `Unit` so that you don't inadvertently specify an
     incorrect unit that is not published for this metric. Doing so causes
@@ -7275,13 +7446,13 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
     The number of periods over which data is compared to the specified
     threshold. If you are setting an alarm that requires that a number of
     consecutive data points be breaching to trigger the alarm, this value
-    specifies that number. If you are setting an \"M out of N\" alarm, this
+    specifies that number. If you are setting an "M out of N" alarm, this
     value is the N.
     """
     datapoints_to_alarm: int | None
     """
     The number of data points that must be breaching to trigger the alarm.
-    This is used only if you are setting an \"M out of N\" alarm. In that
+    This is used only if you are setting an "M out of N" alarm. In that
     case, this value is the M. For more information, see [Evaluating an
     Alarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html#alarm-evaluation)
     in the *Amazon CloudWatch User Guide*.
@@ -7318,6 +7489,7 @@ class PutMetricAlarmInputDict(TypedDict, total=False):
         `ignore` missing data even if you choose a different option for
         `TreatMissingData`. When an `AWS/DynamoDB` metric has missing data,
         alarms that evaluate that metric remain in their current state.
+
     Note:
         This parameter is not applicable to PromQL alarms.
     """
@@ -7508,25 +7680,20 @@ class PutMetricDataInput(_SerdeShape):
       is an enumeration of the following values:
 
       - `InvalidEntity` - The provided entity is invalid.
-
       - `InvalidKeyAttributes` - The provided `KeyAttributes` of an entity
         is invalid.
-
       - `InvalidAttributes` - The provided `Attributes` of an entity is
         invalid.
-
       - `InvalidTypeValue` - The provided `Type` in the `KeyAttributes` of
         an entity is invalid.
-
       - `EntitySizeTooLarge` - The number of `EntityMetricData` objects
         allowed is 2.
-
       - `MissingRequiredFields` - There are missing required fields in the
         `KeyAttributes` for the provided `Type`.
 
       For details of the requirements for specifying an entity, see [How to
       add related information to
-      telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/adding-your-own-related-telemetry.html)
+    telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/adding-your-own-related-telemetry.html)
       in the *CloudWatch User Guide*.
 
     This parameter is *required* when `EntityMetricData` is included.
@@ -7580,25 +7747,20 @@ class PutMetricDataInputDict(TypedDict, total=False):
       is an enumeration of the following values:
 
       - `InvalidEntity` - The provided entity is invalid.
-
       - `InvalidKeyAttributes` - The provided `KeyAttributes` of an entity
         is invalid.
-
       - `InvalidAttributes` - The provided `Attributes` of an entity is
         invalid.
-
       - `InvalidTypeValue` - The provided `Type` in the `KeyAttributes` of
         an entity is invalid.
-
       - `EntitySizeTooLarge` - The number of `EntityMetricData` objects
         allowed is 2.
-
       - `MissingRequiredFields` - There are missing required fields in the
         `KeyAttributes` for the provided `Type`.
 
       For details of the requirements for specifying an entity, see [How to
       add related information to
-      telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/adding-your-own-related-telemetry.html)
+    telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/adding-your-own-related-telemetry.html)
       in the *CloudWatch User Guide*.
 
     This parameter is *required* when `EntityMetricData` is included.
@@ -7633,11 +7795,8 @@ class PutMetricDataQueryDefinitionInput(_SerdeShape):
     path must meet the following requirements:
 
     - It must be unique in your account and Region.
-
     - It can't start or end with a slash.
-
     - It can't contain an empty folder name (`//`).
-
     - It can be at most 1,015 bytes when encoded as UTF-8.
     """
     expression: str | None = ...
@@ -7649,11 +7808,9 @@ class PutMetricDataQueryDefinitionInput(_SerdeShape):
     """
     The language of the expression. Valid values are the following:
 
-    - `PROMQL` -- A PromQL query.
-
-    - `SQL` -- A CloudWatch Metrics Insights query.
-
-    - `METRIC_MATH` -- A metric math expression.
+    - `PROMQL` – A PromQL query.
+    - `SQL` – A CloudWatch Metrics Insights query.
+    - `METRIC_MATH` – A metric math expression.
     """
     tags: list[Tag] | None = ...
     """
@@ -7680,11 +7837,8 @@ class PutMetricDataQueryDefinitionInputDict(TypedDict, total=False):
     path must meet the following requirements:
 
     - It must be unique in your account and Region.
-
     - It can't start or end with a slash.
-
     - It can't contain an empty folder name (`//`).
-
     - It can be at most 1,015 bytes when encoded as UTF-8.
     """
     expression: str | None
@@ -7696,11 +7850,9 @@ class PutMetricDataQueryDefinitionInputDict(TypedDict, total=False):
     """
     The language of the expression. Valid values are the following:
 
-    - `PROMQL` -- A PromQL query.
-
-    - `SQL` -- A CloudWatch Metrics Insights query.
-
-    - `METRIC_MATH` -- A metric math expression.
+    - `PROMQL` – A PromQL query.
+    - `SQL` – A CloudWatch Metrics Insights query.
+    - `METRIC_MATH` – A metric math expression.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -7753,7 +7905,7 @@ class PutMetricStreamInput(_SerdeShape):
     If you are updating a metric stream, specify the name of that stream
     here.
 
-    Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\".
+    Valid characters are A-Z, a-z, 0-9, "-" and "_".
     """
     include_filters: list[MetricStreamFilter] | None = ...
     """
@@ -7785,7 +7937,6 @@ class PutMetricStreamInput(_SerdeShape):
     include the following permissions:
 
     - firehose:PutRecord
-
     - firehose:PutRecordBatch
     """
     output_format: str | None = ...
@@ -7847,7 +7998,7 @@ class PutMetricStreamInputDict(TypedDict, total=False):
     If you are updating a metric stream, specify the name of that stream
     here.
 
-    Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\".
+    Valid characters are A-Z, a-z, 0-9, "-" and "_".
     """
     include_filters: Sequence[MetricStreamFilter | MetricStreamFilterDict] | None
     """
@@ -7879,7 +8030,6 @@ class PutMetricStreamInputDict(TypedDict, total=False):
     include the following permissions:
 
     - firehose:PutRecord
-
     - firehose:PutRecordBatch
     """
     output_format: str | None
@@ -8148,15 +8298,11 @@ class Schedule(_SerdeShape):
       Examples:
 
       - `cron(0 2 * * *)` - Activates daily at 2:00 AM
-
       - `cron(0 2 * * SUN)` - Activates every Sunday at 2:00 AM for weekly
         system maintenance
-
       - `cron(0 1 1 * *)` - Activates on the first day of each month at 1:00
         AM for monthly database maintenance
-
       - `cron(0 18 * * FRI)` - Activates every Friday at 6:00 PM
-
       - `cron(0 23 * * *)` - Activates every day at 11:00 PM during nightly
         backup operations
 
@@ -8171,7 +8317,6 @@ class Schedule(_SerdeShape):
 
       - `at(2024-05-10T14:00)` - Activates once on May 10, 2024 at 2:00 PM
         during an active incident response session
-
       - `at(2024-12-23T00:00)` - Activates once on December 23, 2024 at
         midnight during annual company shutdown
     """
@@ -8186,14 +8331,10 @@ class Schedule(_SerdeShape):
     Examples:
 
     - `PT4H` - 4 hours for weekly system maintenance
-
     - `P2DT12H` - 2 days and 12 hours for weekend muting from Friday 6:00 PM
       to Monday 6:00 AM
-
     - `PT6H` - 6 hours for monthly database maintenance
-
     - `PT2H` - 2 hours for nightly backup operations
-
     - `P7D` - 7 days for annual company shutdown
 
     The duration begins when the schedule expression time is reached. For
@@ -8214,13 +8355,9 @@ class Schedule(_SerdeShape):
     Examples:
 
     - `America/New_York` - Eastern Time (US)
-
     - `America/Los_Angeles` - Pacific Time (US)
-
     - `Europe/London` - British Time
-
     - `Asia/Tokyo` - Japan Standard Time
-
     - `UTC` - Coordinated Universal Time
     """
 
@@ -8240,15 +8377,11 @@ class ScheduleDict(TypedDict, total=False):
       Examples:
 
       - `cron(0 2 * * *)` - Activates daily at 2:00 AM
-
       - `cron(0 2 * * SUN)` - Activates every Sunday at 2:00 AM for weekly
         system maintenance
-
       - `cron(0 1 1 * *)` - Activates on the first day of each month at 1:00
         AM for monthly database maintenance
-
       - `cron(0 18 * * FRI)` - Activates every Friday at 6:00 PM
-
       - `cron(0 23 * * *)` - Activates every day at 11:00 PM during nightly
         backup operations
 
@@ -8263,7 +8396,6 @@ class ScheduleDict(TypedDict, total=False):
 
       - `at(2024-05-10T14:00)` - Activates once on May 10, 2024 at 2:00 PM
         during an active incident response session
-
       - `at(2024-12-23T00:00)` - Activates once on December 23, 2024 at
         midnight during annual company shutdown
     """
@@ -8278,14 +8410,10 @@ class ScheduleDict(TypedDict, total=False):
     Examples:
 
     - `PT4H` - 4 hours for weekly system maintenance
-
     - `P2DT12H` - 2 days and 12 hours for weekend muting from Friday 6:00 PM
       to Monday 6:00 AM
-
     - `PT6H` - 6 hours for monthly database maintenance
-
     - `PT2H` - 2 hours for nightly backup operations
-
     - `P7D` - 7 days for annual company shutdown
 
     The duration begins when the schedule expression time is reached. For
@@ -8306,13 +8434,9 @@ class ScheduleDict(TypedDict, total=False):
     Examples:
 
     - `America/New_York` - Eastern Time (US)
-
     - `America/Los_Angeles` - Pacific Time (US)
-
     - `Europe/London` - British Time
-
     - `Asia/Tokyo` - Japan Standard Time
-
     - `UTC` - Coordinated Universal Time
     """
 
@@ -8607,8 +8731,8 @@ class StartMetricStreamsInput(_SerdeShape):
     """
     The array of the names of metric streams to start streaming.
 
-    This is an \"all or nothing\" operation. If you do not have permission
-    to access all of the metric streams that you list here, then none of the
+    This is an "all or nothing" operation. If you do not have permission to
+    access all of the metric streams that you list here, then none of the
     streams that you list in the operation will start streaming.
     """
 
@@ -8619,8 +8743,8 @@ class StartMetricStreamsInputDict(TypedDict, total=False):
     """
     The array of the names of metric streams to start streaming.
 
-    This is an \"all or nothing\" operation. If you do not have permission
-    to access all of the metric streams that you list here, then none of the
+    This is an "all or nothing" operation. If you do not have permission to
+    access all of the metric streams that you list here, then none of the
     streams that you list in the operation will start streaming.
     """
 
@@ -8792,8 +8916,8 @@ class StopMetricStreamsInput(_SerdeShape):
     """
     The array of the names of metric streams to stop streaming.
 
-    This is an \"all or nothing\" operation. If you do not have permission
-    to access all of the metric streams that you list here, then none of the
+    This is an "all or nothing" operation. If you do not have permission to
+    access all of the metric streams that you list here, then none of the
     streams that you list in the operation will stop streaming.
     """
 
@@ -8804,8 +8928,8 @@ class StopMetricStreamsInputDict(TypedDict, total=False):
     """
     The array of the names of metric streams to stop streaming.
 
-    This is an \"all or nothing\" operation. If you do not have permission
-    to access all of the metric streams that you list here, then none of the
+    This is an "all or nothing" operation. If you do not have permission to
+    access all of the metric streams that you list here, then none of the
     streams that you list in the operation will stop streaming.
     """
 
@@ -8872,16 +8996,16 @@ class TagResourceInput(_SerdeShape):
     The ARN of the CloudWatch resource that you're adding tags to.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -8899,16 +9023,16 @@ class TagResourceInputDict(TypedDict, total=False):
     The ARN of the CloudWatch resource that you're adding tags to.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -8939,16 +9063,16 @@ class UntagResourceInput(_SerdeShape):
     The ARN of the CloudWatch resource that you're removing tags from.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -8966,16 +9090,16 @@ class UntagResourceInputDict(TypedDict, total=False):
     The ARN of the CloudWatch resource that you're removing tags from.
 
     The ARN format of an alarm is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:alarm:`*`alarm-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:alarm:alarm-name `
 
     The ARN format of a Contributor Insights rule is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:insight-rule/`*`insight-rule-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:insight-rule/insight-rule-name `
 
     The ARN format of a dashboard is
-    `arn:aws:cloudwatch::`*`account-id`*`:dashboard/`*`dashboard-name`*` `
+    `arn:aws:cloudwatch::account-id:dashboard/dashboard-name `
 
     The ARN format of a metric stream is
-    `arn:aws:cloudwatch:`*`Region`*`:`*`account-id`*`:metric-stream/`*`metric-stream-name`*` `
+    `arn:aws:cloudwatch:Region:account-id:metric-stream/metric-stream-name `
 
     For more information about ARN format, see [Resource Types Defined by
     Amazon
@@ -9213,8 +9337,8 @@ class WallClockWindow(_SerdeShape):
     clock boundaries. You can specify an IANA time zone name (for example,
     `America/New_York`), a fixed UTC offset (for example, `+05:30`), or an
     offset-prefixed identifier (for example, `UTC+05:30`). The offset must
-    be aligned to a multiple of 5 minutes. If you don't specify a time
-    zone, CloudWatch uses `UTC`.
+    be aligned to a multiple of 5 minutes. If you don't specify a time zone,
+    CloudWatch uses `UTC`.
 
     The time zone affects window alignment for all periods, including
     periods of one hour or shorter.
@@ -9229,8 +9353,8 @@ class WallClockWindowDict(TypedDict, total=False):
     clock boundaries. You can specify an IANA time zone name (for example,
     `America/New_York`), a fixed UTC offset (for example, `+05:30`), or an
     offset-prefixed identifier (for example, `UTC+05:30`). The offset must
-    be aligned to a multiple of 5 minutes. If you don't specify a time
-    zone, CloudWatch uses `UTC`.
+    be aligned to a multiple of 5 minutes. If you don't specify a time zone,
+    CloudWatch uses `UTC`.
 
     The time zone affects window alignment for all periods, including
     periods of one hour or shorter.

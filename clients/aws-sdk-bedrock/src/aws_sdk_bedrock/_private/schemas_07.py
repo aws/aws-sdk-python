@@ -9,10 +9,8 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrock"
 _me = "member"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _gI = "guardrailIdentifier"
-_gV = "guardrailVersion"
 _gA = "guardrailArn"
 _gIu = "guardrailId"
 _cA = "createdAt"
@@ -28,10 +26,9 @@ _F = "Failed"
 _DELETING = "DELETING"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
-_sT = "smithy.api#idempotencyToken"
+_jN = "jobName"
 _ta = "tags"
 _jA = "jobArn"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _fM = "failureMessage"
 _mR = "maxResults"
@@ -40,7 +37,6 @@ _nT = "nextToken"
 _sB = "sortBy"
 _sO = "sortOrder"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _i = "id"
 _d = "description"
 _n = "name"
@@ -49,7 +45,6 @@ _ve = "version"
 _cRT = "clientRequestToken"
 _kKI = "kmsKeyId"
 _cTo = "confidenceThreshold"
-_kKA = "kmsKeyArn"
 _te = "text"
 _mA = "modelArn"
 _CREATING = "CREATING"
@@ -85,8 +80,6 @@ _aRPC = "automatedReasoningPolicyConfig"
 _cRC = "crossRegionConfig"
 _bIM = "blockedInputMessaging"
 _bOM = "blockedOutputsMessaging"
-_GGI = "GetGuardrailInput"
-_cGGR = "com.amazonaws.bedrock#GetGuardrailRequest"
 _GARPu = "GuardrailAutomatedReasoningPolicy"
 _GCF = "GuardrailContentFilter"
 _GCFu = "GuardrailContentFilters"
@@ -129,18 +122,7 @@ _GWu = "GuardrailWords"
 _GWP = "GuardrailWordPolicy"
 _w = "words"
 _mWL = "managedWordLists"
-_GGO = "GetGuardrailOutput"
-_cGGRo = "com.amazonaws.bedrock#GetGuardrailResponse"
-_tPo = "topicPolicy"
-_cP = "contentPolicy"
-_wP = "wordPolicy"
-_sIP = "sensitiveInformationPolicy"
-_cGP = "contextualGroundingPolicy"
-_aRP = "automatedReasoningPolicy"
 _cRD = "crossRegionDetails"
-_sRt = "statusReasons"
-_fRa = "failureRecommendations"
-_GG = "GetGuardrail"
 _LGI = "ListGuardrailsInput"
 _cLGR = "com.amazonaws.bedrock#ListGuardrailsRequest"
 _GSu = "GuardrailSummary"
@@ -259,93 +241,22 @@ _sMAE = "sourceModelArnEquals"
 _tMNC = "targetModelNameContains"
 _oMNC = "outputModelNameContains"
 _MCJSo = "ModelCopyJobSummary"
+_MCJSod = "ModelCopyJobSummaries"
 _LMCJO = "ListModelCopyJobsOutput"
 _cLMCJRo = "com.amazonaws.bedrock#ListModelCopyJobsResponse"
 _mCJS = "modelCopyJobSummaries"
 _LMCJ = "ListModelCopyJobs"
-
-GET_GUARDRAIL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GGI,
-    {_sSI: _cGGR, _smit: None},
-    (_gI, _gV),
-    (
-        (lambda: schemas.GUARDRAIL_IDENTIFIER, 9),
-        (lambda: schemas.GUARDRAIL_VERSION, {_sQ: _gV}),
-    ),
-)
-
-GET_GUARDRAIL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GGO,
-    {_sSI: _cGGRo, _smith: None},
-    (
-        _n,
-        _d,
-        _gIu,
-        _gA,
-        _ve,
-        _st,
-        _tPo,
-        _cP,
-        _wP,
-        _sIP,
-        _cGP,
-        _aRP,
-        _cRD,
-        _cA,
-        _uA,
-        _sRt,
-        _fRa,
-        _bIM,
-        _bOM,
-        _kKA,
-    ),
-    (
-        (lambda: schemas.GUARDRAIL_NAME, 1),
-        (lambda: schemas.GUARDRAIL_DESCRIPTION, 0),
-        (lambda: schemas.GUARDRAIL_ID, 1),
-        (lambda: schemas.GUARDRAIL_ARN, 1),
-        (lambda: schemas.GUARDRAIL_VERSION, 1),
-        (lambda: GUARDRAIL_STATUS, 1),
-        (lambda: GUARDRAIL_TOPIC_POLICY, 0),
-        (lambda: GUARDRAIL_CONTENT_POLICY, 0),
-        (lambda: GUARDRAIL_WORD_POLICY, 0),
-        (lambda: GUARDRAIL_SENSITIVE_INFORMATION_POLICY, 0),
-        (lambda: GUARDRAIL_CONTEXTUAL_GROUNDING_POLICY, 0),
-        (lambda: GUARDRAIL_AUTOMATED_REASONING_POLICY, 0),
-        (lambda: GUARDRAIL_CROSS_REGION_DETAILS, 0),
-        (lambda: schemas.TIMESTAMP, 1),
-        (lambda: schemas.TIMESTAMP, 1),
-        (lambda: GUARDRAIL_STATUS_REASONS, 0),
-        (lambda: GUARDRAIL_FAILURE_RECOMMENDATIONS, 0),
-        (lambda: schemas.GUARDRAIL_BLOCKED_MESSAGING, 1),
-        (lambda: schemas.GUARDRAIL_BLOCKED_MESSAGING, 1),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-    ),
-)
-
-GET_GUARDRAIL: StaticOperationSchema = (
-    23,
-    n0,
-    _GG,
-    {
-        _smithy: MappingProxyType(
-            {"code": 200, "method": "GET", "uri": "/guardrails/{guardrailIdentifier}"}
-        )
-    },
-    GET_GUARDRAIL_INPUT,
-    GET_GUARDRAIL_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
+_CMIJI = "CreateModelImportJobInput"
+_cCMIJR = "com.amazonaws.bedrock#CreateModelImportJobRequest"
+_iMN = "importedModelName"
+_mDSo = "modelDataSource"
+_jTo = "jobTags"
+_iMTm = "importedModelTags"
+_vCp = "vpcConfig"
+_iMKKI = "importedModelKmsKeyId"
+_CMIJO = "CreateModelImportJobOutput"
+_cCMIJRo = "com.amazonaws.bedrock#CreateModelImportJobResponse"
+_CMIJ = "CreateModelImportJob"
 
 GUARDRAIL_AUTOMATED_REASONING_POLICY: StaticSchema = (
     18,
@@ -1304,10 +1215,7 @@ LIST_MODEL_COPY_JOBS_OUTPUT: StaticSchema = (
     _LMCJO,
     {_sSI: _cLMCJRo, _smith: None},
     (_nT, _mCJS),
-    (
-        (lambda: schemas.PAGINATION_TOKEN, 0),
-        (lambda: schemas.MODEL_COPY_JOB_SUMMARIES, 0),
-    ),
+    ((lambda: schemas.PAGINATION_TOKEN, 0), (lambda: MODEL_COPY_JOB_SUMMARIES, 0)),
 )
 
 LIST_MODEL_COPY_JOBS: StaticOperationSchema = (
@@ -1348,5 +1256,65 @@ MODEL_COPY_JOB_SUMMARY: StaticSchema = (
         (lambda: schemas.TAG_LIST, 0),
         (lambda: schemas.ERROR_MESSAGE, 0),
         (lambda: schemas.CUSTOM_MODEL_NAME, 0),
+    ),
+)
+
+MODEL_COPY_JOB_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _MCJSod,
+    0,
+    (_me,),
+    ((MODEL_COPY_JOB_SUMMARY, 0),),
+)
+
+CREATE_MODEL_IMPORT_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CMIJI,
+    {_sSI: _cCMIJR, _smit: None},
+    (_jN, _iMN, _rA, _mDSo, _jTo, _iMTm, _cRT, _vCp, _iMKKI),
+    (
+        (lambda: schemas.JOB_NAME, 1),
+        (lambda: schemas.IMPORTED_MODEL_NAME, 1),
+        (lambda: schemas.ROLE_ARN, 1),
+        (lambda: schemas.MODEL_DATA_SOURCE, 1),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.IDEMPOTENCY_TOKEN, 0),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+    ),
+)
+
+CREATE_MODEL_IMPORT_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CMIJO,
+    {_sSI: _cCMIJRo, _smith: None},
+    (_jA,),
+    ((lambda: schemas.MODEL_IMPORT_JOB_ARN, 1),),
+)
+
+CREATE_MODEL_IMPORT_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CMIJ,
+    {
+        _smithy: MappingProxyType(
+            {"code": 201, "method": "POST", "uri": "/model-import-jobs"}
+        )
+    },
+    CREATE_MODEL_IMPORT_JOB_INPUT,
+    CREATE_MODEL_IMPORT_JOB_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )

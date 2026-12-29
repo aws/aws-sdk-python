@@ -13,10 +13,8 @@ _ADE = "AccessDeniedException"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _AKIT = "AccessKeyIdType"
 _AKST = "AccessKeySecretType"
-_smi = "smithy.api#sensitive"
 _ARI = "AccessRequestId"
 _ARS = "AccessRequestStatus"
 _APPROVED = "APPROVED"
@@ -96,8 +94,8 @@ _ATTRO = "AddTagsToResourceOutput"
 _cATTRRo = "com.amazonaws.ssm#AddTagsToResourceResult"
 _smithy = "smithy.api#output"
 _ISE = "InternalServerError"
-_se = "server"
 _aQE = "aws.protocols#awsQueryError"
+_se = "server"
 _IRI = "InvalidResourceId"
 _IRT = "InvalidResourceType"
 _TMTE = "TooManyTagsError"
@@ -442,10 +440,10 @@ INTERNAL_SERVER_ERROR: StaticSchema = (
     n0,
     _ISE,
     {
-        _s: _se,
         _aQE: MappingProxyType(
             {"code": "InternalServerError", "httpResponseCode": 500}
         ),
+        _s: _se,
     },
     (_M,),
     ((STRING, 0),),
@@ -456,8 +454,8 @@ INVALID_RESOURCE_ID: StaticSchema = (
     n0,
     _IRI,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidResourceId", "httpResponseCode": 400}),
+        _s: _c,
     },
 )
 
@@ -466,10 +464,10 @@ INVALID_RESOURCE_TYPE: StaticSchema = (
     n0,
     _IRT,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidResourceType", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -478,8 +476,8 @@ TOO_MANY_TAGS_ERROR: StaticSchema = (
     n0,
     _TMTE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "TooManyTagsError", "httpResponseCode": 400}),
+        _s: _c,
     },
 )
 
@@ -488,8 +486,8 @@ TOO_MANY_UPDATES: StaticSchema = (
     n0,
     _TMU,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "TooManyUpdates", "httpResponseCode": 429}),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -552,10 +550,10 @@ ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _AEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AlreadyExistsException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -616,10 +614,10 @@ OPS_ITEM_CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _OICE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemConflictException", "httpResponseCode": 409}
         ),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -632,10 +630,10 @@ OPS_ITEM_INVALID_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _OIIPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemInvalidParameterException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_PN, _M),
     ((OPS_ITEM_PARAMETER_NAMES_LIST, 0), (STRING, 0)),
@@ -648,10 +646,10 @@ OPS_ITEM_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _OILEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemLimitExceededException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_RTe, _L, _LT, _M),
     (
@@ -667,10 +665,10 @@ OPS_ITEM_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _OINFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemNotFoundException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -681,13 +679,13 @@ OPS_ITEM_RELATED_ITEM_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _OIRIAEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {
                 "code": "OpsItemRelatedItemAlreadyExistsException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
     },
     (_M, _RU, _OII),
     (
@@ -734,10 +732,10 @@ DUPLICATE_INSTANCE_ID: StaticSchema = (
     n0,
     _DII,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DuplicateInstanceId", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
 )
 
@@ -746,8 +744,8 @@ INVALID_COMMAND_ID: StaticSchema = (
     n0,
     _ICI,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidCommandId", "httpResponseCode": 404}),
+        _s: _c,
     },
 )
 
@@ -756,8 +754,8 @@ INVALID_INSTANCE_ID: StaticSchema = (
     n0,
     _III,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidInstanceId", "httpResponseCode": 404}),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -798,10 +796,10 @@ DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _DNEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DoesNotExistException", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -870,8 +868,8 @@ INVALID_PARAMETERS: StaticSchema = (
     n0,
     _IP,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidParameters", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((STRING, 0),),
@@ -882,10 +880,10 @@ ASSOCIATION_ALREADY_EXISTS: StaticSchema = (
     n0,
     _AAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociationAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -894,10 +892,10 @@ ASSOCIATION_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _ALE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociationLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 

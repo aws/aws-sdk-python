@@ -63,6 +63,14 @@ _MM___ = "ML_M5_12XLARGE"
 _mlmxlarg = "ml.m5.12xlarge"
 _MM_____ = "ML_M5_24XLARGE"
 _mlmxlarge_ = "ml.m5.24xlarge"
+_MTM = "ML_T3_MEDIUM"
+_mltm = "ml.t3.medium"
+_MTL = "ML_T3_LARGE"
+_mltl = "ml.t3.large"
+_MTX = "ML_T3_XLARGE"
+_mltx = "ml.t3.xlarge"
+_MT__ = "ML_T3_2XLARGE"
+_mltxl = "ml.t3.2xlarge"
 _MGX_ = "ML_G6_XLARGE"
 _mlgxlarge__ = "ml.g6.xlarge"
 _MG_______ = "ML_G6_2XLARGE"
@@ -326,9 +334,6 @@ _smi = "smithy.api#output"
 _smit = "smithy.api#error"
 _c = "client"
 _Me = "Message"
-_LCP = "LeaderboardCandidateProducer"
-_MLFLOW = "MLFLOW"
-_EXTERNAL = "EXTERNAL"
 _LRK = "LeaderboardReferenceKey"
 _LRV = "LeaderboardReferenceValue"
 _LRM = "LeaderboardReferenceMap"
@@ -354,7 +359,6 @@ _L = "Labels"
 _CC = "CandidateConfig"
 _ER = "EvaluationResults"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _ACO = "AddCandidateOutput"
 _cACRo = "com.amazonaws.sagemaker#AddCandidateResponse"
 _CI = "CandidateId"
@@ -731,15 +735,6 @@ _MPA = "ModelPackageArn"
 _AON = "ArnOrName"
 _DNev = "DeviceName"
 
-LEADERBOARD_CANDIDATE_PRODUCER: StaticSchema = (
-    14,
-    n0,
-    _LCP,
-    0,
-    (_MLFLOW, _EXTERNAL),
-    ((-1, {_sV: _MLFLOW}), (-1, {_sV: _EXTERNAL})),
-)
-
 LEADERBOARD_REFERENCE_KEY: StaticSchema = (3, n0, _LRK, 0)
 
 LEADERBOARD_REFERENCE_VALUE: StaticSchema = (3, n0, _LRV, 0)
@@ -766,7 +761,7 @@ LEADERBOARD_EVALUATION_RESULT: StaticSchema = (
     (
         (lambda: schemas.LEADERBOARD_CRITERION_NAME, {_sO: None, _s: None}),
         (lambda: schemas.LEADERBOARD_METRIC_MAP, {_sO: None, _s: None}),
-        (LEADERBOARD_CANDIDATE_PRODUCER, 0),
+        (lambda: schemas.LEADERBOARD_CANDIDATE_PRODUCER, 0),
         (LEADERBOARD_SOURCE_ID, 0),
         (LEADERBOARD_SOURCE_URL, 0),
         (LEADERBOARD_REFERENCE_MAP, 0),
@@ -1248,6 +1243,10 @@ PRODUCTION_VARIANT_INSTANCE_TYPE: StaticSchema = (
         _MTL_,
         _MTX_,
         _MT_____,
+        _MTM,
+        _MTL,
+        _MTX,
+        _MT__,
         _MMX_______,
         _MM______________________________________________,
         _MM_______________________________________________,
@@ -1527,6 +1526,10 @@ PRODUCTION_VARIANT_INSTANCE_TYPE: StaticSchema = (
         (-1, {_sV: _mltla}),
         (-1, {_sV: _mltxla}),
         (-1, {_sV: _mltxlar}),
+        (-1, {_sV: _mltm}),
+        (-1, {_sV: _mltl}),
+        (-1, {_sV: _mltx}),
+        (-1, {_sV: _mltxl}),
         (-1, {_sV: _mlmxlarge__}),
         (-1, {_sV: _mlmxlarge___}),
         (-1, {_sV: _mlmxlarge____}),

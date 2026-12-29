@@ -357,12 +357,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> BatchAssociateProjectAssetsOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Associates a group (batch) of assets with an IoT SiteWise Monitor
         project.
@@ -879,23 +879,22 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         To identify an asset property, you must specify one of the following:
 
         - The `assetId` and `propertyId` of an asset property.
-
         - A `propertyAlias`, which is a data stream alias (for example,
           `/company/windfarm/3/turbine/7/temperature`). To define an asset
           property's alias, see
-          [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+        [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
 
         Warning:
             With respect to Unix epoch time, IoT SiteWise accepts only TQVs that
-            have a timestamp of no more than 7 days in the past and no more than 10
-            minutes in the future. IoT SiteWise rejects timestamps outside of the
-            inclusive range of [-7 days, +10 minutes] and returns a
+            have a timestamp of no more than 7 days in the past and no more than
+            10 minutes in the future. IoT SiteWise rejects timestamps outside of
+            the inclusive range of [-7 days, +10 minutes] and returns a
             `TimestampOutOfRangeException` error.
 
             For each asset property, IoT SiteWise overwrites TQVs with duplicate
-            timestamps unless the newer TQV has a different quality. For example, if
-            you store a TQV `{T1, GOOD, V1}`, then storing `{T1, GOOD, V2}` replaces
-            the existing TQV.
+            timestamps unless the newer TQV has a different quality. For
+            example, if you store a TQV `{T1, GOOD, V1}`, then storing
+            `{T1, GOOD, V2}` replaces the existing TQV.
 
         IoT SiteWise authorizes access to each `BatchPutAssetPropertyValue`
         entry individually. For more information, see
@@ -944,10 +943,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> CancelEnrichmentJobOutput:
         """
         Cancels a running or pending enrichment job. This is an idempotent
-        operation---calling it multiple times with the same jobId is safe and
+        operation—calling it multiple times with the same jobId is safe and
         returns the current status.
 
-        ## Behavior
+        **Behavior**
 
         - Jobs in PENDING or RUNNING status transition to CANCELLED
         - Jobs in RUNNING state may not be cancellable once they have progressed
@@ -959,7 +958,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         - The API responds immediately after recording the cancellation
         - Cleanup of job resources happens asynchronously in the background
 
-        ## When to Cancel
+        **When to Cancel**
 
         Cancel a job when:
 
@@ -967,7 +966,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         - The job was created with incorrect parameters
         - You no longer need the results
 
-        ## Idempotency
+        **Idempotency**
 
         You can safely retry cancellation requests. Calling CancelEnrichmentJob
         multiple times for the same job returns the current status without error
@@ -1103,20 +1102,20 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> CreateAccessPolicyOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Creates an access policy that grants the specified identity (IAM
         Identity Center user, IAM Identity Center group, or IAM user) access to
         the specified IoT SiteWise Monitor portal or project resource.
 
         Note:
-            Support for access policies that use an SSO Group as the identity is not
-            supported at this time.
+            Support for access policies that use an SSO Group as the identity is
+            not supported at this time.
 
         Args:
             plugins:
@@ -1254,14 +1253,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         You can create three types of asset models, `ASSET_MODEL`,
         `COMPONENT_MODEL`, or an `INTERFACE`.
 
-        - **ASSET_MODEL** -- (default) An asset model that you can use to create
+        - **ASSET_MODEL** – (default) An asset model that you can use to create
           assets. Can't be included as a component in another asset model.
-
-        - **COMPONENT_MODEL** -- A reusable component that you can include in
-          the composite models of other asset models. You can't create assets
+        - **COMPONENT_MODEL** – A reusable component that you can include in the
+          composite models of other asset models. You can't create assets
           directly from this type of asset model.
-
-        - **INTERFACE** -- An interface is a type of model that defines a
+        - **INTERFACE** – An interface is a type of model that defines a
           standard structure that can be applied to different asset models.
 
         Args:
@@ -1379,11 +1376,11 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         in the *Amazon Simple Storage Service User Guide*.
 
         Warning:
-            Before you create a bulk import job that ingests data into time series
-            outside of a workspace, you must enable IoT SiteWise warm tier or IoT
-            SiteWise cold tier. For more information about how to configure storage
-            settings, see
-            [PutStorageConfiguration](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_PutStorageConfiguration.html).
+            Before you create a bulk import job that ingests data into time
+            series outside of a workspace, you must enable IoT SiteWise warm
+            tier or IoT SiteWise cold tier. For more information about how to
+            configure storage settings, see
+        [PutStorageConfiguration](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_PutStorageConfiguration.html).
             This requirement doesn't apply to bulk import jobs that ingest data
             into a session dataset in a workspace (jobs that specify a
             `workspaceName` and `datasetId`). Those jobs don't use IoT SiteWise
@@ -1392,12 +1389,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
             Bulk import is designed to store historical data to IoT SiteWise.
 
             - Newly ingested data in the hot tier triggers notifications and
-            computations.
-
-            - After data moves from the hot tier to the warm or cold tier based on
-            retention settings, it does not trigger computations or notifications.
-
-            - Data older than 7 days does not trigger computations or notifications.
+              computations.
+            - After data moves from the hot tier to the warm or cold tier based
+              on retention settings, it does not trigger computations or
+              notifications.
+            - Data older than 7 days does not trigger computations or
+              notifications.
 
         Args:
             plugins:
@@ -1481,12 +1478,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> CreateDashboardOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Creates a dashboard in an IoT SiteWise Monitor project.
 
@@ -1624,13 +1621,13 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         data. The operation returns immediately with job details while
         processing continues in the background.
 
-        ## Idempotency
+        **Idempotency**
 
         Include a clientToken to make the operation idempotent. If you submit
         the same request with the same token within the idempotency window, you
         receive the original job details without creating a duplicate.
 
-        ## Prerequisites
+        **Prerequisites**
 
         Before creating a job, ensure:
 
@@ -1642,18 +1639,18 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         - No duplicate job (same workspace, dataset, property, and job type) is
           currently running
 
-        ## Workflow
+        **Workflow**
 
-        1.  Submit the job with configuration specifying which video data to
-            analyze and the time range
-        2.  Capture the jobId from the response
-        3.  Use DescribeEnrichmentJob to monitor progress and check job status
-        4.  When status reaches a terminal state (COMPLETED, FAILED, TIMED_OUT,
-            CANCELLED), check results
-        5.  For COMPLETED jobs, query IoT SiteWise for semantic search on video
-            events
+        1. Submit the job with configuration specifying which video data to
+           analyze and the time range
+        2. Capture the jobId from the response
+        3. Use DescribeEnrichmentJob to monitor progress and check job status
+        4. When status reaches a terminal state (COMPLETED, FAILED, TIMED_OUT,
+           CANCELLED), check results
+        5. For COMPLETED jobs, query IoT SiteWise for semantic search on video
+           events
 
-        ## Error Handling
+        **Error Handling**
 
         - ConflictingOperationException: A duplicate job is already running for
           the same configuration
@@ -1797,12 +1794,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> CreatePortalOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Creates a portal, which can contain projects and dashboards. IoT
         SiteWise Monitor uses IAM Identity Center or IAM to authenticate portal
@@ -1810,9 +1807,9 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
 
         Note:
             Before you can sign in to a new portal, you must add at least one
-            identity to that portal. For more information, see [Adding or removing
-            portal
-            administrators](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/administer-portals.html#portal-change-admins)
+            identity to that portal. For more information, see [Adding or
+            removing portal
+        administrators](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/administer-portals.html#portal-change-admins)
             in the *IoT SiteWise User Guide*.
 
         Args:
@@ -1855,12 +1852,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> CreateProjectOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Creates a project in the specified portal.
 
@@ -2086,15 +2083,15 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         **kwargs: _Unpack[_models.DeleteAssetInputDict],
     ) -> DeleteAssetOutput:
         """
-        Deletes an asset. This action can't be undone. For more information,
-        see [Deleting assets and
+        Deletes an asset. This action can't be undone. For more information, see
+        [Deleting assets and
         models](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/delete-assets-and-models.html)
         in the *IoT SiteWise User Guide*.
 
         Note:
-            You can't delete an asset that's associated to another asset. For more
-            information, see
-            [DisassociateAssets](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DisassociateAssets.html).
+            You can't delete an asset that's associated to another asset. For
+            more information, see
+        [DisassociateAssets](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DisassociateAssets.html).
 
         Args:
             plugins:
@@ -2135,8 +2132,8 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         **kwargs: _Unpack[_models.DeleteAssetModelInputDict],
     ) -> DeleteAssetModelOutput:
         """
-        Deletes an asset model. This action can't be undone. You must delete
-        all assets created from an asset model before you can delete the model.
+        Deletes an asset model. This action can't be undone. You must delete all
+        assets created from an asset model before you can delete the model.
         Also, you can't delete an asset model if a parent asset model exists
         that contains a property formula expression that depends on the asset
         model that you want to delete. For more information, see [Deleting
@@ -2362,12 +2359,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         **kwargs: _Unpack[_models.DeleteDatasetInputDict],
     ) -> DeleteDatasetOutput:
         """
-        Deletes a dataset. This can't be undone. Deleting a session dataset
-        also deletes the underlying time series data in the session. You can't
-        delete a session dataset while a curated dataset references its data
-        segments. First delete the curated dataset or disassociate the data
-        segments. Deleting a curated dataset doesn't delete the underlying data
-        in the source session datasets.
+        Deletes a dataset. This can't be undone. Deleting a session dataset also
+        deletes the underlying time series data in the session. You can't delete
+        a session dataset while a curated dataset references its data segments.
+        First delete the curated dataset or disassociate the data segments.
+        Deleting a curated dataset doesn't delete the underlying data in the
+        source session datasets.
 
         Args:
             plugins:
@@ -2688,7 +2685,6 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
           of the following:
 
           - The `alias` of the time series.
-
           - The `assetId` and `propertyId` that identifies the asset property.
 
         Args:
@@ -3414,10 +3410,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         Retrieves information about an asset property.
 
         Note:
-            When you call this operation for an attribute property, this response
-            includes the default attribute value that you define in the asset model.
-            If you update the default value in the model, this operation's response
-            includes the new default value.
+            When you call this operation for an attribute property, this
+            response includes the default attribute value that you define in the
+            asset model. If you update the default value in the model, this
+            operation's response includes the new default value.
 
         This operation doesn't return the value of the asset property. To get
         the value of an asset property, use
@@ -3770,7 +3766,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         Retrieves detailed information about a specific enrichment job,
         including its current status, configuration, and timestamps.
 
-        ## Use Cases
+        **Use Cases**
 
         - Monitor job progress by checking status updates with
           DescribeEnrichmentJob
@@ -3779,7 +3775,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         - Track job lifecycle with creation, update, completion, and
           cancellation timestamps
 
-        ## Status Monitoring
+        **Status Monitoring**
 
         Jobs progress through statuses: PENDING → RUNNING → terminal state
 
@@ -3791,7 +3787,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         - TIMED_OUT: Job exceeded maximum processing time
         - CANCELLED: Job was cancelled via CancelEnrichmentJob
 
-        ## Response Fields
+        **Response Fields**
 
         The response includes:
 
@@ -3928,11 +3924,9 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         . The namespace follows the format `service:capability:version`, where:
 
         - `service` - The service providing the capability, or `iotsitewise`.
-
         - `capability` - The specific capability type. Options include:
           `opcuacollector` for the OPC UA data source collector, or `publisher`
           for data publisher capability.
-
         - `version` - The version number of the capability. Option include `2`
           for Classic streams, V2 gateways, and `3` for MQTT-enabled, V3
           gateways.
@@ -4451,8 +4445,8 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> DescribeSearchOutput:
         """
         Returns the current status and metadata of a single search, including
-        the query that was submitted, the search type, and --- when the search
-        has failed --- the reason. Use this to poll a search started with
+        the query that was submitted, the search type, and — when the search has
+        failed — the reason. Use this to poll a search started with
         `StartSearch` until it reaches a terminal status (`SUCCEEDED` or
         `FAILED`).
 
@@ -4589,7 +4583,6 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
           of the following:
 
           - The `alias` of the time series.
-
           - The `assetId` and `propertyId` that identifies the asset property.
 
         Args:
@@ -4911,11 +4904,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         To identify an asset property, you must specify one of the following:
 
         - The `assetId` and `propertyId` of an asset property.
-
         - A `propertyAlias`, which is a data stream alias (for example,
           `/company/windfarm/3/turbine/7/temperature`). To define an asset
           property's alias, see
-          [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+        [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
 
         Args:
             plugins:
@@ -5033,11 +5025,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         To identify an asset property, you must specify one of the following:
 
         - The `assetId` and `propertyId` of an asset property.
-
         - A `propertyAlias`, which is a data stream alias (for example,
           `/company/windfarm/3/turbine/7/temperature`). To define an asset
           property's alias, see
-          [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+        [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
 
         Args:
             plugins:
@@ -5087,11 +5078,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         To identify an asset property, you must specify one of the following:
 
         - The `assetId` and `propertyId` of an asset property.
-
         - A `propertyAlias`, which is a data stream alias (for example,
           `/company/windfarm/3/turbine/7/temperature`). To define an asset
           property's alias, see
-          [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+        [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
 
         Args:
             plugins:
@@ -5256,11 +5246,10 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         To identify an asset property, you must specify one of the following:
 
         - The `assetId` and `propertyId` of an asset property.
-
         - A `propertyAlias`, which is a data stream alias (for example,
           `/company/windfarm/3/turbine/7/temperature`). To define an asset
           property's alias, see
-          [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+        [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
 
         Args:
             plugins:
@@ -6508,7 +6497,6 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         You can use this operation to do the following:
 
         - List assets based on a specific asset model.
-
         - List top-level assets.
 
         You can't use this operation to list all assets. To retrieve summaries
@@ -6623,7 +6611,6 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         You can use this operation to do the following:
 
         - `CHILD` - List all child assets associated to the asset.
-
         - `PARENT` - List the asset's parent asset.
 
         Args:
@@ -7852,7 +7839,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         pagination. Results are ordered by createdAt timestamp descending
         (newest first).
 
-        ## Filtering
+        **Filtering**
 
         Combine filters to narrow results:
 
@@ -7864,20 +7851,20 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
           EVENT_DETECTION)
         - **startDate** and **endDate**: Filter by job creation time range
 
-        ## Important Constraints
+        **Important Constraints**
 
         - You must specify either propertyAlias OR timeSeriesId, but not both
         - Attempting to specify both results in an InvalidRequestException
         - Date filters use ISO 8601 format
         - startDate is exclusive, endDate is inclusive
 
-        ## Pagination
+        **Pagination**
 
         The operation returns up to maxResults jobs per page (default 50). If
         more results exist, the response includes a nextToken. Submit this token
         in a subsequent request to retrieve the next page.
 
-        ## Common Use Cases
+        **Common Use Cases**
 
         - Find all running jobs: Filter by status=RUNNING
         - List recent jobs for a dataset: Filter by datasetId with optional date
@@ -7886,7 +7873,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
           timeSeriesId
         - Track all event detection jobs: Filter by jobType=EVENT_DETECTION
 
-        ## Performance
+        **Performance**
 
         Performance is optimal when filtering by supported fields (datasetId,
         propertyAlias, timeSeriesId, status, jobType).
@@ -9857,15 +9844,15 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> UpdateAccessPolicyOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
-        Updates an existing access policy that specifies an identity's access
-        to an IoT SiteWise Monitor portal or project resource.
+        Updates an existing access policy that specifies an identity's access to
+        an IoT SiteWise Monitor portal or project resource.
 
         Args:
             plugins:
@@ -9957,19 +9944,18 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         in the *IoT SiteWise User Guide*.
 
         Warning:
-            If you remove a property from an asset model, IoT SiteWise deletes all
-            previous data for that property. You can't change the type or data type
-            of an existing property.
+            If you remove a property from an asset model, IoT SiteWise deletes
+            all previous data for that property. You can’t change the type or
+            data type of an existing property.
 
-            To replace an existing asset model property with a new one with the same
-            `name`, do the following:
+            To replace an existing asset model property with a new one with the
+            same `name`, do the following:
 
-            1.  Submit an `UpdateAssetModel` request with the entire existing
-            property removed.
-
-            2.  Submit a second `UpdateAssetModel` request that includes the new
-            property. The new asset property will have the same `name` as the
-            previous one and IoT SiteWise will generate a new unique `id`.
+            1. Submit an `UpdateAssetModel` request with the entire existing
+               property removed.
+            2. Submit a second `UpdateAssetModel` request that includes the new
+               property. The new asset property will have the same `name` as the
+               previous one and IoT SiteWise will generate a new unique `id`.
 
         Args:
             plugins:
@@ -10020,19 +10006,18 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
 
         Warning:
             If you remove a property from a composite asset model, IoT SiteWise
-            deletes all previous data for that property. You can't change the type
-            or data type of an existing property.
+            deletes all previous data for that property. You can’t change the
+            type or data type of an existing property.
 
             To replace an existing composite asset model property with a new one
             with the same `name`, do the following:
 
-            1.  Submit an `UpdateAssetModelCompositeModel` request with the entire
-            existing property removed.
-
-            2.  Submit a second `UpdateAssetModelCompositeModel` request that
-            includes the new property. The new asset property will have the same
-            `name` as the previous one and IoT SiteWise will generate a new
-            unique `id`.
+            1. Submit an `UpdateAssetModelCompositeModel` request with the
+               entire existing property removed.
+            2. Submit a second `UpdateAssetModelCompositeModel` request that
+               includes the new property. The new asset property will have the
+               same `name` as the previous one and IoT SiteWise will generate a
+               new unique `id`.
 
         Args:
             plugins:
@@ -10083,7 +10068,7 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
             notification state. To keep your existing property's alias or
             notification state, you must include the existing values in the
             UpdateAssetProperty request. For more information, see
-            [DescribeAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeAssetProperty.html).
+        [DescribeAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeAssetProperty.html).
 
         Args:
             plugins:
@@ -10167,12 +10152,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> UpdateDashboardOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Updates an IoT SiteWise Monitor dashboard.
 
@@ -10310,11 +10295,9 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
         . The namespace follows the format `service:capability:version`, where:
 
         - `service` - The service providing the capability, or `iotsitewise`.
-
         - `capability` - The specific capability type. Options include:
           `opcuacollector` for the OPC UA data source collector, or `publisher`
           for data publisher capability.
-
         - `version` - The version number of the capability. Option include `2`
           for Classic streams, V2 gateways, and `3` for MQTT-enabled, V3
           gateways.
@@ -10413,12 +10396,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> UpdatePortalOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Updates an IoT SiteWise Monitor portal.
 
@@ -10462,12 +10445,12 @@ class AsyncIoTSiteWiseClient(AsyncAwsClient[AsyncIoTSiteWiseConfig]):
     ) -> UpdateProjectOutput:
         """
         Warning:
-            The IoT SiteWise Monitor feature will no longer be open to new customers
-            starting November 7, 2025. If you would like to use the IoT SiteWise
-            Monitor feature, sign up prior to that date. Existing customers can
-            continue to use the service as normal. For more information, see [IoT
-            SiteWise Monitor availability
-            change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
+            The IoT SiteWise Monitor feature will no longer be open to new
+            customers starting November 7, 2025. If you would like to use the
+            IoT SiteWise Monitor feature, sign up prior to that date. Existing
+            customers can continue to use the service as normal. For more
+            information, see [IoT SiteWise Monitor availability
+        change](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html).
 
         Updates an IoT SiteWise Monitor project.
 

@@ -15,16 +15,22 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "GetRoleCredentials":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.sso#GetRoleCredentials"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ListAccountRoles":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.sso#ListAccountRoles"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ListAccounts":
+        if str(auth_parameters.operation.schema.id) == "com.amazonaws.sso#ListAccounts":
             return auth_options
 
-        if auth_parameters.operation == "Logout":
+        if str(auth_parameters.operation.schema.id) == "com.amazonaws.sso#Logout":
             return auth_options
 
         if (option := _generate_sigv4_option(auth_parameters)) is not None:

@@ -8,10 +8,10 @@ from smithy_core._schema_compact import StaticSchema
 n0 = "com.amazonaws.acm"
 _SEM = "ServiceErrorMessage"
 _ADE = "AccessDeniedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AI = "AccountId"
 _AIL = "AccountIdList"
@@ -25,7 +25,6 @@ _OUI = "OrganizationalUnitId"
 _OUIL = "OrganizationalUnitIdList"
 _AS = "AccountScope"
 _Mo = "Mode"
-_sm = "smithy.api#required"
 _OUIr = "OrganizationalUnitIds"
 _AIc = "AccountIds"
 _ACAM = "AcmCertificateArnMatch"
@@ -99,7 +98,6 @@ _ACS = "AcmCertificateStatus"
 _ACT = "AcmCertificateType"
 _AEABA = "AcmeExternalAccountBindingArn"
 _CL = "ContactList"
-_smi = "smithy.api#sensitive"
 _AAS = "AcmeAccountStatus"
 _VALID = "VALID"
 _DEACTIVATED = "DEACTIVATED"
@@ -240,10 +238,11 @@ _US = "UpdateSummary"
 _RRe = "RevocationReason"
 _CAA = "CertificateAuthorityArn"
 _me = "message"
-_RIPE = "RequestInProgressException"
+_MCAA = "MemberCertificateAuthorityArn"
 _IB = "InventoryBoolean"
 _Re = "Region"
-_LEE = "LimitExceededException"
+_NT = "NextToken"
+_ISEn = "InvalidStateException"
 
 SERVICE_ERROR_MESSAGE: StaticSchema = (3, n0, _SEM, 0)
 
@@ -252,9 +251,9 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _ADE,
     {
+        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
         _s: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
     },
     (_M,),
     ((SERVICE_ERROR_MESSAGE, 0),),
@@ -709,7 +708,14 @@ PREVALIDATION_DETAILS: StaticSchema = (
     ((DNS_PREVALIDATION_DETAILS, 0),),
 )
 
-PREVALIDATION_TYPE: StaticSchema = (14, n0, _PT, 0, (_DP_,), ((-1, {_sV: _DP_}),))
+PREVALIDATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PT,
+    0,
+    (_DP_, _DNS),
+    ((-1, {_sV: _DP_}), (-1, {_sV: _DNS})),
+)
 
 ACME_DOMAIN_VALIDATION_STATUS: StaticSchema = (
     14,
@@ -1141,23 +1147,18 @@ ACM_METADATA_CERTIFICATE: StaticSchema = (
     ),
 )
 
-REQUEST_IN_PROGRESS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _RIPE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
-)
+MEMBER_CERTIFICATE_AUTHORITY_ARN: StaticSchema = (3, n0, _MCAA, 0)
 
 INVENTORY_BOOLEAN: StaticSchema = (2, n0, _IB, 0)
 
 REGION: StaticSchema = (3, n0, _Re, 0)
 
-LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
+NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
+
+INVALID_STATE_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _LEE,
+    _ISEn,
     {_s: _c},
     (_me,),
     ((STRING, 0),),

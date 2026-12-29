@@ -14,7 +14,6 @@ _sE = "smithy.api#httpError"
 _m = "message"
 _sV = "smithy.api#enumValue"
 _l = "lambda"
-_sm = "smithy.api#sensitive"
 _n = "name"
 _t = "type"
 _v = "value"
@@ -63,7 +62,6 @@ _dFE = "dependencyFailedException"
 _bGE = "badGatewayException"
 _sSI = "smithy.synthetic#originalShapeId"
 _smithy = "smithy.api#output"
-_sP = "smithy.api#httpPayload"
 _aAA = "agentAliasArn"
 _fil = "files"
 _oL = "overrideLambda"
@@ -80,14 +78,12 @@ _cCa = "callerChain"
 _eTv = "eventTime"
 _aAI = "agentAliasId"
 _smithya = "smithy.api#input"
-_sLm = "smithy.api#httpLabel"
 _smithyap = "smithy.api#http"
 _cEKA = "customerEncryptionKeyArn"
 _sQ = "smithy.api#httpQuery"
 _pC = "performanceConfig"
 _eTna = "enableTrace"
 _sH = "smithy.api#httpHeader"
-_MIem = "MemoryId"
 _BCB = "ByteContentBlob"
 _BCF = "ByteContentFile"
 _mTe = "mediaType"
@@ -246,8 +242,6 @@ _col = "collaborators"
 _oTrc = "orchestrationType"
 _cOu = "customOrchestration"
 _IIA = "InvokeInlineAgent"
-
-MEMORY_ID: StaticSchema = (3, n0, _MIem, 0)
 
 BYTE_CONTENT_BLOB: StaticSchema = (1, n0, _BCB, 4)
 
@@ -633,7 +627,7 @@ INVOKE_AGENT_OUTPUT: StaticSchema = (
         (RESPONSE_STREAM, 17),
         (lambda: schemas.MIME_TYPE, {_sH: _xabact, _smi: None}),
         (lambda: schemas.SESSION_ID, {_sH: _xabasi, _smi: None}),
-        (MEMORY_ID, {_sH: _xabami}),
+        (lambda: schemas.MEMORY_ID, {_sH: _xabami}),
     ),
 )
 
@@ -651,7 +645,7 @@ INVOKE_AGENT_INPUT: StaticSchema = (
         (2, 0),
         (2, 0),
         (lambda: schemas.INPUT_TEXT, 0),
-        (MEMORY_ID, 0),
+        (lambda: schemas.MEMORY_ID, 0),
         (lambda: schemas.BEDROCK_MODEL_CONFIGURATIONS, 0),
         (STREAMING_CONFIGURATIONS, 0),
         (lambda: schemas.PROMPT_CREATION_CONFIGURATIONS, 0),
@@ -997,7 +991,7 @@ DELETE_AGENT_MEMORY_INPUT: StaticSchema = (
     (
         (lambda: schemas.AGENT_ID, 9),
         (lambda: schemas.AGENT_ALIAS_ID, 9),
-        (MEMORY_ID, {_sQ: _mI}),
+        (lambda: schemas.MEMORY_ID, {_sQ: _mI}),
         (lambda: schemas.SESSION_ID, {_sQ: _sIe}),
     ),
 )

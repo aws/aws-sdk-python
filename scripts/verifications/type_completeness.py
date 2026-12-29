@@ -19,10 +19,11 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 from _common import (
     Finding,
-    build_wheels,
+    built_wheels,
     main,
     make_venv,
     packages,
@@ -32,81 +33,111 @@ from _common import (
 
 _SHOWN_PER_PACKAGE = 20
 
+# The path findings point at, and the module or package they cover.
+type _Target = tuple[Path, str]
+
 
 def check() -> list[Finding]:
-    findings: list[Finding] = []
+    targets = _targets()
     pyright = str(Path(sys.executable).parent / "pyright")
     with tempfile.TemporaryDirectory(prefix="type-completeness-") as tmp:
         work = Path(tmp)
-        wheels = build_wheels(work / "wheels")
         venv = work / "venv"
-        make_venv(venv, *map(str, wheels))
+        make_venv(venv, *map(str, built_wheels()))
 
-        def one(target: tuple[Path, str]) -> list[Finding]:
-            path, name = target
+        def one(root: Path) -> list[Finding]:
             proc = run(
-                [pyright, "--verifytypes", name, "--ignoreexternal", "--outputjson"],
+                [
+                    pyright,
+                    "--verifytypes",
+                    root.name,
+                    "--ignoreexternal",
+                    "--outputjson",
+                ],
                 cwd=work,
                 env={
                     "VIRTUAL_ENV": str(venv),
                     "PATH": f"{venv / 'bin'}:{os.environ['PATH']}",
                 },
             )
-            return _report(path, name, proc.stdout, proc.stderr)
+            return _report(targets[root], proc.stdout, proc.stderr)
 
+        # Largest first, so the slowest roots don't start last and hold up the run.
+        roots = sorted(targets, key=_source_size, reverse=True)
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-            for result in pool.map(one, _targets()):
-                findings.extend(result)
-    return findings
+            found = dict(zip(roots, pool.map(one, roots), strict=True))
+    return [f for root in targets for f in found[root]]
 
 
-def _targets() -> list[tuple[Path, str]]:
-    """Each package root, or each public non-model-data module of a generated client.
+def _targets() -> dict[Path, list[_Target]]:
+    """Each package root, or each public non-model-data module of a client, by package root.
 
-    Verifying a whole client walks its model data, which takes tens of seconds
-    for the largest clients.
+    Pyright verifies each root once, and each of its targets is reported from that run.
     """
-    targets: list[tuple[Path, str]] = []
+    targets: dict[Path, list[_Target]] = {}
     for package in packages():
         if package.dir.parent.name != "clients":
-            targets.extend((package.src / r, r) for r in package.roots)
+            for r in package.roots:
+                targets[package.src / r] = [(package.src / r, r)]
             continue
         mine = [m for m in runtime_modules() if m.package is package]
         data = [m.name for m in mine if m.model_data]
-        # pyright verifies a package's submodules too, so skip packages holding model data.
-        targets.extend(
-            (m.path, m.name)
-            for m in mine
-            if m.public
-            and not m.model_data
-            and not any(d.startswith(m.name + ".") for d in data)
-        )
+        # A package's report covers its submodules, so skip packages holding model data.
+        for m in mine:
+            if (
+                m.public
+                and not m.model_data
+                and not any(d.startswith(m.name + ".") for d in data)
+            ):
+                root = package.src / m.name.split(".")[0]
+                targets.setdefault(root, []).append((m.path, m.name))
     return targets
 
 
-def _report(path: Path, root: str, stdout: str, stderr: str) -> list[Finding]:
+def _source_size(root: Path) -> int:
+    """Bytes of source and stubs under a package root, which pyright's time tracks."""
+    return sum(p.stat().st_size for p in root.rglob("*") if p.suffix in (".py", ".pyi"))
+
+
+def _report(targets: list[_Target], stdout: str, stderr: str) -> list[Finding]:
+    """Each target's findings from pyright's report on the package root holding them."""
     try:
         completeness = json.loads(stdout)["typeCompleteness"]
     except (json.JSONDecodeError, KeyError):
-        return [Finding(f"{root}: pyright failed: {stderr.strip()[-300:]}", path)]
+        completeness = None
+    return [
+        f
+        for path, name in targets
+        for f in _target_report(path, name, completeness, stderr)
+    ]
+
+
+def _target_report(
+    path: Path, name: str, completeness: dict[str, Any] | None, stderr: str
+) -> list[Finding]:
+    if completeness is None:
+        return [Finding(f"{name}: pyright failed: {stderr.strip()[-300:]}", path)]
     if not completeness.get("packageRootDirectory"):
-        return [Finding(f"{root}: pyright did not resolve the installed package", path)]
+        return [Finding(f"{name}: pyright did not resolve the installed package", path)]
     if not completeness.get("pyTypedPath"):
         return [
-            Finding(f"{root}: no py.typed, so type checkers treat it as untyped", path)
+            Finding(f"{name}: no py.typed, so type checkers treat it as untyped", path)
         ]
-    counts = completeness["exportedSymbolCounts"]
-    total = sum(counts.values())
+    # pyright names each exported symbol by the public module that exports it, so a module's are those under its name.
+    exported = [
+        s
+        for s in completeness["symbols"]
+        if s["isExported"] and s["name"].startswith(f"{name}.")
+    ]
+    total = len(exported)
     # pyright scores an empty public surface 0, but nothing exported is nothing untyped.
-    score = completeness["completenessScore"] if total else 1
+    score = sum(s["isTypeKnown"] for s in exported) / total if total else 1
     if score >= 1:
         return []
     findings = [
-        Finding(f"{root}: {score:.1%} of {total} exported symbols fully typed", path)
+        Finding(f"{name}: {score:.1%} of {total} exported symbols fully typed", path)
     ]
-    incomplete = [
-        s for s in completeness["symbols"] if s["isExported"] and not s["isTypeKnown"]
-    ]
+    incomplete = [s for s in exported if not s["isTypeKnown"]]
     for symbol in incomplete[:_SHOWN_PER_PACKAGE]:
         first = next(
             (

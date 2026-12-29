@@ -6,7 +6,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.kinesisanalyticsv2"
-_s = "smithy.api#required"
 _m = "member"
 _sV = "smithy.api#enumValue"
 _IDn = "InputDescriptions"
@@ -153,19 +152,7 @@ _SEU = "SnapshotsEnabledUpdate"
 _SMU = "SnapshotModeUpdate"
 _ASRCU = "ApplicationSystemRollbackConfigurationUpdate"
 _REU = "RollbackEnabledUpdate"
-
-S3_CONTENT_LOCATION: StaticSchema = (
-    18,
-    n0,
-    _SCL,
-    0,
-    (_BARN, _FK, _OV),
-    (
-        (lambda: schemas.BUCKET_ARN, 1),
-        (lambda: schemas.FILE_KEY, 1),
-        (lambda: schemas.OBJECT_VERSION, 0),
-    ),
-)
+_EPU = "EnvironmentPropertyUpdates"
 
 TEXT_CONTENT: StaticSchema = (3, n0, _TC, 0)
 
@@ -177,7 +164,11 @@ CODE_CONTENT: StaticSchema = (
     _CC,
     0,
     (_TC, _ZFC, _SCL),
-    ((TEXT_CONTENT, 0), (ZIP_FILE_CONTENT, 0), (S3_CONTENT_LOCATION, 0)),
+    (
+        (TEXT_CONTENT, 0),
+        (ZIP_FILE_CONTENT, 0),
+        (lambda: schemas.S3_CONTENT_LOCATION, 0),
+    ),
 )
 
 CODE_CONTENT_TYPE: StaticSchema = (
@@ -520,7 +511,11 @@ CUSTOM_ARTIFACT_CONFIGURATION: StaticSchema = (
     _CAC,
     0,
     (_AT, _SCL, _MR),
-    ((ARTIFACT_TYPE, 1), (S3_CONTENT_LOCATION, 0), (MAVEN_REFERENCE, 0)),
+    (
+        (ARTIFACT_TYPE, 1),
+        (lambda: schemas.S3_CONTENT_LOCATION, 0),
+        (MAVEN_REFERENCE, 0),
+    ),
 )
 
 CUSTOM_ARTIFACTS_CONFIGURATION_LIST: StaticSchema = (
@@ -770,7 +765,11 @@ CUSTOM_ARTIFACT_CONFIGURATION_DESCRIPTION: StaticSchema = (
     _CACD,
     0,
     (_AT, _SCLD, _MRD),
-    ((ARTIFACT_TYPE, 0), (S3_CONTENT_LOCATION, 0), (MAVEN_REFERENCE, 0)),
+    (
+        (ARTIFACT_TYPE, 0),
+        (lambda: schemas.S3_CONTENT_LOCATION, 0),
+        (MAVEN_REFERENCE, 0),
+    ),
 )
 
 CUSTOM_ARTIFACTS_CONFIGURATION_DESCRIPTION_LIST: StaticSchema = (
@@ -868,4 +867,13 @@ APPLICATION_SYSTEM_ROLLBACK_CONFIGURATION_UPDATE: StaticSchema = (
     0,
     (_REU,),
     ((lambda: schemas.BOOLEAN_OBJECT, 1),),
+)
+
+ENVIRONMENT_PROPERTY_UPDATES: StaticSchema = (
+    18,
+    n0,
+    _EPU,
+    0,
+    (_PGr,),
+    ((PROPERTY_GROUPS, 1),),
 )

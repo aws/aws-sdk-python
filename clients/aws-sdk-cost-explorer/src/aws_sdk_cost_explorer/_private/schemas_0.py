@@ -282,7 +282,6 @@ _LPID = "LookbackPeriodInDays"
 _SD_ = "SEVEN_DAYS"
 _TD = "THIRTY_DAYS"
 _SD__ = "SIXTY_DAYS"
-_CATMR = "CostAllocationTagsMaxResults"
 _RTesou = "ResourceTags"
 _AMn = "AnomalyMonitor"
 _ASnom = "AnomalySubscription"
@@ -1150,5 +1149,3 @@ LOOKBACK_PERIOD_IN_DAYS: StaticSchema = (
     (_SD_, _TD, _SD__),
     ((-1, {_sV: _SD_}), (-1, {_sV: _TD}), (-1, {_sV: _SD__})),
 )
-
-COST_ALLOCATION_TAGS_MAX_RESULTS: StaticSchema = (7, n0, _CATMR, 0)

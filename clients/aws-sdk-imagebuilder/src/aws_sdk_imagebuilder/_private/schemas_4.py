@@ -21,7 +21,6 @@ _re = "reason"
 _n = "name"
 _d = "description"
 _sta = "state"
-_sm = "smithy.api#required"
 _smi = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
@@ -242,7 +241,6 @@ _LLE = "ListLifecycleExecutions"
 _LLPI = "ListLifecyclePoliciesInput"
 _cLLPR = "com.amazonaws.imagebuilder#ListLifecyclePoliciesRequest"
 _LPSi = "LifecyclePolicySummary"
-_LPSL = "LifecyclePolicySummaryList"
 _LLPO = "ListLifecyclePoliciesOutput"
 _cLLPRo = "com.amazonaws.imagebuilder#ListLifecyclePoliciesResponse"
 _lPSL = "lifecyclePolicySummaryList"
@@ -1375,7 +1373,10 @@ LIST_LIFECYCLE_POLICIES_OUTPUT: StaticSchema = (
     _LLPO,
     {_sSI: _cLLPRo, _smith: None},
     (_lPSL, _nT),
-    ((lambda: LIFECYCLE_POLICY_SUMMARY_LIST, 0), (lambda: schemas.PAGINATION_TOKEN, 0)),
+    (
+        (lambda: schemas.LIFECYCLE_POLICY_SUMMARY_LIST, 0),
+        (lambda: schemas.PAGINATION_TOKEN, 0),
+    ),
 )
 
 LIST_LIFECYCLE_POLICIES: StaticOperationSchema = (
@@ -1418,13 +1419,4 @@ LIFECYCLE_POLICY_SUMMARY: StaticSchema = (
         (lambda: schemas.DATE_TIME_TIMESTAMP, 0),
         (lambda: schemas.TAG_MAP, 0),
     ),
-)
-
-LIFECYCLE_POLICY_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _LPSL,
-    0,
-    (_mem,),
-    ((LIFECYCLE_POLICY_SUMMARY, 0),),
 )

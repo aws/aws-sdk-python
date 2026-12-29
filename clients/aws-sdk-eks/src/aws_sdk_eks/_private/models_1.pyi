@@ -89,9 +89,9 @@ class ListUpdatesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None = ...
     """
@@ -123,9 +123,9 @@ class ListUpdatesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None
     """
@@ -152,9 +152,9 @@ class ListUpdatesOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -192,9 +192,9 @@ class LogSetup(_SerdeShape):
     enabled: bool | None = ...
     """
     If a log type is enabled, that log type exports its control plane logs
-    to CloudWatch Logs . If a log type isn't enabled, that log type
-    doesn't export its control plane logs. Each individual log type can be
-    enabled or disabled independently.
+    to CloudWatch Logs . If a log type isn't enabled, that log type doesn't
+    export its control plane logs. Each individual log type can be enabled
+    or disabled independently.
     """
 
 class LogSetupDict(TypedDict, total=False):
@@ -205,9 +205,9 @@ class LogSetupDict(TypedDict, total=False):
     enabled: bool | None
     """
     If a log type is enabled, that log type exports its control plane logs
-    to CloudWatch Logs . If a log type isn't enabled, that log type
-    doesn't export its control plane logs. Each individual log type can be
-    enabled or disabled independently.
+    to CloudWatch Logs . If a log type isn't enabled, that log type doesn't
+    export its control plane logs. Each individual log type can be enabled
+    or disabled independently.
     """
 
 class LogType(UnknownEnumMixin, StrEnum):
@@ -299,9 +299,9 @@ class Nodegroup(_SerdeShape):
     The Kubernetes `labels` applied to the nodes in the node group.
 
     Note:
-        Only `labels` that are applied with the Amazon EKS API are shown here.
-        There may be other Kubernetes `labels` applied to the nodes in this
-        group.
+        Only `labels` that are applied with the Amazon EKS API are shown
+        here. There may be other Kubernetes `labels` applied to the nodes in
+        this group.
     """
     taints: list[Taint] | None = ...
     """
@@ -438,7 +438,7 @@ class NodegroupScalingConfig(_SerdeShape):
 
     Warning:
         If you use the Kubernetes [Cluster
-        Autoscaler](https://github.com/kubernetes/autoscaler#kubernetes-autoscaler),
+    Autoscaler](https://github.com/kubernetes/autoscaler#kubernetes-autoscaler),
         you shouldn't change the `desiredSize` value directly, as this can
         cause the Cluster Autoscaler to suddenly scale up or scale down.
 
@@ -446,8 +446,10 @@ class NodegroupScalingConfig(_SerdeShape):
     group is updated to the specified size. If this parameter is given a
     value that is smaller than the current number of running worker nodes,
     the necessary number of worker nodes are terminated to match the given
-    value. When using CloudFormation, no action occurs if you remove this
-    parameter from your CFN template.
+    value.
+
+    When using CloudFormation, no action occurs if you remove this parameter
+    from your CFN template.
 
     This parameter can be different from `minSize` in some cases, such as
     when starting with extra hosts for testing. This parameter can also be
@@ -478,7 +480,7 @@ class NodegroupScalingConfigDict(TypedDict, total=False):
 
     Warning:
         If you use the Kubernetes [Cluster
-        Autoscaler](https://github.com/kubernetes/autoscaler#kubernetes-autoscaler),
+    Autoscaler](https://github.com/kubernetes/autoscaler#kubernetes-autoscaler),
         you shouldn't change the `desiredSize` value directly, as this can
         cause the Cluster Autoscaler to suddenly scale up or scale down.
 
@@ -486,8 +488,10 @@ class NodegroupScalingConfigDict(TypedDict, total=False):
     group is updated to the specified size. If this parameter is given a
     value that is smaller than the current number of running worker nodes,
     the necessary number of worker nodes are terminated to match the given
-    value. When using CloudFormation, no action occurs if you remove this
-    parameter from your CFN template.
+    value.
+
+    When using CloudFormation, no action occurs if you remove this parameter
+    from your CFN template.
 
     This parameter can be different from `minSize` in some cases, such as
     when starting with extra hosts for testing. This parameter can also be
@@ -1181,23 +1185,17 @@ class PodIdentityAssociation(_SerdeShape):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -1275,16 +1273,12 @@ class PodIdentityAssociationSummary(_SerdeShape):
     The summarized description of the association.
 
     Each summary is simplified by removing these fields compared to the full
-    [`PodIdentityAssociation`](https://docs.aws.amazon.com/eks/latest/APIReference/API_PodIdentityAssociation.html)
-    :
+    [`PodIdentityAssociation`](https://docs.aws.amazon.com/eks/latest/APIReference/API_PodIdentityAssociation.html):
 
     - The IAM role: `roleArn`
-
     - The timestamp that the association was created at: `createdAt`
-
     - The most recent timestamp that the association was modified at:.
       `modifiedAt`
-
     - The tags on the association: `tags`
     """
 
@@ -1509,20 +1503,15 @@ class RemoteNetworkConfigRequest(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
-
     - Each block must have a route to the VPC that uses the VPC CIDR blocks,
       not public IPs or Elastic IPs. There are many options including
       Transit Gateway, Site-to-Site VPN, or Direct Connect.
-
     - Each host must allow outbound connection to the EKS cluster control
       plane on TCP ports `443` and `10250`.
-
     - Each host must allow inbound connection from the EKS cluster control
       plane on TCP port 10250 for logs, exec and port-forward operations.
-
     - Each host must allow TCP and UDP network connectivity to and from
       other hosts that are running `CoreDNS` on UDP port `53` for service
       and pod DNS names.
@@ -1545,7 +1534,6 @@ class RemoteNetworkConfigRequest(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
     """
@@ -1569,20 +1557,15 @@ class RemoteNetworkConfigRequestDict(TypedDict, total=False):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
-
     - Each block must have a route to the VPC that uses the VPC CIDR blocks,
       not public IPs or Elastic IPs. There are many options including
       Transit Gateway, Site-to-Site VPN, or Direct Connect.
-
     - Each host must allow outbound connection to the EKS cluster control
       plane on TCP ports `443` and `10250`.
-
     - Each host must allow inbound connection from the EKS cluster control
       plane on TCP port 10250 for logs, exec and port-forward operations.
-
     - Each host must allow TCP and UDP network connectivity to and from
       other hosts that are running `CoreDNS` on UDP port `53` for service
       and pod DNS names.
@@ -1605,7 +1588,6 @@ class RemoteNetworkConfigRequestDict(TypedDict, total=False):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
     """
@@ -1642,20 +1624,15 @@ class RemoteNodeNetwork(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
-
     - Each block must have a route to the VPC that uses the VPC CIDR blocks,
       not public IPs or Elastic IPs. There are many options including
       Transit Gateway, Site-to-Site VPN, or Direct Connect.
-
     - Each host must allow outbound connection to the EKS cluster control
       plane on TCP ports `443` and `10250`.
-
     - Each host must allow inbound connection from the EKS cluster control
       plane on TCP port 10250 for logs, exec and port-forward operations.
-
     - Each host must allow TCP and UDP network connectivity to and from
       other hosts that are running `CoreDNS` on UDP port `53` for service
       and pod DNS names.
@@ -1677,20 +1654,15 @@ class RemoteNodeNetwork(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
-
     - Each block must have a route to the VPC that uses the VPC CIDR blocks,
       not public IPs or Elastic IPs. There are many options including
       Transit Gateway, Site-to-Site VPN, or Direct Connect.
-
     - Each host must allow outbound connection to the EKS cluster control
       plane on TCP ports `443` and `10250`.
-
     - Each host must allow inbound connection from the EKS cluster control
       plane on TCP port 10250 for logs, exec and port-forward operations.
-
     - Each host must allow TCP and UDP network connectivity to and from
       other hosts that are running `CoreDNS` on UDP port `53` for service
       and pod DNS names.
@@ -1715,20 +1687,15 @@ class RemoteNodeNetworkDict(TypedDict, total=False):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
-
     - Each block must have a route to the VPC that uses the VPC CIDR blocks,
       not public IPs or Elastic IPs. There are many options including
       Transit Gateway, Site-to-Site VPN, or Direct Connect.
-
     - Each host must allow outbound connection to the EKS cluster control
       plane on TCP ports `443` and `10250`.
-
     - Each host must allow inbound connection from the EKS cluster control
       plane on TCP port 10250 for logs, exec and port-forward operations.
-
     - Each host must allow TCP and UDP network connectivity to and from
       other hosts that are running `CoreDNS` on UDP port `53` for service
       and pod DNS names.
@@ -1753,7 +1720,6 @@ class RemotePodNetwork(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
     """
@@ -1776,7 +1742,6 @@ class RemotePodNetwork(_SerdeShape):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
     """
@@ -1802,7 +1767,6 @@ class RemotePodNetworkDict(TypedDict, total=False):
     - Each block must be within an `IPv4` RFC-1918 network range. Minimum
       allowed size is /32, maximum allowed size is /8. Publicly-routable
       addresses aren't supported.
-
     - Each block cannot overlap with the range of the VPC CIDR blocks for
       your EKS resources, or the block of the Kubernetes service IP range.
     """
@@ -2310,8 +2274,8 @@ class Update(_SerdeShape):
 
     A `PlatformVersionUpdate` is an update that Amazon EKS applies to the
     platform version of your cluster. Amazon EKS starts these updates; you
-    don't request them. The update parameters contain the Kubernetes
-    version of the cluster (`Version`), the new platform version
+    don't request them. The update parameters contain the Kubernetes version
+    of the cluster (`Version`), the new platform version
     (`PlatformVersion`), and the platform version before the update
     (`PreviousPlatformVersion`).
     """
@@ -2503,15 +2467,13 @@ class UpdateAddonInput(_SerdeShape):
     addon_name: str | None = ...
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     addon_version: str | None = ...
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
     service_account_role_arn: str | None = ...
     """
@@ -2527,7 +2489,7 @@ class UpdateAddonInput(_SerdeShape):
         To specify an existing IAM role, you must have an IAM OpenID Connect
         (OIDC) provider created for your cluster. For more information, see
         [Enabling IAM roles for service accounts on your
-        cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
+    cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
         in the *Amazon EKS User Guide*.
     """
     resolve_conflicts: str | None = ...
@@ -2536,13 +2498,10 @@ class UpdateAddonInput(_SerdeShape):
     changed a value from the Amazon EKS default value. Conflicts are handled
     based on the option you choose:
 
-    - **None** -- Amazon EKS doesn't change the value. The update might
-      fail.
-
-    - **Overwrite** -- Amazon EKS overwrites the changed value back to the
+    - **None** – Amazon EKS doesn't change the value. The update might fail.
+    - **Overwrite** – Amazon EKS overwrites the changed value back to the
       Amazon EKS default value.
-
-    - **Preserve** -- Amazon EKS preserves the value. If you choose this
+    - **Preserve** – Amazon EKS preserves the value. If you choose this
       option, we recommend that you test any field and value changes on a
       non-production cluster before updating the add-on on your production
       cluster.
@@ -2581,15 +2540,13 @@ class UpdateAddonInputDict(TypedDict, total=False):
     addon_name: Required[str]
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     addon_version: str | None
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
     service_account_role_arn: str | None
     """
@@ -2605,7 +2562,7 @@ class UpdateAddonInputDict(TypedDict, total=False):
         To specify an existing IAM role, you must have an IAM OpenID Connect
         (OIDC) provider created for your cluster. For more information, see
         [Enabling IAM roles for service accounts on your
-        cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
+    cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
         in the *Amazon EKS User Guide*.
     """
     resolve_conflicts: str | None
@@ -2614,13 +2571,10 @@ class UpdateAddonInputDict(TypedDict, total=False):
     changed a value from the Amazon EKS default value. Conflicts are handled
     based on the option you choose:
 
-    - **None** -- Amazon EKS doesn't change the value. The update might
-      fail.
-
-    - **Overwrite** -- Amazon EKS overwrites the changed value back to the
+    - **None** – Amazon EKS doesn't change the value. The update might fail.
+    - **Overwrite** – Amazon EKS overwrites the changed value back to the
       Amazon EKS default value.
-
-    - **Preserve** -- Amazon EKS preserves the value. If you choose this
+    - **Preserve** – Amazon EKS preserves the value. If you choose this
       option, we recommend that you test any field and value changes on a
       non-production cluster before updating the add-on on your production
       cluster.
@@ -2844,7 +2798,9 @@ class UpdateClusterConfigInput(_SerdeShape):
     aren't exported to CloudWatch Logs . For more information, see [Amazon
     EKS cluster control plane
     logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
 
     Note:
         CloudWatch Logs ingestion, archive storage, and data scanning rates
@@ -2888,7 +2844,9 @@ class UpdateClusterConfigInput(_SerdeShape):
     EKS, see [Learn about Amazon Application Recovery Controller (ARC) Zonal
     Shift in Amazon
     EKS](https://docs.aws.amazon.com/eks/latest/userguide/zone-shift.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
     """
     compute_config: ComputeConfigRequest | None = ...
     """
@@ -2945,7 +2903,9 @@ class UpdateClusterConfigInputDict(TypedDict, total=False):
     aren't exported to CloudWatch Logs . For more information, see [Amazon
     EKS cluster control plane
     logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
 
     Note:
         CloudWatch Logs ingestion, archive storage, and data scanning rates
@@ -2989,7 +2949,9 @@ class UpdateClusterConfigInputDict(TypedDict, total=False):
     EKS, see [Learn about Amazon Application Recovery Controller (ARC) Zonal
     Shift in Amazon
     EKS](https://docs.aws.amazon.com/eks/latest/userguide/zone-shift.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
     """
     compute_config: ComputeConfigRequest | ComputeConfigRequestDict | None
     """
@@ -3293,14 +3255,14 @@ class UpdateNodegroupVersionInput(_SerdeShape):
     version: str | None = ...
     """
     The Kubernetes version to update to. If no version is specified, then
-    the node group will be updated to match the cluster's current
-    Kubernetes version, and the latest available AMI for that version will
-    be used. You can also specify the Kubernetes version of the cluster to
-    update the node group to the latest AMI version of the cluster's
-    Kubernetes version. If you specify `launchTemplate`, and your launch
-    template uses a custom AMI, then don't specify `version`, or the node
-    group update will fail. For more information about using launch
-    templates with Amazon EKS, see [Customizing managed nodes with launch
+    the node group will be updated to match the cluster's current Kubernetes
+    version, and the latest available AMI for that version will be used. You
+    can also specify the Kubernetes version of the cluster to update the
+    node group to the latest AMI version of the cluster's Kubernetes
+    version. If you specify `launchTemplate`, and your launch template uses
+    a custom AMI, then don't specify `version`, or the node group update
+    will fail. For more information about using launch templates with Amazon
+    EKS, see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3327,11 +3289,11 @@ class UpdateNodegroupVersionInput(_SerdeShape):
     """
     launch_template: LaunchTemplateSpecification | None = ...
     """
-    An object representing a node group's launch template specification.
-    You can only update a node group using a launch template if the node
-    group was originally deployed with a launch template. When updating, you
-    must specify the same launch template ID or name that was used to create
-    the node group.
+    An object representing a node group's launch template specification. You
+    can only update a node group using a launch template if the node group
+    was originally deployed with a launch template. When updating, you must
+    specify the same launch template ID or name that was used to create the
+    node group.
     """
     force: bool | None = ...
     """
@@ -3359,14 +3321,14 @@ class UpdateNodegroupVersionInputDict(TypedDict, total=False):
     version: str | None
     """
     The Kubernetes version to update to. If no version is specified, then
-    the node group will be updated to match the cluster's current
-    Kubernetes version, and the latest available AMI for that version will
-    be used. You can also specify the Kubernetes version of the cluster to
-    update the node group to the latest AMI version of the cluster's
-    Kubernetes version. If you specify `launchTemplate`, and your launch
-    template uses a custom AMI, then don't specify `version`, or the node
-    group update will fail. For more information about using launch
-    templates with Amazon EKS, see [Customizing managed nodes with launch
+    the node group will be updated to match the cluster's current Kubernetes
+    version, and the latest available AMI for that version will be used. You
+    can also specify the Kubernetes version of the cluster to update the
+    node group to the latest AMI version of the cluster's Kubernetes
+    version. If you specify `launchTemplate`, and your launch template uses
+    a custom AMI, then don't specify `version`, or the node group update
+    will fail. For more information about using launch templates with Amazon
+    EKS, see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3395,11 +3357,11 @@ class UpdateNodegroupVersionInputDict(TypedDict, total=False):
         LaunchTemplateSpecification | LaunchTemplateSpecificationDict | None
     )
     """
-    An object representing a node group's launch template specification.
-    You can only update a node group using a launch template if the node
-    group was originally deployed with a launch template. When updating, you
-    must specify the same launch template ID or name that was used to create
-    the node group.
+    An object representing a node group's launch template specification. You
+    can only update a node group using a launch template if the node group
+    was originally deployed with a launch template. When updating, you must
+    specify the same launch template ID or name that was used to create the
+    node group.
     """
     force: bool | None
     """
@@ -3556,10 +3518,10 @@ class UpdatePodIdentityAssociationInput(_SerdeShape):
     When you run applications on Amazon EKS, your application might need to
     access Amazon Web Services resources from a different role that exists
     in the same or different Amazon Web Services account. For example, your
-    application running in "Account A" might need to access resources, such
-    as buckets in "Account B" or within "Account A" itself. You can create a
-    association to access Amazon Web Services resources in "Account B" by
-    creating two IAM roles: a role in "Account A" and a role in "Account B"
+    application running in “Account A” might need to access resources, such
+    as buckets in “Account B” or within “Account A” itself. You can create a
+    association to access Amazon Web Services resources in “Account B” by
+    creating two IAM roles: a role in “Account A” and a role in “Account B”
     (which can be the same or different account), each with the necessary
     trust and permission policies. After you provide these roles in the *IAM
     role* and *Target IAM role* fields, EKS will perform role chaining to
@@ -3581,7 +3543,6 @@ class UpdatePodIdentityAssociationInput(_SerdeShape):
 
     - **Session tags:** When using this policy, `disableSessionTags` must be
       set to `true`.
-
     - **Target role permissions:** If you specify both a `TargetRoleArn` and
       a policy, the policy restrictions apply only to the target role's
       permissions, not to the initial role used for assuming the target
@@ -3599,10 +3560,8 @@ class UpdatePodIdentityAssociationInput(_SerdeShape):
       policy of the IAM role must allow `sts:SetContext`. Workload identity
       applies only to Pods that are created after it's enabled. Recreate
       existing Pods to have them receive the identity.
-
     - **Disable:** Set `enabled` to `false`. The association keeps its ARNs,
       so you can enable workload identity again without providing them.
-
     - **Clear the ARNs:** Set `templateArn` and `providerArn` to an empty
       string. You can do this only while workload identity is disabled, or
       in the same request that disables it.
@@ -3665,10 +3624,10 @@ class UpdatePodIdentityAssociationInputDict(TypedDict, total=False):
     When you run applications on Amazon EKS, your application might need to
     access Amazon Web Services resources from a different role that exists
     in the same or different Amazon Web Services account. For example, your
-    application running in "Account A" might need to access resources, such
-    as buckets in "Account B" or within "Account A" itself. You can create a
-    association to access Amazon Web Services resources in "Account B" by
-    creating two IAM roles: a role in "Account A" and a role in "Account B"
+    application running in “Account A” might need to access resources, such
+    as buckets in “Account B” or within “Account A” itself. You can create a
+    association to access Amazon Web Services resources in “Account B” by
+    creating two IAM roles: a role in “Account A” and a role in “Account B”
     (which can be the same or different account), each with the necessary
     trust and permission policies. After you provide these roles in the *IAM
     role* and *Target IAM role* fields, EKS will perform role chaining to
@@ -3690,7 +3649,6 @@ class UpdatePodIdentityAssociationInputDict(TypedDict, total=False):
 
     - **Session tags:** When using this policy, `disableSessionTags` must be
       set to `true`.
-
     - **Target role permissions:** If you specify both a `TargetRoleArn` and
       a policy, the policy restrictions apply only to the target role's
       permissions, not to the initial role used for assuming the target
@@ -3710,10 +3668,8 @@ class UpdatePodIdentityAssociationInputDict(TypedDict, total=False):
       policy of the IAM role must allow `sts:SetContext`. Workload identity
       applies only to Pods that are created after it's enabled. Recreate
       existing Pods to have them receive the identity.
-
     - **Disable:** Set `enabled` to `false`. The association keeps its ARNs,
       so you can enable workload identity again without providing them.
-
     - **Clear the ARNs:** Set `templateArn` and `providerArn` to an empty
       string. You can do this only while workload identity is disabled, or
       in the same request that disables it.
@@ -3916,7 +3872,7 @@ class VpcConfigRequest(_SerdeShape):
     the difference between Amazon EKS defaults for clusters deployed with
     Kubernetes. For more information, see [Amazon EKS security group
     considerations](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     endpoint_public_access: bool | None = ...
     """
@@ -3928,7 +3884,7 @@ class VpcConfigRequest(_SerdeShape):
     domain name and IP address family depends on the value of the `ipFamily`
     for the cluster. For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     endpoint_private_access: bool | None = ...
     """
@@ -3942,7 +3898,7 @@ class VpcConfigRequest(_SerdeShape):
     communication with the nodes or Fargate pods. For more information, see
     [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     public_access_cidrs: list[str] | None = ...
     """
@@ -3950,12 +3906,11 @@ class VpcConfigRequest(_SerdeShape):
     Kubernetes API server endpoint. Communication to the endpoint from
     addresses outside of the CIDR blocks that you specify is denied. The
     default value is `0.0.0.0/0` and additionally `::/0` for dual-stack
-    `IPv6` clusters. If you've disabled private endpoint access, make
-    sure that you specify the necessary CIDR blocks for every node and
-    Fargate `Pod` in the cluster. For more information, see [Cluster API
-    server
+    `IPv6` clusters. If you've disabled private endpoint access, make sure
+    that you specify the necessary CIDR blocks for every node and Fargate
+    `Pod` in the cluster. For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
 
     Note that the public endpoints are dual-stack for only `IPv6` clusters
     that are made after October 2024. You can't add `IPv6` CIDR blocks to
@@ -3996,7 +3951,7 @@ class VpcConfigRequestDict(TypedDict, total=False):
     the difference between Amazon EKS defaults for clusters deployed with
     Kubernetes. For more information, see [Amazon EKS security group
     considerations](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     endpoint_public_access: bool | None
     """
@@ -4008,7 +3963,7 @@ class VpcConfigRequestDict(TypedDict, total=False):
     domain name and IP address family depends on the value of the `ipFamily`
     for the cluster. For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     endpoint_private_access: bool | None
     """
@@ -4022,7 +3977,7 @@ class VpcConfigRequestDict(TypedDict, total=False):
     communication with the nodes or Fargate pods. For more information, see
     [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     public_access_cidrs: Sequence[str] | None
     """
@@ -4030,12 +3985,11 @@ class VpcConfigRequestDict(TypedDict, total=False):
     Kubernetes API server endpoint. Communication to the endpoint from
     addresses outside of the CIDR blocks that you specify is denied. The
     default value is `0.0.0.0/0` and additionally `::/0` for dual-stack
-    `IPv6` clusters. If you've disabled private endpoint access, make
-    sure that you specify the necessary CIDR blocks for every node and
-    Fargate `Pod` in the cluster. For more information, see [Cluster API
-    server
+    `IPv6` clusters. If you've disabled private endpoint access, make sure
+    that you specify the necessary CIDR blocks for every node and Fargate
+    `Pod` in the cluster. For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
 
     Note that the public endpoints are dual-stack for only `IPv6` clusters
     that are made after October 2024. You can't add `IPv6` CIDR blocks to
@@ -4091,7 +4045,7 @@ class VpcConfigResponse(_SerdeShape):
     necessary CIDR blocks for communication with the nodes or Fargate pods.
     For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     public_access_cidrs: list[str] | None = ...
     """
@@ -4099,12 +4053,11 @@ class VpcConfigResponse(_SerdeShape):
     Kubernetes API server endpoint. Communication to the endpoint from
     addresses outside of the CIDR blocks that you specify is denied. The
     default value is `0.0.0.0/0` and additionally `::/0` for dual-stack
-    `IPv6` clusters. If you've disabled private endpoint access, make
-    sure that you specify the necessary CIDR blocks for every node and
-    Fargate `Pod` in the cluster. For more information, see [Cluster API
-    server
+    `IPv6` clusters. If you've disabled private endpoint access, make sure
+    that you specify the necessary CIDR blocks for every node and Fargate
+    `Pod` in the cluster. For more information, see [Cluster API server
     endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
 
     Note that the public endpoints are dual-stack for only `IPv6` clusters
     that are made after October 2024. You can't add `IPv6` CIDR blocks to
@@ -4275,8 +4228,8 @@ class WorkloadIdentityConfigRequestDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class WorkloadIdentityConfigResponse(_SerdeShape):
     """
-    The workload identity configuration that's stored on an EKS Pod
-    Identity association.
+    The workload identity configuration that's stored on an EKS Pod Identity
+    association.
     """
 
     enabled: bool | None = ...

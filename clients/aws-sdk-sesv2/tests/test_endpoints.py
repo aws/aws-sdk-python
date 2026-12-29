@@ -500,7 +500,7 @@ RULES_CASES = [
         {
             "error": "Invalid Configuration: FIPS is not supported with multi-region endpoints"
         },
-        id="Gov FIPS: us-gov-west-1, FIPS enabled, dualstack disabled — FIPS not supported with multi-region endpoints",
+        id="Gov FIPS: us-gov-west-1, FIPS enabled, dualstack disabled \u2014 FIPS not supported with multi-region endpoints",
     ),
     param(
         {
@@ -512,7 +512,7 @@ RULES_CASES = [
         {
             "error": "Invalid Configuration: FIPS is not supported with multi-region endpoints"
         },
-        id="Gov FIPS+dualstack: us-gov-west-1, both FIPS and dualstack enabled — FIPS check precedes dualstack branch selection",
+        id="Gov FIPS+dualstack: us-gov-west-1, both FIPS and dualstack enabled \u2014 FIPS check precedes dualstack branch selection",
     ),
     param(
         {
@@ -536,7 +536,7 @@ RULES_CASES = [
                 },
             }
         },
-        id="Gov custom SDK endpoint: us-gov-west-1, EndpointId set, custom Endpoint — passes through unchanged with SigV4a",
+        id="Gov custom SDK endpoint: us-gov-west-1, EndpointId set, custom Endpoint \u2014 passes through unchanged with SigV4a",
     ),
     param(
         {
@@ -559,7 +559,7 @@ RULES_CASES = [
                 },
             }
         },
-        id="China IPv4 regression: cn-north-1, dualstack disabled — endpoint uses aws-cn dnsSuffix (amazonaws.com.cn)",
+        id="China IPv4 regression: cn-north-1, dualstack disabled \u2014 endpoint uses aws-cn dnsSuffix (amazonaws.com.cn)",
     ),
     param(
         {
@@ -582,7 +582,7 @@ RULES_CASES = [
                 },
             }
         },
-        id="China dualstack regression: cn-north-1, dualstack enabled — uses global. prefix with aws-cn dualStackDnsSuffix (api.amazonwebservices.com.cn)",
+        id="China dualstack regression: cn-north-1, dualstack enabled \u2014 uses global. prefix with aws-cn dualStackDnsSuffix (api.amazonwebservices.com.cn)",
     ),
     param(
         {

@@ -70,7 +70,6 @@ _SN = "StatementName"
 _PSNL = "PreparedStatementNameList"
 _BGPSI = "BatchGetPreparedStatementInput"
 _PSN = "PreparedStatementNames"
-_sL = "smithy.api#httpLabel"
 _Dat = "Date"
 _PS = "PreparedStatement"
 _QSu = "QueryStatement"
@@ -213,11 +212,7 @@ _CDC = "CreateDataCatalog"
 _Ti = "Timestamp"
 _WGDS = "WorkGroupDescriptionString"
 _ME = "MetadataException"
-_SSess = "SessionStatus"
-_SDTt = "StartDateTime"
-_LMDT = "LastModifiedDateTime"
-_EDT = "EndDateTime"
-_ISDT = "IdleSinceDateTime"
+_SITIM = "SessionIdleTimeoutInMinutes"
 _ICAA = "IdentityCenterApplicationArn"
 _WGS = "WorkGroupState"
 _ENABLED = "ENABLED"
@@ -998,21 +993,7 @@ METADATA_EXCEPTION: StaticSchema = (
     ((ERROR_MESSAGE, 0),),
 )
 
-SESSION_STATUS: StaticSchema = (
-    18,
-    n0,
-    _SSess,
-    0,
-    (_SDTt, _LMDT, _EDT, _ISDT, _Sta, _SCR),
-    (
-        (DATE, 0),
-        (DATE, 0),
-        (DATE, 0),
-        (DATE, 0),
-        (lambda: schemas.SESSION_STATE, 0),
-        (DESCRIPTION_STRING, 0),
-    ),
-)
+SESSION_IDLE_TIMEOUT_IN_MINUTES: StaticSchema = (7, n0, _SITIM, 0)
 
 IDENTITY_CENTER_APPLICATION_ARN: StaticSchema = (3, n0, _ICAA, 0)
 

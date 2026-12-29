@@ -11,7 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _m = "member"
 _sN = "smithy.api#xmlName"
@@ -256,9 +255,8 @@ _NAL = "NodeAggregatorList"
 _OA = "OpsAggregator"
 _OAL = "OpsAggregatorList"
 _ASSM = "AmazonSSM"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 UPDATE_ASSOCIATION_STATUS_INPUT: StaticSchema = (
@@ -343,10 +341,10 @@ DOCUMENT_VERSION_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _DVLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DocumentVersionLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -357,10 +355,10 @@ DUPLICATE_DOCUMENT_CONTENT: StaticSchema = (
     n0,
     _DDC,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DuplicateDocumentContent", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -371,10 +369,10 @@ DUPLICATE_DOCUMENT_VERSION_NAME: StaticSchema = (
     n0,
     _DDVN,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DuplicateDocumentVersionName", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -810,10 +808,10 @@ OPS_METADATA_KEY_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _OMKLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataKeyLimitExceededException", "httpResponseCode": 429}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -945,10 +943,10 @@ RESOURCE_DATA_SYNC_CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _RDSCE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceDataSyncConflictException", "httpResponseCode": 409}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1206,9 +1204,7 @@ AMAZON_SSM: StaticSchema = (
     n0,
     _ASSM,
     {
-        _aw: MappingProxyType({"name": "ssm"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "SSM",
                 "arnNamespace": "ssm",
@@ -1217,6 +1213,7 @@ AMAZON_SSM: StaticSchema = (
                 "endpointPrefix": "ssm",
             }
         ),
+        _a_: None,
         _sNm: MappingProxyType({"uri": "http://ssm.amazonaws.com/doc/2014-11-06/"}),
     },
 )

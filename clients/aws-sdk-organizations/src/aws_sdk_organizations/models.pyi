@@ -13,6 +13,301 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ACCEPT_HANDSHAKE",
+    "ATTACH_POLICY",
+    "AWSOrganizationsNotInUseException",
+    "AcceptHandshakeInput",
+    "AcceptHandshakeOutput",
+    "AccessDeniedException",
+    "AccessDeniedForDependencyException",
+    "AccessDeniedForDependencyExceptionReason",
+    "Account",
+    "AccountAlreadyClosedException",
+    "AccountAlreadyRegisteredException",
+    "AccountJoinedMethod",
+    "AccountNotFoundException",
+    "AccountNotRegisteredException",
+    "AccountOwnerNotVerifiedException",
+    "AccountState",
+    "AccountStatus",
+    "ActionType",
+    "AlreadyInOrganizationException",
+    "AttachPolicyInput",
+    "AttachPolicyOutput",
+    "CANCEL_HANDSHAKE",
+    "CLOSE_ACCOUNT",
+    "CREATE_ACCOUNT",
+    "CREATE_GOV_CLOUD_ACCOUNT",
+    "CREATE_ORGANIZATION",
+    "CREATE_ORGANIZATIONAL_UNIT",
+    "CREATE_POLICY",
+    "CancelHandshakeInput",
+    "CancelHandshakeOutput",
+    "Child",
+    "ChildNotFoundException",
+    "ChildType",
+    "CloseAccountInput",
+    "CloseAccountOutput",
+    "ConcurrentModificationException",
+    "ConflictException",
+    "ConstraintViolationException",
+    "ConstraintViolationExceptionReason",
+    "CreateAccountFailureReason",
+    "CreateAccountInput",
+    "CreateAccountOutput",
+    "CreateAccountState",
+    "CreateAccountStatus",
+    "CreateAccountStatusNotFoundException",
+    "CreateGovCloudAccountInput",
+    "CreateGovCloudAccountOutput",
+    "CreateOrganizationInput",
+    "CreateOrganizationOutput",
+    "CreateOrganizationalUnitInput",
+    "CreateOrganizationalUnitOutput",
+    "CreatePolicyInput",
+    "CreatePolicyOutput",
+    "DECLINE_HANDSHAKE",
+    "DELETE_ORGANIZATION",
+    "DELETE_ORGANIZATIONAL_UNIT",
+    "DELETE_POLICY",
+    "DELETE_RESOURCE_POLICY",
+    "DEREGISTER_DELEGATED_ADMINISTRATOR",
+    "DESCRIBE_ACCOUNT",
+    "DESCRIBE_CREATE_ACCOUNT_STATUS",
+    "DESCRIBE_EFFECTIVE_POLICY",
+    "DESCRIBE_HANDSHAKE",
+    "DESCRIBE_ORGANIZATION",
+    "DESCRIBE_ORGANIZATIONAL_UNIT",
+    "DESCRIBE_POLICY",
+    "DESCRIBE_RESOURCE_POLICY",
+    "DESCRIBE_RESPONSIBILITY_TRANSFER",
+    "DETACH_POLICY",
+    "DISABLE_AWS_SERVICE_ACCESS",
+    "DISABLE_POLICY_TYPE",
+    "DeclineHandshakeInput",
+    "DeclineHandshakeOutput",
+    "DelegatedAdministrator",
+    "DelegatedService",
+    "DeleteOrganizationInput",
+    "DeleteOrganizationOutput",
+    "DeleteOrganizationalUnitInput",
+    "DeleteOrganizationalUnitOutput",
+    "DeletePolicyInput",
+    "DeletePolicyOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeregisterDelegatedAdministratorInput",
+    "DeregisterDelegatedAdministratorOutput",
+    "DescribeAccountInput",
+    "DescribeAccountOutput",
+    "DescribeCreateAccountStatusInput",
+    "DescribeCreateAccountStatusOutput",
+    "DescribeEffectivePolicyInput",
+    "DescribeEffectivePolicyOutput",
+    "DescribeHandshakeInput",
+    "DescribeHandshakeOutput",
+    "DescribeOrganizationInput",
+    "DescribeOrganizationOutput",
+    "DescribeOrganizationalUnitInput",
+    "DescribeOrganizationalUnitOutput",
+    "DescribePolicyInput",
+    "DescribePolicyOutput",
+    "DescribeResourcePolicyInput",
+    "DescribeResourcePolicyOutput",
+    "DescribeResponsibilityTransferInput",
+    "DescribeResponsibilityTransferOutput",
+    "DestinationParentNotFoundException",
+    "DetachPolicyInput",
+    "DetachPolicyOutput",
+    "DisableAWSServiceAccessInput",
+    "DisableAWSServiceAccessOutput",
+    "DisablePolicyTypeInput",
+    "DisablePolicyTypeOutput",
+    "DuplicateAccountException",
+    "DuplicateHandshakeException",
+    "DuplicateOrganizationalUnitException",
+    "DuplicatePolicyAttachmentException",
+    "DuplicatePolicyException",
+    "ENABLE_ALL_FEATURES",
+    "ENABLE_AWS_SERVICE_ACCESS",
+    "ENABLE_POLICY_TYPE",
+    "EffectivePolicy",
+    "EffectivePolicyNotFoundException",
+    "EffectivePolicyType",
+    "EffectivePolicyValidationError",
+    "EnableAWSServiceAccessInput",
+    "EnableAWSServiceAccessOutput",
+    "EnableAllFeaturesInput",
+    "EnableAllFeaturesOutput",
+    "EnablePolicyTypeInput",
+    "EnablePolicyTypeOutput",
+    "EnabledServicePrincipal",
+    "FinalizingOrganizationException",
+    "Handshake",
+    "HandshakeAlreadyInStateException",
+    "HandshakeConstraintViolationException",
+    "HandshakeConstraintViolationExceptionReason",
+    "HandshakeFilter",
+    "HandshakeNotFoundException",
+    "HandshakeParty",
+    "HandshakePartyType",
+    "HandshakeResource",
+    "HandshakeResourceType",
+    "HandshakeState",
+    "IAMUserAccessToBilling",
+    "INVITE_ACCOUNT_TO_ORGANIZATION",
+    "INVITE_ORGANIZATION_TO_TRANSFER_RESPONSIBILITY",
+    "InvalidHandshakeTransitionException",
+    "InvalidInputException",
+    "InvalidInputExceptionReason",
+    "InvalidResponsibilityTransferTransitionException",
+    "InviteAccountToOrganizationInput",
+    "InviteAccountToOrganizationOutput",
+    "InviteOrganizationToTransferResponsibilityInput",
+    "InviteOrganizationToTransferResponsibilityOutput",
+    "LEAVE_ORGANIZATION",
+    "LIST_ACCOUNTS",
+    "LIST_ACCOUNTS_FOR_PARENT",
+    "LIST_ACCOUNTS_WITH_INVALID_EFFECTIVE_POLICY",
+    "LIST_AWS_SERVICE_ACCESS_FOR_ORGANIZATION",
+    "LIST_CHILDREN",
+    "LIST_CREATE_ACCOUNT_STATUS",
+    "LIST_DELEGATED_ADMINISTRATORS",
+    "LIST_DELEGATED_SERVICES_FOR_ACCOUNT",
+    "LIST_EFFECTIVE_POLICY_VALIDATION_ERRORS",
+    "LIST_HANDSHAKES_FOR_ACCOUNT",
+    "LIST_HANDSHAKES_FOR_ORGANIZATION",
+    "LIST_INBOUND_RESPONSIBILITY_TRANSFERS",
+    "LIST_ORGANIZATIONAL_UNITS_FOR_PARENT",
+    "LIST_OUTBOUND_RESPONSIBILITY_TRANSFERS",
+    "LIST_PARENTS",
+    "LIST_POLICIES",
+    "LIST_POLICIES_FOR_TARGET",
+    "LIST_ROOTS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_TARGETS_FOR_POLICY",
+    "LeaveOrganizationInput",
+    "LeaveOrganizationOutput",
+    "ListAWSServiceAccessForOrganizationInput",
+    "ListAWSServiceAccessForOrganizationOutput",
+    "ListAccountsForParentInput",
+    "ListAccountsForParentOutput",
+    "ListAccountsInput",
+    "ListAccountsOutput",
+    "ListAccountsWithInvalidEffectivePolicyInput",
+    "ListAccountsWithInvalidEffectivePolicyOutput",
+    "ListChildrenInput",
+    "ListChildrenOutput",
+    "ListCreateAccountStatusInput",
+    "ListCreateAccountStatusOutput",
+    "ListDelegatedAdministratorsInput",
+    "ListDelegatedAdministratorsOutput",
+    "ListDelegatedServicesForAccountInput",
+    "ListDelegatedServicesForAccountOutput",
+    "ListEffectivePolicyValidationErrorsInput",
+    "ListEffectivePolicyValidationErrorsOutput",
+    "ListHandshakesForAccountInput",
+    "ListHandshakesForAccountOutput",
+    "ListHandshakesForOrganizationInput",
+    "ListHandshakesForOrganizationOutput",
+    "ListInboundResponsibilityTransfersInput",
+    "ListInboundResponsibilityTransfersOutput",
+    "ListOrganizationalUnitsForParentInput",
+    "ListOrganizationalUnitsForParentOutput",
+    "ListOutboundResponsibilityTransfersInput",
+    "ListOutboundResponsibilityTransfersOutput",
+    "ListParentsInput",
+    "ListParentsOutput",
+    "ListPoliciesForTargetInput",
+    "ListPoliciesForTargetOutput",
+    "ListPoliciesInput",
+    "ListPoliciesOutput",
+    "ListRootsInput",
+    "ListRootsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTargetsForPolicyInput",
+    "ListTargetsForPolicyOutput",
+    "MOVE_ACCOUNT",
+    "MalformedPolicyDocumentException",
+    "MasterCannotLeaveOrganizationException",
+    "MoveAccountInput",
+    "MoveAccountOutput",
+    "OneTimePasscodeResendCooldownException",
+    "Organization",
+    "OrganizationFeatureSet",
+    "OrganizationNotEmptyException",
+    "OrganizationalUnit",
+    "OrganizationalUnitNotEmptyException",
+    "OrganizationalUnitNotFoundException",
+    "PUT_RESOURCE_POLICY",
+    "Parent",
+    "ParentNotFoundException",
+    "ParentType",
+    "Policy",
+    "PolicyChangesInProgressException",
+    "PolicyInUseException",
+    "PolicyNotAttachedException",
+    "PolicyNotFoundException",
+    "PolicySummary",
+    "PolicyTargetSummary",
+    "PolicyType",
+    "PolicyTypeAlreadyEnabledException",
+    "PolicyTypeNotAvailableForOrganizationException",
+    "PolicyTypeNotEnabledException",
+    "PolicyTypeStatus",
+    "PolicyTypeSummary",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "REGISTER_DELEGATED_ADMINISTRATOR",
+    "REMOVE_ACCOUNT_FROM_ORGANIZATION",
+    "RESEND_ONE_TIME_PASSCODE",
+    "RegisterDelegatedAdministratorInput",
+    "RegisterDelegatedAdministratorOutput",
+    "RemoveAccountFromOrganizationInput",
+    "RemoveAccountFromOrganizationOutput",
+    "ResendOneTimePasscodeInput",
+    "ResendOneTimePasscodeOutput",
+    "ResourcePolicy",
+    "ResourcePolicyNotFoundException",
+    "ResourcePolicySummary",
+    "ResponsibilityTransfer",
+    "ResponsibilityTransferAlreadyInStatusException",
+    "ResponsibilityTransferNotFoundException",
+    "ResponsibilityTransferStatus",
+    "ResponsibilityTransferType",
+    "Root",
+    "RootNotFoundException",
+    "ServiceError",
+    "ServiceException",
+    "SourceParentNotFoundException",
+    "TAG_RESOURCE",
+    "TERMINATE_RESPONSIBILITY_TRANSFER",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetNotFoundException",
+    "TargetType",
+    "TerminateResponsibilityTransferInput",
+    "TerminateResponsibilityTransferOutput",
+    "TooManyRequestsException",
+    "TransferParticipant",
+    "UNTAG_RESOURCE",
+    "UPDATE_ORGANIZATIONAL_UNIT",
+    "UPDATE_POLICY",
+    "UPDATE_RESPONSIBILITY_TRANSFER",
+    "UnsupportedAPIEndpointException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateOrganizationalUnitInput",
+    "UpdateOrganizationalUnitOutput",
+    "UpdatePolicyInput",
+    "UpdatePolicyOutput",
+    "UpdateResponsibilityTransferInput",
+    "UpdateResponsibilityTransferOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -36,18 +331,17 @@ class AcceptHandshakeInput(_SerdeShape):
     ID for the handshake that you want to accept.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
     one_time_passcode: str | None = ...
     """
     The one-time passcode that we sent to the primary email address of the
-    invited account. Required only when the handshake's `Resources`
-    includes a `VERIFICATION_METHOD` entry with the value
-    `ONE_TIME_PASSCODE`. If you requested a new passcode, specify the most
-    recent one. If you specify this parameter for a handshake that doesn't
-    require a passcode, the operation fails with
-    `ConstraintViolationException` and the reason
+    invited account. Required only when the handshake's `Resources` includes
+    a `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`. If you
+    requested a new passcode, specify the most recent one. If you specify
+    this parameter for a handshake that doesn't require a passcode, the
+    operation fails with `ConstraintViolationException` and the reason
     `ONE_TIME_PASSCODE_NOT_APPLICABLE`.
     """
 
@@ -59,18 +353,17 @@ class AcceptHandshakeInputDict(TypedDict, total=False):
     ID for the handshake that you want to accept.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
     one_time_passcode: str | None
     """
     The one-time passcode that we sent to the primary email address of the
-    invited account. Required only when the handshake's `Resources`
-    includes a `VERIFICATION_METHOD` entry with the value
-    `ONE_TIME_PASSCODE`. If you requested a new passcode, specify the most
-    recent one. If you specify this parameter for a handshake that doesn't
-    require a passcode, the operation fails with
-    `ConstraintViolationException` and the reason
+    invited account. Required only when the handshake's `Resources` includes
+    a `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`. If you
+    requested a new passcode, specify the most recent one. If you specify
+    this parameter for a handshake that doesn't require a passcode, the
+    operation fails with `ConstraintViolationException` and the reason
     `ONE_TIME_PASSCODE_NOT_APPLICABLE`.
     """
 
@@ -176,10 +469,10 @@ class Account(_SerdeShape):
     Warning:
         The `Status` parameter in the `Account` object will be retired on
         September 9, 2026. Although both the account `State` and account
-        `Status` parameters are currently available in the Organizations APIs
-        (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`), we
-        recommend that you update your scripts or other code to use the `State`
-        parameter instead of `Status` before September 9, 2026.
+        `Status` parameters are currently available in the Organizations
+        APIs (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`),
+        we recommend that you update your scripts or other code to use the
+        `State` parameter instead of `Status` before September 9, 2026.
     """
     state: str | None = ...
     """
@@ -323,7 +616,7 @@ class AttachPolicyInput(_SerdeShape):
     ID for the policy by calling the ListPolicies operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     target_id: str | None = ...
@@ -335,15 +628,13 @@ class AttachPolicyInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 class AttachPolicyInputDict(TypedDict, total=False):
@@ -355,7 +646,7 @@ class AttachPolicyInputDict(TypedDict, total=False):
     ID for the policy by calling the ListPolicies operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     target_id: Required[str]
@@ -367,15 +658,13 @@ class AttachPolicyInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 @dataclass(kw_only=True)
@@ -416,7 +705,7 @@ class CancelHandshakeInput(_SerdeShape):
     the ListHandshakesForOrganization operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -429,7 +718,7 @@ class CancelHandshakeInputDict(TypedDict, total=False):
     the ListHandshakesForOrganization operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -459,10 +748,9 @@ class Child(_SerdeShape):
     string requires one of the following:
 
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that contains the OU). This string is followed by a second \"-\"
+      root that contains the OU). This string is followed by a second "-"
       dash and from 8 to 32 additional lowercase letters or digits.
     """
     type: str | None = ...
@@ -471,8 +759,8 @@ class Child(_SerdeShape):
 @dataclass(kw_only=True)
 class ChildNotFoundException(ServiceError, _SerdeShape):
     """
-    We can't find an organizational unit (OU) or Amazon Web Services
-    account with the `ChildId` that you specified.
+    We can't find an organizational unit (OU) or Amazon Web Services account
+    with the `ChildId` that you specified.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -572,7 +860,7 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
       information to exist as a standalone account. This account requires
       you to first complete phone verification. Follow the steps at
       [Removing a member account from your
-      organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_remove.html#orgs_manage_accounts_remove-from-master)
+    organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_remove.html#orgs_manage_accounts_remove-from-master)
       in the *Organizations User Guide*.
 
     - ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED: You attempted to exceed the
@@ -583,8 +871,8 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
       before you create an organization.
 
     - ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY: Your account setup
-      isn't complete or your account isn't fully active to invite or
-      accept a Billing Transfer invitation.
+      isn't complete or your account isn't fully active to invite or accept
+      a Billing Transfer invitation.
 
     - ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS: You cannot delete organization
       due to an ongoing responsibility transfer process. For example, a
@@ -603,12 +891,14 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
       increase in the number of accounts.
 
       Note:
-        Deleted and closed accounts still count toward your limit.
+          Deleted and closed accounts still count toward your limit.
+
       Warning:
-        If you get this exception when running a command immediately after
-        creating the organization, wait one hour and try again. After an hour,
-        if the command continues to fail with this error, contact [Amazon Web
-        Services Support](https://console.aws.amazon.com/support/home#/).
+          If you get this exception when running a command immediately after
+          creating the organization, wait one hour and try again. After an
+          hour, if the command continues to fail with this error, contact
+          [Amazon Web Services
+          Support](https://console.aws.amazon.com/support/home#/).
 
     - ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED: Your
       organization has more than 5000 accounts, and you can only use the
@@ -666,7 +956,7 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
       Services does not support cards issued by financial institutions in
       Russia or Belarus. For more information, see [Managing your Amazon Web
       Services
-      payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html).
+    payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html).
 
     - INVALID_RESOURCE_STATE: The resource isn't in a valid state for this
       request. For example, you can't request a one-time passcode for a
@@ -690,14 +980,14 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
     - MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED: To complete this operation, the
       management account must have an associated account in the Amazon Web
       Services GovCloud (US-West) Region. For more information, see
-      [Organizations](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-organizations.html)
+    [Organizations](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-organizations.html)
       in the *Amazon Web Services GovCloud User Guide*.
 
     - MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To create an organization
       with this management account, you first must associate a valid payment
       instrument, such as a credit card, with the account. For more
       information, see [Considerations before removing an account from an
-      organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+    organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
       in the *Organizations User Guide*.
 
     - MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED: You attempted
@@ -715,7 +1005,7 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
       with this member account, you first must associate a valid payment
       instrument, such as a credit card, with the account. For more
       information, see [Considerations before removing an account from an
-      organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+    organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
       in the *Organizations User Guide*.
 
     - MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a
@@ -783,7 +1073,6 @@ class ConstraintViolationException(ServiceError, _SerdeShape):
 
       - You attempted to register a delegated administrator before you
         enabled service access. Call the `EnableAWSServiceAccess` API first.
-
       - You attempted to enable a policy type before you enabled service
         access. Call the `EnableAWSServiceAccess` API first.
 
@@ -967,12 +1256,12 @@ class CreateAccountInput(_SerdeShape):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ; , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ; , \\ | % &
 
     - The local name can't begin with a dot (.)
 
-    - The domain name can consist of only the characters
-      [a-z],[A-Z],[0-9], hyphen (-), or dot (.)
+    - The domain name can consist of only the characters [a-z],[A-Z],[0-9],
+      hyphen (-), or dot (.)
 
     - The domain name can't begin or end with a hyphen (-) or dot (.)
 
@@ -998,12 +1287,11 @@ class CreateAccountInput(_SerdeShape):
     account, see the following links:
 
     - [Creating the OrganizationAccountAccessRole in an invited member
-      account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
+    account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
       in the *Organizations User Guide*
-
     - Steps 2 and 3 in [IAM Tutorial: Delegate access across Amazon Web
       Services accounts using IAM
-      roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
       in the *IAM User Guide*
 
     The [regex pattern](http://wikipedia.org/wiki/regex) that is used to
@@ -1035,9 +1323,9 @@ class CreateAccountInput(_SerdeShape):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for an account, then the entire request fails and the
-        account is not created.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for an account, then the entire request fails
+        and the account is not created.
     """
 
 class CreateAccountInputDict(TypedDict, total=False):
@@ -1062,12 +1350,12 @@ class CreateAccountInputDict(TypedDict, total=False):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ; , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ; , \\ | % &
 
     - The local name can't begin with a dot (.)
 
-    - The domain name can consist of only the characters
-      [a-z],[A-Z],[0-9], hyphen (-), or dot (.)
+    - The domain name can consist of only the characters [a-z],[A-Z],[0-9],
+      hyphen (-), or dot (.)
 
     - The domain name can't begin or end with a hyphen (-) or dot (.)
 
@@ -1093,12 +1381,11 @@ class CreateAccountInputDict(TypedDict, total=False):
     account, see the following links:
 
     - [Creating the OrganizationAccountAccessRole in an invited member
-      account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
+    account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
       in the *Organizations User Guide*
-
     - Steps 2 and 3 in [IAM Tutorial: Delegate access across Amazon Web
       Services accounts using IAM
-      roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
       in the *IAM User Guide*
 
     The [regex pattern](http://wikipedia.org/wiki/regex) that is used to
@@ -1130,9 +1417,9 @@ class CreateAccountInputDict(TypedDict, total=False):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for an account, then the entire request fails and the
-        account is not created.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for an account, then the entire request fails
+        and the account is not created.
     """
 
 @dataclass(kw_only=True)
@@ -1180,7 +1467,7 @@ class CreateAccountStatus(_SerdeShape):
     the account.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a create
-    account request ID string requires \"car-\" followed by from 8 to 32
+    account request ID string requires "car-" followed by from 8 to 32
     lowercase letters or digits.
     """
     account_name: str | None = ...
@@ -1216,51 +1503,38 @@ class CreateAccountStatus(_SerdeShape):
 
     - ACCOUNT_LIMIT_EXCEEDED: The account couldn't be created because you
       reached the limit on the number of accounts in your organization.
-
     - CONCURRENT_ACCOUNT_MODIFICATION: You already submitted a request with
       the same information.
-
     - EMAIL_ALREADY_EXISTS: The account could not be created because another
       Amazon Web Services account with that email address already exists.
-
     - FAILED_BUSINESS_VALIDATION: The Amazon Web Services account that owns
       your organization failed to receive business license validation.
-
     - GOVCLOUD_ACCOUNT_ALREADY_EXISTS: The account in the Amazon Web
       Services GovCloud (US) Region could not be created because this Region
       already includes an account with that email address.
-
     - IDENTITY_INVALID_BUSINESS_VALIDATION: The Amazon Web Services account
-      that owns your organization can't complete business license
-      validation because it doesn't have valid identity data.
-
+      that owns your organization can't complete business license validation
+      because it doesn't have valid identity data.
     - INVALID_ADDRESS: The account could not be created because the address
       you provided is not valid.
-
     - INVALID_EMAIL: The account could not be created because the email
       address you provided is not valid.
-
     - INVALID_PAYMENT_INSTRUMENT: The Amazon Web Services account that owns
       your organization does not have a supported payment method associated
       with the account. Amazon Web Services does not support cards issued by
       financial institutions in Russia or Belarus. For more information, see
       [Managing your Amazon Web Services
-      payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html).
-
+    payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html).
     - INTERNAL_FAILURE: The account could not be created because of an
       internal failure. Try again later. If the problem persists, contact
       Amazon Web Services Customer Support.
-
     - MISSING_BUSINESS_VALIDATION: The Amazon Web Services account that owns
       your organization has not received Business Validation.
-
     - MISSING_PAYMENT_INSTRUMENT: You must configure the management account
       with a valid payment method, such as a credit card.
-
     - PENDING_BUSINESS_VALIDATION: The Amazon Web Services account that owns
       your organization is still in the process of completing business
       license validation.
-
     - UNKNOWN_BUSINESS_VALIDATION: The Amazon Web Services account that owns
       your organization has an unknown issue with business license
       validation.
@@ -1304,12 +1578,12 @@ class CreateGovCloudAccountInput(_SerdeShape):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ; , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ; , \\ | % &
 
     - The local name can't begin with a dot (.)
 
-    - The domain name can consist of only the characters
-      [a-z],[A-Z],[0-9], hyphen (-), or dot (.)
+    - The domain name can consist of only the characters [a-z],[A-Z],[0-9],
+      hyphen (-), or dot (.)
 
     - The domain name can't begin or end with a hyphen (-) or dot (.)
 
@@ -1325,9 +1599,8 @@ class CreateGovCloudAccountInput(_SerdeShape):
     """
     The friendly name of the member account.
 
-    The account name can consist of only the characters
-    [a-z],[A-Z],[0-9], hyphen (-), or dot (.) You can't separate
-    characters with a dash (--).
+    The account name can consist of only the characters [a-z],[A-Z],[0-9],
+    hyphen (-), or dot (.) You can't separate characters with a dash (–).
     """
     role_name: str | None = ...
     """
@@ -1347,12 +1620,11 @@ class CreateGovCloudAccountInput(_SerdeShape):
     account, see the following links:
 
     - [Creating the OrganizationAccountAccessRole in an invited member
-      account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
+    account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
       in the *Organizations User Guide*
-
     - Steps 2 and 3 in [IAM Tutorial: Delegate access across Amazon Web
       Services accounts using IAM
-      roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
       in the *IAM User Guide*
 
     The [regex pattern](http://wikipedia.org/wiki/regex) that is used to
@@ -1389,9 +1661,9 @@ class CreateGovCloudAccountInput(_SerdeShape):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for an account, then the entire request fails and the
-        account is not created.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for an account, then the entire request fails
+        and the account is not created.
     """
 
 class CreateGovCloudAccountInputDict(TypedDict, total=False):
@@ -1416,12 +1688,12 @@ class CreateGovCloudAccountInputDict(TypedDict, total=False):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ; , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ; , \\ | % &
 
     - The local name can't begin with a dot (.)
 
-    - The domain name can consist of only the characters
-      [a-z],[A-Z],[0-9], hyphen (-), or dot (.)
+    - The domain name can consist of only the characters [a-z],[A-Z],[0-9],
+      hyphen (-), or dot (.)
 
     - The domain name can't begin or end with a hyphen (-) or dot (.)
 
@@ -1437,9 +1709,8 @@ class CreateGovCloudAccountInputDict(TypedDict, total=False):
     """
     The friendly name of the member account.
 
-    The account name can consist of only the characters
-    [a-z],[A-Z],[0-9], hyphen (-), or dot (.) You can't separate
-    characters with a dash (--).
+    The account name can consist of only the characters [a-z],[A-Z],[0-9],
+    hyphen (-), or dot (.) You can't separate characters with a dash (–).
     """
     role_name: str | None
     """
@@ -1459,12 +1730,11 @@ class CreateGovCloudAccountInputDict(TypedDict, total=False):
     account, see the following links:
 
     - [Creating the OrganizationAccountAccessRole in an invited member
-      account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
+    account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html#orgs_manage_accounts_create-cross-account-role)
       in the *Organizations User Guide*
-
     - Steps 2 and 3 in [IAM Tutorial: Delegate access across Amazon Web
       Services accounts using IAM
-      roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
+    roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
       in the *IAM User Guide*
 
     The [regex pattern](http://wikipedia.org/wiki/regex) that is used to
@@ -1501,9 +1771,9 @@ class CreateGovCloudAccountInputDict(TypedDict, total=False):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for an account, then the entire request fails and the
-        account is not created.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for an account, then the entire request fails
+        and the account is not created.
     """
 
 @dataclass(kw_only=True)
@@ -1535,13 +1805,12 @@ class CreateOrganizationalUnitInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     name: str | None = ...
     """The friendly name to assign to the new OU."""
@@ -1555,9 +1824,9 @@ class CreateOrganizationalUnitInput(_SerdeShape):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for an OU, then the entire request fails and the OU is not
-        created.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for an OU, then the entire request fails and the OU
+        is not created.
     """
 
 class CreateOrganizationalUnitInputDict(TypedDict, total=False):
@@ -1570,13 +1839,12 @@ class CreateOrganizationalUnitInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     name: Required[str]
     """The friendly name to assign to the new OU."""
@@ -1590,9 +1858,9 @@ class CreateOrganizationalUnitInputDict(TypedDict, total=False):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for an OU, then the entire request fails and the OU is not
-        created.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for an OU, then the entire request fails and the OU
+        is not created.
     """
 
 @dataclass(kw_only=True)
@@ -1621,7 +1889,7 @@ class CreateOrganizationInput(_SerdeShape):
     - `CONSOLIDATED_BILLING`: All member accounts have their bills
       consolidated to and paid by the management account. For more
       information, see [Consolidated
-      billing](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-cb-only)
+    billing](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-cb-only)
       in the *Organizations User Guide*.
 
       The consolidated billing feature subset isn't available for
@@ -1631,7 +1899,7 @@ class CreateOrganizationInput(_SerdeShape):
       billing feature set, the management account can also apply any policy
       type to any member account in the organization. For more information,
       see [All
-      features](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-all)
+    features](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-all)
       in the *Organizations User Guide*.
     """
 
@@ -1646,7 +1914,7 @@ class CreateOrganizationInputDict(TypedDict, total=False):
     - `CONSOLIDATED_BILLING`: All member accounts have their bills
       consolidated to and paid by the management account. For more
       information, see [Consolidated
-      billing](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-cb-only)
+    billing](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-cb-only)
       in the *Organizations User Guide*.
 
       The consolidated billing feature subset isn't available for
@@ -1656,7 +1924,7 @@ class CreateOrganizationInputDict(TypedDict, total=False):
       billing feature set, the management account can also apply any policy
       type to any member account in the organization. For more information,
       see [All
-      features](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-all)
+    features](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-all)
       in the *Organizations User Guide*.
     """
 
@@ -1704,35 +1972,36 @@ class CreatePolicyInput(_SerdeShape):
     The type of policy to create. You can specify one of the following
     values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     tags: list[Tag] | None = ...
     """
@@ -1744,9 +2013,9 @@ class CreatePolicyInput(_SerdeShape):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for a policy, then the entire request fails and the policy is
-        not created.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for a policy, then the entire request fails and the
+        policy is not created.
     """
 
 class CreatePolicyInputDict(TypedDict, total=False):
@@ -1778,35 +2047,36 @@ class CreatePolicyInputDict(TypedDict, total=False):
     The type of policy to create. You can specify one of the following
     values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -1818,9 +2088,9 @@ class CreatePolicyInputDict(TypedDict, total=False):
     in the Organizations User Guide.
 
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for a policy, then the entire request fails and the policy is
-        not created.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for a policy, then the entire request fails and the
+        policy is not created.
     """
 
 @dataclass(kw_only=True)
@@ -1847,7 +2117,7 @@ class DeclineHandshakeInput(_SerdeShape):
     the ListHandshakesForAccount operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -1860,7 +2130,7 @@ class DeclineHandshakeInputDict(TypedDict, total=False):
     the ListHandshakesForAccount operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -1885,10 +2155,7 @@ class DelegatedAdministrator(_SerdeShape):
     id: str | None = ...
     """The unique identifier (ID) of the delegated administrator's account."""
     arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the delegated administrator's
-    account.
-    """
+    """The Amazon Resource Name (ARN) of the delegated administrator's account."""
     email: str | None = ...
     """
     The email address that is associated with the delegated administrator's
@@ -1897,10 +2164,7 @@ class DelegatedAdministrator(_SerdeShape):
     name: str | None = ...
     """The friendly name of the delegated administrator's account."""
     status: str | None = ...
-    """
-    The status of the delegated administrator's account in the
-    organization.
-    """
+    """The status of the delegated administrator's account in the organization."""
     state: str | None = ...
     """
     Each state represents a specific phase in the account lifecycle. Use
@@ -1919,8 +2183,8 @@ class DelegatedAdministrator(_SerdeShape):
     """
     joined_timestamp: datetime | None = ...
     """
-    The date when the delegated administrator's account became a part of
-    the organization.
+    The date when the delegated administrator's account became a part of the
+    organization.
     """
     delegation_enabled_date: datetime | None = ...
     """The date when the account was made a delegated administrator."""
@@ -1936,7 +2200,7 @@ class DelegatedService(_SerdeShape):
     """
     The name of an Amazon Web Services service that can request an operation
     for the specified service. This is typically in the form of a URL, such
-    as: ` `*`servicename`*`.amazonaws.com`.
+    as: ` servicename.amazonaws.com`.
     """
     delegation_enabled_date: datetime | None = ...
     """
@@ -1954,10 +2218,10 @@ class DeleteOrganizationalUnitInput(_SerdeShape):
     ID from the ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
 
 class DeleteOrganizationalUnitInputDict(TypedDict, total=False):
@@ -1969,10 +2233,10 @@ class DeleteOrganizationalUnitInputDict(TypedDict, total=False):
     ID from the ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
 
 @dataclass(kw_only=True)
@@ -2016,7 +2280,7 @@ class DeletePolicyInput(_SerdeShape):
     ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
 
@@ -2029,7 +2293,7 @@ class DeletePolicyInputDict(TypedDict, total=False):
     ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
 
@@ -2153,12 +2417,12 @@ class DescribeAccountOutput(_SerdeShape):
     A structure that contains information about the requested account.
 
     Warning:
-        The `Status` parameter in the API response will be retired on September
-        9, 2026. Although both the account `State` and account `Status`
-        parameters are currently available in the Organizations APIs
-        (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`), we
-        recommend that you update your scripts or other code to use the `State`
-        parameter instead of `Status` before September 9, 2026.
+        The `Status` parameter in the API response will be retired on
+        September 9, 2026. Although both the account `State` and account
+        `Status` parameters are currently available in the Organizations
+        APIs (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`),
+        we recommend that you update your scripts or other code to use the
+        `State` parameter instead of `Status` before September 9, 2026.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2180,7 +2444,7 @@ class DescribeCreateAccountStatusInput(_SerdeShape):
     ListCreateAccountStatus operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a create
-    account request ID string requires \"car-\" followed by from 8 to 32
+    account request ID string requires "car-" followed by from 8 to 32
     lowercase letters or digits.
     """
 
@@ -2195,7 +2459,7 @@ class DescribeCreateAccountStatusInputDict(TypedDict, total=False):
     ListCreateAccountStatus operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a create
-    account request ID string requires \"car-\" followed by from 8 to 32
+    account request ID string requires "car-" followed by from 8 to 32
     lowercase letters or digits.
     """
 
@@ -2225,31 +2489,32 @@ class DescribeEffectivePolicyInput(_SerdeShape):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     target_id: str | None = ...
     """
@@ -2266,31 +2531,32 @@ class DescribeEffectivePolicyInputDict(TypedDict, total=False):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     target_id: str | None
     """
@@ -2322,7 +2588,7 @@ class DescribeHandshakeInput(_SerdeShape):
     ID for the handshake that you want information about.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -2334,7 +2600,7 @@ class DescribeHandshakeInputDict(TypedDict, total=False):
     ID for the handshake that you want information about.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -2362,10 +2628,10 @@ class DescribeOrganizationalUnitInput(_SerdeShape):
     the ID from the ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
 
 class DescribeOrganizationalUnitInputDict(TypedDict, total=False):
@@ -2377,10 +2643,10 @@ class DescribeOrganizationalUnitInputDict(TypedDict, total=False):
     the ID from the ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
 
 @dataclass(kw_only=True)
@@ -2413,11 +2679,12 @@ class DescribeOrganizationOutput(_SerdeShape):
     A structure that contains information about the organization.
 
     Warning:
-        The `AvailablePolicyTypes` part of the response is deprecated, and you
-        shouldn't use it in your apps. It doesn't include any policy type
-        supported by Organizations other than SCPs. In the China (Ningxia)
-        Region, no policy type is included. To determine which policy types are
-        enabled in your organization, use the ` ``ListRoots`` ` operation.
+        The `AvailablePolicyTypes` part of the response is deprecated, and
+        you shouldn't use it in your apps. It doesn't include any policy
+        type supported by Organizations other than SCPs. In the China
+        (Ningxia) Region, no policy type is included. To determine which
+        policy types are enabled in your organization, use the ` ListRoots `
+        operation.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2437,7 +2704,7 @@ class DescribePolicyInput(_SerdeShape):
     the ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
 
@@ -2450,7 +2717,7 @@ class DescribePolicyInputDict(TypedDict, total=False):
     the ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
 
@@ -2541,7 +2808,7 @@ class DetachPolicyInput(_SerdeShape):
     ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     target_id: str | None = ...
@@ -2553,15 +2820,13 @@ class DetachPolicyInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 class DetachPolicyInputDict(TypedDict, total=False):
@@ -2573,7 +2838,7 @@ class DetachPolicyInputDict(TypedDict, total=False):
     ListPolicies or ListPoliciesForTarget operations.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     target_id: Required[str]
@@ -2585,15 +2850,13 @@ class DetachPolicyInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 @dataclass(kw_only=True)
@@ -2617,7 +2880,7 @@ class DisableAWSServiceAccessInput(_SerdeShape):
     The service principal name of the Amazon Web Services service for which
     you want to disable integration with your organization. This is
     typically in the form of a URL, such as
-    ` `*`service-abbreviation`*`.amazonaws.com`.
+    ` service-abbreviation.amazonaws.com`.
     """
 
 class DisableAWSServiceAccessInputDict(TypedDict, total=False):
@@ -2628,7 +2891,7 @@ class DisableAWSServiceAccessInputDict(TypedDict, total=False):
     The service principal name of the Amazon Web Services service for which
     you want to disable integration with your organization. This is
     typically in the form of a URL, such as
-    ` `*`service-abbreviation`*`.amazonaws.com`.
+    ` service-abbreviation.amazonaws.com`.
     """
 
 @dataclass(kw_only=True)
@@ -2653,7 +2916,7 @@ class DisablePolicyTypeInput(_SerdeShape):
     the ID from the ListRoots operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a root ID
-    string requires \"r-\" followed by from 4 to 32 lowercase letters or
+    string requires "r-" followed by from 4 to 32 lowercase letters or
     digits.
     """
     policy_type: str | None = ...
@@ -2661,35 +2924,36 @@ class DisablePolicyTypeInput(_SerdeShape):
     The policy type that you want to disable in this root. You can specify
     one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
 
 class DisablePolicyTypeInputDict(TypedDict, total=False):
@@ -2701,7 +2965,7 @@ class DisablePolicyTypeInputDict(TypedDict, total=False):
     the ID from the ListRoots operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a root ID
-    string requires \"r-\" followed by from 4 to 32 lowercase letters or
+    string requires "r-" followed by from 4 to 32 lowercase letters or
     digits.
     """
     policy_type: Required[str]
@@ -2709,35 +2973,36 @@ class DisablePolicyTypeInputDict(TypedDict, total=False):
     The policy type that you want to disable in this root. You can specify
     one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
 
 @dataclass(kw_only=True)
@@ -2845,9 +3110,9 @@ class EffectivePolicyNotFoundException(ServiceError, _SerdeShape):
     """
     If you ran this action on the management account, this policy type is
     not enabled. If you ran the action on a member account, the account
-    doesn't have an effective policy of this type. Contact the
-    administrator of your organization about attaching a policy of this type
-    to the account.
+    doesn't have an effective policy of this type. Contact the administrator
+    of your organization about attaching a policy of this type to the
+    account.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -2936,8 +3201,7 @@ class EnableAWSServiceAccessInput(_SerdeShape):
     """
     The service principal name of the Amazon Web Services service for which
     you want to enable integration with your organization. This is typically
-    in the form of a URL, such as
-    ` `*`service-abbreviation`*`.amazonaws.com`.
+    in the form of a URL, such as ` service-abbreviation.amazonaws.com`.
     """
 
 class EnableAWSServiceAccessInputDict(TypedDict, total=False):
@@ -2947,8 +3211,7 @@ class EnableAWSServiceAccessInputDict(TypedDict, total=False):
     """
     The service principal name of the Amazon Web Services service for which
     you want to enable integration with your organization. This is typically
-    in the form of a URL, such as
-    ` `*`service-abbreviation`*`.amazonaws.com`.
+    in the form of a URL, such as ` service-abbreviation.amazonaws.com`.
     """
 
 @dataclass(kw_only=True)
@@ -2974,7 +3237,7 @@ class EnabledServicePrincipal(_SerdeShape):
     service_principal: str | None = ...
     """
     The name of the service principal. This is typically in the form of a
-    URL, such as: ` `*`servicename`*`.amazonaws.com`.
+    URL, such as: ` servicename.amazonaws.com`.
     """
     date_enabled: datetime | None = ...
     """
@@ -2992,7 +3255,7 @@ class EnablePolicyTypeInput(_SerdeShape):
     the ID from the ListRoots operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a root ID
-    string requires \"r-\" followed by from 4 to 32 lowercase letters or
+    string requires "r-" followed by from 4 to 32 lowercase letters or
     digits.
     """
     policy_type: str | None = ...
@@ -3000,35 +3263,36 @@ class EnablePolicyTypeInput(_SerdeShape):
     The policy type that you want to enable. You can specify one of the
     following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
 
 class EnablePolicyTypeInputDict(TypedDict, total=False):
@@ -3040,7 +3304,7 @@ class EnablePolicyTypeInputDict(TypedDict, total=False):
     the ID from the ListRoots operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a root ID
-    string requires \"r-\" followed by from 4 to 32 lowercase letters or
+    string requires "r-" followed by from 4 to 32 lowercase letters or
     digits.
     """
     policy_type: Required[str]
@@ -3048,35 +3312,36 @@ class EnablePolicyTypeInputDict(TypedDict, total=False):
     The policy type that you want to enable. You can specify one of the
     following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
 
 @dataclass(kw_only=True)
@@ -3131,7 +3396,7 @@ class Handshake(_SerdeShape):
     ID for the handshake.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
     arn: str | None = ...
@@ -3153,16 +3418,11 @@ class Handshake(_SerdeShape):
     Current state for the handshake.
 
     - **REQUESTED**: Handshake awaiting a response from the recipient.
-
     - **OPEN**: Handshake sent to multiple recipients and all recipients
       have responded. The sender can now complete the handshake action.
-
     - **CANCELED**: Handshake canceled by the sender.
-
     - **ACCEPTED**: Handshake accepted by the recipient.
-
     - **DECLINED**: Handshake declined by the recipient.
-
     - **EXPIRED**: Handshake has expired.
     """
     requested_timestamp: datetime | None = ...
@@ -3175,13 +3435,10 @@ class Handshake(_SerdeShape):
 
     - **INVITE**: Handshake sent to a standalone account requesting that it
       to join the sender's organization.
-
     - **ENABLE_ALL_FEATURES**: Handshake sent to invited member accounts to
       enable all features for the organization.
-
     - **APPROVE_ALL_FEATURES**: Handshake sent to the management account
       when all invited member accounts have approved to enable all features.
-
     - **TRANSFER_RESPONSIBILITY**: Handshake sent to another organization's
       management account requesting that it designate the sender with the
       specified responsibilities for recipient's organization.
@@ -3223,10 +3480,10 @@ class HandshakeConstraintViolationException(ServiceError, _SerdeShape):
       closed accounts still count toward your limit.
 
       Warning:
-        If you get this exception immediately after creating the organization,
-        wait one hour and try again. If after an hour it continues to fail
-        with this error, contact [Amazon Web Services
-        Support](https://console.aws.amazon.com/support/home#/).
+          If you get this exception immediately after creating the
+          organization, wait one hour and try again. If after an hour it
+          continues to fail with this error, contact [Amazon Web Services
+          Support](https://console.aws.amazon.com/support/home#/).
 
     - ALREADY_IN_AN_ORGANIZATION: The handshake request is invalid because
       the invited account is already a member of an organization.
@@ -3261,8 +3518,8 @@ class HandshakeConstraintViolationException(ServiceError, _SerdeShape):
     - PAST_DUE_INVOICE: Your organization has an invoice that is past due.
 
     - PAYMENT_INSTRUMENT_REQUIRED: You can't complete the operation with an
-      account that doesn't have a payment instrument, such as a credit
-      card, associated with it.
+      account that doesn't have a payment instrument, such as a credit card,
+      associated with it.
 
     - RESPONSIBILITY_TRANSFER_ALREADY_EXISTS: You cannot perform this
       operation with the current transfer.
@@ -3333,7 +3590,7 @@ class HandshakeFilter(_SerdeShape):
     `ActionType`.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -3356,7 +3613,7 @@ class HandshakeFilterDict(TypedDict, total=False):
     `ActionType`.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -3381,7 +3638,7 @@ class HandshakeParty(_SerdeShape):
     ID for the participant: Acccount ID, organization ID, or email address.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
     type: str
@@ -3390,8 +3647,8 @@ class HandshakeParty(_SerdeShape):
 
     Note:
         ORGANIZATION is valid only in the response context (identifying the
-        inviting organization). Valid input values for the Target parameter are
-        ACCOUNT and EMAIL only.
+        inviting organization). Valid input values for the Target parameter
+        are ACCOUNT and EMAIL only.
     """
 
 class HandshakePartyDict(TypedDict, total=False):
@@ -3402,7 +3659,7 @@ class HandshakePartyDict(TypedDict, total=False):
     ID for the participant: Acccount ID, organization ID, or email address.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
     type: Required[str]
@@ -3411,8 +3668,8 @@ class HandshakePartyDict(TypedDict, total=False):
 
     Note:
         ORGANIZATION is valid only in the response context (identifying the
-        inviting organization). Valid input values for the Target parameter are
-        ACCOUNT and EMAIL only.
+        inviting organization). Valid input values for the Target parameter
+        are ACCOUNT and EMAIL only.
     """
 
 class HandshakePartyType(UnknownEnumMixin, StrEnum):
@@ -3435,17 +3692,11 @@ class HandshakeResource(_SerdeShape):
     interpreted by the other party:
 
     - **ACCOUNT**: ID for an Amazon Web Services account.
-
     - **ORGANIZATION**: ID for an organization.
-
     - **EMAIL**: Email address for the recipient.
-
     - **OWNER_EMAIL**: Email address for the sender.
-
     - **OWNER_NAME**: Name of the sender.
-
     - **NOTES**: Additional text included by the sender for the recipient.
-
     - **VERIFICATION_METHOD**: Verification required to accept the
       handshake. The value `ONE_TIME_PASSCODE` means the recipient must
       specify a one-time passcode in the `OneTimePasscode` parameter of
@@ -3516,114 +3767,78 @@ class InvalidInputException(ServiceError, _SerdeShape):
 
     - CALLER_REQUIRED_FIELD_MISSING: At least one of the required field is
       missing: Caller Account Id, Management Account Id or Organization Id.
-
     - DUPLICATE_TAG_KEY: Tag keys must be unique among the tags attached to
       the same entity.
-
     - END_DATE_NOT_END_OF_MONTH: You provided an invalid end date. The end
       date must be the end of the last day of the month (23.59.59.999).
-
     - END_DATE_TOO_EARLY: You provided an invalid end date. The end date is
       too early.
-
     - END_DATE_TOO_LATE: You provided an invalid end date. The end date is
       too late.
-
     - IMMUTABLE_POLICY: You specified a policy that is managed by Amazon Web
       Services and can't be modified.
-
     - INPUT_REQUIRED: You must include a value for all required parameters.
-
     - INVALID_EMAIL_ADDRESS_TARGET: You specified an invalid email address
       for the invited account owner.
-
     - INVALID_END_DATE: The selected withdrawal date doesn't meet the
       minimum notice period required by your partner agreement. Visit Amazon
       Web Services Partner Central or contact your Amazon Web Services
       Channel Partner for help.
-
     - INVALID_ENUM: You specified an invalid value.
-
     - INVALID_ENUM_POLICY_TYPE: You specified an invalid policy type string.
-
     - INVALID_FULL_NAME_TARGET: You specified a full name that contains
       invalid characters.
-
     - INVALID_LIST_MEMBER: You provided a list to a parameter that contains
       at least one invalid value.
-
     - INVALID_PAGINATION_TOKEN: Get the value for the `NextToken` parameter
       from the response to a previous call of the operation.
-
     - INVALID_PARTY_TYPE_TARGET: You specified the wrong type of entity
       (account, organization, or email) as a party.
-
     - INVALID_PATTERN: You provided a value that doesn't match the required
       pattern. The service also validates your free-text field values
       against common cross-site scripting (XSS) patterns and rejects
       requests that contain matching values.
-
     - INVALID_PATTERN_TARGET_ID: You specified a policy target ID that
       doesn't match the required pattern.
-
     - INVALID_PRINCIPAL: You specified an invalid principal element in the
       policy.
-
     - INVALID_ROLE_NAME: You provided a role name that isn't valid. A role
       name can't begin with the reserved prefix `AWSServiceRoleFor`.
-
     - INVALID_START_DATE: The start date doesn't meet the minimum
       requirements.
-
     - INVALID_SYNTAX_ORGANIZATION_ARN: You specified an invalid Amazon
       Resource Name (ARN) for the organization.
-
     - INVALID_SYNTAX_POLICY_ID: You specified an invalid policy ID.
-
     - INVALID_SYSTEM_TAGS_PARAMETER: You specified a tag key that is a
-      system tag. You can't add, edit, or delete system tag keys because
-      they're reserved for Amazon Web Services use. System tags don't count
+      system tag. You can’t add, edit, or delete system tag keys because
+      they're reserved for Amazon Web Services use. System tags don’t count
       against your tags per resource limit.
-
     - MAX_FILTER_LIMIT_EXCEEDED: You can specify only one filter parameter
       for the operation.
-
     - MAX_LENGTH_EXCEEDED: You provided a string parameter that is longer
       than allowed.
-
     - MAX_VALUE_EXCEEDED: You provided a numeric parameter that has a larger
       value than allowed.
-
     - MIN_LENGTH_EXCEEDED: You provided a string parameter that is shorter
       than allowed.
-
     - MIN_VALUE_EXCEEDED: You provided a numeric parameter that has a
       smaller value than allowed.
-
     - MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS: You can move an account only
       between entities in the same root.
-
     - NON_DETACHABLE_POLICY: You can't detach this Amazon Web Services
       Managed Policy.
-
     - START_DATE_NOT_BEGINNING_OF_DAY: You provided an invalid start date.
       The start date must be the beginning of the day (00:00:00.000).
-
     - START_DATE_NOT_BEGINNING_OF_MONTH: You provided an invalid start date.
       The start date must be the first day of the month.
-
     - START_DATE_TOO_EARLY: You provided an invalid start date. The start
       date is too early.
-
     - START_DATE_TOO_LATE: You provided an invalid start date. The start
       date is too late.
-
     - TARGET_NOT_SUPPORTED: You can't perform the specified operation on
       that target entity.
-
     - UNRECOGNIZED_SERVICE_PRINCIPAL: You specified a service principal that
       isn't recognized.
-
     - UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER: You provided a value
       that is not supported by this operation.
     """
@@ -3709,7 +3924,7 @@ class InviteAccountToOrganizationInput(_SerdeShape):
     invite to join your organization. This is a JSON object that contains
     the following elements:
 
-    `{ "Type": "ACCOUNT", "Id": "< `***`account id number`***` >" }`
+    `{ "Type": "ACCOUNT", "Id": "< account id number >" }`
 
     If you use the CLI, you can submit this as a single string, similar to
     the following example:
@@ -3739,18 +3954,19 @@ class InviteAccountToOrganizationInput(_SerdeShape):
     in the Organizations User Guide.
 
     Warning:
-        Any tags in the request are checked for compliance with any applicable
-        tag policies when the request is made. The request is rejected if the
-        tags in the request don't match the requirements of the policy at that
-        time. Tag policy compliance is ***not*** checked again when the
-        invitation is accepted and the tags are actually attached to the
-        account. That means that if the tag policy changes between the
-        invitation and the acceptance, then that tags could potentially be
-        non-compliant.
+        Any tags in the request are checked for compliance with any
+        applicable tag policies when the request is made. The request is
+        rejected if the tags in the request don't match the requirements of
+        the policy at that time. Tag policy compliance is ***not*** checked
+        again when the invitation is accepted and the tags are actually
+        attached to the account. That means that if the tag policy changes
+        between the invitation and the acceptance, then that tags could
+        potentially be non-compliant.
+
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for an account, then the entire request fails and invitations
-        are not sent.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for an account, then the entire request fails and
+        invitations are not sent.
     """
 
 class InviteAccountToOrganizationInputDict(TypedDict, total=False):
@@ -3762,7 +3978,7 @@ class InviteAccountToOrganizationInputDict(TypedDict, total=False):
     invite to join your organization. This is a JSON object that contains
     the following elements:
 
-    `{ "Type": "ACCOUNT", "Id": "< `***`account id number`***` >" }`
+    `{ "Type": "ACCOUNT", "Id": "< account id number >" }`
 
     If you use the CLI, you can submit this as a single string, similar to
     the following example:
@@ -3792,18 +4008,19 @@ class InviteAccountToOrganizationInputDict(TypedDict, total=False):
     in the Organizations User Guide.
 
     Warning:
-        Any tags in the request are checked for compliance with any applicable
-        tag policies when the request is made. The request is rejected if the
-        tags in the request don't match the requirements of the policy at that
-        time. Tag policy compliance is ***not*** checked again when the
-        invitation is accepted and the tags are actually attached to the
-        account. That means that if the tag policy changes between the
-        invitation and the acceptance, then that tags could potentially be
-        non-compliant.
+        Any tags in the request are checked for compliance with any
+        applicable tag policies when the request is made. The request is
+        rejected if the tags in the request don't match the requirements of
+        the policy at that time. Tag policy compliance is ***not*** checked
+        again when the invitation is accepted and the tags are actually
+        attached to the account. That means that if the tag policy changes
+        between the invitation and the acceptance, then that tags could
+        potentially be non-compliant.
+
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for an account, then the entire request fails and invitations
-        are not sent.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for an account, then the entire request fails and
+        invitations are not sent.
     """
 
 @dataclass(kw_only=True)
@@ -3856,18 +4073,19 @@ class InviteOrganizationToTransferResponsibilityInput(_SerdeShape):
     in the Organizations User Guide.
 
     Warning:
-        Any tags in the request are checked for compliance with any applicable
-        tag policies when the request is made. The request is rejected if the
-        tags in the request don't match the requirements of the policy at that
-        time. Tag policy compliance is ***not*** checked again when the
-        invitation is accepted and the tags are actually attached to the
-        transfer. That means that if the tag policy changes between the
-        invitation and the acceptance, then that tags could potentially be
-        non-compliant.
+        Any tags in the request are checked for compliance with any
+        applicable tag policies when the request is made. The request is
+        rejected if the tags in the request don't match the requirements of
+        the policy at that time. Tag policy compliance is ***not*** checked
+        again when the invitation is accepted and the tags are actually
+        attached to the transfer. That means that if the tag policy changes
+        between the invitation and the acceptance, then that tags could
+        potentially be non-compliant.
+
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for a transfer, then the entire request fails and invitations
-        are not sent.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for a transfer, then the entire request fails and
+        invitations are not sent.
     """
 
 class InviteOrganizationToTransferResponsibilityInputDict(TypedDict, total=False):
@@ -3902,18 +4120,19 @@ class InviteOrganizationToTransferResponsibilityInputDict(TypedDict, total=False
     in the Organizations User Guide.
 
     Warning:
-        Any tags in the request are checked for compliance with any applicable
-        tag policies when the request is made. The request is rejected if the
-        tags in the request don't match the requirements of the policy at that
-        time. Tag policy compliance is ***not*** checked again when the
-        invitation is accepted and the tags are actually attached to the
-        transfer. That means that if the tag policy changes between the
-        invitation and the acceptance, then that tags could potentially be
-        non-compliant.
+        Any tags in the request are checked for compliance with any
+        applicable tag policies when the request is made. The request is
+        rejected if the tags in the request don't match the requirements of
+        the policy at that time. Tag policy compliance is ***not*** checked
+        again when the invitation is accepted and the tags are actually
+        attached to the transfer. That means that if the tag policy changes
+        between the invitation and the acceptance, then that tags could
+        potentially be non-compliant.
+
     Note:
-        If any one of the tags is not valid or if you exceed the allowed number
-        of tags for a transfer, then the entire request fails and invitations
-        are not sent.
+        If any one of the tags is not valid or if you exceed the allowed
+        number of tags for a transfer, then the entire request fails and
+        invitations are not sent.
     """
 
 @dataclass(kw_only=True)
@@ -3974,8 +4193,8 @@ class ListAccountsForParentInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -3997,8 +4216,8 @@ class ListAccountsForParentInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4016,12 +4235,12 @@ class ListAccountsForParentOutput(_SerdeShape):
     A list of the accounts in the specified root or OU.
 
     Warning:
-        The `Status` parameter in the API response will be retired on September
-        9, 2026. Although both the account `State` and account `Status`
-        parameters are currently available in the Organizations APIs
-        (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`), we
-        recommend that you update your scripts or other code to use the `State`
-        parameter instead of `Status` before September 9, 2026.
+        The `Status` parameter in the API response will be retired on
+        September 9, 2026. Although both the account `State` and account
+        `Status` parameters are currently available in the Organizations
+        APIs (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`),
+        we recommend that you update your scripts or other code to use the
+        `State` parameter instead of `Status` before September 9, 2026.
     """
     next_token: str | None = ...
     """
@@ -4048,8 +4267,8 @@ class ListAccountsInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4066,8 +4285,8 @@ class ListAccountsInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4085,12 +4304,12 @@ class ListAccountsOutput(_SerdeShape):
     A list of objects in the organization.
 
     Warning:
-        The `Status` parameter in the API response will be retired on September
-        9, 2026. Although both the account `State` and account `Status`
-        parameters are currently available in the Organizations APIs
-        (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`), we
-        recommend that you update your scripts or other code to use the `State`
-        parameter instead of `Status` before September 9, 2026.
+        The `Status` parameter in the API response will be retired on
+        September 9, 2026. Although both the account `State` and account
+        `Status` parameters are currently available in the Organizations
+        APIs (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`),
+        we recommend that you update your scripts or other code to use the
+        `State` parameter instead of `Status` before September 9, 2026.
     """
     next_token: str | None = ...
     """
@@ -4117,39 +4336,40 @@ class ListAccountsWithInvalidEffectivePolicyInput(_SerdeShape):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4166,39 +4386,40 @@ class ListAccountsWithInvalidEffectivePolicyInputDict(TypedDict, total=False):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4220,31 +4441,32 @@ class ListAccountsWithInvalidEffectivePolicyOutput(_SerdeShape):
     """
     The specified policy type. One of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None = ...
     """
@@ -4271,8 +4493,8 @@ class ListAWSServiceAccessForOrganizationInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4289,8 +4511,8 @@ class ListAWSServiceAccessForOrganizationInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4338,13 +4560,12 @@ class ListChildrenInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     child_type: str | None = ...
     """Filters the output to include only the specified child type."""
@@ -4353,8 +4574,8 @@ class ListChildrenInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4374,13 +4595,12 @@ class ListChildrenInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     child_type: Required[str]
     """Filters the output to include only the specified child type."""
@@ -4389,8 +4609,8 @@ class ListChildrenInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4428,16 +4648,15 @@ class ListCreateAccountStatusInput(_SerdeShape):
     states: list[str] | None = ...
     """
     A list of one or more states that you want included in the response. If
-    this parameter isn't present, all requests are included in the
-    response.
+    this parameter isn't present, all requests are included in the response.
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4452,16 +4671,15 @@ class ListCreateAccountStatusInputDict(TypedDict, total=False):
     states: Sequence[str] | None
     """
     A list of one or more states that you want included in the response. If
-    this parameter isn't present, all requests are included in the
-    response.
+    this parameter isn't present, all requests are included in the response.
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4513,8 +4731,8 @@ class ListDelegatedAdministratorsInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4539,8 +4757,8 @@ class ListDelegatedAdministratorsInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4585,8 +4803,8 @@ class ListDelegatedServicesForAccountInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4608,8 +4826,8 @@ class ListDelegatedServicesForAccountInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4655,39 +4873,40 @@ class ListEffectivePolicyValidationErrorsInput(_SerdeShape):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4710,39 +4929,40 @@ class ListEffectivePolicyValidationErrorsInputDict(TypedDict, total=False):
     The type of policy that you want information about. You can specify one
     of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4761,31 +4981,32 @@ class ListEffectivePolicyValidationErrorsOutput(_SerdeShape):
     """
     The specified policy type. One of the following values:
 
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     path: str | None = ...
     """The path in the organization where the specified account exists."""
@@ -4833,8 +5054,8 @@ class ListHandshakesForAccountInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4856,8 +5077,8 @@ class ListHandshakesForAccountInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4902,8 +5123,8 @@ class ListHandshakesForOrganizationInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4925,8 +5146,8 @@ class ListHandshakesForOrganizationInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -4970,8 +5191,8 @@ class ListInboundResponsibilityTransfersInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -4992,8 +5213,8 @@ class ListInboundResponsibilityTransfersInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5035,21 +5256,20 @@ class ListOrganizationalUnitsForParentInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5068,21 +5288,20 @@ class ListOrganizationalUnitsForParentInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5124,8 +5343,8 @@ class ListOutboundResponsibilityTransfersInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5144,8 +5363,8 @@ class ListOutboundResponsibilityTransfersInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5185,17 +5404,16 @@ class ListParentsInput(_SerdeShape):
 
     child_id: str | None = ...
     """
-    ID for the OU or account whose parent containers you want to list.
-    Don't specify a root.
+    ID for the OU or account whose parent containers you want to list. Don't
+    specify a root.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a child ID
     string requires one of the following:
 
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that contains the OU). This string is followed by a second \"-\"
+      root that contains the OU). This string is followed by a second "-"
       dash and from 8 to 32 additional lowercase letters or digits.
     """
     next_token: str | None = ...
@@ -5203,8 +5421,8 @@ class ListParentsInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5218,17 +5436,16 @@ class ListParentsInputDict(TypedDict, total=False):
 
     child_id: Required[str]
     """
-    ID for the OU or account whose parent containers you want to list.
-    Don't specify a root.
+    ID for the OU or account whose parent containers you want to list. Don't
+    specify a root.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a child ID
     string requires one of the following:
 
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that contains the OU). This string is followed by a second \"-\"
+      root that contains the OU). This string is followed by a second "-"
       dash and from 8 to 32 additional lowercase letters or digits.
     """
     next_token: str | None
@@ -5236,8 +5453,8 @@ class ListParentsInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5280,58 +5497,57 @@ class ListPoliciesForTargetInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     filter: str | None = ...
     """
     The type of policy that you want to include in the returned list. You
     must specify one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5351,58 +5567,57 @@ class ListPoliciesForTargetInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     filter: Required[str]
     """
     The type of policy that you want to include in the returned list. You
     must specify one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5442,43 +5657,44 @@ class ListPoliciesInput(_SerdeShape):
     Specifies the type of policy that you want to include in the response.
     You must specify one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5495,43 +5711,44 @@ class ListPoliciesInputDict(TypedDict, total=False):
     Specifies the type of policy that you want to include in the response.
     You must specify one of the following values:
 
-    - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-    - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-    - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-    - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-    - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-    - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-    - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-    - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-    - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-    - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-    - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-    - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-    - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-    - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-    - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+    -
+    [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+    -
+    [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+    -
+    [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+    -
+    [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+    -
+    [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+    -
+    [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+    -
+    [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+    -
+    [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+    -
+    [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+    -
+    [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+    -
+    [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+    -
+    [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+    -
+    [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+    -
+    [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+    -
+    [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5575,8 +5792,8 @@ class ListRootsInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5593,8 +5810,8 @@ class ListRootsInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5635,24 +5852,21 @@ class ListTagsForResourceInput(_SerdeShape):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     next_token: str | None = ...
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
 
 class ListTagsForResourceInputDict(TypedDict, total=False):
@@ -5664,24 +5878,21 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     next_token: str | None
     """
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
 
 @dataclass(kw_only=True)
@@ -5715,7 +5926,7 @@ class ListTargetsForPolicyInput(_SerdeShape):
     ID for the policy whose attachments you want to know.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     next_token: str | None = ...
@@ -5723,8 +5934,8 @@ class ListTargetsForPolicyInput(_SerdeShape):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None = ...
     """
@@ -5741,7 +5952,7 @@ class ListTargetsForPolicyInputDict(TypedDict, total=False):
     ID for the policy whose attachments you want to know.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     next_token: str | None
@@ -5749,8 +5960,8 @@ class ListTargetsForPolicyInputDict(TypedDict, total=False):
     The parameter for receiving additional results if you receive a
     `NextToken` response in a previous request. A `NextToken` response
     indicates that more output is available. Set this parameter to the value
-    of the previous call's `NextToken` response to indicate where the
-    output should continue from.
+    of the previous call's `NextToken` response to indicate where the output
+    should continue from.
     """
     max_results: int | None
     """
@@ -5838,13 +6049,12 @@ class MoveAccountInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     destination_parent_id: str | None = ...
     """
@@ -5854,13 +6064,12 @@ class MoveAccountInput(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 class MoveAccountInputDict(TypedDict, total=False):
@@ -5881,13 +6090,12 @@ class MoveAccountInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     destination_parent_id: Required[str]
     """
@@ -5897,13 +6105,12 @@ class MoveAccountInputDict(TypedDict, total=False):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
 
 @dataclass(kw_only=True)
@@ -5949,7 +6156,7 @@ class Organization(_SerdeShape):
     The unique identifier (ID) of an organization.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an organization
-    ID string requires \"o-\" followed by from 10 to 32 lowercase letters or
+    ID string requires "o-" followed by from 10 to 32 lowercase letters or
     digits.
     """
     arn: str | None = ...
@@ -5964,10 +6171,10 @@ class Organization(_SerdeShape):
     feature_set: str | None = ...
     """
     Specifies the functionality that currently is available to the
-    organization. If set to \"ALL\", then all features are enabled and
+    organization. If set to "ALL", then all features are enabled and
     policies can be applied to accounts in the organization. If set to
-    \"CONSOLIDATED_BILLING\", then only consolidated billing functionality
-    is available. For more information, see [Enabling all features in your
+    "CONSOLIDATED_BILLING", then only consolidated billing functionality is
+    available. For more information, see [Enabling all features in your
     organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html)
     in the *Organizations User Guide*.
     """
@@ -6019,10 +6226,10 @@ class OrganizationalUnit(_SerdeShape):
     the organization only.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
     arn: str | None = ...
     """
@@ -6104,13 +6311,12 @@ class Parent(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a parent ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     type: str | None = ...
     """The type of the parent entity."""
@@ -6176,10 +6382,7 @@ class PolicyInUseException(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class PolicyNotAttachedException(ServiceError, _SerdeShape):
-    """
-    The policy isn't attached to the specified target in the specified
-    root.
-    """
+    """The policy isn't attached to the specified target in the specified root."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -6213,7 +6416,7 @@ class PolicySummary(_SerdeShape):
     The unique identifier (ID) of the policy.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     arn: str | None = ...
@@ -6258,15 +6461,13 @@ class PolicyTargetSummary(_SerdeShape):
     The [regex pattern](http://wikipedia.org/wiki/regex) for a target ID
     string requires one of the following:
 
-    - **Root** - A string that begins with \"r-\" followed by from 4 to 32
+    - **Root** - A string that begins with "r-" followed by from 4 to 32
       lowercase letters or digits.
-
     - **Account** - A string that consists of exactly 12 digits.
-
-    - **Organizational unit (OU)** - A string that begins with \"ou-\"
+    - **Organizational unit (OU)** - A string that begins with "ou-"
       followed by from 4 to 32 lowercase letters or digits (the ID of the
-      root that the OU is in). This string is followed by a second \"-\"
-      dash and from 8 to 32 additional lowercase letters or digits.
+      root that the OU is in). This string is followed by a second "-" dash
+      and from 8 to 32 additional lowercase letters or digits.
     """
     arn: str | None = ...
     """
@@ -6393,17 +6594,17 @@ class PutResourcePolicyInput(_SerdeShape):
     """
     A list of tags that you want to attach to the newly created resource
     policy. For each tag in the list, you must specify both a tag key and a
-    value. You can set the value to an empty string, but you can't set it
-    to `null`. For more information about tagging, see [Tagging
-    Organizations
+    value. You can set the value to an empty string, but you can't set it to
+    `null`. For more information about tagging, see [Tagging Organizations
     resources](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_tagging.html)
     in the Organizations User Guide.
 
     Note:
-        Calls with tags apply to the initial creation of the resource policy,
-        otherwise an exception is thrown. If any one of the tags is not valid or
-        if you exceed the allowed number of tags for the resource policy, then
-        the entire request fails and the resource policy is not created.
+        Calls with tags apply to the initial creation of the resource
+        policy, otherwise an exception is thrown. If any one of the tags is
+        not valid or if you exceed the allowed number of tags for the
+        resource policy, then the entire request fails and the resource
+        policy is not created.
     """
 
 class PutResourcePolicyInputDict(TypedDict, total=False):
@@ -6421,17 +6622,17 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     """
     A list of tags that you want to attach to the newly created resource
     policy. For each tag in the list, you must specify both a tag key and a
-    value. You can set the value to an empty string, but you can't set it
-    to `null`. For more information about tagging, see [Tagging
-    Organizations
+    value. You can set the value to an empty string, but you can't set it to
+    `null`. For more information about tagging, see [Tagging Organizations
     resources](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_tagging.html)
     in the Organizations User Guide.
 
     Note:
-        Calls with tags apply to the initial creation of the resource policy,
-        otherwise an exception is thrown. If any one of the tags is not valid or
-        if you exceed the allowed number of tags for the resource policy, then
-        the entire request fails and the resource policy is not created.
+        Calls with tags apply to the initial creation of the resource
+        policy, otherwise an exception is thrown. If any one of the tags is
+        not valid or if you exceed the allowed number of tags for the
+        resource policy, then the entire request fails and the resource
+        policy is not created.
     """
 
 @dataclass(kw_only=True)
@@ -6534,7 +6735,7 @@ class ResendOneTimePasscodeInput(_SerdeShape):
     as a handshake that requires one.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -6547,7 +6748,7 @@ class ResendOneTimePasscodeInputDict(TypedDict, total=False):
     as a handshake that requires one.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID
-    string requires \"h-\" followed by from 8 to 32 lowercase letters or
+    string requires "h-" followed by from 8 to 32 lowercase letters or
     digits.
     """
 
@@ -6692,7 +6893,7 @@ class Root(_SerdeShape):
     organization only.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a root ID
-    string requires \"r-\" followed by from 4 to 32 lowercase letters or
+    string requires "r-" followed by from 4 to 32 lowercase letters or
     digits.
     """
     arn: str | None = ...
@@ -6718,10 +6919,10 @@ class Root(_SerdeShape):
     therefore can be attached to the root or to its OUs or accounts.
 
     Note:
-        Even if a policy type is shown as available in the organization, you can
-        separately enable and disable them at the root level by using
-        EnablePolicyType and DisablePolicyType. Use DescribeOrganization to see
-        the availability of the policy types in that organization.
+        Even if a policy type is shown as available in the organization, you
+        can separately enable and disable them at the root level by using
+        EnablePolicyType and DisablePolicyType. Use DescribeOrganization to
+        see the availability of the policy types in that organization.
     """
 
 @dataclass(kw_only=True)
@@ -6739,8 +6940,8 @@ class RootNotFoundException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class ServiceException(ServiceError, _SerdeShape):
     """
-    Organizations can't complete your request because of an internal
-    service error. Try again later.
+    Organizations can't complete your request because of an internal service
+    error. Try again later.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6775,11 +6976,8 @@ class Tag(_SerdeShape):
     You can attach tags to any of the following organization resources.
 
     - Amazon Web Services account
-
     - Organizational unit (OU)
-
     - Organization root
-
     - Policy
     """
 
@@ -6814,16 +7012,13 @@ class TagResourceInput(_SerdeShape):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     tags: list[Tag] | None = ...
     """
@@ -6833,8 +7028,9 @@ class TagResourceInput(_SerdeShape):
     The value can be an empty string, but you can't set it to `null`.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for a resource, then the entire request fails.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for a resource, then the entire request
+        fails.
     """
 
 class TagResourceInputDict(TypedDict, total=False):
@@ -6846,16 +7042,13 @@ class TagResourceInputDict(TypedDict, total=False):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     tags: Required[Sequence[Tag | TagDict]]
     """
@@ -6865,8 +7058,9 @@ class TagResourceInputDict(TypedDict, total=False):
     The value can be an empty string, but you can't set it to `null`.
 
     Note:
-        If any one of the tags is not valid or if you exceed the maximum allowed
-        number of tags for a resource, then the entire request fails.
+        If any one of the tags is not valid or if you exceed the maximum
+        allowed number of tags for a resource, then the entire request
+        fails.
     """
 
 @dataclass(kw_only=True)
@@ -6987,16 +7181,13 @@ class UntagResourceInput(_SerdeShape):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     tag_keys: list[str] | None = ...
     """The list of keys for tags to remove from the specified resource."""
@@ -7010,16 +7201,13 @@ class UntagResourceInputDict(TypedDict, total=False):
 
     You can specify any of the following taggable resources.
 
-    - Amazon Web Services account -- specify the account ID number.
-
-    - Organizational unit -- specify the OU ID that begins with `ou-` and
-      looks similar to: `ou-`*`1a2b-34uvwxyz`*` `
-
-    - Root -- specify the root ID that begins with `r-` and looks similar
-      to: `r-`*`1a2b`*` `
-
-    - Policy -- specify the policy ID that begins with `p-` andlooks similar
-      to: `p-`*`12abcdefg3`*` `
+    - Amazon Web Services account – specify the account ID number.
+    - Organizational unit – specify the OU ID that begins with `ou-` and
+      looks similar to: `ou-1a2b-34uvwxyz `
+    - Root – specify the root ID that begins with `r-` and looks similar to:
+      `r-1a2b `
+    - Policy – specify the policy ID that begins with `p-` andlooks similar
+      to: `p-12abcdefg3 `
     """
     tag_keys: Required[Sequence[str]]
     """The list of keys for tags to remove from the specified resource."""
@@ -7046,10 +7234,10 @@ class UpdateOrganizationalUnitInput(_SerdeShape):
     ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
     name: str | None = ...
     """
@@ -7069,10 +7257,10 @@ class UpdateOrganizationalUnitInputDict(TypedDict, total=False):
     ListOrganizationalUnitsForParent operation.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for an
-    organizational unit ID string requires \"ou-\" followed by from 4 to 32
+    organizational unit ID string requires "ou-" followed by from 4 to 32
     lowercase letters or digits (the ID of the root that contains the OU).
-    This string is followed by a second \"-\" dash and from 8 to 32
-    additional lowercase letters or digits.
+    This string is followed by a second "-" dash and from 8 to 32 additional
+    lowercase letters or digits.
     """
     name: str | None
     """
@@ -7109,7 +7297,7 @@ class UpdatePolicyInput(_SerdeShape):
     ID for the policy that you want to update.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     name: str | None = ...
@@ -7144,7 +7332,7 @@ class UpdatePolicyInputDict(TypedDict, total=False):
     ID for the policy that you want to update.
 
     The [regex pattern](http://wikipedia.org/wiki/regex) for a policy ID
-    string requires \"p-\" followed by from 8 to 128 lowercase or uppercase
+    string requires "p-" followed by from 8 to 128 lowercase or uppercase
     letters, digits, or the underscore character (_).
     """
     name: str | None

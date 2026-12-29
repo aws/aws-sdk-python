@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -659,8 +657,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ADD_INSTANCE_FLEET",
     "ADD_INSTANCE_GROUPS",
@@ -730,28 +729,341 @@ _operation_names = (
     "UPDATE_STUDIO",
     "UPDATE_STUDIO_SESSION_MAPPING",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "ActionOnFailure",
+    "AddInstanceFleetInput",
+    "AddInstanceFleetOutput",
+    "AddInstanceGroupsInput",
+    "AddInstanceGroupsOutput",
+    "AddJobFlowStepsInput",
+    "AddJobFlowStepsOutput",
+    "AddTagsInput",
+    "AddTagsOutput",
+    "AdjustmentType",
+    "Application",
+    "AuthMode",
+    "AutoScalingPolicy",
+    "AutoScalingPolicyDescription",
+    "AutoScalingPolicyState",
+    "AutoScalingPolicyStateChangeReason",
+    "AutoScalingPolicyStateChangeReasonCode",
+    "AutoScalingPolicyStatus",
+    "AutoTerminationPolicy",
+    "BlockPublicAccessConfiguration",
+    "BlockPublicAccessConfigurationMetadata",
+    "BootstrapActionConfig",
+    "BootstrapActionDetail",
+    "CancelStepsInfo",
+    "CancelStepsInput",
+    "CancelStepsOutput",
+    "CancelStepsRequestStatus",
+    "CloudWatchAlarmDefinition",
+    "CloudWatchLogConfiguration",
+    "Cluster",
+    "ClusterState",
+    "ClusterStateChangeReason",
+    "ClusterStateChangeReasonCode",
+    "ClusterStatus",
+    "ClusterSummary",
+    "ClusterTimeline",
+    "Command",
+    "ComparisonOperator",
+    "ComputeLimits",
+    "ComputeLimitsUnitType",
+    "Configuration",
+    "ConflictException",
+    "CreatePersistentAppUIInput",
+    "CreatePersistentAppUIOutput",
+    "CreateSecurityConfigurationInput",
+    "CreateSecurityConfigurationOutput",
+    "CreateStudioInput",
+    "CreateStudioOutput",
+    "CreateStudioSessionMappingInput",
+    "CreateStudioSessionMappingOutput",
+    "Credentials",
+    "CredentialsUsernamePassword",
+    "CredentialsUnknown",
+    "DeleteSecurityConfigurationInput",
+    "DeleteSecurityConfigurationOutput",
+    "DeleteStudioInput",
+    "DeleteStudioOutput",
+    "DeleteStudioSessionMappingInput",
+    "DeleteStudioSessionMappingOutput",
+    "DescribeClusterInput",
+    "DescribeClusterOutput",
+    "DescribeJobFlowsInput",
+    "DescribeJobFlowsOutput",
+    "DescribeNotebookExecutionInput",
+    "DescribeNotebookExecutionOutput",
+    "DescribePersistentAppUIInput",
+    "DescribePersistentAppUIOutput",
+    "DescribeReleaseLabelInput",
+    "DescribeReleaseLabelOutput",
+    "DescribeSecurityConfigurationInput",
+    "DescribeSecurityConfigurationOutput",
+    "DescribeStepInput",
+    "DescribeStepOutput",
+    "DescribeStudioInput",
+    "DescribeStudioOutput",
+    "EbsBlockDevice",
+    "EbsBlockDeviceConfig",
+    "EbsConfiguration",
+    "EbsVolume",
+    "Ec2InstanceAttributes",
+    "EMRContainersConfig",
+    "ErrorDetail",
+    "ExecutionEngineConfig",
+    "ExecutionEngineType",
+    "FailureDetails",
+    "GetAutoTerminationPolicyInput",
+    "GetAutoTerminationPolicyOutput",
+    "GetBlockPublicAccessConfigurationInput",
+    "GetBlockPublicAccessConfigurationOutput",
+    "GetClusterSessionCredentialsInput",
+    "GetClusterSessionCredentialsOutput",
+    "GetManagedScalingPolicyInput",
+    "GetManagedScalingPolicyOutput",
+    "GetOnClusterAppUIPresignedURLInput",
+    "GetOnClusterAppUIPresignedURLOutput",
+    "GetPersistentAppUIPresignedURLInput",
+    "GetPersistentAppUIPresignedURLOutput",
+    "GetSessionEndpointInput",
+    "GetSessionEndpointOutput",
+    "GetSessionInput",
+    "GetSessionOutput",
+    "GetStudioSessionMappingInput",
+    "GetStudioSessionMappingOutput",
+    "GetSystemTablesConfigurationInput",
+    "GetSystemTablesConfigurationOutput",
+    "HadoopJarStepConfig",
+    "HadoopStepConfig",
+    "IdcUserAssignment",
+    "IdentityType",
+    "Instance",
+    "InstanceCollectionType",
+    "InstanceFleet",
+    "InstanceFleetConfig",
+    "InstanceFleetModifyConfig",
+    "InstanceFleetProvisioningSpecifications",
+    "InstanceFleetResizingSpecifications",
+    "InstanceFleetState",
+    "InstanceFleetStateChangeReason",
+    "InstanceFleetStateChangeReasonCode",
+    "InstanceFleetStatus",
+    "InstanceFleetTimeline",
+    "InstanceFleetType",
+    "InstanceGroup",
+    "InstanceGroupConfig",
+    "InstanceGroupDetail",
+    "InstanceGroupModifyConfig",
+    "InstanceGroupState",
+    "InstanceGroupStateChangeReason",
+    "InstanceGroupStateChangeReasonCode",
+    "InstanceGroupStatus",
+    "InstanceGroupTimeline",
+    "InstanceGroupType",
+    "InstanceResizePolicy",
+    "InstanceRoleType",
+    "InstanceState",
+    "InstanceStateChangeReason",
+    "InstanceStateChangeReasonCode",
+    "InstanceStatus",
+    "InstanceTimeline",
+    "InstanceTypeConfig",
+    "InstanceTypeSpecification",
+    "InternalServerError",
+    "InternalServerException",
+    "InvalidRequestException",
+    "JobFlowDetail",
+    "JobFlowExecutionState",
+    "JobFlowExecutionStatusDetail",
+    "JobFlowInstancesConfig",
+    "JobFlowInstancesDetail",
+    "KerberosAttributes",
+    "KeyValue",
+    "ListBootstrapActionsInput",
+    "ListBootstrapActionsOutput",
+    "ListClustersInput",
+    "ListClustersOutput",
+    "ListInstanceFleetsInput",
+    "ListInstanceFleetsOutput",
+    "ListInstanceGroupsInput",
+    "ListInstanceGroupsOutput",
+    "ListInstancesInput",
+    "ListInstancesOutput",
+    "ListNotebookExecutionsInput",
+    "ListNotebookExecutionsOutput",
+    "ListReleaseLabelsInput",
+    "ListReleaseLabelsOutput",
+    "ListSecurityConfigurationsInput",
+    "ListSecurityConfigurationsOutput",
+    "ListSessionsInput",
+    "ListSessionsOutput",
+    "ListStepsInput",
+    "ListStepsOutput",
+    "ListStudioSessionMappingsInput",
+    "ListStudioSessionMappingsOutput",
+    "ListStudiosInput",
+    "ListStudiosOutput",
+    "ListSupportedInstanceTypesInput",
+    "ListSupportedInstanceTypesOutput",
+    "LogType",
+    "LogUploadPolicyValue",
+    "ManagedScalingPolicy",
+    "MarketType",
+    "MetricDimension",
+    "ModifyClusterInput",
+    "ModifyClusterOutput",
+    "ModifyInstanceFleetInput",
+    "ModifyInstanceFleetOutput",
+    "ModifyInstanceGroupsInput",
+    "ModifyInstanceGroupsOutput",
+    "MonitoringConfiguration",
+    "NotebookExecution",
+    "NotebookExecutionStatus",
+    "NotebookExecutionSummary",
+    "NotebookS3LocationForOutput",
+    "NotebookS3LocationFromInput",
+    "OnClusterAppUIType",
+    "OnDemandCapacityReservationOptions",
+    "OnDemandCapacityReservationPreference",
+    "OnDemandCapacityReservationUsageStrategy",
+    "OnDemandProvisioningAllocationStrategy",
+    "OnDemandProvisioningSpecification",
+    "OnDemandResizingSpecification",
+    "OSRelease",
+    "OutputNotebookFormat",
+    "OutputNotebookS3LocationForOutput",
+    "OutputNotebookS3LocationFromInput",
+    "PersistentAppUI",
+    "PersistentAppUIType",
+    "PlacementGroupConfig",
+    "PlacementGroupStrategy",
+    "PlacementType",
+    "PortRange",
+    "ProfilerType",
+    "PutAutoScalingPolicyInput",
+    "PutAutoScalingPolicyOutput",
+    "PutAutoTerminationPolicyInput",
+    "PutAutoTerminationPolicyOutput",
+    "PutBlockPublicAccessConfigurationInput",
+    "PutBlockPublicAccessConfigurationOutput",
+    "PutManagedScalingPolicyInput",
+    "PutManagedScalingPolicyOutput",
+    "PutSystemTablesConfigurationInput",
+    "PutSystemTablesConfigurationOutput",
+    "ReconfigurationType",
+    "ReleaseLabelFilter",
+    "RemoveAutoScalingPolicyInput",
+    "RemoveAutoScalingPolicyOutput",
+    "RemoveAutoTerminationPolicyInput",
+    "RemoveAutoTerminationPolicyOutput",
+    "RemoveManagedScalingPolicyInput",
+    "RemoveManagedScalingPolicyOutput",
+    "RemoveTagsInput",
+    "RemoveTagsOutput",
+    "RepoUpgradeOnBoot",
+    "RunJobFlowInput",
+    "RunJobFlowOutput",
+    "S3LoggingConfiguration",
+    "S3MonitoringConfiguration",
+    "ScaleDownBehavior",
+    "ScalingAction",
+    "ScalingConstraints",
+    "ScalingRule",
+    "ScalingStrategy",
+    "ScalingTrigger",
+    "ScriptBootstrapActionConfig",
+    "SecurityConfigurationSummary",
+    "Session",
+    "SessionCloudWatchLoggingConfiguration",
+    "SessionManagedLoggingConfiguration",
+    "SessionMappingDetail",
+    "SessionMappingSummary",
+    "SessionMonitoringConfiguration",
+    "SessionS3LoggingConfiguration",
+    "SessionState",
+    "SetKeepJobFlowAliveWhenNoStepsInput",
+    "SetKeepJobFlowAliveWhenNoStepsOutput",
+    "SetTerminationProtectionInput",
+    "SetTerminationProtectionOutput",
+    "SetUnhealthyNodeReplacementInput",
+    "SetUnhealthyNodeReplacementOutput",
+    "SetVisibleToAllUsersInput",
+    "SetVisibleToAllUsersOutput",
+    "ShrinkPolicy",
+    "SimpleScalingPolicyConfiguration",
+    "SimplifiedApplication",
+    "SpotProvisioningAllocationStrategy",
+    "SpotProvisioningSpecification",
+    "SpotProvisioningTimeoutAction",
+    "SpotResizingSpecification",
+    "StartNotebookExecutionInput",
+    "StartNotebookExecutionOutput",
+    "StartSessionInput",
+    "StartSessionOutput",
+    "Statistic",
+    "Step",
+    "StepAdditionalInfo",
+    "StepCancellationOption",
+    "StepConfig",
+    "StepDetail",
+    "StepExecutionState",
+    "StepExecutionStatusDetail",
+    "StepMonitoringConfiguration",
+    "StepState",
+    "StepStateChangeReason",
+    "StepStateChangeReasonCode",
+    "StepStatus",
+    "StepSummary",
+    "StepTimeline",
+    "StopNotebookExecutionInput",
+    "StopNotebookExecutionOutput",
+    "Studio",
+    "StudioSummary",
+    "SupportedInstanceType",
+    "SupportedProductConfig",
+    "SystemTable",
+    "SystemTablesConfiguration",
+    "SystemTablesConfigurationSummary",
+    "SystemTablesEncryptionConfiguration",
+    "SystemTablesMode",
+    "SystemTablesPlatform",
+    "SystemTablesSelection",
+    "SystemTableStatus",
+    "SystemTableType",
+    "Tag",
+    "TerminateJobFlowsInput",
+    "TerminateJobFlowsOutput",
+    "TerminateSessionInput",
+    "TerminateSessionOutput",
+    "ThrottlingException",
+    "Unit",
+    "UpdateStudioInput",
+    "UpdateStudioOutput",
+    "UpdateStudioSessionMappingInput",
+    "UpdateStudioSessionMappingOutput",
+    "UsernamePassword",
+    "ValidationException",
+    "VolumeSpecification",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["ADD_JOB_FLOW_STEPS"] = (
@@ -1200,12 +1512,18 @@ _operation_data["UPDATE_STUDIO_SESSION_MAPPING"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["START_SESSION"] = (
-    "START_SESSION",
+_operation_data["ADD_INSTANCE_FLEET"] = (
+    "ADD_INSTANCE_FLEET",
     (
         "com.amazonaws.emr#InternalServerException",
         "com.amazonaws.emr#InvalidRequestException",
     ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["ADD_INSTANCE_GROUPS"] = (
+    "ADD_INSTANCE_GROUPS",
+    ("com.amazonaws.emr#InternalServerError",),
     ("aws.auth#sigv4",),
 )
 
@@ -1236,54 +1554,6 @@ _operation_data["GET_SESSION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["PUT_BLOCK_PUBLIC_ACCESS_CONFIGURATION"] = (
-    "PUT_BLOCK_PUBLIC_ACCESS_CONFIGURATION",
-    (
-        "com.amazonaws.emr#InternalServerException",
-        "com.amazonaws.emr#InvalidRequestException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["ADD_INSTANCE_GROUPS"] = (
-    "ADD_INSTANCE_GROUPS",
-    ("com.amazonaws.emr#InternalServerError",),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_SESSIONS"] = (
-    "LIST_SESSIONS",
-    (
-        "com.amazonaws.emr#InternalServerException",
-        "com.amazonaws.emr#InvalidRequestException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["MODIFY_INSTANCE_GROUPS"] = (
-    "MODIFY_INSTANCE_GROUPS",
-    ("com.amazonaws.emr#InternalServerError",),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["ADD_INSTANCE_FLEET"] = (
-    "ADD_INSTANCE_FLEET",
-    (
-        "com.amazonaws.emr#InternalServerException",
-        "com.amazonaws.emr#InvalidRequestException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["MODIFY_INSTANCE_FLEET"] = (
-    "MODIFY_INSTANCE_FLEET",
-    (
-        "com.amazonaws.emr#InternalServerException",
-        "com.amazonaws.emr#InvalidRequestException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_INSTANCE_FLEETS"] = (
     "LIST_INSTANCE_FLEETS",
     (
@@ -1302,8 +1572,50 @@ _operation_data["LIST_INSTANCE_GROUPS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_SESSIONS"] = (
+    "LIST_SESSIONS",
+    (
+        "com.amazonaws.emr#InternalServerException",
+        "com.amazonaws.emr#InvalidRequestException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["MODIFY_INSTANCE_FLEET"] = (
+    "MODIFY_INSTANCE_FLEET",
+    (
+        "com.amazonaws.emr#InternalServerException",
+        "com.amazonaws.emr#InvalidRequestException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["MODIFY_INSTANCE_GROUPS"] = (
+    "MODIFY_INSTANCE_GROUPS",
+    ("com.amazonaws.emr#InternalServerError",),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_BLOCK_PUBLIC_ACCESS_CONFIGURATION"] = (
+    "PUT_BLOCK_PUBLIC_ACCESS_CONFIGURATION",
+    (
+        "com.amazonaws.emr#InternalServerException",
+        "com.amazonaws.emr#InvalidRequestException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["RUN_JOB_FLOW"] = (
     "RUN_JOB_FLOW",
     ("com.amazonaws.emr#InternalServerError",),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_SESSION"] = (
+    "START_SESSION",
+    (
+        "com.amazonaws.emr#InternalServerException",
+        "com.amazonaws.emr#InvalidRequestException",
+    ),
     ("aws.auth#sigv4",),
 )

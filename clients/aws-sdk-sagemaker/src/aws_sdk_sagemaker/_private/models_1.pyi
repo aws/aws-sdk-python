@@ -47,8 +47,6 @@ from ..models import (
     AlgorithmValidationSpecificationDict,
     AppLifecycleManagement,
     AppLifecycleManagementDict,
-    AppSpecification,
-    AppSpecificationDict,
     ArtifactSource,
     ArtifactSourceDict,
     AsyncInferenceConfig,
@@ -74,10 +72,6 @@ from ..models import (
     AutoMLSecurityConfigDict,
     Autotune,
     AutotuneDict,
-    ClarifyShapBaselineConfig,
-    ClarifyShapBaselineConfigDict,
-    CreateTemplateProvider,
-    CreateTemplateProviderDict,
     CrossRegionTrafficConfig,
     CrossRegionTrafficConfigDict,
     CustomImage,
@@ -90,6 +84,8 @@ from ..models import (
     DataQualityBaselineConfigDict,
     DataQualityJobInput,
     DataQualityJobInputDict,
+    DataSource,
+    DataSourceDict,
     DefaultSpaceSettings,
     DefaultSpaceSettingsDict,
     DeploymentConfig,
@@ -112,8 +108,6 @@ from ..models import (
     EvaluationConfig,
     EvaluationConfigDict,
     EventDetails,
-    ExperimentConfig,
-    ExperimentConfigDict,
     ExplainerConfig,
     ExplainerConfigDict,
     FSxLustreConfig,
@@ -244,8 +238,6 @@ from ..models import (
     MultiModelConfigDict,
     NeoVpcConfig,
     NeoVpcConfigDict,
-    NetworkConfig,
-    NetworkConfigDict,
     NotebookInstanceLifecycleHook,
     NotebookInstanceLifecycleHookDict,
     OfflineStoreConfig,
@@ -262,30 +254,14 @@ from ..models import (
     OptimizationVpcConfigDict,
     OutputConfig,
     OutputConfigDict,
-    OwnershipSettings,
-    OwnershipSettingsDict,
-    ParallelismConfiguration,
-    ParallelismConfigurationDict,
     PartnerAppConfig,
     PartnerAppConfigDict,
     PartnerAppMaintenanceConfig,
     PartnerAppMaintenanceConfigDict,
-    PipelineDefinitionS3Location,
-    PipelineDefinitionS3LocationDict,
     PresignedUrlAccessConfig,
     PresignedUrlAccessConfigDict,
-    ProcessingInput,
-    ProcessingInputDict,
-    ProcessingOutputConfig,
-    ProcessingOutputConfigDict,
-    ProcessingResources,
-    ProcessingResourcesDict,
-    ProcessingStoppingCondition,
-    ProcessingStoppingConditionDict,
     ProductionVariant,
     ProductionVariantDict,
-    ProjectConfig,
-    ProjectConfigDict,
     RecommendationJobInputConfig,
     RecommendationJobInputConfigDict,
     RecommendationJobOutputConfig,
@@ -302,17 +278,13 @@ from ..models import (
     ScheduledUpdateConfigDict,
     SchedulerConfig,
     SchedulerConfigDict,
-    ServiceCatalogProvisioningDetails,
-    ServiceCatalogProvisioningDetailsDict,
     ServiceError,
     ShadowModeConfig,
     ShadowModeConfigDict,
+    ShuffleConfig,
+    ShuffleConfigDict,
     SourceAlgorithmSpecification,
     SourceAlgorithmSpecificationDict,
-    SpaceSettings,
-    SpaceSettingsDict,
-    SpaceSharingSettings,
-    SpaceSharingSettingsDict,
     StoppingCondition,
     StoppingConditionDict,
     Tag,
@@ -336,6 +308,776 @@ from ..models import (
 )
 
 @dataclass(kw_only=True)
+class CategoricalParameterRangeSpecification(_SerdeShape):
+    """Defines the possible values for a categorical hyperparameter."""
+
+    values: list[str] | None = ...
+    """The allowed categories for the hyperparameter."""
+
+class CategoricalParameterRangeSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `CategoricalParameterRangeSpecification`."""
+
+    values: Sequence[str] | None
+    """The allowed categories for the hyperparameter."""
+
+@dataclass(kw_only=True)
+class CfnCreateTemplateProvider(_SerdeShape):
+    """
+    The CloudFormation template provider configuration for creating
+    infrastructure resources.
+    """
+
+    template_name: str | None = ...
+    """A unique identifier for the template within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None = ...
+    """The IAM role that CloudFormation assumes when creating the stack."""
+    parameters: list[CfnStackCreateParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+
+class CfnCreateTemplateProviderDict(TypedDict, total=False):
+    """Dictionary form of `CfnCreateTemplateProvider`."""
+
+    template_name: str | None
+    """A unique identifier for the template within the project."""
+    template_url: str | None
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None
+    """The IAM role that CloudFormation assumes when creating the stack."""
+    parameters: Sequence[CfnStackCreateParameter | CfnStackCreateParameterDict] | None
+    """An array of CloudFormation stack parameters."""
+
+@dataclass(kw_only=True)
+class CfnStackCreateParameter(_SerdeShape):
+    """
+    A key-value pair that represents a parameter for the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+class CfnStackCreateParameterDict(TypedDict, total=False):
+    """Dictionary form of `CfnStackCreateParameter`."""
+
+    key: str | None
+    """The name of the CloudFormation parameter."""
+    value: str | None
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnStackDetail(_SerdeShape):
+    """Details about the CloudFormation stack."""
+
+    name: str | None = ...
+    """The name of the CloudFormation stack."""
+    id: str | None = ...
+    """The unique identifier of the CloudFormation stack."""
+    status_message: str | None = ...
+    """A human-readable message about the stack's current status."""
+
+@dataclass(kw_only=True)
+class CfnStackParameter(_SerdeShape):
+    """
+    A key-value pair representing a parameter used in the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnStackUpdateParameter(_SerdeShape):
+    """
+    A key-value pair representing a parameter used in the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+class CfnStackUpdateParameterDict(TypedDict, total=False):
+    """Dictionary form of `CfnStackUpdateParameter`."""
+
+    key: str | None
+    """The name of the CloudFormation parameter."""
+    value: str | None
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnTemplateProviderDetail(_SerdeShape):
+    """
+    Details about a CloudFormation template provider configuration and
+    associated provisioning information.
+    """
+
+    template_name: str | None = ...
+    """The unique identifier of the template within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None = ...
+    """The IAM role used by CloudFormation to create the stack."""
+    parameters: list[CfnStackParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+    stack_detail: CfnStackDetail | None = ...
+    """
+    Information about the CloudFormation stack created by the template
+    provider.
+    """
+
+@dataclass(kw_only=True)
+class CfnUpdateTemplateProvider(_SerdeShape):
+    """
+    Contains configuration details for updating an existing CloudFormation
+    template provider in the project.
+    """
+
+    template_name: str | None = ...
+    """The unique identifier of the template to update within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    parameters: list[CfnStackUpdateParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+
+class CfnUpdateTemplateProviderDict(TypedDict, total=False):
+    """Dictionary form of `CfnUpdateTemplateProvider`."""
+
+    template_name: str | None
+    """The unique identifier of the template to update within the project."""
+    template_url: str | None
+    """The Amazon S3 URL of the CloudFormation template."""
+    parameters: Sequence[CfnStackUpdateParameter | CfnStackUpdateParameterDict] | None
+    """An array of CloudFormation stack parameters."""
+
+@dataclass(kw_only=True)
+class Channel(_SerdeShape):
+    """A channel is a named input source that training algorithms can consume."""
+
+    channel_name: str | None = ...
+    """The name of the channel."""
+    data_source: DataSource | None = ...
+    """The location of the channel data."""
+    content_type: str | None = ...
+    """The MIME type of the data."""
+    compression_type: str | None = ...
+    """
+    If training data is compressed, the compression type. The default value
+    is `None`. `CompressionType` is used only in Pipe input mode. In File
+    mode, leave this field unset or set it to None.
+    """
+    record_wrapper_type: str | None = ...
+    """
+    Specify RecordIO as the value when input data is in raw format but the
+    training algorithm requires the RecordIO format. In this case, SageMaker
+    wraps each individual S3 object in a RecordIO record. If the input data
+    is already in RecordIO format, you don't need to set this attribute. For
+    more information, see [Create a Dataset Using
+    RecordIO](https://mxnet.apache.org/api/architecture/note_data_loading#data-format).
+
+    In File mode, leave this field unset or set it to None.
+    """
+    input_mode: str | None = ...
+    """
+    (Optional) The input mode to use for the data channel in a training job.
+    If you don't set a value for `InputMode`, SageMaker uses the value set
+    for `TrainingInputMode`. Use this parameter to override the
+    `TrainingInputMode` setting in a
+    [AlgorithmSpecification](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AlgorithmSpecification.html)
+    request when you have a channel that needs a different input mode from
+    the training job's general setting. To download the data from Amazon
+    Simple Storage Service (Amazon S3) to the provisioned ML storage volume,
+    and mount the directory to a Docker volume, use `File` input mode. To
+    stream data directly from Amazon S3 to the container, choose `Pipe`
+    input mode.
+
+    To use a model for incremental training, choose `File` input model.
+    """
+    shuffle_config: ShuffleConfig | None = ...
+    """
+    A configuration for a shuffle option for input data in a channel. If you
+    use `S3Prefix` for `S3DataType`, this shuffles the results of the S3 key
+    prefix matches. If you use `ManifestFile`, the order of the S3 object
+    references in the `ManifestFile` is shuffled. If you use
+    `AugmentedManifestFile`, the order of the JSON lines in the
+    `AugmentedManifestFile` is shuffled. The shuffling order is determined
+    using the `Seed` value.
+
+    For Pipe input mode, shuffling is done at the start of every epoch. With
+    large datasets this ensures that the order of the training data is
+    different for each epoch, it helps reduce bias and possible overfitting.
+    In a multi-node training job when ShuffleConfig is combined with
+    `S3DataDistributionType` of `ShardedByS3Key`, the data is shuffled
+    across nodes so that the content sent to a particular node on the first
+    epoch might be sent to a different node on the second epoch.
+    """
+
+class ChannelDict(TypedDict, total=False):
+    """Dictionary form of `Channel`."""
+
+    channel_name: str | None
+    """The name of the channel."""
+    data_source: DataSource | DataSourceDict | None
+    """The location of the channel data."""
+    content_type: str | None
+    """The MIME type of the data."""
+    compression_type: str | None
+    """
+    If training data is compressed, the compression type. The default value
+    is `None`. `CompressionType` is used only in Pipe input mode. In File
+    mode, leave this field unset or set it to None.
+    """
+    record_wrapper_type: str | None
+    """
+    Specify RecordIO as the value when input data is in raw format but the
+    training algorithm requires the RecordIO format. In this case, SageMaker
+    wraps each individual S3 object in a RecordIO record. If the input data
+    is already in RecordIO format, you don't need to set this attribute. For
+    more information, see [Create a Dataset Using
+    RecordIO](https://mxnet.apache.org/api/architecture/note_data_loading#data-format).
+
+    In File mode, leave this field unset or set it to None.
+    """
+    input_mode: str | None
+    """
+    (Optional) The input mode to use for the data channel in a training job.
+    If you don't set a value for `InputMode`, SageMaker uses the value set
+    for `TrainingInputMode`. Use this parameter to override the
+    `TrainingInputMode` setting in a
+    [AlgorithmSpecification](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AlgorithmSpecification.html)
+    request when you have a channel that needs a different input mode from
+    the training job's general setting. To download the data from Amazon
+    Simple Storage Service (Amazon S3) to the provisioned ML storage volume,
+    and mount the directory to a Docker volume, use `File` input mode. To
+    stream data directly from Amazon S3 to the container, choose `Pipe`
+    input mode.
+
+    To use a model for incremental training, choose `File` input model.
+    """
+    shuffle_config: ShuffleConfig | ShuffleConfigDict | None
+    """
+    A configuration for a shuffle option for input data in a channel. If you
+    use `S3Prefix` for `S3DataType`, this shuffles the results of the S3 key
+    prefix matches. If you use `ManifestFile`, the order of the S3 object
+    references in the `ManifestFile` is shuffled. If you use
+    `AugmentedManifestFile`, the order of the JSON lines in the
+    `AugmentedManifestFile` is shuffled. The shuffling order is determined
+    using the `Seed` value.
+
+    For Pipe input mode, shuffling is done at the start of every epoch. With
+    large datasets this ensures that the order of the training data is
+    different for each epoch, it helps reduce bias and possible overfitting.
+    In a multi-node training job when ShuffleConfig is combined with
+    `S3DataDistributionType` of `ShardedByS3Key`, the data is shuffled
+    across nodes so that the content sent to a particular node on the first
+    epoch might be sent to a different node on the second epoch.
+    """
+
+@dataclass(kw_only=True)
+class ChannelSpecification(_SerdeShape):
+    """
+    Defines a named input source, called a channel, to be used by an
+    algorithm.
+    """
+
+    name: str | None = ...
+    """The name of the channel."""
+    description: str | None = ...
+    """A brief description of the channel."""
+    is_required: bool | None = ...
+    """Indicates whether the channel is required by the algorithm."""
+    supported_content_types: list[str] | None = ...
+    """The supported MIME types for the data."""
+    supported_compression_types: list[str] | None = ...
+    """The allowed compression types, if data compression is used."""
+    supported_input_modes: list[str] | None = ...
+    """
+    The allowed input mode, either FILE or PIPE.
+
+    In FILE mode, Amazon SageMaker copies the data from the input source
+    onto the local Amazon Elastic Block Store (Amazon EBS) volumes before
+    starting your training algorithm. This is the most commonly used input
+    mode.
+
+    In PIPE mode, Amazon SageMaker streams input data from the source
+    directly to your algorithm without using the EBS volume.
+    """
+
+class ChannelSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `ChannelSpecification`."""
+
+    name: str | None
+    """The name of the channel."""
+    description: str | None
+    """A brief description of the channel."""
+    is_required: bool | None
+    """Indicates whether the channel is required by the algorithm."""
+    supported_content_types: Sequence[str] | None
+    """The supported MIME types for the data."""
+    supported_compression_types: Sequence[str] | None
+    """The allowed compression types, if data compression is used."""
+    supported_input_modes: Sequence[str] | None
+    """
+    The allowed input mode, either FILE or PIPE.
+
+    In FILE mode, Amazon SageMaker copies the data from the input source
+    onto the local Amazon Elastic Block Store (Amazon EBS) volumes before
+    starting your training algorithm. This is the most commonly used input
+    mode.
+
+    In PIPE mode, Amazon SageMaker streams input data from the source
+    directly to your algorithm without using the EBS volume.
+    """
+
+@dataclass(kw_only=True)
+class CheckpointConfig(_SerdeShape):
+    """
+    Contains information about the output location for managed spot training
+    checkpoint data.
+    """
+
+    s3_uri: str | None = ...
+    """
+    Identifies the S3 path where you want SageMaker to store checkpoints.
+    For example, `s3://bucket-name/key-name-prefix`.
+    """
+    local_path: str | None = ...
+    """
+    (Optional) The local directory where checkpoints are written. The
+    default directory is `/opt/ml/checkpoints/`.
+    """
+
+class CheckpointConfigDict(TypedDict, total=False):
+    """Dictionary form of `CheckpointConfig`."""
+
+    s3_uri: str | None
+    """
+    Identifies the S3 path where you want SageMaker to store checkpoints.
+    For example, `s3://bucket-name/key-name-prefix`.
+    """
+    local_path: str | None
+    """
+    (Optional) The local directory where checkpoints are written. The
+    default directory is `/opt/ml/checkpoints/`.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyCheckStepMetadata(_SerdeShape):
+    """
+    The container for the metadata for the ClarifyCheck step. For more
+    information, see the topic on [ClarifyCheck
+    step](https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-clarify-check)
+    in the *Amazon SageMaker Developer Guide*.
+    """
+
+    check_type: str | None = ...
+    """The type of the Clarify Check step"""
+    baseline_used_for_drift_check_constraints: str | None = ...
+    """
+    The Amazon S3 URI of baseline constraints file to be used for the drift
+    check.
+    """
+    calculated_baseline_constraints: str | None = ...
+    """The Amazon S3 URI of the newly calculated baseline constraints file."""
+    model_package_group_name: str | None = ...
+    """The model package group name."""
+    violation_report: str | None = ...
+    """The Amazon S3 URI of the violation report if violations are detected."""
+    check_job_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the check processing job that was run
+    by this step's execution.
+    """
+    skip_check: bool | None = ...
+    """
+    This flag indicates if the drift check against the previous baseline
+    will be skipped or not. If it is set to `False`, the previous baseline
+    of the configured check type must be available.
+    """
+    register_new_baseline: bool | None = ...
+    """
+    This flag indicates if a newly calculated baseline can be accessed
+    through step properties `BaselineUsedForDriftCheckConstraints` and
+    `BaselineUsedForDriftCheckStatistics`. If it is set to `False`, the
+    previous baseline of the configured check type must also be available.
+    These can be accessed through the `BaselineUsedForDriftCheckConstraints`
+    property.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyExplainerConfig(_SerdeShape):
+    """The configuration parameters for the SageMaker Clarify explainer."""
+
+    enable_explanations: str | None = ...
+    """
+    A JMESPath boolean expression used to filter which records to explain.
+    Explanations are activated by default. See
+    [`EnableExplanations`](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-enable)for
+    additional information.
+    """
+    inference_config: ClarifyInferenceConfig | None = ...
+    """The inference configuration parameter for the model container."""
+    shap_config: ClarifyShapConfig | None = ...
+    """The configuration for SHAP analysis."""
+
+class ClarifyExplainerConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyExplainerConfig`."""
+
+    enable_explanations: str | None
+    """
+    A JMESPath boolean expression used to filter which records to explain.
+    Explanations are activated by default. See
+    [`EnableExplanations`](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-enable)for
+    additional information.
+    """
+    inference_config: ClarifyInferenceConfig | ClarifyInferenceConfigDict | None
+    """The inference configuration parameter for the model container."""
+    shap_config: ClarifyShapConfig | ClarifyShapConfigDict | None
+    """The configuration for SHAP analysis."""
+
+class ClarifyFeatureType(UnknownEnumMixin, StrEnum):
+    NUMERICAL = "numerical"
+    CATEGORICAL = "categorical"
+    TEXT = "text"
+
+@dataclass(kw_only=True)
+class ClarifyInferenceConfig(_SerdeShape):
+    """The inference configuration parameter for the model container."""
+
+    features_attribute: str | None = ...
+    """
+    Provides the JMESPath expression to extract the features from a model
+    container input in JSON Lines format. For example, if
+    `FeaturesAttribute` is the JMESPath expression `'myfeatures'`, it
+    extracts a list of features `[1,2,3]` from request data
+    `'{"myfeatures":[1,2,3]}'`.
+    """
+    content_template: str | None = ...
+    """
+    A template string used to format a JSON record into an acceptable model
+    container input. For example, a `ContentTemplate` string
+    `'{"myfeatures":$features}'` will format a list of features `[1,2,3]`
+    into the record string `'{"myfeatures":[1,2,3]}'`. Required only when
+    the model container input is in JSON Lines format.
+    """
+    max_record_count: int | None = ...
+    """
+    The maximum number of records in a request that the model container can
+    process when querying the model container for the predictions of a
+    [synthetic
+    dataset](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-synthetic).
+    A record is a unit of input data that inference can be made on, for
+    example, a single line in CSV data. If `MaxRecordCount` is `1`, the
+    model container expects one record per request. A value of 2 or greater
+    means that the model expects batch requests, which can reduce overhead
+    and speed up the inferencing process. If this parameter is not provided,
+    the explainer will tune the record count per request according to the
+    model container's capacity at runtime.
+    """
+    max_payload_in_mb: int | None = ...
+    """
+    The maximum payload size (MB) allowed of a request from the explainer to
+    the model container. Defaults to `6` MB.
+    """
+    probability_index: int | None = ...
+    """
+    A zero-based index used to extract a probability value (score) or list
+    from model container output in CSV format. If this value is not
+    provided, the entire model container output will be treated as a
+    probability value (score) or list.
+
+    **Example for a single class model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'1,0.6'`, set `ProbabilityIndex` to `1` to select the
+    probability value `0.6`.
+
+    **Example for a multiclass model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set
+    `ProbabilityIndex` to `1` to select the probability values
+    `[0.1,0.6,0.3]`.
+    """
+    label_index: int | None = ...
+    """
+    A zero-based index used to extract a label header or list of label
+    headers from model container output in CSV format.
+
+    **Example for a multiclass model:** If the model container output
+    consists of label headers followed by probabilities:
+    `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set `LabelIndex` to
+    `0` to select the label headers `['cat','dog','fish']`.
+    """
+    probability_attribute: str | None = ...
+    """
+    A JMESPath expression used to extract the probability (or score) from
+    the model container output if the model container is in JSON Lines
+    format.
+
+    **Example**: If the model container output of a single request is
+    `'{"predicted_label":1,"probability":0.6}'`, then set
+    `ProbabilityAttribute` to `'probability'`.
+    """
+    label_attribute: str | None = ...
+    """
+    A JMESPath expression used to locate the list of label headers in the
+    model container output.
+
+    **Example**: If the model container output of a batch request is
+    `'{"labels":["cat","dog","fish"],"probability":[0.6,0.3,0.1]}'`, then
+    set `LabelAttribute` to `'labels'` to extract the list of label headers
+    `["cat","dog","fish"]`
+    """
+    label_headers: list[str] | None = ...
+    """
+    For multiclass classification problems, the label headers are the names
+    of the classes. Otherwise, the label header is the name of the predicted
+    label. These are used to help readability for the output of the
+    `InvokeEndpoint` API. See the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information. If there are no label headers in the model container
+    output, provide them manually using this parameter.
+    """
+    feature_headers: list[str] | None = ...
+    """
+    The names of the features. If provided, these are included in the
+    endpoint response payload to help readability of the `InvokeEndpoint`
+    output. See the
+    [Response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+    feature_types: list[str] | None = ...
+    """
+    A list of data types of the features (optional). Applicable only to NLP
+    explainability. If provided, `FeatureTypes` must have at least one
+    `'text'` string (for example, `['text']`). If `FeatureTypes` is not
+    provided, the explainer infers the feature types based on the baseline
+    data. The feature types are included in the endpoint response payload.
+    For additional information see the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+
+class ClarifyInferenceConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyInferenceConfig`."""
+
+    features_attribute: str | None
+    """
+    Provides the JMESPath expression to extract the features from a model
+    container input in JSON Lines format. For example, if
+    `FeaturesAttribute` is the JMESPath expression `'myfeatures'`, it
+    extracts a list of features `[1,2,3]` from request data
+    `'{"myfeatures":[1,2,3]}'`.
+    """
+    content_template: str | None
+    """
+    A template string used to format a JSON record into an acceptable model
+    container input. For example, a `ContentTemplate` string
+    `'{"myfeatures":$features}'` will format a list of features `[1,2,3]`
+    into the record string `'{"myfeatures":[1,2,3]}'`. Required only when
+    the model container input is in JSON Lines format.
+    """
+    max_record_count: int | None
+    """
+    The maximum number of records in a request that the model container can
+    process when querying the model container for the predictions of a
+    [synthetic
+    dataset](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-synthetic).
+    A record is a unit of input data that inference can be made on, for
+    example, a single line in CSV data. If `MaxRecordCount` is `1`, the
+    model container expects one record per request. A value of 2 or greater
+    means that the model expects batch requests, which can reduce overhead
+    and speed up the inferencing process. If this parameter is not provided,
+    the explainer will tune the record count per request according to the
+    model container's capacity at runtime.
+    """
+    max_payload_in_mb: int | None
+    """
+    The maximum payload size (MB) allowed of a request from the explainer to
+    the model container. Defaults to `6` MB.
+    """
+    probability_index: int | None
+    """
+    A zero-based index used to extract a probability value (score) or list
+    from model container output in CSV format. If this value is not
+    provided, the entire model container output will be treated as a
+    probability value (score) or list.
+
+    **Example for a single class model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'1,0.6'`, set `ProbabilityIndex` to `1` to select the
+    probability value `0.6`.
+
+    **Example for a multiclass model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set
+    `ProbabilityIndex` to `1` to select the probability values
+    `[0.1,0.6,0.3]`.
+    """
+    label_index: int | None
+    """
+    A zero-based index used to extract a label header or list of label
+    headers from model container output in CSV format.
+
+    **Example for a multiclass model:** If the model container output
+    consists of label headers followed by probabilities:
+    `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set `LabelIndex` to
+    `0` to select the label headers `['cat','dog','fish']`.
+    """
+    probability_attribute: str | None
+    """
+    A JMESPath expression used to extract the probability (or score) from
+    the model container output if the model container is in JSON Lines
+    format.
+
+    **Example**: If the model container output of a single request is
+    `'{"predicted_label":1,"probability":0.6}'`, then set
+    `ProbabilityAttribute` to `'probability'`.
+    """
+    label_attribute: str | None
+    """
+    A JMESPath expression used to locate the list of label headers in the
+    model container output.
+
+    **Example**: If the model container output of a batch request is
+    `'{"labels":["cat","dog","fish"],"probability":[0.6,0.3,0.1]}'`, then
+    set `LabelAttribute` to `'labels'` to extract the list of label headers
+    `["cat","dog","fish"]`
+    """
+    label_headers: Sequence[str] | None
+    """
+    For multiclass classification problems, the label headers are the names
+    of the classes. Otherwise, the label header is the name of the predicted
+    label. These are used to help readability for the output of the
+    `InvokeEndpoint` API. See the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information. If there are no label headers in the model container
+    output, provide them manually using this parameter.
+    """
+    feature_headers: Sequence[str] | None
+    """
+    The names of the features. If provided, these are included in the
+    endpoint response payload to help readability of the `InvokeEndpoint`
+    output. See the
+    [Response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+    feature_types: Sequence[str] | None
+    """
+    A list of data types of the features (optional). Applicable only to NLP
+    explainability. If provided, `FeatureTypes` must have at least one
+    `'text'` string (for example, `['text']`). If `FeatureTypes` is not
+    provided, the explainer infers the feature types based on the baseline
+    data. The feature types are included in the endpoint response payload.
+    For additional information see the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyShapBaselineConfig(_SerdeShape):
+    """
+    The configuration for the [SHAP
+    baseline](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-feature-attribute-shap-baselines.html)
+    (also called the background or reference dataset) of the Kernal SHAP
+    algorithm.
+
+    Note:
+        - The number of records in the baseline data determines the size of
+          the synthetic dataset, which has an impact on latency of
+          explainability requests. For more information, see the **Synthetic
+          data** of [Configure and create an
+    endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
+        - `ShapBaseline` and `ShapBaselineUri` are mutually exclusive
+          parameters. One or the either is required to configure a SHAP
+          baseline.
+    """
+
+    mime_type: str | None = ...
+    """
+    The MIME type of the baseline data. Choose from `'text/csv'` or
+    `'application/jsonlines'`. Defaults to `'text/csv'`.
+    """
+    shap_baseline: str | None = ...
+    """
+    The inline SHAP baseline data in string format. `ShapBaseline` can have
+    one or multiple records to be used as the baseline dataset. The format
+    of the SHAP baseline file should be the same format as the training
+    dataset. For example, if the training dataset is in CSV format and each
+    record contains four features, and all features are numerical, then the
+    format of the baseline data should also share these characteristics. For
+    natural language processing (NLP) of text columns, the baseline value
+    should be the value used to replace the unit of text specified by the
+    `Granularity` of the `TextConfig` parameter. The size limit for
+    `ShapBasline` is 4 KB. Use the `ShapBaselineUri` parameter if you want
+    to provide more than 4 KB of baseline data.
+    """
+    shap_baseline_uri: str | None = ...
+    """
+    The uniform resource identifier (URI) of the S3 bucket where the SHAP
+    baseline file is stored. The format of the SHAP baseline file should be
+    the same format as the format of the training dataset. For example, if
+    the training dataset is in CSV format, and each record in the training
+    dataset has four features, and all features are numerical, then the
+    baseline file should also have this same format. Each record should
+    contain only the features. If you are using a virtual private cloud
+    (VPC), the `ShapBaselineUri` should be accessible to the VPC. For more
+    information about setting up endpoints with Amazon Virtual Private
+    Cloud, see [Give SageMaker access to Resources in your Amazon Virtual
+    Private
+    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
+    """
+
+class ClarifyShapBaselineConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyShapBaselineConfig`."""
+
+    mime_type: str | None
+    """
+    The MIME type of the baseline data. Choose from `'text/csv'` or
+    `'application/jsonlines'`. Defaults to `'text/csv'`.
+    """
+    shap_baseline: str | None
+    """
+    The inline SHAP baseline data in string format. `ShapBaseline` can have
+    one or multiple records to be used as the baseline dataset. The format
+    of the SHAP baseline file should be the same format as the training
+    dataset. For example, if the training dataset is in CSV format and each
+    record contains four features, and all features are numerical, then the
+    format of the baseline data should also share these characteristics. For
+    natural language processing (NLP) of text columns, the baseline value
+    should be the value used to replace the unit of text specified by the
+    `Granularity` of the `TextConfig` parameter. The size limit for
+    `ShapBasline` is 4 KB. Use the `ShapBaselineUri` parameter if you want
+    to provide more than 4 KB of baseline data.
+    """
+    shap_baseline_uri: str | None
+    """
+    The uniform resource identifier (URI) of the S3 bucket where the SHAP
+    baseline file is stored. The format of the SHAP baseline file should be
+    the same format as the format of the training dataset. For example, if
+    the training dataset is in CSV format, and each record in the training
+    dataset has four features, and all features are numerical, then the
+    baseline file should also have this same format. Each record should
+    contain only the features. If you are using a virtual private cloud
+    (VPC), the `ShapBaselineUri` should be accessible to the VPC. For more
+    information about setting up endpoints with Amazon Virtual Private
+    Cloud, see [Give SageMaker access to Resources in your Amazon Virtual
+    Private
+    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
+    """
+
+@dataclass(kw_only=True)
 class ClarifyShapConfig(_SerdeShape):
     """The configuration for SHAP analysis using SageMaker Clarify Explainer."""
 
@@ -350,7 +1092,7 @@ class ClarifyShapConfig(_SerdeShape):
         The number of samples determines the size of the synthetic dataset,
         which has an impact on latency of explainability requests. For more
         information, see the **Synthetic data** of [Configure and create an
-        endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
+    endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
     """
     use_logit: bool | None = ...
     """
@@ -387,7 +1129,7 @@ class ClarifyShapConfigDict(TypedDict, total=False):
         The number of samples determines the size of the synthetic dataset,
         which has an impact on latency of explainability requests. For more
         information, see the **Synthetic data** of [Configure and create an
-        endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
+    endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
     """
     use_logit: bool | None
     """
@@ -552,7 +1294,6 @@ class CleanupFailureErrorCode(UnknownEnumMixin, StrEnum):
     resources. Valid values are:
 
     - `ClientError` indicates that the failure was caused by the request.
-
     - `InternalFailure` indicates that the failure was caused by an internal
       error.
     """
@@ -660,12 +1401,10 @@ class ClusterAutoPatchConfig(_SerdeShape):
       instances do not become idle, they remain on the previous AMI version.
       You can then use UpdateClusterSoftware with the desired
       ImageReleaseVersion to manually update the remaining instances.
-
     - `WhenAllIdle`: Cordons all instances and waits for all to become idle
       before patching. All instances are uncordoned after patching
       completes. If not all instances become idle, no patching occurs and
       all instances remain on the previous AMI version.
-
     - `DrainFirst`: Designed for workloads that never become idle, such as
       inference. Cordons instances, evicts the running pods, and then
       patches each instance in batches. Each instance is uncordoned after
@@ -710,12 +1449,10 @@ class ClusterAutoPatchConfigDict(TypedDict, total=False):
       instances do not become idle, they remain on the previous AMI version.
       You can then use UpdateClusterSoftware with the desired
       ImageReleaseVersion to manually update the remaining instances.
-
     - `WhenAllIdle`: Cordons all instances and waits for all to become idle
       before patching. All instances are uncordoned after patching
       completes. If not all instances become idle, no patching occurs and
       all instances remain on the previous AMI version.
-
     - `DrainFirst`: Designed for workloads that never become idle, such as
       inference. Cordons instances, evicts the running pods, and then
       patches each instance in batches. Each instance is uncordoned after
@@ -764,12 +1501,10 @@ class ClusterAutoPatchConfigDetails(_SerdeShape):
       instances do not become idle, they remain on the previous AMI version.
       You can then use UpdateClusterSoftware with the desired
       ImageReleaseVersion to manually update the remaining instances.
-
     - `WhenAllIdle`: Cordons all instances and waits for all to become idle
       before patching. All instances are uncordoned after patching
       completes. If not all instances become idle, no patching occurs and
       all instances remain on the previous AMI version.
-
     - `DrainFirst`: Designed for workloads that never become idle, such as
       inference. Cordons instances, evicts the running pods, and then
       patches each instance in batches. Each instance is uncordoned after
@@ -911,7 +1646,6 @@ class ClusterDrainPolicy(_SerdeShape):
       partially patched. You can then use UpdateClusterSoftware with the
       desired ImageReleaseVersion to manually update the remaining
       instances.
-
     - `Force`: Deletes the remaining pods without respecting Pod Disruption
       Budgets, and then patches the instance.
     """
@@ -935,7 +1669,6 @@ class ClusterDrainPolicyDict(TypedDict, total=False):
       partially patched. You can then use UpdateClusterSoftware with the
       desired ImageReleaseVersion to manually update the remaining
       instances.
-
     - `Force`: Deletes the remaining pods without respecting Pod Disruption
       Budgets, and then patches the instance.
     """
@@ -969,10 +1702,8 @@ class ClusterEbsVolumeConfig(_SerdeShape):
     When `True`:
 
     - The configuration is applied to the root volume.
-
     - You can't specify the `VolumeSizeInGB` field. The size of the root
       volume is determined for you.
-
     - You must specify a KMS key ID for `VolumeKmsKeyId` to encrypt the root
       volume with your own KMS key instead of an Amazon Web Services owned
       KMS key.
@@ -981,9 +1712,7 @@ class ClusterEbsVolumeConfig(_SerdeShape):
 
     - The configuration is applied to the secondary volume, while the root
       volume is encrypted with an Amazon Web Services owned key.
-
     - You must specify the `VolumeSizeInGB` field.
-
     - You can optionally specify the `VolumeKmsKeyId` to encrypt the
       secondary volume with your own KMS key instead of an Amazon Web
       Services owned KMS key.
@@ -1011,10 +1740,8 @@ class ClusterEbsVolumeConfigDict(TypedDict, total=False):
     When `True`:
 
     - The configuration is applied to the root volume.
-
     - You can't specify the `VolumeSizeInGB` field. The size of the root
       volume is determined for you.
-
     - You must specify a KMS key ID for `VolumeKmsKeyId` to encrypt the root
       volume with your own KMS key instead of an Amazon Web Services owned
       KMS key.
@@ -1023,9 +1750,7 @@ class ClusterEbsVolumeConfigDict(TypedDict, total=False):
 
     - The configuration is applied to the secondary volume, while the root
       volume is encrypted with an Amazon Web Services owned key.
-
     - You must specify the `VolumeSizeInGB` field.
-
     - You can optionally specify the `VolumeKmsKeyId` to encrypt the
       secondary volume with your own KMS key instead of an Amazon Web
       Services owned KMS key.
@@ -1198,12 +1923,9 @@ class ClusterImageVersionStatus(UnknownEnumMixin, StrEnum):
     groups.
 
     - `UpToDate`: The resource is running the latest available AMI version.
-
     - `UpdateAvailable`: A newer AMI version is available for the resource.
-
     - `SecurityUpdateRequired`: The current AMI has known security
       vulnerabilities, and a patched version is available.
-
     - `EndOfLife`: The AMI variant has reached end of support and an upgrade
       is required.
     """
@@ -1278,17 +2000,12 @@ class ClusterInstanceGroupDetails(_SerdeShape):
     The current status of the cluster instance group.
 
     - `InService`: The instance group is active and healthy.
-
     - `Creating`: The instance group is being provisioned.
-
     - `Updating`: The instance group is being updated.
-
     - `Failed`: The instance group has failed to provision or is no longer
       healthy.
-
     - `Degraded`: The instance group is degraded, meaning that some
       instances have failed to provision or are no longer healthy.
-
     - `Deleting`: The instance group is being deleted.
     """
     training_plan_arn: str | None = ...
@@ -1298,7 +2015,7 @@ class ClusterInstanceGroupDetails(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     training_plan_status: str | None = ...
     """
@@ -1361,19 +2078,18 @@ class ClusterInstanceGroupDetails(_SerdeShape):
     """
     Represents the number of running nodes using the desired Image ID.
 
-    1.  **During software update operations:** This count shows the number
-        of nodes running on the desired Image ID. If a rollback occurs, the
-        current image ID and desired image ID (both included in the describe
-        cluster response) swap values. The TargetStateCount then shows the
-        number of nodes running on the newly designated desired image ID
-        (which was previously the current image ID).
-
-    2.  **During simultaneous scaling and software update operations:** This
-        count shows the number of instances running on the desired image ID,
-        including any new instances created as part of the scaling request.
-        New nodes are always created using the desired image ID, so
-        TargetStateCount reflects the total count of nodes running on the
-        desired image ID, even during rollback scenarios.
+    1. **During software update operations:** This count shows the number of
+       nodes running on the desired Image ID. If a rollback occurs, the
+       current image ID and desired image ID (both included in the describe
+       cluster response) swap values. The TargetStateCount then shows the
+       number of nodes running on the newly designated desired image ID
+       (which was previously the current image ID).
+    2. **During simultaneous scaling and software update operations:** This
+       count shows the number of instances running on the desired image ID,
+       including any new instances created as part of the scaling request.
+       New nodes are always created using the desired image ID, so
+       TargetStateCount reflects the total count of nodes running on the
+       desired image ID, even during rollback scenarios.
     """
     software_update_status: str | None = ...
     """
@@ -1382,9 +2098,7 @@ class ClusterInstanceGroupDetails(_SerdeShape):
     Status transitions follow these possible sequences:
 
     - Pending -> InProgress -> Succeeded
-
     - Pending -> InProgress -> RollbackInProgress -> RollbackComplete
-
     - Pending -> InProgress -> RollbackInProgress -> Failed
     """
     active_software_update_config: DeploymentConfiguration | None = ...
@@ -1454,7 +2168,7 @@ class ClusterInstanceGroupSpecification(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     override_vpc_config: VpcConfig | None = ...
     """
@@ -1468,32 +2182,29 @@ class ClusterInstanceGroupSpecification(_SerdeShape):
     AZs](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-multiple-availability-zones).
 
     Note:
-        When your Amazon VPC and subnets support IPv6, network communications
-        differ based on the cluster orchestration platform:
+        When your Amazon VPC and subnets support IPv6, network
+        communications differ based on the cluster orchestration platform:
 
-        - Slurm-orchestrated clusters automatically configure nodes with dual
-        IPv6 and IPv4 addresses, allowing immediate IPv6 network
-        communications.
-
+        - Slurm-orchestrated clusters automatically configure nodes with
+          dual IPv6 and IPv4 addresses, allowing immediate IPv6 network
+          communications.
         - In Amazon EKS-orchestrated clusters, nodes receive dual-stack
-        addressing, but pods can only use IPv6 when the Amazon EKS cluster is
-        explicitly IPv6-enabled. For information about deploying an IPv6
-        Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
-        Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
+          addressing, but pods can only use IPv6 when the Amazon EKS cluster
+          is explicitly IPv6-enabled. For information about deploying an
+          IPv6 Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
+    Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
 
         Additional resources for IPv6 configuration:
 
-        - For information about adding IPv6 support to your VPC, see to [IPv6
-        Support for
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
-
-        - For information about creating a new IPv6-compatible VPC, see [Amazon
-        VPC Creation
-        Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
-
-        - To configure SageMaker HyperPod with a custom Amazon VPC, see [Custom
-        Amazon VPC Setup for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
+        - For information about adding IPv6 support to your VPC, see to
+          [IPv6 Support for
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
+        - For information about creating a new IPv6-compatible VPC, see
+          [Amazon VPC Creation
+    Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
+        - To configure SageMaker HyperPod with a custom Amazon VPC, see
+          [Custom Amazon VPC Setup for SageMaker
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
     """
     scheduled_update_config: ScheduledUpdateConfig | None = ...
     """
@@ -1506,9 +2217,7 @@ class ClusterInstanceGroupSpecification(_SerdeShape):
     using one of the following options:
 
     - `HyperPodPublicAmiId`: Use a HyperPod public AMI
-
     - `CustomAmiId`: Use your custom AMI
-
     - `default`: Use the default latest system image. For clusters with
       continuous scaling node provisioning mode, new instance groups inherit
       the AMI from the earliest existing instance group
@@ -1517,10 +2226,8 @@ class ClusterInstanceGroupSpecification(_SerdeShape):
     following requirements:
 
     - Encryption: The custom AMI must be unencrypted.
-
     - Ownership: The custom AMI must be owned by the same Amazon Web
       Services account that is creating the HyperPod cluster.
-
     - Volume support: Only the primary AMI snapshot volume is supported;
       additional AMI volumes are not supported.
 
@@ -1619,7 +2326,7 @@ class ClusterInstanceGroupSpecificationDict(TypedDict, total=False):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     override_vpc_config: VpcConfig | VpcConfigDict | None
     """
@@ -1633,32 +2340,29 @@ class ClusterInstanceGroupSpecificationDict(TypedDict, total=False):
     AZs](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-multiple-availability-zones).
 
     Note:
-        When your Amazon VPC and subnets support IPv6, network communications
-        differ based on the cluster orchestration platform:
+        When your Amazon VPC and subnets support IPv6, network
+        communications differ based on the cluster orchestration platform:
 
-        - Slurm-orchestrated clusters automatically configure nodes with dual
-        IPv6 and IPv4 addresses, allowing immediate IPv6 network
-        communications.
-
+        - Slurm-orchestrated clusters automatically configure nodes with
+          dual IPv6 and IPv4 addresses, allowing immediate IPv6 network
+          communications.
         - In Amazon EKS-orchestrated clusters, nodes receive dual-stack
-        addressing, but pods can only use IPv6 when the Amazon EKS cluster is
-        explicitly IPv6-enabled. For information about deploying an IPv6
-        Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
-        Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
+          addressing, but pods can only use IPv6 when the Amazon EKS cluster
+          is explicitly IPv6-enabled. For information about deploying an
+          IPv6 Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
+    Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
 
         Additional resources for IPv6 configuration:
 
-        - For information about adding IPv6 support to your VPC, see to [IPv6
-        Support for
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
-
-        - For information about creating a new IPv6-compatible VPC, see [Amazon
-        VPC Creation
-        Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
-
-        - To configure SageMaker HyperPod with a custom Amazon VPC, see [Custom
-        Amazon VPC Setup for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
+        - For information about adding IPv6 support to your VPC, see to
+          [IPv6 Support for
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
+        - For information about creating a new IPv6-compatible VPC, see
+          [Amazon VPC Creation
+    Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
+        - To configure SageMaker HyperPod with a custom Amazon VPC, see
+          [Custom Amazon VPC Setup for SageMaker
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
     """
     scheduled_update_config: ScheduledUpdateConfig | ScheduledUpdateConfigDict | None
     """
@@ -1671,9 +2375,7 @@ class ClusterInstanceGroupSpecificationDict(TypedDict, total=False):
     using one of the following options:
 
     - `HyperPodPublicAmiId`: Use a HyperPod public AMI
-
     - `CustomAmiId`: Use your custom AMI
-
     - `default`: Use the default latest system image. For clusters with
       continuous scaling node provisioning mode, new instance groups inherit
       the AMI from the earliest existing instance group
@@ -1682,10 +2384,8 @@ class ClusterInstanceGroupSpecificationDict(TypedDict, total=False):
     following requirements:
 
     - Encryption: The custom AMI must be unencrypted.
-
     - Ownership: The custom AMI must be owned by the same Amazon Web
       Services account that is creating the HyperPod cluster.
-
     - Volume support: Only the primary AMI snapshot volume is supported;
       additional AMI volumes are not supported.
 
@@ -1769,7 +2469,7 @@ class ClusterInstanceRequirements(_SerdeShape):
     instance_types: list[str] | None = ...
     """
     The list of instance types that the instance group can use. The order of
-    instance types determines the priority---HyperPod attempts to provision
+    instance types determines the priority—HyperPod attempts to provision
     instances using the first instance type in the list and falls back to
     subsequent types if capacity is unavailable.
     """
@@ -1780,7 +2480,7 @@ class ClusterInstanceRequirementsDict(TypedDict, total=False):
     instance_types: Sequence[str] | None
     """
     The list of instance types that the instance group can use. The order of
-    instance types determines the priority---HyperPod attempts to provision
+    instance types determines the priority—HyperPod attempts to provision
     instances using the first instance type in the list and falls back to
     subsequent types if capacity is unavailable.
     """
@@ -2228,9 +2928,9 @@ class ClusterLifeCycleConfig(_SerdeShape):
     Warning:
         Make sure that the S3 bucket path starts with `s3://sagemaker-`. The
         [IAM role for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
         has the managed
-        [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
+    [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
         attached, which allows access to S3 buckets with the specific prefix
         `sagemaker-`.
     """
@@ -2256,9 +2956,9 @@ class ClusterLifeCycleConfigDict(TypedDict, total=False):
     Warning:
         Make sure that the S3 bucket path starts with `s3://sagemaker-`. The
         [IAM role for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
         has the managed
-        [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
+    [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
         attached, which allows access to S3 buckets with the specific prefix
         `sagemaker-`.
     """
@@ -2310,13 +3010,11 @@ class ClusterNetworkInterface(_SerdeShape):
     """
     The type of network interface for the instance group. Valid values:
 
-    - `efa` -- An EFA with ENA interface, which provides both the EFA device
+    - `efa` – An EFA with ENA interface, which provides both the EFA device
       for low-latency, high-throughput communication and the ENA device for
       IP networking.
-
-    - `efa-only` -- An EFA-only interface, which provides only the EFA
-      device capabilities without the ENA device for traditional IP
-      networking.
+    - `efa-only` – An EFA-only interface, which provides only the EFA device
+      capabilities without the ENA device for traditional IP networking.
 
     For more information, see [Elastic Fabric
     Adapter](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html).
@@ -2329,13 +3027,11 @@ class ClusterNetworkInterfaceDict(TypedDict, total=False):
     """
     The type of network interface for the instance group. Valid values:
 
-    - `efa` -- An EFA with ENA interface, which provides both the EFA device
+    - `efa` – An EFA with ENA interface, which provides both the EFA device
       for low-latency, high-throughput communication and the ENA device for
       IP networking.
-
-    - `efa-only` -- An EFA-only interface, which provides only the EFA
-      device capabilities without the ENA device for traditional IP
-      networking.
+    - `efa-only` – An EFA-only interface, which provides only the EFA device
+      capabilities without the ENA device for traditional IP networking.
 
     For more information, see [Elastic Fabric
     Adapter](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html).
@@ -2643,8 +3339,8 @@ class ClusterOrchestratorSlurmConfig(_SerdeShape):
     """
     The external database that stores the Slurm accounting data for the
     cluster, such as job history, associations, and usage. When you omit
-    this field, Slurm accounting uses a database on the cluster's
-    controller node.
+    this field, Slurm accounting uses a database on the cluster's controller
+    node.
 
     Note:
         This field is only supported for clusters using `Continuous` as the
@@ -2665,8 +3361,8 @@ class ClusterOrchestratorSlurmConfigDict(TypedDict, total=False):
     """
     The external database that stores the Slurm accounting data for the
     cluster, such as job history, associations, and usage. When you omit
-    this field, Slurm accounting uses a database on the cluster's
-    controller node.
+    this field, Slurm accounting uses a database on the cluster's controller
+    node.
 
     Note:
         This field is only supported for clusters using `Continuous` as the
@@ -2683,12 +3379,10 @@ class ClusterPatchingStrategy(UnknownEnumMixin, StrEnum):
       instances do not become idle, they remain on the previous AMI version.
       You can then use UpdateClusterSoftware with the desired
       ImageReleaseVersion to manually update the remaining instances.
-
     - `WhenAllIdle`: Cordons all instances and waits for all to become idle
       before patching. All instances are uncordoned after patching
       completes. If not all instances become idle, no patching occurs and
       all instances remain on the previous AMI version.
-
     - `DrainFirst`: Designed for workloads that never become idle, such as
       inference. Cordons instances, evicts the running pods, and then
       patches each instance in batches. Each instance is uncordoned after
@@ -2784,17 +3478,12 @@ class ClusterRestrictedInstanceGroupDetails(_SerdeShape):
     The current status of the cluster's restricted instance group.
 
     - `InService`: The restricted instance group is active and healthy.
-
     - `Creating`: The restricted instance group is being provisioned.
-
     - `Updating`: The restricted instance group is being updated.
-
     - `Failed`: The restricted instance group has failed to provision or is
       no longer healthy.
-
     - `Degraded`: The restricted instance group is degraded, meaning that
       some instances have failed to provision or are no longer healthy.
-
     - `Deleting`: The restricted instance group is being deleted.
     """
     training_plan_arn: str | None = ...
@@ -2802,7 +3491,7 @@ class ClusterRestrictedInstanceGroupDetails(_SerdeShape):
     The Amazon Resource Name (ARN) of the training plan to filter clusters
     by. For more information about reserving GPU capacity for your SageMaker
     HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     training_plan_status: str | None = ...
     """
@@ -2908,7 +3597,7 @@ class ClusterRestrictedInstanceGroupSpecification(_SerdeShape):
     The Amazon Resource Name (ARN) of the training plan to filter clusters
     by. For more information about reserving GPU capacity for your SageMaker
     HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     override_vpc_config: VpcConfig | None = ...
     """
@@ -2970,7 +3659,7 @@ class ClusterRestrictedInstanceGroupSpecificationDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the training plan to filter clusters
     by. For more information about reserving GPU capacity for your SageMaker
     HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     override_vpc_config: VpcConfig | VpcConfigDict | None
     """
@@ -3159,7 +3848,7 @@ class ClusterSummary(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
     image_version_status: str | None = ...
     """
@@ -3262,12 +3951,13 @@ class CodeEditorAppSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: list[CustomImage] | None = ...
     """
@@ -3300,12 +3990,13 @@ class CodeEditorAppSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: Sequence[CustomImage | CustomImageDict] | None
     """
@@ -3637,12 +4328,12 @@ class ComputeQuotaResourceConfig(_SerdeShape):
     """
     accelerators: int | None = ...
     """
-    The number of accelerators to allocate. If you don't specify a value
-    for vCPU and MemoryInGiB, SageMaker AI automatically allocates
-    ratio-based values for those parameters based on the number of
-    accelerators you provide. For example, if you allocate 16 out of 32
-    total accelerators, SageMaker AI uses the ratio of 0.5 and allocates
-    values to vCPU and MemoryInGiB.
+    The number of accelerators to allocate. If you don't specify a value for
+    vCPU and MemoryInGiB, SageMaker AI automatically allocates ratio-based
+    values for those parameters based on the number of accelerators you
+    provide. For example, if you allocate 16 out of 32 total accelerators,
+    SageMaker AI uses the ratio of 0.5 and allocates values to vCPU and
+    MemoryInGiB.
     """
     v_cpu: float | None = ...
     """
@@ -3675,12 +4366,12 @@ class ComputeQuotaResourceConfigDict(TypedDict, total=False):
     """
     accelerators: int | None
     """
-    The number of accelerators to allocate. If you don't specify a value
-    for vCPU and MemoryInGiB, SageMaker AI automatically allocates
-    ratio-based values for those parameters based on the number of
-    accelerators you provide. For example, if you allocate 16 out of 32
-    total accelerators, SageMaker AI uses the ratio of 0.5 and allocates
-    values to vCPU and MemoryInGiB.
+    The number of accelerators to allocate. If you don't specify a value for
+    vCPU and MemoryInGiB, SageMaker AI automatically allocates ratio-based
+    values for those parameters based on the number of accelerators you
+    provide. For example, if you allocate 16 out of 32 total accelerators,
+    SageMaker AI uses the ratio of 0.5 and allocates values to vCPU and
+    MemoryInGiB.
     """
     v_cpu: float | None
     """
@@ -3852,8 +4543,8 @@ class ContainerDefinition(_SerdeShape):
 
     Note:
         The model artifacts in an Amazon S3 bucket and the Docker image for
-        inference container in Amazon EC2 Container Registry must be in the same
-        region as the model or endpoint you are creating.
+        inference container in Amazon EC2 Container Registry must be in the
+        same region as the model or endpoint you are creating.
     """
     image_config: ImageConfig | None = ...
     """
@@ -3865,8 +4556,8 @@ class ContainerDefinition(_SerdeShape):
 
     Note:
         The model artifacts in an Amazon S3 bucket and the Docker image for
-        inference container in Amazon EC2 Container Registry must be in the same
-        region as the model or endpoint you are creating.
+        inference container in Amazon EC2 Container Registry must be in the
+        same region as the model or endpoint you are creating.
     """
     mode: str | None = ...
     """Whether the container hosts a single model or multiple models."""
@@ -3880,8 +4571,8 @@ class ContainerDefinition(_SerdeShape):
     Parameters](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-algo-docker-registry-paths.html).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same region
-        as the model or endpoint you are creating.
+        The model artifacts must be in an S3 bucket that is in the same
+        region as the model or endpoint you are creating.
 
     If you provide a value for this parameter, SageMaker uses Amazon Web
     Services Security Token Service to download model artifacts from the S3
@@ -3894,17 +4585,18 @@ class ContainerDefinition(_SerdeShape):
     in the *Amazon Web Services Identity and Access Management User Guide*.
 
     Warning:
-        If you use a built-in algorithm to create a model, SageMaker requires
-        that you provide a S3 path to the model artifacts in `ModelDataUrl`.
+        If you use a built-in algorithm to create a model, SageMaker
+        requires that you provide a S3 path to the model artifacts in
+        `ModelDataUrl`.
     """
     model_data_source: ModelDataSource | None = ...
     """
     Specifies the location of ML model data to deploy.
 
     Note:
-        Currently you cannot use `ModelDataSource` in conjunction with SageMaker
-        batch transform, SageMaker serverless endpoints, SageMaker multi-model
-        endpoints, and SageMaker Marketplace.
+        Currently you cannot use `ModelDataSource` in conjunction with
+        SageMaker batch transform, SageMaker serverless endpoints, SageMaker
+        multi-model endpoints, and SageMaker Marketplace.
     """
     additional_model_data_sources: list[AdditionalModelDataSource] | None = ...
     """
@@ -3977,8 +4669,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
 
     Note:
         The model artifacts in an Amazon S3 bucket and the Docker image for
-        inference container in Amazon EC2 Container Registry must be in the same
-        region as the model or endpoint you are creating.
+        inference container in Amazon EC2 Container Registry must be in the
+        same region as the model or endpoint you are creating.
     """
     image_config: ImageConfig | ImageConfigDict | None
     """
@@ -3990,8 +4682,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
 
     Note:
         The model artifacts in an Amazon S3 bucket and the Docker image for
-        inference container in Amazon EC2 Container Registry must be in the same
-        region as the model or endpoint you are creating.
+        inference container in Amazon EC2 Container Registry must be in the
+        same region as the model or endpoint you are creating.
     """
     mode: str | None
     """Whether the container hosts a single model or multiple models."""
@@ -4005,8 +4697,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
     Parameters](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-algo-docker-registry-paths.html).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same region
-        as the model or endpoint you are creating.
+        The model artifacts must be in an S3 bucket that is in the same
+        region as the model or endpoint you are creating.
 
     If you provide a value for this parameter, SageMaker uses Amazon Web
     Services Security Token Service to download model artifacts from the S3
@@ -4019,17 +4711,18 @@ class ContainerDefinitionDict(TypedDict, total=False):
     in the *Amazon Web Services Identity and Access Management User Guide*.
 
     Warning:
-        If you use a built-in algorithm to create a model, SageMaker requires
-        that you provide a S3 path to the model artifacts in `ModelDataUrl`.
+        If you use a built-in algorithm to create a model, SageMaker
+        requires that you provide a S3 path to the model artifacts in
+        `ModelDataUrl`.
     """
     model_data_source: ModelDataSource | ModelDataSourceDict | None
     """
     Specifies the location of ML model data to deploy.
 
     Note:
-        Currently you cannot use `ModelDataSource` in conjunction with SageMaker
-        batch transform, SageMaker serverless endpoints, SageMaker multi-model
-        endpoints, and SageMaker Marketplace.
+        Currently you cannot use `ModelDataSource` in conjunction with
+        SageMaker batch transform, SageMaker serverless endpoints, SageMaker
+        multi-model endpoints, and SageMaker Marketplace.
     """
     additional_model_data_sources: (
         Sequence[AdditionalModelDataSource | AdditionalModelDataSourceDict] | None
@@ -4474,14 +5167,18 @@ class CreateAIRecommendationJobInput(_SerdeShape):
     """
     performance_target: AIRecommendationPerformanceTarget | None = ...
     """
-    The performance targets for the recommendation job. Specify constraints
-    on metrics such as time to first token (`ttft-ms`), `throughput`, or
-    `cost`.
+    The performance targets for the recommendation job. Specify a constraint
+    on a metric such as time to first token (`ttft-ms`), `throughput`, or
+    `cost`. Where numeric performance targets are enabled, you can also set
+    a `Target` on the constraint, such as a p90 `ttft-ms` of at most 300
+    milliseconds, and the service lists the recommendations that meet it
+    first.
     """
     role_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    SageMaker AI to perform tasks on your behalf.
+    SageMaker AI to perform tasks on your behalf. You must use a role in
+    your account.
     """
     inference_specification: AIRecommendationInferenceSpecification | None = ...
     """
@@ -4491,20 +5188,31 @@ class CreateAIRecommendationJobInput(_SerdeShape):
     optimize_model: bool | None = ...
     """
     Whether to allow model optimization techniques such as quantization,
-    speculative decoding, and kernel tuning. The default is `true`.
+    speculative decoding, and kernel tuning. The default is `true`. For a
+    numeric performance target on `requests-per-second`, model optimization
+    can use your dataset to train a speculative-decoding draft model. Before
+    you set `OptimizeModel` to `true` with such a target, create the
+    AIWorkloadConfig with a `DatasetConfig`. Otherwise, the service rejects
+    the request or the job fails. To run without a dataset, set
+    `OptimizeModel` to `false`.
     """
     compute_spec: AIRecommendationComputeSpec | None = ...
     """
     The compute resource specification for the recommendation job. You can
     specify up to 3 instance types to consider, and optionally provide
-    capacity reservation configuration.
+    capacity reservation configuration. Use `ResourceLimits` to cap the
+    accelerator devices that a recommended deployment can use on each
+    instance type. To run the job on a SageMaker HyperPod cluster, use
+    `ClusterConfig`.
     """
     adapter_source: AIAdapterSource | None = ...
     """
     The LoRA adapter source for the recommendation job. Specify either a
     list of model package ARNs or Amazon S3 URIs for your LoRA adapters.
     When this parameter is absent, the recommendation job runs without LoRA
-    adapter support.
+    adapter support. With LoRA adapters, a `Target` on `ttft-ms`,
+    `throughput`, or `cost` isn't applied, and a `Target` on any other
+    metric is rejected.
     """
     tags: list[Tag] | None = ...
     """
@@ -4543,14 +5251,18 @@ class CreateAIRecommendationJobInputDict(TypedDict, total=False):
         AIRecommendationPerformanceTarget | AIRecommendationPerformanceTargetDict | None
     )
     """
-    The performance targets for the recommendation job. Specify constraints
-    on metrics such as time to first token (`ttft-ms`), `throughput`, or
-    `cost`.
+    The performance targets for the recommendation job. Specify a constraint
+    on a metric such as time to first token (`ttft-ms`), `throughput`, or
+    `cost`. Where numeric performance targets are enabled, you can also set
+    a `Target` on the constraint, such as a p90 `ttft-ms` of at most 300
+    milliseconds, and the service lists the recommendations that meet it
+    first.
     """
     role_arn: str | None
     """
     The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    SageMaker AI to perform tasks on your behalf.
+    SageMaker AI to perform tasks on your behalf. You must use a role in
+    your account.
     """
     inference_specification: (
         AIRecommendationInferenceSpecification
@@ -4564,20 +5276,31 @@ class CreateAIRecommendationJobInputDict(TypedDict, total=False):
     optimize_model: bool | None
     """
     Whether to allow model optimization techniques such as quantization,
-    speculative decoding, and kernel tuning. The default is `true`.
+    speculative decoding, and kernel tuning. The default is `true`. For a
+    numeric performance target on `requests-per-second`, model optimization
+    can use your dataset to train a speculative-decoding draft model. Before
+    you set `OptimizeModel` to `true` with such a target, create the
+    AIWorkloadConfig with a `DatasetConfig`. Otherwise, the service rejects
+    the request or the job fails. To run without a dataset, set
+    `OptimizeModel` to `false`.
     """
     compute_spec: AIRecommendationComputeSpec | AIRecommendationComputeSpecDict | None
     """
     The compute resource specification for the recommendation job. You can
     specify up to 3 instance types to consider, and optionally provide
-    capacity reservation configuration.
+    capacity reservation configuration. Use `ResourceLimits` to cap the
+    accelerator devices that a recommended deployment can use on each
+    instance type. To run the job on a SageMaker HyperPod cluster, use
+    `ClusterConfig`.
     """
     adapter_source: AIAdapterSource | AIAdapterSourceDict | None
     """
     The LoRA adapter source for the recommendation job. Specify either a
     list of model package ARNs or Amazon S3 URIs for your LoRA adapters.
     When this parameter is absent, the recommendation job runs without LoRA
-    adapter support.
+    adapter support. With LoRA adapters, a `Target` on `ttft-ms`,
+    `throughput`, or `cost` isn't applied, and a `Target` on any other
+    metric is rejected.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -4687,18 +5410,12 @@ class CreateAlgorithmInput(_SerdeShape):
 
     - The Amazon ECR path of the container and the version digest of the
       algorithm.
-
     - The hyperparameters that the algorithm supports.
-
     - The instance types that the algorithm supports for training.
-
     - Whether the algorithm supports distributed training.
-
     - The metrics that the algorithm emits to Amazon CloudWatch.
-
     - Which metrics that the algorithm emits can be used as the objective
       metric for hyperparameter tuning jobs.
-
     - The input channels that the algorithm supports for training data. For
       example, an algorithm might support `train`, `validation`, and `test`
       channels.
@@ -4710,10 +5427,8 @@ class CreateAlgorithmInput(_SerdeShape):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the algorithm supports for transform jobs and
       real-time endpoints used for inference.
-
     - The input and output content formats that the algorithm supports for
       inference.
     """
@@ -4752,18 +5467,12 @@ class CreateAlgorithmInputDict(TypedDict, total=False):
 
     - The Amazon ECR path of the container and the version digest of the
       algorithm.
-
     - The hyperparameters that the algorithm supports.
-
     - The instance types that the algorithm supports for training.
-
     - Whether the algorithm supports distributed training.
-
     - The metrics that the algorithm emits to Amazon CloudWatch.
-
     - Which metrics that the algorithm emits can be used as the objective
       metric for hyperparameter tuning jobs.
-
     - The input channels that the algorithm supports for training data. For
       example, an algorithm might support `train`, `validation`, and `test`
       channels.
@@ -4775,10 +5484,8 @@ class CreateAlgorithmInputDict(TypedDict, total=False):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the algorithm supports for transform jobs and
       real-time endpoints used for inference.
-
     - The input and output content formats that the algorithm supports for
       inference.
     """
@@ -4925,8 +5632,8 @@ class CreateAppInput(_SerdeShape):
     image created on the instance.
 
     Note:
-        The value of `InstanceType` passed as part of the `ResourceSpec` in the
-        `CreateApp` call overrides the value passed as part of the
+        The value of `InstanceType` passed as part of the `ResourceSpec` in
+        the `CreateApp` call overrides the value passed as part of the
         `ResourceSpec` configured for the user profile or the domain. If
         `InstanceType` is not specified in any of those three `ResourceSpec`
         values for a `KernelGateway` app, the `CreateApp` call fails with a
@@ -4965,8 +5672,8 @@ class CreateAppInputDict(TypedDict, total=False):
     image created on the instance.
 
     Note:
-        The value of `InstanceType` passed as part of the `ResourceSpec` in the
-        `CreateApp` call overrides the value passed as part of the
+        The value of `InstanceType` passed as part of the `ResourceSpec` in
+        the `CreateApp` call overrides the value passed as part of the
         `ResourceSpec` configured for the user profile or the domain. If
         `InstanceType` is not specified in any of those three `ResourceSpec`
         values for a `KernelGateway` app, the `CreateApp` call fails with a
@@ -5197,14 +5904,10 @@ class CreateAutoMLJobV2Input(_SerdeShape):
     formats depend on the problem type:
 
     - For tabular problem types: `S3Prefix`, `ManifestFile`.
-
     - For image classification: `S3Prefix`, `ManifestFile`,
       `AugmentedManifestFile`.
-
     - For text classification: `S3Prefix`.
-
     - For time-series forecasting: `S3Prefix`.
-
     - For text generation (LLMs fine-tuning): `S3Prefix`.
     """
     output_data_config: AutoMLOutputDataConfig | None = ...
@@ -5241,20 +5944,20 @@ class CreateAutoMLJobV2Input(_SerdeShape):
 
     Note:
         - For tabular problem types: You must either provide both the
-        `AutoMLJobObjective` and indicate the type of supervised learning
-        problem in `AutoMLProblemTypeConfig` (`TabularJobConfig.ProblemType`),
-        or none at all.
-
+          `AutoMLJobObjective` and indicate the type of supervised learning
+          problem in `AutoMLProblemTypeConfig`
+          (`TabularJobConfig.ProblemType`), or none at all.
         - For text generation problem types (LLMs fine-tuning): Fine-tuning
-        language models in Autopilot does not require setting the
-        `AutoMLJobObjective` field. Autopilot fine-tunes LLMs without
-        requiring multiple candidates to be trained and evaluated. Instead,
-        using your dataset, Autopilot directly fine-tunes your target model to
-        enhance a default objective metric, the cross-entropy loss. After
-        fine-tuning a language model, you can evaluate the quality of its
-        generated text using different metrics. For a list of the available
-        metrics, see [Metrics for fine-tuning LLMs in
-        Autopilot](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html).
+          language models in Autopilot does not require setting the
+          `AutoMLJobObjective` field. Autopilot fine-tunes LLMs without
+          requiring multiple candidates to be trained and evaluated.
+          Instead, using your dataset, Autopilot directly fine-tunes your
+          target model to enhance a default objective metric, the
+          cross-entropy loss. After fine-tuning a language model, you can
+          evaluate the quality of its generated text using different
+          metrics. For a list of the available metrics, see [Metrics for
+          fine-tuning LLMs in
+    Autopilot](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html).
     """
     model_deploy_config: ModelDeployConfig | None = ...
     """
@@ -5271,9 +5974,9 @@ class CreateAutoMLJobV2Input(_SerdeShape):
     be less than 2 GB in size.
 
     Note:
-        This attribute must not be set for the time-series forecasting problem
-        type, as Autopilot automatically splits the input dataset into training
-        and validation sets.
+        This attribute must not be set for the time-series forecasting
+        problem type, as Autopilot automatically splits the input dataset
+        into training and validation sets.
     """
     auto_ml_compute_config: AutoMLComputeConfig | None = ...
     """Specifies the compute configuration for the AutoML job V2."""
@@ -5297,14 +6000,10 @@ class CreateAutoMLJobV2InputDict(TypedDict, total=False):
     formats depend on the problem type:
 
     - For tabular problem types: `S3Prefix`, `ManifestFile`.
-
     - For image classification: `S3Prefix`, `ManifestFile`,
       `AugmentedManifestFile`.
-
     - For text classification: `S3Prefix`.
-
     - For time-series forecasting: `S3Prefix`.
-
     - For text generation (LLMs fine-tuning): `S3Prefix`.
     """
     output_data_config: AutoMLOutputDataConfig | AutoMLOutputDataConfigDict | None
@@ -5343,20 +6042,20 @@ class CreateAutoMLJobV2InputDict(TypedDict, total=False):
 
     Note:
         - For tabular problem types: You must either provide both the
-        `AutoMLJobObjective` and indicate the type of supervised learning
-        problem in `AutoMLProblemTypeConfig` (`TabularJobConfig.ProblemType`),
-        or none at all.
-
+          `AutoMLJobObjective` and indicate the type of supervised learning
+          problem in `AutoMLProblemTypeConfig`
+          (`TabularJobConfig.ProblemType`), or none at all.
         - For text generation problem types (LLMs fine-tuning): Fine-tuning
-        language models in Autopilot does not require setting the
-        `AutoMLJobObjective` field. Autopilot fine-tunes LLMs without
-        requiring multiple candidates to be trained and evaluated. Instead,
-        using your dataset, Autopilot directly fine-tunes your target model to
-        enhance a default objective metric, the cross-entropy loss. After
-        fine-tuning a language model, you can evaluate the quality of its
-        generated text using different metrics. For a list of the available
-        metrics, see [Metrics for fine-tuning LLMs in
-        Autopilot](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html).
+          language models in Autopilot does not require setting the
+          `AutoMLJobObjective` field. Autopilot fine-tunes LLMs without
+          requiring multiple candidates to be trained and evaluated.
+          Instead, using your dataset, Autopilot directly fine-tunes your
+          target model to enhance a default objective metric, the
+          cross-entropy loss. After fine-tuning a language model, you can
+          evaluate the quality of its generated text using different
+          metrics. For a list of the available metrics, see [Metrics for
+          fine-tuning LLMs in
+    Autopilot](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html).
     """
     model_deploy_config: ModelDeployConfig | ModelDeployConfigDict | None
     """
@@ -5373,9 +6072,9 @@ class CreateAutoMLJobV2InputDict(TypedDict, total=False):
     be less than 2 GB in size.
 
     Note:
-        This attribute must not be set for the time-series forecasting problem
-        type, as Autopilot automatically splits the input dataset into training
-        and validation sets.
+        This attribute must not be set for the time-series forecasting
+        problem type, as Autopilot automatically splits the input dataset
+        into training and validation sets.
     """
     auto_ml_compute_config: AutoMLComputeConfig | AutoMLComputeConfigDict | None
     """Specifies the compute configuration for the AutoML job V2."""
@@ -5553,32 +6252,29 @@ class CreateClusterInput(_SerdeShape):
     VPC](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
 
     Note:
-        When your Amazon VPC and subnets support IPv6, network communications
-        differ based on the cluster orchestration platform:
+        When your Amazon VPC and subnets support IPv6, network
+        communications differ based on the cluster orchestration platform:
 
-        - Slurm-orchestrated clusters automatically configure nodes with dual
-        IPv6 and IPv4 addresses, allowing immediate IPv6 network
-        communications.
-
+        - Slurm-orchestrated clusters automatically configure nodes with
+          dual IPv6 and IPv4 addresses, allowing immediate IPv6 network
+          communications.
         - In Amazon EKS-orchestrated clusters, nodes receive dual-stack
-        addressing, but pods can only use IPv6 when the Amazon EKS cluster is
-        explicitly IPv6-enabled. For information about deploying an IPv6
-        Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
-        Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
+          addressing, but pods can only use IPv6 when the Amazon EKS cluster
+          is explicitly IPv6-enabled. For information about deploying an
+          IPv6 Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
+    Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
 
         Additional resources for IPv6 configuration:
 
-        - For information about adding IPv6 support to your VPC, see to [IPv6
-        Support for
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
-
-        - For information about creating a new IPv6-compatible VPC, see [Amazon
-        VPC Creation
-        Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
-
-        - To configure SageMaker HyperPod with a custom Amazon VPC, see [Custom
-        Amazon VPC Setup for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
+        - For information about adding IPv6 support to your VPC, see to
+          [IPv6 Support for
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
+        - For information about creating a new IPv6-compatible VPC, see
+          [Amazon VPC Creation
+    Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
+        - To configure SageMaker HyperPod with a custom Amazon VPC, see
+          [Custom Amazon VPC Setup for SageMaker
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
     """
     tags: list[Tag] | None = ...
     """
@@ -5597,9 +6293,9 @@ class CreateClusterInput(_SerdeShape):
     orchestrator.
 
     Note:
-        If you specify the `Orchestrator` field, you must provide exactly one
-        orchestrator configuration: either `Eks` or `Slurm`. Specifying both or
-        providing an empty configuration returns a validation error.
+        If you specify the `Orchestrator` field, you must provide exactly
+        one orchestrator configuration: either `Eks` or `Slurm`. Specifying
+        both or providing an empty configuration returns a validation error.
     """
     node_recovery: str | None = ...
     """
@@ -5685,32 +6381,29 @@ class CreateClusterInputDict(TypedDict, total=False):
     VPC](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
 
     Note:
-        When your Amazon VPC and subnets support IPv6, network communications
-        differ based on the cluster orchestration platform:
+        When your Amazon VPC and subnets support IPv6, network
+        communications differ based on the cluster orchestration platform:
 
-        - Slurm-orchestrated clusters automatically configure nodes with dual
-        IPv6 and IPv4 addresses, allowing immediate IPv6 network
-        communications.
-
+        - Slurm-orchestrated clusters automatically configure nodes with
+          dual IPv6 and IPv4 addresses, allowing immediate IPv6 network
+          communications.
         - In Amazon EKS-orchestrated clusters, nodes receive dual-stack
-        addressing, but pods can only use IPv6 when the Amazon EKS cluster is
-        explicitly IPv6-enabled. For information about deploying an IPv6
-        Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
-        Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
+          addressing, but pods can only use IPv6 when the Amazon EKS cluster
+          is explicitly IPv6-enabled. For information about deploying an
+          IPv6 Amazon EKS cluster, see [Amazon EKS IPv6 Cluster
+    Deployment](https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl).
 
         Additional resources for IPv6 configuration:
 
-        - For information about adding IPv6 support to your VPC, see to [IPv6
-        Support for
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
-
-        - For information about creating a new IPv6-compatible VPC, see [Amazon
-        VPC Creation
-        Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
-
-        - To configure SageMaker HyperPod with a custom Amazon VPC, see [Custom
-        Amazon VPC Setup for SageMaker
-        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
+        - For information about adding IPv6 support to your VPC, see to
+          [IPv6 Support for
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html).
+        - For information about creating a new IPv6-compatible VPC, see
+          [Amazon VPC Creation
+    Guide](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html).
+        - To configure SageMaker HyperPod with a custom Amazon VPC, see
+          [Custom Amazon VPC Setup for SageMaker
+    HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc).
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -5729,9 +6422,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     orchestrator.
 
     Note:
-        If you specify the `Orchestrator` field, you must provide exactly one
-        orchestrator configuration: either `Eks` or `Slurm`. Specifying both or
-        providing an empty configuration returns a validation error.
+        If you specify the `Orchestrator` field, you must provide exactly
+        one orchestrator configuration: either `Eks` or `Slurm`. Specifying
+        both or providing an empty configuration returns a validation error.
     """
     node_recovery: str | None
     """
@@ -5923,11 +6616,8 @@ class CreateCompilationJobInput(_SerdeShape):
     During model compilation, Amazon SageMaker AI needs your permission to:
 
     - Read input data from an S3 bucket
-
     - Write model artifacts to an S3 bucket
-
     - Write logs to Amazon CloudWatch Logs
-
     - Publish metrics to Amazon CloudWatch
 
     You grant permissions for all of these tasks to an IAM role. To pass
@@ -5995,11 +6685,8 @@ class CreateCompilationJobInputDict(TypedDict, total=False):
     During model compilation, Amazon SageMaker AI needs your permission to:
 
     - Read input data from an S3 bucket
-
     - Write model artifacts to an S3 bucket
-
     - Write logs to Amazon CloudWatch Logs
-
     - Publish metrics to Amazon CloudWatch
 
     You grant permissions for all of these tasks to an IAM role. To pass
@@ -6323,10 +7010,10 @@ class CreateDeviceFleetInput(_SerdeShape):
     """
     Whether to create an Amazon Web Services IoT Role Alias during device
     fleet creation. The name of the role alias generated will match this
-    pattern: \"SageMakerEdge-{DeviceFleetName}\".
+    pattern: "SageMakerEdge-{DeviceFleetName}".
 
-    For example, if your device fleet is called \"demo-fleet\", the name of
-    the role alias will be \"SageMakerEdge-demo-fleet\".
+    For example, if your device fleet is called "demo-fleet", the name of
+    the role alias will be "SageMakerEdge-demo-fleet".
     """
 
 class CreateDeviceFleetInputDict(TypedDict, total=False):
@@ -6349,10 +7036,10 @@ class CreateDeviceFleetInputDict(TypedDict, total=False):
     """
     Whether to create an Amazon Web Services IoT Role Alias during device
     fleet creation. The name of the role alias generated will match this
-    pattern: \"SageMakerEdge-{DeviceFleetName}\".
+    pattern: "SageMakerEdge-{DeviceFleetName}".
 
-    For example, if your device fleet is called \"demo-fleet\", the name of
-    the role alias will be \"SageMakerEdge-demo-fleet\".
+    For example, if your device fleet is called "demo-fleet", the name of
+    the role alias will be "SageMakerEdge-demo-fleet".
     """
 
 @dataclass(kw_only=True)
@@ -6420,7 +7107,6 @@ class CreateDomainInput(_SerdeShape):
 
     - `PublicInternetOnly` - Non-EFS traffic is through a VPC managed by
       Amazon SageMaker AI, which allows direct internet access
-
     - `VpcOnly` - All traffic is through the specified VPC and subnets
     """
     home_efs_file_system_kms_key_id: str | None = ...
@@ -6507,7 +7193,6 @@ class CreateDomainInputDict(TypedDict, total=False):
 
     - `PublicInternetOnly` - Non-EFS traffic is through a VPC managed by
       Amazon SageMaker AI, which allows direct internet access
-
     - `VpcOnly` - All traffic is through the specified VPC and subnets
     """
     home_efs_file_system_kms_key_id: str | None
@@ -6747,36 +7432,33 @@ class CreateEndpointConfigInput(_SerdeShape):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
 
     The KMS key policy must grant permission to the IAM role that you
     specify in your `CreateEndpoint`, `UpdateEndpoint` requests. For more
     information, refer to the Amazon Web Services Key Management Service
-    section [Using Key Policies in Amazon Web Services
+    section[Using Key Policies in Amazon Web Services
     KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html)
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. If any of the models that you specify in the
-        `ProductionVariants` parameter use nitro-based instances with local
-        storage, the `KmsKeyId` parameter does not encrypt instance local
-        storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. If any of the models that you
+        specify in the `ProductionVariants` parameter use nitro-based
+        instances with local storage, the `KmsKeyId` parameter does not
+        encrypt instance local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
     """
     async_inference_config: AsyncInferenceConfig | None = ...
     """
@@ -6803,8 +7485,8 @@ class CreateEndpointConfigInput(_SerdeShape):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to Amazon SageMaker AI, the caller of this
-        action must have the `iam:PassRole` permission.
+        To be able to pass this role to Amazon SageMaker AI, the caller of
+        this action must have the `iam:PassRole` permission.
     """
     vpc_config: VpcConfig | None = ...
     """
@@ -6871,36 +7553,33 @@ class CreateEndpointConfigInputDict(TypedDict, total=False):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
 
     The KMS key policy must grant permission to the IAM role that you
     specify in your `CreateEndpoint`, `UpdateEndpoint` requests. For more
     information, refer to the Amazon Web Services Key Management Service
-    section [Using Key Policies in Amazon Web Services
+    section[Using Key Policies in Amazon Web Services
     KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html)
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. If any of the models that you specify in the
-        `ProductionVariants` parameter use nitro-based instances with local
-        storage, the `KmsKeyId` parameter does not encrypt instance local
-        storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. If any of the models that you
+        specify in the `ProductionVariants` parameter use nitro-based
+        instances with local storage, the `KmsKeyId` parameter does not
+        encrypt instance local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
     """
     async_inference_config: AsyncInferenceConfig | AsyncInferenceConfigDict | None
     """
@@ -6929,8 +7608,8 @@ class CreateEndpointConfigInputDict(TypedDict, total=False):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to Amazon SageMaker AI, the caller of this
-        action must have the `iam:PassRole` permission.
+        To be able to pass this role to Amazon SageMaker AI, the caller of
+        this action must have the `iam:PassRole` permission.
     """
     vpc_config: VpcConfig | VpcConfigDict | None
     """
@@ -7128,7 +7807,6 @@ class CreateFeatureGroupInput(_SerdeShape):
     The name:
 
     - Must start with an alphanumeric character.
-
     - Can only include alphanumeric characters, underscores, and hyphens.
       Spaces are not allowed.
     """
@@ -7145,7 +7823,6 @@ class CreateFeatureGroupInput(_SerdeShape):
     This name:
 
     - Must start with an alphanumeric character.
-
     - Can only contains alphanumeric characters, hyphens, underscores.
       Spaces are not allowed.
     """
@@ -7163,7 +7840,6 @@ class CreateFeatureGroupInput(_SerdeShape):
 
     - `Fractional`: `EventTime` feature values must be a Unix timestamp in
       seconds.
-
     - `String`: `EventTime` feature values must be an ISO-8601 string in the
       format. The following formats are supported `yyyy-MM-dd'T'HH:mm:ssZ`
       and `yyyy-MM-dd'T'HH:mm:ss.SSSZ` where `yyyy`, `MM`, and `dd`
@@ -7200,18 +7876,15 @@ class CreateFeatureGroupInput(_SerdeShape):
 
     - The Amazon Simple Storage Service (Amazon S3) location of an
       `OfflineStore`.
-
     - A configuration for an Amazon Web Services Glue or Amazon Web Services
       Hive data catalog.
-
     - An KMS encryption key to encrypt the Amazon S3 location used for
       `OfflineStore`. If KMS encryption key is not specified, by default we
       encrypt all data at rest using Amazon Web Services KMS key. By
       defining your [bucket-level
-      key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
+    key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
       for SSE, you can reduce Amazon Web Services KMS requests costs by up
       to 99 percent.
-
     - Format for the offline store table. Supported formats are Glue
       (Default) and [Apache Iceberg](https://iceberg.apache.org/).
 
@@ -7257,7 +7930,6 @@ class CreateFeatureGroupInputDict(TypedDict, total=False):
     The name:
 
     - Must start with an alphanumeric character.
-
     - Can only include alphanumeric characters, underscores, and hyphens.
       Spaces are not allowed.
     """
@@ -7274,7 +7946,6 @@ class CreateFeatureGroupInputDict(TypedDict, total=False):
     This name:
 
     - Must start with an alphanumeric character.
-
     - Can only contains alphanumeric characters, hyphens, underscores.
       Spaces are not allowed.
     """
@@ -7292,7 +7963,6 @@ class CreateFeatureGroupInputDict(TypedDict, total=False):
 
     - `Fractional`: `EventTime` feature values must be a Unix timestamp in
       seconds.
-
     - `String`: `EventTime` feature values must be an ISO-8601 string in the
       format. The following formats are supported `yyyy-MM-dd'T'HH:mm:ssZ`
       and `yyyy-MM-dd'T'HH:mm:ss.SSSZ` where `yyyy`, `MM`, and `dd`
@@ -7329,18 +7999,15 @@ class CreateFeatureGroupInputDict(TypedDict, total=False):
 
     - The Amazon Simple Storage Service (Amazon S3) location of an
       `OfflineStore`.
-
     - A configuration for an Amazon Web Services Glue or Amazon Web Services
       Hive data catalog.
-
     - An KMS encryption key to encrypt the Amazon S3 location used for
       `OfflineStore`. If KMS encryption key is not specified, by default we
       encrypt all data at rest using Amazon Web Services KMS key. By
       defining your [bucket-level
-      key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
+    key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
       for SSE, you can reduce Amazon Web Services KMS requests costs by up
       to 99 percent.
-
     - Format for the offline store table. Supported formats are Glue
       (Default) and [Apache Iceberg](https://iceberg.apache.org/).
 
@@ -7510,8 +8177,8 @@ class CreateGlobalInferenceGatewayInput(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role that the global inference
     gateway assumes to access your SageMaker HyperPod clusters. The role
     must be in your account and partition, and you must have `iam:PassRole`
-    permission for it. You can't change the role after you create the
-    global inference gateway.
+    permission for it. You can't change the role after you create the global
+    inference gateway.
     """
     gateways: list[GlobalInferenceGatewayMember] | None = ...
     """
@@ -7563,8 +8230,8 @@ class CreateGlobalInferenceGatewayInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the IAM role that the global inference
     gateway assumes to access your SageMaker HyperPod clusters. The role
     must be in your account and partition, and you must have `iam:PassRole`
-    permission for it. You can't change the role after you create the
-    global inference gateway.
+    permission for it. You can't change the role after you create the global
+    inference gateway.
     """
     gateways: (
         Sequence[GlobalInferenceGatewayMember | GlobalInferenceGatewayMemberDict] | None
@@ -7931,9 +8598,9 @@ class CreateHyperParameterTuningJobInput(_SerdeShape):
     the objective metric is returned as the overall best training job.
 
     Note:
-        All training jobs launched by parent hyperparameter tuning jobs and the
-        new hyperparameter tuning jobs count against the limit of training jobs
-        for the tuning job.
+        All training jobs launched by parent hyperparameter tuning jobs and
+        the new hyperparameter tuning jobs count against the limit of
+        training jobs for the tuning job.
     """
     tags: list[Tag] | None = ...
     """
@@ -7951,28 +8618,29 @@ class CreateHyperParameterTuningJobInput(_SerdeShape):
     Configures SageMaker Automatic model tuning (AMT) to automatically find
     optimal parameters for the following fields:
 
-    - [ParameterRanges](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-ParameterRanges):
+    -
+    [ParameterRanges](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-ParameterRanges):
       The names and ranges of parameters that a hyperparameter tuning job
       can optimize.
-
-    - [ResourceLimits](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html):
+    -
+    [ResourceLimits](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html):
       The maximum resources that can be used for a training job. These
       resources include the maximum number of training jobs, the maximum
       runtime of a tuning job, and the maximum number of training jobs to
       run at the same time.
-
-    - [TrainingJobEarlyStoppingType](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-TrainingJobEarlyStoppingType):
+    -
+    [TrainingJobEarlyStoppingType](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-TrainingJobEarlyStoppingType):
       A flag that specifies whether or not to use early stopping for
       training jobs launched by a hyperparameter tuning job.
-
-    - [RetryStrategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-RetryStrategy):
+    -
+    [RetryStrategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-RetryStrategy):
       The number of times to retry a training job.
-
-    - [Strategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html):
+    -
+    [Strategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html):
       Specifies how hyperparameter tuning chooses the combinations of
       hyperparameter values to use for the training jobs that it launches.
-
-    - [ConvergenceDetected](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ConvergenceDetected.html):
+    -
+    [ConvergenceDetected](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ConvergenceDetected.html):
       A flag to indicate that Automatic model tuning (AMT) has detected
       model convergence.
     """
@@ -8044,9 +8712,9 @@ class CreateHyperParameterTuningJobInputDict(TypedDict, total=False):
     the objective metric is returned as the overall best training job.
 
     Note:
-        All training jobs launched by parent hyperparameter tuning jobs and the
-        new hyperparameter tuning jobs count against the limit of training jobs
-        for the tuning job.
+        All training jobs launched by parent hyperparameter tuning jobs and
+        the new hyperparameter tuning jobs count against the limit of
+        training jobs for the tuning job.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -8064,28 +8732,29 @@ class CreateHyperParameterTuningJobInputDict(TypedDict, total=False):
     Configures SageMaker Automatic model tuning (AMT) to automatically find
     optimal parameters for the following fields:
 
-    - [ParameterRanges](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-ParameterRanges):
+    -
+    [ParameterRanges](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-ParameterRanges):
       The names and ranges of parameters that a hyperparameter tuning job
       can optimize.
-
-    - [ResourceLimits](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html):
+    -
+    [ResourceLimits](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html):
       The maximum resources that can be used for a training job. These
       resources include the maximum number of training jobs, the maximum
       runtime of a tuning job, and the maximum number of training jobs to
       run at the same time.
-
-    - [TrainingJobEarlyStoppingType](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-TrainingJobEarlyStoppingType):
+    -
+    [TrainingJobEarlyStoppingType](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html#sagemaker-Type-HyperParameterTuningJobConfig-TrainingJobEarlyStoppingType):
       A flag that specifies whether or not to use early stopping for
       training jobs launched by a hyperparameter tuning job.
-
-    - [RetryStrategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-RetryStrategy):
+    -
+    [RetryStrategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-RetryStrategy):
       The number of times to retry a training job.
-
-    - [Strategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html):
+    -
+    [Strategy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html):
       Specifies how hyperparameter tuning chooses the combinations of
       hyperparameter values to use for the training jobs that it launches.
-
-    - [ConvergenceDetected](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ConvergenceDetected.html):
+    -
+    [ConvergenceDetected](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ConvergenceDetected.html):
       A flag to indicate that Automatic model tuning (AMT) has detected
       model convergence.
     """
@@ -8171,7 +8840,8 @@ class CreateImageVersionInput(_SerdeShape):
     The registry path of the container image to use as the starting point
     for this version. The path is an Amazon ECR URI in the following format:
 
-    `<acct-id>.dkr.ecr.<region>.amazonaws.com/<repo-name[:tag] or [@digest]>`
+    `<acct-id>.dkr.ecr.<region>.amazonaws.com/<repo-name[:tag] or
+    [@digest]>`
     """
     client_token: str | None = ...
     """
@@ -8191,13 +8861,10 @@ class CreateImageVersionInput(_SerdeShape):
 
     - `NOT_PROVIDED`: The maintainers did not provide a status for image
       version stability.
-
     - `STABLE`: The image version is stable.
-
     - `TO_BE_ARCHIVED`: The image version is set to be archived. Custom
       image versions that are set to be archived are automatically archived
       after three months.
-
     - `ARCHIVED`: The image version is archived. Archived image versions are
       not searchable and are no longer actively supported.
     """
@@ -8207,10 +8874,8 @@ class CreateImageVersionInput(_SerdeShape):
 
     - `TRAINING`: The image version is compatible with SageMaker AI training
       jobs.
-
     - `INFERENCE`: The image version is compatible with SageMaker AI
       inference jobs.
-
     - `NOTEBOOK_KERNEL`: The image version is compatible with SageMaker AI
       notebook kernels.
     """
@@ -8223,7 +8888,6 @@ class CreateImageVersionInput(_SerdeShape):
     Indicates CPU or GPU compatibility.
 
     - `CPU`: The image version is compatible with CPU.
-
     - `GPU`: The image version is compatible with GPU.
     """
     horovod: bool | None = ...
@@ -8239,7 +8903,8 @@ class CreateImageVersionInputDict(TypedDict, total=False):
     The registry path of the container image to use as the starting point
     for this version. The path is an Amazon ECR URI in the following format:
 
-    `<acct-id>.dkr.ecr.<region>.amazonaws.com/<repo-name[:tag] or [@digest]>`
+    `<acct-id>.dkr.ecr.<region>.amazonaws.com/<repo-name[:tag] or
+    [@digest]>`
     """
     client_token: str | None
     """
@@ -8259,13 +8924,10 @@ class CreateImageVersionInputDict(TypedDict, total=False):
 
     - `NOT_PROVIDED`: The maintainers did not provide a status for image
       version stability.
-
     - `STABLE`: The image version is stable.
-
     - `TO_BE_ARCHIVED`: The image version is set to be archived. Custom
       image versions that are set to be archived are automatically archived
       after three months.
-
     - `ARCHIVED`: The image version is archived. Archived image versions are
       not searchable and are no longer actively supported.
     """
@@ -8275,10 +8937,8 @@ class CreateImageVersionInputDict(TypedDict, total=False):
 
     - `TRAINING`: The image version is compatible with SageMaker AI training
       jobs.
-
     - `INFERENCE`: The image version is compatible with SageMaker AI
       inference jobs.
-
     - `NOTEBOOK_KERNEL`: The image version is compatible with SageMaker AI
       notebook kernels.
     """
@@ -8291,7 +8951,6 @@ class CreateImageVersionInputDict(TypedDict, total=False):
     Indicates CPU or GPU compatibility.
 
     - `CPU`: The image version is compatible with CPU.
-
     - `GPU`: The image version is compatible with GPU.
     """
     horovod: bool | None
@@ -8424,7 +9083,7 @@ class CreateInferenceExperimentInput(_SerdeShape):
 
     - `ShadowMode`: You can use this type to validate a shadow variant. For
       more information, see [Shadow
-      tests](https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html).
+    tests](https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html).
     """
     schedule: InferenceExperimentSchedule | None = ...
     """
@@ -8482,7 +9141,7 @@ class CreateInferenceExperimentInput(_SerdeShape):
 
     - Amazon Resource Name (ARN) of a KMS key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - KMS key Alias
 
@@ -8494,8 +9153,8 @@ class CreateInferenceExperimentInput(_SerdeShape):
 
     If you use a KMS key ID or an alias of your KMS key, the Amazon
     SageMaker execution role must include permissions to call `kms:Encrypt`.
-    If you don't provide a KMS key ID, Amazon SageMaker uses the default
-    KMS key for Amazon S3 for your role's account. Amazon SageMaker uses
+    If you don't provide a KMS key ID, Amazon SageMaker uses the default KMS
+    key for Amazon S3 for your role's account. Amazon SageMaker uses
     server-side encryption with KMS managed keys for `OutputDataConfig`. If
     you use a bucket policy with an `s3:PutObject` permission that only
     allows objects with server-side encryption, set the condition key of
@@ -8530,7 +9189,7 @@ class CreateInferenceExperimentInputDict(TypedDict, total=False):
 
     - `ShadowMode`: You can use this type to validate a shadow variant. For
       more information, see [Shadow
-      tests](https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html).
+    tests](https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html).
     """
     schedule: InferenceExperimentSchedule | InferenceExperimentScheduleDict | None
     """
@@ -8592,7 +9251,7 @@ class CreateInferenceExperimentInputDict(TypedDict, total=False):
 
     - Amazon Resource Name (ARN) of a KMS key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - KMS key Alias
 
@@ -8604,8 +9263,8 @@ class CreateInferenceExperimentInputDict(TypedDict, total=False):
 
     If you use a KMS key ID or an alias of your KMS key, the Amazon
     SageMaker execution role must include permissions to call `kms:Encrypt`.
-    If you don't provide a KMS key ID, Amazon SageMaker uses the default
-    KMS key for Amazon S3 for your role's account. Amazon SageMaker uses
+    If you don't provide a KMS key ID, Amazon SageMaker uses the default KMS
+    key for Amazon S3 for your role's account. Amazon SageMaker uses
     server-side encryption with KMS managed keys for `OutputDataConfig`. If
     you use a bucket policy with an `s3:PutObject` permission that only
     allows objects with server-side encryption, set the condition key of
@@ -8952,42 +9611,38 @@ class CreateLabelingJobInput(_SerdeShape):
     worker assigns to the object. The `LabelAttributeName` must meet the
     following requirements.
 
-    - The name can't end with \"-metadata\".
+    - The name can't end with "-metadata".
 
     - If you are using one of the [built-in task
-      types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
-      or one of the following, the attribute name *must* end with \"-ref\".
+    types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
+      or one of the following, the attribute name *must* end with "-ref".
 
       - Image semantic segmentation (`SemanticSegmentation)` and adjustment
         (`AdjustmentSemanticSegmentation`) labeling jobs for this task type.
         One exception is that verification
-        (`VerificationSemanticSegmentation`) *must not* end with -\"ref\".
-
+        (`VerificationSemanticSegmentation`) *must not* end with -"ref".
       - Video frame object detection (`VideoObjectDetection`), and
         adjustment and verification (`AdjustmentVideoObjectDetection`)
         labeling jobs for this task type.
-
       - Video frame object tracking (`VideoObjectTracking`), and adjustment
         and verification (`AdjustmentVideoObjectTracking`) labeling jobs for
         this task type.
-
       - 3D point cloud semantic segmentation
         (`3DPointCloudSemanticSegmentation`), and adjustment and
         verification (`Adjustment3DPointCloudSemanticSegmentation`) labeling
         jobs for this task type.
-
       - 3D point cloud object tracking (`3DPointCloudObjectTracking`), and
         adjustment and verification (`Adjustment3DPointCloudObjectTracking`)
         labeling jobs for this task type.
 
     Warning:
-        If you are creating an adjustment or verification labeling job, you must
-        use a *different* `LabelAttributeName` than the one used in the original
-        labeling job. The original labeling job is the Ground Truth labeling job
-        that produced the labels that you want verified or adjusted. To learn
-        more about adjustment and verification labeling jobs, see [Verify and
-        Adjust
-        Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
+        If you are creating an adjustment or verification labeling job, you
+        must use a *different* `LabelAttributeName` than the one used in the
+        original labeling job. The original labeling job is the Ground Truth
+        labeling job that produced the labels that you want verified or
+        adjusted. To learn more about adjustment and verification labeling
+        jobs, see [Verify and Adjust
+    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
     """
     input_config: LabelingJobInputConfig | None = ...
     """
@@ -9002,7 +9657,6 @@ class CreateLabelingJobInput(_SerdeShape):
       labeling job. If you do not specify and SNS input topic ARN, Ground
       Truth will create a one-time labeling job that stops after all data
       objects in the input manifest file have been labeled.
-
     - Use `S3DataSource` to specify an input manifest file for both
       streaming and one-time labeling jobs. Adding an `S3DataSource` is
       optional if you use `SnsDataSource` to create a streaming labeling
@@ -9040,11 +9694,12 @@ class CreateLabelingJobInput(_SerdeShape):
     For named entity recognition jobs, in addition to `"labels"`, you must
     provide worker instructions in the label category configuration file
     using the `"instructions"` parameter:
-    `"instructions": {"shortInstruction":"<h1>Add header</h1><p>Add Instructions</p>", "fullInstruction":"<p>Add additional instructions.</p>"}`.
+    `"instructions": {"shortInstruction":"<h1>Add header</h1><p>Add
+    Instructions</p>", "fullInstruction":"<p>Add additional
+    instructions.</p>"}`.
     For details and an example, see [Create a Named Entity Recognition
     Labeling Job
-    (API)](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-named-entity-recg.html#sms-creating-ner-api)
-    .
+    (API)](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-named-entity-recg.html#sms-creating-ner-api).
 
     For all other [built-in task
     types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
@@ -9058,7 +9713,8 @@ class CreateLabelingJobInput(_SerdeShape):
 
     `"document-version": "2018-11-28",`
 
-    `"labels": [{"label": "label_1"},{"label": "label_2"},...{"label": "label_n"}]`
+    `"labels": [{"label": "label_1"},{"label": "label_2"},...{"label":
+    "label_n"}]`
 
     `}`
 
@@ -9068,14 +9724,12 @@ class CreateLabelingJobInput(_SerdeShape):
       multi-label) you must specify at least two label categories. For all
       other task types, the minimum number of label categories required is
       one.
-
     - Each label category must be unique, you cannot specify duplicate label
       categories.
-
     - If you create a 3D point cloud or video frame adjustment or
       verification labeling job, you must include `auditLabelAttributeName`
       in the label category configuration. Use this parameter to enter the
-      [`LabelAttributeName`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLabelingJob.html#sagemaker-CreateLabelingJob-request-LabelAttributeName)
+    [`LabelAttributeName`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLabelingJob.html#sagemaker-CreateLabelingJob-request-LabelAttributeName)
       of the labeling job you want to adjust or verify annotations of.
     """
     stopping_conditions: LabelingJobStoppingConditions | None = ...
@@ -9118,42 +9772,38 @@ class CreateLabelingJobInputDict(TypedDict, total=False):
     worker assigns to the object. The `LabelAttributeName` must meet the
     following requirements.
 
-    - The name can't end with \"-metadata\".
+    - The name can't end with "-metadata".
 
     - If you are using one of the [built-in task
-      types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
-      or one of the following, the attribute name *must* end with \"-ref\".
+    types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
+      or one of the following, the attribute name *must* end with "-ref".
 
       - Image semantic segmentation (`SemanticSegmentation)` and adjustment
         (`AdjustmentSemanticSegmentation`) labeling jobs for this task type.
         One exception is that verification
-        (`VerificationSemanticSegmentation`) *must not* end with -\"ref\".
-
+        (`VerificationSemanticSegmentation`) *must not* end with -"ref".
       - Video frame object detection (`VideoObjectDetection`), and
         adjustment and verification (`AdjustmentVideoObjectDetection`)
         labeling jobs for this task type.
-
       - Video frame object tracking (`VideoObjectTracking`), and adjustment
         and verification (`AdjustmentVideoObjectTracking`) labeling jobs for
         this task type.
-
       - 3D point cloud semantic segmentation
         (`3DPointCloudSemanticSegmentation`), and adjustment and
         verification (`Adjustment3DPointCloudSemanticSegmentation`) labeling
         jobs for this task type.
-
       - 3D point cloud object tracking (`3DPointCloudObjectTracking`), and
         adjustment and verification (`Adjustment3DPointCloudObjectTracking`)
         labeling jobs for this task type.
 
     Warning:
-        If you are creating an adjustment or verification labeling job, you must
-        use a *different* `LabelAttributeName` than the one used in the original
-        labeling job. The original labeling job is the Ground Truth labeling job
-        that produced the labels that you want verified or adjusted. To learn
-        more about adjustment and verification labeling jobs, see [Verify and
-        Adjust
-        Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
+        If you are creating an adjustment or verification labeling job, you
+        must use a *different* `LabelAttributeName` than the one used in the
+        original labeling job. The original labeling job is the Ground Truth
+        labeling job that produced the labels that you want verified or
+        adjusted. To learn more about adjustment and verification labeling
+        jobs, see [Verify and Adjust
+    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
     """
     input_config: LabelingJobInputConfig | LabelingJobInputConfigDict | None
     """
@@ -9168,7 +9818,6 @@ class CreateLabelingJobInputDict(TypedDict, total=False):
       labeling job. If you do not specify and SNS input topic ARN, Ground
       Truth will create a one-time labeling job that stops after all data
       objects in the input manifest file have been labeled.
-
     - Use `S3DataSource` to specify an input manifest file for both
       streaming and one-time labeling jobs. Adding an `S3DataSource` is
       optional if you use `SnsDataSource` to create a streaming labeling
@@ -9206,11 +9855,12 @@ class CreateLabelingJobInputDict(TypedDict, total=False):
     For named entity recognition jobs, in addition to `"labels"`, you must
     provide worker instructions in the label category configuration file
     using the `"instructions"` parameter:
-    `"instructions": {"shortInstruction":"<h1>Add header</h1><p>Add Instructions</p>", "fullInstruction":"<p>Add additional instructions.</p>"}`.
+    `"instructions": {"shortInstruction":"<h1>Add header</h1><p>Add
+    Instructions</p>", "fullInstruction":"<p>Add additional
+    instructions.</p>"}`.
     For details and an example, see [Create a Named Entity Recognition
     Labeling Job
-    (API)](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-named-entity-recg.html#sms-creating-ner-api)
-    .
+    (API)](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-named-entity-recg.html#sms-creating-ner-api).
 
     For all other [built-in task
     types](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html)
@@ -9224,7 +9874,8 @@ class CreateLabelingJobInputDict(TypedDict, total=False):
 
     `"document-version": "2018-11-28",`
 
-    `"labels": [{"label": "label_1"},{"label": "label_2"},...{"label": "label_n"}]`
+    `"labels": [{"label": "label_1"},{"label": "label_2"},...{"label":
+    "label_n"}]`
 
     `}`
 
@@ -9234,14 +9885,12 @@ class CreateLabelingJobInputDict(TypedDict, total=False):
       multi-label) you must specify at least two label categories. For all
       other task types, the minimum number of label categories required is
       one.
-
     - Each label category must be unique, you cannot specify duplicate label
       categories.
-
     - If you create a 3D point cloud or video frame adjustment or
       verification labeling job, you must include `auditLabelAttributeName`
       in the label category configuration. Use this parameter to enter the
-      [`LabelAttributeName`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLabelingJob.html#sagemaker-CreateLabelingJob-request-LabelAttributeName)
+    [`LabelAttributeName`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLabelingJob.html#sagemaker-CreateLabelingJob-request-LabelAttributeName)
       of the labeling job you want to adjust or verify annotations of.
     """
     stopping_conditions: (
@@ -9417,8 +10066,8 @@ class CreateMlflowAppInput(_SerdeShape):
     Specifies the fine-grained access control (FGAC) configuration for the
     MLflow App, including whether FGAC is enabled and the Platform Admin. To
     enable FGAC when you create the app, set `Status` to `ENABLED` and
-    specify an `AdminPrincipalArn`. If you don't specify this parameter,
-    the app doesn't use FGAC.
+    specify an `AdminPrincipalArn`. If you don't specify this parameter, the
+    app doesn't use FGAC.
     """
     model_registration_mode: str | None = ...
     """
@@ -9480,8 +10129,8 @@ class CreateMlflowAppInputDict(TypedDict, total=False):
     Specifies the fine-grained access control (FGAC) configuration for the
     MLflow App, including whether FGAC is enabled and the Platform Admin. To
     enable FGAC when you create the app, set `Status` to `ENABLED` and
-    specify an `AdminPrincipalArn`. If you don't specify this parameter,
-    the app doesn't use FGAC.
+    specify an `AdminPrincipalArn`. If you don't specify this parameter, the
+    app doesn't use FGAC.
     """
     model_registration_mode: str | None
     """
@@ -9857,11 +10506,8 @@ class CreateModelCardInput(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -9892,11 +10538,8 @@ class CreateModelCardInputDict(TypedDict, total=False):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -10058,8 +10701,8 @@ class CreateModelInput(_SerdeShape):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to SageMaker, the caller of this API must
-        have the `iam:PassRole` permission.
+        To be able to pass this role to SageMaker, the caller of this API
+        must have the `iam:PassRole` permission.
     """
     tags: list[Tag] | None = ...
     """
@@ -10117,8 +10760,8 @@ class CreateModelInputDict(TypedDict, total=False):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to SageMaker, the caller of this API must
-        have the `iam:PassRole` permission.
+        To be able to pass this role to SageMaker, the caller of this API
+        must have the `iam:PassRole` permission.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -10322,10 +10965,8 @@ class CreateModelPackageInput(_SerdeShape):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the model package supports for transform jobs
       and real-time endpoints used for inference.
-
     - The input and output content formats that the model package supports
       for inference.
     """
@@ -10390,7 +11031,7 @@ class CreateModelPackageInput(_SerdeShape):
     `"TEXT_GENERATION"` |`"IMAGE_SEGMENTATION"` | `"FILL_MASK"` |
     `"CLASSIFICATION"` | `"REGRESSION"` | `"OTHER"`.
 
-    Specify \"OTHER\" if none of the tasks listed fit your use case.
+    Specify "OTHER" if none of the tasks listed fit your use case.
     """
     sample_payload_url: str | None = ...
     """
@@ -10483,10 +11124,8 @@ class CreateModelPackageInputDict(TypedDict, total=False):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the model package supports for transform jobs
       and real-time endpoints used for inference.
-
     - The input and output content formats that the model package supports
       for inference.
     """
@@ -10557,7 +11196,7 @@ class CreateModelPackageInputDict(TypedDict, total=False):
     `"TEXT_GENERATION"` |`"IMAGE_SEGMENTATION"` | `"FILL_MASK"` |
     `"CLASSIFICATION"` | `"REGRESSION"` | `"OTHER"`.
 
-    Specify \"OTHER\" if none of the tasks listed fit your use case.
+    Specify "OTHER" if none of the tasks listed fit your use case.
     """
     sample_payload_url: str | None
     """
@@ -10918,9 +11557,9 @@ class CreateNotebookInstanceInput(_SerdeShape):
 
     Note:
         Lifecycle configurations need root access to be able to set up a
-        notebook instance. Because of this, lifecycle configurations associated
-        with a notebook instance always run with root access even if you disable
-        root access for users.
+        notebook instance. Because of this, lifecycle configurations
+        associated with a notebook instance always run with root access even
+        if you disable root access for users.
     """
     platform_identifier: str | None = ...
     """
@@ -11053,9 +11692,9 @@ class CreateNotebookInstanceInputDict(TypedDict, total=False):
 
     Note:
         Lifecycle configurations need root access to be able to set up a
-        notebook instance. Because of this, lifecycle configurations associated
-        with a notebook instance always run with root access even if you disable
-        root access for users.
+        notebook instance. Because of this, lifecycle configurations
+        associated with a notebook instance always run with root access even
+        if you disable root access for users.
     """
     platform_identifier: str | None
     """
@@ -11168,11 +11807,8 @@ class CreateOptimizationJobInput(_SerdeShape):
     During model optimization, Amazon SageMaker AI needs your permission to:
 
     - Read input data from an S3 bucket
-
     - Write model artifacts to an S3 bucket
-
     - Write logs to Amazon CloudWatch Logs
-
     - Publish metrics to Amazon CloudWatch
 
     You grant permissions for all of these tasks to an IAM role. To pass
@@ -11260,11 +11896,8 @@ class CreateOptimizationJobInputDict(TypedDict, total=False):
     During model optimization, Amazon SageMaker AI needs your permission to:
 
     - Read input data from an S3 bucket
-
     - Write model artifacts to an S3 bucket
-
     - Write logs to Amazon CloudWatch Logs
-
     - Publish metrics to Amazon CloudWatch
 
     You grant permissions for all of these tasks to an IAM role. To pass
@@ -11395,7 +12028,6 @@ class CreatePartnerAppInput(_SerdeShape):
 
     - `IAM`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM identity.
-
     - `IDC`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM Identity Center identity. Specify the Identity Center
       instance to use in `IdcConfig`.
@@ -11467,7 +12099,6 @@ class CreatePartnerAppInputDict(TypedDict, total=False):
 
     - `IAM`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM identity.
-
     - `IDC`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM Identity Center identity. Specify the Identity Center
       instance to use in `IdcConfig`.
@@ -11536,674 +12167,3 @@ class CreatePartnerAppPresignedUrlInputDict(TypedDict, total=False):
     Indicates how long the Amazon SageMaker Partner AI App session can be
     accessed for after logging in.
     """
-
-@dataclass(kw_only=True)
-class CreatePartnerAppPresignedUrlOutput(_SerdeShape):
-    """Dataclass for CreatePartnerAppPresignedUrlOutput structure."""
-
-    url: str | None = ...
-    """
-    The presigned URL that you can use to access the SageMaker Partner AI
-    App.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePipelineInput(_SerdeShape):
-    """Dataclass for CreatePipelineInput structure."""
-
-    pipeline_name: str | None = ...
-    """The name of the pipeline."""
-    pipeline_display_name: str | None = ...
-    """The display name of the pipeline."""
-    pipeline_definition: str | None = ...
-    """
-    The [JSON pipeline
-    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
-    of the pipeline.
-    """
-    pipeline_definition_s3_location: PipelineDefinitionS3Location | None = ...
-    """
-    The location of the pipeline definition stored in Amazon S3. If
-    specified, SageMaker will retrieve the pipeline definition from this
-    location.
-    """
-    pipeline_description: str | None = ...
-    """A description of the pipeline."""
-    client_request_token: str | None = ...
-    """
-    A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the operation. An idempotent operation completes no more
-    than one time.
-
-    This field is autopopulated if not provided.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the role used by the pipeline to
-    access and create resources.
-    """
-    tags: list[Tag] | None = ...
-    """A list of tags to apply to the created pipeline."""
-    parallelism_configuration: ParallelismConfiguration | None = ...
-    """
-    This is the configuration that controls the parallelism of the pipeline.
-    If specified, it applies to all runs of this pipeline by default.
-    """
-    pipeline_version_aliases: list[str] | None = ...
-    """
-    The aliases to assign to the first version of the pipeline. You can use
-    an alias instead of a pipeline version ID to start an execution,
-    describe the pipeline, or list its executions. Each alias can contain
-    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
-    and can't consist of numbers only. An alias must be unique within the
-    pipeline, and a version can have up to 10 aliases.
-    """
-
-class CreatePipelineInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePipelineInput`."""
-
-    pipeline_name: str | None
-    """The name of the pipeline."""
-    pipeline_display_name: str | None
-    """The display name of the pipeline."""
-    pipeline_definition: str | None
-    """
-    The [JSON pipeline
-    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
-    of the pipeline.
-    """
-    pipeline_definition_s3_location: (
-        PipelineDefinitionS3Location | PipelineDefinitionS3LocationDict | None
-    )
-    """
-    The location of the pipeline definition stored in Amazon S3. If
-    specified, SageMaker will retrieve the pipeline definition from this
-    location.
-    """
-    pipeline_description: str | None
-    """A description of the pipeline."""
-    client_request_token: str | None
-    """
-    A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the operation. An idempotent operation completes no more
-    than one time.
-
-    This field is autopopulated if not provided.
-    """
-    role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the role used by the pipeline to
-    access and create resources.
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """A list of tags to apply to the created pipeline."""
-    parallelism_configuration: (
-        ParallelismConfiguration | ParallelismConfigurationDict | None
-    )
-    """
-    This is the configuration that controls the parallelism of the pipeline.
-    If specified, it applies to all runs of this pipeline by default.
-    """
-    pipeline_version_aliases: Sequence[str] | None
-    """
-    The aliases to assign to the first version of the pipeline. You can use
-    an alias instead of a pipeline version ID to start an execution,
-    describe the pipeline, or list its executions. Each alias can contain
-    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
-    and can't consist of numbers only. An alias must be unique within the
-    pipeline, and a version can have up to 10 aliases.
-    """
-
-@dataclass(kw_only=True)
-class CreatePipelineOutput(_SerdeShape):
-    """Dataclass for CreatePipelineOutput structure."""
-
-    pipeline_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the created pipeline."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedDomainUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedDomainUrlInput structure."""
-
-    domain_id: str | None = ...
-    """The domain ID."""
-    user_profile_name: str | None = ...
-    """The name of the UserProfile to sign-in as."""
-    session_expiration_duration_in_seconds: int | None = ...
-    """
-    The session expiration duration in seconds. This value defaults to
-    43200.
-    """
-    expires_in_seconds: int | None = ...
-    """
-    The number of seconds until the pre-signed URL expires. This value
-    defaults to 300.
-    """
-    space_name: str | None = ...
-    """The name of the space."""
-    landing_uri: str | None = ...
-    """
-    The landing page that the user is directed to when accessing the
-    presigned URL. Using this value, users can access Studio or Studio
-    Classic, even if it is not the default experience for the domain. The
-    supported values are:
-
-    - `studio::relative/path`: Directs users to the relative path in Studio.
-
-    - `app:JupyterServer:relative/path`: Directs users to the relative path
-      in the Studio Classic application.
-
-    - `app:JupyterLab:relative/path`: Directs users to the relative path in
-      the JupyterLab application.
-
-    - `app:RStudioServerPro:relative/path`: Directs users to the relative
-      path in the RStudio application.
-
-    - `app:CodeEditor:relative/path`: Directs users to the relative path in
-      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
-      application.
-
-    - `app:Canvas:relative/path`: Directs users to the relative path in the
-      Canvas application.
-    """
-
-class CreatePresignedDomainUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedDomainUrlInput`."""
-
-    domain_id: str | None
-    """The domain ID."""
-    user_profile_name: str | None
-    """The name of the UserProfile to sign-in as."""
-    session_expiration_duration_in_seconds: int | None
-    """
-    The session expiration duration in seconds. This value defaults to
-    43200.
-    """
-    expires_in_seconds: int | None
-    """
-    The number of seconds until the pre-signed URL expires. This value
-    defaults to 300.
-    """
-    space_name: str | None
-    """The name of the space."""
-    landing_uri: str | None
-    """
-    The landing page that the user is directed to when accessing the
-    presigned URL. Using this value, users can access Studio or Studio
-    Classic, even if it is not the default experience for the domain. The
-    supported values are:
-
-    - `studio::relative/path`: Directs users to the relative path in Studio.
-
-    - `app:JupyterServer:relative/path`: Directs users to the relative path
-      in the Studio Classic application.
-
-    - `app:JupyterLab:relative/path`: Directs users to the relative path in
-      the JupyterLab application.
-
-    - `app:RStudioServerPro:relative/path`: Directs users to the relative
-      path in the RStudio application.
-
-    - `app:CodeEditor:relative/path`: Directs users to the relative path in
-      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
-      application.
-
-    - `app:Canvas:relative/path`: Directs users to the relative path in the
-      Canvas application.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedDomainUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedDomainUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """The presigned URL."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowAppUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowAppUrlInput structure."""
-
-    arn: str | None = ...
-    """The ARN of the MLflow App to connect to your MLflow UI."""
-    expires_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-
-class CreatePresignedMlflowAppUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedMlflowAppUrlInput`."""
-
-    arn: str | None
-    """The ARN of the MLflow App to connect to your MLflow UI."""
-    expires_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowAppUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowAppUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A presigned URL with an authorization token."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowTrackingServerUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowTrackingServerUrlInput structure."""
-
-    tracking_server_name: str | None = ...
-    """The name of the tracking server to connect to your MLflow UI."""
-    expires_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None = ...
-    """The duration in seconds that your MLflow UI session is valid."""
-
-class CreatePresignedMlflowTrackingServerUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedMlflowTrackingServerUrlInput`."""
-
-    tracking_server_name: str | None
-    """The name of the tracking server to connect to your MLflow UI."""
-    expires_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None
-    """The duration in seconds that your MLflow UI session is valid."""
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowTrackingServerUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowTrackingServerUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A presigned URL with an authorization token."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedNotebookInstanceUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedNotebookInstanceUrlInput structure."""
-
-    notebook_instance_name: str | None = ...
-    """The name of the notebook instance."""
-    session_expiration_duration_in_seconds: int | None = ...
-    """The duration of the session, in seconds. The default is 12 hours."""
-
-class CreatePresignedNotebookInstanceUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedNotebookInstanceUrlInput`."""
-
-    notebook_instance_name: str | None
-    """The name of the notebook instance."""
-    session_expiration_duration_in_seconds: int | None
-    """The duration of the session, in seconds. The default is 12 hours."""
-
-@dataclass(kw_only=True)
-class CreatePresignedNotebookInstanceUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedNotebookInstanceUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A JSON object that contains the URL string."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateProcessingJobInput(_SerdeShape):
-    """Dataclass for CreateProcessingJobInput structure."""
-
-    processing_inputs: list[ProcessingInput] | None = ...
-    """
-    An array of inputs configuring the data to download into the processing
-    container.
-    """
-    processing_output_config: ProcessingOutputConfig | None = ...
-    """Output configuration for the processing job."""
-    processing_job_name: str | None = ...
-    """
-    The name of the processing job. The name must be unique within an Amazon
-    Web Services Region in the Amazon Web Services account.
-    """
-    processing_resources: ProcessingResources | None = ...
-    """
-    Identifies the resources, ML compute instances, and ML storage volumes
-    to deploy for a processing job. In distributed training, you specify
-    more than one instance.
-    """
-    stopping_condition: ProcessingStoppingCondition | None = ...
-    """The time limit for how long the processing job is allowed to run."""
-    app_specification: AppSpecification | None = ...
-    """Configures the processing job to run a specified Docker container image."""
-    environment: dict[str, str] | None = ...
-    """
-    The environment variables to set in the Docker container. Up to 100 key
-    and values entries in the map are supported.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of the
-        shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by security-sensitive information included in the request
-        environment variable or plain text fields.
-    """
-    network_config: NetworkConfig | None = ...
-    """
-    Networking options for a processing job, such as whether to allow
-    inbound and outbound network calls to and from processing containers,
-    and the VPC subnets and security groups to use for VPC-enabled
-    processing jobs.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
-    assume to perform tasks on your behalf.
-    """
-    tags: list[Tag] | None = ...
-    """
-    (Optional) An array of key-value pairs. For more information, see [Using
-    Cost Allocation
-    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
-    in the *Amazon Web Services Billing and Cost Management User Guide*.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential exposure,
-        unauthorized access, or compromise of your sensitive data if caused by
-        security-sensitive information included in the request tag variable or
-        plain text fields.
-    """
-    experiment_config: ExperimentConfig | None = ...
-    """
-    Associates a SageMaker job as a trial component with an experiment and
-    trial. Specified when you call the following APIs:
-
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
-    """
-
-class CreateProcessingJobInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateProcessingJobInput`."""
-
-    processing_inputs: Sequence[ProcessingInput | ProcessingInputDict] | None
-    """
-    An array of inputs configuring the data to download into the processing
-    container.
-    """
-    processing_output_config: ProcessingOutputConfig | ProcessingOutputConfigDict | None
-    """Output configuration for the processing job."""
-    processing_job_name: str | None
-    """
-    The name of the processing job. The name must be unique within an Amazon
-    Web Services Region in the Amazon Web Services account.
-    """
-    processing_resources: ProcessingResources | ProcessingResourcesDict | None
-    """
-    Identifies the resources, ML compute instances, and ML storage volumes
-    to deploy for a processing job. In distributed training, you specify
-    more than one instance.
-    """
-    stopping_condition: (
-        ProcessingStoppingCondition | ProcessingStoppingConditionDict | None
-    )
-    """The time limit for how long the processing job is allowed to run."""
-    app_specification: AppSpecification | AppSpecificationDict | None
-    """Configures the processing job to run a specified Docker container image."""
-    environment: Mapping[str, str] | None
-    """
-    The environment variables to set in the Docker container. Up to 100 key
-    and values entries in the map are supported.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of the
-        shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by security-sensitive information included in the request
-        environment variable or plain text fields.
-    """
-    network_config: NetworkConfig | NetworkConfigDict | None
-    """
-    Networking options for a processing job, such as whether to allow
-    inbound and outbound network calls to and from processing containers,
-    and the VPC subnets and security groups to use for VPC-enabled
-    processing jobs.
-    """
-    role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
-    assume to perform tasks on your behalf.
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """
-    (Optional) An array of key-value pairs. For more information, see [Using
-    Cost Allocation
-    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
-    in the *Amazon Web Services Billing and Cost Management User Guide*.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential exposure,
-        unauthorized access, or compromise of your sensitive data if caused by
-        security-sensitive information included in the request tag variable or
-        plain text fields.
-    """
-    experiment_config: ExperimentConfig | ExperimentConfigDict | None
-    """
-    Associates a SageMaker job as a trial component with an experiment and
-    trial. Specified when you call the following APIs:
-
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
-    """
-
-@dataclass(kw_only=True)
-class CreateProcessingJobOutput(_SerdeShape):
-    """Dataclass for CreateProcessingJobOutput structure."""
-
-    processing_job_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the processing job."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateProjectInput(_SerdeShape):
-    """Dataclass for CreateProjectInput structure."""
-
-    project_name: str | None = ...
-    """The name of the project."""
-    project_description: str | None = ...
-    """A description for the project."""
-    service_catalog_provisioning_details: ServiceCatalogProvisioningDetails | None = ...
-    """
-    The product ID and provisioning artifact ID to provision a service
-    catalog. The provisioning artifact ID will default to the latest
-    provisioning artifact ID of the product, if you don't provide the
-    provisioning artifact ID. For more information, see [What is Amazon Web
-    Services Service
-    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
-    """
-    tags: list[Tag] | None = ...
-    """
-    An array of key-value pairs that you want to use to organize and track
-    your Amazon Web Services resource costs. For more information, see
-    [Tagging Amazon Web Services
-    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
-    in the *Amazon Web Services General Reference Guide*.
-    """
-    template_providers: list[CreateTemplateProvider] | None = ...
-    """
-    An array of template provider configurations for creating infrastructure
-    resources for the project.
-    """
-    project_config: ProjectConfig | None = ...
-    """
-    The configuration for a `STANDARD` project. Specify this to create a
-    `STANDARD` project. You can't specify `ProjectConfig` together with
-    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
-    """
-
-class CreateProjectInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateProjectInput`."""
-
-    project_name: str | None
-    """The name of the project."""
-    project_description: str | None
-    """A description for the project."""
-    service_catalog_provisioning_details: (
-        ServiceCatalogProvisioningDetails | ServiceCatalogProvisioningDetailsDict | None
-    )
-    """
-    The product ID and provisioning artifact ID to provision a service
-    catalog. The provisioning artifact ID will default to the latest
-    provisioning artifact ID of the product, if you don't provide the
-    provisioning artifact ID. For more information, see [What is Amazon Web
-    Services Service
-    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """
-    An array of key-value pairs that you want to use to organize and track
-    your Amazon Web Services resource costs. For more information, see
-    [Tagging Amazon Web Services
-    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
-    in the *Amazon Web Services General Reference Guide*.
-    """
-    template_providers: (
-        Sequence[CreateTemplateProvider | CreateTemplateProviderDict] | None
-    )
-    """
-    An array of template provider configurations for creating infrastructure
-    resources for the project.
-    """
-    project_config: ProjectConfig | ProjectConfigDict | None
-    """
-    The configuration for a `STANDARD` project. Specify this to create a
-    `STANDARD` project. You can't specify `ProjectConfig` together with
-    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
-    """
-
-@dataclass(kw_only=True)
-class CreateProjectOutput(_SerdeShape):
-    """Dataclass for CreateProjectOutput structure."""
-
-    project_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the project."""
-    project_id: str | None = ...
-    """The ID of the new project."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateSpaceInput(_SerdeShape):
-    """Dataclass for CreateSpaceInput structure."""
-
-    domain_id: str | None = ...
-    """The ID of the associated domain."""
-    space_name: str | None = ...
-    """The name of the space."""
-    tags: list[Tag] | None = ...
-    """
-    Tags to associated with the space. Each tag consists of a key and an
-    optional value. Tag keys must be unique for each resource. Tags are
-    searchable using the `Search` API.
-    """
-    space_settings: SpaceSettings | None = ...
-    """A collection of space settings."""
-    ownership_settings: OwnershipSettings | None = ...
-    """A collection of ownership settings."""
-    space_sharing_settings: SpaceSharingSettings | None = ...
-    """A collection of space sharing settings."""
-    space_display_name: str | None = ...
-    """The name of the space that appears in the SageMaker Studio UI."""
-
-class CreateSpaceInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateSpaceInput`."""
-
-    domain_id: str | None
-    """The ID of the associated domain."""
-    space_name: str | None
-    """The name of the space."""
-    tags: Sequence[Tag | TagDict] | None
-    """
-    Tags to associated with the space. Each tag consists of a key and an
-    optional value. Tag keys must be unique for each resource. Tags are
-    searchable using the `Search` API.
-    """
-    space_settings: SpaceSettings | SpaceSettingsDict | None
-    """A collection of space settings."""
-    ownership_settings: OwnershipSettings | OwnershipSettingsDict | None
-    """A collection of ownership settings."""
-    space_sharing_settings: SpaceSharingSettings | SpaceSharingSettingsDict | None
-    """A collection of space sharing settings."""
-    space_display_name: str | None
-    """The name of the space that appears in the SageMaker Studio UI."""

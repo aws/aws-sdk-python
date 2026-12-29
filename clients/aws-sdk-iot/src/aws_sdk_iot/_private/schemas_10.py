@@ -14,7 +14,6 @@ _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
@@ -247,6 +246,7 @@ _su = "summaries"
 _GBMTS = "GetBehaviorModelTrainingSummaries"
 _RMR = "RegistryMaxResults"
 _LMR = "LaserMaxResults"
+_PCMR = "PackageCatalogMaxResults"
 _TNL = "ThingNameList"
 
 THING_PRINCIPAL_TYPE: StaticSchema = (
@@ -1238,6 +1238,8 @@ MODEL_STATUS: StaticSchema = (
 REGISTRY_MAX_RESULTS: StaticSchema = (7, n0, _RMR, 0)
 
 LASER_MAX_RESULTS: StaticSchema = (7, n0, _LMR, 0)
+
+PACKAGE_CATALOG_MAX_RESULTS: StaticSchema = (7, n0, _PCMR, 0)
 
 THING_NAME_LIST: StaticSchema = (
     16,

@@ -264,9 +264,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GET_LENDING_ANALYSIS_OUTPUT",
         "GET_LENDING_ANALYSIS",
         "PREDICTION",
-        "PREDICTION_LIST",
     ),
     (
+        "PREDICTION_LIST",
         "PAGE_CLASSIFICATION",
         "LENDING_RESULT",
         "LENDING_RESULT_LIST",

@@ -14,6 +14,102 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "ActiveContext",
+    "ActiveContextTimeToLive",
+    "AudioInputEvent",
+    "AudioResponseEvent",
+    "BadGatewayException",
+    "Button",
+    "ConfidenceScore",
+    "ConfigurationEvent",
+    "ConfirmationState",
+    "ConflictException",
+    "ConversationMode",
+    "DELETE_SESSION",
+    "DTMFInputEvent",
+    "DeleteSessionInput",
+    "DeleteSessionOutput",
+    "DependencyFailedException",
+    "DialogAction",
+    "DialogActionType",
+    "DisconnectionEvent",
+    "ElicitSubSlot",
+    "GET_SESSION",
+    "GetSessionInput",
+    "GetSessionOutput",
+    "HeartbeatEvent",
+    "ImageResponseCard",
+    "InputMode",
+    "Intent",
+    "IntentResultEvent",
+    "IntentState",
+    "InternalServerException",
+    "Interpretation",
+    "InterpretationSource",
+    "Message",
+    "MessageContentType",
+    "PUT_SESSION",
+    "PlaybackCompletionEvent",
+    "PlaybackInterruptionEvent",
+    "PlaybackInterruptionReason",
+    "PutSessionInput",
+    "PutSessionOutput",
+    "RECOGNIZE_TEXT",
+    "RECOGNIZE_UTTERANCE",
+    "RecognizeTextInput",
+    "RecognizeTextOutput",
+    "RecognizeUtteranceInput",
+    "RecognizeUtteranceOutput",
+    "RecognizedBotMember",
+    "ResourceNotFoundException",
+    "RuntimeHintDetails",
+    "RuntimeHintValue",
+    "RuntimeHints",
+    "START_CONVERSATION",
+    "SentimentResponse",
+    "SentimentScore",
+    "SentimentType",
+    "ServiceError",
+    "SessionState",
+    "Shape",
+    "Slot",
+    "StartConversationInput",
+    "StartConversationOutput",
+    "StartConversationRequestEventStream",
+    "StartConversationRequestEventStreamAudioInputEvent",
+    "StartConversationRequestEventStreamConfigurationEvent",
+    "StartConversationRequestEventStreamDTMFInputEvent",
+    "StartConversationRequestEventStreamDisconnectionEvent",
+    "StartConversationRequestEventStreamPlaybackCompletionEvent",
+    "StartConversationRequestEventStreamTextInputEvent",
+    "StartConversationRequestEventStreamUnknown",
+    "StartConversationResponseEventStream",
+    "StartConversationResponseEventStreamAccessDeniedException",
+    "StartConversationResponseEventStreamAudioResponseEvent",
+    "StartConversationResponseEventStreamBadGatewayException",
+    "StartConversationResponseEventStreamConflictException",
+    "StartConversationResponseEventStreamDependencyFailedException",
+    "StartConversationResponseEventStreamHeartbeatEvent",
+    "StartConversationResponseEventStreamIntentResultEvent",
+    "StartConversationResponseEventStreamInternalServerException",
+    "StartConversationResponseEventStreamPlaybackInterruptionEvent",
+    "StartConversationResponseEventStreamResourceNotFoundException",
+    "StartConversationResponseEventStreamTextResponseEvent",
+    "StartConversationResponseEventStreamThrottlingException",
+    "StartConversationResponseEventStreamTranscriptEvent",
+    "StartConversationResponseEventStreamUnknown",
+    "StartConversationResponseEventStreamValidationException",
+    "StyleType",
+    "TextInputEvent",
+    "TextResponseEvent",
+    "ThrottlingException",
+    "TranscriptEvent",
+    "ValidationException",
+    "Value",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -30,7 +126,7 @@ class ServiceError(ModeledError):
 
 @dataclass(kw_only=True)
 class AccessDeniedException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for AccessDeniedException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -143,7 +239,8 @@ class AudioInputEvent(_SerdeShape):
     The encoding used for the audio chunk. You must use 8 KHz PCM 16-bit
     mono-channel little-endian format. The value of the field should be:
 
-    `audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1; is-big-endian=false`
+    `audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1;
+    is-big-endian=false`
     """
     event_id: str | None = ...
     """
@@ -179,7 +276,7 @@ class AudioResponseEvent(_SerdeShape):
 
 @dataclass(kw_only=True)
 class BadGatewayException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for BadGatewayException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -216,8 +313,8 @@ class ConfidenceScore(_SerdeShape):
     score: float | None = ...
     """
     A score that indicates how confident Amazon Lex V2 is that an intent
-    satisfies the user's intent. Ranges between 0.00 and 1.00. Higher
-    scores indicate higher confidence.
+    satisfies the user's intent. Ranges between 0.00 and 1.00. Higher scores
+    indicate higher confidence.
     """
 
 @dataclass(kw_only=True)
@@ -256,13 +353,9 @@ class ConfigurationEvent(_SerdeShape):
     - The following are the accepted values:
 
       - audio/mpeg
-
       - audio/ogg
-
       - audio/pcm
-
       - audio/* (defaults to mpeg)
-
       - text/plain; charset=utf-8
     """
     session_state: SessionState | None = ...
@@ -285,8 +378,8 @@ class ConfigurationEvent(_SerdeShape):
     Set this field to false when the client is operating in a playback mode
     where audio responses are played to the user. If the client isn't
     operating in playback mode, such as a text chat application, set this to
-    true so that Amazon Lex V2 doesn't wait for the prompt to finish
-    playing on the client.
+    true so that Amazon Lex V2 doesn't wait for the prompt to finish playing
+    on the client.
     """
     event_id: str | None = ...
     """
@@ -306,7 +399,7 @@ class ConfirmationState(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class ConflictException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for ConflictException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -367,7 +460,7 @@ class DeleteSessionOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DependencyFailedException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for DependencyFailedException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -386,20 +479,15 @@ class DialogAction(_SerdeShape):
     The next action that the bot should take in its interaction with the
     user. The following values are possible:
 
-    - `Close` -- Indicates that there will not be a response from the user.
-      For example, the statement \"Your order has been placed\" does not
+    - `Close` – Indicates that there will not be a response from the user.
+      For example, the statement "Your order has been placed" does not
       require a response.
-
-    - `ConfirmIntent` -- The next action is asking the user if the intent is
+    - `ConfirmIntent` – The next action is asking the user if the intent is
       complete and ready to be fulfilled. This is a yes/no question such as
-      \"Place the order?\"
-
-    - `Delegate` -- The next action is determined by Amazon Lex V2.
-
-    - `ElicitIntent` -- The next action is to elicit an intent from the
-      user.
-
-    - `ElicitSlot` -- The next action is to elicit a slot value from the
+      "Place the order?"
+    - `Delegate` – The next action is determined by Amazon Lex V2.
+    - `ElicitIntent` – The next action is to elicit an intent from the user.
+    - `ElicitSlot` – The next action is to elicit a slot value from the
       user.
     """
     slot_to_elicit: str | None = ...
@@ -410,13 +498,11 @@ class DialogAction(_SerdeShape):
     you use a style on a slot, users can spell out their input to make it
     clear to your bot.
 
-    - Spell by letter - \"b\" \"o\" \"b\"
-
-    - Spell by word - \"b as in boy\" \"o as in oscar\" \"b as in boy\"
+    - Spell by letter - "b" "o" "b"
+    - Spell by word - "b as in boy" "o as in oscar" "b as in boy"
 
     For more information, see [Using spelling to enter slot
-    values](https://docs.aws.amazon.com/lexv2/latest/dg/spelling-styles.html)
-    .
+    values](https://docs.aws.amazon.com/lexv2/latest/dg/spelling-styles.html).
     """
     sub_slot_to_elicit: ElicitSubSlot | None = ...
     """
@@ -432,20 +518,15 @@ class DialogActionDict(TypedDict, total=False):
     The next action that the bot should take in its interaction with the
     user. The following values are possible:
 
-    - `Close` -- Indicates that there will not be a response from the user.
-      For example, the statement \"Your order has been placed\" does not
+    - `Close` – Indicates that there will not be a response from the user.
+      For example, the statement "Your order has been placed" does not
       require a response.
-
-    - `ConfirmIntent` -- The next action is asking the user if the intent is
+    - `ConfirmIntent` – The next action is asking the user if the intent is
       complete and ready to be fulfilled. This is a yes/no question such as
-      \"Place the order?\"
-
-    - `Delegate` -- The next action is determined by Amazon Lex V2.
-
-    - `ElicitIntent` -- The next action is to elicit an intent from the
-      user.
-
-    - `ElicitSlot` -- The next action is to elicit a slot value from the
+      "Place the order?"
+    - `Delegate` – The next action is determined by Amazon Lex V2.
+    - `ElicitIntent` – The next action is to elicit an intent from the user.
+    - `ElicitSlot` – The next action is to elicit a slot value from the
       user.
     """
     slot_to_elicit: str | None
@@ -456,13 +537,11 @@ class DialogActionDict(TypedDict, total=False):
     you use a style on a slot, users can spell out their input to make it
     clear to your bot.
 
-    - Spell by letter - \"b\" \"o\" \"b\"
-
-    - Spell by word - \"b as in boy\" \"o as in oscar\" \"b as in boy\"
+    - Spell by letter - "b" "o" "b"
+    - Spell by word - "b as in boy" "o as in oscar" "b as in boy"
 
     For more information, see [Using spelling to enter slot
-    values](https://docs.aws.amazon.com/lexv2/latest/dg/spelling-styles.html)
-    .
+    values](https://docs.aws.amazon.com/lexv2/latest/dg/spelling-styles.html).
     """
     sub_slot_to_elicit: ElicitSubSlot | ElicitSubSlotDict | None
     """
@@ -581,8 +660,8 @@ class GetSessionOutput(_SerdeShape):
     """
     interpretations: list[Interpretation] | None = ...
     """
-    A list of intents that Amazon Lex V2 determined might satisfy the
-    user's utterance.
+    A list of intents that Amazon Lex V2 determined might satisfy the user's
+    utterance.
 
     Each interpretation includes the intent, a score that indicates how
     confident Amazon Lex V2 is that the interpretation is the correct one,
@@ -698,20 +777,15 @@ class Intent(_SerdeShape):
     Indicates the fulfillment state for the intent. The meanings of each
     value are as follows:
 
-    - `Failed` -- The bot failed to fulfill the intent.
-
-    - `Fulfilled` -- The bot has completed fulfillment of the intent.
-
-    - `FulfillmentInProgress` -- The bot is in the middle of fulfilling the
+    - `Failed` – The bot failed to fulfill the intent.
+    - `Fulfilled` – The bot has completed fulfillment of the intent.
+    - `FulfillmentInProgress` – The bot is in the middle of fulfilling the
       intent.
-
-    - `InProgress` -- The bot is in the middle of eliciting the slot values
+    - `InProgress` – The bot is in the middle of eliciting the slot values
       that are necessary to fulfill the intent.
-
-    - `ReadyForFulfillment` -- The bot has elicited all the slot values for
+    - `ReadyForFulfillment` – The bot has elicited all the slot values for
       the intent and is ready to fulfill the intent.
-
-    - `Waiting` -- The bot is waiting for a response from the user (limited
+    - `Waiting` – The bot is waiting for a response from the user (limited
       to streaming conversations).
     """
     confirmation_state: str | None = ...
@@ -735,20 +809,15 @@ class IntentDict(TypedDict, total=False):
     Indicates the fulfillment state for the intent. The meanings of each
     value are as follows:
 
-    - `Failed` -- The bot failed to fulfill the intent.
-
-    - `Fulfilled` -- The bot has completed fulfillment of the intent.
-
-    - `FulfillmentInProgress` -- The bot is in the middle of fulfilling the
+    - `Failed` – The bot failed to fulfill the intent.
+    - `Fulfilled` – The bot has completed fulfillment of the intent.
+    - `FulfillmentInProgress` – The bot is in the middle of fulfilling the
       intent.
-
-    - `InProgress` -- The bot is in the middle of eliciting the slot values
+    - `InProgress` – The bot is in the middle of eliciting the slot values
       that are necessary to fulfill the intent.
-
-    - `ReadyForFulfillment` -- The bot has elicited all the slot values for
+    - `ReadyForFulfillment` – The bot has elicited all the slot values for
       the intent and is ready to fulfill the intent.
-
-    - `Waiting` -- The bot is waiting for a response from the user (limited
+    - `Waiting` – The bot is waiting for a response from the user (limited
       to streaming conversations).
     """
     confirmation_state: str | None
@@ -771,8 +840,8 @@ class IntentResultEvent(_SerdeShape):
     """
     interpretations: list[Interpretation] | None = ...
     """
-    A list of intents that Amazon Lex V2 determined might satisfy the
-    user's utterance.
+    A list of intents that Amazon Lex V2 determined might satisfy the user's
+    utterance.
 
     Each interpretation includes the intent, a score that indicates how
     confident Amazon Lex V2 is that the interpretation is the correct one,
@@ -804,7 +873,7 @@ class IntentState(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class InternalServerException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for InternalServerException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -1138,8 +1207,8 @@ class RecognizeTextOutput(_SerdeShape):
     """
     interpretations: list[Interpretation] | None = ...
     """
-    A list of intents that Amazon Lex V2 determined might satisfy the
-    user's utterance.
+    A list of intents that Amazon Lex V2 determined might satisfy the user's
+    utterance.
 
     Each interpretation includes the intent, a score that indicates now
     confident Amazon Lex V2 is that the interpretation is the correct one,
@@ -1201,15 +1270,14 @@ class RecognizeUtteranceInput(_SerdeShape):
     - PCM format, audio data must be in little-endian byte order.
 
       - audio/l16; rate=16000; channels=1
-
       - audio/x-l16; sample-rate=16000; channel-count=1
-
       - audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1;
         is-big-endian=false
 
     - Opus format
 
-      - audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
+      -
+    audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
 
     - Text format
 
@@ -1235,13 +1303,9 @@ class RecognizeUtteranceInput(_SerdeShape):
     - The following are the accepted values:
 
       - audio/mpeg
-
       - audio/ogg
-
       - audio/pcm (16 KHz)
-
       - audio/* (defaults to mpeg)
-
       - text/plain; charset=utf-8
     """
     input_stream: StreamingBlob = ...
@@ -1252,8 +1316,8 @@ class RecognizeUtteranceInput(_SerdeShape):
 
 class RecognizeUtteranceInputDict(TypedDict, total=False):
     """
-    Dictionary form of `RecognizeUtteranceInput` that either client
-    accepts. Its streaming body is one a sync client can send. Use
+    Dictionary form of `RecognizeUtteranceInput` that either client accepts.
+    Its streaming body is one a sync client can send. Use
     `AsyncRecognizeUtteranceInputDict` for an async stream.
     """
 
@@ -1294,15 +1358,14 @@ class RecognizeUtteranceInputDict(TypedDict, total=False):
     - PCM format, audio data must be in little-endian byte order.
 
       - audio/l16; rate=16000; channels=1
-
       - audio/x-l16; sample-rate=16000; channel-count=1
-
       - audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1;
         is-big-endian=false
 
     - Opus format
 
-      - audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
+      -
+    audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
 
     - Text format
 
@@ -1328,13 +1391,9 @@ class RecognizeUtteranceInputDict(TypedDict, total=False):
     - The following are the accepted values:
 
       - audio/mpeg
-
       - audio/ogg
-
       - audio/pcm (16 KHz)
-
       - audio/* (defaults to mpeg)
-
       - text/plain; charset=utf-8
     """
     input_stream: SyncStreamingBlob
@@ -1386,15 +1445,14 @@ class AsyncRecognizeUtteranceInputDict(TypedDict, total=False):
     - PCM format, audio data must be in little-endian byte order.
 
       - audio/l16; rate=16000; channels=1
-
       - audio/x-l16; sample-rate=16000; channel-count=1
-
       - audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1;
         is-big-endian=false
 
     - Opus format
 
-      - audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
+      -
+    audio/x-cbr-opus-with-preamble;preamble-size=0;bit-rate=256000;frame-size-milliseconds=4
 
     - Text format
 
@@ -1420,13 +1478,9 @@ class AsyncRecognizeUtteranceInputDict(TypedDict, total=False):
     - The following are the accepted values:
 
       - audio/mpeg
-
       - audio/ogg
-
       - audio/pcm (16 KHz)
-
       - audio/* (defaults to mpeg)
-
       - text/plain; charset=utf-8
     """
     input_stream: StreamingBlob
@@ -1459,8 +1513,8 @@ class RecognizeUtteranceOutput(_SerdeShape):
     """
     interpretations: str | None = ...
     """
-    A list of intents that Amazon Lex V2 determined might satisfy the
-    user's utterance.
+    A list of intents that Amazon Lex V2 determined might satisfy the user's
+    utterance.
 
     Each interpretation includes the intent, a score that indicates how
     confident Amazon Lex V2 is that the interpretation is the correct one,
@@ -1532,7 +1586,7 @@ class RecognizeUtteranceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for ResourceNotFoundException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -1639,8 +1693,8 @@ class RuntimeHintValue(_SerdeShape):
 
     phrase: str
     """
-    The phrase that Amazon Lex V2 should look for in the user's input to
-    the bot.
+    The phrase that Amazon Lex V2 should look for in the user's input to the
+    bot.
     """
 
 class RuntimeHintValueDict(TypedDict, total=False):
@@ -1648,8 +1702,8 @@ class RuntimeHintValueDict(TypedDict, total=False):
 
     phrase: Required[str]
     """
-    The phrase that Amazon Lex V2 should look for in the user's input to
-    the bot.
+    The phrase that Amazon Lex V2 should look for in the user's input to the
+    bot.
     """
 
 @dataclass(kw_only=True)
@@ -1786,7 +1840,7 @@ class Slot(_SerdeShape):
     """
     A list of one or more values that the user provided for the slot. For
     example, if a for a slot that elicits pizza toppings, the values might
-    be \"pepperoni\" and \"pineapple.\"
+    be "pepperoni" and "pineapple."
     """
     sub_slots: dict[str, Slot] | None = ...
     """The constituent sub slots of a composite slot."""
@@ -1806,7 +1860,7 @@ class SlotDict(TypedDict, total=False):
     """
     A list of one or more values that the user provided for the slot. For
     example, if a for a slot that elicits pizza toppings, the values might
-    be \"pepperoni\" and \"pineapple.\"
+    be "pepperoni" and "pineapple."
     """
     sub_slots: Mapping[str, Slot | SlotDict] | None
     """The constituent sub slots of a composite slot."""
@@ -1888,9 +1942,7 @@ class StartConversationRequestEventStreamDTMFInputEvent(_SerdeShape):
 
     - when there's a pause longer that the value configured for the end
       timeout.
-
     - when there's a digit that is the configured end character.
-
     - when Amazon Lex V2 accumulates characters equal to the maximum DTMF
       character configuration.
     """
@@ -2067,14 +2119,10 @@ class StartConversationResponseEventStreamConflictException(_SerdeShape):
 
 @dataclass
 class StartConversationResponseEventStreamDependencyFailedException(_SerdeShape):
-    """"""
-
     value: DependencyFailedException
 
 @dataclass
 class StartConversationResponseEventStreamBadGatewayException(_SerdeShape):
-    """"""
-
     value: BadGatewayException
 
 @dataclass
@@ -2164,7 +2212,7 @@ class TextResponseEvent(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ThrottlingException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for ThrottlingException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -2192,7 +2240,7 @@ class TranscriptEvent(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ValidationException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for ValidationException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """

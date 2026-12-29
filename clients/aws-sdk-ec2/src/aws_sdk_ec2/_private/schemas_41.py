@@ -70,7 +70,6 @@ _rea = "reason"
 _Asn = "Asn"
 _AAs = "AsnAssociation"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _ASCI = "ApplicationStatusCheckId"
 _TTA = "TargetTagAssociations"
 _TTAa = "TargetTagAssociation"
@@ -96,9 +95,6 @@ _ATss = "AssociationTarget"
 _IEW = "InstanceEventWindow"
 _iEW = "instanceEventWindow"
 _aA = "asnAssociation"
-_IRDAI = "IpamResourceDiscoveryAssociationId"
-_IRDA = "IpamResourceDiscoveryAssociation"
-_iRDA = "ipamResourceDiscoveryAssociation"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
 _rSI = "routeServerId"
@@ -145,6 +141,13 @@ _DTi = "DisablingTime"
 _dTi = "disablingTime"
 _DTis = "DisabledTime"
 _dTis = "disabledTime"
+_DAISI = "DisableAllowedImagesSettingsInput"
+_cDAISR = "com.amazonaws.ec2#DisableAllowedImagesSettingsRequest"
+_DAISO = "DisableAllowedImagesSettingsOutput"
+_cDAISRo = "com.amazonaws.ec2#DisableAllowedImagesSettingsResult"
+_AISS = "AllowedImagesSettingsState"
+_aISS = "allowedImagesSettingsState"
+_DAIS = "DisableAllowedImagesSettings"
 _DASCSI = "DisableApplicationStatusCheckSuppressionInput"
 _cDASCSR = "com.amazonaws.ec2#DisableApplicationStatusCheckSuppressionRequest"
 _SSRO = "SuccessfulSuppressionResponseObject"
@@ -342,11 +345,39 @@ _cDIBRomam = "com.amazonaws.ec2#DisassociateIpamByoasnRequest"
 _DIBOi = "DisassociateIpamByoasnOutput"
 _cDIBRomama = "com.amazonaws.ec2#DisassociateIpamByoasnResult"
 _DIBi = "DisassociateIpamByoasn"
-_DIRDIi = "DisassociateIpamResourceDiscoveryInput"
-_cDIRDRomam = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryRequest"
-_DIRDOi = "DisassociateIpamResourceDiscoveryOutput"
-_cDIRDRomama = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryResult"
-_DIRDi = "DisassociateIpamResourceDiscovery"
+
+DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAISI,
+    {_sSI: _cDAISR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAISO,
+    {_sSI: _cDAISRo, _smit: None},
+    (_AISS,),
+    (
+        (
+            lambda: schemas.ALLOWED_IMAGES_SETTINGS_DISABLED_STATE,
+            {_aQN: _AISS, _sN: _aISS},
+        ),
+    ),
+)
+
+DISABLE_ALLOWED_IMAGES_SETTINGS: StaticOperationSchema = (
+    23,
+    n0,
+    _DAIS,
+    0,
+    DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT,
+    DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT,
+    (),
+)
 
 DISABLE_APPLICATION_STATUS_CHECK_SUPPRESSION_INPUT: StaticSchema = (
     18,
@@ -664,7 +695,7 @@ DISABLE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
     (
         (AVAILABILITY_ZONE_STRING_LIST, {_sN: _AZ}),
         (AVAILABILITY_ZONE_ID_STRING_LIST, {_sN: _AZI}),
-        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sN: _SSI, _sO: None, _smi: None}),
+        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sO: None, _sN: _SSI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -907,7 +938,7 @@ DISABLE_INSTANCE_SQL_HA_STANDBY_DETECTIONS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.INSTANCE_ID_UPDATE_STRING_LIST,
-            {_sN: _II, _sO: None, _smi: None},
+            {_sO: None, _sN: _II, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1182,7 +1213,7 @@ DISABLE_VPC_CLASSIC_LINK_INPUT: StaticSchema = (
     (_DR, _VI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -1501,39 +1532,5 @@ DISASSOCIATE_IPAM_BYOASN: StaticOperationSchema = (
     0,
     DISASSOCIATE_IPAM_BYOASN_INPUT,
     DISASSOCIATE_IPAM_BYOASN_OUTPUT,
-    (),
-)
-
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIRDIi,
-    {_sSI: _cDIRDRomam, _sm: None},
-    (_DR, _IRDAI),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (
-            lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID,
-            {_sO: None, _smi: None},
-        ),
-    ),
-)
-
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIRDOi,
-    {_sSI: _cDIRDRomama, _smit: None},
-    (_IRDA,),
-    ((lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION, {_aQN: _IRDA, _sN: _iRDA}),),
-)
-
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY: StaticOperationSchema = (
-    23,
-    n0,
-    _DIRDi,
-    0,
-    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT,
-    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT,
     (),
 )

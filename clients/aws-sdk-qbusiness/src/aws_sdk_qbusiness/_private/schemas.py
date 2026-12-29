@@ -217,11 +217,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "ATTRIBUTE_TYPE",
         "DOCUMENT_ATTRIBUTE_CONFIGURATION",
         "DOCUMENT_ATTRIBUTE_CONFIGURATIONS",
-        "INDEXED_TEXT_BYTES",
         "EXECUTION_ID",
         "DOCUMENT_ID",
     ),
     (
+        "INDEXED_TEXT_BYTES",
         "INDEXED_TEXT_DOCUMENT",
         "TEXT_DOCUMENT_STATISTICS",
         "INDEX_STATISTICS",

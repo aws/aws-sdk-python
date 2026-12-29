@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "18a1c0f87e1feb56c8e6ff723e806954aae68270144ea0d41bd1ec557c29198d",
+    "pyproject.toml": "a1dc4c1e0ec7ba84edd89d970fe3e828b6666e96f48436b2b4825980731bd725",
+    "src/aws_sdk_route53globalresolver/__init__.py": "41efa4e8a07789e130533d3e6323cb293d96246d319ca1251e685696fd73a3dc",
+    "src/aws_sdk_route53globalresolver/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_route53globalresolver/_private/endpoints.py": "bc51be717674c78854a09f43eb13ec4a1302224bf7b27f25492fd726db038874",
+    "src/aws_sdk_route53globalresolver/_private/schemas.py": "d865c4bc2c2dbcd1438efd77de18f072bc719e3d5a4170388e0fa077ffec6a86",
+    "src/aws_sdk_route53globalresolver/_private/schemas_0.py": "0c6d157d314ce5e41555e019fea414b2412596c619be68c7e2305f8f65939967",
+    "src/aws_sdk_route53globalresolver/_private/schemas_1.py": "e1091e73c29c6cf48d21031c302d42d36a2eead2ea8c584c8b57e8e1b1c51057",
+    "src/aws_sdk_route53globalresolver/_private/schemas_2.py": "554627978fc937794c696d08f020f18cebf8b337d5e940640f5f5a012455fc87",
+    "src/aws_sdk_route53globalresolver/aio/__init__.py": "1d8f9c517e4e94ee8792dc87c1302b4b811d0ff80afd8550d43371b1d0d6ef33",
+    "src/aws_sdk_route53globalresolver/aio/client.py": "27866c811927e128d1b6d85b784e27e15c251427d9655244eb72c8e24762a8a1",
+    "src/aws_sdk_route53globalresolver/aio/config.py": "85f7e01a2bfda8b15aed950e9fcb891f37024a713e97c2dbba636f9d440275ba",
+    "src/aws_sdk_route53globalresolver/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_route53globalresolver/client.py": "c15cd4d1d74d192becaf4f9fff8074cfeae306a7bc46cf4b191e138cb7e948dd",
+    "src/aws_sdk_route53globalresolver/config.py": "d4a99a480a9df4607dec286b984a497004e2639010deaf312a99e8f4baaa84a5",
+    "src/aws_sdk_route53globalresolver/models.py": "7ce37769f0d593a7b1c300a3db238ae0619497131af96514d4ca06b6307943a3",
+    "src/aws_sdk_route53globalresolver/models.pyi": "e1226c4193c851478970250a5fc809d5ab4bf7facee927457a669e8f914ba23a",
+    "src/aws_sdk_route53globalresolver/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "6eb3c59f7cb9c1806cc8393210a4df61c6dd8a167f5b82d88d0936c863a7816c",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "6192c2a0e46bee7055de09b7ef667e75cbd06987663a466b6ab0d0a5ffccda03",
+    "tests/smoke/test_smoke.py": "55b44dd942bd3ff9af7cac3d2650db029c957d9cb97373e3627798d33e6584cd",
+    "tests/test_endpoints.py": "dfd8d3b8ee41c1ab71b4b05c07bc6891a82391edb2f49d2dc3cba92bd9754482",
+    "tests/test_model_conformance.py": "ca5223b850ecfc7a473eee3115450c90c7e131932c24949a66155107f84ad03e",
+    "tests/test_restjson_protocol.py": "dc2c1c33264c71076816f3da807d0f127a86f6bf754d2e8835f1e35c6d0e9d45"
+  },
+  "version": 1
+}

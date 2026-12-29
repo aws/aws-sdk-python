@@ -139,9 +139,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "VERSION",
         "ASSET_MODEL_SUMMARY",
         "ASSET_MODEL_SUMMARIES",
+        "ASSET_MODEL_VERSION_FILTER",
     ),
     (
-        "ASSET_MODEL_VERSION_FILTER",
         "ASSET_MODEL_VERSION_TYPE",
         "ASSET_PROPERTY_ALIAS",
         "ASSET_PROPERTY_BINDING_VALUE",
@@ -461,10 +461,10 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "S3_ACCESS_POINT_SOURCE",
         "MOUNT_SOURCE",
         "MOUNT_STORAGE_TYPE",
-    ),
-    (
         "MOUNT",
         "MOUNT_LIST",
+    ),
+    (
         "PROCESSING_TYPE",
         "PROCESSING_UNIT",
         "IAM_ROLE_ARN",
@@ -990,11 +990,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "PUT_LOGGING_OPTIONS_INPUT",
         "PUT_LOGGING_OPTIONS_OUTPUT",
         "PUT_LOGGING_OPTIONS",
+    ),
+    (
         "PUT_STORAGE_CONFIGURATION_INPUT",
         "PUT_STORAGE_CONFIGURATION_OUTPUT",
         "PUT_STORAGE_CONFIGURATION",
-    ),
-    (
         "REDRIVE_COMPUTE_NODE_NAME_LIST",
         "REDRIVE_PIPELINE_EXECUTION_INPUT",
         "REDRIVE_PIPELINE_EXECUTION_OUTPUT",

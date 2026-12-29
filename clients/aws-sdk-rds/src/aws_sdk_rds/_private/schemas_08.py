@@ -15,10 +15,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _VN = "VolumeName"
 _sO = "smithy.api#clientOptional"
@@ -1120,11 +1120,11 @@ RESERVED_DB_INSTANCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RDBINFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedDBInstanceNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1202,11 +1202,11 @@ RESERVED_DB_INSTANCES_OFFERING_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RDBIONFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedDBInstancesOfferingNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1638,11 +1638,11 @@ INVALID_RESOURCE_STATE_FAULT: StaticSchema = (
     n0,
     _IRSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidResourceStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1653,11 +1653,11 @@ DB_LOG_FILE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBLFNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBLogFileNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

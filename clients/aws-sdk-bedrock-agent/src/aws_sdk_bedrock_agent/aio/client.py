@@ -115,12 +115,12 @@ logger = logging.getLogger(__name__)
 class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
     """
     Note:
-        Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer
-        open to new customers. For capabilities similar to Bedrock Agents
-        Classic, explore Amazon Bedrock AgentCore. Existing customers can
-        continue to use the service as normal. For more information, see [Amazon
-        Bedrock Agents Classic availability
-        change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+        Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no
+        longer open to new customers. For capabilities similar to Bedrock
+        Agents Classic, explore Amazon Bedrock AgentCore. Existing customers
+        can continue to use the service as normal. For more information, see
+        [Amazon Bedrock Agents Classic availability
+    change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
 
     Describes the API operations for creating and managing Amazon Bedrock
     agents.
@@ -239,12 +239,12 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
     ) -> CreateAgentOutput:
         """
         Note:
-            Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer
-            open to new customers. For capabilities similar to Bedrock Agents
-            Classic, explore Amazon Bedrock AgentCore. Existing customers can
-            continue to use the service as normal. For more information, see [Amazon
-            Bedrock Agents Classic availability
-            change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+            Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no
+            longer open to new customers. For capabilities similar to Bedrock
+            Agents Classic, explore Amazon Bedrock AgentCore. Existing customers
+            can continue to use the service as normal. For more information, see
+            [Amazon Bedrock Agents Classic availability
+        change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
 
         Creates an agent that orchestrates interactions between foundation
         models, data sources, software applications, user conversations, and
@@ -252,26 +252,24 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
 
         - Specify the following fields for security purposes.
 
-          - `agentResourceRoleArn` -- The Amazon Resource Name (ARN) of the role
+          - `agentResourceRoleArn` – The Amazon Resource Name (ARN) of the role
             with permissions to invoke API operations on an agent.
-
-          - (Optional) `customerEncryptionKeyArn` -- The Amazon Resource Name
+          - (Optional) `customerEncryptionKeyArn` – The Amazon Resource Name
             (ARN) of a KMS key to encrypt the creation of the agent.
-
-          - (Optional) `idleSessionTTLinSeconds` -- Specify the number of
-            seconds for which the agent should maintain session information.
-            After this time expires, the subsequent `InvokeAgent` request begins
-            a new session.
+          - (Optional) `idleSessionTTLinSeconds` – Specify the number of seconds
+            for which the agent should maintain session information. After this
+            time expires, the subsequent `InvokeAgent` request begins a new
+            session.
 
         - To enable your agent to retain conversational context across multiple
           sessions, include a `memoryConfiguration` object. For more
           information, see [Configure
-          memory](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-configure-memory.html).
+        memory](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-configure-memory.html).
 
         - To override the default prompt behavior for agent orchestration and to
           use advanced prompts, include a `promptOverrideConfiguration` object.
           For more information, see [Advanced
-          prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html).
+        prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html).
 
         - If your agent fails to be created, the response returns a list of
           `failureReasons` alongside a list of `recommendedActions` for you to
@@ -426,8 +424,8 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
         `dataSourceConfiguration` field.
 
         Warning:
-            You can't change the `chunkingConfiguration` after you create the data
-            source connector.
+            You can't change the `chunkingConfiguration` after you create the
+            data source connector.
 
         Args:
             plugins:
@@ -615,7 +613,7 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
             To create a managed knowledge base, provide a
             `managedKnowledgeBaseConfiguration` during creation. For more
             information, see [Build a managed knowledge
-            base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html).
+        base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html).
 
         - Provide the `name` and an optional `description`.
 
@@ -638,20 +636,17 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
           - For an Amazon OpenSearch Service database, use the
             `opensearchServerlessConfiguration` object. For more information,
             see [Create a vector store in Amazon OpenSearch
-            Service](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html).
-
+        Service](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html).
           - For an Amazon Aurora database, use the `RdsConfiguration` object.
             For more information, see [Create a vector store in Amazon
-            Aurora](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html).
-
+        Aurora](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html).
           - For a Pinecone database, use the `pineconeConfiguration` object. For
             more information, see [Create a vector store in
-            Pinecone](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html).
-
+        Pinecone](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html).
           - For a Redis Enterprise Cloud database, use the
             `redisEnterpriseCloudConfiguration` object. For more information,
             see [Create a vector store in Redis Enterprise
-            Cloud](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html).
+        Cloud](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html).
 
         Args:
             plugins:
@@ -4791,8 +4786,8 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
         Updates the configurations for a data source connector.
 
         Warning:
-            You can't change the `chunkingConfiguration` after you create the data
-            source connector. Specify the existing `chunkingConfiguration`.
+            You can't change the `chunkingConfiguration` after you create the
+            data source connector. Specify the existing `chunkingConfiguration`.
 
         Args:
             plugins:
@@ -4932,9 +4927,7 @@ class AsyncBedrockAgentClient(AsyncAwsClient[AsyncBedrockAgentConfig]):
         You can change the following fields:
 
         - `name`
-
         - `description`
-
         - `roleArn`
 
         You can't change the `knowledgeBaseConfiguration` or

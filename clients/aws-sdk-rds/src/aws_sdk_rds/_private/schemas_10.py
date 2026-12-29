@@ -18,10 +18,10 @@ _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _STt = "StorageType"
@@ -355,9 +355,9 @@ SUBNET_ALREADY_IN_USE: StaticSchema = (
     n0,
     _SAIU,
     {
+        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -796,11 +796,11 @@ RESERVED_DB_INSTANCE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _RDBIAEF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedDBInstanceAlreadyExists", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -811,11 +811,11 @@ RESERVED_DB_INSTANCE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _RDBIQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ReservedDBInstanceQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -936,11 +936,11 @@ DB_PROXY_TARGET_ALREADY_REGISTERED_FAULT: StaticSchema = (
     n0,
     _DBPTARF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBProxyTargetAlreadyRegisteredFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1061,11 +1061,11 @@ DB_CLUSTER_ROLE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCRNFFl,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterRoleNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1110,11 +1110,11 @@ DB_INSTANCE_ROLE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBIRNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBInstanceRoleNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1441,11 +1441,11 @@ INSUFFICIENT_DB_CLUSTER_CAPACITY_FAULT: StaticSchema = (
     n0,
     _IDBCCFn,
     {
-        _smith: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "InsufficientDBClusterCapacityFault", "httpResponseCode": 403}
         ),
+        _smith: _c,
+        _sE: 403,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

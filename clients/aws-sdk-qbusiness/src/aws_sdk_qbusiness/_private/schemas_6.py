@@ -23,11 +23,9 @@ _smit = "smithy.api#input"
 _rA = "roleArn"
 _ta = "tags"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _re = "reason"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _nT = "nextToken"
 _sQ = "smithy.api#httpQuery"
 _mRa = "maxResults"
@@ -249,8 +247,7 @@ _eOIE = "endOfInputEvent"
 _aCREu = "authChallengeResponseEvent"
 _ACL = "ActionConfigurationList"
 _EQ = "ExpertQ"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 MESSAGE_BODY: StaticSchema = (3, n0, _MB, 0)
@@ -1224,8 +1221,7 @@ EXPERT_Q: StaticSchema = (
     n0,
     _EQ,
     {
-        _aw: MappingProxyType({"name": "qbusiness"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "QBusiness",
                 "cloudFormationName": "QBusiness",

@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagentcore"
 _sV = "schemaVersion"
 _iC = "inlineContent"
-_s = "smithy.api#required"
 _n = "name"
 _m = "member"
 _sVm = "smithy.api#enumValue"
@@ -19,11 +18,9 @@ _st = "status"
 _d = "description"
 _cA = "createdAt"
 _uA = "updatedAt"
-_smi = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _sH = "smithy.api#httpHeader"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _se = "server"
 _smithya = "smithy.api#http"
@@ -232,8 +229,7 @@ _cSRRRo = "com.amazonaws.bedrockagentcore#SearchRegistryRecordsResponse"
 _rRe = "registryRecords"
 _SRR = "SearchRegistryRecords"
 _ABAC = "AmazonBedrockAgentCore"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 CANCEL_PAYMENT_INTENT_INPUT: StaticSchema = (
@@ -1151,8 +1147,7 @@ AMAZON_BEDROCK_AGENT_CORE: StaticSchema = (
     n0,
     _ABAC,
     {
-        _aw: MappingProxyType({"name": "bedrock-agentcore"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock AgentCore",
                 "arnNamespace": "bedrock-agentcore",

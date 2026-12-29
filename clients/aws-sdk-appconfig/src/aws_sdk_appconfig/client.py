@@ -97,17 +97,14 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
 
     AppConfig supports a broad spectrum of use cases:
 
-    - **Feature flags and toggles** -- Gradually release new capabilities to
+    - **Feature flags and toggles** – Gradually release new capabilities to
       targeted users, monitor impact, and instantly roll back changes if
       issues occur.
-
-    - **Application tuning** -- Introduce changes safely in production,
+    - **Application tuning** – Introduce changes safely in production,
       measure their effects, and refine behavior without redeploying code.
-
-    - **Allow list or block list** -- Control access to features or restrict
+    - **Allow list or block list** – Control access to features or restrict
       specific users in real time, without modifying application code.
-
-    - **Centralized configuration storage** -- Manage configuration data
+    - **Centralized configuration storage** – Manage configuration data
       consistently across workloads. AppConfig can deploy configuration from
       the AppConfig hosted configuration store, Secrets Manager, Systems
       Manager, Systems Manager Parameter Store, or Amazon S3.
@@ -138,10 +135,9 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
 
         AppConfig supports two profile types
 
-        - **Feature flags** -- Enable controlled feature releases, gradual
+        - **Feature flags** – Enable controlled feature releases, gradual
           rollouts, and testing in production.
-
-        - **Free-form configurations** -- Store and retrieve configuration
+        - **Free-form configurations** – Store and retrieve configuration
           data from external sources and update it without redeploying code.
 
         Both profile types help decouple configuration from code, support
@@ -156,25 +152,23 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
         acts as a logical container for your configuration resources. For
         more information about creating a configuration profile, see
         [Creating a configuration profile in
-        AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-profile.html)
+    AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-profile.html)
         in the the *AppConfig User Guide*.
 
     3. Deploy configuration data
 
     :   When you start a deployment, AppConfig:
 
-        1.  Retrieves configuration data from the source defined in the
-            configuration profile
-
-        2.  Validates the data using the configured validators
-
-        3.  Delivers the validated configuration to AppConfig Agent
+        1. Retrieves configuration data from the source defined in the
+           configuration profile
+        2. Validates the data using the configured validators
+        3. Delivers the validated configuration to AppConfig Agent
 
         The delivered configuration becomes the deployed version used by
         your application. For more information about deploying a
         configuration, see [Deploying feature flags and configuration data
         in
-        AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/deploying-feature-flags.html).
+    AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/deploying-feature-flags.html).
 
     4. Retrieve configuration data
 
@@ -183,18 +177,18 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
         configuration. Retrieving data is a metered event. AppConfig Agent
         supports a variety of use cases, as described in [How to use
         AppConfig Agent to retrieve configuration
-        data](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html).
+    data](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html).
 
         If the agent is not suitable for your use case, your application can
         retrieve configuration data directly from AppConfig by calling the
-        [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_StartConfigurationSession.html)
+    [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_StartConfigurationSession.html)
         and
-        [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html)
+    [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html)
         API actions.
 
         For more information about retrieving a configuration, see
         [Retrieving feature flags and configuration data in
-        AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/retrieving-feature-flags.html).
+    AppConfig](http://docs.aws.amazon.com/appconfig/latest/userguide/retrieving-feature-flags.html).
 
     This reference is intended to be used with the [AppConfig User
     Guide](http://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html).
@@ -278,27 +272,20 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
 
         - Configuration data in YAML, JSON, and other formats stored in the
           AppConfig hosted configuration store
-
         - Configuration data stored as objects in an Amazon Simple Storage
           Service (Amazon S3) bucket
-
         - Pipelines stored in CodePipeline
-
         - Secrets stored in Secrets Manager
-
         - Standard and secure string parameters stored in Amazon Web Services
           Systems Manager Parameter Store
-
         - Configuration data in SSM documents stored in the Systems Manager
           document store
 
         A configuration profile includes the following information:
 
         - The URI location of the configuration data.
-
         - The Identity and Access Management (IAM) role that provides access to
           the configuration data.
-
         - A validator for the configuration data. Available validators include
           either a JSON Schema or an Amazon Web Services Lambda function.
 
@@ -498,10 +485,8 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
 
         - For a custom EventBridge notification extension, enter the ARN of the
           EventBridge default events in the `Uri` field.
-
         - For a custom Amazon SNS notification extension, enter the ARN of an
           Amazon SNS topic in the `Uri` field.
-
         - For a custom Amazon SQS notification extension, enter the ARN of an
           Amazon SQS message queue in the `Uri` field.
 
@@ -604,9 +589,9 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
     ) -> CreateHostedConfigurationVersionOutput:
         """
         Creates a new configuration in the AppConfig hosted configuration store.
-        If you're creating a feature flag, we recommend you familiarize
-        yourself with the JSON schema for feature flag data. For more
-        information, see [Type reference for
+        If you're creating a feature flag, we recommend you familiarize yourself
+        with the JSON schema for feature flag data. For more information, see
+        [Type reference for
         AWS.AppConfig.FeatureFlags](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-type-reference-feature-flags.html)
         in the *AppConfig User Guide*.
 
@@ -1088,14 +1073,13 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
             Note the following important information.
 
             - This API action is deprecated. Calls to receive configuration data
-            should use the
-            [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_StartConfigurationSession.html)
-            and
-            [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html)
-            APIs instead.
-
+              should use the
+        [StartConfigurationSession](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_StartConfigurationSession.html)
+              and
+        [GetLatestConfiguration](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html)
+              APIs instead.
             - GetConfiguration is a priced call. For more information, see
-            [Pricing](https://aws.amazon.com/systems-manager/pricing/).
+              [Pricing](https://aws.amazon.com/systems-manager/pricing/).
 
         Args:
             plugins:
@@ -2906,10 +2890,11 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
             configuration data to specific segments or individual users during a
             gradual rollout. Entity-based gradual deployments ensure that once a
             user or segment receives a configuration version, they continue to
-            receive that same version throughout the deployment period, regardless
-            of which compute resource serves their requests. For more information,
-            see [Using AppConfig Agent for user-based or entity-based gradual
-            deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
+            receive that same version throughout the deployment period,
+            regardless of which compute resource serves their requests. For more
+            information, see [Using AppConfig Agent for user-based or
+            entity-based gradual
+        deployments](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments)
 
         Args:
             plugins:
@@ -2958,7 +2943,8 @@ class AppConfigClient(AwsClient[AppConfigConfig]):
         Note:
             Billing for this experiment begins when you call this operation and
             continues until the experiment is stopped. For pricing details, see
-            [AppConfig pricing](https://aws.amazon.com/systems-manager/pricing/).
+            [AppConfig
+            pricing](https://aws.amazon.com/systems-manager/pricing/).
 
         Args:
             plugins:

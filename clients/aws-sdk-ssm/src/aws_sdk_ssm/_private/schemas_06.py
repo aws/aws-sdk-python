@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _PENDING = "PENDING"
 _P = "Pending"
@@ -94,6 +92,7 @@ _PVl = "PlatformVersion"
 _RDe = "RegistrationDate"
 _LAED = "LastAssociationExecutionDate"
 _LSAED = "LastSuccessfulAssociationExecutionDate"
+_PIOC = "PatchInstalledOtherCount"
 _PIPRC = "PatchInstalledPendingRebootCount"
 _PIRC = "PatchInstalledRejectedCount"
 _IOLn = "InstallOverrideList"
@@ -241,11 +240,12 @@ _DMWETIe = "DescribeMaintenanceWindowExecutionTasksInput"
 _cDMWETR = "com.amazonaws.ssm#DescribeMaintenanceWindowExecutionTasksRequest"
 _MWETIa = "MaintenanceWindowExecutionTaskIdentity"
 _TAa = "TaskArn"
-_MWETIL = "MaintenanceWindowExecutionTaskIdentityList"
 _DMWETO = "DescribeMaintenanceWindowExecutionTasksOutput"
 _cDMWETRo = "com.amazonaws.ssm#DescribeMaintenanceWindowExecutionTasksResult"
 _WETI = "WindowExecutionTaskIdentities"
 _DMWET = "DescribeMaintenanceWindowExecutionTasks"
+
+PATCH_INSTALLED_OTHER_COUNT: StaticSchema = (7, n0, _PIOC, {_smit: 0})
 
 PATCH_INSTALLED_PENDING_REBOOT_COUNT: StaticSchema = (7, n0, _PIPRC, {_smit: 0})
 
@@ -321,7 +321,7 @@ INSTANCE_PATCH_STATE: StaticSchema = (
         (INSTALL_OVERRIDE_LIST, 0),
         (OWNER_INFORMATION, 0),
         (lambda: schemas.PATCH_INSTALLED_COUNT, {_smit: 0}),
-        (lambda: schemas.PATCH_INSTALLED_OTHER_COUNT, {_smit: 0}),
+        (PATCH_INSTALLED_OTHER_COUNT, {_smit: 0}),
         (PATCH_INSTALLED_PENDING_REBOOT_COUNT, {_smit: None}),
         (PATCH_INSTALLED_REJECTED_COUNT, {_smit: None}),
         (PATCH_MISSING_COUNT, {_smit: 0}),
@@ -668,10 +668,10 @@ INVALID_INSTANCE_PROPERTY_FILTER_VALUE: StaticSchema = (
     n0,
     _IIPFV,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidInstancePropertyFilterValue", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -759,8 +759,8 @@ INVALID_DELETION_ID_EXCEPTION: StaticSchema = (
     n0,
     _IDIE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidDeletionId", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -981,7 +981,7 @@ DESCRIBE_MAINTENANCE_WINDOW_EXECUTION_TASKS_OUTPUT: StaticSchema = (
     {_sSI: _cDMWETRo, _smithy: None},
     (_WETI, _NT),
     (
-        (lambda: MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY_LIST, 0),
+        (lambda: schemas.MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY_LIST, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1014,13 +1014,4 @@ MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY: StaticSchema = (
         (lambda: schemas.ALARM_CONFIGURATION, 0),
         (lambda: schemas.ALARM_STATE_INFORMATION_LIST, 0),
     ),
-)
-
-MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY_LIST: StaticSchema = (
-    16,
-    n0,
-    _MWETIL,
-    0,
-    (_m,),
-    ((MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY, 0),),
 )

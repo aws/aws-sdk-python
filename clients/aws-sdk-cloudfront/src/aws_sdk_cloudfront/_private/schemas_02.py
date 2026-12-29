@@ -44,7 +44,6 @@ _CPC = "CachePolicyConfig"
 _Comm = "Comment"
 _CPa = "CachePolicy"
 _T = "Type"
-_smithya = "smithy.api#sensitive"
 _L = "Location"
 _RT = "RestrictionType"
 _DC = "DistributionConfig"
@@ -188,8 +187,6 @@ _Loc = "Locations"
 _CAT = "CustomizationActionType"
 _ov = "override"
 _dis = "disable"
-_WAC = "WebAclCustomization"
-_Ac = "Action"
 _KVSC = "KeyValueStoreComment"
 _KVSN = "KeyValueStoreName"
 _KVS = "KeyValueStore"
@@ -519,7 +516,7 @@ CREATE_CACHE_POLICY_INPUT: StaticSchema = (
     _CCPI,
     {_sSI: _cCCPR, _smit: None},
     (_CPC,),
-    ((lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _smi: None, _sP: None}),),
+    ((lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _sP: None, _smi: None}),),
 )
 
 CREATE_CACHE_POLICY_OUTPUT: StaticSchema = (
@@ -612,7 +609,7 @@ CREATE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_CONFIG,
-            {_sN: _CFOAIC, _smi: None, _sP: None},
+            {_sN: _CFOAIC, _sP: None, _smi: None},
         ),
     ),
 )
@@ -964,7 +961,7 @@ CREATE_CONTINUOUS_DEPLOYMENT_POLICY_INPUT: StaticSchema = (
     _CCDPI,
     {_sSI: _cCCDPR, _smit: None},
     (_CDPC,),
-    ((CONTINUOUS_DEPLOYMENT_POLICY_CONFIG, {_sN: _CDPC, _smi: None, _sP: None}),),
+    ((CONTINUOUS_DEPLOYMENT_POLICY_CONFIG, {_sN: _CDPC, _sP: None, _smi: None}),),
 )
 
 CREATE_CONTINUOUS_DEPLOYMENT_POLICY_OUTPUT: StaticSchema = (
@@ -1051,7 +1048,7 @@ CREATE_DISTRIBUTION_INPUT: StaticSchema = (
     _CDIr,
     {_sSI: _cCDRom, _smit: None},
     (_DC,),
-    ((lambda: schemas.DISTRIBUTION_CONFIG, {_sN: _DC, _smi: None, _sP: None}),),
+    ((lambda: schemas.DISTRIBUTION_CONFIG, {_sN: _DC, _sP: None, _smi: None}),),
 )
 
 CREATE_DISTRIBUTION_OUTPUT: StaticSchema = (
@@ -1194,15 +1191,6 @@ CUSTOMIZATION_ACTION_TYPE: StaticSchema = (
     0,
     (_ov, _dis),
     ((-1, {_sV: _ov}), (-1, {_sV: _dis})),
-)
-
-WEB_ACL_CUSTOMIZATION: StaticSchema = (
-    18,
-    n0,
-    _WAC,
-    0,
-    (_Ac, _Ar),
-    ((CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
 )
 
 KEY_VALUE_STORE_COMMENT: StaticSchema = (3, n0, _KVSC, 0)

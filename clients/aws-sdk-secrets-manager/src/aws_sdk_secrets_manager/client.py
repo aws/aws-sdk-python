@@ -73,8 +73,9 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
     **Support and Feedback for Amazon Web Services Secrets Manager**
 
     We welcome your feedback. Send your comments to
-    <awssecretsmanager-feedback@amazon.com>, or post your feedback and
-    questions in the [Amazon Web Services Secrets Manager Discussion
+    [awssecretsmanager-feedback@amazon.com](mailto:awssecretsmanager-feedback@amazon.com),
+    or post your feedback and questions in the [Amazon Web Services Secrets
+    Manager Discussion
     Forum](http://forums.aws.amazon.com/forum.jspa?forumID=296). For more
     information about the Amazon Web Services Discussion Forums, see [Forums
     Help](http://forums.aws.amazon.com/help.jspa).
@@ -146,7 +147,9 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:AssociateCrossAccountReplica`,
+        **Required permissions:**
+
+        `secretsmanager:AssociateCrossAccountReplica`,
         `secretsmanager:GetSecretValue` on the primary secret, and
         `secretsmanager:AcceptCrossAccountReplication` on the replica secret.
         You must also have `kms:Decrypt` permission for the Key Management
@@ -345,8 +348,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:CancelRotateSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:CancelRotateSecret`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -442,12 +447,14 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         more information, see [Logging Secrets Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:CreateSecret`. If you include
-        tags in the secret, you also need `secretsmanager:TagResource`. To add
-        replica Regions, you must also have
-        `secretsmanager:ReplicateSecretToRegions`. To create a cross-account
-        replica secret, you must also have `secretsmanager:PutResourcePolicy`
-        permissions. For more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:CreateSecret`. If you include tags in the secret, you
+        also need `secretsmanager:TagResource`. To add replica Regions, you must
+        also have `secretsmanager:ReplicateSecretToRegions`. To create a
+        cross-account replica secret, you must also have
+        `secretsmanager:PutResourcePolicy` permissions. For more information,
+        see [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -458,10 +465,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Warning:
             When you enter commands in a command shell, there is a risk of the
             command history being accessed or utilities having access to your
-            command parameters. This is a concern if the command includes the value
-            of a secret. Learn how to [Mitigate the risks of using command-line
-            tools to store Secrets Manager
-            secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
+            command parameters. This is a concern if the command includes the
+            value of a secret. Learn how to [Mitigate the risks of using
+            command-line tools to store Secrets Manager
+        secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
 
         Args:
             plugins:
@@ -512,8 +519,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:DeleteResourcePolicy`. For
-        more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:DeleteResourcePolicy`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -576,8 +585,8 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         secret without first stopping replication. Call StopReplicationToReplica
         to stop replication, and then you can delete the secret.
 
-        You can't directly delete a version of a secret. Instead, you remove
-        all staging labels from the version using UpdateSecretVersionStage. This
+        You can't directly delete a version of a secret. Instead, you remove all
+        staging labels from the version using UpdateSecretVersionStage. This
         marks the version as deprecated, and then Secrets Manager can
         automatically delete the version in the background.
 
@@ -605,8 +614,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:DeleteSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:DeleteSecret`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -655,11 +666,11 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         the response.
 
         Note:
-            The `VersionIdsToStages` field in the response includes every version ID
-            that has a staging label attached, even if that version doesn't contain
-            a secret value. In contrast, `ListSecretVersionIds` only returns
-            versions that contain a secret value. To check whether a secret version
-            contains a value, call GetSecretValue.
+            The `VersionIdsToStages` field in the response includes every
+            version ID that has a staging label attached, even if that version
+            doesn't contain a secret value. In contrast, `ListSecretVersionIds`
+            only returns versions that contain a secret value. To check whether
+            a secret version contains a value, call GetSecretValue.
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action. Do not include sensitive information in request parameters
@@ -667,8 +678,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:DescribeSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:DescribeSecret`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -737,6 +750,7 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
         **Required permissions:**
+
         `secretsmanager:DisassociateCrossAccountReplica`. For more information,
         see [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
@@ -788,13 +802,15 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         length and include every character type that the system you are
         generating a password for can support. By default, Secrets Manager uses
         uppercase and lowercase letters, numbers, and the following characters
-        in passwords: `` !\\"#$%&'()*+,-./:;<=>?@[\\\\]^_`{|}~ ``
+        in passwords: ``!\\\"#$%&'()*+,-./:;<=>?@[\\\\]^_`{|}~``
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action.
 
-        **Required permissions:** `secretsmanager:GetRandomPassword`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:GetRandomPassword`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -849,8 +865,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:GetResourcePolicy`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:GetResourcePolicy`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -915,11 +933,12 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:GetSecretValue`. If the secret
-        is encrypted using a customer-managed key instead of the Amazon Web
-        Services managed key `aws/secretsmanager`, then you also need
-        `kms:Decrypt` permissions for that key. For more information, see [IAM
-        policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:GetSecretValue`. If the secret is encrypted using a
+        customer-managed key instead of the Amazon Web Services managed key
+        `aws/secretsmanager`, then you also need `kms:Decrypt` permissions for
+        that key. For more information, see [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -976,8 +995,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:ListResourcePolicies`. For
-        more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:ListResourcePolicies`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1112,8 +1133,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:ListSecrets`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:ListSecrets`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1228,8 +1251,8 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Note:
             `ListSecretVersionIds` only returns versions that contain a secret
             value. To see all version IDs that have staging labels attached,
-            including ones without a secret value, call `DescribeSecret` and check
-            `VersionIdsToStages`.
+            including ones without a secret value, call `DescribeSecret` and
+            check `VersionIdsToStages`.
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action. Do not include sensitive information in request parameters
@@ -1237,8 +1260,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:ListSecretVersionIds`. For
-        more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:ListSecretVersionIds`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1358,8 +1383,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:PutResourcePolicy`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:PutResourcePolicy`. For more information, see [IAM
+        policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1439,8 +1466,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:PutSecretValue`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:PutSecretValue`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1448,10 +1477,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Warning:
             When you enter commands in a command shell, there is a risk of the
             command history being accessed or utilities having access to your
-            command parameters. This is a concern if the command includes the value
-            of a secret. Learn how to [Mitigate the risks of using command-line
-            tools to store Secrets Manager
-            secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
+            command parameters. This is a concern if the command includes the
+            value of a secret. Learn how to [Mitigate the risks of using
+            command-line tools to store Secrets Manager
+        secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
 
         Args:
             plugins:
@@ -1502,8 +1531,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:RemoveRegionsFromReplication`.
-        For more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:RemoveRegionsFromReplication`. For more information, see
+        [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1557,12 +1588,14 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:ReplicateSecretToRegions`. If
-        the primary secret is encrypted with a KMS key other than
-        `aws/secretsmanager`, you also need `kms:Decrypt` permission to the key.
-        To encrypt the replicated secret with a KMS key other than
-        `aws/secretsmanager`, you need `kms:GenerateDataKey` and `kms:Encrypt`
-        to the key. For more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:ReplicateSecretToRegions`. If the primary secret is
+        encrypted with a KMS key other than `aws/secretsmanager`, you also need
+        `kms:Decrypt` permission to the key. To encrypt the replicated secret
+        with a KMS key other than `aws/secretsmanager`, you need
+        `kms:GenerateDataKey` and `kms:Encrypt` to the key. For more
+        information, see [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1615,8 +1648,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:RestoreSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:RestoreSecret`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1686,8 +1721,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:RotateSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:RotateSecret`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1742,7 +1779,6 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
 
         - **Cross-Region replica**: promotes the replica to a standalone primary
           secret in the replica Region.
-
         - **Cross-account replica**: promotes the replica in your account to a
           standalone secret and stops replication from its primary secret in the
           other account. Secrets Manager updates the primary secret's
@@ -1757,10 +1793,11 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:StopReplicationToReplica`. For
-        cross-account replica secrets, you must also have
-        `secretsmanager:DeleteResourcePolicy` permissions. For more information,
-        see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:StopReplicationToReplica`. For cross-account replica
+        secrets, you must also have `secretsmanager:DeleteResourcePolicy`
+        permissions. For more information, see [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1805,9 +1842,9 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
     ) -> TagResourceOutput:
         """
         Attaches tags to a secret. Tags consist of a key name and a value. Tags
-        are part of the secret's metadata. They are not associated with
-        specific versions of the secret. This operation appends tags to the
-        existing list of tags.
+        are part of the secret's metadata. They are not associated with specific
+        versions of the secret. This operation appends tags to the existing list
+        of tags.
 
         For tag quotas and naming restrictions, see [Service quotas for
         Tagging](https://docs.aws.amazon.com/general/latest/gr/arg.html#taged-reference-quotas)
@@ -1815,9 +1852,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
 
         Warning:
             If you use tags as part of your security strategy, then adding or
-            removing a tag can change permissions. If successfully completing this
-            operation would result in you losing your permissions for this secret,
-            then the operation is blocked and returns an Access Denied error.
+            removing a tag can change permissions. If successfully completing
+            this operation would result in you losing your permissions for this
+            secret, then the operation is blocked and returns an Access Denied
+            error.
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action. Do not include sensitive information in request parameters
@@ -1825,8 +1863,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:TagResource`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:TagResource`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1876,10 +1916,11 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         secret, no error is returned and the secret metadata is unchanged.
 
         Warning:
-            If you use tags as part of your security strategy, then removing a tag
-            can change permissions. If successfully completing this operation would
-            result in you losing your permissions for this secret, then the
-            operation is blocked and returns an Access Denied error.
+            If you use tags as part of your security strategy, then removing a
+            tag can change permissions. If successfully completing this
+            operation would result in you losing your permissions for this
+            secret, then the operation is blocked and returns an Access Denied
+            error.
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action. Do not include sensitive information in request parameters
@@ -1887,8 +1928,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:UntagResource`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:UntagResource`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1969,8 +2012,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         more information, see [Logging Secrets Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:UpdateSecret`. For more
-        information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:UpdateSecret`. For more information, see [IAM policy
+        actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -1985,10 +2030,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Warning:
             When you enter commands in a command shell, there is a risk of the
             command history being accessed or utilities having access to your
-            command parameters. This is a concern if the command includes the value
-            of a secret. Learn how to [Mitigate the risks of using command-line
-            tools to store Secrets Manager
-            secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
+            command parameters. This is a concern if the command includes the
+            value of a secret. Learn how to [Mitigate the risks of using
+            command-line tools to store Secrets Manager
+        secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/security_cli-exposure-risks.html).
 
         Args:
             plugins:
@@ -2046,12 +2091,13 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         it in this call.
 
         Note:
-            Whenever you move `AWSCURRENT`, Secrets Manager automatically moves the
-            label `AWSPREVIOUS` to the version that `AWSCURRENT` was removed from.
+            Whenever you move `AWSCURRENT`, Secrets Manager automatically moves
+            the label `AWSPREVIOUS` to the version that `AWSCURRENT` was removed
+            from.
 
         If this action results in the last label being removed from a version,
-        then the version is considered to be 'deprecated' and can be deleted
-        by Secrets Manager.
+        then the version is considered to be 'deprecated' and can be deleted by
+        Secrets Manager.
 
         Secrets Manager generates a CloudTrail log entry when you call this
         action. Do not include sensitive information in request parameters
@@ -2059,8 +2105,10 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:UpdateSecretVersionStage`. For
-        more information, see [IAM policy actions for Secrets
+        **Required permissions:**
+
+        `secretsmanager:UpdateSecretVersionStage`. For more information, see
+        [IAM policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
         and [Authentication and access control in Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
@@ -2112,13 +2160,11 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         The API performs three checks when validating the policy:
 
         - Sends a call to
-          [Zelkova](https://aws.amazon.com/blogs/security/protect-sensitive-data-in-the-cloud-with-automated-reasoning-zelkova/),
+        [Zelkova](https://aws.amazon.com/blogs/security/protect-sensitive-data-in-the-cloud-with-automated-reasoning-zelkova/),
           an automated reasoning engine, to ensure your resource policy does not
           allow broad access to your secret, for example policies that use a
           wildcard for the principal.
-
         - Checks for correct syntax in a policy.
-
         - Verifies the policy does not lock out a caller.
 
         Secrets Manager generates a CloudTrail log entry when you call this
@@ -2127,7 +2173,9 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
         Manager events with
         CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
 
-        **Required permissions:** `secretsmanager:ValidateResourcePolicy` and
+        **Required permissions:**
+
+        `secretsmanager:ValidateResourcePolicy` and
         `secretsmanager:PutResourcePolicy`. For more information, see [IAM
         policy actions for Secrets
         Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)

@@ -48,10 +48,10 @@ _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
 _EM = "ExceptionMessage"
 _DBCGMQEF = "DBClusterGroupMemberQuotaExceededFault"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _DBCGNFF = "DBClusterGroupNotFoundFault"
 _DBCNFF = "DBClusterNotFoundFault"
@@ -272,7 +272,6 @@ _DBPGNFF = "DBParameterGroupNotFoundFault"
 _DBPGQEF = "DBParameterGroupQuotaExceededFault"
 _CDBCPG = "CopyDBClusterParameterGroup"
 _SS = "SensitiveString"
-_smithy = "smithy.api#sensitive"
 _CDBCSI = "CopyDBClusterSnapshotInput"
 _cCDBCSM = "com.amazonaws.rds#CopyDBClusterSnapshotMessage"
 _SDBCSI = "SourceDBClusterSnapshotIdentifier"
@@ -405,11 +404,11 @@ DB_CLUSTER_GROUP_MEMBER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCGMQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupMemberQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -420,11 +419,11 @@ DB_CLUSTER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -435,11 +434,11 @@ DB_CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -450,11 +449,11 @@ INVALID_DB_CLUSTER_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCGSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterGroupState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -465,11 +464,11 @@ INVALID_DB_CLUSTER_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -572,11 +571,11 @@ DB_CLUSTER_ROLE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCRAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterRoleAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -587,11 +586,11 @@ DB_CLUSTER_ROLE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCRQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterRoleQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -637,9 +636,9 @@ DB_INSTANCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBINFF,
     {
+        _aQE: MappingProxyType({"code": "DBInstanceNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "DBInstanceNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -650,11 +649,11 @@ DB_INSTANCE_ROLE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBIRAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBInstanceRoleAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -665,11 +664,11 @@ DB_INSTANCE_ROLE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBIRQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBInstanceRoleQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -680,11 +679,11 @@ INVALID_DB_INSTANCE_STATE_FAULT: StaticSchema = (
     n0,
     _IDBISF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBInstanceState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -749,9 +748,9 @@ SOURCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNFF,
     {
+        _aQE: MappingProxyType({"code": "SourceNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "SourceNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -762,11 +761,11 @@ SUBSCRIPTION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNFFu,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SubscriptionNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -823,11 +822,11 @@ BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _BGDNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "BlueGreenDeploymentNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -838,9 +837,9 @@ BRANCH_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _BNFF,
     {
+        _aQE: MappingProxyType({"code": "BranchNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "BranchNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -851,11 +850,11 @@ DATA_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DataGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -866,11 +865,11 @@ DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCRNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBCapacityReservationNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -881,11 +880,11 @@ DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCGABNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupAutomatedBackupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -896,11 +895,11 @@ DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCGSNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupSnapshotNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -911,11 +910,11 @@ DB_PROXY_ENDPOINT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBPENFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBProxyEndpointNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -926,11 +925,11 @@ DB_PROXY_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBPNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBProxyNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -941,11 +940,11 @@ DB_PROXY_TARGET_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBPTGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBProxyTargetGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -956,11 +955,11 @@ DB_SHARD_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBSGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBShardGroupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -971,9 +970,9 @@ DB_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBSNFF,
     {
+        _aQE: MappingProxyType({"code": "DBSnapshotNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "DBSnapshotNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -984,11 +983,11 @@ DB_SNAPSHOT_TENANT_DATABASE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBSTDNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBSnapshotTenantDatabaseNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -999,11 +998,11 @@ INTEGRATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _INFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "IntegrationNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1014,11 +1013,11 @@ INVALID_DB_CLUSTER_ENDPOINT_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCESF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterEndpointStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1029,11 +1028,11 @@ TENANT_DATABASE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _TDNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "TenantDatabaseNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1110,11 +1109,11 @@ RESOURCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1125,11 +1124,11 @@ AUTHORIZATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _AAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthorizationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1140,11 +1139,11 @@ AUTHORIZATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _AQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthorizationQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1233,11 +1232,11 @@ DB_SECURITY_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBSGNFFe,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBSecurityGroupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1248,11 +1247,11 @@ INVALID_DB_SECURITY_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSGSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSecurityGroupState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1420,11 +1419,11 @@ INVALID_DB_CAPACITY_RESERVATION_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCRSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBCapacityReservationState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1508,9 +1507,9 @@ EXPORT_TASK_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ETNFF,
     {
+        _aQE: MappingProxyType({"code": "ExportTaskNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ExportTaskNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1521,11 +1520,11 @@ INVALID_EXPORT_TASK_STATE_FAULT: StaticSchema = (
     n0,
     _IETSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidExportTaskStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1582,11 +1581,11 @@ DB_PARAMETER_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBPGAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBParameterGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1597,11 +1596,11 @@ DB_PARAMETER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBPGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBParameterGroupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1612,11 +1611,11 @@ DB_PARAMETER_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBPGQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBParameterGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1753,11 +1752,11 @@ DB_CLUSTER_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCSAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterSnapshotAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1768,11 +1767,11 @@ DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCSNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterSnapshotNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),

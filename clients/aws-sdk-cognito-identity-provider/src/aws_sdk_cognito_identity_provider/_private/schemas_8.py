@@ -53,12 +53,12 @@ _RIe = "RestoreId"
 _Re = "Restoration"
 _SH = "SecretHash"
 _UCDs = "UserContextData"
-_JI = "JobId"
 _Sta = "Status"
-_UIJ = "UserImportJob"
 _LC = "LambdaConfig"
 _MC = "MfaConfiguration"
 _Id_ = "Id"
+_CNl = "ClientName"
+_CTl = "ClientType"
 _CIr = "CredentialId"
 _CCRC = "CompromisedCredentialsRiskConfiguration"
 _ATRC = "AccountTakeoverRiskConfiguration"
@@ -77,6 +77,16 @@ _EMC = "EmailMfaConfiguration"
 _WAC = "WebAuthnConfiguration"
 _USTs = "UserSessionTracking"
 _TSo = "TokenSession"
+_UIJLT = "UserImportJobsListType"
+_QL = "QueryLimit"
+_LUPCI = "ListUserPoolClientsInput"
+_cLUPCR = "com.amazonaws.cognitoidentityprovider#ListUserPoolClientsRequest"
+_UPCD = "UserPoolClientDescription"
+_UPCLT = "UserPoolClientListType"
+_LUPCO = "ListUserPoolClientsOutput"
+_cLUPCRo = "com.amazonaws.cognitoidentityprovider#ListUserPoolClientsResponse"
+_UPCs = "UserPoolClients"
+_LUPC = "ListUserPoolClients"
 _LUPCSI = "ListUserPoolClientSecretsInput"
 _cLUPCSR = "com.amazonaws.cognitoidentityprovider#ListUserPoolClientSecretsRequest"
 _CSDLT = "ClientSecretDescriptorListType"
@@ -220,11 +230,79 @@ _cSPITRR = "com.amazonaws.cognitoidentityprovider#StartPointInTimeRecoveryReques
 _SPITRO = "StartPointInTimeRecoveryOutput"
 _cSPITRRo = "com.amazonaws.cognitoidentityprovider#StartPointInTimeRecoveryResponse"
 _SPITR = "StartPointInTimeRecovery"
-_SUIJI = "StartUserImportJobInput"
-_cSUIJR = "com.amazonaws.cognitoidentityprovider#StartUserImportJobRequest"
-_SUIJO = "StartUserImportJobOutput"
-_cSUIJRo = "com.amazonaws.cognitoidentityprovider#StartUserImportJobResponse"
-_SUIJ = "StartUserImportJob"
+
+USER_IMPORT_JOBS_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _UIJLT,
+    0,
+    (_me,),
+    ((lambda: schemas.USER_IMPORT_JOB_TYPE, 0),),
+)
+
+QUERY_LIMIT: StaticSchema = (7, n0, _QL, 0)
+
+LIST_USER_POOL_CLIENTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LUPCI,
+    {_sSI: _cLUPCR, _smit: None},
+    (_UPI, _MRa, _NT, _CTl),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (QUERY_LIMIT, 0),
+        (lambda: schemas.PAGINATION_KEY, 0),
+        (lambda: schemas.CLIENT_TYPE_TYPE, 0),
+    ),
+)
+
+LIST_USER_POOL_CLIENTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LUPCO,
+    {_sSI: _cLUPCRo, _smith: None},
+    (_UPCs, _NT),
+    ((lambda: USER_POOL_CLIENT_LIST_TYPE, 0), (lambda: schemas.PAGINATION_KEY, 0)),
+)
+
+LIST_USER_POOL_CLIENTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LUPC,
+    0,
+    LIST_USER_POOL_CLIENTS_INPUT,
+    LIST_USER_POOL_CLIENTS_OUTPUT,
+    (
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+USER_POOL_CLIENT_DESCRIPTION: StaticSchema = (
+    18,
+    n0,
+    _UPCD,
+    0,
+    (_CI, _UPI, _CNl),
+    (
+        (lambda: schemas.CLIENT_ID_TYPE, 0),
+        (lambda: schemas.USER_POOL_ID_TYPE, 0),
+        (lambda: schemas.CLIENT_NAME_TYPE, 0),
+    ),
+)
+
+USER_POOL_CLIENT_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _UPCLT,
+    0,
+    (_me,),
+    ((USER_POOL_CLIENT_DESCRIPTION, 0),),
+)
 
 LIST_USER_POOL_CLIENT_SECRETS_INPUT: StaticSchema = (
     18,
@@ -1263,45 +1341,6 @@ START_POINT_IN_TIME_RECOVERY: StaticOperationSchema = (
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
         lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-START_USER_IMPORT_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SUIJI,
-    {_sSI: _cSUIJR, _smit: None},
-    (_UPI, _JI),
-    (
-        (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.USER_IMPORT_JOB_ID_TYPE, 1),
-    ),
-)
-
-START_USER_IMPORT_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SUIJO,
-    {_sSI: _cSUIJRo, _smith: None},
-    (_UIJ,),
-    ((lambda: schemas.USER_IMPORT_JOB_TYPE, 0),),
-)
-
-START_USER_IMPORT_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _SUIJ,
-    0,
-    START_USER_IMPORT_JOB_INPUT,
-    START_USER_IMPORT_JOB_OUTPUT,
-    (
-        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
-        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.PRECONDITION_NOT_MET_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),

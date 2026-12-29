@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -42,6 +40,8 @@ _registry = ModelRegistry(
         "CallbackSucceededDetails": "CALLBACK_SUCCEEDED_DETAILS",
         "CallbackTimedOutDetails": "CALLBACK_TIMED_OUT_DETAILS",
         "CallbackTimeoutException": "CALLBACK_TIMEOUT_EXCEPTION",
+        "CancelDurableExecutionJobInput": "CANCEL_DURABLE_EXECUTION_JOB_INPUT",
+        "CancelDurableExecutionJobOutput": "CANCEL_DURABLE_EXECUTION_JOB_OUTPUT",
         "CapacityProvider": "CAPACITY_PROVIDER",
         "CapacityProviderConfig": "CAPACITY_PROVIDER_CONFIG",
         "CapacityProviderLimitExceededException": "CAPACITY_PROVIDER_LIMIT_EXCEEDED_EXCEPTION",
@@ -127,6 +127,9 @@ _registry = ModelRegistry(
         "DocumentDBEventSourceConfig": "DOCUMENT_DB_EVENT_SOURCE_CONFIG",
         "DurableConfig": "DURABLE_CONFIG",
         "DurableExecutionAlreadyStartedException": "DURABLE_EXECUTION_ALREADY_STARTED_EXCEPTION",
+        "DurableExecutionJob": "DURABLE_EXECUTION_JOB",
+        "DurableExecutionJobStatus": "DURABLE_EXECUTION_JOB_STATUS",
+        "DurableExecutionJobType": "DURABLE_EXECUTION_JOB_TYPE",
         "EC2AccessDeniedException": "EC2_ACCESS_DENIED_EXCEPTION",
         "EC2ThrottledException": "EC2_THROTTLED_EXCEPTION",
         "EC2UnexpectedException": "EC2_UNEXPECTED_EXCEPTION",
@@ -195,6 +198,8 @@ _registry = ModelRegistry(
         "GetDurableExecutionHistoryInput": "GET_DURABLE_EXECUTION_HISTORY_INPUT",
         "GetDurableExecutionHistoryOutput": "GET_DURABLE_EXECUTION_HISTORY_OUTPUT",
         "GetDurableExecutionInput": "GET_DURABLE_EXECUTION_INPUT",
+        "GetDurableExecutionJobInput": "GET_DURABLE_EXECUTION_JOB_INPUT",
+        "GetDurableExecutionJobOutput": "GET_DURABLE_EXECUTION_JOB_OUTPUT",
         "GetDurableExecutionOutput": "GET_DURABLE_EXECUTION_OUTPUT",
         "GetDurableExecutionStateInput": "GET_DURABLE_EXECUTION_STATE_INPUT",
         "GetDurableExecutionStateOutput": "GET_DURABLE_EXECUTION_STATE_OUTPUT",
@@ -286,6 +291,8 @@ _registry = ModelRegistry(
         "ListCapacityProvidersOutput": "LIST_CAPACITY_PROVIDERS_OUTPUT",
         "ListCodeSigningConfigsInput": "LIST_CODE_SIGNING_CONFIGS_INPUT",
         "ListCodeSigningConfigsOutput": "LIST_CODE_SIGNING_CONFIGS_OUTPUT",
+        "ListDurableExecutionJobsInput": "LIST_DURABLE_EXECUTION_JOBS_INPUT",
+        "ListDurableExecutionJobsOutput": "LIST_DURABLE_EXECUTION_JOBS_OUTPUT",
         "ListDurableExecutionsByFunctionInput": "LIST_DURABLE_EXECUTIONS_BY_FUNCTION_INPUT",
         "ListDurableExecutionsByFunctionOutput": "LIST_DURABLE_EXECUTIONS_BY_FUNCTION_OUTPUT",
         "ListEventSourceMappingsInput": "LIST_EVENT_SOURCE_MAPPINGS_INPUT",
@@ -413,6 +420,10 @@ _registry = ModelRegistry(
         "StepSucceededDetails": "STEP_SUCCEEDED_DETAILS",
         "StopDurableExecutionInput": "STOP_DURABLE_EXECUTION_INPUT",
         "StopDurableExecutionOutput": "STOP_DURABLE_EXECUTION_OUTPUT",
+        "StopDurableExecutionsByFunctionDetails": "STOP_DURABLE_EXECUTIONS_BY_FUNCTION_DETAILS",
+        "StopDurableExecutionsByFunctionInput": "STOP_DURABLE_EXECUTIONS_BY_FUNCTION_INPUT",
+        "StopDurableExecutionsByFunctionOutput": "STOP_DURABLE_EXECUTIONS_BY_FUNCTION_OUTPUT",
+        "StopDurableExecutionsByFunctionStatusFilter": "STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER",
         "SubnetIPAddressLimitReachedException": "SUBNET_IP_ADDRESS_LIMIT_REACHED_EXCEPTION",
         "SystemLogLevel": "SYSTEM_LOG_LEVEL",
         "TagResourceInput": "TAG_RESOURCE_INPUT",
@@ -481,6 +492,8 @@ _registry = ModelRegistry(
             "CallbackSucceededDetails",
             "CallbackTimedOutDetails",
             "CallbackTimeoutException",
+            "CancelDurableExecutionJobInput",
+            "CancelDurableExecutionJobOutput",
             "CapacityProvider",
             "CapacityProviderConfig",
             "CapacityProviderLimitExceededException",
@@ -566,6 +579,9 @@ _registry = ModelRegistry(
             "DocumentDBEventSourceConfig",
             "DurableConfig",
             "DurableExecutionAlreadyStartedException",
+            "DurableExecutionJob",
+            "DurableExecutionJobStatus",
+            "DurableExecutionJobType",
             "EC2AccessDeniedException",
             "EC2ThrottledException",
             "EC2UnexpectedException",
@@ -634,6 +650,8 @@ _registry = ModelRegistry(
             "GetDurableExecutionHistoryInput",
             "GetDurableExecutionHistoryOutput",
             "GetDurableExecutionInput",
+            "GetDurableExecutionJobInput",
+            "GetDurableExecutionJobOutput",
             "GetDurableExecutionOutput",
             "GetDurableExecutionStateInput",
             "GetDurableExecutionStateOutput",
@@ -722,6 +740,8 @@ _registry = ModelRegistry(
             "ListCapacityProvidersOutput",
             "ListCodeSigningConfigsInput",
             "ListCodeSigningConfigsOutput",
+            "ListDurableExecutionJobsInput",
+            "ListDurableExecutionJobsOutput",
             "ListDurableExecutionsByFunctionInput",
             "ListDurableExecutionsByFunctionOutput",
             "ListEventSourceMappingsInput",
@@ -849,6 +869,10 @@ _registry = ModelRegistry(
             "StepSucceededDetails",
             "StopDurableExecutionInput",
             "StopDurableExecutionOutput",
+            "StopDurableExecutionsByFunctionDetails",
+            "StopDurableExecutionsByFunctionInput",
+            "StopDurableExecutionsByFunctionOutput",
+            "StopDurableExecutionsByFunctionStatusFilter",
             "SubnetIPAddressLimitReachedException",
             "SystemLogLevel",
             "TagResourceInput",
@@ -896,11 +920,13 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ADD_LAYER_VERSION_PERMISSION",
     "ADD_PERMISSION",
+    "CANCEL_DURABLE_EXECUTION_JOB",
     "CHECKPOINT_DURABLE_EXECUTION",
     "CREATE_ALIAS",
     "CREATE_CAPACITY_PROVIDER",
@@ -929,6 +955,7 @@ _operation_names = (
     "GET_CODE_SIGNING_CONFIG",
     "GET_DURABLE_EXECUTION",
     "GET_DURABLE_EXECUTION_HISTORY",
+    "GET_DURABLE_EXECUTION_JOB",
     "GET_DURABLE_EXECUTION_STATE",
     "GET_EVENT_SOURCE_MAPPING",
     "GET_FUNCTION",
@@ -953,6 +980,7 @@ _operation_names = (
     "LIST_ALIASES",
     "LIST_CAPACITY_PROVIDERS",
     "LIST_CODE_SIGNING_CONFIGS",
+    "LIST_DURABLE_EXECUTION_JOBS",
     "LIST_DURABLE_EXECUTIONS_BY_FUNCTION",
     "LIST_EVENT_SOURCE_MAPPINGS",
     "LIST_FUNCTION_EVENT_INVOKE_CONFIGS",
@@ -983,6 +1011,7 @@ _operation_names = (
     "SEND_DURABLE_EXECUTION_CALLBACK_HEARTBEAT",
     "SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS",
     "STOP_DURABLE_EXECUTION",
+    "STOP_DURABLE_EXECUTIONS_BY_FUNCTION",
     "TAG_RESOURCE",
     "UNTAG_RESOURCE",
     "UPDATE_ALIAS",
@@ -995,28 +1024,473 @@ _operation_names = (
     "UPDATE_FUNCTION_URL_CONFIG",
     "UPDATE_LAYER",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AcceleratorConfig",
+    "AcceleratorMemoryGB",
+    "AccountLimit",
+    "AccountUsage",
+    "AddLayerVersionPermissionInput",
+    "AddLayerVersionPermissionOutput",
+    "AddPermissionInput",
+    "AddPermissionOutput",
+    "AliasConfiguration",
+    "AliasLimitExceededException",
+    "AliasRoutingConfiguration",
+    "AllowedPublishers",
+    "AmazonManagedKafkaEventSourceConfig",
+    "ApplicationLogLevel",
+    "Architecture",
+    "CallbackDetails",
+    "CallbackFailedDetails",
+    "CallbackOptions",
+    "CallbackStartedDetails",
+    "CallbackSucceededDetails",
+    "CallbackTimedOutDetails",
+    "CallbackTimeoutException",
+    "CancelDurableExecutionJobInput",
+    "CancelDurableExecutionJobOutput",
+    "CapacityProvider",
+    "CapacityProviderConfig",
+    "CapacityProviderLimitExceededException",
+    "CapacityProviderLoggingConfig",
+    "CapacityProviderPermissionsConfig",
+    "CapacityProviderPredefinedMetricType",
+    "CapacityProviderScalingConfig",
+    "CapacityProviderScalingMode",
+    "CapacityProviderState",
+    "CapacityProviderTelemetryConfig",
+    "CapacityProviderVpcConfig",
+    "ChainedInvokeDetails",
+    "ChainedInvokeFailedDetails",
+    "ChainedInvokeOptions",
+    "ChainedInvokeStartedDetails",
+    "ChainedInvokeStoppedDetails",
+    "ChainedInvokeSucceededDetails",
+    "ChainedInvokeTimedOutDetails",
+    "CheckpointDurableExecutionInput",
+    "CheckpointDurableExecutionOutput",
+    "CheckpointUpdatedExecutionState",
+    "CodeArtifactUserDeletedException",
+    "CodeArtifactUserFailedException",
+    "CodeArtifactUserPendingException",
+    "CodeSigningConfig",
+    "CodeSigningConfigNotFoundException",
+    "CodeSigningPolicies",
+    "CodeSigningPolicy",
+    "CodeStorageExceededException",
+    "CodeVerificationFailedException",
+    "Concurrency",
+    "ContextDetails",
+    "ContextFailedDetails",
+    "ContextOptions",
+    "ContextStartedDetails",
+    "ContextSucceededDetails",
+    "Cors",
+    "CreateAliasInput",
+    "CreateAliasOutput",
+    "CreateCapacityProviderInput",
+    "CreateCapacityProviderOutput",
+    "CreateCodeSigningConfigInput",
+    "CreateCodeSigningConfigOutput",
+    "CreateEventSourceMappingInput",
+    "CreateEventSourceMappingOutput",
+    "CreateFunctionInput",
+    "CreateFunctionOutput",
+    "CreateFunctionUrlConfigInput",
+    "CreateFunctionUrlConfigOutput",
+    "CreateLayerInput",
+    "CreateLayerOutput",
+    "DeadLetterConfig",
+    "DeleteAliasInput",
+    "DeleteAliasOutput",
+    "DeleteCapacityProviderInput",
+    "DeleteCapacityProviderOutput",
+    "DeleteCodeSigningConfigInput",
+    "DeleteCodeSigningConfigOutput",
+    "DeleteDurableExecutionInput",
+    "DeleteDurableExecutionOutput",
+    "DeleteEventSourceMappingInput",
+    "DeleteEventSourceMappingOutput",
+    "DeleteFunctionCodeSigningConfigInput",
+    "DeleteFunctionCodeSigningConfigOutput",
+    "DeleteFunctionConcurrencyInput",
+    "DeleteFunctionConcurrencyOutput",
+    "DeleteFunctionEventInvokeConfigInput",
+    "DeleteFunctionEventInvokeConfigOutput",
+    "DeleteFunctionInput",
+    "DeleteFunctionOutput",
+    "DeleteFunctionUrlConfigInput",
+    "DeleteFunctionUrlConfigOutput",
+    "DeleteLayerInput",
+    "DeleteLayerOutput",
+    "DeleteLayerVersionInput",
+    "DeleteLayerVersionOutput",
+    "DeleteProvisionedConcurrencyConfigInput",
+    "DeleteProvisionedConcurrencyConfigOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DestinationConfig",
+    "DirectS3Read",
+    "DocumentDBEventSourceConfig",
+    "DurableConfig",
+    "DurableExecutionAlreadyStartedException",
+    "DurableExecutionJob",
+    "DurableExecutionJobStatus",
+    "DurableExecutionJobType",
+    "EC2AccessDeniedException",
+    "EC2ThrottledException",
+    "EC2UnexpectedException",
+    "EFSIOException",
+    "EFSMountConnectivityException",
+    "EFSMountFailureException",
+    "EFSMountTimeoutException",
+    "EndPointType",
+    "ENILimitReachedException",
+    "ENINotReadyException",
+    "Environment",
+    "EnvironmentError",
+    "EnvironmentResponse",
+    "EphemeralStorage",
+    "ErrorObject",
+    "Event",
+    "EventError",
+    "EventInput",
+    "EventPauseReason",
+    "EventResult",
+    "EventResumeReason",
+    "EventSourceMappingConfiguration",
+    "EventSourceMappingLoggingConfig",
+    "EventSourceMappingMetric",
+    "EventSourceMappingMetricsConfig",
+    "EventSourceMappingSystemLogLevel",
+    "EventSourcePosition",
+    "EventType",
+    "Execution",
+    "ExecutionDetails",
+    "ExecutionFailedDetails",
+    "ExecutionPausedDetails",
+    "ExecutionResumedDetails",
+    "ExecutionStartedDetails",
+    "ExecutionStatus",
+    "ExecutionStoppedDetails",
+    "ExecutionSucceededDetails",
+    "ExecutionTimedOutDetails",
+    "FileSystemConfig",
+    "Filter",
+    "FilterCriteria",
+    "FilterCriteriaError",
+    "FullDocument",
+    "FunctionCode",
+    "FunctionCodeLocation",
+    "FunctionCodeLocationError",
+    "FunctionConfiguration",
+    "FunctionEventInvokeConfig",
+    "FunctionResponseType",
+    "FunctionRuntimeConfig",
+    "FunctionScalingConfig",
+    "FunctionUrlAuthType",
+    "FunctionUrlConfig",
+    "FunctionVersion",
+    "FunctionVersionLatestPublished",
+    "FunctionVersionsByCapacityProviderListItem",
+    "FunctionVersionsPerCapacityProviderLimitExceededException",
+    "GetAccountSettingsInput",
+    "GetAccountSettingsOutput",
+    "GetAliasInput",
+    "GetAliasOutput",
+    "GetCapacityProviderInput",
+    "GetCapacityProviderOutput",
+    "GetCodeSigningConfigInput",
+    "GetCodeSigningConfigOutput",
+    "GetDurableExecutionHistoryInput",
+    "GetDurableExecutionHistoryOutput",
+    "GetDurableExecutionInput",
+    "GetDurableExecutionJobInput",
+    "GetDurableExecutionJobOutput",
+    "GetDurableExecutionOutput",
+    "GetDurableExecutionStateInput",
+    "GetDurableExecutionStateOutput",
+    "GetEventSourceMappingInput",
+    "GetEventSourceMappingOutput",
+    "GetFunctionCodeSigningConfigInput",
+    "GetFunctionCodeSigningConfigOutput",
+    "GetFunctionConcurrencyInput",
+    "GetFunctionConcurrencyOutput",
+    "GetFunctionConfigurationInput",
+    "GetFunctionConfigurationOutput",
+    "GetFunctionEventInvokeConfigInput",
+    "GetFunctionEventInvokeConfigOutput",
+    "GetFunctionInput",
+    "GetFunctionOutput",
+    "GetFunctionRecursionConfigInput",
+    "GetFunctionRecursionConfigOutput",
+    "GetFunctionScalingConfigInput",
+    "GetFunctionScalingConfigOutput",
+    "GetFunctionUrlConfigInput",
+    "GetFunctionUrlConfigOutput",
+    "GetLayerInput",
+    "GetLayerOutput",
+    "GetLayerVersionByArnInput",
+    "GetLayerVersionByArnOutput",
+    "GetLayerVersionInput",
+    "GetLayerVersionOutput",
+    "GetLayerVersionPolicyInput",
+    "GetLayerVersionPolicyOutput",
+    "GetPolicyInput",
+    "GetPolicyOutput",
+    "GetProvisionedConcurrencyConfigInput",
+    "GetProvisionedConcurrencyConfigOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetRuntimeManagementConfigInput",
+    "GetRuntimeManagementConfigOutput",
+    "ImageConfig",
+    "ImageConfigError",
+    "ImageConfigResponse",
+    "InstanceRequirements",
+    "InvalidCodeSignatureException",
+    "InvalidParameterValueException",
+    "InvalidRequestContentException",
+    "InvalidRuntimeException",
+    "InvalidSecurityGroupIDException",
+    "InvalidSubnetIDException",
+    "InvalidZipFileException",
+    "InvocationCompletedDetails",
+    "InvocationType",
+    "InvokeAsyncInput",
+    "InvokeAsyncOutput",
+    "InvokeInput",
+    "InvokeMode",
+    "InvokeOutput",
+    "InvokeResponseStreamUpdate",
+    "InvokeWithResponseStreamCompleteEvent",
+    "InvokeWithResponseStreamInput",
+    "InvokeWithResponseStreamOutput",
+    "InvokeWithResponseStreamResponseEvent",
+    "InvokeWithResponseStreamResponseEventPayloadChunk",
+    "InvokeWithResponseStreamResponseEventInvokeComplete",
+    "InvokeWithResponseStreamResponseEventUnknown",
+    "KafkaEventSourceMappingConsumptionMode",
+    "KafkaSchemaRegistryAccessConfig",
+    "KafkaSchemaRegistryAuthType",
+    "KafkaSchemaRegistryConfig",
+    "KafkaSchemaValidationAttribute",
+    "KafkaSchemaValidationConfig",
+    "KMSAccessDeniedException",
+    "KMSDisabledException",
+    "KMSInvalidStateException",
+    "KMSNotFoundException",
+    "LambdaManagedInstancesCapacityProviderConfig",
+    "LastUpdateStatus",
+    "LastUpdateStatusReasonCode",
+    "Layer",
+    "LayerLastUpdateStatusReasonCode",
+    "LayersListItem",
+    "LayerState",
+    "LayerStateFilter",
+    "LayerStateReasonCode",
+    "LayerVersionContentInput",
+    "LayerVersionContentOutput",
+    "LayerVersionsListItem",
+    "ListAliasesInput",
+    "ListAliasesOutput",
+    "ListCapacityProvidersInput",
+    "ListCapacityProvidersOutput",
+    "ListCodeSigningConfigsInput",
+    "ListCodeSigningConfigsOutput",
+    "ListDurableExecutionJobsInput",
+    "ListDurableExecutionJobsOutput",
+    "ListDurableExecutionsByFunctionInput",
+    "ListDurableExecutionsByFunctionOutput",
+    "ListEventSourceMappingsInput",
+    "ListEventSourceMappingsOutput",
+    "ListFunctionEventInvokeConfigsInput",
+    "ListFunctionEventInvokeConfigsOutput",
+    "ListFunctionsByCodeSigningConfigInput",
+    "ListFunctionsByCodeSigningConfigOutput",
+    "ListFunctionsInput",
+    "ListFunctionsOutput",
+    "ListFunctionUrlConfigsInput",
+    "ListFunctionUrlConfigsOutput",
+    "ListFunctionVersionsByCapacityProviderInput",
+    "ListFunctionVersionsByCapacityProviderOutput",
+    "ListLayersInput",
+    "ListLayersOutput",
+    "ListLayerVersionsInput",
+    "ListLayerVersionsOutput",
+    "ListProvisionedConcurrencyConfigsInput",
+    "ListProvisionedConcurrencyConfigsOutput",
+    "ListTagsInput",
+    "ListTagsOutput",
+    "ListVersionsByFunctionInput",
+    "ListVersionsByFunctionOutput",
+    "LogFormat",
+    "LoggingConfig",
+    "LogType",
+    "ModeNotSupportedException",
+    "NoPublishedVersionException",
+    "OnFailure",
+    "OnSuccess",
+    "Operation",
+    "OperationAction",
+    "OperationStatus",
+    "OperationType",
+    "OperationUpdate",
+    "PackageType",
+    "PauseDetails",
+    "PauseDurableExecutionInput",
+    "PauseDurableExecutionOutput",
+    "PolicyLengthExceededException",
+    "PreconditionFailedException",
+    "PropagateTags",
+    "PropagateTagsMode",
+    "ProvisionedConcurrencyConfigListItem",
+    "ProvisionedConcurrencyConfigNotFoundException",
+    "ProvisionedConcurrencyStatusEnum",
+    "ProvisionedPollerConfig",
+    "PublicPolicyException",
+    "PublishLayerVersionInput",
+    "PublishLayerVersionOutput",
+    "PublishVersionInput",
+    "PublishVersionOutput",
+    "PutFunctionCodeSigningConfigInput",
+    "PutFunctionCodeSigningConfigOutput",
+    "PutFunctionConcurrencyInput",
+    "PutFunctionConcurrencyOutput",
+    "PutFunctionEventInvokeConfigInput",
+    "PutFunctionEventInvokeConfigOutput",
+    "PutFunctionRecursionConfigInput",
+    "PutFunctionRecursionConfigOutput",
+    "PutFunctionScalingConfigInput",
+    "PutFunctionScalingConfigOutput",
+    "PutProvisionedConcurrencyConfigInput",
+    "PutProvisionedConcurrencyConfigOutput",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "PutRuntimeManagementConfigInput",
+    "PutRuntimeManagementConfigOutput",
+    "RecursiveInvocationException",
+    "RecursiveLoop",
+    "RemoveLayerVersionPermissionInput",
+    "RemoveLayerVersionPermissionOutput",
+    "RemovePermissionInput",
+    "RemovePermissionOutput",
+    "RequestTooLargeException",
+    "ResolvedS3Object",
+    "ResourceConflictException",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "ResourceNotReadyException",
+    "ResponseStreamingInvocationType",
+    "ResumeDurableExecutionInput",
+    "ResumeDurableExecutionOutput",
+    "RetryDetails",
+    "Runtime",
+    "RuntimeAliasDeletedException",
+    "RuntimeVersionConfig",
+    "RuntimeVersionDeletedException",
+    "RuntimeVersionError",
+    "S3FilesConfig",
+    "S3FilesMountConnectivityException",
+    "S3FilesMountFailureException",
+    "S3FilesMountTimeoutException",
+    "S3ObjectStorageMode",
+    "ScalingConfig",
+    "SchemaRegistryEventRecordFormat",
+    "SelfManagedEventSource",
+    "SelfManagedKafkaEventSourceConfig",
+    "SendDurableExecutionCallbackFailureInput",
+    "SendDurableExecutionCallbackFailureOutput",
+    "SendDurableExecutionCallbackHeartbeatInput",
+    "SendDurableExecutionCallbackHeartbeatOutput",
+    "SendDurableExecutionCallbackSuccessInput",
+    "SendDurableExecutionCallbackSuccessOutput",
+    "SerializedRequestEntityTooLargeException",
+    "ServiceException",
+    "ServiceQuotaExceededException",
+    "SnapStart",
+    "SnapStartApplyOn",
+    "SnapStartException",
+    "SnapStartNotReadyException",
+    "SnapStartOptimizationStatus",
+    "SnapStartRegenerationFailureException",
+    "SnapStartResponse",
+    "SnapStartTimeoutException",
+    "SourceAccessConfiguration",
+    "SourceAccessType",
+    "State",
+    "StateReasonCode",
+    "StepDetails",
+    "StepFailedDetails",
+    "StepOptions",
+    "StepStartedDetails",
+    "StepSucceededDetails",
+    "StopDurableExecutionInput",
+    "StopDurableExecutionOutput",
+    "StopDurableExecutionsByFunctionDetails",
+    "StopDurableExecutionsByFunctionInput",
+    "StopDurableExecutionsByFunctionOutput",
+    "StopDurableExecutionsByFunctionStatusFilter",
+    "SubnetIPAddressLimitReachedException",
+    "SystemLogLevel",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TagsError",
+    "TargetTrackingScalingPolicy",
+    "TenancyConfig",
+    "TenantIsolationMode",
+    "ThrottleReason",
+    "TooManyRequestsException",
+    "TraceHeader",
+    "TracingConfig",
+    "TracingConfigResponse",
+    "TracingMode",
+    "UnsupportedMediaTypeException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAliasInput",
+    "UpdateAliasOutput",
+    "UpdateCapacityProviderInput",
+    "UpdateCapacityProviderOutput",
+    "UpdateCodeSigningConfigInput",
+    "UpdateCodeSigningConfigOutput",
+    "UpdateEventSourceMappingInput",
+    "UpdateEventSourceMappingOutput",
+    "UpdateFunctionCodeInput",
+    "UpdateFunctionCodeOutput",
+    "UpdateFunctionConfigurationInput",
+    "UpdateFunctionConfigurationOutput",
+    "UpdateFunctionEventInvokeConfigInput",
+    "UpdateFunctionEventInvokeConfigOutput",
+    "UpdateFunctionUrlConfigInput",
+    "UpdateFunctionUrlConfigOutput",
+    "UpdateLayerInput",
+    "UpdateLayerOutput",
+    "UpdateRuntimeOn",
+    "VpcConfig",
+    "VpcConfigResponse",
+    "WaitCancelledDetails",
+    "WaitDetails",
+    "WaitOptions",
+    "WaitStartedDetails",
+    "WaitSucceededDetails",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["ADD_LAYER_VERSION_PERMISSION"] = (
@@ -1048,162 +1522,10 @@ _operation_data["ADD_PERMISSION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_CAPACITY_PROVIDER"] = (
-    "CREATE_CAPACITY_PROVIDER",
-    (
-        "com.amazonaws.lambda#CapacityProviderLimitExceededException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_CAPACITY_PROVIDER"] = (
-    "DELETE_CAPACITY_PROVIDER",
+_operation_data["CANCEL_DURABLE_EXECUTION_JOB"] = (
+    "CANCEL_DURABLE_EXECUTION_JOB",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_CAPACITY_PROVIDER"] = (
-    "GET_CAPACITY_PROVIDER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_CAPACITY_PROVIDERS"] = (
-    "LIST_CAPACITY_PROVIDERS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER"] = (
-    "LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CAPACITY_PROVIDER"] = (
-    "UPDATE_CAPACITY_PROVIDER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_CODE_SIGNING_CONFIG"] = (
-    "CREATE_CODE_SIGNING_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_CODE_SIGNING_CONFIG"] = (
-    "DELETE_CODE_SIGNING_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_CODE_SIGNING_CONFIG"] = (
-    "GET_CODE_SIGNING_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_CODE_SIGNING_CONFIGS"] = (
-    "LIST_CODE_SIGNING_CONFIGS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG"] = (
-    "LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_CODE_SIGNING_CONFIG"] = (
-    "UPDATE_CODE_SIGNING_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_FUNCTION"] = (
-    "DELETE_FUNCTION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_FUNCTION_EVENT_INVOKE_CONFIG"] = (
-    "DELETE_FUNCTION_EVENT_INVOKE_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_RESOURCE_POLICY"] = (
-    "DELETE_RESOURCE_POLICY",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PreconditionFailedException",
         "com.amazonaws.lambda#ResourceConflictException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
@@ -1226,9 +1548,10 @@ _operation_data["CHECKPOINT_DURABLE_EXECUTION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["DELETE_DURABLE_EXECUTION"] = (
-    "DELETE_DURABLE_EXECUTION",
+_operation_data["CREATE_ALIAS"] = (
+    "CREATE_ALIAS",
     (
+        "com.amazonaws.lambda#AliasLimitExceededException",
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",
         "com.amazonaws.lambda#ResourceNotFoundException",
@@ -1238,93 +1561,23 @@ _operation_data["DELETE_DURABLE_EXECUTION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["GET_DURABLE_EXECUTION"] = (
-    "GET_DURABLE_EXECUTION",
+_operation_data["CREATE_CAPACITY_PROVIDER"] = (
+    "CREATE_CAPACITY_PROVIDER",
     (
+        "com.amazonaws.lambda#CapacityProviderLimitExceededException",
         "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_DURABLE_EXECUTION_HISTORY"] = (
-    "GET_DURABLE_EXECUTION_HISTORY",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_DURABLE_EXECUTION_STATE"] = (
-    "GET_DURABLE_EXECUTION_STATE",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PAUSE_DURABLE_EXECUTION"] = (
-    "PAUSE_DURABLE_EXECUTION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
         "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["RESUME_DURABLE_EXECUTION"] = (
-    "RESUME_DURABLE_EXECUTION",
+_operation_data["CREATE_CODE_SIGNING_CONFIG"] = (
+    "CREATE_CODE_SIGNING_CONFIG",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["STOP_DURABLE_EXECUTION"] = (
-    "STOP_DURABLE_EXECUTION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#KMSAccessDeniedException",
-        "com.amazonaws.lambda#KMSDisabledException",
-        "com.amazonaws.lambda#KMSInvalidStateException",
-        "com.amazonaws.lambda#KMSNotFoundException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -1334,54 +1587,6 @@ _operation_data["CREATE_EVENT_SOURCE_MAPPING"] = (
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_EVENT_SOURCE_MAPPING"] = (
-    "DELETE_EVENT_SOURCE_MAPPING",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceInUseException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_EVENT_SOURCE_MAPPING"] = (
-    "GET_EVENT_SOURCE_MAPPING",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_EVENT_SOURCE_MAPPINGS"] = (
-    "LIST_EVENT_SOURCE_MAPPINGS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_EVENT_SOURCE_MAPPING"] = (
-    "UPDATE_EVENT_SOURCE_MAPPING",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceInUseException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
@@ -1418,6 +1623,89 @@ _operation_data["CREATE_FUNCTION_URL_CONFIG"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_LAYER"] = (
+    "CREATE_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_ALIAS"] = (
+    "DELETE_ALIAS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_CAPACITY_PROVIDER"] = (
+    "DELETE_CAPACITY_PROVIDER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_CODE_SIGNING_CONFIG"] = (
+    "DELETE_CODE_SIGNING_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_DURABLE_EXECUTION"] = (
+    "DELETE_DURABLE_EXECUTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_EVENT_SOURCE_MAPPING"] = (
+    "DELETE_EVENT_SOURCE_MAPPING",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceInUseException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_FUNCTION"] = (
+    "DELETE_FUNCTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_FUNCTION_CODE_SIGNING_CONFIG"] = (
     "DELETE_FUNCTION_CODE_SIGNING_CONFIG",
     (
@@ -1443,11 +1731,179 @@ _operation_data["DELETE_FUNCTION_CONCURRENCY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_FUNCTION_EVENT_INVOKE_CONFIG"] = (
+    "DELETE_FUNCTION_EVENT_INVOKE_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_FUNCTION_URL_CONFIG"] = (
     "DELETE_FUNCTION_URL_CONFIG",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_LAYER"] = (
+    "DELETE_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_LAYER_VERSION"] = (
+    "DELETE_LAYER_VERSION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_PROVISIONED_CONCURRENCY_CONFIG"] = (
+    "DELETE_PROVISIONED_CONCURRENCY_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_RESOURCE_POLICY"] = (
+    "DELETE_RESOURCE_POLICY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_ACCOUNT_SETTINGS"] = (
+    "GET_ACCOUNT_SETTINGS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_ALIAS"] = (
+    "GET_ALIAS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_CAPACITY_PROVIDER"] = (
+    "GET_CAPACITY_PROVIDER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_CODE_SIGNING_CONFIG"] = (
+    "GET_CODE_SIGNING_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_DURABLE_EXECUTION"] = (
+    "GET_DURABLE_EXECUTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_DURABLE_EXECUTION_HISTORY"] = (
+    "GET_DURABLE_EXECUTION_HISTORY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_DURABLE_EXECUTION_JOB"] = (
+    "GET_DURABLE_EXECUTION_JOB",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_DURABLE_EXECUTION_STATE"] = (
+    "GET_DURABLE_EXECUTION_STATE",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_EVENT_SOURCE_MAPPING"] = (
+    "GET_EVENT_SOURCE_MAPPING",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
@@ -1500,6 +1956,17 @@ _operation_data["GET_FUNCTION_CONFIGURATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_FUNCTION_EVENT_INVOKE_CONFIG"] = (
+    "GET_FUNCTION_EVENT_INVOKE_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_FUNCTION_RECURSION_CONFIG"] = (
     "GET_FUNCTION_RECURSION_CONFIG",
     (
@@ -1533,8 +2000,75 @@ _operation_data["GET_FUNCTION_URL_CONFIG"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_LAYER"] = (
+    "GET_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_LAYER_VERSION"] = (
+    "GET_LAYER_VERSION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_LAYER_VERSION_BY_ARN"] = (
+    "GET_LAYER_VERSION_BY_ARN",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_LAYER_VERSION_POLICY"] = (
+    "GET_LAYER_VERSION_POLICY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_POLICY"] = (
     "GET_POLICY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PROVISIONED_CONCURRENCY_CONFIG"] = (
+    "GET_PROVISIONED_CONCURRENCY_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ProvisionedConcurrencyConfigNotFoundException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_RESOURCE_POLICY"] = (
+    "GET_RESOURCE_POLICY",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
@@ -1692,8 +2226,71 @@ _operation_data["INVOKE_WITH_RESPONSE_STREAM"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_ALIASES"] = (
+    "LIST_ALIASES",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_CAPACITY_PROVIDERS"] = (
+    "LIST_CAPACITY_PROVIDERS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_CODE_SIGNING_CONFIGS"] = (
+    "LIST_CODE_SIGNING_CONFIGS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ServiceException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DURABLE_EXECUTION_JOBS"] = (
+    "LIST_DURABLE_EXECUTION_JOBS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_DURABLE_EXECUTIONS_BY_FUNCTION"] = (
     "LIST_DURABLE_EXECUTIONS_BY_FUNCTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_EVENT_SOURCE_MAPPINGS"] = (
+    "LIST_EVENT_SOURCE_MAPPINGS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_FUNCTION_EVENT_INVOKE_CONFIGS"] = (
+    "LIST_FUNCTION_EVENT_INVOKE_CONFIGS",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
@@ -1713,8 +2310,50 @@ _operation_data["LIST_FUNCTIONS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG"] = (
+    "LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_FUNCTION_URL_CONFIGS"] = (
     "LIST_FUNCTION_URL_CONFIGS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER"] = (
+    "LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_LAYERS"] = (
+    "LIST_LAYERS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_LAYER_VERSIONS"] = (
+    "LIST_LAYER_VERSIONS",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
@@ -1728,6 +2367,72 @@ _operation_data["LIST_PROVISIONED_CONCURRENCY_CONFIGS"] = (
     "LIST_PROVISIONED_CONCURRENCY_CONFIGS",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_TAGS"] = (
+    "LIST_TAGS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_VERSIONS_BY_FUNCTION"] = (
+    "LIST_VERSIONS_BY_FUNCTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PAUSE_DURABLE_EXECUTION"] = (
+    "PAUSE_DURABLE_EXECUTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#ServiceQuotaExceededException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUBLISH_LAYER_VERSION"] = (
+    "PUBLISH_LAYER_VERSION",
+    (
+        "com.amazonaws.lambda#CodeStorageExceededException",
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUBLISH_VERSION"] = (
+    "PUBLISH_VERSION",
+    (
+        "com.amazonaws.lambda#CodeStorageExceededException",
+        "com.amazonaws.lambda#FunctionVersionsPerCapacityProviderLimitExceededException",
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#ResourceConflictException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
@@ -1750,6 +2455,18 @@ _operation_data["PUT_FUNCTION_CODE_SIGNING_CONFIG"] = (
 
 _operation_data["PUT_FUNCTION_CONCURRENCY"] = (
     "PUT_FUNCTION_CONCURRENCY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_FUNCTION_EVENT_INVOKE_CONFIG"] = (
+    "PUT_FUNCTION_EVENT_INVOKE_CONFIG",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",
@@ -1784,297 +2501,38 @@ _operation_data["PUT_FUNCTION_SCALING_CONFIG"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["PUT_PROVISIONED_CONCURRENCY_CONFIG"] = (
+    "PUT_PROVISIONED_CONCURRENCY_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_RESOURCE_POLICY"] = (
+    "PUT_RESOURCE_POLICY",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PolicyLengthExceededException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#PublicPolicyException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["PUT_RUNTIME_MANAGEMENT_CONFIG"] = (
     "PUT_RUNTIME_MANAGEMENT_CONFIG",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_FUNCTION_CODE"] = (
-    "UPDATE_FUNCTION_CODE",
-    (
-        "com.amazonaws.lambda#CodeSigningConfigNotFoundException",
-        "com.amazonaws.lambda#CodeStorageExceededException",
-        "com.amazonaws.lambda#CodeVerificationFailedException",
-        "com.amazonaws.lambda#InvalidCodeSignatureException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PreconditionFailedException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_FUNCTION_CONFIGURATION"] = (
-    "UPDATE_FUNCTION_CONFIGURATION",
-    (
-        "com.amazonaws.lambda#CodeSigningConfigNotFoundException",
-        "com.amazonaws.lambda#CodeVerificationFailedException",
-        "com.amazonaws.lambda#InvalidCodeSignatureException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PreconditionFailedException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_FUNCTION_URL_CONFIG"] = (
-    "UPDATE_FUNCTION_URL_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_ALIAS"] = (
-    "CREATE_ALIAS",
-    (
-        "com.amazonaws.lambda#AliasLimitExceededException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_ALIAS"] = (
-    "DELETE_ALIAS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_ALIAS"] = (
-    "GET_ALIAS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_ALIASES"] = (
-    "LIST_ALIASES",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_ALIAS"] = (
-    "UPDATE_ALIAS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PreconditionFailedException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_VERSIONS_BY_FUNCTION"] = (
-    "LIST_VERSIONS_BY_FUNCTION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUBLISH_VERSION"] = (
-    "PUBLISH_VERSION",
-    (
-        "com.amazonaws.lambda#CodeStorageExceededException",
-        "com.amazonaws.lambda#FunctionVersionsPerCapacityProviderLimitExceededException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PreconditionFailedException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_ACCOUNT_SETTINGS"] = (
-    "GET_ACCOUNT_SETTINGS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_FUNCTION_EVENT_INVOKE_CONFIG"] = (
-    "GET_FUNCTION_EVENT_INVOKE_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_RESOURCE_POLICY"] = (
-    "GET_RESOURCE_POLICY",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_LAYER"] = (
-    "CREATE_LAYER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_LAYER"] = (
-    "DELETE_LAYER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_LAYER"] = (
-    "GET_LAYER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_LAYERS"] = (
-    "LIST_LAYERS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_LAYER"] = (
-    "UPDATE_LAYER",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_LAYER_VERSION"] = (
-    "DELETE_LAYER_VERSION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_LAYER_VERSION"] = (
-    "GET_LAYER_VERSION",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_LAYER_VERSION_BY_ARN"] = (
-    "GET_LAYER_VERSION_BY_ARN",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_LAYER_VERSION_POLICY"] = (
-    "GET_LAYER_VERSION_POLICY",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_LAYER_VERSIONS"] = (
-    "LIST_LAYER_VERSIONS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUBLISH_LAYER_VERSION"] = (
-    "PUBLISH_LAYER_VERSION",
-    (
-        "com.amazonaws.lambda#CodeStorageExceededException",
-        "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
@@ -2088,28 +2546,6 @@ _operation_data["REMOVE_LAYER_VERSION_PERMISSION"] = (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#PreconditionFailedException",
         "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_FUNCTION_EVENT_INVOKE_CONFIGS"] = (
-    "LIST_FUNCTION_EVENT_INVOKE_CONFIGS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_TAGS"] = (
-    "LIST_TAGS",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
@@ -2131,61 +2567,14 @@ _operation_data["REMOVE_PERMISSION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["DELETE_PROVISIONED_CONCURRENCY_CONFIG"] = (
-    "DELETE_PROVISIONED_CONCURRENCY_CONFIG",
+_operation_data["RESUME_DURABLE_EXECUTION"] = (
+    "RESUME_DURABLE_EXECUTION",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PROVISIONED_CONCURRENCY_CONFIG"] = (
-    "GET_PROVISIONED_CONCURRENCY_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ProvisionedConcurrencyConfigNotFoundException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_PROVISIONED_CONCURRENCY_CONFIG"] = (
-    "PUT_PROVISIONED_CONCURRENCY_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_FUNCTION_EVENT_INVOKE_CONFIG"] = (
-    "PUT_FUNCTION_EVENT_INVOKE_CONFIG",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#ResourceConflictException",
-        "com.amazonaws.lambda#ResourceNotFoundException",
-        "com.amazonaws.lambda#ServiceException",
-        "com.amazonaws.lambda#TooManyRequestsException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_RESOURCE_POLICY"] = (
-    "PUT_RESOURCE_POLICY",
-    (
-        "com.amazonaws.lambda#InvalidParameterValueException",
-        "com.amazonaws.lambda#PolicyLengthExceededException",
-        "com.amazonaws.lambda#PreconditionFailedException",
-        "com.amazonaws.lambda#PublicPolicyException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
         "com.amazonaws.lambda#ResourceConflictException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
@@ -2238,6 +2627,33 @@ _operation_data["SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["STOP_DURABLE_EXECUTION"] = (
+    "STOP_DURABLE_EXECUTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#KMSAccessDeniedException",
+        "com.amazonaws.lambda#KMSDisabledException",
+        "com.amazonaws.lambda#KMSInvalidStateException",
+        "com.amazonaws.lambda#KMSNotFoundException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["STOP_DURABLE_EXECUTIONS_BY_FUNCTION"] = (
+    "STOP_DURABLE_EXECUTIONS_BY_FUNCTION",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["TAG_RESOURCE"] = (
     "TAG_RESOURCE",
     (
@@ -2262,8 +2678,113 @@ _operation_data["UNTAG_RESOURCE"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["UPDATE_ALIAS"] = (
+    "UPDATE_ALIAS",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CAPACITY_PROVIDER"] = (
+    "UPDATE_CAPACITY_PROVIDER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_CODE_SIGNING_CONFIG"] = (
+    "UPDATE_CODE_SIGNING_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_EVENT_SOURCE_MAPPING"] = (
+    "UPDATE_EVENT_SOURCE_MAPPING",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceInUseException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_FUNCTION_CODE"] = (
+    "UPDATE_FUNCTION_CODE",
+    (
+        "com.amazonaws.lambda#CodeSigningConfigNotFoundException",
+        "com.amazonaws.lambda#CodeStorageExceededException",
+        "com.amazonaws.lambda#CodeVerificationFailedException",
+        "com.amazonaws.lambda#InvalidCodeSignatureException",
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_FUNCTION_CONFIGURATION"] = (
+    "UPDATE_FUNCTION_CONFIGURATION",
+    (
+        "com.amazonaws.lambda#CodeSigningConfigNotFoundException",
+        "com.amazonaws.lambda#CodeVerificationFailedException",
+        "com.amazonaws.lambda#InvalidCodeSignatureException",
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#PreconditionFailedException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UPDATE_FUNCTION_EVENT_INVOKE_CONFIG"] = (
     "UPDATE_FUNCTION_EVENT_INVOKE_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_FUNCTION_URL_CONFIG"] = (
+    "UPDATE_FUNCTION_URL_CONFIG",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_LAYER"] = (
+    "UPDATE_LAYER",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ResourceConflictException",

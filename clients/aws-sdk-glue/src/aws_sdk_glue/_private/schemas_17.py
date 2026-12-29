@@ -13,7 +13,6 @@ _c = "client"
 _M = "Message"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#required"
 _N = "Name"
 _D = "Description"
 _smit = "smithy.api#default"
@@ -489,7 +488,7 @@ GET_TABLE_VERSION_OUTPUT: StaticSchema = (
     _GTVO,
     {_sSI: _cGTVRom, _smithy: None},
     (_TVab,),
-    ((lambda: TABLE_VERSION, 0),),
+    ((lambda: schemas.TABLE_VERSION, 0),),
 )
 
 GET_TABLE_VERSION: StaticOperationSchema = (
@@ -1384,12 +1383,3 @@ CONNECTION_TYPE_VARIANT_LIST: StaticSchema = (
 )
 
 TABLE_LIST: StaticSchema = (16, n0, _TLa, 0, (_m,), ((lambda: schemas.TABLE, 0),))
-
-TABLE_VERSION: StaticSchema = (
-    18,
-    n0,
-    _TVab,
-    0,
-    (_Ta, _VIe),
-    ((lambda: schemas.TABLE, 0), (lambda: schemas.VERSION_STRING, 0)),
-)

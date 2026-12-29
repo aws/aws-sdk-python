@@ -411,9 +411,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "WEBHOOK_FILTERS",
         "WEBHOOK_DEFINITION",
         "WEBHOOK_ERROR_CODE",
-        "WEBHOOK_ERROR_MESSAGE",
     ),
     (
+        "WEBHOOK_ERROR_MESSAGE",
         "WEBHOOK_LAST_TRIGGERED",
         "WEBHOOK_URL",
         "LIST_WEBHOOK_ITEM",

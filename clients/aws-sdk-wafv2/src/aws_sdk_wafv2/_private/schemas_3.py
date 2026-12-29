@@ -8,7 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.wafv2"
 _A = "Action"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _m = "member"
 _N = "Name"
 _ACn = "AnalyticsConfig"
@@ -217,6 +216,9 @@ _E = "Event"
 _GEe = "GetEvent"
 _GEAI = "GetEventActorInput"
 _cGEAR = "com.amazonaws.wafv2#GetEventActorRequest"
+_IAS = "IpAddressString"
+_CSo = "CountryString"
+_TFS = "TlsFingerprintString"
 _GEAO = "GetEventActorOutput"
 _cGEARo = "com.amazonaws.wafv2#GetEventActorResponse"
 _EAv = "EventActor"
@@ -227,15 +229,6 @@ _CWACLI = "CreateWebACLInput"
 _cCWACLRo = "com.amazonaws.wafv2#CreateWebACLRequest"
 _CRG = "CreateRuleGroup"
 _CWACL = "CreateWebACL"
-
-CONNECTED_ACCOUNT_CONFIGS: StaticSchema = (
-    16,
-    n0,
-    _CACon,
-    0,
-    (_m,),
-    ((lambda: schemas.CONNECTED_ACCOUNT_CONFIG, 0),),
-)
 
 BLOCKCHAIN_CHAIN: StaticSchema = (
     14,
@@ -289,7 +282,11 @@ MONETIZATION_CONFIG: StaticSchema = (
     _MCo,
     0,
     (_CCry, _CACon, _CMu),
-    ((CRYPTO_CONFIG, 0), (CONNECTED_ACCOUNT_CONFIGS, 0), (CURRENCY_MODE, 0)),
+    (
+        (CRYPTO_CONFIG, 0),
+        (lambda: schemas.CONNECTED_ACCOUNT_CONFIGS, 0),
+        (CURRENCY_MODE, 0),
+    ),
 )
 
 CREATE_RULE_GROUP_OUTPUT: StaticSchema = (
@@ -1183,3 +1180,9 @@ GET_EVENT_ACTOR: StaticOperationSchema = (
         lambda: schemas.WAF_NONEXISTENT_ITEM_EXCEPTION,
     ),
 )
+
+IP_ADDRESS_STRING: StaticSchema = (3, n0, _IAS, 0)
+
+COUNTRY_STRING: StaticSchema = (3, n0, _CSo, 0)
+
+TLS_FINGERPRINT_STRING: StaticSchema = (3, n0, _TFS, 0)

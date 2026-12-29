@@ -22,7 +22,6 @@ _na = "namespace"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cAI = "certificateAuthorityId"
 _cRT = "clientRequestToken"
 _sT = "smithy.api#idempotencyToken"
@@ -76,8 +75,6 @@ _cNa = "capabilityName"
 _ve = "version"
 _cap = "capability"
 _en = "enabled"
-_mP = "minPort"
-_mPa = "maxPort"
 _typ = "types"
 _d = "data"
 _ESNF = "EC2_SUBNET_NOT_FOUND"
@@ -88,6 +85,8 @@ _su = "subscription"
 _la = "labels"
 _sub = "subnets"
 _fP = "fargateProfile"
+_CNI = "CreateNodegroupInput"
+_cCNR = "com.amazonaws.eks#CreateNodegroupRequest"
 _sCc = "scalingConfig"
 _dSis = "diskSize"
 _iT = "instanceTypes"
@@ -165,7 +164,10 @@ _rASG = "remoteAccessSecurityGroup"
 _NSo = "NodegroupStatus"
 _N = "Nodegroup"
 _nAo = "nodegroupArn"
+_CNO = "CreateNodegroupOutput"
+_cCNRo = "com.amazonaws.eks#CreateNodegroupResponse"
 _no = "nodegroup"
+_CNr = "CreateNodegroup"
 _WICR = "WorkloadIdentityConfigRequest"
 _tA = "templateArn"
 _pAr = "providerArn"
@@ -310,17 +312,95 @@ _dO = "defaultOnly"
 _iA = "includeAll"
 _cVlu = "clusterVersions"
 _vS = "versionStatus"
-_DCu = "DurationConstraints"
-_mi = "min"
-_max = "max"
-_DPC = "DurationParameterConfig"
-_dVe = "defaultValue"
-_cons = "constraints"
-_IRC = "IntegerRangeConstraint"
-_PRC = "PortRangeConstraints"
 _DCVO = "DescribeClusterVersionsOutput"
 _cDCVRo = "com.amazonaws.eks#DescribeClusterVersionsResponse"
 _DCV = "DescribeClusterVersions"
+
+CREATE_NODEGROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CNI,
+    {_sSI: _cCNR, _sm: None},
+    (
+        _cN,
+        _nN,
+        _sCc,
+        _dSis,
+        _sub,
+        _iT,
+        _aT,
+        _rAem,
+        _nR,
+        _la,
+        _ta,
+        _t,
+        _cRT,
+        _lTa,
+        _uCp,
+        _nRC,
+        _cTa,
+        _ve,
+        _rV,
+        _wPC,
+    ),
+    (
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.NODEGROUP_SCALING_CONFIG, 0),
+        (lambda: schemas.BOXED_INTEGER, 0),
+        (lambda: schemas.STRING_LIST, 1),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.AMI_TYPES, 0),
+        (lambda: schemas.REMOTE_ACCESS_CONFIG, 0),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.LABELS_MAP, 0),
+        (lambda: schemas.TAINTS_LIST, 0),
+        (lambda: schemas.TAG_MAP, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.LAUNCH_TEMPLATE_SPECIFICATION, 0),
+        (lambda: schemas.NODEGROUP_UPDATE_CONFIG, 0),
+        (lambda: schemas.NODE_REPAIR_CONFIG, 0),
+        (lambda: schemas.CAPACITY_TYPES, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.WARM_POOL_CONFIG, 0),
+    ),
+)
+
+CREATE_NODEGROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CNO,
+    {_sSI: _cCNRo, _smit: None},
+    (_no,),
+    ((lambda: NODEGROUP, 0),),
+)
+
+CREATE_NODEGROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _CNr,
+    {
+        _smith: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/clusters/{clusterName}/node-groups",
+                "code": 200,
+            }
+        )
+    },
+    CREATE_NODEGROUP_INPUT,
+    CREATE_NODEGROUP_OUTPUT,
+    (
+        lambda: schemas.CLIENT_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.INVALID_REQUEST_EXCEPTION,
+        lambda: schemas.RESOURCE_IN_USE_EXCEPTION,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVER_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+    ),
+)
 
 NODEGROUP_ISSUE_CODE: StaticSchema = (
     14,
@@ -1084,6 +1164,13 @@ DESCRIBE_ADDON: StaticOperationSchema = (
     n0,
     _DAe,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/clusters/{clusterName}/addons/{addonName}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "AddonActive": MappingProxyType(
@@ -1172,13 +1259,6 @@ DESCRIBE_ADDON: StaticOperationSchema = (
                         "minDelay": 10,
                     }
                 ),
-            }
-        ),
-        _smith: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/clusters/{clusterName}/addons/{addonName}",
-                "code": 200,
             }
         ),
     },
@@ -1426,6 +1506,9 @@ DESCRIBE_CLUSTER: StaticOperationSchema = (
     n0,
     _DCesc,
     {
+        _smith: MappingProxyType(
+            {"method": "GET", "uri": "/clusters/{name}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "ClusterActive": MappingProxyType(
@@ -1548,9 +1631,6 @@ DESCRIBE_CLUSTER: StaticOperationSchema = (
                 ),
             }
         ),
-        _smith: MappingProxyType(
-            {"method": "GET", "uri": "/clusters/{name}", "code": 200}
-        ),
     },
     DESCRIBE_CLUSTER_INPUT,
     DESCRIBE_CLUSTER_OUTPUT,
@@ -1625,40 +1705,4 @@ DESCRIBE_CLUSTER_VERSIONS: StaticOperationSchema = (
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.SERVER_EXCEPTION,
     ),
-)
-
-DURATION_CONSTRAINTS: StaticSchema = (
-    18,
-    n0,
-    _DCu,
-    0,
-    (_mi, _max),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-DURATION_PARAMETER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _DPC,
-    0,
-    (_dVe, _cons),
-    ((lambda: schemas.STRING, 0), (DURATION_CONSTRAINTS, 0)),
-)
-
-INTEGER_RANGE_CONSTRAINT: StaticSchema = (
-    18,
-    n0,
-    _IRC,
-    0,
-    (_mi, _max),
-    ((lambda: schemas.BOXED_INTEGER, 0), (lambda: schemas.BOXED_INTEGER, 0)),
-)
-
-PORT_RANGE_CONSTRAINTS: StaticSchema = (
-    18,
-    n0,
-    _PRC,
-    0,
-    (_mP, _mPa),
-    ((INTEGER_RANGE_CONSTRAINT, 0), (INTEGER_RANGE_CONSTRAINT, 0)),
 )

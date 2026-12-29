@@ -16,7 +16,6 @@ _A = "Action"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _N = "Name"
-_smi = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
 _ADA = "ApiDestinationArn"
@@ -202,9 +201,8 @@ _UEBO = "UpdateEventBusOutput"
 _cUEBRo = "com.amazonaws.eventbridge#UpdateEventBusResponse"
 _UEB = "UpdateEventBus"
 _AWSE = "AWSEvents"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 PUT_EVENTS_INPUT: StaticSchema = (
@@ -1041,9 +1039,7 @@ AWS_EVENTS: StaticSchema = (
     n0,
     _AWSE,
     {
-        _a: MappingProxyType({"name": "events"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "EventBridge",
                 "arnNamespace": "events",
@@ -1052,6 +1048,7 @@ AWS_EVENTS: StaticSchema = (
                 "endpointPrefix": "events",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "http://events.amazonaws.com/doc/2015-10-07"}),
     },
 )

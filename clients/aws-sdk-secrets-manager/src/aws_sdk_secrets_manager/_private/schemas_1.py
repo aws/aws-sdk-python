@@ -16,7 +16,6 @@ _M = "Message"
 _sV = "smithy.api#enumValue"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _smi = "smithy.api#output"
 _ARN = "ARN"
 _RS = "ReplicationStatus"
@@ -26,7 +25,6 @@ _n = "name"
 _Fil = "Filters"
 _MR = "MaxResults"
 _NT = "NextToken"
-_smith = "smithy.api#sensitive"
 _N = "Name"
 _VI = "VersionId"
 _SB = "SecretBinary"
@@ -35,7 +33,6 @@ _VS = "VersionStages"
 _CD = "CreatedDate"
 _smithy = "smithy.api#default"
 _CRT = "ClientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _De = "Description"
 _Ta = "Tags"
 _ARR = "AddReplicaRegions"
@@ -54,6 +51,7 @@ _DDe = "DeletedDate"
 _NRD = "NextRotationDate"
 _OS = "OwningService"
 _PR = "PrimaryRegion"
+_EPT = "ExcludePunctuationType"
 _EUT = "ExcludeUppercaseType"
 _IST = "IncludeSpaceType"
 _PLT = "PasswordLengthType"
@@ -204,9 +202,10 @@ _PVP = "PolicyValidationPassed"
 _VE = "ValidationErrors"
 _VRP = "ValidateResourcePolicy"
 _sec = "secretsmanager"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
+
+EXCLUDE_PUNCTUATION_TYPE: StaticSchema = (2, n0, _EPT, {_smithy: False})
 
 EXCLUDE_UPPERCASE_TYPE: StaticSchema = (2, n0, _EUT, {_smithy: False})
 
@@ -226,7 +225,7 @@ GET_RANDOM_PASSWORD_INPUT: StaticSchema = (
         (PASSWORD_LENGTH_TYPE, 0),
         (lambda: schemas.EXCLUDE_CHARACTERS_TYPE, 0),
         (lambda: schemas.EXCLUDE_NUMBERS_TYPE, {_smithy: None}),
-        (lambda: schemas.EXCLUDE_PUNCTUATION_TYPE, {_smithy: None}),
+        (EXCLUDE_PUNCTUATION_TYPE, {_smithy: None}),
         (EXCLUDE_UPPERCASE_TYPE, {_smithy: None}),
         (lambda: schemas.EXCLUDE_LOWERCASE_TYPE, {_smithy: None}),
         (INCLUDE_SPACE_TYPE, {_smithy: None}),
@@ -1107,9 +1106,7 @@ SECRETSMANAGER: StaticSchema = (
     n0,
     _sec,
     {
-        _aw: MappingProxyType({"name": "secretsmanager"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Secrets Manager",
                 "arnNamespace": "secretsmanager",
@@ -1119,5 +1116,6 @@ SECRETSMANAGER: StaticSchema = (
                 "endpointPrefix": "secretsmanager",
             }
         ),
+        _a_: None,
     },
 )

@@ -13,12 +13,16 @@ from aws_sdk_cloudwatch_logs.models import (
     AggregateLogGroupSummary,
     Anomaly,
     AnomalyDetector,
+    ApiKeyAuthentication,
+    ApiKeyAuthenticationDict,
     AssociateKmsKeyInput,
     AssociateKmsKeyInputDict,
     AssociateKmsKeyOutput,
     AssociateSourceToS3TableIntegrationInput,
     AssociateSourceToS3TableIntegrationInputDict,
     AssociateSourceToS3TableIntegrationOutput,
+    BearerTokenAuthentication,
+    BearerTokenAuthenticationDict,
     CSV,
     CSVDict,
     CancelExportTaskInput,
@@ -269,6 +273,9 @@ from aws_sdk_cloudwatch_logs.models import (
     Grok,
     GrokDict,
     GroupingIdentifier,
+    HttpAuthenticationDict,
+    HttpBasicAuthentication,
+    HttpBasicAuthenticationDict,
     Import,
     ImportBatch,
     ImportFilter,
@@ -350,6 +357,8 @@ from aws_sdk_cloudwatch_logs.models import (
     OpenSearchResourceConfigDict,
     OpenSearchResourceStatus,
     OpenSearchWorkspace,
+    OtlpDestinationConfiguration,
+    OtlpDestinationConfigurationDict,
     OutputLogEvent,
     ParseCloudfront,
     ParseCloudfrontDict,
@@ -550,10 +559,12 @@ Anomaly(
     log_group_arn_list=_,
 )
 AnomalyDetector()
+ApiKeyAuthentication(header_name=_, secret_arn=_)
 AssociateKmsKeyInput()
 AssociateKmsKeyOutput()
 AssociateSourceToS3TableIntegrationInput()
 AssociateSourceToS3TableIntegrationOutput()
+BearerTokenAuthentication(secret_arn=_)
 CancelExportTaskInput()
 CancelExportTaskOutput()
 CancelImportTaskInput()
@@ -722,6 +733,7 @@ GetTransformerInput()
 GetTransformerOutput()
 Grok(match=_)
 GroupingIdentifier()
+HttpBasicAuthentication(username=_, secret_arn=_)
 Import()
 ImportBatch(batch_id=_, status=_)
 ImportFilter()
@@ -785,6 +797,7 @@ OpenSearchResourceConfig(
 )
 OpenSearchResourceStatus()
 OpenSearchWorkspace()
+OtlpDestinationConfiguration(authentication=_)
 OutputLogEvent()
 ParseCloudfront()
 ParseJSON()
@@ -901,251 +914,255 @@ UpdateScheduledQueryOutput()
 UpperCaseString(with_keys=_)
 _params_0: AddKeyEntryDict = {"key": _, "value": _}
 _params_1: AddKeysDict = {"entries": _}
-_params_2: AssociateKmsKeyInputDict = {"kms_key_id": _}
-_params_3: AssociateSourceToS3TableIntegrationInputDict = {
+_params_2: ApiKeyAuthenticationDict = {"header_name": _, "secret_arn": _}
+_params_3: AssociateKmsKeyInputDict = {"kms_key_id": _}
+_params_4: AssociateSourceToS3TableIntegrationInputDict = {
     "integration_arn": _,
     "data_source": _,
 }
-_params_4: CancelExportTaskInputDict = {"task_id": _}
-_params_5: CancelImportTaskInputDict = {"import_id": _}
-_params_6: CopyValueDict = {"entries": _}
-_params_7: CopyValueEntryDict = {"source": _, "target": _}
-_params_8: CreateDeliveryInputDict = {
+_params_5: BearerTokenAuthenticationDict = {"secret_arn": _}
+_params_6: CancelExportTaskInputDict = {"task_id": _}
+_params_7: CancelImportTaskInputDict = {"import_id": _}
+_params_8: CopyValueDict = {"entries": _}
+_params_9: CopyValueEntryDict = {"source": _, "target": _}
+_params_10: CreateDeliveryInputDict = {
     "delivery_source_name": _,
     "delivery_destination_arn": _,
 }
-_params_9: CreateExportTaskInputDict = {
+_params_11: CreateExportTaskInputDict = {
     "log_group_name": _,
     "from_": _,
     "to": _,
     "destination": _,
 }
-_params_10: CreateImportTaskInputDict = {"import_source_arn": _, "import_role_arn": _}
-_params_11: CreateLogAnomalyDetectorInputDict = {"log_group_arn_list": _}
-_params_12: CreateLogGroupInputDict = {"log_group_name": _}
-_params_13: CreateLogStreamInputDict = {"log_group_name": _, "log_stream_name": _}
-_params_14: CreateLookupTableInputDict = {"lookup_table_name": _}
-_params_15: CreateScheduledQueryInputDict = {
+_params_12: CreateImportTaskInputDict = {"import_source_arn": _, "import_role_arn": _}
+_params_13: CreateLogAnomalyDetectorInputDict = {"log_group_arn_list": _}
+_params_14: CreateLogGroupInputDict = {"log_group_name": _}
+_params_15: CreateLogStreamInputDict = {"log_group_name": _, "log_stream_name": _}
+_params_16: CreateLookupTableInputDict = {"lookup_table_name": _}
+_params_17: CreateScheduledQueryInputDict = {
     "name": _,
     "query_language": _,
     "query_string": _,
     "schedule_expression": _,
     "execution_role_arn": _,
 }
-_params_16: CSVDict = {}
-_params_17: DataSourceDict = {"name": _}
-_params_18: DataSourceFilterDict = {"name": _}
-_params_19: DateTimeConverterDict = {"source": _, "target": _, "match_patterns": _}
-_params_20: DeleteAccountPolicyInputDict = {"policy_name": _, "policy_type": _}
-_params_21: DeleteDataProtectionPolicyInputDict = {"log_group_identifier": _}
-_params_22: DeleteDeliveryDestinationInputDict = {"name": _}
-_params_23: DeleteDeliveryDestinationPolicyInputDict = {"delivery_destination_name": _}
-_params_24: DeleteDeliveryInputDict = {"id": _}
-_params_25: DeleteDeliverySourceInputDict = {"name": _}
-_params_26: DeleteDestinationInputDict = {"destination_name": _}
-_params_27: DeleteIndexPolicyInputDict = {"log_group_identifier": _}
-_params_28: DeleteIntegrationInputDict = {"integration_name": _}
-_params_29: DeleteKeysDict = {"with_keys": _}
-_params_30: DeleteLogAnomalyDetectorInputDict = {"anomaly_detector_arn": _}
-_params_31: DeleteLogGroupInputDict = {"log_group_name": _}
-_params_32: DeleteLogStreamInputDict = {"log_group_name": _, "log_stream_name": _}
-_params_33: DeleteLookupTableInputDict = {"lookup_table_arn": _}
-_params_34: DeleteMetricFilterInputDict = {"log_group_name": _, "filter_name": _}
-_params_35: DeleteQueryDefinitionInputDict = {"query_definition_id": _}
-_params_36: DeleteResourcePolicyInputDict = {}
-_params_37: DeleteRetentionPolicyInputDict = {"log_group_name": _}
-_params_38: DeleteScheduledQueryInputDict = {"identifier": _}
-_params_39: DeleteSubscriptionFilterInputDict = {"log_group_name": _, "filter_name": _}
-_params_40: DeleteSyslogConfigurationInputDict = {"log_group_identifier": _}
-_params_41: DeleteTransformerInputDict = {"log_group_identifier": _}
-_params_42: DeliveryDestinationConfigurationDict = {"destination_resource_arn": _}
-_params_43: DescribeAccountPoliciesInputDict = {"policy_type": _}
-_params_44: DescribeConfigurationTemplatesInputDict = {}
-_params_45: DescribeDeliveriesInputDict = {}
-_params_46: DescribeDeliveryDestinationsInputDict = {}
-_params_47: DescribeDeliverySourcesInputDict = {}
-_params_48: DescribeDestinationsInputDict = {}
-_params_49: DescribeExportTasksInputDict = {}
-_params_50: DescribeFieldIndexesInputDict = {"log_group_identifiers": _}
-_params_51: DescribeImportTaskBatchesInputDict = {"import_id": _}
-_params_52: DescribeImportTasksInputDict = {}
-_params_53: DescribeIndexPoliciesInputDict = {"log_group_identifiers": _}
-_params_54: DescribeLogGroupsInputDict = {}
-_params_55: DescribeLogStreamsInputDict = {}
-_params_56: DescribeLookupTablesInputDict = {}
-_params_57: DescribeMetricFiltersInputDict = {}
-_params_58: DescribeQueriesInputDict = {}
-_params_59: DescribeQueryDefinitionsInputDict = {}
-_params_60: DescribeResourcePoliciesInputDict = {}
-_params_61: DescribeSubscriptionFiltersInputDict = {"log_group_name": _}
-_params_62: DestinationConfigurationDict = {}
-_params_63: DisassociateKmsKeyInputDict = {}
-_params_64: DisassociateSourceFromS3TableIntegrationInputDict = {"identifier": _}
-_params_65: EntityDict = {}
-_params_66: FilterLogEventsInputDict = {}
-_params_67: GetDataProtectionPolicyInputDict = {"log_group_identifier": _}
-_params_68: GetDeliveryDestinationInputDict = {"name": _}
-_params_69: GetDeliveryDestinationPolicyInputDict = {"delivery_destination_name": _}
-_params_70: GetDeliveryInputDict = {"id": _}
-_params_71: GetDeliverySourceInputDict = {"name": _}
-_params_72: GetIntegrationInputDict = {"integration_name": _}
-_params_73: GetLogAnomalyDetectorInputDict = {"anomaly_detector_arn": _}
-_params_74: GetLogEventsInputDict = {"log_stream_name": _}
-_params_75: GetLogFieldsInputDict = {"data_source_name": _, "data_source_type": _}
-_params_76: GetLogGroupFieldsInputDict = {}
-_params_77: GetLogObjectInputDict = {"log_object_pointer": _}
-_params_78: GetLogRecordInputDict = {"log_record_pointer": _}
-_params_79: GetLookupTableInputDict = {"lookup_table_arn": _}
-_params_80: GetQueryResultsInputDict = {"query_id": _}
-_params_81: GetScheduledQueryHistoryInputDict = {
+_params_18: CSVDict = {}
+_params_19: DataSourceDict = {"name": _}
+_params_20: DataSourceFilterDict = {"name": _}
+_params_21: DateTimeConverterDict = {"source": _, "target": _, "match_patterns": _}
+_params_22: DeleteAccountPolicyInputDict = {"policy_name": _, "policy_type": _}
+_params_23: DeleteDataProtectionPolicyInputDict = {"log_group_identifier": _}
+_params_24: DeleteDeliveryDestinationInputDict = {"name": _}
+_params_25: DeleteDeliveryDestinationPolicyInputDict = {"delivery_destination_name": _}
+_params_26: DeleteDeliveryInputDict = {"id": _}
+_params_27: DeleteDeliverySourceInputDict = {"name": _}
+_params_28: DeleteDestinationInputDict = {"destination_name": _}
+_params_29: DeleteIndexPolicyInputDict = {"log_group_identifier": _}
+_params_30: DeleteIntegrationInputDict = {"integration_name": _}
+_params_31: DeleteKeysDict = {"with_keys": _}
+_params_32: DeleteLogAnomalyDetectorInputDict = {"anomaly_detector_arn": _}
+_params_33: DeleteLogGroupInputDict = {"log_group_name": _}
+_params_34: DeleteLogStreamInputDict = {"log_group_name": _, "log_stream_name": _}
+_params_35: DeleteLookupTableInputDict = {"lookup_table_arn": _}
+_params_36: DeleteMetricFilterInputDict = {"log_group_name": _, "filter_name": _}
+_params_37: DeleteQueryDefinitionInputDict = {"query_definition_id": _}
+_params_38: DeleteResourcePolicyInputDict = {}
+_params_39: DeleteRetentionPolicyInputDict = {"log_group_name": _}
+_params_40: DeleteScheduledQueryInputDict = {"identifier": _}
+_params_41: DeleteSubscriptionFilterInputDict = {"log_group_name": _, "filter_name": _}
+_params_42: DeleteSyslogConfigurationInputDict = {"log_group_identifier": _}
+_params_43: DeleteTransformerInputDict = {"log_group_identifier": _}
+_params_44: DeliveryDestinationConfigurationDict = {"destination_resource_arn": _}
+_params_45: DescribeAccountPoliciesInputDict = {"policy_type": _}
+_params_46: DescribeConfigurationTemplatesInputDict = {}
+_params_47: DescribeDeliveriesInputDict = {}
+_params_48: DescribeDeliveryDestinationsInputDict = {}
+_params_49: DescribeDeliverySourcesInputDict = {}
+_params_50: DescribeDestinationsInputDict = {}
+_params_51: DescribeExportTasksInputDict = {}
+_params_52: DescribeFieldIndexesInputDict = {"log_group_identifiers": _}
+_params_53: DescribeImportTaskBatchesInputDict = {"import_id": _}
+_params_54: DescribeImportTasksInputDict = {}
+_params_55: DescribeIndexPoliciesInputDict = {"log_group_identifiers": _}
+_params_56: DescribeLogGroupsInputDict = {}
+_params_57: DescribeLogStreamsInputDict = {}
+_params_58: DescribeLookupTablesInputDict = {}
+_params_59: DescribeMetricFiltersInputDict = {}
+_params_60: DescribeQueriesInputDict = {}
+_params_61: DescribeQueryDefinitionsInputDict = {}
+_params_62: DescribeResourcePoliciesInputDict = {}
+_params_63: DescribeSubscriptionFiltersInputDict = {"log_group_name": _}
+_params_64: DestinationConfigurationDict = {}
+_params_65: DisassociateKmsKeyInputDict = {}
+_params_66: DisassociateSourceFromS3TableIntegrationInputDict = {"identifier": _}
+_params_67: EntityDict = {}
+_params_68: FilterLogEventsInputDict = {}
+_params_69: GetDataProtectionPolicyInputDict = {"log_group_identifier": _}
+_params_70: GetDeliveryDestinationInputDict = {"name": _}
+_params_71: GetDeliveryDestinationPolicyInputDict = {"delivery_destination_name": _}
+_params_72: GetDeliveryInputDict = {"id": _}
+_params_73: GetDeliverySourceInputDict = {"name": _}
+_params_74: GetIntegrationInputDict = {"integration_name": _}
+_params_75: GetLogAnomalyDetectorInputDict = {"anomaly_detector_arn": _}
+_params_76: GetLogEventsInputDict = {"log_stream_name": _}
+_params_77: GetLogFieldsInputDict = {"data_source_name": _, "data_source_type": _}
+_params_78: GetLogGroupFieldsInputDict = {}
+_params_79: GetLogObjectInputDict = {"log_object_pointer": _}
+_params_80: GetLogRecordInputDict = {"log_record_pointer": _}
+_params_81: GetLookupTableInputDict = {"lookup_table_arn": _}
+_params_82: GetQueryResultsInputDict = {"query_id": _}
+_params_83: GetScheduledQueryHistoryInputDict = {
     "identifier": _,
     "start_time": _,
     "end_time": _,
 }
-_params_82: GetScheduledQueryInputDict = {"identifier": _}
-_params_83: GetStorageTierPolicyInputDict = {}
-_params_84: GetTransformerInputDict = {"log_group_identifier": _}
-_params_85: GrokDict = {"match": _}
-_params_86: ImportFilterDict = {}
-_params_87: InputLogEventDict = {"timestamp": _, "message": _}
-_params_88: ListAggregateLogGroupSummariesInputDict = {"group_by": _}
-_params_89: ListAnomaliesInputDict = {}
-_params_90: ListIntegrationsInputDict = {}
-_params_91: ListLogAnomalyDetectorsInputDict = {}
-_params_92: ListLogGroupsForQueryInputDict = {"query_id": _}
-_params_93: ListLogGroupsInputDict = {}
-_params_94: ListScheduledQueriesInputDict = {}
-_params_95: ListSourcesForS3TableIntegrationInputDict = {"integration_arn": _}
-_params_96: ListSyslogConfigurationsInputDict = {}
-_params_97: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_98: ListTagsLogGroupInputDict = {"log_group_name": _}
-_params_99: ListToMapDict = {"source": _, "key": _}
-_params_100: LookupTableConfigurationDict = {"table_name": _, "role_arn": _}
-_params_101: LowerCaseStringDict = {"with_keys": _}
-_params_102: MetricTransformationDict = {
+_params_84: GetScheduledQueryInputDict = {"identifier": _}
+_params_85: GetStorageTierPolicyInputDict = {}
+_params_86: GetTransformerInputDict = {"log_group_identifier": _}
+_params_87: GrokDict = {"match": _}
+_params_88: HttpAuthenticationDict = {"api_key": _}
+_params_89: HttpBasicAuthenticationDict = {"username": _, "secret_arn": _}
+_params_90: ImportFilterDict = {}
+_params_91: InputLogEventDict = {"timestamp": _, "message": _}
+_params_92: ListAggregateLogGroupSummariesInputDict = {"group_by": _}
+_params_93: ListAnomaliesInputDict = {}
+_params_94: ListIntegrationsInputDict = {}
+_params_95: ListLogAnomalyDetectorsInputDict = {}
+_params_96: ListLogGroupsForQueryInputDict = {"query_id": _}
+_params_97: ListLogGroupsInputDict = {}
+_params_98: ListScheduledQueriesInputDict = {}
+_params_99: ListSourcesForS3TableIntegrationInputDict = {"integration_arn": _}
+_params_100: ListSyslogConfigurationsInputDict = {}
+_params_101: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_102: ListTagsLogGroupInputDict = {"log_group_name": _}
+_params_103: ListToMapDict = {"source": _, "key": _}
+_params_104: LookupTableConfigurationDict = {"table_name": _, "role_arn": _}
+_params_105: LowerCaseStringDict = {"with_keys": _}
+_params_106: MetricTransformationDict = {
     "metric_name": _,
     "metric_namespace": _,
     "metric_value": _,
 }
-_params_103: MoveKeyEntryDict = {"source": _, "target": _}
-_params_104: MoveKeysDict = {"entries": _}
-_params_105: OpenSearchResourceConfigDict = {
+_params_107: MoveKeyEntryDict = {"source": _, "target": _}
+_params_108: MoveKeysDict = {"entries": _}
+_params_109: OpenSearchResourceConfigDict = {
     "data_source_role_arn": _,
     "dashboard_viewer_principals": _,
     "retention_days": _,
 }
-_params_106: ParseCloudfrontDict = {}
-_params_107: ParseJSONDict = {}
-_params_108: ParseKeyValueDict = {}
-_params_109: ParsePostgresDict = {}
-_params_110: ParseRoute53Dict = {}
-_params_111: ParseToOCSFDict = {"event_source": _, "ocsf_version": _}
-_params_112: ParseVPCDict = {}
-_params_113: ParseWAFDict = {}
-_params_114: ProcessorDict = {}
-_params_115: PutAccountPolicyInputDict = {
+_params_110: OtlpDestinationConfigurationDict = {"authentication": _}
+_params_111: ParseCloudfrontDict = {}
+_params_112: ParseJSONDict = {}
+_params_113: ParseKeyValueDict = {}
+_params_114: ParsePostgresDict = {}
+_params_115: ParseRoute53Dict = {}
+_params_116: ParseToOCSFDict = {"event_source": _, "ocsf_version": _}
+_params_117: ParseVPCDict = {}
+_params_118: ParseWAFDict = {}
+_params_119: ProcessorDict = {}
+_params_120: PutAccountPolicyInputDict = {
     "policy_name": _,
     "policy_document": _,
     "policy_type": _,
 }
-_params_116: PutBearerTokenAuthenticationInputDict = {
+_params_121: PutBearerTokenAuthenticationInputDict = {
     "log_group_identifier": _,
     "bearer_token_authentication_enabled": _,
 }
-_params_117: PutDataProtectionPolicyInputDict = {
+_params_122: PutDataProtectionPolicyInputDict = {
     "log_group_identifier": _,
     "policy_document": _,
 }
-_params_118: PutDeliveryDestinationInputDict = {"name": _}
-_params_119: PutDeliveryDestinationPolicyInputDict = {
+_params_123: PutDeliveryDestinationInputDict = {"name": _}
+_params_124: PutDeliveryDestinationPolicyInputDict = {
     "delivery_destination_name": _,
     "delivery_destination_policy": _,
 }
-_params_120: PutDeliverySourceInputDict = {"name": _, "resource_arn": _, "log_type": _}
-_params_121: PutDestinationInputDict = {
+_params_125: PutDeliverySourceInputDict = {"name": _, "resource_arn": _, "log_type": _}
+_params_126: PutDestinationInputDict = {
     "destination_name": _,
     "target_arn": _,
     "role_arn": _,
 }
-_params_122: PutDestinationPolicyInputDict = {"destination_name": _, "access_policy": _}
-_params_123: PutIndexPolicyInputDict = {"log_group_identifier": _, "policy_document": _}
-_params_124: PutIntegrationInputDict = {
+_params_127: PutDestinationPolicyInputDict = {"destination_name": _, "access_policy": _}
+_params_128: PutIndexPolicyInputDict = {"log_group_identifier": _, "policy_document": _}
+_params_129: PutIntegrationInputDict = {
     "integration_name": _,
     "resource_config": _,
     "integration_type": _,
 }
-_params_125: PutLogEventsInputDict = {
+_params_130: PutLogEventsInputDict = {
     "log_group_name": _,
     "log_stream_name": _,
     "log_events": _,
 }
-_params_126: PutLogGroupDeletionProtectionInputDict = {
+_params_131: PutLogGroupDeletionProtectionInputDict = {
     "log_group_identifier": _,
     "deletion_protection_enabled": _,
 }
-_params_127: PutMetricFilterInputDict = {
+_params_132: PutMetricFilterInputDict = {
     "log_group_name": _,
     "filter_name": _,
     "filter_pattern": _,
     "metric_transformations": _,
 }
-_params_128: PutQueryDefinitionInputDict = {"name": _, "query_string": _}
-_params_129: PutResourcePolicyInputDict = {}
-_params_130: PutRetentionPolicyInputDict = {"log_group_name": _, "retention_in_days": _}
-_params_131: PutStorageTierPolicyInputDict = {"storage_tier": _}
-_params_132: PutSubscriptionFilterInputDict = {
+_params_133: PutQueryDefinitionInputDict = {"name": _, "query_string": _}
+_params_134: PutResourcePolicyInputDict = {}
+_params_135: PutRetentionPolicyInputDict = {"log_group_name": _, "retention_in_days": _}
+_params_136: PutStorageTierPolicyInputDict = {"storage_tier": _}
+_params_137: PutSubscriptionFilterInputDict = {
     "log_group_name": _,
     "filter_name": _,
     "filter_pattern": _,
-    "destination_arn": _,
 }
-_params_133: PutSyslogConfigurationInputDict = {"log_group_identifier": _}
-_params_134: PutTransformerInputDict = {
+_params_138: PutSyslogConfigurationInputDict = {"log_group_identifier": _}
+_params_139: PutTransformerInputDict = {
     "log_group_identifier": _,
     "transformer_config": _,
 }
-_params_135: QueryParameterDict = {"name": _}
-_params_136: RenameKeyEntryDict = {"key": _, "rename_to": _}
-_params_137: RenameKeysDict = {"entries": _}
-_params_138: ResourceConfigDict = {"open_search_resource_config": _}
-_params_139: S3ConfigurationDict = {"destination_identifier": _, "role_arn": _}
-_params_140: S3DeliveryConfigurationDict = {}
-_params_141: SplitStringDict = {"entries": _}
-_params_142: SplitStringEntryDict = {"source": _, "delimiter": _}
-_params_143: StartLiveTailInputDict = {"log_group_identifiers": _}
-_params_144: StartQueryInputDict = {"start_time": _, "end_time": _, "query_string": _}
-_params_145: StopQueryInputDict = {"query_id": _}
-_params_146: SubstituteStringDict = {"entries": _}
-_params_147: SubstituteStringEntryDict = {"source": _, "from_": _, "to": _}
-_params_148: SuppressionPeriodDict = {}
-_params_149: TagFilterDict = {"key": _}
-_params_150: TagLogGroupInputDict = {"log_group_name": _, "tags": _}
-_params_151: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_152: TestMetricFilterInputDict = {"filter_pattern": _, "log_event_messages": _}
-_params_153: TestTransformerInputDict = {
+_params_140: QueryParameterDict = {"name": _}
+_params_141: RenameKeyEntryDict = {"key": _, "rename_to": _}
+_params_142: RenameKeysDict = {"entries": _}
+_params_143: ResourceConfigDict = {"open_search_resource_config": _}
+_params_144: S3ConfigurationDict = {"destination_identifier": _, "role_arn": _}
+_params_145: S3DeliveryConfigurationDict = {}
+_params_146: SplitStringDict = {"entries": _}
+_params_147: SplitStringEntryDict = {"source": _, "delimiter": _}
+_params_148: StartLiveTailInputDict = {"log_group_identifiers": _}
+_params_149: StartQueryInputDict = {"start_time": _, "end_time": _, "query_string": _}
+_params_150: StopQueryInputDict = {"query_id": _}
+_params_151: SubstituteStringDict = {"entries": _}
+_params_152: SubstituteStringEntryDict = {"source": _, "from_": _, "to": _}
+_params_153: SuppressionPeriodDict = {}
+_params_154: TagFilterDict = {"key": _}
+_params_155: TagLogGroupInputDict = {"log_group_name": _, "tags": _}
+_params_156: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_157: TestMetricFilterInputDict = {"filter_pattern": _, "log_event_messages": _}
+_params_158: TestTransformerInputDict = {
     "transformer_config": _,
     "log_event_messages": _,
 }
-_params_154: TrimStringDict = {"with_keys": _}
-_params_155: TypeConverterDict = {"entries": _}
-_params_156: TypeConverterEntryDict = {"key": _, "type": _}
-_params_157: UntagLogGroupInputDict = {"log_group_name": _, "tags": _}
-_params_158: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_159: UpdateAnomalyInputDict = {"anomaly_detector_arn": _}
-_params_160: UpdateDeliveryConfigurationInputDict = {"id": _}
-_params_161: UpdateLogAnomalyDetectorInputDict = {
+_params_159: TrimStringDict = {"with_keys": _}
+_params_160: TypeConverterDict = {"entries": _}
+_params_161: TypeConverterEntryDict = {"key": _, "type": _}
+_params_162: UntagLogGroupInputDict = {"log_group_name": _, "tags": _}
+_params_163: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_164: UpdateAnomalyInputDict = {"anomaly_detector_arn": _}
+_params_165: UpdateDeliveryConfigurationInputDict = {"id": _}
+_params_166: UpdateLogAnomalyDetectorInputDict = {
     "anomaly_detector_arn": _,
     "enabled": _,
 }
-_params_162: UpdateLookupTableInputDict = {"lookup_table_arn": _}
-_params_163: UpdateScheduledQueryInputDict = {
+_params_167: UpdateLookupTableInputDict = {"lookup_table_arn": _}
+_params_168: UpdateScheduledQueryInputDict = {
     "identifier": _,
     "query_language": _,
     "query_string": _,
     "schedule_expression": _,
     "execution_role_arn": _,
 }
-_params_164: UpperCaseStringDict = {"with_keys": _}
+_params_169: UpperCaseStringDict = {"with_keys": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1693,7 +1710,7 @@ async def check_async_calls(client: AsyncCloudWatchLogsClient) -> None:
     await client.put_storage_tier_policy(_request(PutStorageTierPolicyInput))
     await client.put_storage_tier_policy(_request(PutStorageTierPolicyInputDict))
     await client.put_subscription_filter(
-        log_group_name=_, filter_name=_, filter_pattern=_, destination_arn=_
+        log_group_name=_, filter_name=_, filter_pattern=_
     )
     await client.put_subscription_filter(**_request(PutSubscriptionFilterInputDict))
     await client.put_subscription_filter(_request(PutSubscriptionFilterInput))
@@ -2262,9 +2279,7 @@ def check_sync_calls(client: CloudWatchLogsClient) -> None:
     client.put_storage_tier_policy(**_request(PutStorageTierPolicyInputDict))
     client.put_storage_tier_policy(_request(PutStorageTierPolicyInput))
     client.put_storage_tier_policy(_request(PutStorageTierPolicyInputDict))
-    client.put_subscription_filter(
-        log_group_name=_, filter_name=_, filter_pattern=_, destination_arn=_
-    )
+    client.put_subscription_filter(log_group_name=_, filter_name=_, filter_pattern=_)
     client.put_subscription_filter(**_request(PutSubscriptionFilterInputDict))
     client.put_subscription_filter(_request(PutSubscriptionFilterInput))
     client.put_subscription_filter(_request(PutSubscriptionFilterInputDict))

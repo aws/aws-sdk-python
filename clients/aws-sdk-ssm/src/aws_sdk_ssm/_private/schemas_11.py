@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _PENDING = "PENDING"
 _P = "Pending"
@@ -267,13 +266,6 @@ _LCIis = "ListComplianceItems"
 _LCSI = "ListComplianceSummariesInput"
 _cLCSR = "com.amazonaws.ssm#ListComplianceSummariesRequest"
 _CSC = "ComplianceSummaryCount"
-_SSev = "SeveritySummary"
-_CCr = "CriticalCount"
-_HC = "HighCount"
-_MCe = "MediumCount"
-_LCo = "LowCount"
-_ICnf = "InformationalCount"
-_UC = "UnspecifiedCount"
 _LCSO = "ListComplianceSummariesOutput"
 _cLCSRo = "com.amazonaws.ssm#ListComplianceSummariesResult"
 _CSIo = "ComplianceSummaryItems"
@@ -325,10 +317,10 @@ PARAMETER_VERSION_LABEL_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _PVLLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterVersionLabelLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1172,19 +1164,3 @@ LIST_COMPLIANCE_SUMMARIES: StaticOperationSchema = (
 )
 
 COMPLIANCE_SUMMARY_COUNT: StaticSchema = (7, n0, _CSC, {_smit: 0})
-
-SEVERITY_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _SSev,
-    0,
-    (_CCr, _HC, _MCe, _LCo, _ICnf, _UC),
-    (
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-    ),
-)

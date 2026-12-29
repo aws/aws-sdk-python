@@ -9,6 +9,28 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "AuthException",
+    "EC2InstanceNotFoundException",
+    "EC2InstanceStateInvalidException",
+    "EC2InstanceTypeInvalidException",
+    "EC2InstanceUnavailableException",
+    "InvalidArgsException",
+    "SEND_SERIAL_CONSOLE_SSH_PUBLIC_KEY",
+    "SEND_SSH_PUBLIC_KEY",
+    "SendSSHPublicKeyInput",
+    "SendSSHPublicKeyOutput",
+    "SendSerialConsoleSSHPublicKeyInput",
+    "SendSerialConsoleSSHPublicKeyOutput",
+    "SerialConsoleAccessDisabledException",
+    "SerialConsoleSessionLimitExceededException",
+    "SerialConsoleSessionUnavailableException",
+    "SerialConsoleSessionUnsupportedException",
+    "ServiceError",
+    "ServiceException",
+    "ThrottlingException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...

@@ -68,6 +68,7 @@ _Am = "Amount"
 _Cu = "Currency"
 _WAa = "WalletAddress"
 _MCo = "MonetizationConfig"
+_RGS = "RuleGroupSummary"
 _DPCa = "DataProtectionConfig"
 _DAe = "DefaultAction"
 _OSDDSPC = "OnSourceDDoSProtectionConfig"
@@ -94,7 +95,6 @@ _SCo = "SourceCategory"
 _In = "Intent"
 _O = "Organization"
 _Ver = "Verified"
-_RAe = "ResourceArns"
 _LRGI = "ListRuleGroupsInput"
 _cLRGR = "com.amazonaws.wafv2#ListRuleGroupsRequest"
 _RGSu = "RuleGroupSummaries"
@@ -226,18 +226,23 @@ _PPFMRG = "PreProcessFirewallManagerRuleGroups"
 _PPFMRGo = "PostProcessFirewallManagerRuleGroups"
 _RBFM = "RetrofittedByFirewallManager"
 _A_ = "AWSWAF_20190729"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
-RESOURCE_ARNS: StaticSchema = (
-    16,
+RULE_GROUP_SUMMARY: StaticSchema = (
+    18,
     n0,
-    _RAe,
+    _RGS,
     0,
-    (_m,),
-    ((lambda: schemas.RESOURCE_ARN, 0),),
+    (_N, _Id, _De, _LTo, _ARN),
+    (
+        (lambda: schemas.ENTITY_NAME, 0),
+        (lambda: schemas.ENTITY_ID, 0),
+        (lambda: schemas.ENTITY_DESCRIPTION, 0),
+        (lambda: schemas.LOCK_TOKEN, 0),
+        (lambda: schemas.RESOURCE_ARN, 0),
+    ),
 )
 
 LIST_RULE_GROUPS_INPUT: StaticSchema = (
@@ -282,7 +287,7 @@ RULE_GROUP_SUMMARIES: StaticSchema = (
     _RGSu,
     0,
     (_m,),
-    ((lambda: schemas.RULE_GROUP_SUMMARY, 0),),
+    ((RULE_GROUP_SUMMARY, 0),),
 )
 
 SETTLEMENT_RECORD_LIMIT: StaticSchema = (7, n0, _SRL, 0)
@@ -1209,9 +1214,7 @@ AWSWAF_20190729: StaticSchema = (
     n0,
     _A_,
     {
-        _a: MappingProxyType({"name": "wafv2"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "WAFV2",
                 "arnNamespace": "wafv2",
@@ -1220,6 +1223,7 @@ AWSWAF_20190729: StaticSchema = (
                 "endpointPrefix": "wafv2",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "http://waf.amazonaws.com/doc/2019-07-29/"}),
     },
 )

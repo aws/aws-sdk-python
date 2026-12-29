@@ -300,10 +300,10 @@ class LifecycleRule(_SerdeShape):
     continue to operate as before.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     filter: LifecycleRuleFilter | None = ...
     """
@@ -323,8 +323,8 @@ class LifecycleRule(_SerdeShape):
     """
     status: str
     """
-    If 'Enabled', the rule is currently being applied. If 'Disabled',
-    the rule is not currently being applied.
+    If 'Enabled', the rule is currently being applied. If 'Disabled', the
+    rule is not currently being applied.
     """
     transitions: list[Transition] | None = ...
     """
@@ -391,10 +391,10 @@ class LifecycleRuleDict(TypedDict, total=False):
     continue to operate as before.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     filter: LifecycleRuleFilter | LifecycleRuleFilterDict | None
     """
@@ -414,8 +414,8 @@ class LifecycleRuleDict(TypedDict, total=False):
     """
     status: Required[str]
     """
-    If 'Enabled', the rule is currently being applied. If 'Disabled',
-    the rule is not currently being applied.
+    If 'Enabled', the rule is currently being applied. If 'Disabled', the
+    rule is not currently being applied.
     """
     transitions: Sequence[Transition | TransitionDict] | None
     """
@@ -517,10 +517,10 @@ class LifecycleRuleFilter(_SerdeShape):
     Prefix identifying one or more objects to which the rule applies.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     tag: Tag | None = ...
     """
@@ -550,10 +550,10 @@ class LifecycleRuleFilterDict(TypedDict, total=False):
     Prefix identifying one or more objects to which the rule applies.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     tag: Tag | TagDict | None
     """
@@ -738,13 +738,13 @@ class ListBucketInventoryConfigurationsInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -763,8 +763,8 @@ class ListBucketInventoryConfigurationsInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class ListBucketInventoryConfigurationsInputDict(TypedDict, total=False):
@@ -777,13 +777,13 @@ class ListBucketInventoryConfigurationsInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -802,8 +802,8 @@ class ListBucketInventoryConfigurationsInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -849,13 +849,13 @@ class ListBucketMetricsConfigurationsInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -874,8 +874,8 @@ class ListBucketMetricsConfigurationsInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class ListBucketMetricsConfigurationsInputDict(TypedDict, total=False):
@@ -888,13 +888,13 @@ class ListBucketMetricsConfigurationsInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -913,8 +913,8 @@ class ListBucketMetricsConfigurationsInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -972,11 +972,11 @@ class ListBucketsInput(_SerdeShape):
     Required: No.
 
     Note:
-        If you specify the `bucket-region`, `prefix`, or `continuation-token`
-        query parameters without using `max-buckets` to set the maximum number
-        of buckets returned in the response, Amazon S3 applies a default page
-        size of 10,000 and provides a continuation token if there are more
-        buckets.
+        If you specify the `bucket-region`, `prefix`, or
+        `continuation-token` query parameters without using `max-buckets` to
+        set the maximum number of buckets returned in the response, Amazon
+        S3 applies a default page size of 10,000 and provides a continuation
+        token if there are more buckets.
     """
     prefix: str | None = ...
     """
@@ -994,9 +994,9 @@ class ListBucketsInput(_SerdeShape):
 
     Note:
         Requests made to a Regional endpoint that is different from the
-        `bucket-region` parameter are not supported. For example, if you want to
-        limit the response to your buckets in Region `us-west-2`, the request
-        must be made to an endpoint in Region `us-west-2`.
+        `bucket-region` parameter are not supported. For example, if you
+        want to limit the response to your buckets in Region `us-west-2`,
+        the request must be made to an endpoint in Region `us-west-2`.
     """
 
 class ListBucketsInputDict(TypedDict, total=False):
@@ -1020,11 +1020,11 @@ class ListBucketsInputDict(TypedDict, total=False):
     Required: No.
 
     Note:
-        If you specify the `bucket-region`, `prefix`, or `continuation-token`
-        query parameters without using `max-buckets` to set the maximum number
-        of buckets returned in the response, Amazon S3 applies a default page
-        size of 10,000 and provides a continuation token if there are more
-        buckets.
+        If you specify the `bucket-region`, `prefix`, or
+        `continuation-token` query parameters without using `max-buckets` to
+        set the maximum number of buckets returned in the response, Amazon
+        S3 applies a default page size of 10,000 and provides a continuation
+        token if there are more buckets.
     """
     prefix: str | None
     """
@@ -1042,9 +1042,9 @@ class ListBucketsInputDict(TypedDict, total=False):
 
     Note:
         Requests made to a Regional endpoint that is different from the
-        `bucket-region` parameter are not supported. For example, if you want to
-        limit the response to your buckets in Region `us-west-2`, the request
-        must be made to an endpoint in Region `us-west-2`.
+        `bucket-region` parameter are not supported. For example, if you
+        want to limit the response to your buckets in Region `us-west-2`,
+        the request must be made to an endpoint in Region `us-west-2`.
     """
 
 @dataclass(kw_only=True)
@@ -1142,13 +1142,12 @@ class ListMultipartUploadsInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -1172,7 +1171,7 @@ class ListMultipartUploadsInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -1194,8 +1193,8 @@ class ListMultipartUploadsInput(_SerdeShape):
     lexicographically greater than the key-marker.
 
     Note:
-        **Directory buckets** - For directory buckets, `/` is the only supported
-        delimiter.
+        **Directory buckets** - For directory buckets, `/` is the only
+        supported delimiter.
     """
     encoding_type: str | None = ...
     """
@@ -1211,10 +1210,10 @@ class ListMultipartUploadsInput(_SerdeShape):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     key_marker: str | None = ...
     """
@@ -1222,27 +1221,28 @@ class ListMultipartUploadsInput(_SerdeShape):
 
     Note:
         - **General purpose buckets** - For general purpose buckets,
-        `key-marker` is an object key. Together with `upload-id-marker`, this
-        parameter specifies the multipart upload after which listing should
-        begin.
+          `key-marker` is an object key. Together with `upload-id-marker`,
+          this parameter specifies the multipart upload after which listing
+          should begin.
 
-        If `upload-id-marker` is not specified, only the keys
-        lexicographically greater than the specified `key-marker` will be
-        included in the list.
+          If `upload-id-marker` is not specified, only the keys
+          lexicographically greater than the specified `key-marker` will be
+          included in the list.
 
-        If `upload-id-marker` is specified, any multipart uploads for a key
-        equal to the `key-marker` might also be included, provided those
-        multipart uploads have upload IDs lexicographically greater than the
-        specified `upload-id-marker`.
+          If `upload-id-marker` is specified, any multipart uploads for a
+          key equal to the `key-marker` might also be included, provided
+          those multipart uploads have upload IDs lexicographically greater
+          than the specified `upload-id-marker`.
 
         - **Directory buckets** - For directory buckets, `key-marker` is
-        obfuscated and isn't a real object key. The `upload-id-marker`
-        parameter isn't supported by directory buckets. To list the
-        additional multipart uploads, you only need to set the value of
-        `key-marker` to the `NextKeyMarker` value from the previous response.
+          obfuscated and isn't a real object key. The `upload-id-marker`
+          parameter isn't supported by directory buckets. To list the
+          additional multipart uploads, you only need to set the value of
+          `key-marker` to the `NextKeyMarker` value from the previous
+          response.
 
-        In the `ListMultipartUploads` response, the multipart uploads aren't
-        sorted lexicographically based on the object keys.
+          In the `ListMultipartUploads` response, the multipart uploads
+          aren't sorted lexicographically based on the object keys.
     """
     max_uploads: int | None = ...
     """
@@ -1258,8 +1258,8 @@ class ListMultipartUploadsInput(_SerdeShape):
     groups in the same way that you'd use a folder in a file system.)
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     upload_id_marker: str | None = ...
     """
@@ -1303,13 +1303,12 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -1333,7 +1332,7 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -1355,8 +1354,8 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
     lexicographically greater than the key-marker.
 
     Note:
-        **Directory buckets** - For directory buckets, `/` is the only supported
-        delimiter.
+        **Directory buckets** - For directory buckets, `/` is the only
+        supported delimiter.
     """
     encoding_type: str | None
     """
@@ -1372,10 +1371,10 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     key_marker: str | None
     """
@@ -1383,27 +1382,28 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
 
     Note:
         - **General purpose buckets** - For general purpose buckets,
-        `key-marker` is an object key. Together with `upload-id-marker`, this
-        parameter specifies the multipart upload after which listing should
-        begin.
+          `key-marker` is an object key. Together with `upload-id-marker`,
+          this parameter specifies the multipart upload after which listing
+          should begin.
 
-        If `upload-id-marker` is not specified, only the keys
-        lexicographically greater than the specified `key-marker` will be
-        included in the list.
+          If `upload-id-marker` is not specified, only the keys
+          lexicographically greater than the specified `key-marker` will be
+          included in the list.
 
-        If `upload-id-marker` is specified, any multipart uploads for a key
-        equal to the `key-marker` might also be included, provided those
-        multipart uploads have upload IDs lexicographically greater than the
-        specified `upload-id-marker`.
+          If `upload-id-marker` is specified, any multipart uploads for a
+          key equal to the `key-marker` might also be included, provided
+          those multipart uploads have upload IDs lexicographically greater
+          than the specified `upload-id-marker`.
 
         - **Directory buckets** - For directory buckets, `key-marker` is
-        obfuscated and isn't a real object key. The `upload-id-marker`
-        parameter isn't supported by directory buckets. To list the
-        additional multipart uploads, you only need to set the value of
-        `key-marker` to the `NextKeyMarker` value from the previous response.
+          obfuscated and isn't a real object key. The `upload-id-marker`
+          parameter isn't supported by directory buckets. To list the
+          additional multipart uploads, you only need to set the value of
+          `key-marker` to the `NextKeyMarker` value from the previous
+          response.
 
-        In the `ListMultipartUploads` response, the multipart uploads aren't
-        sorted lexicographically based on the object keys.
+          In the `ListMultipartUploads` response, the multipart uploads
+          aren't sorted lexicographically based on the object keys.
     """
     max_uploads: int | None
     """
@@ -1419,8 +1419,8 @@ class ListMultipartUploadsInputDict(TypedDict, total=False):
     groups in the same way that you'd use a folder in a file system.)
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     upload_id_marker: str | None
     """
@@ -1490,8 +1490,8 @@ class ListMultipartUploadsOutput(_SerdeShape):
     specified prefix.
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     delimiter: str | None = ...
     """
@@ -1500,8 +1500,8 @@ class ListMultipartUploadsOutput(_SerdeShape):
     response.
 
     Note:
-        **Directory buckets** - For directory buckets, `/` is the only supported
-        delimiter.
+        **Directory buckets** - For directory buckets, `/` is the only
+        supported delimiter.
     """
     next_upload_id_marker: str | None = ...
     """
@@ -1537,8 +1537,8 @@ class ListMultipartUploadsOutput(_SerdeShape):
     element.
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     encoding_type: str | None = ...
     """
@@ -1703,13 +1703,12 @@ class ListObjectsInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -1733,7 +1732,7 @@ class ListObjectsInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -1761,10 +1760,10 @@ class ListObjectsInput(_SerdeShape):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     marker: str | None = ...
     """
@@ -1807,13 +1806,12 @@ class ListObjectsInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -1837,7 +1835,7 @@ class ListObjectsInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -1865,10 +1863,10 @@ class ListObjectsInputDict(TypedDict, total=False):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     marker: str | None
     """
@@ -1925,10 +1923,10 @@ class ListObjectsOutput(_SerdeShape):
 
     Note:
         This element is returned only if you have the `delimiter` request
-        parameter specified. If the response does not include the `NextMarker`
-        element and it is truncated, you can use the value of the last `Key`
-        element in the response as the `marker` parameter in the subsequent
-        request to get the next set of object keys.
+        parameter specified. If the response does not include the
+        `NextMarker` element and it is truncated, you can use the value of
+        the last `Key` element in the response as the `marker` parameter in
+        the subsequent request to get the next set of object keys.
     """
     contents: list[Object] | None = ...
     """Metadata about each object returned."""
@@ -1978,10 +1976,10 @@ class ListObjectsOutput(_SerdeShape):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     request_charged: str | None = ...
     """
@@ -2010,13 +2008,12 @@ class ListObjectsV2Input(_SerdeShape):
     """
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -2040,7 +2037,7 @@ class ListObjectsV2Input(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -2056,15 +2053,14 @@ class ListObjectsV2Input(_SerdeShape):
 
     Note:
         - **Directory buckets** - For directory buckets, `/` is the only
-        supported delimiter.
-
+          supported delimiter.
         - **Directory buckets** - When you query `ListObjectsV2` with a
-        delimiter during in-progress multipart uploads, the `CommonPrefixes`
-        response parameter contains the prefixes that are associated with the
-        in-progress multipart uploads. For more information about multipart
-        uploads, see [Multipart Upload
-        Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
-        in the *Amazon S3 User Guide*.
+          delimiter during in-progress multipart uploads, the
+          `CommonPrefixes` response parameter contains the prefixes that are
+          associated with the in-progress multipart uploads. For more
+          information about multipart uploads, see [Multipart Upload
+    Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
+          in the *Amazon S3 User Guide*.
     """
     encoding_type: str | None = ...
     """
@@ -2080,10 +2076,10 @@ class ListObjectsV2Input(_SerdeShape):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     max_keys: int | None = ...
     """
@@ -2096,8 +2092,8 @@ class ListObjectsV2Input(_SerdeShape):
     Limits the response to keys that begin with the specified prefix.
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     continuation_token: str | None = ...
     """
@@ -2156,13 +2152,12 @@ class ListObjectsV2InputDict(TypedDict, total=False):
     """
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -2186,7 +2181,7 @@ class ListObjectsV2InputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -2202,15 +2197,14 @@ class ListObjectsV2InputDict(TypedDict, total=False):
 
     Note:
         - **Directory buckets** - For directory buckets, `/` is the only
-        supported delimiter.
-
+          supported delimiter.
         - **Directory buckets** - When you query `ListObjectsV2` with a
-        delimiter during in-progress multipart uploads, the `CommonPrefixes`
-        response parameter contains the prefixes that are associated with the
-        in-progress multipart uploads. For more information about multipart
-        uploads, see [Multipart Upload
-        Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
-        in the *Amazon S3 User Guide*.
+          delimiter during in-progress multipart uploads, the
+          `CommonPrefixes` response parameter contains the prefixes that are
+          associated with the in-progress multipart uploads. For more
+          information about multipart uploads, see [Multipart Upload
+    Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
+          in the *Amazon S3 User Guide*.
     """
     encoding_type: str | None
     """
@@ -2226,10 +2220,10 @@ class ListObjectsV2InputDict(TypedDict, total=False):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     max_keys: int | None
     """
@@ -2242,8 +2236,8 @@ class ListObjectsV2InputDict(TypedDict, total=False):
     Limits the response to keys that begin with the specified prefix.
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     continuation_token: str | None
     """
@@ -2314,8 +2308,8 @@ class ListObjectsV2Output(_SerdeShape):
     Keys that begin with the indicated prefix.
 
     Note:
-        **Directory buckets** - For directory buckets, only prefixes that end in
-        a delimiter (`/`) are supported.
+        **Directory buckets** - For directory buckets, only prefixes that
+        end in a delimiter (`/`) are supported.
     """
     delimiter: str | None = ...
     """
@@ -2326,8 +2320,8 @@ class ListObjectsV2Output(_SerdeShape):
     one return against the `MaxKeys` value.
 
     Note:
-        **Directory buckets** - For directory buckets, `/` is the only supported
-        delimiter.
+        **Directory buckets** - For directory buckets, `/` is the only
+        supported delimiter.
     """
     max_keys: int | None = ...
     """
@@ -2355,16 +2349,15 @@ class ListObjectsV2Output(_SerdeShape):
     return when calculating the number of returns.
 
     Note:
-        - **Directory buckets** - For directory buckets, only prefixes that end
-        in a delimiter (`/`) are supported.
-
+        - **Directory buckets** - For directory buckets, only prefixes that
+          end in a delimiter (`/`) are supported.
         - **Directory buckets** - When you query `ListObjectsV2` with a
-        delimiter during in-progress multipart uploads, the `CommonPrefixes`
-        response parameter contains the prefixes that are associated with the
-        in-progress multipart uploads. For more information about multipart
-        uploads, see [Multipart Upload
-        Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
-        in the *Amazon S3 User Guide*.
+          delimiter during in-progress multipart uploads, the
+          `CommonPrefixes` response parameter contains the prefixes that are
+          associated with the in-progress multipart uploads. For more
+          information about multipart uploads, see [Multipart Upload
+    Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
+          in the *Amazon S3 User Guide*.
     """
     encoding_type: str | None = ...
     """
@@ -2455,10 +2448,10 @@ class ListObjectVersionsInput(_SerdeShape):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     key_marker: str | None = ...
     """Specifies the key to start with when listing objects in a bucket."""
@@ -2468,8 +2461,7 @@ class ListObjectVersionsInput(_SerdeShape):
     the action returns up to 1,000 key names. The response might contain
     fewer keys but will never contain more. If additional keys satisfy the
     search criteria, but were not returned because `max-keys` was exceeded,
-    the response contains
-    `<istruncated>`{=html}`true``</istruncated>`{=html}. To return the
+    the response contains `<isTruncated>true</istruncated>`. To return the
     additional keys, see `key-marker` and `version-id-marker`.
     """
     prefix: str | None = ...
@@ -2540,10 +2532,10 @@ class ListObjectVersionsInputDict(TypedDict, total=False):
     guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-guidelines).
 
     Note:
-        When using the URL encoding type, non-ASCII characters that are used in
-        an object's key name will be percent-encoded according to UTF-8 code
-        values. For example, the object `test_file(3).png` will appear as
-        `test_file%283%29.png`.
+        When using the URL encoding type, non-ASCII characters that are used
+        in an object's key name will be percent-encoded according to UTF-8
+        code values. For example, the object `test_file(3).png` will appear
+        as `test_file%283%29.png`.
     """
     key_marker: str | None
     """Specifies the key to start with when listing objects in a bucket."""
@@ -2553,8 +2545,7 @@ class ListObjectVersionsInputDict(TypedDict, total=False):
     the action returns up to 1,000 key names. The response might contain
     fewer keys but will never contain more. If additional keys satisfy the
     search criteria, but were not returned because `max-keys` was exceeded,
-    the response contains
-    `<istruncated>`{=html}`true``</istruncated>`{=html}. To return the
+    the response contains `<isTruncated>true</istruncated>`. To return the
     additional keys, see `key-marker` and `version-id-marker`.
     """
     prefix: str | None
@@ -2692,13 +2683,12 @@ class ListPartsInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -2722,7 +2712,7 @@ class ListPartsInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -2804,13 +2794,12 @@ class ListPartsInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -2834,7 +2823,7 @@ class ListPartsInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -2984,18 +2973,18 @@ class ListPartsOutput(_SerdeShape):
     provides the parent account ID.
 
     Note:
-        **Directory buckets** - The bucket owner is returned as the object owner
-        for all the parts.
+        **Directory buckets** - The bucket owner is returned as the object
+        owner for all the parts.
     """
     storage_class: str | None = ...
     """
     The class of storage used to store the uploaded object.
 
     Note:
-        **Directory buckets** - Directory buckets only support `EXPRESS_ONEZONE`
-        (the S3 Express One Zone storage class) in Availability Zones and
-        `ONEZONE_IA` (the S3 One Zone-Infrequent Access storage class) in
-        Dedicated Local Zones.
+        **Directory buckets** - Directory buckets only support
+        `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
+        Availability Zones and `ONEZONE_IA` (the S3 One Zone-Infrequent
+        Access storage class) in Dedicated Local Zones.
     """
     request_charged: str | None = ...
     """
@@ -3228,11 +3217,12 @@ class MetadataTableConfiguration(_SerdeShape):
     The V1 S3 Metadata configuration for a general purpose bucket.
 
     Note:
-        If you created your S3 Metadata configuration before July 15, 2025, we
-        recommend that you delete and re-create your configuration by using
-        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-        so that you can expire journal table records and create a live inventory
-        table.
+        If you created your S3 Metadata configuration before July 15, 2025,
+        we recommend that you delete and re-create your configuration by
+        using
+    [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        so that you can expire journal table records and create a live
+        inventory table.
     """
 
     s3_tables_destination: S3TablesDestination
@@ -3266,11 +3256,12 @@ class MetadataTableConfigurationResult(_SerdeShape):
     destination table bucket.
 
     Note:
-        If you created your S3 Metadata configuration before July 15, 2025, we
-        recommend that you delete and re-create your configuration by using
-        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-        so that you can expire journal table records and create a live inventory
-        table.
+        If you created your S3 Metadata configuration before July 15, 2025,
+        we recommend that you delete and re-create your configuration by
+        using
+    [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        so that you can expire journal table records and create a live
+        inventory table.
     """
 
     s3_tables_destination_result: S3TablesDestinationResult
@@ -3407,12 +3398,13 @@ class MetricsConfiguration(_SerdeShape):
     filter: MetricsFilter | None = ...
     """
     Specifies a metrics configuration filter. The metrics configuration will
-    only include objects that meet the filter's criteria. A filter must be
-    a prefix, an object tag, an access point ARN, or a conjunction
+    only include objects that meet the filter's criteria. A filter must be a
+    prefix, an object tag, an access point ARN, or a conjunction
     (MetricsAndOperator).
 
     Note:
-        Metrics configurations for directory buckets do not support tag filters.
+        Metrics configurations for directory buckets do not support tag
+        filters.
     """
 
 class MetricsConfigurationDict(TypedDict, total=False):
@@ -3427,12 +3419,13 @@ class MetricsConfigurationDict(TypedDict, total=False):
     filter: MetricsFilter | MetricsFilterDict | None
     """
     Specifies a metrics configuration filter. The metrics configuration will
-    only include objects that meet the filter's criteria. A filter must be
-    a prefix, an object tag, an access point ARN, or a conjunction
+    only include objects that meet the filter's criteria. A filter must be a
+    prefix, an object tag, an access point ARN, or a conjunction
     (MetricsAndOperator).
 
     Note:
-        Metrics configurations for directory buckets do not support tag filters.
+        Metrics configurations for directory buckets do not support tag
+        filters.
     """
 
 @dataclass
@@ -3558,18 +3551,18 @@ class MultipartUpload(_SerdeShape):
     The class of storage used to store the object.
 
     Note:
-        **Directory buckets** - Directory buckets only support `EXPRESS_ONEZONE`
-        (the S3 Express One Zone storage class) in Availability Zones and
-        `ONEZONE_IA` (the S3 One Zone-Infrequent Access storage class) in
-        Dedicated Local Zones.
+        **Directory buckets** - Directory buckets only support
+        `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
+        Availability Zones and `ONEZONE_IA` (the S3 One Zone-Infrequent
+        Access storage class) in Dedicated Local Zones.
     """
     owner: Owner | None = ...
     """
     Specifies the owner of the object that is part of the multipart upload.
 
     Note:
-        **Directory buckets** - The bucket owner is returned as the object owner
-        for all the objects.
+        **Directory buckets** - The bucket owner is returned as the object
+        owner for all the objects.
     """
     initiator: Initiator | None = ...
     """Identifies who initiated the multipart upload."""
@@ -3577,7 +3570,7 @@ class MultipartUpload(_SerdeShape):
     """The algorithm that was used to create a checksum of the object."""
     checksum_type: str | None = ...
     """
-    The checksum type that is used to calculate the object's checksum value.
+    The checksum type that is used to calculate the object’s checksum value.
     For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -3900,12 +3893,10 @@ class Object(_SerdeShape):
       through the Amazon Web Services Management Console, and are encrypted
       by SSE-S3 or plaintext, have ETags that are an MD5 digest of their
       object data.
-
     - Objects created by the PUT Object, POST Object, or Copy operation, or
       through the Amazon Web Services Management Console, and are encrypted
       by SSE-C or SSE-KMS, have ETags that are not an MD5 digest of their
       object data.
-
     - If an object is created by either the Multipart Upload or Part Copy
       operation, the ETag is not an MD5 digest, regardless of the method of
       encryption. If an object is larger than 16 MB, the Amazon Web Services
@@ -3919,7 +3910,7 @@ class Object(_SerdeShape):
     """The algorithm that was used to create a checksum of the object."""
     checksum_type: str | None = ...
     """
-    The checksum type that is used to calculate the object's checksum value.
+    The checksum type that is used to calculate the object’s checksum value.
     For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -3931,10 +3922,10 @@ class Object(_SerdeShape):
     The class of storage used to store the object.
 
     Note:
-        **Directory buckets** - Directory buckets only support `EXPRESS_ONEZONE`
-        (the S3 Express One Zone storage class) in Availability Zones and
-        `ONEZONE_IA` (the S3 One Zone-Infrequent Access storage class) in
-        Dedicated Local Zones.
+        **Directory buckets** - Directory buckets only support
+        `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
+        Availability Zones and `ONEZONE_IA` (the S3 One Zone-Infrequent
+        Access storage class) in Dedicated Local Zones.
     """
     owner: Owner | None = ...
     """
@@ -3955,8 +3946,8 @@ class Object(_SerdeShape):
 
     Note:
         This functionality is not supported for directory buckets. Directory
-        buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone storage
-        class) in Availability Zones and `ONEZONE_IA` (the S3 One
+        buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone
+        storage class) in Availability Zones and `ONEZONE_IA` (the S3 One
         Zone-Infrequent Access storage class) in Dedicated Local Zones.
     """
 
@@ -4038,10 +4029,10 @@ class ObjectIdentifier(_SerdeShape):
     Key name of the object.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     version_id: str | None = ...
     """
@@ -4085,10 +4076,10 @@ class ObjectIdentifierDict(TypedDict, total=False):
     Key name of the object.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     version_id: str | None
     """
@@ -4240,7 +4231,6 @@ class ObjectLockRule(_SerdeShape):
     bucket. You can specify:
 
     - A default retention period, by using `Days` or `Years`.
-
     - A default event hold duration, by using `DefaultEventHold`. This
       setting also uses days or years.
 
@@ -4257,7 +4247,6 @@ class ObjectLockRuleDict(TypedDict, total=False):
     bucket. You can specify:
 
     - A default retention period, by using `Days` or `Years`.
-
     - A default event hold duration, by using `DefaultEventHold`. This
       setting also uses days or years.
 
@@ -4309,7 +4298,8 @@ class ObjectOwnership(UnknownEnumMixin, StrEnum):
 
     Note:
         This functionality is not supported for directory buckets. Directory
-        buckets use the bucket owner enforced setting for S3 Object Ownership.
+        buckets use the bucket owner enforced setting for S3 Object
+        Ownership.
     """
 
     BUCKET_OWNER_PREFERRED = "BucketOwnerPreferred"
@@ -4439,7 +4429,7 @@ class ObjectVersion(_SerdeShape):
     """The algorithm that was used to create a checksum of the object."""
     checksum_type: str | None = ...
     """
-    The checksum type that is used to calculate the object's checksum value.
+    The checksum type that is used to calculate the object’s checksum value.
     For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -4518,7 +4508,6 @@ class Owner(_SerdeShape):
     """Container for the owner's display name and ID."""
 
     display_name: str | None = ...
-    """"""
     id: str | None = ...
     """Container for the ID of the owner."""
 
@@ -4526,7 +4515,6 @@ class OwnerDict(TypedDict, total=False):
     """Dictionary form of `Owner`."""
 
     display_name: str | None
-    """"""
     id: str | None
     """Container for the ID of the owner."""
 
@@ -4579,7 +4567,8 @@ class OwnershipControlsRule(_SerdeShape):
 
     Note:
         This functionality is not supported for directory buckets. Directory
-        buckets use the bucket owner enforced setting for S3 Object Ownership.
+        buckets use the bucket owner enforced setting for S3 Object
+        Ownership.
     """
 
 class OwnershipControlsRuleDict(TypedDict, total=False):
@@ -4614,7 +4603,8 @@ class OwnershipControlsRuleDict(TypedDict, total=False):
 
     Note:
         This functionality is not supported for directory buckets. Directory
-        buckets use the bucket owner enforced setting for S3 Object Ownership.
+        buckets use the bucket owner enforced setting for S3 Object
+        Ownership.
     """
 
 @dataclass(kw_only=True)
@@ -4823,7 +4813,7 @@ class PublicAccessBlockConfiguration(_SerdeShape):
     (which may inherit from organization-level policies). For more
     information about when Amazon S3 considers a bucket or object public,
     see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
 
@@ -4835,9 +4825,7 @@ class PublicAccessBlockConfiguration(_SerdeShape):
 
     - PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL is
       public.
-
     - PUT Object calls fail if the request includes a public ACL.
-
     - PUT Bucket calls fail if the request includes a public ACL.
 
     Enabling this setting doesn't affect existing policies or ACLs.
@@ -4884,9 +4872,7 @@ class PublicAccessBlockConfigurationDict(TypedDict, total=False):
 
     - PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL is
       public.
-
     - PUT Object calls fail if the request includes a public ACL.
-
     - PUT Bucket calls fail if the request includes a public ACL.
 
     Enabling this setting doesn't affect existing policies or ACLs.
@@ -5025,9 +5011,9 @@ class PutBucketAccelerateConfigurationInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5055,9 +5041,9 @@ class PutBucketAccelerateConfigurationInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5106,9 +5092,9 @@ class PutBucketAclInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5168,9 +5154,9 @@ class PutBucketAclInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5290,9 +5276,9 @@ class PutBucketCorsInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5334,9 +5320,9 @@ class PutBucketCorsInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5451,13 +5437,13 @@ class PutBucketEncryptionInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -5477,9 +5463,9 @@ class PutBucketEncryptionInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5488,8 +5474,9 @@ class PutBucketEncryptionInput(_SerdeShape):
     `ChecksumAlgorithm` parameter.
 
     Note:
-        For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
-        the default checksum algorithm that's used for performance.
+        For directory buckets, when you use Amazon Web Services SDKs,
+        `CRC32` is the default checksum algorithm that's used for
+        performance.
     """
     server_side_encryption_configuration: ServerSideEncryptionConfiguration | None = ...
     """Specifies the default server-side-encryption configuration."""
@@ -5501,8 +5488,8 @@ class PutBucketEncryptionInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class PutBucketEncryptionInputDict(TypedDict, total=False):
@@ -5515,13 +5502,13 @@ class PutBucketEncryptionInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -5541,9 +5528,9 @@ class PutBucketEncryptionInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5552,8 +5539,9 @@ class PutBucketEncryptionInputDict(TypedDict, total=False):
     `ChecksumAlgorithm` parameter.
 
     Note:
-        For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
-        the default checksum algorithm that's used for performance.
+        For directory buckets, when you use Amazon Web Services SDKs,
+        `CRC32` is the default checksum algorithm that's used for
+        performance.
     """
     server_side_encryption_configuration: Required[
         ServerSideEncryptionConfiguration | ServerSideEncryptionConfigurationDict
@@ -5567,8 +5555,8 @@ class PutBucketEncryptionInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -5646,13 +5634,13 @@ class PutBucketInventoryConfigurationInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -5668,8 +5656,8 @@ class PutBucketInventoryConfigurationInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class PutBucketInventoryConfigurationInputDict(TypedDict, total=False):
@@ -5681,13 +5669,13 @@ class PutBucketInventoryConfigurationInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -5705,8 +5693,8 @@ class PutBucketInventoryConfigurationInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -5731,9 +5719,9 @@ class PutBucketLifecycleConfigurationInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5764,7 +5752,6 @@ class PutBucketLifecycleConfigurationInput(_SerdeShape):
 
     - `all_storage_classes_128K` - Objects smaller than 128 KB will not
       transition to any storage class by default.
-
     - `varies_by_storage_class` - Objects smaller than 128 KB will
       transition to Glacier Flexible Retrieval or Glacier Deep Archive
       storage classes. By default, all other storage classes will prevent
@@ -5785,9 +5772,9 @@ class PutBucketLifecycleConfigurationInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5820,7 +5807,6 @@ class PutBucketLifecycleConfigurationInputDict(TypedDict, total=False):
 
     - `all_storage_classes_128K` - Objects smaller than 128 KB will not
       transition to any storage class by default.
-
     - `varies_by_storage_class` - Objects smaller than 128 KB will
       transition to Glacier Flexible Retrieval or Glacier Deep Archive
       storage classes. By default, all other storage classes will prevent
@@ -5847,7 +5833,6 @@ class PutBucketLifecycleConfigurationOutput(_SerdeShape):
 
     - `all_storage_classes_128K` - Objects smaller than 128 KB will not
       transition to any storage class by default.
-
     - `varies_by_storage_class` - Objects smaller than 128 KB will
       transition to Glacier Flexible Retrieval or Glacier Deep Archive
       storage classes. By default, all other storage classes will prevent
@@ -5886,9 +5871,9 @@ class PutBucketLoggingInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5922,9 +5907,9 @@ class PutBucketLoggingInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -5961,13 +5946,13 @@ class PutBucketMetricsConfigurationInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -5987,8 +5972,8 @@ class PutBucketMetricsConfigurationInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class PutBucketMetricsConfigurationInputDict(TypedDict, total=False):
@@ -6000,13 +5985,13 @@ class PutBucketMetricsConfigurationInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -6026,8 +6011,8 @@ class PutBucketMetricsConfigurationInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -6133,9 +6118,9 @@ class PutBucketOwnershipControlsInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6175,9 +6160,9 @@ class PutBucketOwnershipControlsInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6208,13 +6193,13 @@ class PutBucketPolicyInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -6233,33 +6218,23 @@ class PutBucketPolicyInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` or
-    `x-amz-trailer` header sent. Otherwise, Amazon S3 fails the request with
-    the HTTP status code `400 Bad Request`.
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` or `x-amz-trailer`
+    header sent. Otherwise, Amazon S3 fails the request with the HTTP status
+    code `400 Bad Request`.
 
-    For the `x-amz-checksum-`*`algorithm`*` ` header, replace
-    ` `*`algorithm`*` ` with the supported algorithm from the following
-    list:
+    For the `x-amz-checksum-algorithm ` header, replace ` algorithm ` with
+    the supported algorithm from the following list:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `MD5`
-
     - `SHA1`
-
     - `SHA256`
-
     - `SHA512`
-
     - `XXHASH3`
-
     - `XXHASH64`
-
     - `XXHASH128`
 
     For more information, see [Checking object
@@ -6267,13 +6242,14 @@ class PutBucketPolicyInput(_SerdeShape):
     in the *Amazon S3 User Guide*.
 
     If the individual checksum value you provide through
-    `x-amz-checksum-`*`algorithm`*` ` doesn't match the checksum algorithm
-    you set through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the
-    request with a `BadDigest` error.
+    `x-amz-checksum-algorithm ` doesn't match the checksum algorithm you set
+    through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the request with
+    a `BadDigest` error.
 
     Note:
-        For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
-        the default checksum algorithm that's used for performance.
+        For directory buckets, when you use Amazon Web Services SDKs,
+        `CRC32` is the default checksum algorithm that's used for
+        performance.
     """
     confirm_remove_self_bucket_access: bool | None = ...
     """
@@ -6298,8 +6274,8 @@ class PutBucketPolicyInput(_SerdeShape):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 class PutBucketPolicyInputDict(TypedDict, total=False):
@@ -6311,13 +6287,13 @@ class PutBucketPolicyInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use path-style requests in the format
-    `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+    `https://s3express-control.region-code.amazonaws.com/bucket-name `.
     Virtual-hosted-style requests aren't supported. Directory bucket names
     must be unique in the chosen Zone (Availability Zone or Local Zone).
     Bucket names must also follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`DOC-EXAMPLE-BUCKET`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` bucket-base-name--zone-id--x-s3` (for example,
+    ` DOC-EXAMPLE-BUCKET--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*
     """
@@ -6336,33 +6312,23 @@ class PutBucketPolicyInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` or
-    `x-amz-trailer` header sent. Otherwise, Amazon S3 fails the request with
-    the HTTP status code `400 Bad Request`.
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` or `x-amz-trailer`
+    header sent. Otherwise, Amazon S3 fails the request with the HTTP status
+    code `400 Bad Request`.
 
-    For the `x-amz-checksum-`*`algorithm`*` ` header, replace
-    ` `*`algorithm`*` ` with the supported algorithm from the following
-    list:
+    For the `x-amz-checksum-algorithm ` header, replace ` algorithm ` with
+    the supported algorithm from the following list:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `MD5`
-
     - `SHA1`
-
     - `SHA256`
-
     - `SHA512`
-
     - `XXHASH3`
-
     - `XXHASH64`
-
     - `XXHASH128`
 
     For more information, see [Checking object
@@ -6370,13 +6336,14 @@ class PutBucketPolicyInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     If the individual checksum value you provide through
-    `x-amz-checksum-`*`algorithm`*` ` doesn't match the checksum algorithm
-    you set through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the
-    request with a `BadDigest` error.
+    `x-amz-checksum-algorithm ` doesn't match the checksum algorithm you set
+    through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the request with
+    a `BadDigest` error.
 
     Note:
-        For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
-        the default checksum algorithm that's used for performance.
+        For directory buckets, when you use Amazon Web Services SDKs,
+        `CRC32` is the default checksum algorithm that's used for
+        performance.
     """
     confirm_remove_self_bucket_access: bool | None
     """
@@ -6401,8 +6368,8 @@ class PutBucketPolicyInputDict(TypedDict, total=False):
 
     Note:
         For directory buckets, this header is not supported in this API
-        operation. If you specify this header, the request fails with the HTTP
-        status code `501 Not Implemented`.
+        operation. If you specify this header, the request fails with the
+        HTTP status code `501 Not Implemented`.
     """
 
 @dataclass(kw_only=True)
@@ -6438,9 +6405,9 @@ class PutBucketReplicationInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6482,9 +6449,9 @@ class PutBucketReplicationInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6541,9 +6508,9 @@ class PutBucketRequestPaymentInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6580,9 +6547,9 @@ class PutBucketRequestPaymentInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6634,9 +6601,9 @@ class PutBucketTaggingInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6673,9 +6640,9 @@ class PutBucketTaggingInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6725,9 +6692,9 @@ class PutBucketVersioningInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6737,12 +6704,12 @@ class PutBucketVersioningInput(_SerdeShape):
     """
     mfa: str | None = ...
     """
-    The concatenation of the authentication device's serial number, a
-    space, and the value that is displayed on your authentication device.
-    The serial number is the number that uniquely identifies the MFA device.
-    For physical MFA devices, this is the unique serial number that's
-    provided with the device. For virtual MFA devices, the serial number is
-    the device ARN. For more information, see [Enabling versioning on
+    The concatenation of the authentication device's serial number, a space,
+    and the value that is displayed on your authentication device. The
+    serial number is the number that uniquely identifies the MFA device. For
+    physical MFA devices, this is the unique serial number that's provided
+    with the device. For virtual MFA devices, the serial number is the
+    device ARN. For more information, see [Enabling versioning on
     buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html)
     and [Configuring MFA
     delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html)
@@ -6777,9 +6744,9 @@ class PutBucketVersioningInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6789,12 +6756,12 @@ class PutBucketVersioningInputDict(TypedDict, total=False):
     """
     mfa: str | None
     """
-    The concatenation of the authentication device's serial number, a
-    space, and the value that is displayed on your authentication device.
-    The serial number is the number that uniquely identifies the MFA device.
-    For physical MFA devices, this is the unique serial number that's
-    provided with the device. For virtual MFA devices, the serial number is
-    the device ARN. For more information, see [Enabling versioning on
+    The concatenation of the authentication device's serial number, a space,
+    and the value that is displayed on your authentication device. The
+    serial number is the number that uniquely identifies the MFA device. For
+    physical MFA devices, this is the unique serial number that's provided
+    with the device. For virtual MFA devices, the serial number is the
+    device ARN. For more information, see [Enabling versioning on
     buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html)
     and [Configuring MFA
     delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html)
@@ -6844,9 +6811,9 @@ class PutBucketWebsiteInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6883,9 +6850,9 @@ class PutBucketWebsiteInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the request when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -6950,7 +6917,7 @@ class PutObjectAclInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -6972,9 +6939,9 @@ class PutObjectAclInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -7079,7 +7046,7 @@ class PutObjectAclInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -7101,9 +7068,9 @@ class PutObjectAclInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -7355,8 +7322,8 @@ class PutObjectAnnotationInputDict(TypedDict, total=False):
 
 class AsyncPutObjectAnnotationInputDict(TypedDict, total=False):
     """
-    Dictionary form of `PutObjectAnnotationInput` for the async client.
-    Its streaming body may also be an async stream.
+    Dictionary form of `PutObjectAnnotationInput` for the async client. Its
+    streaming body may also be an async stream.
     """
 
     bucket: Required[str]
@@ -7523,7 +7490,6 @@ class PutObjectInput(_SerdeShape):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     body: StreamingBlob = ...
@@ -7534,13 +7500,12 @@ class PutObjectInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -7564,7 +7529,7 @@ class PutObjectInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -7575,19 +7540,20 @@ class PutObjectInput(_SerdeShape):
     """
     Can be used to specify caching behavior along the request/reply chain.
     For more information, see
-    <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9>.
+    [http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9).
     """
     content_disposition: str | None = ...
     """
     Specifies presentational information for the object. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc6266#section-4>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc6266#section-4](https://www.rfc-editor.org/rfc/rfc6266#section-4).
     """
     content_encoding: str | None = ...
     """
     Specifies what content encodings have been applied to the object and
     thus what decoding mechanisms must be applied to obtain the media-type
     referenced by the Content-Type header field. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding).
     """
     content_language: str | None = ...
     """The language the content is in."""
@@ -7595,7 +7561,7 @@ class PutObjectInput(_SerdeShape):
     """
     Size of the body in bytes. This parameter is useful when the size of the
     body cannot be determined automatically. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length).
     """
     content_md5: str | None = ...
     """
@@ -7608,12 +7574,13 @@ class PutObjectInput(_SerdeShape):
     Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
+
     Note:
         This functionality is not supported for directory buckets.
     """
@@ -7621,39 +7588,29 @@ class PutObjectInput(_SerdeShape):
     """
     A standard MIME type describing the format of the contents. For more
     information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type).
     """
     checksum_algorithm: str | None = ...
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` or
-    `x-amz-trailer` header sent. Otherwise, Amazon S3 fails the request with
-    the HTTP status code `400 Bad Request`.
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` or `x-amz-trailer`
+    header sent. Otherwise, Amazon S3 fails the request with the HTTP status
+    code `400 Bad Request`.
 
-    For the `x-amz-checksum-`*`algorithm`*` ` header, replace
-    ` `*`algorithm`*` ` with the supported algorithm from the following
-    list:
+    For the `x-amz-checksum-algorithm ` header, replace ` algorithm ` with
+    the supported algorithm from the following list:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `MD5`
-
     - `SHA1`
-
     - `SHA256`
-
     - `SHA512`
-
     - `XXHASH3`
-
     - `XXHASH64`
-
     - `XXHASH128`
 
     For more information, see [Checking object
@@ -7661,16 +7618,16 @@ class PutObjectInput(_SerdeShape):
     in the *Amazon S3 User Guide*.
 
     If the individual checksum value you provide through
-    `x-amz-checksum-`*`algorithm`*` ` doesn't match the checksum algorithm
-    you set through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the
-    request with a `BadDigest` error.
+    `x-amz-checksum-algorithm ` doesn't match the checksum algorithm you set
+    through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the request with
+    a `BadDigest` error.
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
 
     For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
@@ -7767,7 +7724,8 @@ class PutObjectInput(_SerdeShape):
     expires: str | None = ...
     """
     The date and time at which the object is no longer cacheable. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc7234#section-5.3>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc7234#section-5.3](https://www.rfc-editor.org/rfc/rfc7234#section-5.3).
     """
     if_match: str | None = ...
     """
@@ -7811,7 +7769,6 @@ class PutObjectInput(_SerdeShape):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read: str | None = ...
@@ -7820,7 +7777,6 @@ class PutObjectInput(_SerdeShape):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read_acp: str | None = ...
@@ -7829,7 +7785,6 @@ class PutObjectInput(_SerdeShape):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_write_acp: str | None = ...
@@ -7838,7 +7793,6 @@ class PutObjectInput(_SerdeShape):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     key: str | None = ...
@@ -7870,7 +7824,7 @@ class PutObjectInput(_SerdeShape):
       Amazon S3 managed keys (SSE-S3) by default. You can optionally tell
       Amazon S3 to encrypt data at rest by using server-side encryption with
       other key options. For more information, see [Using Server-Side
-      Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
+    Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
       in the *Amazon S3 User Guide*.
 
     - **Directory buckets** - For directory buckets, there are only two
@@ -7882,16 +7836,16 @@ class PutObjectInput(_SerdeShape):
       `CreateSession` requests or `PUT` object requests. Then, new objects
       are automatically encrypted with the desired encryption settings. For
       more information, see [Protecting data with server-side
-      encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+    encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
       in the *Amazon S3 User Guide*. For more information about the
       encryption overriding behaviors in directory buckets, see [Specifying
       server-side encryption with KMS for new object
-      uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+    uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
       In the Zonal endpoint API calls (except
-      [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
       and
-      [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
       using the REST API, the encryption request headers must match the
       encryption settings that are specified in the `CreateSession` request.
       You can't override the values of the encryption settings
@@ -7906,18 +7860,18 @@ class PutObjectInput(_SerdeShape):
       bucket.
 
       Note:
-        When you use the CLI or the Amazon Web Services SDKs, for
-        `CreateSession`, the session token refreshes automatically to avoid
-        service interruptions when a session expires. The CLI or the Amazon
-        Web Services SDKs use the bucket's default encryption configuration
-        for the `CreateSession` request. It's not supported to override the
-        encryption settings values in the `CreateSession` request. So in the
-        Zonal endpoint API calls (except
-        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-        and
-        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
-        the encryption request headers must match the default encryption
-        configuration of the directory bucket.
+          When you use the CLI or the Amazon Web Services SDKs, for
+          `CreateSession`, the session token refreshes automatically to
+          avoid service interruptions when a session expires. The CLI or the
+          Amazon Web Services SDKs use the bucket's default encryption
+          configuration for the `CreateSession` request. It's not supported
+          to override the encryption settings values in the `CreateSession`
+          request. So in the Zonal endpoint API calls (except
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+          and
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
+          the encryption request headers must match the default encryption
+          configuration of the directory bucket.
 
     - **S3 access points for Amazon FSx** - When accessing data stored in
       Amazon FSx file systems using S3 access points, the only valid server
@@ -7943,10 +7897,10 @@ class PutObjectInput(_SerdeShape):
     in the *Amazon S3 User Guide*.
 
     Note:
-        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
-        Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3 One
-        Zone-Infrequent Access storage class) in Dedicated Local Zones.
-
+        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express
+          One Zone storage class) in Availability Zones and `ONEZONE_IA`
+          (the S3 One Zone-Infrequent Access storage class) in Dedicated
+          Local Zones.
         - Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
     """
     website_redirect_location: str | None = ...
@@ -8032,8 +7986,9 @@ class PutObjectInput(_SerdeShape):
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
     per directory bucket's lifetime. The [Amazon Web Services managed
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-    (`aws/s3`) isn't supported. Incorrect key specification results in an
-    HTTP `400 Bad Request` error.
+    (`aws/s3`) isn't supported.
+
+    Incorrect key specification results in an HTTP `400 Bad Request` error.
     """
     ssekms_encryption_context: str | None = ...
     """
@@ -8067,7 +8022,7 @@ class PutObjectInput(_SerdeShape):
     bucket-level settings for S3 Bucket Key.
 
     **Directory buckets** - S3 Bucket Keys are always enabled for `GET` and
-    `PUT` operations in a directory bucket and can't be disabled. S3 Bucket
+    `PUT` operations in a directory bucket and can’t be disabled. S3 Bucket
     Keys aren't supported, when you copy SSE-KMS encrypted objects from
     general purpose buckets to directory buckets, from directory buckets to
     general purpose buckets, or between directory buckets, through
@@ -8097,7 +8052,7 @@ class PutObjectInput(_SerdeShape):
     tagging: str | None = ...
     """
     The tag-set for the object. The tag-set must be encoded as URL Query
-    parameters. (For example, \"Key1=Value1\")
+    parameters. (For example, "Key1=Value1")
 
     Note:
         This functionality is not supported for directory buckets.
@@ -8197,7 +8152,6 @@ class PutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     body: SyncStreamingBlob
@@ -8208,13 +8162,12 @@ class PutObjectInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -8238,7 +8191,7 @@ class PutObjectInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -8249,19 +8202,20 @@ class PutObjectInputDict(TypedDict, total=False):
     """
     Can be used to specify caching behavior along the request/reply chain.
     For more information, see
-    <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9>.
+    [http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9).
     """
     content_disposition: str | None
     """
     Specifies presentational information for the object. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc6266#section-4>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc6266#section-4](https://www.rfc-editor.org/rfc/rfc6266#section-4).
     """
     content_encoding: str | None
     """
     Specifies what content encodings have been applied to the object and
     thus what decoding mechanisms must be applied to obtain the media-type
     referenced by the Content-Type header field. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding).
     """
     content_language: str | None
     """The language the content is in."""
@@ -8269,7 +8223,7 @@ class PutObjectInputDict(TypedDict, total=False):
     """
     Size of the body in bytes. This parameter is useful when the size of the
     body cannot be determined automatically. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length).
     """
     content_md5: str | None
     """
@@ -8282,12 +8236,13 @@ class PutObjectInputDict(TypedDict, total=False):
     Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
+
     Note:
         This functionality is not supported for directory buckets.
     """
@@ -8295,39 +8250,29 @@ class PutObjectInputDict(TypedDict, total=False):
     """
     A standard MIME type describing the format of the contents. For more
     information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type).
     """
     checksum_algorithm: str | None
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` or
-    `x-amz-trailer` header sent. Otherwise, Amazon S3 fails the request with
-    the HTTP status code `400 Bad Request`.
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` or `x-amz-trailer`
+    header sent. Otherwise, Amazon S3 fails the request with the HTTP status
+    code `400 Bad Request`.
 
-    For the `x-amz-checksum-`*`algorithm`*` ` header, replace
-    ` `*`algorithm`*` ` with the supported algorithm from the following
-    list:
+    For the `x-amz-checksum-algorithm ` header, replace ` algorithm ` with
+    the supported algorithm from the following list:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `MD5`
-
     - `SHA1`
-
     - `SHA256`
-
     - `SHA512`
-
     - `XXHASH3`
-
     - `XXHASH64`
-
     - `XXHASH128`
 
     For more information, see [Checking object
@@ -8335,16 +8280,16 @@ class PutObjectInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     If the individual checksum value you provide through
-    `x-amz-checksum-`*`algorithm`*` ` doesn't match the checksum algorithm
-    you set through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the
-    request with a `BadDigest` error.
+    `x-amz-checksum-algorithm ` doesn't match the checksum algorithm you set
+    through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the request with
+    a `BadDigest` error.
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
 
     For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
@@ -8441,7 +8386,8 @@ class PutObjectInputDict(TypedDict, total=False):
     expires: str | None
     """
     The date and time at which the object is no longer cacheable. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc7234#section-5.3>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc7234#section-5.3](https://www.rfc-editor.org/rfc/rfc7234#section-5.3).
     """
     if_match: str | None
     """
@@ -8485,7 +8431,6 @@ class PutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read: str | None
@@ -8494,7 +8439,6 @@ class PutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read_acp: str | None
@@ -8503,7 +8447,6 @@ class PutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_write_acp: str | None
@@ -8512,7 +8455,6 @@ class PutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     key: Required[str]
@@ -8544,7 +8486,7 @@ class PutObjectInputDict(TypedDict, total=False):
       Amazon S3 managed keys (SSE-S3) by default. You can optionally tell
       Amazon S3 to encrypt data at rest by using server-side encryption with
       other key options. For more information, see [Using Server-Side
-      Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
+    Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
       in the *Amazon S3 User Guide*.
 
     - **Directory buckets** - For directory buckets, there are only two
@@ -8556,16 +8498,16 @@ class PutObjectInputDict(TypedDict, total=False):
       `CreateSession` requests or `PUT` object requests. Then, new objects
       are automatically encrypted with the desired encryption settings. For
       more information, see [Protecting data with server-side
-      encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+    encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
       in the *Amazon S3 User Guide*. For more information about the
       encryption overriding behaviors in directory buckets, see [Specifying
       server-side encryption with KMS for new object
-      uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+    uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
       In the Zonal endpoint API calls (except
-      [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
       and
-      [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
       using the REST API, the encryption request headers must match the
       encryption settings that are specified in the `CreateSession` request.
       You can't override the values of the encryption settings
@@ -8580,18 +8522,18 @@ class PutObjectInputDict(TypedDict, total=False):
       bucket.
 
       Note:
-        When you use the CLI or the Amazon Web Services SDKs, for
-        `CreateSession`, the session token refreshes automatically to avoid
-        service interruptions when a session expires. The CLI or the Amazon
-        Web Services SDKs use the bucket's default encryption configuration
-        for the `CreateSession` request. It's not supported to override the
-        encryption settings values in the `CreateSession` request. So in the
-        Zonal endpoint API calls (except
-        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-        and
-        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
-        the encryption request headers must match the default encryption
-        configuration of the directory bucket.
+          When you use the CLI or the Amazon Web Services SDKs, for
+          `CreateSession`, the session token refreshes automatically to
+          avoid service interruptions when a session expires. The CLI or the
+          Amazon Web Services SDKs use the bucket's default encryption
+          configuration for the `CreateSession` request. It's not supported
+          to override the encryption settings values in the `CreateSession`
+          request. So in the Zonal endpoint API calls (except
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+          and
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
+          the encryption request headers must match the default encryption
+          configuration of the directory bucket.
 
     - **S3 access points for Amazon FSx** - When accessing data stored in
       Amazon FSx file systems using S3 access points, the only valid server
@@ -8617,10 +8559,10 @@ class PutObjectInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     Note:
-        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
-        Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3 One
-        Zone-Infrequent Access storage class) in Dedicated Local Zones.
-
+        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express
+          One Zone storage class) in Availability Zones and `ONEZONE_IA`
+          (the S3 One Zone-Infrequent Access storage class) in Dedicated
+          Local Zones.
         - Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
     """
     website_redirect_location: str | None
@@ -8706,8 +8648,9 @@ class PutObjectInputDict(TypedDict, total=False):
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
     per directory bucket's lifetime. The [Amazon Web Services managed
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-    (`aws/s3`) isn't supported. Incorrect key specification results in an
-    HTTP `400 Bad Request` error.
+    (`aws/s3`) isn't supported.
+
+    Incorrect key specification results in an HTTP `400 Bad Request` error.
     """
     ssekms_encryption_context: str | None
     """
@@ -8741,7 +8684,7 @@ class PutObjectInputDict(TypedDict, total=False):
     bucket-level settings for S3 Bucket Key.
 
     **Directory buckets** - S3 Bucket Keys are always enabled for `GET` and
-    `PUT` operations in a directory bucket and can't be disabled. S3 Bucket
+    `PUT` operations in a directory bucket and can’t be disabled. S3 Bucket
     Keys aren't supported, when you copy SSE-KMS encrypted objects from
     general purpose buckets to directory buckets, from directory buckets to
     general purpose buckets, or between directory buckets, through
@@ -8771,7 +8714,7 @@ class PutObjectInputDict(TypedDict, total=False):
     tagging: str | None
     """
     The tag-set for the object. The tag-set must be encoded as URL Query
-    parameters. (For example, \"Key1=Value1\")
+    parameters. (For example, "Key1=Value1")
 
     Note:
         This functionality is not supported for directory buckets.
@@ -8834,8 +8777,8 @@ class PutObjectInputDict(TypedDict, total=False):
 
 class AsyncPutObjectInputDict(TypedDict, total=False):
     """
-    Dictionary form of `PutObjectInput` for the async client. Its
-    streaming body may also be an async stream.
+    Dictionary form of `PutObjectInput` for the async client. Its streaming
+    body may also be an async stream.
     """
 
     acl: str | None
@@ -8870,7 +8813,6 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     body: StreamingBlob
@@ -8881,13 +8823,12 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -8911,7 +8852,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -8922,19 +8863,20 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     """
     Can be used to specify caching behavior along the request/reply chain.
     For more information, see
-    <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9>.
+    [http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9).
     """
     content_disposition: str | None
     """
     Specifies presentational information for the object. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc6266#section-4>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc6266#section-4](https://www.rfc-editor.org/rfc/rfc6266#section-4).
     """
     content_encoding: str | None
     """
     Specifies what content encodings have been applied to the object and
     thus what decoding mechanisms must be applied to obtain the media-type
     referenced by the Content-Type header field. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding).
     """
     content_language: str | None
     """The language the content is in."""
@@ -8942,7 +8884,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     """
     Size of the body in bytes. This parameter is useful when the size of the
     body cannot be determined automatically. For more information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length).
     """
     content_md5: str | None
     """
@@ -8955,12 +8897,13 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
+
     Note:
         This functionality is not supported for directory buckets.
     """
@@ -8968,39 +8911,29 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     """
     A standard MIME type describing the format of the contents. For more
     information, see
-    <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type>.
+    [https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type).
     """
     checksum_algorithm: str | None
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum-`*`algorithm`*` ` or
-    `x-amz-trailer` header sent. Otherwise, Amazon S3 fails the request with
-    the HTTP status code `400 Bad Request`.
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum-algorithm ` or `x-amz-trailer`
+    header sent. Otherwise, Amazon S3 fails the request with the HTTP status
+    code `400 Bad Request`.
 
-    For the `x-amz-checksum-`*`algorithm`*` ` header, replace
-    ` `*`algorithm`*` ` with the supported algorithm from the following
-    list:
+    For the `x-amz-checksum-algorithm ` header, replace ` algorithm ` with
+    the supported algorithm from the following list:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `MD5`
-
     - `SHA1`
-
     - `SHA256`
-
     - `SHA512`
-
     - `XXHASH3`
-
     - `XXHASH64`
-
     - `XXHASH128`
 
     For more information, see [Checking object
@@ -9008,16 +8941,16 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     If the individual checksum value you provide through
-    `x-amz-checksum-`*`algorithm`*` ` doesn't match the checksum algorithm
-    you set through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the
-    request with a `BadDigest` error.
+    `x-amz-checksum-algorithm ` doesn't match the checksum algorithm you set
+    through `x-amz-sdk-checksum-algorithm`, Amazon S3 fails the request with
+    a `BadDigest` error.
 
     Note:
-        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is required
-        for any request to upload an object with a retention period configured
-        using Amazon S3 Object Lock. For more information, see [Uploading
-        objects to an Object Lock enabled
-        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
+        The `Content-MD5` or `x-amz-sdk-checksum-algorithm` header is
+        required for any request to upload an object with a retention period
+        configured using Amazon S3 Object Lock. For more information, see
+        [Uploading objects to an Object Lock enabled
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-put-object)
         in the *Amazon S3 User Guide*.
 
     For directory buckets, when you use Amazon Web Services SDKs, `CRC32` is
@@ -9114,7 +9047,8 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     expires: str | None
     """
     The date and time at which the object is no longer cacheable. For more
-    information, see <https://www.rfc-editor.org/rfc/rfc7234#section-5.3>.
+    information, see
+    [https://www.rfc-editor.org/rfc/rfc7234#section-5.3](https://www.rfc-editor.org/rfc/rfc7234#section-5.3).
     """
     if_match: str | None
     """
@@ -9158,7 +9092,6 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read: str | None
@@ -9167,7 +9100,6 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_read_acp: str | None
@@ -9176,7 +9108,6 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     grant_write_acp: str | None
@@ -9185,7 +9116,6 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
     Note:
         - This functionality is not supported for directory buckets.
-
         - This functionality is not supported for Amazon S3 on Outposts.
     """
     key: Required[str]
@@ -9217,7 +9147,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
       Amazon S3 managed keys (SSE-S3) by default. You can optionally tell
       Amazon S3 to encrypt data at rest by using server-side encryption with
       other key options. For more information, see [Using Server-Side
-      Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
+    Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
       in the *Amazon S3 User Guide*.
 
     - **Directory buckets** - For directory buckets, there are only two
@@ -9229,16 +9159,16 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
       `CreateSession` requests or `PUT` object requests. Then, new objects
       are automatically encrypted with the desired encryption settings. For
       more information, see [Protecting data with server-side
-      encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+    encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
       in the *Amazon S3 User Guide*. For more information about the
       encryption overriding behaviors in directory buckets, see [Specifying
       server-side encryption with KMS for new object
-      uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+    uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
       In the Zonal endpoint API calls (except
-      [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
       and
-      [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
       using the REST API, the encryption request headers must match the
       encryption settings that are specified in the `CreateSession` request.
       You can't override the values of the encryption settings
@@ -9253,18 +9183,18 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
       bucket.
 
       Note:
-        When you use the CLI or the Amazon Web Services SDKs, for
-        `CreateSession`, the session token refreshes automatically to avoid
-        service interruptions when a session expires. The CLI or the Amazon
-        Web Services SDKs use the bucket's default encryption configuration
-        for the `CreateSession` request. It's not supported to override the
-        encryption settings values in the `CreateSession` request. So in the
-        Zonal endpoint API calls (except
-        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-        and
-        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
-        the encryption request headers must match the default encryption
-        configuration of the directory bucket.
+          When you use the CLI or the Amazon Web Services SDKs, for
+          `CreateSession`, the session token refreshes automatically to
+          avoid service interruptions when a session expires. The CLI or the
+          Amazon Web Services SDKs use the bucket's default encryption
+          configuration for the `CreateSession` request. It's not supported
+          to override the encryption settings values in the `CreateSession`
+          request. So in the Zonal endpoint API calls (except
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+          and
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
+          the encryption request headers must match the default encryption
+          configuration of the directory bucket.
 
     - **S3 access points for Amazon FSx** - When accessing data stored in
       Amazon FSx file systems using S3 access points, the only valid server
@@ -9290,10 +9220,10 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     Note:
-        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
-        Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3 One
-        Zone-Infrequent Access storage class) in Dedicated Local Zones.
-
+        - Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express
+          One Zone storage class) in Availability Zones and `ONEZONE_IA`
+          (the S3 One Zone-Infrequent Access storage class) in Dedicated
+          Local Zones.
         - Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
     """
     website_redirect_location: str | None
@@ -9379,8 +9309,9 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
     per directory bucket's lifetime. The [Amazon Web Services managed
     key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-    (`aws/s3`) isn't supported. Incorrect key specification results in an
-    HTTP `400 Bad Request` error.
+    (`aws/s3`) isn't supported.
+
+    Incorrect key specification results in an HTTP `400 Bad Request` error.
     """
     ssekms_encryption_context: str | None
     """
@@ -9414,7 +9345,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     bucket-level settings for S3 Bucket Key.
 
     **Directory buckets** - S3 Bucket Keys are always enabled for `GET` and
-    `PUT` operations in a directory bucket and can't be disabled. S3 Bucket
+    `PUT` operations in a directory bucket and can’t be disabled. S3 Bucket
     Keys aren't supported, when you copy SSE-KMS encrypted objects from
     general purpose buckets to directory buckets, from directory buckets to
     general purpose buckets, or between directory buckets, through
@@ -9444,7 +9375,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
     tagging: str | None
     """
     The tag-set for the object. The tag-set must be encoded as URL Query
-    parameters. (For example, \"Key1=Value1\")
+    parameters. (For example, "Key1=Value1")
 
     Note:
         This functionality is not supported for directory buckets.
@@ -9563,9 +9494,9 @@ class PutObjectLegalHoldInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -9637,9 +9568,9 @@ class PutObjectLegalHoldInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -9719,9 +9650,9 @@ class PutObjectLockConfigurationInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -9779,9 +9710,9 @@ class PutObjectLockConfigurationInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -9833,9 +9764,9 @@ class PutObjectOutput(_SerdeShape):
     URL-encoded.
 
     Note:
-        Object expiration information is not returned in directory buckets and
-        this header returns the value \"`NotImplemented`\" in all responses for
-        directory buckets.
+        Object expiration information is not returned in directory buckets
+        and this header returns the value "`NotImplemented`" in all
+        responses for directory buckets.
     """
     e_tag: str | None = ...
     """
@@ -9855,9 +9786,9 @@ class PutObjectOutput(_SerdeShape):
     is only present if the checksum was uploaded with the object. When you
     use an API operation on an object that was uploaded using multipart
     uploads, this value may not be a direct checksum value of the full
-    object. Instead, it's a calculation based on the checksum values of
-    each individual part. For more information about how checksums are
-    calculated with multipart uploads, see [Checking object
+    object. Instead, it's a calculation based on the checksum values of each
+    individual part. For more information about how checksums are calculated
+    with multipart uploads, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html#large-object-checksums)
     in the *Amazon S3 User Guide*.
     """
@@ -9867,8 +9798,8 @@ class PutObjectOutput(_SerdeShape):
     checksum is only present if the checksum was uploaded with the object.
     When you use an API operation on an object that was uploaded using
     multipart uploads, this value may not be a direct checksum value of the
-    full object. Instead, it's a calculation based on the checksum values
-    of each individual part. For more information about how checksums are
+    full object. Instead, it's a calculation based on the checksum values of
+    each individual part. For more information about how checksums are
     calculated with multipart uploads, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html#large-object-checksums)
     in the *Amazon S3 User Guide*.
@@ -9889,9 +9820,9 @@ class PutObjectOutput(_SerdeShape):
     is only present if the checksum was uploaded with the object. When you
     use the API operation on an object that was uploaded using multipart
     uploads, this value may not be a direct checksum value of the full
-    object. Instead, it's a calculation based on the checksum values of
-    each individual part. For more information about how checksums are
-    calculated with multipart uploads, see [Checking object
+    object. Instead, it's a calculation based on the checksum values of each
+    individual part. For more information about how checksums are calculated
+    with multipart uploads, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html#large-object-checksums)
     in the *Amazon S3 User Guide*.
     """
@@ -9901,9 +9832,9 @@ class PutObjectOutput(_SerdeShape):
     is only present if the checksum was uploaded with the object. When you
     use an API operation on an object that was uploaded using multipart
     uploads, this value may not be a direct checksum value of the full
-    object. Instead, it's a calculation based on the checksum values of
-    each individual part. For more information about how checksums are
-    calculated with multipart uploads, see [Checking object
+    object. Instead, it's a calculation based on the checksum values of each
+    individual part. For more information about how checksums are calculated
+    with multipart uploads, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html#large-object-checksums)
     in the *Amazon S3 User Guide*.
     """
@@ -9964,8 +9895,9 @@ class PutObjectOutput(_SerdeShape):
     Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     version_id: str | None = ...
     """
@@ -10117,9 +10049,9 @@ class PutObjectRetentionInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10199,9 +10131,9 @@ class PutObjectRetentionInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10264,7 +10196,7 @@ class PutObjectTaggingInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -10287,9 +10219,9 @@ class PutObjectTaggingInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10336,7 +10268,7 @@ class PutObjectTaggingInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -10359,9 +10291,9 @@ class PutObjectTaggingInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10419,9 +10351,9 @@ class PutPublicAccessBlockInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10435,7 +10367,7 @@ class PutPublicAccessBlockInput(_SerdeShape):
     Amazon S3 bucket. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
     expected_bucket_owner: str | None = ...
@@ -10465,9 +10397,9 @@ class PutPublicAccessBlockInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -10483,7 +10415,7 @@ class PutPublicAccessBlockInputDict(TypedDict, total=False):
     Amazon S3 bucket. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
     expected_bucket_owner: str | None
@@ -10606,15 +10538,15 @@ class RecordsEvent(_SerdeShape):
 
     payload: bytes | None = ...
     """
-    The byte array of partial, one or more result records. S3 Select
-    doesn't guarantee that a record will be self-contained in one record
-    frame. To ensure continuous streaming of data, S3 Select might split the
-    same record across multiple record frames instead of aggregating the
-    results in memory. Some S3 clients (for example, the SDK for Java)
-    handle this behavior by creating a `ByteStream` out of the response by
-    default. Other clients might not handle this behavior by default. In
-    those cases, you must aggregate the results on the client side and parse
-    the response.
+    The byte array of partial, one or more result records. S3 Select doesn't
+    guarantee that a record will be self-contained in one record frame. To
+    ensure continuous streaming of data, S3 Select might split the same
+    record across multiple record frames instead of aggregating the results
+    in memory. Some S3 clients (for example, the SDK for Java) handle this
+    behavior by creating a `ByteStream` out of the response by default.
+    Other clients might not handle this behavior by default. In those cases,
+    you must aggregate the results on the client side and parse the
+    response.
     """
 
 @dataclass(kw_only=True)
@@ -10647,10 +10579,10 @@ class Redirect(_SerdeShape):
     provided.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     replace_key_with: str | None = ...
     """
@@ -10659,10 +10591,10 @@ class Redirect(_SerdeShape):
     present. Can be present only if `ReplaceKeyPrefixWith` is not provided.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
 
 class RedirectDict(TypedDict, total=False):
@@ -10691,10 +10623,10 @@ class RedirectDict(TypedDict, total=False):
     provided.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     replace_key_with: str | None
     """
@@ -10703,10 +10635,10 @@ class RedirectDict(TypedDict, total=False):
     present. Can be present only if `ReplaceKeyPrefixWith` is not provided.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
 
 @dataclass(kw_only=True)
@@ -10818,13 +10750,14 @@ class RenameObjectInput(_SerdeShape):
 
     Note:
         `RenameObject` supports idempotency using a client token. To make an
-        idempotent API request using `RenameObject`, specify a client token in
-        the request. You should not reuse the same client token for other API
-        requests. If you retry a request that completed successfully using the
-        same client token and the same parameters, the retry succeeds without
-        performing any further actions. If you retry a successful request using
-        the same client token, but one or more of the parameters are different,
-        the retry fails and an `IdempotentParameterMismatch` error is returned.
+        idempotent API request using `RenameObject`, specify a client token
+        in the request. You should not reuse the same client token for other
+        API requests. If you retry a request that completed successfully
+        using the same client token and the same parameters, the retry
+        succeeds without performing any further actions. If you retry a
+        successful request using the same client token, but one or more of
+        the parameters are different, the retry fails and an
+        `IdempotentParameterMismatch` error is returned.
 
     This field is autopopulated if not provided.
     """
@@ -10911,13 +10844,14 @@ class RenameObjectInputDict(TypedDict, total=False):
 
     Note:
         `RenameObject` supports idempotency using a client token. To make an
-        idempotent API request using `RenameObject`, specify a client token in
-        the request. You should not reuse the same client token for other API
-        requests. If you retry a request that completed successfully using the
-        same client token and the same parameters, the retry succeeds without
-        performing any further actions. If you retry a successful request using
-        the same client token, but one or more of the parameters are different,
-        the retry fails and an `IdempotentParameterMismatch` error is returned.
+        idempotent API request using `RenameObject`, specify a client token
+        in the request. You should not reuse the same client token for other
+        API requests. If you retry a request that completed successfully
+        using the same client token and the same parameters, the retry
+        succeeds without performing any further actions. If you retry a
+        successful request using the same client token, but one or more of
+        the parameters are different, the retry fails and an
+        `IdempotentParameterMismatch` error is returned.
 
     This field is autopopulated if not provided.
     """
@@ -10944,9 +10878,9 @@ class ReplicaModifications(_SerdeShape):
     to replicate modifications on replicas.
 
     Note:
-        If you don't specify the `Filter` element, Amazon S3 assumes that the
-        replication configuration is the earlier version, V1. In the earlier
-        version, this element is not allowed.
+        If you don't specify the `Filter` element, Amazon S3 assumes that
+        the replication configuration is the earlier version, V1. In the
+        earlier version, this element is not allowed.
     """
 
     status: str
@@ -11031,10 +10965,10 @@ class ReplicationRule(_SerdeShape):
     include all objects in a bucket, specify an empty string.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     filter: ReplicationRuleFilter | None = ...
     """
@@ -11058,9 +10992,9 @@ class ReplicationRule(_SerdeShape):
     Optional configuration to replicate existing source bucket objects.
 
     Note:
-        This parameter is no longer supported. To replicate existing objects,
-        see [Replicating existing objects with S3 Batch
-        Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html)
+        This parameter is no longer supported. To replicate existing
+        objects, see [Replicating existing objects with S3 Batch
+    Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html)
         in the *Amazon S3 User Guide*.
     """
     destination: Destination
@@ -11084,10 +11018,10 @@ class ReplicationRule(_SerdeShape):
     Configuration](https://docs.aws.amazon.com/AmazonS3/latest/dev/delete-marker-replication.html).
 
     Note:
-        If you are using an earlier version of the replication configuration,
-        Amazon S3 handles replication of delete markers differently. For more
-        information, see [Backward
-        Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
+        If you are using an earlier version of the replication
+        configuration, Amazon S3 handles replication of delete markers
+        differently. For more information, see [Backward
+    Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
     """
 
 class ReplicationRuleDict(TypedDict, total=False):
@@ -11115,10 +11049,10 @@ class ReplicationRuleDict(TypedDict, total=False):
     include all objects in a bucket, specify an empty string.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     filter: ReplicationRuleFilter | ReplicationRuleFilterDict | None
     """
@@ -11146,9 +11080,9 @@ class ReplicationRuleDict(TypedDict, total=False):
     Optional configuration to replicate existing source bucket objects.
 
     Note:
-        This parameter is no longer supported. To replicate existing objects,
-        see [Replicating existing objects with S3 Batch
-        Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html)
+        This parameter is no longer supported. To replicate existing
+        objects, see [Replicating existing objects with S3 Batch
+    Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html)
         in the *Amazon S3 User Guide*.
     """
     destination: Required[Destination | DestinationDict]
@@ -11174,10 +11108,10 @@ class ReplicationRuleDict(TypedDict, total=False):
     Configuration](https://docs.aws.amazon.com/AmazonS3/latest/dev/delete-marker-replication.html).
 
     Note:
-        If you are using an earlier version of the replication configuration,
-        Amazon S3 handles replication of delete markers differently. For more
-        information, see [Backward
-        Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
+        If you are using an earlier version of the replication
+        configuration, Amazon S3 handles replication of delete markers
+        differently. For more information, see [Backward
+    Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
     """
 
 @dataclass(kw_only=True)
@@ -11191,7 +11125,6 @@ class ReplicationRuleAndOperator(_SerdeShape):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` tag.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` tag.
     """
@@ -11239,10 +11172,10 @@ class ReplicationRuleFilter(_SerdeShape):
     the rule applies.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     tag: Tag | None = ...
     """
@@ -11258,7 +11191,6 @@ class ReplicationRuleFilter(_SerdeShape):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` tag.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` tag.
     """
@@ -11277,10 +11209,10 @@ class ReplicationRuleFilterDict(TypedDict, total=False):
     the rule applies.
 
     Warning:
-        Replacement must be made for object keys containing special characters
-        (such as carriage returns) when using XML requests. For more
-        information, see [XML related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
+        Replacement must be made for object keys containing special
+        characters (such as carriage returns) when using XML requests. For
+        more information, see [XML related object key
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).
     """
     tag: Tag | TagDict | None
     """
@@ -11296,7 +11228,6 @@ class ReplicationRuleFilterDict(TypedDict, total=False):
 
     - If you specify both a `Prefix` and a `Tag` filter, wrap these filters
       in an `And` tag.
-
     - If you specify a filter based on multiple tags, wrap the `Tag`
       elements in an `And` tag.
     """
@@ -11524,7 +11455,7 @@ class RestoreObjectInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -11555,9 +11486,9 @@ class RestoreObjectInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -11596,7 +11527,7 @@ class RestoreObjectInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -11627,9 +11558,9 @@ class RestoreObjectInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -11693,9 +11624,9 @@ class RestoreRequest(_SerdeShape):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Type of restore request.
     """
@@ -11707,9 +11638,9 @@ class RestoreRequest(_SerdeShape):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Describes the parameters for Select job types.
     """
@@ -11736,9 +11667,9 @@ class RestoreRequestDict(TypedDict, total=False):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Type of restore request.
     """
@@ -11750,9 +11681,9 @@ class RestoreRequestDict(TypedDict, total=False):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Describes the parameters for Select job types.
     """
@@ -11774,8 +11705,8 @@ class RestoreStatus(_SerdeShape):
 
     Note:
         This functionality is not supported for directory buckets. Directory
-        buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone storage
-        class) in Availability Zones and `ONEZONE_IA` (the S3 One
+        buckets only support `EXPRESS_ONEZONE` (the S3 Express One Zone
+        storage class) in Availability Zones and `ONEZONE_IA` (the S3 One
         Zone-Infrequent Access storage class) in Dedicated Local Zones.
     """
 
@@ -11790,7 +11721,8 @@ class RestoreStatus(_SerdeShape):
     If the object restoration has completed, the header returns the value
     `FALSE`. For example:
 
-    `x-amz-optional-object-attributes: IsRestoreInProgress="false", RestoreExpiryDate="2012-12-21T00:00:00.000Z"`
+    `x-amz-optional-object-attributes: IsRestoreInProgress="false",
+    RestoreExpiryDate="2012-12-21T00:00:00.000Z"`
 
     If the object hasn't been restored, there is no header response.
     """
@@ -11799,7 +11731,8 @@ class RestoreStatus(_SerdeShape):
     Indicates when the restored copy will expire. This value is populated
     only if the object has already been restored. For example:
 
-    `x-amz-optional-object-attributes: IsRestoreInProgress="false", RestoreExpiryDate="2012-12-21T00:00:00.000Z"`
+    `x-amz-optional-object-attributes: IsRestoreInProgress="false",
+    RestoreExpiryDate="2012-12-21T00:00:00.000Z"`
     """
 
 @dataclass(kw_only=True)
@@ -11921,11 +11854,12 @@ class S3TablesDestination(_SerdeShape):
     destination table bucket.
 
     Note:
-        If you created your S3 Metadata configuration before July 15, 2025, we
-        recommend that you delete and re-create your configuration by using
-        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-        so that you can expire journal table records and create a live inventory
-        table.
+        If you created your S3 Metadata configuration before July 15, 2025,
+        we recommend that you delete and re-create your configuration by
+        using
+    [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        so that you can expire journal table records and create a live
+        inventory table.
     """
 
     table_bucket_arn: str
@@ -11969,11 +11903,12 @@ class S3TablesDestinationResult(_SerdeShape):
     destination table bucket.
 
     Note:
-        If you created your S3 Metadata configuration before July 15, 2025, we
-        recommend that you delete and re-create your configuration by using
-        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-        so that you can expire journal table records and create a live inventory
-        table.
+        If you created your S3 Metadata configuration before July 15, 2025,
+        we recommend that you delete and re-create your configuration by
+        using
+    [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        so that you can expire journal table records and create a live
+        inventory table.
     """
 
     table_bucket_arn: str
@@ -12016,9 +11951,8 @@ class ScanRange(_SerdeShape):
     Specifies the start of the byte range. This parameter is optional. Valid
     values: non-negative integers. The default value is 0. If only `start`
     is supplied, it means scan from that point to the end of the file. For
-    example,
-    `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`</scanrange>`{=html}
-    means scan from byte 50 until the end of the file.
+    example, `<scanrange><start>50</start></scanrange>` means scan from byte
+    50 until the end of the file.
     """
     end: int | None = ...
     """
@@ -12026,9 +11960,8 @@ class ScanRange(_SerdeShape):
     values: non-negative integers. The default value is one less than the
     size of the object being queried. If only the End parameter is supplied,
     it is interpreted to mean scan the last N bytes of the file. For
-    example,
-    `<scanrange>`{=html}`<end>`{=html}`50``</end>`{=html}`</scanrange>`{=html}
-    means scan the last 50 bytes.
+    example, `<scanrange><end>50</end></scanrange>` means scan the last 50
+    bytes.
     """
 
 class ScanRangeDict(TypedDict, total=False):
@@ -12039,9 +11972,8 @@ class ScanRangeDict(TypedDict, total=False):
     Specifies the start of the byte range. This parameter is optional. Valid
     values: non-negative integers. The default value is 0. If only `start`
     is supplied, it means scan from that point to the end of the file. For
-    example,
-    `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`</scanrange>`{=html}
-    means scan from byte 50 until the end of the file.
+    example, `<scanrange><start>50</start></scanrange>` means scan from byte
+    50 until the end of the file.
     """
     end: int | None
     """
@@ -12049,9 +11981,8 @@ class ScanRangeDict(TypedDict, total=False):
     values: non-negative integers. The default value is one less than the
     size of the object being queried. If only the End parameter is supplied,
     it is interpreted to mean scan the last N bytes of the file. For
-    example,
-    `<scanrange>`{=html}`<end>`{=html}`50``</end>`{=html}`</scanrange>`{=html}
-    means scan the last 50 bytes.
+    example, `<scanrange><end>50</end></scanrange>` means scan the last 50
+    bytes.
     """
 
 @dataclass
@@ -12113,10 +12044,10 @@ class _SelectObjectContentEventStreamDeserializer:
 class SelectObjectContentInput(_SerdeShape):
     """
     Note:
-        Learn Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        Learn Amazon S3 Select is no longer available to new customers.
+        Existing customers of Amazon S3 Select can continue to use the
+        feature as usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Request to filter the contents of an Amazon S3 object based on a simple
     Structured Query Language (SQL) statement. In the request, along with
@@ -12180,15 +12111,13 @@ class SelectObjectContentInput(_SerdeShape):
 
     `ScanRange`may be used in the following ways:
 
-    - `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`<end>`{=html}`100``</end>`{=html}`</scanrange>`{=html} -
-      process only the records starting between the bytes 50 and 100
-      (inclusive, counting from zero)
-
-    - `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`</scanrange>`{=html} -
-      process only the records starting after the byte 50
-
-    - `<scanrange>`{=html}`<end>`{=html}`50``</end>`{=html}`</scanrange>`{=html} -
-      process only the records within the last 50 bytes of the file.
+    - `<scanrange><start>50</start><end>100</end></scanrange>` - process
+      only the records starting between the bytes 50 and 100 (inclusive,
+      counting from zero)
+    - `<scanrange><start>50</start></scanrange>` - process only the records
+      starting after the byte 50
+    - `<scanrange><end>50</end></scanrange>` - process only the records
+      within the last 50 bytes of the file.
     """
     expected_bucket_owner: str | None = ...
     """
@@ -12252,15 +12181,13 @@ class SelectObjectContentInputDict(TypedDict, total=False):
 
     `ScanRange`may be used in the following ways:
 
-    - `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`<end>`{=html}`100``</end>`{=html}`</scanrange>`{=html} -
-      process only the records starting between the bytes 50 and 100
-      (inclusive, counting from zero)
-
-    - `<scanrange>`{=html}`<start>`{=html}`50``</start>`{=html}`</scanrange>`{=html} -
-      process only the records starting after the byte 50
-
-    - `<scanrange>`{=html}`<end>`{=html}`50``</end>`{=html}`</scanrange>`{=html} -
-      process only the records within the last 50 bytes of the file.
+    - `<scanrange><start>50</start><end>100</end></scanrange>` - process
+      only the records starting between the bytes 50 and 100 (inclusive,
+      counting from zero)
+    - `<scanrange><start>50</start></scanrange>` - process only the records
+      starting after the byte 50
+    - `<scanrange><end>50</end></scanrange>` - process only the records
+      within the last 50 bytes of the file.
     """
     expected_bucket_owner: str | None
     """
@@ -12286,9 +12213,9 @@ class SelectParameters(_SerdeShape):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     Describes the parameters for Select job types.
 
@@ -12309,9 +12236,9 @@ class SelectParameters(_SerdeShape):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     The expression that is used to query the object.
     """
@@ -12329,9 +12256,9 @@ class SelectParametersDict(TypedDict, total=False):
     """
     Warning:
         Amazon S3 Select is no longer available to new customers. Existing
-        customers of Amazon S3 Select can continue to use the feature as usual.
-        [Learn
-        more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
+        customers of Amazon S3 Select can continue to use the feature as
+        usual. [Learn
+    more](http://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/)
 
     The expression that is used to query the object.
     """
@@ -12355,21 +12282,20 @@ class ServerSideEncryptionByDefault(_SerdeShape):
     [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTencryption.html).
 
     Note:
-        - **General purpose buckets** - If you don't specify a customer managed
-        key at configuration, Amazon S3 automatically creates an Amazon Web
-        Services KMS key (`aws/s3`) in your Amazon Web Services account the
-        first time that you add an object encrypted with SSE-KMS to a bucket.
-        By default, Amazon S3 uses this KMS key for SSE-KMS.
-
-        - **Directory buckets** - Your SSE-KMS configuration can only support 1
-        [customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        per directory bucket's lifetime. The [Amazon Web Services managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-        (`aws/s3`) isn't supported.
-
+        - **General purpose buckets** - If you don't specify a customer
+          managed key at configuration, Amazon S3 automatically creates an
+          Amazon Web Services KMS key (`aws/s3`) in your Amazon Web Services
+          account the first time that you add an object encrypted with
+          SSE-KMS to a bucket. By default, Amazon S3 uses this KMS key for
+          SSE-KMS.
+        - **Directory buckets** - Your SSE-KMS configuration can only
+          support 1 [customer managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+          per directory bucket's lifetime. The [Amazon Web Services managed
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
+          (`aws/s3`) isn't supported.
         - **Directory buckets** - For directory buckets, there are only two
-        supported options for server-side encryption: SSE-S3 and SSE-KMS.
+          supported options for server-side encryption: SSE-S3 and SSE-KMS.
     """
 
     sse_algorithm: str
@@ -12386,20 +12312,17 @@ class ServerSideEncryptionByDefault(_SerdeShape):
     to use for the default encryption.
 
     Note:
-        - **General purpose buckets** - This parameter is allowed if and only if
-        `SSEAlgorithm` is set to `aws:kms` or `aws:kms:dsse`.
-
+        - **General purpose buckets** - This parameter is allowed if and
+          only if `SSEAlgorithm` is set to `aws:kms` or `aws:kms:dsse`.
         - **Directory buckets** - This parameter is allowed if and only if
-        `SSEAlgorithm` is set to `aws:kms`.
+          `SSEAlgorithm` is set to `aws:kms`.
 
     You can specify the key ID, key alias, or the Amazon Resource Name (ARN)
     of the KMS key.
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Key Alias: `alias/alias-name`
 
     If you are using encryption with cross-account or Amazon Web Services
@@ -12408,22 +12331,22 @@ class ServerSideEncryptionByDefault(_SerdeShape):
     operations](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html#bucket-encryption-update-bucket-policy).
 
     Note:
-        - **General purpose buckets** - If you're specifying a customer managed
-        KMS key, we recommend using a fully qualified KMS key ARN. If you use
-        a KMS key alias instead, then KMS resolves the key within the
-        requester's account. This behavior can result in data that's
-        encrypted with a KMS key that belongs to the requester, and not the
-        bucket owner. Also, if you use a key ID, you can run into a
-        LogDestination undeliverable error when creating a VPC flow log.
-
+        - **General purpose buckets** - If you're specifying a customer
+          managed KMS key, we recommend using a fully qualified KMS key ARN.
+          If you use a KMS key alias instead, then KMS resolves the key
+          within the requester’s account. This behavior can result in data
+          that's encrypted with a KMS key that belongs to the requester, and
+          not the bucket owner. Also, if you use a key ID, you can run into
+          a LogDestination undeliverable error when creating a VPC flow log.
         - **Directory buckets** - When you specify an [KMS customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        for encryption in your directory bucket, only use the key ID or key
-        ARN. The key alias format of the KMS key isn't supported.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+          for encryption in your directory bucket, only use the key ID or
+          key ARN. The key alias format of the KMS key isn't supported.
+
     Warning:
         Amazon S3 only supports symmetric encryption KMS keys. For more
         information, see [Asymmetric keys in Amazon Web Services
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
         in the *Amazon Web Services Key Management Service Developer Guide*.
     """
 
@@ -12444,20 +12367,17 @@ class ServerSideEncryptionByDefaultDict(TypedDict, total=False):
     to use for the default encryption.
 
     Note:
-        - **General purpose buckets** - This parameter is allowed if and only if
-        `SSEAlgorithm` is set to `aws:kms` or `aws:kms:dsse`.
-
+        - **General purpose buckets** - This parameter is allowed if and
+          only if `SSEAlgorithm` is set to `aws:kms` or `aws:kms:dsse`.
         - **Directory buckets** - This parameter is allowed if and only if
-        `SSEAlgorithm` is set to `aws:kms`.
+          `SSEAlgorithm` is set to `aws:kms`.
 
     You can specify the key ID, key alias, or the Amazon Resource Name (ARN)
     of the KMS key.
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Key Alias: `alias/alias-name`
 
     If you are using encryption with cross-account or Amazon Web Services
@@ -12466,22 +12386,22 @@ class ServerSideEncryptionByDefaultDict(TypedDict, total=False):
     operations](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html#bucket-encryption-update-bucket-policy).
 
     Note:
-        - **General purpose buckets** - If you're specifying a customer managed
-        KMS key, we recommend using a fully qualified KMS key ARN. If you use
-        a KMS key alias instead, then KMS resolves the key within the
-        requester's account. This behavior can result in data that's
-        encrypted with a KMS key that belongs to the requester, and not the
-        bucket owner. Also, if you use a key ID, you can run into a
-        LogDestination undeliverable error when creating a VPC flow log.
-
+        - **General purpose buckets** - If you're specifying a customer
+          managed KMS key, we recommend using a fully qualified KMS key ARN.
+          If you use a KMS key alias instead, then KMS resolves the key
+          within the requester’s account. This behavior can result in data
+          that's encrypted with a KMS key that belongs to the requester, and
+          not the bucket owner. Also, if you use a key ID, you can run into
+          a LogDestination undeliverable error when creating a VPC flow log.
         - **Directory buckets** - When you specify an [KMS customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        for encryption in your directory bucket, only use the key ID or key
-        ARN. The key alias format of the KMS key isn't supported.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+          for encryption in your directory bucket, only use the key ID or
+          key ARN. The key alias format of the KMS key isn't supported.
+
     Warning:
         Amazon S3 only supports symmetric encryption KMS keys. For more
         information, see [Asymmetric keys in Amazon Web Services
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
         in the *Amazon Web Services Key Management Service Developer Guide*.
     """
 
@@ -12510,17 +12430,16 @@ class ServerSideEncryptionRule(_SerdeShape):
     Specifies the default server-side encryption configuration.
 
     Note:
-        - **General purpose buckets** - If you're specifying a customer managed
-        KMS key, we recommend using a fully qualified KMS key ARN. If you use
-        a KMS key alias instead, then KMS resolves the key within the
-        requester's account. This behavior can result in data that's
-        encrypted with a KMS key that belongs to the requester, and not the
-        bucket owner.
-
+        - **General purpose buckets** - If you're specifying a customer
+          managed KMS key, we recommend using a fully qualified KMS key ARN.
+          If you use a KMS key alias instead, then KMS resolves the key
+          within the requester’s account. This behavior can result in data
+          that's encrypted with a KMS key that belongs to the requester, and
+          not the bucket owner.
         - **Directory buckets** - When you specify an [KMS customer managed
-        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-        for encryption in your directory bucket, only use the key ID or key
-        ARN. The key alias format of the KMS key isn't supported.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+          for encryption in your directory bucket, only use the key ID or
+          key ARN. The key alias format of the KMS key isn't supported.
     """
 
     apply_server_side_encryption_by_default: ServerSideEncryptionByDefault | None = ...
@@ -12538,24 +12457,23 @@ class ServerSideEncryptionRule(_SerdeShape):
 
     Note:
         - **General purpose buckets** - By default, S3 Bucket Key is not
-        enabled. For more information, see [Amazon S3 Bucket
-        Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html)
-        in the *Amazon S3 User Guide*.
-
-        - **Directory buckets** - S3 Bucket Keys are always enabled for `GET`
-        and `PUT` operations in a directory bucket and can't be disabled. S3
-        Bucket Keys aren't supported, when you copy SSE-KMS encrypted objects
-        from general purpose buckets to directory buckets, from directory
-        buckets to general purpose buckets, or between directory buckets,
-        through
-        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
-        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
-        [the Copy operation in Batch
-        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
-        or [the import
-        jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
-        In this case, Amazon S3 makes a call to KMS every time a copy request
-        is made for a KMS-encrypted object.
+          enabled. For more information, see [Amazon S3 Bucket
+    Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html)
+          in the *Amazon S3 User Guide*.
+        - **Directory buckets** - S3 Bucket Keys are always enabled for
+          `GET` and `PUT` operations in a directory bucket and can’t be
+          disabled. S3 Bucket Keys aren't supported, when you copy SSE-KMS
+          encrypted objects from general purpose buckets to directory
+          buckets, from directory buckets to general purpose buckets, or
+          between directory buckets, through
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
+          [the Copy operation in Batch
+    Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
+          or [the import
+    jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
+          In this case, Amazon S3 makes a call to KMS every time a copy
+          request is made for a KMS-encrypted object.
     """
     blocked_encryption_types: BlockedEncryptionTypes | None = ...
     """
@@ -12575,7 +12493,7 @@ class ServerSideEncryptionRule(_SerdeShape):
         server-side encryption with customer-provided keys (SSE-C). For more
         information about SSE-C, see [Using server-side encryption with
         customer-provided keys
-        (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html).
+    (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html).
     """
 
 class ServerSideEncryptionRuleDict(TypedDict, total=False):
@@ -12598,24 +12516,23 @@ class ServerSideEncryptionRuleDict(TypedDict, total=False):
 
     Note:
         - **General purpose buckets** - By default, S3 Bucket Key is not
-        enabled. For more information, see [Amazon S3 Bucket
-        Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html)
-        in the *Amazon S3 User Guide*.
-
-        - **Directory buckets** - S3 Bucket Keys are always enabled for `GET`
-        and `PUT` operations in a directory bucket and can't be disabled. S3
-        Bucket Keys aren't supported, when you copy SSE-KMS encrypted objects
-        from general purpose buckets to directory buckets, from directory
-        buckets to general purpose buckets, or between directory buckets,
-        through
-        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
-        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
-        [the Copy operation in Batch
-        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
-        or [the import
-        jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
-        In this case, Amazon S3 makes a call to KMS every time a copy request
-        is made for a KMS-encrypted object.
+          enabled. For more information, see [Amazon S3 Bucket
+    Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html)
+          in the *Amazon S3 User Guide*.
+        - **Directory buckets** - S3 Bucket Keys are always enabled for
+          `GET` and `PUT` operations in a directory bucket and can’t be
+          disabled. S3 Bucket Keys aren't supported, when you copy SSE-KMS
+          encrypted objects from general purpose buckets to directory
+          buckets, from directory buckets to general purpose buckets, or
+          between directory buckets, through
+    [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
+    [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
+          [the Copy operation in Batch
+    Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
+          or [the import
+    jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
+          In this case, Amazon S3 makes a call to KMS every time a copy
+          request is made for a KMS-encrypted object.
     """
     blocked_encryption_types: BlockedEncryptionTypes | BlockedEncryptionTypesDict | None
     """
@@ -12635,7 +12552,7 @@ class ServerSideEncryptionRuleDict(TypedDict, total=False):
         server-side encryption with customer-provided keys (SSE-C). For more
         information about SSE-C, see [Using server-side encryption with
         customer-provided keys
-        (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html).
+    (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html).
     """
 
 @dataclass(kw_only=True)
@@ -12644,9 +12561,9 @@ class SessionCredentials(_SerdeShape):
     The established temporary security credentials of the session.
 
     Note:
-        **Directory buckets** - These session credentials are only supported for
-        the authentication and authorization of Zonal endpoint API operations on
-        directory buckets.
+        **Directory buckets** - These session credentials are only supported
+        for the authentication and authorization of Zonal endpoint API
+        operations on directory buckets.
     """
 
     access_key_id: str
@@ -12718,9 +12635,9 @@ class SourceSelectionCriteria(_SerdeShape):
     to replicate modifications on replicas.
 
     Note:
-        If you don't specify the `Filter` element, Amazon S3 assumes that the
-        replication configuration is the earlier version, V1. In the earlier
-        version, this element is not allowed
+        If you don't specify the `Filter` element, Amazon S3 assumes that
+        the replication configuration is the earlier version, V1. In the
+        earlier version, this element is not allowed
     """
 
 class SourceSelectionCriteriaDict(TypedDict, total=False):
@@ -12744,9 +12661,9 @@ class SourceSelectionCriteriaDict(TypedDict, total=False):
     to replicate modifications on replicas.
 
     Note:
-        If you don't specify the `Filter` element, Amazon S3 assumes that the
-        replication configuration is the earlier version, V1. In the earlier
-        version, this element is not allowed
+        If you don't specify the `Filter` element, Amazon S3 assumes that
+        the replication configuration is the earlier version, V1. In the
+        earlier version, this element is not allowed
     """
 
 @dataclass(kw_only=True)
@@ -12812,8 +12729,8 @@ class SSEKMSEncryption(_SerdeShape):
     `ObjectEncryption` specifies `SSEKMS`.
 
     Note:
-        You must specify the full Amazon Web Services KMS key ARN. The KMS key
-        ID and KMS key alias aren't supported.
+        You must specify the full Amazon Web Services KMS key ARN. The KMS
+        key ID and KMS key alias aren't supported.
 
     Pattern: (`arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+`)
     """
@@ -12841,8 +12758,8 @@ class SSEKMSEncryptionDict(TypedDict, total=False):
     `ObjectEncryption` specifies `SSEKMS`.
 
     Note:
-        You must specify the full Amazon Web Services KMS key ARN. The KMS key
-        ID and KMS key alias aren't supported.
+        You must specify the full Amazon Web Services KMS key ARN. The KMS
+        key ID and KMS key alias aren't supported.
 
     Pattern: (`arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+`)
     """
@@ -13274,7 +13191,10 @@ class UpdateBucketMetadataAnnotationTableConfigurationInput(_SerdeShape):
     """The account ID of the expected bucket owner."""
 
 class UpdateBucketMetadataAnnotationTableConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateBucketMetadataAnnotationTableConfigurationInput`."""
+    """
+    Dictionary form of
+    `UpdateBucketMetadataAnnotationTableConfigurationInput`.
+    """
 
     bucket: Required[str]
     """The name of the bucket whose annotation table configuration to update."""
@@ -13330,7 +13250,10 @@ class UpdateBucketMetadataInventoryTableConfigurationInput(_SerdeShape):
     """
 
 class UpdateBucketMetadataInventoryTableConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateBucketMetadataInventoryTableConfigurationInput`."""
+    """
+    Dictionary form of
+    `UpdateBucketMetadataInventoryTableConfigurationInput`.
+    """
 
     bucket: Required[str]
     """
@@ -13447,8 +13370,8 @@ class UpdateObjectEncryptionInput(_SerdeShape):
     Resource Name (ARN). When using the access point ARN, you must direct
     requests to the access point hostname. The access point hostname takes
     the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.s3-accesspoint.`*`Region`*`.amazonaws.com`.
-    When using this operation with an access point through the Amazon Web
+    ` AccessPointName-AccountId.s3-accesspoint.Region.amazonaws.com`. When
+    using this operation with an access point through the Amazon Web
     Services SDKs, you provide the access point ARN in place of the bucket
     name. For more information about access point ARNs, see [Referencing
     access
@@ -13529,8 +13452,8 @@ class UpdateObjectEncryptionInputDict(TypedDict, total=False):
     Resource Name (ARN). When using the access point ARN, you must direct
     requests to the access point hostname. The access point hostname takes
     the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.s3-accesspoint.`*`Region`*`.amazonaws.com`.
-    When using this operation with an access point through the Amazon Web
+    ` AccessPointName-AccountId.s3-accesspoint.Region.amazonaws.com`. When
+    using this operation with an access point through the Amazon Web
     Services SDKs, you provide the access point ARN in place of the bucket
     name. For more information about access point ARNs, see [Referencing
     access
@@ -13630,22 +13553,21 @@ class UploadPartCopyInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
     Note:
         Copying objects across different Amazon Web Services Regions isn't
         supported when the source or destination bucket is in Amazon Web
-        Services Local Zones. The source and destination buckets must have the
-        same parent Amazon Web Services Region. Otherwise, you get an HTTP
-        `400 Bad Request` error with the error code `InvalidRequest`.
+        Services Local Zones. The source and destination buckets must have
+        the same parent Amazon Web Services Region. Otherwise, you get an
+        HTTP `400 Bad Request` error with the error code `InvalidRequest`.
 
     **Access points** - When you use this action with an access point for
     general purpose buckets, you must provide the alias of the access point
@@ -13667,7 +13589,7 @@ class UploadPartCopyInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -13690,35 +13612,35 @@ class UploadPartCopyInput(_SerdeShape):
     - For objects accessed through access points, specify the Amazon
       Resource Name (ARN) of the object as accessed through the access
       point, in the format
-      `arn:aws:s3:``<region>`{=html}`:``<account-id>`{=html}`:accesspoint/``<access-point-name>`{=html}`/object/``<key>`{=html}.
+    `arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key>`.
       For example, to copy the object `reports/january.pdf` through access
       point `my-access-point` owned by account `123456789012` in Region
       `us-west-2`, use the URL encoding of
-      `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`.
+    `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`.
       The value must be URL encoded.
 
       Note:
-        - Amazon S3 supports copy operations using Access points only when the
-        source and destination buckets are in the same Amazon Web Services
-        Region.
-
-        - Access points are not supported by directory buckets.
+          - Amazon S3 supports copy operations using Access points only when
+            the source and destination buckets are in the same Amazon Web
+            Services Region.
+          - Access points are not supported by directory buckets.
 
       Alternatively, for objects accessed through Amazon S3 on Outposts,
       specify the ARN of the object as accessed in the format
-      `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/object/``<key>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key>`.
       For example, to copy the object `reports/january.pdf` through outpost
       `my-outpost` owned by account `123456789012` in Region `us-west-2`,
       use the URL encoding of
-      `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`.
+    `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`.
       The value must be URL-encoded.
 
     If your bucket has versioning enabled, you could have multiple versions
     of the same object. By default, `x-amz-copy-source` identifies the
     current version of the source object to copy. To copy a specific version
-    of the source object to copy, append `?versionId=``<version-id>`{=html}
-    to the `x-amz-copy-source` request header (for example,
-    `x-amz-copy-source: /awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893`).
+    of the source object to copy, append `?versionId=<version-id>` to the
+    `x-amz-copy-source` request header (for example,
+    `x-amz-copy-source:
+    /awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893`).
 
     If the current version is a delete marker and you don't specify a
     versionId in the `x-amz-copy-source` request header, Amazon S3 returns a
@@ -13729,8 +13651,8 @@ class UploadPartCopyInput(_SerdeShape):
     `x-amz-copy-source`.
 
     Note:
-        **Directory buckets** - S3 Versioning isn't enabled and supported for
-        directory buckets.
+        **Directory buckets** - S3 Versioning isn't enabled and supported
+        for directory buckets.
     """
     copy_source_if_match: str | None = ...
     """
@@ -13906,22 +13828,21 @@ class UploadPartCopyInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
     Note:
         Copying objects across different Amazon Web Services Regions isn't
         supported when the source or destination bucket is in Amazon Web
-        Services Local Zones. The source and destination buckets must have the
-        same parent Amazon Web Services Region. Otherwise, you get an HTTP
-        `400 Bad Request` error with the error code `InvalidRequest`.
+        Services Local Zones. The source and destination buckets must have
+        the same parent Amazon Web Services Region. Otherwise, you get an
+        HTTP `400 Bad Request` error with the error code `InvalidRequest`.
 
     **Access points** - When you use this action with an access point for
     general purpose buckets, you must provide the alias of the access point
@@ -13943,7 +13864,7 @@ class UploadPartCopyInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -13966,35 +13887,35 @@ class UploadPartCopyInputDict(TypedDict, total=False):
     - For objects accessed through access points, specify the Amazon
       Resource Name (ARN) of the object as accessed through the access
       point, in the format
-      `arn:aws:s3:``<region>`{=html}`:``<account-id>`{=html}`:accesspoint/``<access-point-name>`{=html}`/object/``<key>`{=html}.
+    `arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key>`.
       For example, to copy the object `reports/january.pdf` through access
       point `my-access-point` owned by account `123456789012` in Region
       `us-west-2`, use the URL encoding of
-      `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`.
+    `arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf`.
       The value must be URL encoded.
 
       Note:
-        - Amazon S3 supports copy operations using Access points only when the
-        source and destination buckets are in the same Amazon Web Services
-        Region.
-
-        - Access points are not supported by directory buckets.
+          - Amazon S3 supports copy operations using Access points only when
+            the source and destination buckets are in the same Amazon Web
+            Services Region.
+          - Access points are not supported by directory buckets.
 
       Alternatively, for objects accessed through Amazon S3 on Outposts,
       specify the ARN of the object as accessed in the format
-      `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/object/``<key>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key>`.
       For example, to copy the object `reports/january.pdf` through outpost
       `my-outpost` owned by account `123456789012` in Region `us-west-2`,
       use the URL encoding of
-      `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`.
+    `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf`.
       The value must be URL-encoded.
 
     If your bucket has versioning enabled, you could have multiple versions
     of the same object. By default, `x-amz-copy-source` identifies the
     current version of the source object to copy. To copy a specific version
-    of the source object to copy, append `?versionId=``<version-id>`{=html}
-    to the `x-amz-copy-source` request header (for example,
-    `x-amz-copy-source: /awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893`).
+    of the source object to copy, append `?versionId=<version-id>` to the
+    `x-amz-copy-source` request header (for example,
+    `x-amz-copy-source:
+    /awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893`).
 
     If the current version is a delete marker and you don't specify a
     versionId in the `x-amz-copy-source` request header, Amazon S3 returns a
@@ -14005,8 +13926,8 @@ class UploadPartCopyInputDict(TypedDict, total=False):
     `x-amz-copy-source`.
 
     Note:
-        **Directory buckets** - S3 Versioning isn't enabled and supported for
-        directory buckets.
+        **Directory buckets** - S3 Versioning isn't enabled and supported
+        for directory buckets.
     """
     copy_source_if_match: str | None
     """
@@ -14194,8 +14115,9 @@ class UploadPartCopyOutput(_SerdeShape):
     Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     sse_customer_algorithm: str | None = ...
     """
@@ -14267,13 +14189,12 @@ class UploadPartInput(_SerdeShape):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -14297,7 +14218,7 @@ class UploadPartInput(_SerdeShape):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -14322,9 +14243,9 @@ class UploadPartInput(_SerdeShape):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -14500,13 +14421,12 @@ class UploadPartInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -14530,7 +14450,7 @@ class UploadPartInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -14555,9 +14475,9 @@ class UploadPartInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -14720,8 +14640,8 @@ class UploadPartInputDict(TypedDict, total=False):
 
 class AsyncUploadPartInputDict(TypedDict, total=False):
     """
-    Dictionary form of `UploadPartInput` for the async client. Its
-    streaming body may also be an async stream.
+    Dictionary form of `UploadPartInput` for the async client. Its streaming
+    body may also be an async stream.
     """
 
     body: StreamingBlob
@@ -14732,13 +14652,12 @@ class AsyncUploadPartInputDict(TypedDict, total=False):
 
     **Directory buckets** - When you use this operation with a directory
     bucket, you must use virtual-hosted-style requests in the format
-    ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-    Path-style requests are not supported. Directory bucket names must be
-    unique in the chosen Zone (Availability Zone or Local Zone). Bucket
-    names must follow the format
-    ` `*`bucket-base-name`*`--`*`zone-id`*`--x-s3` (for example,
-    ` `*`amzn-s3-demo-bucket`*`--`*`usw2-az1`*`--x-s3`). For information
-    about bucket naming restrictions, see [Directory bucket naming
+    ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`. Path-style
+    requests are not supported. Directory bucket names must be unique in the
+    chosen Zone (Availability Zone or Local Zone). Bucket names must follow
+    the format ` bucket-base-name--zone-id--x-s3` (for example,
+    ` amzn-s3-demo-bucket--usw2-az1--x-s3`). For information about bucket
+    naming restrictions, see [Directory bucket naming
     rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html)
     in the *Amazon S3 User Guide*.
 
@@ -14762,7 +14681,7 @@ class AsyncUploadPartInputDict(TypedDict, total=False):
     **S3 on Outposts** - When you use this action with S3 on Outposts, you
     must direct requests to the S3 on Outposts hostname. The S3 on Outposts
     hostname takes the form
-    ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+    ` AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
     When you use this action with S3 on Outposts, the destination bucket
     must be the Outposts access point ARN or the access point alias. For
     more information about S3 on Outposts, see [What is S3 on
@@ -14787,9 +14706,9 @@ class AsyncUploadPartInputDict(TypedDict, total=False):
     """
     Indicates the algorithm used to create the checksum for the object when
     you use the SDK. This header will not provide any additional
-    functionality if you don't use the SDK. When you send this header,
-    there must be a corresponding `x-amz-checksum` or `x-amz-trailer` header
-    sent. Otherwise, Amazon S3 fails the request with the HTTP status code
+    functionality if you don't use the SDK. When you send this header, there
+    must be a corresponding `x-amz-checksum` or `x-amz-trailer` header sent.
+    Otherwise, Amazon S3 fails the request with the HTTP status code
     `400 Bad Request`. For more information, see [Checking object
     integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
     in the *Amazon S3 User Guide*.
@@ -14960,8 +14879,9 @@ class UploadPartOutput(_SerdeShape):
     Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     e_tag: str | None = ...
     """Entity tag for the uploaded object."""
@@ -15217,49 +15137,33 @@ class WriteGetObjectResponseInput(_SerdeShape):
     `GetObject` request. The following is a list of status codes.
 
     - `200 - OK`
-
     - `206 - Partial Content`
-
     - `304 - Not Modified`
-
     - `400 - Bad Request`
-
     - `401 - Unauthorized`
-
     - `403 - Forbidden`
-
     - `404 - Not Found`
-
     - `405 - Method Not Allowed`
-
     - `409 - Conflict`
-
     - `411 - Length Required`
-
     - `412 - Precondition Failed`
-
     - `416 - Range Not Satisfiable`
-
     - `500 - Internal Server Error`
-
     - `503 - Service Unavailable`
     """
     error_code: str | None = ...
     """
-    <p>
     A string that uniquely identifies an error condition. Returned in the
-    <code>
-    tag of the error XML response for a corresponding `GetObject` call.
-    Cannot be used with a successful `StatusCode` header or when the
+    ` tag of the error XML response for a corresponding GetObject call.
+    Cannot be used with a successful StatusCode header or when the
     transformed object is provided in the body. All error codes from S3 are
     sentence-cased. The regular expression (regex) value is
-    `"^[A-Z][a-zA-Z]+$"`.
-    </p>
+    "^[A-Z][a-zA-Z]+$".`
     """
     error_message: str | None = ...
     """
     Contains a generic description of the error condition. Returned in the
-    `<message>`{=html} tag of the error XML response for a corresponding
+    `<Message>` tag of the error XML response for a corresponding
     `GetObject` call. Cannot be used with a successful `StatusCode` header
     or when the transformed object is provided in body.
     """
@@ -15477,8 +15381,9 @@ class WriteGetObjectResponseInput(_SerdeShape):
     in Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     sse_customer_algorithm: str | None = ...
     """
@@ -15540,49 +15445,33 @@ class WriteGetObjectResponseInputDict(TypedDict, total=False):
     `GetObject` request. The following is a list of status codes.
 
     - `200 - OK`
-
     - `206 - Partial Content`
-
     - `304 - Not Modified`
-
     - `400 - Bad Request`
-
     - `401 - Unauthorized`
-
     - `403 - Forbidden`
-
     - `404 - Not Found`
-
     - `405 - Method Not Allowed`
-
     - `409 - Conflict`
-
     - `411 - Length Required`
-
     - `412 - Precondition Failed`
-
     - `416 - Range Not Satisfiable`
-
     - `500 - Internal Server Error`
-
     - `503 - Service Unavailable`
     """
     error_code: str | None
     """
-    <p>
     A string that uniquely identifies an error condition. Returned in the
-    <code>
-    tag of the error XML response for a corresponding `GetObject` call.
-    Cannot be used with a successful `StatusCode` header or when the
+    ` tag of the error XML response for a corresponding GetObject call.
+    Cannot be used with a successful StatusCode header or when the
     transformed object is provided in the body. All error codes from S3 are
     sentence-cased. The regular expression (regex) value is
-    `"^[A-Z][a-zA-Z]+$"`.
-    </p>
+    "^[A-Z][a-zA-Z]+$".`
     """
     error_message: str | None
     """
     Contains a generic description of the error condition. Returned in the
-    `<message>`{=html} tag of the error XML response for a corresponding
+    `<Message>` tag of the error XML response for a corresponding
     `GetObject` call. Cannot be used with a successful `StatusCode` header
     or when the transformed object is provided in body.
     """
@@ -15800,8 +15689,9 @@ class WriteGetObjectResponseInputDict(TypedDict, total=False):
     in Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     sse_customer_algorithm: str | None
     """
@@ -15862,49 +15752,33 @@ class AsyncWriteGetObjectResponseInputDict(TypedDict, total=False):
     `GetObject` request. The following is a list of status codes.
 
     - `200 - OK`
-
     - `206 - Partial Content`
-
     - `304 - Not Modified`
-
     - `400 - Bad Request`
-
     - `401 - Unauthorized`
-
     - `403 - Forbidden`
-
     - `404 - Not Found`
-
     - `405 - Method Not Allowed`
-
     - `409 - Conflict`
-
     - `411 - Length Required`
-
     - `412 - Precondition Failed`
-
     - `416 - Range Not Satisfiable`
-
     - `500 - Internal Server Error`
-
     - `503 - Service Unavailable`
     """
     error_code: str | None
     """
-    <p>
     A string that uniquely identifies an error condition. Returned in the
-    <code>
-    tag of the error XML response for a corresponding `GetObject` call.
-    Cannot be used with a successful `StatusCode` header or when the
+    ` tag of the error XML response for a corresponding GetObject call.
+    Cannot be used with a successful StatusCode header or when the
     transformed object is provided in the body. All error codes from S3 are
     sentence-cased. The regular expression (regex) value is
-    `"^[A-Z][a-zA-Z]+$"`.
-    </p>
+    "^[A-Z][a-zA-Z]+$".`
     """
     error_message: str | None
     """
     Contains a generic description of the error condition. Returned in the
-    `<message>`{=html} tag of the error XML response for a corresponding
+    `<Message>` tag of the error XML response for a corresponding
     `GetObject` call. Cannot be used with a successful `StatusCode` header
     or when the transformed object is provided in body.
     """
@@ -16122,8 +15996,9 @@ class AsyncWriteGetObjectResponseInputDict(TypedDict, total=False):
     in Amazon S3 or Amazon FSx.
 
     Note:
-        When accessing data stored in Amazon FSx file systems using S3 access
-        points, the only valid server side encryption option is `aws:fsx`.
+        When accessing data stored in Amazon FSx file systems using S3
+        access points, the only valid server side encryption option is
+        `aws:fsx`.
     """
     sse_customer_algorithm: str | None
     """

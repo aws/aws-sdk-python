@@ -3463,12 +3463,12 @@
                                         "172.30.21.228",
                                         "172.30.9.82"
                                     ],
-                                    "LaunchTime": 1469737584.772,
+                                    "LaunchTime": 1.469737584772E9,
                                     "Name": "corp.example.com",
                                     "ShortName": "example",
                                     "SsoEnabled": true,
                                     "Stage": "Active",
-                                    "StageLastUpdatedDateTime": 1469739131.71,
+                                    "StageLastUpdatedDateTime": 1.46973913171E9,
                                     "Type": "MicrosoftAD",
                                     "VpcSettings": {
                                         "AvailabilityZones": [
@@ -4290,7 +4290,7 @@
                                 {
                                     "DirectoryId": "d-92673c8a8f",
                                     "SnapshotId": "s-9267f6da4e",
-                                    "StartTime": 1481289211.615,
+                                    "StartTime": 1.481289211615E9,
                                     "Status": "Completed",
                                     "Type": "Auto"
                                 }
@@ -4404,11 +4404,11 @@
                         "output": {
                             "Trusts": [
                                 {
-                                    "CreatedDateTime": 1481749250.657,
+                                    "CreatedDateTime": 1.481749250657E9,
                                     "DirectoryId": "d-92654abfed",
-                                    "LastUpdatedDateTime": 1481749260.156,
+                                    "LastUpdatedDateTime": 1.481749260156E9,
                                     "RemoteDomainName": "sales.example.com",
-                                    "StateLastUpdatedDateTime": 1481749260.156,
+                                    "StateLastUpdatedDateTime": 1.481749260156E9,
                                     "TrustDirection": "One-Way: Outgoing",
                                     "TrustId": "t-9267353df0",
                                     "TrustState": "Failed",
@@ -8767,7 +8767,7 @@
                         "output": {
                             "IpRoutesInfo": [
                                 {
-                                    "AddedDateTime": 1481577631.63,
+                                    "AddedDateTime": 1.48157763163E9,
                                     "CidrIp": "12.12.12.12/32",
                                     "Description": "example",
                                     "DirectoryId": "d-92654abfed",
@@ -8947,11 +8947,11 @@
                                 {
                                     "Description": "example text",
                                     "DirectoryId": "d-92654abfed",
-                                    "EndDateTime": 1481586088.301,
+                                    "EndDateTime": 1.481586088301E9,
                                     "SchemaExtensionId": "e-926731d2a0",
                                     "SchemaExtensionStatus": "Cancelled",
                                     "SchemaExtensionStatusReason": "Cancellation is complete. No schema updates were applied to your directory.",
-                                    "StartDateTime": 1481584463.548
+                                    "StartDateTime": 1.481584463548E9
                                 }
                             ]
                         }

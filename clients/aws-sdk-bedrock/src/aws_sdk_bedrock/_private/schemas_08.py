@@ -11,7 +11,6 @@ n0 = "com.amazonaws.bedrock"
 _s = "smithy.api#default"
 _m = "message"
 _me = "member"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _cA = "createdAt"
 _sU = "s3Uri"
@@ -34,10 +33,8 @@ _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _mI = "modelId"
 _jN = "jobName"
-_sT = "smithy.api#idempotencyToken"
 _ta = "tags"
 _jA = "jobArn"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _lMT = "lastModifiedTime"
 _fM = "failureMessage"
@@ -47,7 +44,6 @@ _nT = "nextToken"
 _sB = "sortBy"
 _sO = "sortOrder"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _i = "id"
 _n = "name"
 _cRT = "clientRequestToken"
@@ -76,20 +72,9 @@ _IMAGE = "IMAGE"
 _iMn = "inputModalities"
 _oM = "outputModalities"
 _arn = "arn"
-_MCJSod = "ModelCopyJobSummaries"
-_IMN = "ImportedModelName"
-_CMIJI = "CreateModelImportJobInput"
-_cCMIJR = "com.amazonaws.bedrock#CreateModelImportJobRequest"
 _iMN = "importedModelName"
 _mDSo = "modelDataSource"
-_jTo = "jobTags"
-_iMTm = "importedModelTags"
 _vCp = "vpcConfig"
-_iMKKI = "importedModelKmsKeyId"
-_MIJA = "ModelImportJobArn"
-_CMIJO = "CreateModelImportJobOutput"
-_cCMIJRo = "com.amazonaws.bedrock#CreateModelImportJobResponse"
-_CMIJ = "CreateModelImportJob"
 _IMIm = "ImportedModelIdentifier"
 _DIMI = "DeleteImportedModelInput"
 _cDIMR = "com.amazonaws.bedrock#DeleteImportedModelRequest"
@@ -263,70 +248,14 @@ _cGPR = "com.amazonaws.bedrock#GetProjectRequest"
 _GPO = "GetProjectOutput"
 _cGPRo = "com.amazonaws.bedrock#GetProjectResponse"
 _GP = "GetProject"
-
-MODEL_COPY_JOB_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _MCJSod,
-    0,
-    (_me,),
-    ((lambda: schemas.MODEL_COPY_JOB_SUMMARY, 0),),
-)
-
-IMPORTED_MODEL_NAME: StaticSchema = (3, n0, _IMN, 0)
-
-CREATE_MODEL_IMPORT_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CMIJI,
-    {_sSI: _cCMIJR, _smit: None},
-    (_jN, _iMN, _rA, _mDSo, _jTo, _iMTm, _cRT, _vCp, _iMKKI),
-    (
-        (lambda: schemas.JOB_NAME, 1),
-        (IMPORTED_MODEL_NAME, 1),
-        (lambda: schemas.ROLE_ARN, 1),
-        (lambda: schemas.MODEL_DATA_SOURCE, 1),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.IDEMPOTENCY_TOKEN, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-    ),
-)
-
-CREATE_MODEL_IMPORT_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CMIJO,
-    {_sSI: _cCMIJRo, _smith: None},
-    (_jA,),
-    ((lambda: MODEL_IMPORT_JOB_ARN, 1),),
-)
-
-CREATE_MODEL_IMPORT_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _CMIJ,
-    {
-        _smithy: MappingProxyType(
-            {"code": 201, "method": "POST", "uri": "/model-import-jobs"}
-        )
-    },
-    CREATE_MODEL_IMPORT_JOB_INPUT,
-    CREATE_MODEL_IMPORT_JOB_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-MODEL_IMPORT_JOB_ARN: StaticSchema = (3, n0, _MIJA, 0)
+_PMR = "ProjectMaxResults"
+_LPI = "ListProjectsInput"
+_cLPR = "com.amazonaws.bedrock#ListProjectsRequest"
+_sFt = "statusFilter"
+_LPO = "ListProjectsOutput"
+_cLPRo = "com.amazonaws.bedrock#ListProjectsResponse"
+_pSr = "projectSummaries"
+_LPi = "ListProjects"
 
 IMPORTED_MODEL_IDENTIFIER: StaticSchema = (3, n0, _IMIm, 0)
 
@@ -388,9 +317,9 @@ GET_IMPORTED_MODEL_OUTPUT: StaticSchema = (
     (_mA, _mN, _jN, _jA, _mDSo, _cTr, _mAo, _mKKA, _iSn, _cMU),
     (
         (lambda: IMPORTED_MODEL_ARN, 0),
-        (IMPORTED_MODEL_NAME, 0),
+        (lambda: schemas.IMPORTED_MODEL_NAME, 0),
         (lambda: schemas.JOB_NAME, 0),
-        (MODEL_IMPORT_JOB_ARN, 0),
+        (lambda: schemas.MODEL_IMPORT_JOB_ARN, 0),
         (lambda: schemas.MODEL_DATA_SOURCE, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (3, 0),
@@ -453,9 +382,9 @@ GET_MODEL_IMPORT_JOB_OUTPUT: StaticSchema = (
     {_sSI: _cGMIJRo, _smith: None},
     (_jA, _jN, _iMN, _iMA, _rA, _mDSo, _st, _fM, _cTr, _lMT, _eT, _vCp, _iMKKA),
     (
-        (MODEL_IMPORT_JOB_ARN, 0),
+        (lambda: schemas.MODEL_IMPORT_JOB_ARN, 0),
         (lambda: schemas.JOB_NAME, 0),
-        (IMPORTED_MODEL_NAME, 0),
+        (lambda: schemas.IMPORTED_MODEL_NAME, 0),
         (IMPORTED_MODEL_ARN, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (lambda: schemas.MODEL_DATA_SOURCE, 0),
@@ -507,7 +436,7 @@ LIST_IMPORTED_MODELS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TIMESTAMP, {_sQ: _cTB}),
         (lambda: schemas.TIMESTAMP, {_sQ: _cTA}),
-        (IMPORTED_MODEL_NAME, {_sQ: _nC}),
+        (lambda: schemas.IMPORTED_MODEL_NAME, {_sQ: _nC}),
         (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.PAGINATION_TOKEN, {_sQ: _nT}),
         (lambda: schemas.SORT_MODELS_BY, {_sQ: _sB}),
@@ -553,7 +482,7 @@ IMPORTED_MODEL_SUMMARY: StaticSchema = (
     (_mA, _mN, _cTr, _iSn, _mAo),
     (
         (IMPORTED_MODEL_ARN, 1),
-        (IMPORTED_MODEL_NAME, 1),
+        (lambda: schemas.IMPORTED_MODEL_NAME, 1),
         (lambda: schemas.TIMESTAMP, 1),
         (INSTRUCT_SUPPORTED, 0),
         (MODEL_ARCHITECTURE, 0),
@@ -622,14 +551,14 @@ MODEL_IMPORT_JOB_SUMMARY: StaticSchema = (
     0,
     (_jA, _jN, _st, _lMT, _cTr, _eT, _iMA, _iMN),
     (
-        (MODEL_IMPORT_JOB_ARN, 1),
+        (lambda: schemas.MODEL_IMPORT_JOB_ARN, 1),
         (lambda: schemas.JOB_NAME, 1),
         (MODEL_IMPORT_JOB_STATUS, 1),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 1),
         (lambda: schemas.TIMESTAMP, 0),
         (IMPORTED_MODEL_ARN, 0),
-        (IMPORTED_MODEL_NAME, 0),
+        (lambda: schemas.IMPORTED_MODEL_NAME, 0),
     ),
 )
 
@@ -1392,6 +1321,45 @@ GET_PROJECT: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+PROJECT_MAX_RESULTS: StaticSchema = (7, n0, _PMR, 0)
+
+LIST_PROJECTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LPI,
+    {_sSI: _cLPR, _smit: None},
+    (_nT, _mR, _sFt),
+    (
+        (lambda: schemas.PAGINATION_TOKEN, {_sQ: _nT}),
+        (PROJECT_MAX_RESULTS, {_sQ: _mR}),
+        (PROJECT_STATUS, {_sQ: _sFt}),
+    ),
+)
+
+LIST_PROJECTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LPO,
+    {_sSI: _cLPRo, _smith: None},
+    (_pSr, _nT),
+    ((lambda: schemas.PROJECT_SUMMARY_LIST, 1), (lambda: schemas.PAGINATION_TOKEN, 0)),
+)
+
+LIST_PROJECTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LPi,
+    {_smithy: MappingProxyType({"code": 200, "method": "GET", "uri": "/projects"})},
+    LIST_PROJECTS_INPUT,
+    LIST_PROJECTS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VALIDATION_EXCEPTION,
     ),

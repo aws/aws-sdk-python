@@ -130,10 +130,10 @@ class AsyncAppStreamClient(AsyncAwsClient[AsyncAppStreamConfig]):
 
     Note:
         You can call the WorkSpaces Applications API operations by using an
-        interface VPC endpoint (interface endpoint). For more information, see
-        [Access WorkSpaces Applications API Operations and CLI Commands Through
-        an Interface VPC
-        Endpoint](https://docs.aws.amazon.com/appstream2/latest/developerguide/access-api-cli-through-interface-vpc-endpoint.html)
+        interface VPC endpoint (interface endpoint). For more information,
+        see [Access WorkSpaces Applications API Operations and CLI Commands
+        Through an Interface VPC
+    Endpoint](https://docs.aws.amazon.com/appstream2/latest/developerguide/access-api-cli-through-interface-vpc-endpoint.html)
         in the *Amazon WorkSpaces Applications Administration Guide*.
 
     To learn more about WorkSpaces Applications, see the following
@@ -141,7 +141,6 @@ class AsyncAppStreamClient(AsyncAwsClient[AsyncAppStreamConfig]):
 
     - [Amazon WorkSpaces Applications product
       page](http://aws.amazon.com/appstream2)
-
     - [Amazon WorkSpaces Applications
       documentation](http://aws.amazon.com/documentation/appstream2)
     """
@@ -3007,7 +3006,6 @@ class AsyncAppStreamClient(AsyncAwsClient[AsyncAppStreamConfig]):
         must specify either or both of the following:
 
         - The stack name
-
         - The user name (email address of the user associated with the stack)
           and the authentication type for the user
 
@@ -4107,8 +4105,8 @@ class AsyncAppStreamClient(AsyncAwsClient[AsyncAppStreamConfig]):
         Updates an app block builder.
 
         If the app block builder is in the `STARTING` or `STOPPING` state, you
-        can't update it. If the app block builder is in the `RUNNING` state,
-        you can only update the DisplayName and Description. If the app block
+        can't update it. If the app block builder is in the `RUNNING` state, you
+        can only update the DisplayName and Description. If the app block
         builder is in the `STOPPED` state, you can update any attribute except
         the Name.
 

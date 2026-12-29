@@ -35,9 +35,6 @@ _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
-_TSag = "TagSet"
-_tS = "tagSet"
-_dRr = "dryRun"
 _Ar = "Arn"
 _ar = "arn"
 _N = "Name"
@@ -60,7 +57,6 @@ _def = "default"
 _ASS = "AmdSevSnp"
 _CO = "CpuOptions"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _SGIe = "SecurityGroupIds"
 _IPC = "Ipv6PrefixCount"
 _IPp = "Ipv6Prefixes"
@@ -163,22 +159,6 @@ _mP = "maxPrice"
 _Er = "Errors"
 _ESr = "ErrorSet"
 _eSr = "errorSet"
-_KF = "KeyFormat"
-_KT = "KeyType"
-_rsa = "rsa"
-_ed = "ed25519"
-_CKPI = "CreateKeyPairInput"
-_cCKPR = "com.amazonaws.ec2#CreateKeyPairRequest"
-_CKPO = "CreateKeyPairOutput"
-_cKP = "com.amazonaws.ec2#KeyPair"
-_KPI = "KeyPairId"
-_kPI = "keyPairId"
-_kN = "keyName"
-_KFe = "KeyFingerprint"
-_kF = "keyFingerprint"
-_KM = "KeyMaterial"
-_kM = "keyMaterial"
-_CKP = "CreateKeyPair"
 _LTEBDR = "LaunchTemplateEbsBlockDeviceRequest"
 _LTBDMR = "LaunchTemplateBlockDeviceMappingRequest"
 _LTBDMRL = "LaunchTemplateBlockDeviceMappingRequestList"
@@ -369,60 +349,19 @@ _hPRHL = "httpPutResponseHopLimit"
 _hE = "httpEndpoint"
 _hPI = "httpProtocolIpv6"
 _iMT = "instanceMetadataTags"
+_LTM = "LaunchTemplatesMonitoring"
+_MCIS = "MetricCategoryIdSet"
+_mCIS = "metricCategoryIdSet"
+_tET = "tcpEstablishedTimeout"
+_uTd = "udpTimeout"
+_uST = "udpStreamTimeout"
+_LTESUS = "LaunchTemplateEnaSrdUdpSpecification"
+_eSUE = "enaSrdUdpEnabled"
 _LTV = "LaunchTemplateVersion"
 _CLTVO = "CreateLaunchTemplateVersionOutput"
 _cCLTVRo = "com.amazonaws.ec2#CreateLaunchTemplateVersionResult"
 _lTV = "launchTemplateVersion"
 _CLTV = "CreateLaunchTemplateVersion"
-
-KEY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _KT,
-    0,
-    (_rsa, _ed),
-    ((-1, {_sV: _rsa}), (-1, {_sV: _ed})),
-)
-
-CREATE_KEY_PAIR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CKPI,
-    {_sSI: _cCKPR, _sm: None},
-    (_KN, _KT, _TSa, _KF, _DR),
-    (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (KEY_TYPE, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.KEY_FORMAT, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-    ),
-)
-
-CREATE_KEY_PAIR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CKPO,
-    {_sSI: _cKP, _smit: None},
-    (_KPI, _Tag, _KN, _KFe, _KM),
-    (
-        (lambda: schemas.STRING, {_aQN: _KPI, _sN: _kPI}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
-        (lambda: schemas.STRING, {_aQN: _KFe, _sN: _kF}),
-        (lambda: schemas.SENSITIVE_USER_DATA, {_aQN: _KM, _sN: _kM}),
-    ),
-)
-
-CREATE_KEY_PAIR: StaticOperationSchema = (
-    23,
-    n0,
-    _CKP,
-    0,
-    CREATE_KEY_PAIR_INPUT,
-    CREATE_KEY_PAIR_OUTPUT,
-    (),
-)
 
 LAUNCH_TEMPLATE_EBS_BLOCK_DEVICE_REQUEST: StaticSchema = (
     18,
@@ -1557,4 +1496,38 @@ LAUNCH_TEMPLATE_INSTANCE_METADATA_OPTIONS: StaticSchema = (
         (LAUNCH_TEMPLATE_INSTANCE_METADATA_PROTOCOL_IPV6, {_aQN: _HPI, _sN: _hPI}),
         (LAUNCH_TEMPLATE_INSTANCE_METADATA_TAGS_STATE, {_aQN: _IMT, _sN: _iMT}),
     ),
+)
+
+LAUNCH_TEMPLATES_MONITORING: StaticSchema = (
+    18,
+    n0,
+    _LTM,
+    0,
+    (_Ena, _MCIe),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en}),
+        (METRIC_CATEGORY_ID_LIST, {_aQN: _MCIS, _sN: _mCIS}),
+    ),
+)
+
+CONNECTION_TRACKING_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _CTSo,
+    0,
+    (_TET, _UTd, _UST),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _TET, _sN: _tET}),
+        (lambda: schemas.INTEGER, {_aQN: _UTd, _sN: _uTd}),
+        (lambda: schemas.INTEGER, {_aQN: _UST, _sN: _uST}),
+    ),
+)
+
+LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _LTESUS,
+    0,
+    (_ESUE,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _ESUE, _sN: _eSUE}),),
 )

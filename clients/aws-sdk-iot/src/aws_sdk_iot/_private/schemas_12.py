@@ -14,11 +14,11 @@ _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
 _rA = "roleArn"
+_v = "value"
 _ti = "timestamp"
 _co = "count"
 _UNKNOWN = "UNKNOWN"
@@ -52,7 +52,6 @@ _iNn = "indexName"
 _qS = "queryString"
 _qV = "queryVersion"
 _aF = "aggregationField"
-_smithya = "smithy.api#sensitive"
 _lL = "logLevel"
 _pD = "policyDocument"
 _iDV = "isDefaultVersion"
@@ -71,6 +70,8 @@ _mR = "maxResults"
 _nT = "nextToken"
 _Boo = "Boolean"
 _iSI = "includeSocketInformation"
+_PP = "PercentPair"
+_perc = "percent"
 _GPIet = "GetPolicyInput"
 _cGPRomam = "com.amazonaws.iot#GetPolicyRequest"
 _GPOet = "GetPolicyOutput"
@@ -251,14 +252,16 @@ _LBG = "ListBillingGroups"
 
 ASCENDING_ORDER: StaticSchema = (2, n0, _AO, {_sm: False})
 
-PERCENTILES: StaticSchema = (
-    16,
+PERCENT_PAIR: StaticSchema = (
+    18,
     n0,
-    _Pe,
+    _PP,
     0,
-    (_m,),
-    ((lambda: schemas.PERCENT_PAIR, 0),),
+    (_perc, _v),
+    ((lambda: schemas.PERCENT, {_sm: 0}), (lambda: schemas.PERCENT_VALUE, {_sm: 0})),
 )
+
+PERCENTILES: StaticSchema = (16, n0, _Pe, 0, (_m,), ((PERCENT_PAIR, 0),))
 
 GET_POLICY_INPUT: StaticSchema = (
     18,

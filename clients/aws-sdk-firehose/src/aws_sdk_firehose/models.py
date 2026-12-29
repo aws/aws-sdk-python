@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -363,8 +361,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CREATE_DELIVERY_STREAM",
     "DELETE_DELIVERY_STREAM",
@@ -379,28 +378,192 @@ _operation_names = (
     "UNTAG_DELIVERY_STREAM",
     "UPDATE_DESTINATION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AmazonOpenSearchServerlessBufferingHints",
+    "AmazonOpenSearchServerlessDestinationConfiguration",
+    "AmazonOpenSearchServerlessDestinationDescription",
+    "AmazonOpenSearchServerlessDestinationUpdate",
+    "AmazonOpenSearchServerlessRetryOptions",
+    "AmazonOpenSearchServerlessS3BackupMode",
+    "AmazonopensearchserviceBufferingHints",
+    "AmazonopensearchserviceDestinationConfiguration",
+    "AmazonopensearchserviceDestinationDescription",
+    "AmazonopensearchserviceDestinationUpdate",
+    "AmazonopensearchserviceIndexRotationPeriod",
+    "AmazonopensearchserviceRetryOptions",
+    "AmazonopensearchserviceS3BackupMode",
+    "AuthenticationConfiguration",
+    "BufferingHints",
+    "CatalogConfiguration",
+    "CloudWatchLoggingOptions",
+    "CompressionFormat",
+    "ConcurrentModificationException",
+    "Connectivity",
+    "ContentEncoding",
+    "CopyCommand",
+    "CreateDeliveryStreamInput",
+    "CreateDeliveryStreamOutput",
+    "DatabaseColumnList",
+    "DatabaseList",
+    "DatabaseSnapshotInfo",
+    "DatabaseSourceAuthenticationConfiguration",
+    "DatabaseSourceConfiguration",
+    "DatabaseSourceDescription",
+    "DatabaseSourceVPCConfiguration",
+    "DatabaseTableList",
+    "DatabaseType",
+    "DataFormatConversionConfiguration",
+    "DefaultDocumentIdFormat",
+    "DeleteDeliveryStreamInput",
+    "DeleteDeliveryStreamOutput",
+    "DeliveryStreamDescription",
+    "DeliveryStreamEncryptionConfiguration",
+    "DeliveryStreamEncryptionConfigurationInput",
+    "DeliveryStreamEncryptionStatus",
+    "DeliveryStreamFailureType",
+    "DeliveryStreamStatus",
+    "DeliveryStreamType",
+    "DescribeDeliveryStreamInput",
+    "DescribeDeliveryStreamOutput",
+    "Deserializer",
+    "DestinationDescription",
+    "DestinationTableConfiguration",
+    "DirectPutSourceConfiguration",
+    "DirectPutSourceDescription",
+    "DocumentIdOptions",
+    "DynamicPartitioningConfiguration",
+    "ElasticsearchBufferingHints",
+    "ElasticsearchDestinationConfiguration",
+    "ElasticsearchDestinationDescription",
+    "ElasticsearchDestinationUpdate",
+    "ElasticsearchIndexRotationPeriod",
+    "ElasticsearchRetryOptions",
+    "ElasticsearchS3BackupMode",
+    "EncryptionConfiguration",
+    "ExtendedS3DestinationConfiguration",
+    "ExtendedS3DestinationDescription",
+    "ExtendedS3DestinationUpdate",
+    "FailureDescription",
+    "HECEndpointType",
+    "HiveJsonSerDe",
+    "HttpEndpointBufferingHints",
+    "HttpEndpointCommonAttribute",
+    "HttpEndpointConfiguration",
+    "HttpEndpointDescription",
+    "HttpEndpointDestinationConfiguration",
+    "HttpEndpointDestinationDescription",
+    "HttpEndpointDestinationUpdate",
+    "HttpEndpointRequestConfiguration",
+    "HttpEndpointRetryOptions",
+    "HttpEndpointS3BackupMode",
+    "IcebergDestinationConfiguration",
+    "IcebergDestinationDescription",
+    "IcebergDestinationUpdate",
+    "IcebergS3BackupMode",
+    "InputFormatConfiguration",
+    "InvalidArgumentException",
+    "InvalidKMSResourceException",
+    "InvalidSourceException",
+    "KeyType",
+    "KinesisStreamSourceConfiguration",
+    "KinesisStreamSourceDescription",
+    "KMSEncryptionConfig",
+    "LimitExceededException",
+    "ListDeliveryStreamsInput",
+    "ListDeliveryStreamsOutput",
+    "ListTagsForDeliveryStreamInput",
+    "ListTagsForDeliveryStreamOutput",
+    "MSKSourceConfiguration",
+    "MSKSourceDescription",
+    "NoEncryptionConfig",
+    "OpenXJsonSerDe",
+    "OrcCompression",
+    "OrcFormatVersion",
+    "OrcSerDe",
+    "OutputFormatConfiguration",
+    "ParquetCompression",
+    "ParquetSerDe",
+    "ParquetWriterVersion",
+    "PartitionField",
+    "PartitionSpec",
+    "ProcessingConfiguration",
+    "Processor",
+    "ProcessorParameter",
+    "ProcessorParameterName",
+    "ProcessorType",
+    "PutRecordBatchInput",
+    "PutRecordBatchOutput",
+    "PutRecordBatchResponseEntry",
+    "PutRecordInput",
+    "PutRecordOutput",
+    "Record",
+    "RedshiftDestinationConfiguration",
+    "RedshiftDestinationDescription",
+    "RedshiftDestinationUpdate",
+    "RedshiftRetryOptions",
+    "RedshiftS3BackupMode",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "RetryOptions",
+    "S3BackupMode",
+    "S3DestinationConfiguration",
+    "S3DestinationDescription",
+    "S3DestinationUpdate",
+    "SchemaConfiguration",
+    "SchemaEvolutionConfiguration",
+    "SecretsManagerConfiguration",
+    "Serializer",
+    "ServiceUnavailableException",
+    "SnapshotRequestedBy",
+    "SnapshotStatus",
+    "SnowflakeBufferingHints",
+    "SnowflakeDataLoadingOption",
+    "SnowflakeDestinationConfiguration",
+    "SnowflakeDestinationDescription",
+    "SnowflakeDestinationUpdate",
+    "SnowflakeRetryOptions",
+    "SnowflakeRoleConfiguration",
+    "SnowflakeS3BackupMode",
+    "SnowflakeVpcConfiguration",
+    "SourceDescription",
+    "SplunkBufferingHints",
+    "SplunkDestinationConfiguration",
+    "SplunkDestinationDescription",
+    "SplunkDestinationUpdate",
+    "SplunkRetryOptions",
+    "SplunkS3BackupMode",
+    "SSLMode",
+    "StartDeliveryStreamEncryptionInput",
+    "StartDeliveryStreamEncryptionOutput",
+    "StopDeliveryStreamEncryptionInput",
+    "StopDeliveryStreamEncryptionOutput",
+    "TableCreationConfiguration",
+    "Tag",
+    "TagDeliveryStreamInput",
+    "TagDeliveryStreamOutput",
+    "UntagDeliveryStreamInput",
+    "UntagDeliveryStreamOutput",
+    "UpdateDestinationInput",
+    "UpdateDestinationOutput",
+    "VpcConfiguration",
+    "VpcConfigurationDescription",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["CREATE_DELIVERY_STREAM"] = (

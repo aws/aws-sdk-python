@@ -57,7 +57,6 @@ _NBG = "NetworkBorderGroup"
 _PIo = "PoolId"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
@@ -67,7 +66,6 @@ _GIr = "GroupId"
 _gIr = "groupId"
 _GN = "GroupName"
 _gN = "groupName"
-_Fo = "Force"
 _RIIes = "ReservedInstancesId"
 _rII = "reservedInstancesId"
 _UE = "UNEXPECTED_ERROR"
@@ -78,7 +76,6 @@ _Rou = "Route"
 _rou = "route"
 _Ent = "Entries"
 _Entr = "Entry"
-_NIPIe = "NetworkInterfacePermissionId"
 _DICB = "DestinationIpv6CidrBlock"
 _dICB = "destinationIpv6CidrBlock"
 _RSo = "RouteServer"
@@ -129,11 +126,9 @@ _TGNFA = "TransitGatewayNetworkFunctionAttachment"
 _tGNFA = "transitGatewayNetworkFunctionAttachment"
 _TGPLR = "TransitGatewayPrefixListReference"
 _tGPLR = "transitGatewayPrefixListReference"
-_DNIPIe = "DeleteNetworkInterfacePermissionInput"
-_cDNIPRom = "com.amazonaws.ec2#DeleteNetworkInterfacePermissionRequest"
-_DNIPOe = "DeleteNetworkInterfacePermissionOutput"
-_cDNIPRoma = "com.amazonaws.ec2#DeleteNetworkInterfacePermissionResult"
-_DNIPe = "DeleteNetworkInterfacePermission"
+_TGRTAI = "TransitGatewayRouteTableAnnouncementId"
+_TGRTA = "TransitGatewayRouteTableAnnouncement"
+_tGRTA = "transitGatewayRouteTableAnnouncement"
 _PGNWR = "PlacementGroupNameWithResolver"
 _DPGI = "DeletePlacementGroupInput"
 _cDPGR = "com.amazonaws.ec2#DeletePlacementGroupRequest"
@@ -337,38 +332,11 @@ _cDTGRTR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableRequest"
 _DTGRTO = "DeleteTransitGatewayRouteTableOutput"
 _cDTGRTRo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableResult"
 _DTGRT = "DeleteTransitGatewayRouteTable"
-
-DELETE_NETWORK_INTERFACE_PERMISSION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DNIPIe,
-    {_sSI: _cDNIPRom, _sm: None},
-    (_NIPIe, _Fo, _DR),
-    (
-        (lambda: schemas.NETWORK_INTERFACE_PERMISSION_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_NETWORK_INTERFACE_PERMISSION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DNIPOe,
-    {_sSI: _cDNIPRoma, _smit: None},
-    (_R,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
-)
-
-DELETE_NETWORK_INTERFACE_PERMISSION: StaticOperationSchema = (
-    23,
-    n0,
-    _DNIPe,
-    0,
-    DELETE_NETWORK_INTERFACE_PERMISSION_INPUT,
-    DELETE_NETWORK_INTERFACE_PERMISSION_OUTPUT,
-    (),
-)
+_DTGRTAI = "DeleteTransitGatewayRouteTableAnnouncementInput"
+_cDTGRTAR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementRequest"
+_DTGRTAO = "DeleteTransitGatewayRouteTableAnnouncementOutput"
+_cDTGRTARo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementResult"
+_DTGRTA = "DeleteTransitGatewayRouteTableAnnouncement"
 
 PLACEMENT_GROUP_NAME_WITH_RESOLVER: StaticSchema = (3, n0, _PGNWR, 0)
 
@@ -382,7 +350,7 @@ DELETE_PLACEMENT_GROUP_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             PLACEMENT_GROUP_NAME_WITH_RESOLVER,
-            {_aQN: _GN, _sN: _gN, _sO: None, _smi: None},
+            {_aQN: _GN, _sO: None, _sN: _gN, _smi: None},
         ),
     ),
 )
@@ -450,7 +418,7 @@ DELETE_QUEUED_RESERVED_INSTANCES_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (
             DELETE_QUEUED_RESERVED_INSTANCES_ID_LIST,
-            {_sN: _RIIes, _sO: None, _smi: None},
+            {_sO: None, _sN: _RIIes, _smi: None},
         ),
     ),
 )
@@ -548,7 +516,7 @@ DELETE_ROUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
         (lambda: schemas.STRING, {_aQN: _DICB, _sN: _dICB}),
@@ -670,7 +638,7 @@ DELETE_ROUTE_TABLE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
     ),
 )
@@ -1033,7 +1001,7 @@ DELETE_TAGS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.RESOURCE_ID_LIST,
-            {_aQN: _RIe, _sN: _rI, _sO: None, _smi: None},
+            {_aQN: _RIe, _sO: None, _sN: _rI, _smi: None},
         ),
         (lambda: schemas.TAG_LIST, {_aQN: _Ta, _sN: _tag}),
     ),
@@ -1638,5 +1606,44 @@ DELETE_TRANSIT_GATEWAY_ROUTE_TABLE: StaticOperationSchema = (
     0,
     DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_INPUT,
     DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_OUTPUT,
+    (),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGRTAI,
+    {_sSI: _cDTGRTAR, _sm: None},
+    (_TGRTAI, _DR),
+    (
+        (
+            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGRTAO,
+    {_sSI: _cDTGRTARo, _smit: None},
+    (_TGRTA,),
+    (
+        (
+            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT,
+            {_aQN: _TGRTA, _sN: _tGRTA},
+        ),
+    ),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGRTA,
+    0,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT,
     (),
 )

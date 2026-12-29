@@ -15,9 +15,9 @@ _RP = "RequestPayer"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _B = "Bucket"
-_sP = "smithy.rules#contextParam"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _K = "Key"
 _UI = "UploadId"
 _sQ = "smithy.api#httpQuery"
@@ -53,7 +53,6 @@ _ET = "ETag"
 _PN = "PartNumber"
 _SSECA = "SSECustomerAlgorithm"
 _SSECK = "SSECustomerKey"
-_smithy = "smithy.api#sensitive"
 _SSECKMD = "SSECustomerKeyMD5"
 _sPm = "smithy.api#httpPayload"
 _xacc = "x-amz-checksum-crc32"
@@ -155,6 +154,7 @@ _CL__ = "Content-Length"
 _Des = "Description"
 _Tier = "Tier"
 _GJP = "GlacierJobParameters"
+_LPo = "LocationPrefix"
 _ME = "MetadataEntry"
 _UM = "UserMetadata"
 _SL = "S3Location"
@@ -311,12 +311,12 @@ _xafhxavi = "x-amz-fwd-header-x-amz-version-id"
 _xafhxassebke = "x-amz-fwd-header-x-amz-server-side-encryption-bucket-key-enabled"
 _WGORO = "WriteGetObjectResponseOutput"
 _WGOR = "WriteGetObjectResponse"
-_aP = "aws.auth#unsignedPayload"
 _smithyapi = "smithy.api#endpoint"
 _ASm = "AmazonS3"
-_awsa = "aws.auth#sigv4"
+_awsa = "aws.api#service"
 _aX = "aws.protocols#restXml"
-_awsap = "aws.api#service"
+
+LOCATION_PREFIX: StaticSchema = (3, n0, _LPo, 0)
 
 METADATA_ENTRY: StaticSchema = (
     18,
@@ -337,7 +337,7 @@ S3_LOCATION: StaticSchema = (
     (_BN, _Pr, _En, _CACL, _ACL, _Ta, _UM, _SC),
     (
         (lambda: schemas.BUCKET_NAME, 1),
-        (lambda: schemas.LOCATION_PREFIX, 1),
+        (LOCATION_PREFIX, 1),
         (lambda: schemas.ENCRYPTION, 0),
         (lambda: schemas.OBJECT_CANNED_ACL, 0),
         (lambda: schemas.GRANTS, 0),
@@ -504,7 +504,7 @@ RESTORE_OBJECT_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.OBJECT_VERSION_ID, {_sQ: _vI}),
@@ -570,7 +570,7 @@ SELECT_OBJECT_CONTENT_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.SSE_CUSTOMER_ALGORITHM, {_sH: _xasseca}),
@@ -682,11 +682,11 @@ UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (ANNOTATION_TABLE_CONFIGURATION_UPDATES, {_sN: _ATC, _sm: None, _sPm: None}),
+        (ANNOTATION_TABLE_CONFIGURATION_UPDATES, {_sN: _ATC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -709,11 +709,11 @@ UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?metadataAnnotationTable", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION_INPUT,
@@ -742,11 +742,11 @@ UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (INVENTORY_TABLE_CONFIGURATION_UPDATES, {_sN: _ITC, _sm: None, _sPm: None}),
+        (INVENTORY_TABLE_CONFIGURATION_UPDATES, {_sN: _ITC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -769,11 +769,11 @@ UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?metadataInventoryTable", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION_INPUT,
@@ -799,11 +799,11 @@ UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (JOURNAL_TABLE_CONFIGURATION_UPDATES, {_sN: _JTC, _sm: None, _sPm: None}),
+        (JOURNAL_TABLE_CONFIGURATION_UPDATES, {_sN: _JTC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -826,11 +826,11 @@ UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?metadataJournalTable", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION_INPUT,
@@ -867,7 +867,7 @@ UPDATE_OBJECT_ENCRYPTION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.OBJECT_VERSION_ID, {_sQ: _vI}),
@@ -946,7 +946,7 @@ UPLOAD_PART_INPUT: StaticSchema = (
         (lambda: schemas.STREAMING_BLOB, {_smithyap: _v_, _sPm: None}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_LENGTH, {_sH: _CL__}),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
@@ -963,7 +963,7 @@ UPLOAD_PART_INPUT: StaticSchema = (
         (lambda: schemas.CHECKSUM_XXHASH128, {_sH: _xacx__}),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.PART_NUMBER, {_sQ: _pN, _sm: None}),
         (lambda: schemas.MULTIPART_UPLOAD_ID, {_sQ: _uI, _sm: None}),
@@ -1068,7 +1068,7 @@ UPLOAD_PART_COPY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.COPY_SOURCE, {_sH: _xacs___, _sm: None}),
         (lambda: schemas.COPY_SOURCE_IF_MATCH, {_sH: _xacsim}),
@@ -1115,11 +1115,11 @@ UPLOAD_PART_COPY: StaticOperationSchema = (
     n0,
     _UPC,
     {
-        _sCP: MappingProxyType(
-            {"DisableS3ExpressSessionAuth": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/{Key+}?x-id=UploadPartCopy", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"DisableS3ExpressSessionAuth": MappingProxyType({"value": True})}
         ),
     },
     UPLOAD_PART_COPY_INPUT,
@@ -1283,13 +1283,12 @@ WRITE_GET_OBJECT_RESPONSE: StaticOperationSchema = (
     n0,
     _WGOR,
     {
-        _aP: None,
         _smithyapi: MappingProxyType({"hostPrefix": "{RequestRoute}."}),
-        _sCP: MappingProxyType(
-            {"UseObjectLambdaEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "POST", "uri": "/WriteGetObjectResponse", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseObjectLambdaEndpoint": MappingProxyType({"value": True})}
         ),
     },
     WRITE_GET_OBJECT_RESPONSE_INPUT,
@@ -1302,9 +1301,7 @@ AMAZON_S3: StaticSchema = (
     n0,
     _ASm,
     {
-        _awsa: MappingProxyType({"name": "s3"}),
-        _aX: MappingProxyType({"noErrorWrapping": True}),
-        _awsap: MappingProxyType(
+        _awsa: MappingProxyType(
             {
                 "sdkId": "S3",
                 "arnNamespace": "s3",
@@ -1313,6 +1310,7 @@ AMAZON_S3: StaticSchema = (
                 "endpointPrefix": "s3",
             }
         ),
+        _aX: MappingProxyType({"noErrorWrapping": True}),
         _sNm: MappingProxyType({"uri": "http://s3.amazonaws.com/doc/2006-03-01/"}),
     },
 )

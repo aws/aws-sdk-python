@@ -16,10 +16,10 @@ _L = "Label"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _PN = "PhoneNumber"
 _smithy = "smithy.api#default"
@@ -140,9 +140,8 @@ _VSMSSPNO = "VerifySMSSandboxPhoneNumberOutput"
 _cVSMSSPNR = "com.amazonaws.sns#VerifySMSSandboxPhoneNumberResult"
 _VSMSSPN = "VerifySMSSandboxPhoneNumber"
 _ASNS = "AmazonSimpleNotificationService"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 KMS_DISABLED_EXCEPTION: StaticSchema = (
@@ -150,9 +149,9 @@ KMS_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _KMSDE,
     {
+        _aQE: MappingProxyType({"code": "KMSDisabled", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSDisabled", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -163,9 +162,9 @@ KMS_INVALID_STATE_EXCEPTION: StaticSchema = (
     n0,
     _KMSISE,
     {
+        _aQE: MappingProxyType({"code": "KMSInvalidState", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSInvalidState", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -176,9 +175,9 @@ KMS_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _KMSNFE,
     {
+        _aQE: MappingProxyType({"code": "KMSNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSNotFound", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -189,9 +188,9 @@ KMS_OPT_IN_REQUIRED: StaticSchema = (
     n0,
     _KMSOIR,
     {
+        _aQE: MappingProxyType({"code": "KMSOptInRequired", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "KMSOptInRequired", "httpResponseCode": 403}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -202,9 +201,9 @@ KMS_THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _KMSTE,
     {
+        _aQE: MappingProxyType({"code": "KMSThrottling", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSThrottling", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -215,11 +214,11 @@ PLATFORM_APPLICATION_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _PADE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "PlatformApplicationDisabled", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -312,11 +311,11 @@ BATCH_ENTRY_IDS_NOT_DISTINCT_EXCEPTION: StaticSchema = (
     n0,
     _BEINDE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "BatchEntryIdsNotDistinct", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -327,11 +326,11 @@ BATCH_REQUEST_TOO_LONG_EXCEPTION: StaticSchema = (
     n0,
     _BRTLE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "BatchRequestTooLong", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -342,9 +341,9 @@ EMPTY_BATCH_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _EBRE,
     {
+        _aQE: MappingProxyType({"code": "EmptyBatchRequest", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "EmptyBatchRequest", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -355,11 +354,11 @@ INVALID_BATCH_ENTRY_ID_EXCEPTION: StaticSchema = (
     n0,
     _IBEIE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidBatchEntryId", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -489,11 +488,11 @@ TOO_MANY_ENTRIES_IN_BATCH_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _TMEIBRE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyEntriesInBatchRequest", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -892,9 +891,7 @@ AMAZON_SIMPLE_NOTIFICATION_SERVICE: StaticSchema = (
     n0,
     _ASNS,
     {
-        _aw: MappingProxyType({"name": "sns"}),
-        _aQ: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "SNS",
                 "arnNamespace": "sns",
@@ -903,6 +900,7 @@ AMAZON_SIMPLE_NOTIFICATION_SERVICE: StaticSchema = (
                 "endpointPrefix": "sns",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "http://sns.amazonaws.com/doc/2010-03-31/"}),
     },
 )

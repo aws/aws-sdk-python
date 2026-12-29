@@ -418,7 +418,6 @@ class AgentInsightArchiveStatus(UnknownEnumMixin, StrEnum):
     Specifies whether an Agent Insight is active or archived. Valid values:
 
     - `ACTIVE` - The insight is currently active.
-
     - `ARCHIVED` - The insight has been archived.
     """
 
@@ -475,7 +474,6 @@ class AgentInsightSummary(_SerdeShape):
     Specifies whether the Agent Insight is active or archived. Valid values:
 
     - `ACTIVE` - The insight is currently active.
-
     - `ARCHIVED` - The insight has been archived.
     """
     last_seen_at: datetime | None = ...
@@ -513,10 +511,7 @@ class AgentInvocationConfigAgentCoreRuntimeDict(TypedDict):
     """The configuration for invoking an agent hosted on AgentCore Runtime."""
 
 AgentInvocationConfigDict = Union[AgentInvocationConfigAgentCoreRuntimeDict]
-"""
-Dictionary form of `AgentInvocationConfig`, setting exactly one
-variant.
-"""
+"""Dictionary form of `AgentInvocationConfig`, setting exactly one variant."""
 
 @dataclass
 class AgentInvocationDetailsAgentCoreRuntime(_SerdeShape):
@@ -694,9 +689,7 @@ class AuthorizePaymentIntentInput(_SerdeShape):
     the provider's checkout. The content depends on the payment provider:
 
     - Amazon Pay - Required. The Amazon Pay checkout session ID.
-
     - PayPal - Not required.
-
     - Stripe - Not required. The buyer confirms the payment in the browser.
     """
     client_token: str | None = ...
@@ -727,9 +720,7 @@ class AuthorizePaymentIntentInputDict(TypedDict, total=False):
     the provider's checkout. The content depends on the payment provider:
 
     - Amazon Pay - Required. The Amazon Pay checkout session ID.
-
     - PayPal - Not required.
-
     - Stripe - Not required. The buyer confirms the payment in the browser.
     """
     client_token: str | None
@@ -847,10 +838,10 @@ class AwsBillingPaymentOptionsDict(TypedDict, total=False):
 class AwsBillingX402PaymentInput(_SerdeShape):
     """
     The input for an Amazon Web Services Billing x402 payment. The payment
-    pays an Amazon Web Services Marketplace seller's x402 (HTTP 402)
-    payment requirement and is billed to the Amazon Web Services account
-    that owns the payment manager, through the payment manager's Amazon Web
-    Services Billing payment connector.
+    pays an Amazon Web Services Marketplace seller's x402 (HTTP 402) payment
+    requirement and is billed to the Amazon Web Services account that owns
+    the payment manager, through the payment manager's Amazon Web Services
+    Billing payment connector.
     """
 
     version: str
@@ -1155,13 +1146,12 @@ class BatchUpdateMemoryRecordsInput(_SerdeShape):
     expire, or set `action` to `REMOVE` to clear a previously configured
     expiry so that the records no longer expire.
 
-    When you do not provide this value, the service determines each
-    record's expiry from its current state:
+    When you do not provide this value, the service determines each record's
+    expiry from its current state:
 
     - If the record already has an expiry configured, the service resets and
       reapplies the expiry based on the last applied
       `recordExpiryDurationDays`.
-
     - If the record does not have an expiry configured, no expiry is applied
       and the record remains non-expiring. This is the outcome regardless of
       whether the record's strategy configures an expiry.
@@ -1191,13 +1181,12 @@ class BatchUpdateMemoryRecordsInputDict(TypedDict, total=False):
     expire, or set `action` to `REMOVE` to clear a previously configured
     expiry so that the records no longer expire.
 
-    When you do not provide this value, the service determines each
-    record's expiry from its current state:
+    When you do not provide this value, the service determines each record's
+    expiry from its current state:
 
     - If the record already has an expiry configured, the service resets and
       reapplies the expiry based on the last applied
       `recordExpiryDurationDays`.
-
     - If the record does not have an expiry configured, no expiry is applied
       and the record remains non-expiring. This is the outcome regardless of
       whether the record's strategy configures an expiry.
@@ -1733,11 +1722,9 @@ class Capture(_SerdeShape):
     - `CAPTURE_PENDING` - The payment provider accepted the capture but
       hasn't confirmed it yet, for example a PayPal capture with the status
       `PENDING` or an Amazon Pay capture with the status `Pending`. A
-      pending capture isn't counted in the payment intent's
-      `capturedAmount` until it settles.
-
+      pending capture isn't counted in the payment intent's `capturedAmount`
+      until it settles.
     - `CAPTURED` - The funds were captured.
-
     - `FAILED` - The capture failed.
     """
     partner_capture_reference: str | None = ...
@@ -2064,8 +2051,8 @@ class CloudWatchLogsSourceConfig(_SerdeShape):
 
     log_group_names: list[str] | None = ...
     """
-    The names of the log groups to read, from 1 to 5. You can't specify
-    this together with `logGroupNamePrefixes`.
+    The names of the log groups to read, from 1 to 5. You can't specify this
+    together with `logGroupNamePrefixes`.
     """
     log_group_name_prefixes: list[str] | None = ...
     """
@@ -2093,8 +2080,8 @@ class CloudWatchLogsSourceConfigDict(TypedDict, total=False):
 
     log_group_names: Sequence[str] | None
     """
-    The names of the log groups to read, from 1 to 5. You can't specify
-    this together with `logGroupNamePrefixes`.
+    The names of the log groups to read, from 1 to 5. You can't specify this
+    together with `logGroupNamePrefixes`.
     """
     log_group_name_prefixes: Sequence[str] | None
     """
@@ -2183,10 +2170,9 @@ class CloudWatchOutputConfig(_SerdeShape):
     """
     The destination where evaluation results are written. Valid values:
 
-    - `DEDICATED_LOG_GROUP` (default) -- Writes results to a dedicated
-      result log group.
-
-    - `SOURCE_LOG_GROUP` -- Writes results back to the log group that the
+    - `DEDICATED_LOG_GROUP` (default) – Writes results to a dedicated result
+      log group.
+    - `SOURCE_LOG_GROUP` – Writes results back to the log group that the
       agent traces were read from. If you use this value, don't specify
       `logGroupName`.
     """
@@ -2218,10 +2204,9 @@ class CloudWatchOutputConfigDict(TypedDict, total=False):
     """
     The destination where evaluation results are written. Valid values:
 
-    - `DEDICATED_LOG_GROUP` (default) -- Writes results to a dedicated
-      result log group.
-
-    - `SOURCE_LOG_GROUP` -- Writes results back to the log group that the
+    - `DEDICATED_LOG_GROUP` (default) – Writes results to a dedicated result
+      log group.
+    - `SOURCE_LOG_GROUP` – Writes results back to the log group that the
       agent traces were read from. If you use this value, don't specify
       `logGroupName`.
     """
@@ -2423,7 +2408,7 @@ class CoinbaseCdpTokenRequestInput(_SerdeShape):
     request_host: str | None = ...
     """
     The host for the payment API request. Defaults to
-    \"api.cdp.coinbase.com\".
+    "api.cdp.coinbase.com".
     """
     request_path: str
     """The path of the payment API request."""
@@ -2433,7 +2418,7 @@ class CoinbaseCdpTokenRequestInput(_SerdeShape):
     configured).
     """
     request_body: str | None = ...
-    """Request body JSON --- used to generate wallet auth JWT."""
+    """Request body JSON — used to generate wallet auth JWT."""
 
 class CoinbaseCdpTokenRequestInputDict(TypedDict, total=False):
     """Dictionary form of `CoinbaseCdpTokenRequestInput`."""
@@ -2443,7 +2428,7 @@ class CoinbaseCdpTokenRequestInputDict(TypedDict, total=False):
     request_host: str | None
     """
     The host for the payment API request. Defaults to
-    \"api.cdp.coinbase.com\".
+    "api.cdp.coinbase.com".
     """
     request_path: Required[str]
     """The path of the payment API request."""
@@ -2453,7 +2438,7 @@ class CoinbaseCdpTokenRequestInputDict(TypedDict, total=False):
     configured).
     """
     request_body: str | None
-    """Request body JSON --- used to generate wallet auth JWT."""
+    """Request body JSON — used to generate wallet auth JWT."""
 
 @dataclass(kw_only=True)
 class CoinbaseCdpTokenResponseOutput(_SerdeShape):
@@ -2549,8 +2534,8 @@ class ConfigurationBundleToolEntry(_SerdeShape):
     """The name of the tool."""
     tool_description_json_path: str
     """
-    The JSON path within the configuration bundle's components that
-    contains the tool description.
+    The JSON path within the configuration bundle's components that contains
+    the tool description.
     """
 
 class ConfigurationBundleToolEntryDict(TypedDict, total=False):
@@ -2560,8 +2545,8 @@ class ConfigurationBundleToolEntryDict(TypedDict, total=False):
     """The name of the tool."""
     tool_description_json_path: Required[str]
     """
-    The JSON path within the configuration bundle's components that
-    contains the tool description.
+    The JSON path within the configuration bundle's components that contains
+    the tool description.
     """
 
 @dataclass(kw_only=True)
@@ -2776,8 +2761,8 @@ class Conversational(_SerdeShape):
     """The content of the conversation message."""
     role: str
     """
-    The role of the participant in the conversation (for example, \"user\"
-    or \"assistant\").
+    The role of the participant in the conversation (for example, "user" or
+    "assistant").
     """
 
 class ConversationalDict(TypedDict, total=False):
@@ -2787,8 +2772,8 @@ class ConversationalDict(TypedDict, total=False):
     """The content of the conversation message."""
     role: Required[str]
     """
-    The role of the participant in the conversation (for example, \"user\"
-    or \"assistant\").
+    The role of the participant in the conversation (for example, "user" or
+    "assistant").
     """
 
 @dataclass(kw_only=True)
@@ -3205,10 +3190,8 @@ class CreatePaymentIntentInput(_SerdeShape):
     When the funds are captured. Valid values:
 
     - `INSTANT` - Captures the funds when the payment intent is authorized.
-
     - `FUTURE` - Holds the funds when the payment intent is authorized, so
       that you can capture them later with `CapturePaymentIntent`.
-
     - `SETUP` - Saves a payment method without charging it. The service
       starts a Stripe-hosted Checkout Session in setup mode. Later
       `CapturePaymentIntent` calls charge the saved payment method
@@ -3247,10 +3230,8 @@ class CreatePaymentIntentInputDict(TypedDict, total=False):
     When the funds are captured. Valid values:
 
     - `INSTANT` - Captures the funds when the payment intent is authorized.
-
     - `FUTURE` - Holds the funds when the payment intent is authorized, so
       that you can capture them later with `CapturePaymentIntent`.
-
     - `SETUP` - Saves a payment method without charging it. The service
       starts a Stripe-hosted Checkout Session in setup mode. Later
       `CapturePaymentIntent` calls charge the saved payment method
@@ -3408,8 +3389,8 @@ class CustomDataIdentifier(_SerdeShape):
 
     name: str
     """
-    The name of the custom data identifier. It can't be the same as the
-    name of a managed data identifier.
+    The name of the custom data identifier. It can't be the same as the name
+    of a managed data identifier.
     """
     regex: str
     """
@@ -3422,8 +3403,8 @@ class CustomDataIdentifierDict(TypedDict, total=False):
 
     name: Required[str]
     """
-    The name of the custom data identifier. It can't be the same as the
-    name of a managed data identifier.
+    The name of the custom data identifier. It can't be the same as the name
+    of a managed data identifier.
     """
     regex: Required[str]
     """
@@ -4420,8 +4401,8 @@ class EvaluationReferenceInput(_SerdeShape):
     expected_response: EvaluationContent | None = ...
     """
     The expected response for trace-level evaluation. Built-in evaluators
-    that support this field compare the agent's actual response against
-    this value for assessment. Custom evaluators can access it through the
+    that support this field compare the agent's actual response against this
+    value for assessment. Custom evaluators can access it through the
     `{expected_response}` placeholder in their instructions.
     """
     assertions: list[EvaluationContent] | None = ...
@@ -4448,8 +4429,8 @@ class EvaluationReferenceInputDict(TypedDict, total=False):
     expected_response: EvaluationContent | EvaluationContentDict | None
     """
     The expected response for trace-level evaluation. Built-in evaluators
-    that support this field compare the agent's actual response against
-    this value for assessment. Custom evaluators can access it through the
+    that support this field compare the agent's actual response against this
+    value for assessment. Custom evaluators can access it through the
     `{expected_response}` placeholder in their instructions.
     """
     assertions: Sequence[EvaluationContent | EvaluationContentDict] | None
@@ -4490,9 +4471,8 @@ class EvaluationResultContent(_SerdeShape):
     evaluator_name: str
     """
     The human-readable name of the evaluator used for this evaluation. For
-    built-in evaluators, this is the descriptive name (e.g.,
-    \"Helpfulness\", \"Correctness\"); for custom evaluators, this is the
-    user-defined name.
+    built-in evaluators, this is the descriptive name (e.g., "Helpfulness",
+    "Correctness"); for custom evaluators, this is the user-defined name.
     """
     evaluation_dimension_name: str | None = ...
     """
@@ -4525,10 +4505,10 @@ class EvaluationResultContent(_SerdeShape):
     """
     The categorical label assigned by the evaluator when using a categorical
     rating scale. This provides a human-readable description of the
-    evaluation result (e.g., \"Excellent\", \"Good\", \"Poor\")
-    corresponding to the numerical value. For numerical scales, this field
-    is optional and provides a natural language explanation of what the
-    value means (e.g., value 0.5 = \"Somewhat Helpful\").
+    evaluation result (e.g., "Excellent", "Good", "Poor") corresponding to
+    the numerical value. For numerical scales, this field is optional and
+    provides a natural language explanation of what the value means (e.g.,
+    value 0.5 = "Somewhat Helpful").
     """
     token_usage: TokenUsage | None = ...
     """
@@ -5342,10 +5322,7 @@ GenerationFilterValueDict = Union[
     | GenerationFilterValueDoubleValueDict
     | GenerationFilterValueBooleanValueDict
 ]
-"""
-Dictionary form of `GenerationFilterValue`, setting exactly one
-variant.
-"""
+"""Dictionary form of `GenerationFilterValue`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class GenerationIdentifierCounts(_SerdeShape):
@@ -5425,8 +5402,8 @@ class GenerationSamplingConfig(_SerdeShape):
     """
     The maximum number of scenarios to generate, from 1 to 1,000. The
     default is 100. The generation produces at most one scenario for each
-    selected session. The dataset's draft examples plus this value can't
-    be more than 1,000.
+    selected session. The dataset's draft examples plus this value can't be
+    more than 1,000.
     """
 
 class GenerationSamplingConfigDict(TypedDict, total=False):
@@ -5436,8 +5413,8 @@ class GenerationSamplingConfigDict(TypedDict, total=False):
     """
     The maximum number of scenarios to generate, from 1 to 1,000. The
     default is 100. The generation produces at most one scenario for each
-    selected session. The dataset's draft examples plus this value can't
-    be more than 1,000.
+    selected session. The dataset's draft examples plus this value can't be
+    more than 1,000.
     """
 
 @dataclass
@@ -5783,7 +5760,6 @@ class GetAgentInsightOutput(_SerdeShape):
     Specifies whether the Agent Insight is active or archived. Valid values:
 
     - `ACTIVE` - The insight is currently active.
-
     - `ARCHIVED` - The insight has been archived.
     """
     last_seen_at: datetime | None = ...
@@ -6781,11 +6757,11 @@ class GroundTruthConfig(_SerdeShape):
     quality_filters: list[EvaluatorFilter] | None = ...
     """
     Evaluator conditions that a selected session must also meet to have
-    reference fields copied. If you don't specify these, the generation
-    uses the evaluator filters from `selection`. If the selection names
-    sessions and traces by ID, every selected session gets reference fields.
-    Specify an empty list to give every selected session reference fields.
-    You can't specify quality filters with a `cloudWatchLogs` source.
+    reference fields copied. If you don't specify these, the generation uses
+    the evaluator filters from `selection`. If the selection names sessions
+    and traces by ID, every selected session gets reference fields. Specify
+    an empty list to give every selected session reference fields. You can't
+    specify quality filters with a `cloudWatchLogs` source.
     """
 
 class GroundTruthConfigDict(TypedDict, total=False):
@@ -6799,11 +6775,11 @@ class GroundTruthConfigDict(TypedDict, total=False):
     quality_filters: Sequence[EvaluatorFilter | EvaluatorFilterDict] | None
     """
     Evaluator conditions that a selected session must also meet to have
-    reference fields copied. If you don't specify these, the generation
-    uses the evaluator filters from `selection`. If the selection names
-    sessions and traces by ID, every selected session gets reference fields.
-    Specify an empty list to give every selected session reference fields.
-    You can't specify quality filters with a `cloudWatchLogs` source.
+    reference fields copied. If you don't specify these, the generation uses
+    the evaluator filters from `selection`. If the selection names sessions
+    and traces by ID, every selected session gets reference fields. Specify
+    an empty list to give every selected session reference fields. You can't
+    specify quality filters with a `cloudWatchLogs` source.
     """
 
 class GroundTruthField(UnknownEnumMixin, StrEnum):
@@ -6887,10 +6863,7 @@ class GroundTruthTurnInputPromptDict(TypedDict):
     """The text prompt for this conversation turn."""
 
 GroundTruthTurnInputDict = Union[GroundTruthTurnInputPromptDict]
-"""
-Dictionary form of `GroundTruthTurnInput`, setting exactly one
-variant.
-"""
+"""Dictionary form of `GroundTruthTurnInput`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class HarnessAgentCoreBrowserConfig(_SerdeShape):

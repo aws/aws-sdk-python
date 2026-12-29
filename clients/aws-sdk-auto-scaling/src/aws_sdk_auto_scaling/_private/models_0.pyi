@@ -578,12 +578,12 @@ class AutoScalingInstanceDetails(_SerdeShape):
     `Terminating:Proceed` | `Terminating:Retained` | `Terminated` |
     `Detaching` | `Detached` | `EnteringStandby` | `Standby` |
     `ReplacingRootVolume` | `ReplacingRootVolume:Wait` |
-    `ReplacingRootVolume:Proceed` | `RootVolumeReplaced` |
-    `Warmed:Pending` | `Warmed:Pending:Wait` | `Warmed:Pending:Proceed` |
+    `ReplacingRootVolume:Proceed` | `RootVolumeReplaced` | `Warmed:Pending`
+    | `Warmed:Pending:Wait` | `Warmed:Pending:Proceed` |
     `Warmed:Pending:Retained` | `Warmed:Terminating` |
     `Warmed:Terminating:Wait` | `Warmed:Terminating:Proceed` |
-    `Warmed:Terminating:Retained` | `Warmed:Terminated` | `Warmed:Stopped`
-    | `Warmed:Running` | `Warmed:Hibernated`
+    `Warmed:Terminating:Retained` | `Warmed:Terminated` | `Warmed:Stopped` |
+    `Warmed:Running` | `Warmed:Hibernated`
     """
     health_status: str | None = ...
     """
@@ -609,14 +609,12 @@ class AutoScalingInstanceDetails(_SerdeShape):
     This field appears for:
 
     - Instances with root volume replacements through Instance Refresh
-
     - Instances launched with AMI overrides
 
     This field won't appear for:
 
     - Existing instances launched from Launch Templates without overrides
-
-    - Existing instances that didn't have their root volume replaced through
+    - Existing instances that didn’t have their root volume replaced through
       Instance Refresh
     """
     protected_from_scale_in: bool | None = ...
@@ -644,11 +642,9 @@ class AvailabilityZoneDistribution(_SerdeShape):
     - `balanced-only` - If launches fail in an Availability Zone, Auto
       Scaling will continue to attempt to launch in the unhealthy zone to
       preserve a balanced distribution.
-
     - `balanced-best-effort` - If launches fail in an Availability Zone,
       Auto Scaling will attempt to launch in another healthy Availability
       Zone instead.
-
     - `reservations-then-balanced` - Auto Scaling will first attempt to
       launch into your Capacity Reservations, and then balance any remaining
       capacity across healthy Availability Zones.
@@ -665,11 +661,9 @@ class AvailabilityZoneDistributionDict(TypedDict, total=False):
     - `balanced-only` - If launches fail in an Availability Zone, Auto
       Scaling will continue to attempt to launch in the unhealthy zone to
       preserve a balanced distribution.
-
     - `balanced-best-effort` - If launches fail in an Availability Zone,
       Auto Scaling will attempt to launch in another healthy Availability
       Zone instead.
-
     - `reservations-then-balanced` - Auto Scaling will first attempt to
       launch into your Capacity Reservations, and then balance any remaining
       capacity across healthy Availability Zones.
@@ -866,8 +860,9 @@ class BlockDeviceMapping(_SerdeShape):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        To define a block device mapping, set the device name and exactly one of
-        the following properties: `Ebs`, `NoDevice`, or `VirtualName`.
+        To define a block device mapping, set the device name and exactly
+        one of the following properties: `Ebs`, `NoDevice`, or
+        `VirtualName`.
     """
     ebs: Ebs | None = ...
     """Information to attach an EBS volume to an instance at launch."""
@@ -899,8 +894,9 @@ class BlockDeviceMappingDict(TypedDict, total=False):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        To define a block device mapping, set the device name and exactly one of
-        the following properties: `Ebs`, `NoDevice`, or `VirtualName`.
+        To define a block device mapping, set the device name and exactly
+        one of the following properties: `Ebs`, `NoDevice`, or
+        `VirtualName`.
     """
     ebs: Ebs | EbsDict | None
     """Information to attach an EBS volume to an instance at launch."""
@@ -1006,15 +1002,12 @@ class CapacityReservationSpecification(_SerdeShape):
     - `capacity-reservations-only` - Auto Scaling will only launch instances
       into a Capacity Reservation or Capacity Reservation resource group. If
       capacity isn't available, instances will fail to launch.
-
     - `capacity-reservations-first` - Auto Scaling will try to launch
       instances into a Capacity Reservation or Capacity Reservation resource
       group first. If capacity isn't available, instances will run in
       On-Demand capacity.
-
     - `none` - Auto Scaling will not launch instances into a Capacity
       Reservation. Instances will run in On-Demand capacity.
-
     - `default` - Auto Scaling uses the Capacity Reservation preference from
       your launch template or an open Capacity Reservation.
     """
@@ -1035,15 +1028,12 @@ class CapacityReservationSpecificationDict(TypedDict, total=False):
     - `capacity-reservations-only` - Auto Scaling will only launch instances
       into a Capacity Reservation or Capacity Reservation resource group. If
       capacity isn't available, instances will fail to launch.
-
     - `capacity-reservations-first` - Auto Scaling will try to launch
       instances into a Capacity Reservation or Capacity Reservation resource
       group first. If capacity isn't available, instances will run in
       On-Demand capacity.
-
     - `none` - Auto Scaling will not launch instances into a Capacity
       Reservation. Instances will run in On-Demand capacity.
-
     - `default` - Auto Scaling uses the Capacity Reservation preference from
       your launch template or an open Capacity Reservation.
     """
@@ -1214,10 +1204,10 @@ class CreateAutoScalingGroupInput(_SerdeShape):
     (`LaunchConfigurationName` or `InstanceId`).
 
     Note:
-        The launch template that is specified must be configured for use with an
-        Auto Scaling group. For more information, see [Create a launch template
-        for an Auto Scaling
-        group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html)
+        The launch template that is specified must be configured for use
+        with an Auto Scaling group. For more information, see [Create a
+        launch template for an Auto Scaling
+    group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     mixed_instances_policy: MixedInstancesPolicy | None = ...
@@ -1250,12 +1240,12 @@ class CreateAutoScalingGroupInput(_SerdeShape):
     The maximum size of the group.
 
     Note:
-        With a mixed instances policy that uses instance weighting, Amazon EC2
-        Auto Scaling may need to go above `MaxSize` to meet your capacity
-        requirements. In this event, Amazon EC2 Auto Scaling will never go above
-        `MaxSize` by more than your largest instance weight (weights that define
-        how many units each instance contributes to the desired capacity of the
-        group).
+        With a mixed instances policy that uses instance weighting, Amazon
+        EC2 Auto Scaling may need to go above `MaxSize` to meet your
+        capacity requirements. In this event, Amazon EC2 Auto Scaling will
+        never go above `MaxSize` by more than your largest instance weight
+        (weights that define how many units each instance contributes to the
+        desired capacity of the group).
     """
     desired_capacity: int | None = ...
     """
@@ -1343,9 +1333,9 @@ class CreateAutoScalingGroupInput(_SerdeShape):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        A *cluster* placement group is a logical grouping of instances within a
-        single Availability Zone. You cannot specify multiple Availability Zones
-        and a cluster placement group.
+        A *cluster* placement group is a logical grouping of instances
+        within a single Availability Zone. You cannot specify multiple
+        Availability Zones and a cluster placement group.
     """
     vpc_zone_identifier: str | None = ...
     """
@@ -1479,12 +1469,12 @@ class CreateAutoScalingGroupInput(_SerdeShape):
     in the *Amazon EC2 Auto Scaling User Guide*.
 
     Warning:
-        To manage various warm-up settings at the group level, we recommend that
-        you set the default instance warmup, *even if it is set to 0 seconds*.
-        To remove a value that you previously set, include the property but
-        specify `-1` for the value. However, we strongly recommend keeping the
-        default instance warmup enabled by specifying a value of `0` or other
-        nominal value.
+        To manage various warm-up settings at the group level, we recommend
+        that you set the default instance warmup, *even if it is set to 0
+        seconds*. To remove a value that you previously set, include the
+        property but specify `-1` for the value. However, we strongly
+        recommend keeping the default instance warmup enabled by specifying
+        a value of `0` or other nominal value.
 
     Default: None
     """
@@ -1576,10 +1566,10 @@ class CreateAutoScalingGroupInputDict(TypedDict, total=False):
     (`LaunchConfigurationName` or `InstanceId`).
 
     Note:
-        The launch template that is specified must be configured for use with an
-        Auto Scaling group. For more information, see [Create a launch template
-        for an Auto Scaling
-        group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html)
+        The launch template that is specified must be configured for use
+        with an Auto Scaling group. For more information, see [Create a
+        launch template for an Auto Scaling
+    group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     mixed_instances_policy: MixedInstancesPolicy | MixedInstancesPolicyDict | None
@@ -1612,12 +1602,12 @@ class CreateAutoScalingGroupInputDict(TypedDict, total=False):
     The maximum size of the group.
 
     Note:
-        With a mixed instances policy that uses instance weighting, Amazon EC2
-        Auto Scaling may need to go above `MaxSize` to meet your capacity
-        requirements. In this event, Amazon EC2 Auto Scaling will never go above
-        `MaxSize` by more than your largest instance weight (weights that define
-        how many units each instance contributes to the desired capacity of the
-        group).
+        With a mixed instances policy that uses instance weighting, Amazon
+        EC2 Auto Scaling may need to go above `MaxSize` to meet your
+        capacity requirements. In this event, Amazon EC2 Auto Scaling will
+        never go above `MaxSize` by more than your largest instance weight
+        (weights that define how many units each instance contributes to the
+        desired capacity of the group).
     """
     desired_capacity: int | None
     """
@@ -1705,9 +1695,9 @@ class CreateAutoScalingGroupInputDict(TypedDict, total=False):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        A *cluster* placement group is a logical grouping of instances within a
-        single Availability Zone. You cannot specify multiple Availability Zones
-        and a cluster placement group.
+        A *cluster* placement group is a logical grouping of instances
+        within a single Availability Zone. You cannot specify multiple
+        Availability Zones and a cluster placement group.
     """
     vpc_zone_identifier: str | None
     """
@@ -1843,12 +1833,12 @@ class CreateAutoScalingGroupInputDict(TypedDict, total=False):
     in the *Amazon EC2 Auto Scaling User Guide*.
 
     Warning:
-        To manage various warm-up settings at the group level, we recommend that
-        you set the default instance warmup, *even if it is set to 0 seconds*.
-        To remove a value that you previously set, include the property but
-        specify `-1` for the value. However, we strongly recommend keeping the
-        default instance warmup enabled by specifying a value of `0` or other
-        nominal value.
+        To manage various warm-up settings at the group level, we recommend
+        that you set the default instance warmup, *even if it is set to 0
+        seconds*. To remove a value that you previously set, include the
+        property but specify `-1` for the value. However, we strongly
+        recommend keeping the default instance warmup enabled by specifying
+        a value of `0` or other nominal value.
 
     Default: None
     """
@@ -2005,9 +1995,9 @@ class CreateLaunchConfigurationInput(_SerdeShape):
     The ID of the kernel associated with the AMI.
 
     Note:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
         in the *Amazon EC2 User Guide*.
     """
     ramdisk_id: str | None = ...
@@ -2015,9 +2005,9 @@ class CreateLaunchConfigurationInput(_SerdeShape):
     The ID of the RAM disk to select.
 
     Note:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
         in the *Amazon EC2 User Guide*.
     """
     block_device_mappings: list[BlockDeviceMapping] | None = ...
@@ -2037,11 +2027,12 @@ class CreateLaunchConfigurationInput(_SerdeShape):
     The default value is `true` (enabled).
 
     Warning:
-        When detailed monitoring is enabled, Amazon CloudWatch generates metrics
-        every minute and your account is charged a fee. When you disable
-        detailed monitoring, CloudWatch generates metrics every 5 minutes. For
-        more information, see [Configure monitoring for Auto Scaling
-        instances](https://docs.aws.amazon.com/autoscaling/latest/userguide/enable-as-instance-metrics.html)
+        When detailed monitoring is enabled, Amazon CloudWatch generates
+        metrics every minute and your account is charged a fee. When you
+        disable detailed monitoring, CloudWatch generates metrics every 5
+        minutes. For more information, see [Configure monitoring for Auto
+        Scaling
+    instances](https://docs.aws.amazon.com/autoscaling/latest/userguide/enable-as-instance-metrics.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     spot_price: str | None = ...
@@ -2199,9 +2190,9 @@ class CreateLaunchConfigurationInputDict(TypedDict, total=False):
     The ID of the kernel associated with the AMI.
 
     Note:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
         in the *Amazon EC2 User Guide*.
     """
     ramdisk_id: str | None
@@ -2209,9 +2200,9 @@ class CreateLaunchConfigurationInputDict(TypedDict, total=False):
     The ID of the RAM disk to select.
 
     Note:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see [User provided
-        kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see [User provided
+    kernels](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html)
         in the *Amazon EC2 User Guide*.
     """
     block_device_mappings: Sequence[BlockDeviceMapping | BlockDeviceMappingDict] | None
@@ -2231,11 +2222,12 @@ class CreateLaunchConfigurationInputDict(TypedDict, total=False):
     The default value is `true` (enabled).
 
     Warning:
-        When detailed monitoring is enabled, Amazon CloudWatch generates metrics
-        every minute and your account is charged a fee. When you disable
-        detailed monitoring, CloudWatch generates metrics every 5 minutes. For
-        more information, see [Configure monitoring for Auto Scaling
-        instances](https://docs.aws.amazon.com/autoscaling/latest/userguide/enable-as-instance-metrics.html)
+        When detailed monitoring is enabled, Amazon CloudWatch generates
+        metrics every minute and your account is charged a fee. When you
+        disable detailed monitoring, CloudWatch generates metrics every 5
+        minutes. For more information, see [Configure monitoring for Auto
+        Scaling
+    instances](https://docs.aws.amazon.com/autoscaling/latest/userguide/enable-as-instance-metrics.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     spot_price: str | None
@@ -2368,9 +2360,8 @@ class CustomizedMetricSpecification(_SerdeShape):
       existing metric, or a new metric that you create. To use your own
       metric, you must first publish the metric to CloudWatch. For more
       information, see [Publish custom
-      metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
+    metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
       in the *Amazon CloudWatch User Guide*.
-
     - Choose a metric that changes proportionally with capacity. The value
       of the metric should increase or decrease in inverse proportion to the
       number of capacity units. That is, the value of the metric should
@@ -2382,9 +2373,9 @@ class CustomizedMetricSpecification(_SerdeShape):
 
     Note:
         Each individual service provides information about the metrics,
-        namespace, and dimensions they use. For more information, see [Amazon
-        Web Services services that publish CloudWatch
-        metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html)
+        namespace, and dimensions they use. For more information, see
+        [Amazon Web Services services that publish CloudWatch
+    metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html)
         in the *Amazon CloudWatch User Guide*.
     """
 
@@ -3606,17 +3597,15 @@ class DescribeScalingActivitiesInput(_SerdeShape):
       earlier than this value are not included in the results. Only
       activities started within the last six weeks can be returned
       regardless of the value specified.
-
     - `StartTimeUpperBound` - The latest scaling activities to return based
       on the activity start time. Scaling activities with a start time later
       than this value are not included in the results. Only activities
       started within the last six weeks can be returned regardless of the
       value specified.
-
     - `Status` - The `StatusCode` value of the scaling activity. This filter
       can only be used in combination with the `AutoScalingGroupName`
       parameter. For valid `StatusCode` values, see
-      [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
+    [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
       in the *Amazon EC2 Auto Scaling API Reference*.
 
     `StartTimeLowerBound` and `StartTimeUpperBound` accept ISO 8601
@@ -3624,7 +3613,6 @@ class DescribeScalingActivitiesInput(_SerdeShape):
     to be UTC.
 
     - `2000-01-18T08:15:00Z`
-
     - `2000-01-18T16:15:00+08:00`
     """
 
@@ -3685,17 +3673,15 @@ class DescribeScalingActivitiesInputDict(TypedDict, total=False):
       earlier than this value are not included in the results. Only
       activities started within the last six weeks can be returned
       regardless of the value specified.
-
     - `StartTimeUpperBound` - The latest scaling activities to return based
       on the activity start time. Scaling activities with a start time later
       than this value are not included in the results. Only activities
       started within the last six weeks can be returned regardless of the
       value specified.
-
     - `Status` - The `StatusCode` value of the scaling activity. This filter
       can only be used in combination with the `AutoScalingGroupName`
       parameter. For valid `StatusCode` values, see
-      [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
+    [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
       in the *Amazon EC2 Auto Scaling API Reference*.
 
     `StartTimeLowerBound` and `StartTimeUpperBound` accept ISO 8601
@@ -3703,7 +3689,6 @@ class DescribeScalingActivitiesInputDict(TypedDict, total=False):
     to be UTC.
 
     - `2000-01-18T08:15:00Z`
-
     - `2000-01-18T16:15:00+08:00`
     """
 
@@ -3985,10 +3970,8 @@ class DescribeTrafficSourcesInput(_SerdeShape):
     The following lists the valid values:
 
     - `elb` if the traffic source is a Classic Load Balancer.
-
     - `elbv2` if the traffic source is a Application Load Balancer, Gateway
       Load Balancer, or Network Load Balancer.
-
     - `vpc-lattice` if the traffic source is VPC Lattice.
     """
     next_token: str | None = ...
@@ -4014,10 +3997,8 @@ class DescribeTrafficSourcesInputDict(TypedDict, total=False):
     The following lists the valid values:
 
     - `elb` if the traffic source is a Classic Load Balancer.
-
     - `elbv2` if the traffic source is a Application Load Balancer, Gateway
       Load Balancer, or Network Load Balancer.
-
     - `vpc-lattice` if the traffic source is VPC Lattice.
     """
     next_token: str | None
@@ -4330,43 +4311,24 @@ class DisableMetricsCollectionInput(_SerdeShape):
     You can specify one or more of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
 
     If you omit this property, all metrics are disabled.
@@ -4388,43 +4350,24 @@ class DisableMetricsCollectionInputDict(TypedDict, total=False):
     You can specify one or more of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
 
     If you omit this property, all metrics are disabled.
@@ -4531,11 +4474,8 @@ class Ebs(_SerdeShape):
     for each volume type:
 
     - `gp2` and `gp3`: 1-16,384
-
     - `io1`: 4-16,384
-
     - `st1` and `sc1`: 125-16,384
-
     - `standard`: 1-1,024
 
     You must specify either a `SnapshotId` or a `VolumeSize`. If you specify
@@ -4566,7 +4506,6 @@ class Ebs(_SerdeShape):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000-16,000 IOPS
-
     - `io1`: 100-64,000 IOPS
 
     For `io1` volumes, we guarantee 64,000 IOPS only for [Instances built on
@@ -4589,17 +4528,17 @@ class Ebs(_SerdeShape):
 
     Note:
         If you are creating a volume from a snapshot, you cannot create an
-        unencrypted volume from an encrypted snapshot. Also, you cannot specify
-        a KMS key ID when using a launch configuration.
+        unencrypted volume from an encrypted snapshot. Also, you cannot
+        specify a KMS key ID when using a launch configuration.
 
-        If you enable encryption by default, the EBS volumes that you create are
-        always encrypted, either using the Amazon Web Services managed KMS key
-        or a customer-managed KMS key, regardless of whether the snapshot was
-        encrypted.
+        If you enable encryption by default, the EBS volumes that you create
+        are always encrypted, either using the Amazon Web Services managed
+        KMS key or a customer-managed KMS key, regardless of whether the
+        snapshot was encrypted.
 
-        For more information, see [Use Amazon Web Services KMS keys to encrypt
-        Amazon EBS
-        volumes](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-data-protection.html#encryption)
+        For more information, see [Use Amazon Web Services KMS keys to
+        encrypt Amazon EBS
+    volumes](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-data-protection.html#encryption)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     throughput: int | None = ...
@@ -4620,11 +4559,8 @@ class EbsDict(TypedDict, total=False):
     for each volume type:
 
     - `gp2` and `gp3`: 1-16,384
-
     - `io1`: 4-16,384
-
     - `st1` and `sc1`: 125-16,384
-
     - `standard`: 1-1,024
 
     You must specify either a `SnapshotId` or a `VolumeSize`. If you specify
@@ -4655,7 +4591,6 @@ class EbsDict(TypedDict, total=False):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000-16,000 IOPS
-
     - `io1`: 100-64,000 IOPS
 
     For `io1` volumes, we guarantee 64,000 IOPS only for [Instances built on
@@ -4678,17 +4613,17 @@ class EbsDict(TypedDict, total=False):
 
     Note:
         If you are creating a volume from a snapshot, you cannot create an
-        unencrypted volume from an encrypted snapshot. Also, you cannot specify
-        a KMS key ID when using a launch configuration.
+        unencrypted volume from an encrypted snapshot. Also, you cannot
+        specify a KMS key ID when using a launch configuration.
 
-        If you enable encryption by default, the EBS volumes that you create are
-        always encrypted, either using the Amazon Web Services managed KMS key
-        or a customer-managed KMS key, regardless of whether the snapshot was
-        encrypted.
+        If you enable encryption by default, the EBS volumes that you create
+        are always encrypted, either using the Amazon Web Services managed
+        KMS key or a customer-managed KMS key, regardless of whether the
+        snapshot was encrypted.
 
-        For more information, see [Use Amazon Web Services KMS keys to encrypt
-        Amazon EBS
-        volumes](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-data-protection.html#encryption)
+        For more information, see [Use Amazon Web Services KMS keys to
+        encrypt Amazon EBS
+    volumes](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-data-protection.html#encryption)
         in the *Amazon EC2 Auto Scaling User Guide*.
     """
     throughput: int | None
@@ -4703,43 +4638,24 @@ class EnabledMetric(_SerdeShape):
     One of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
 
     For more information, see [Amazon CloudWatch metrics for Amazon EC2 Auto
@@ -4762,43 +4678,24 @@ class EnableMetricsCollectionInput(_SerdeShape):
     You can specify one or more of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
 
     If you specify `Granularity` and don't specify any metrics, all metrics
@@ -4826,43 +4723,24 @@ class EnableMetricsCollectionInputDict(TypedDict, total=False):
     You can specify one or more of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
 
     If you specify `Granularity` and don't specify any metrics, all metrics
@@ -5095,14 +4973,12 @@ class Filter(_SerdeShape):
 
     - `tag-key` - Accepts tag keys. The results only include information
       about the Auto Scaling groups associated with these tag keys.
-
     - `tag-value` - Accepts tag values. The results only include information
       about the Auto Scaling groups associated with these tag values.
-
-    - `tag:``<key>`{=html} - Accepts the key/value combination of the tag.
-      Use the tag key in the filter name and the tag value as the filter
-      value. The results only include information about the Auto Scaling
-      groups associated with the specified key/value combination.
+    - `tag:<key>` - Accepts the key/value combination of the tag. Use the
+      tag key in the filter name and the tag value as the filter value. The
+      results only include information about the Auto Scaling groups
+      associated with the specified key/value combination.
 
     **[DescribeTags](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTags.html)**
 
@@ -5111,13 +4987,10 @@ class Filter(_SerdeShape):
     - `auto-scaling-group` - Accepts the names of Auto Scaling groups. The
       results only include information about the tags associated with these
       Auto Scaling groups.
-
     - `key` - Accepts tag keys. The results only include information about
       the tags associated with these tag keys.
-
     - `value` - Accepts tag values. The results only include information
       about the tags associated with these tag values.
-
     - `propagate-at-launch` - Accepts a Boolean value, which specifies
       whether tags propagate to instances at launch. The results only
       include information about the tags associated with the specified
@@ -5132,17 +5005,15 @@ class Filter(_SerdeShape):
       earlier than this value are not included in the results. Only
       activities started within the last six weeks can be returned
       regardless of the value specified.
-
     - `StartTimeUpperBound` - The latest scaling activities to return based
       on the activity start time. Scaling activities with a start time later
       than this value are not included in the results. Only activities
       started within the last six weeks can be returned regardless of the
       value specified.
-
     - `Status` - The `StatusCode` value of the scaling activity. This filter
       can only be used in combination with the `AutoScalingGroupName`
       parameter. For valid `StatusCode` values, see
-      [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
+    [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
       in the *Amazon EC2 Auto Scaling API Reference*.
 
     `StartTimeLowerBound` and `StartTimeUpperBound` accept ISO 8601
@@ -5150,7 +5021,6 @@ class Filter(_SerdeShape):
     to be UTC.
 
     - `2000-01-18T08:15:00Z`
-
     - `2000-01-18T16:15:00+08:00`
     """
     values: list[str] | None = ...
@@ -5161,14 +5031,14 @@ class Filter(_SerdeShape):
     automatically logically joined with an `OR`, and the request returns all
     results that match any of the specified values.
 
-    **DescribeAutoScalingGroups example:** Specify \"tag:environment\" for
-    the filter name and \"production,development\" for the filter values to
-    find Auto Scaling groups with the tag \"environment=production\" or
-    \"environment=development\".
+    **DescribeAutoScalingGroups example:** Specify "tag:environment" for the
+    filter name and "production,development" for the filter values to find
+    Auto Scaling groups with the tag "environment=production" or
+    "environment=development".
 
-    **DescribeScalingActivities example:** Specify \"Status\" for the filter
-    name and \"Successful,Failed\" for the filter values to find scaling
-    activities with a status of either \"Successful\" or \"Failed\".
+    **DescribeScalingActivities example:** Specify "Status" for the filter
+    name and "Successful,Failed" for the filter values to find scaling
+    activities with a status of either "Successful" or "Failed".
     """
 
 class FilterDict(TypedDict, total=False):
@@ -5187,14 +5057,12 @@ class FilterDict(TypedDict, total=False):
 
     - `tag-key` - Accepts tag keys. The results only include information
       about the Auto Scaling groups associated with these tag keys.
-
     - `tag-value` - Accepts tag values. The results only include information
       about the Auto Scaling groups associated with these tag values.
-
-    - `tag:``<key>`{=html} - Accepts the key/value combination of the tag.
-      Use the tag key in the filter name and the tag value as the filter
-      value. The results only include information about the Auto Scaling
-      groups associated with the specified key/value combination.
+    - `tag:<key>` - Accepts the key/value combination of the tag. Use the
+      tag key in the filter name and the tag value as the filter value. The
+      results only include information about the Auto Scaling groups
+      associated with the specified key/value combination.
 
     **[DescribeTags](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTags.html)**
 
@@ -5203,13 +5071,10 @@ class FilterDict(TypedDict, total=False):
     - `auto-scaling-group` - Accepts the names of Auto Scaling groups. The
       results only include information about the tags associated with these
       Auto Scaling groups.
-
     - `key` - Accepts tag keys. The results only include information about
       the tags associated with these tag keys.
-
     - `value` - Accepts tag values. The results only include information
       about the tags associated with these tag values.
-
     - `propagate-at-launch` - Accepts a Boolean value, which specifies
       whether tags propagate to instances at launch. The results only
       include information about the tags associated with the specified
@@ -5224,17 +5089,15 @@ class FilterDict(TypedDict, total=False):
       earlier than this value are not included in the results. Only
       activities started within the last six weeks can be returned
       regardless of the value specified.
-
     - `StartTimeUpperBound` - The latest scaling activities to return based
       on the activity start time. Scaling activities with a start time later
       than this value are not included in the results. Only activities
       started within the last six weeks can be returned regardless of the
       value specified.
-
     - `Status` - The `StatusCode` value of the scaling activity. This filter
       can only be used in combination with the `AutoScalingGroupName`
       parameter. For valid `StatusCode` values, see
-      [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
+    [Activity](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_Activity.html)
       in the *Amazon EC2 Auto Scaling API Reference*.
 
     `StartTimeLowerBound` and `StartTimeUpperBound` accept ISO 8601
@@ -5242,7 +5105,6 @@ class FilterDict(TypedDict, total=False):
     to be UTC.
 
     - `2000-01-18T08:15:00Z`
-
     - `2000-01-18T16:15:00+08:00`
     """
     values: Sequence[str] | None
@@ -5253,14 +5115,14 @@ class FilterDict(TypedDict, total=False):
     automatically logically joined with an `OR`, and the request returns all
     results that match any of the specified values.
 
-    **DescribeAutoScalingGroups example:** Specify \"tag:environment\" for
-    the filter name and \"production,development\" for the filter values to
-    find Auto Scaling groups with the tag \"environment=production\" or
-    \"environment=development\".
+    **DescribeAutoScalingGroups example:** Specify "tag:environment" for the
+    filter name and "production,development" for the filter values to find
+    Auto Scaling groups with the tag "environment=production" or
+    "environment=development".
 
-    **DescribeScalingActivities example:** Specify \"Status\" for the filter
-    name and \"Successful,Failed\" for the filter values to find scaling
-    activities with a status of either \"Successful\" or \"Failed\".
+    **DescribeScalingActivities example:** Specify "Status" for the filter
+    name and "Successful,Failed" for the filter values to find scaling
+    activities with a status of either "Successful" or "Failed".
     """
 
 @dataclass(kw_only=True)
@@ -5334,7 +5196,7 @@ class GetPredictiveScalingForecastOutput(_SerdeShape):
 class IdempotentCallInProgressFault(ServiceError, _SerdeShape):
     """
     The service is currently processing another request with the same client
-    token. Retry the request with the same client token---the in-flight
+    token. Retry the request with the same client token—the in-flight
     operation will complete and return its result.
     """
 
@@ -5398,22 +5260,20 @@ class Instance(_SerdeShape):
     """The launch template for the instance."""
     image_id: str | None = ...
     """
-    The ID of the Amazon Machine Image (AMI) used for the instance's
-    current root volume. This value reflects the most recent AMI applied to
-    the instance, including updates made through root volume replacement
+    The ID of the Amazon Machine Image (AMI) used for the instance's current
+    root volume. This value reflects the most recent AMI applied to the
+    instance, including updates made through root volume replacement
     operations.
 
     This field appears for:
 
     - Instances with root volume replacements through Instance Refresh
-
     - Instances launched with AMI overrides
 
     This field won't appear for:
 
     - Existing instances launched from Launch Templates without overrides
-
-    - Existing instances that didn't have their root volume replaced through
+    - Existing instances that didn’t have their root volume replaced through
       Instance Refresh
     """
     protected_from_scale_in: bool | None = ...
@@ -5674,25 +5534,16 @@ class InstanceRefresh(_SerdeShape):
 
     - `Pending` - The request was created, but the instance refresh has not
       started.
-
     - `InProgress` - An instance refresh is in progress.
-
     - `Successful` - An instance refresh completed successfully.
-
     - `Failed` - An instance refresh failed to complete. You can
       troubleshoot using the status reason and the scaling activities.
-
     - `Cancelling` - An ongoing instance refresh is being cancelled.
-
     - `Cancelled` - The instance refresh is cancelled.
-
     - `RollbackInProgress` - An instance refresh is being rolled back.
-
     - `RollbackFailed` - The rollback failed to complete. You can
       troubleshoot using the status reason and the scaling activities.
-
     - `RollbackSuccessful` - The rollback completed successfully.
-
     - `Baking` - Waiting the specified bake time after an instance refresh
       has finished updating instances.
     """
@@ -5711,9 +5562,9 @@ class InstanceRefresh(_SerdeShape):
     is considered updated and is added to the percentage complete.
 
     Note:
-        `PercentageComplete` does not include instances that are replaced during
-        a rollback. This value gradually goes back down to zero during a
-        rollback.
+        `PercentageComplete` does not include instances that are replaced
+        during a rollback. This value gradually goes back down to zero
+        during a rollback.
     """
     instances_to_update: int | None = ...
     """
@@ -5721,10 +5572,10 @@ class InstanceRefresh(_SerdeShape):
     is complete.
 
     Note:
-        If you roll back the instance refresh, `InstancesToUpdate` shows you the
-        number of instances that were not yet updated by the instance refresh.
-        Therefore, these instances don't need to be replaced as part of the
-        rollback.
+        If you roll back the instance refresh, `InstancesToUpdate` shows you
+        the number of instances that were not yet updated by the instance
+        refresh. Therefore, these instances don't need to be replaced as
+        part of the rollback.
     """
     progress_details: InstanceRefreshProgressDetails | None = ...
     """
@@ -5742,9 +5593,8 @@ class InstanceRefresh(_SerdeShape):
     The strategy to use for the instance refresh. This determines how
     instances in the Auto Scaling group are updated. Default is Rolling.
 
-    - `Rolling` -- Terminates instances and launches replacements in batches
-
-    - `ReplaceRootVolume` -- Updates instances by replacing only the root
+    - `Rolling` – Terminates instances and launches replacements in batches
+    - `ReplaceRootVolume` – Updates instances by replacing only the root
       volume without terminating the instance
     """
 
@@ -5845,13 +5695,13 @@ class InstanceRequirements(_SerdeShape):
     - `AllowedInstanceTypes` - The instance types to include in the list.
       All other instance types are ignored, even if they match your
       specified attributes.
-
     - `ExcludedInstanceTypes` - The instance types to exclude from the list,
       even if they match your specified attributes.
 
     Note:
-        You must specify `VCpuCount` and `MemoryMiB`. All other attributes are
-        optional. Any unspecified optional attribute is set to its default.
+        You must specify `VCpuCount` and `MemoryMiB`. All other attributes
+        are optional. Any unspecified optional attribute is set to its
+        default.
 
     For more information, see [Create a mixed instances group using
     attribute-based instance type
@@ -5875,19 +5725,16 @@ class InstanceRequirements(_SerdeShape):
     Lists which specific CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
         Don't confuse the CPU hardware manufacturer with the CPU hardware
         architecture. Instances will be launched with a compatible CPU
-        architecture based on the Amazon Machine Image (AMI) that you specify in
-        your launch template.
+        architecture based on the Amazon Machine Image (AMI) that you
+        specify in your launch template.
 
     Default: Any manufacturer
     """
@@ -5925,19 +5772,18 @@ class InstanceRequirements(_SerdeShape):
       generation includes EC2 instance types currently recommended for use.
       This typically includes the latest two to three generations in each
       instance family. For more information, see [Instance
-      types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
       in the *Amazon EC2 User Guide*.
-
     - For previous generation instance types, specify `previous`.
 
     Default: Any current or previous generation
     """
     spot_max_price_percentage_over_lowest_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the price of the lowest priced current generation C, M, or
-    R instance type with your specified attributes. If no current generation
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
     C, M, or R instance type matches your attributes, then the identified
     price is from either the lowest priced current generation instance types
     or, failing that, the lowest priced previous generation instance types
@@ -5954,26 +5800,26 @@ class InstanceRequirements(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 Auto Scaling will automatically
-        apply optimal price protection to consistently select from a wide range
-        of instance types. To indicate no price protection threshold for Spot
-        Instances, meaning you want to consider all instance types that match
-        your attributes, include one of these parameters and specify a high
-        value, such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 Auto Scaling will
+        automatically apply optimal price protection to consistently select
+        from a wide range of instance types. To indicate no price protection
+        threshold for Spot Instances, meaning you want to consider all
+        instance types that match your attributes, include one of these
+        parameters and specify a high value, such as `999999`.
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from either the lowest priced current generation
-    instance types or, failing that, the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 Auto Scaling
-    selects instance types with your attributes, we will exclude instance
-    types whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from either the lowest priced current generation instance types
+    or, failing that, the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 Auto Scaling selects
+    instance types with your attributes, we will exclude instance types
+    whose price exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 Auto Scaling
     interprets as a percentage.
@@ -5984,13 +5830,13 @@ class InstanceRequirements(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 Auto Scaling will automatically
-        apply optimal price protection to consistently select from a wide range
-        of instance types. To indicate no price protection threshold for Spot
-        Instances, meaning you want to consider all instance types that match
-        your attributes, include one of these parameters and specify a high
-        value, such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 Auto Scaling will
+        automatically apply optimal price protection to consistently select
+        from a wide range of instance types. To indicate no price protection
+        threshold for Spot Instances, meaning you want to consider all
+        instance types that match your attributes, include one of these
+        parameters and specify a high value, such as `999999`.
     """
     on_demand_max_price_percentage_over_lowest_price: int | None = ...
     """
@@ -6061,7 +5907,6 @@ class InstanceRequirements(_SerdeShape):
     Indicates the type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -6077,7 +5922,7 @@ class InstanceRequirements(_SerdeShape):
     baseline_ebs_bandwidth_mbps: BaselineEbsBandwidthMbpsRequest | None = ...
     """
     The minimum and maximum baseline bandwidth performance for an instance
-    type, in Mbps. For more information, see [Amazon EBS--optimized
+    type, in Mbps. For more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -6088,9 +5933,7 @@ class InstanceRequirements(_SerdeShape):
     Lists the accelerator types that must be on an instance type.
 
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with inference accelerators, specify `inference`.
 
     Default: Any accelerator type
@@ -6110,12 +5953,9 @@ class InstanceRequirements(_SerdeShape):
     manufacturers.
 
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -6125,18 +5965,12 @@ class InstanceRequirements(_SerdeShape):
     Lists the accelerators that must be on an instance type.
 
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
 
     Default: Any accelerator
@@ -6194,19 +6028,16 @@ class InstanceRequirementsDict(TypedDict, total=False):
     Lists which specific CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
         Don't confuse the CPU hardware manufacturer with the CPU hardware
         architecture. Instances will be launched with a compatible CPU
-        architecture based on the Amazon Machine Image (AMI) that you specify in
-        your launch template.
+        architecture based on the Amazon Machine Image (AMI) that you
+        specify in your launch template.
 
     Default: Any manufacturer
     """
@@ -6244,19 +6075,18 @@ class InstanceRequirementsDict(TypedDict, total=False):
       generation includes EC2 instance types currently recommended for use.
       This typically includes the latest two to three generations in each
       instance family. For more information, see [Instance
-      types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
       in the *Amazon EC2 User Guide*.
-
     - For previous generation instance types, specify `previous`.
 
     Default: Any current or previous generation
     """
     spot_max_price_percentage_over_lowest_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the price of the lowest priced current generation C, M, or
-    R instance type with your specified attributes. If no current generation
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
     C, M, or R instance type matches your attributes, then the identified
     price is from either the lowest priced current generation instance types
     or, failing that, the lowest priced previous generation instance types
@@ -6273,26 +6103,26 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 Auto Scaling will automatically
-        apply optimal price protection to consistently select from a wide range
-        of instance types. To indicate no price protection threshold for Spot
-        Instances, meaning you want to consider all instance types that match
-        your attributes, include one of these parameters and specify a high
-        value, such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 Auto Scaling will
+        automatically apply optimal price protection to consistently select
+        from a wide range of instance types. To indicate no price protection
+        threshold for Spot Instances, meaning you want to consider all
+        instance types that match your attributes, include one of these
+        parameters and specify a high value, such as `999999`.
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from either the lowest priced current generation
-    instance types or, failing that, the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 Auto Scaling
-    selects instance types with your attributes, we will exclude instance
-    types whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from either the lowest priced current generation instance types
+    or, failing that, the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 Auto Scaling selects
+    instance types with your attributes, we will exclude instance types
+    whose price exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 Auto Scaling
     interprets as a percentage.
@@ -6303,13 +6133,13 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 Auto Scaling will automatically
-        apply optimal price protection to consistently select from a wide range
-        of instance types. To indicate no price protection threshold for Spot
-        Instances, meaning you want to consider all instance types that match
-        your attributes, include one of these parameters and specify a high
-        value, such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 Auto Scaling will
+        automatically apply optimal price protection to consistently select
+        from a wide range of instance types. To indicate no price protection
+        threshold for Spot Instances, meaning you want to consider all
+        instance types that match your attributes, include one of these
+        parameters and specify a high value, such as `999999`.
     """
     on_demand_max_price_percentage_over_lowest_price: int | None
     """
@@ -6382,7 +6212,6 @@ class InstanceRequirementsDict(TypedDict, total=False):
     Indicates the type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -6402,7 +6231,7 @@ class InstanceRequirementsDict(TypedDict, total=False):
     )
     """
     The minimum and maximum baseline bandwidth performance for an instance
-    type, in Mbps. For more information, see [Amazon EBS--optimized
+    type, in Mbps. For more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -6413,9 +6242,7 @@ class InstanceRequirementsDict(TypedDict, total=False):
     Lists the accelerator types that must be on an instance type.
 
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with inference accelerators, specify `inference`.
 
     Default: Any accelerator type
@@ -6435,12 +6262,9 @@ class InstanceRequirementsDict(TypedDict, total=False):
     manufacturers.
 
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -6450,18 +6274,12 @@ class InstanceRequirementsDict(TypedDict, total=False):
     Lists the accelerators that must be on an instance type.
 
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
 
     Default: Any accelerator
@@ -6558,7 +6376,7 @@ class InstancesDistribution(_SerdeShape):
         priority, launching the lowest priced instance types within an
         Availability Zone first. This is the default value for Auto Scaling
         groups that specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
 
     prioritized
 
@@ -6570,7 +6388,7 @@ class InstancesDistribution(_SerdeShape):
         Auto Scaling launches the remaining capacity using the second
         priority instance type, and so on. This is the default value for
         Auto Scaling groups that don't specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html)
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html)
         and cannot be used for groups that do.
     """
     on_demand_base_capacity: int | None = ...
@@ -6621,7 +6439,7 @@ class InstancesDistribution(_SerdeShape):
         if the On-Demand allocation strategy is set to `prioritized`, the
         same priority is applied when fulfilling On-Demand capacity. This is
         not a valid value for Auto Scaling groups that specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
 
     lowest-price
 
@@ -6644,7 +6462,7 @@ class InstancesDistribution(_SerdeShape):
     The number of Spot Instance pools across which to allocate your Spot
     Instances. The Spot pools are determined from the different instance
     types in the overrides. Valid only when the `SpotAllocationStrategy` is
-    `lowest-price`. Value must be in the range of 1--20.
+    `lowest-price`. Value must be in the range of 1–20.
 
     Default: 2
     """
@@ -6656,11 +6474,11 @@ class InstancesDistribution(_SerdeShape):
     We do not recommend specifying a maximum price because it can lead to
     increased interruptions. When Spot Instances launch, you pay the current
     Spot price. To remove a maximum price that you previously set, include
-    the property but specify an empty string (\"\") for the value.
+    the property but specify an empty string ("") for the value.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify one.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify one.
 
     Valid Range: Minimum value of 0.001
     """
@@ -6692,7 +6510,7 @@ class InstancesDistributionDict(TypedDict, total=False):
         priority, launching the lowest priced instance types within an
         Availability Zone first. This is the default value for Auto Scaling
         groups that specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
 
     prioritized
 
@@ -6704,7 +6522,7 @@ class InstancesDistributionDict(TypedDict, total=False):
         Auto Scaling launches the remaining capacity using the second
         priority instance type, and so on. This is the default value for
         Auto Scaling groups that don't specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html)
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html)
         and cannot be used for groups that do.
     """
     on_demand_base_capacity: int | None
@@ -6755,7 +6573,7 @@ class InstancesDistributionDict(TypedDict, total=False):
         if the On-Demand allocation strategy is set to `prioritized`, the
         same priority is applied when fulfilling On-Demand capacity. This is
         not a valid value for Auto Scaling groups that specify
-        [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
+    [InstanceRequirements](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_InstanceRequirements.html).
 
     lowest-price
 
@@ -6778,7 +6596,7 @@ class InstancesDistributionDict(TypedDict, total=False):
     The number of Spot Instance pools across which to allocate your Spot
     Instances. The Spot pools are determined from the different instance
     types in the overrides. Valid only when the `SpotAllocationStrategy` is
-    `lowest-price`. Value must be in the range of 1--20.
+    `lowest-price`. Value must be in the range of 1–20.
 
     Default: 2
     """
@@ -6790,11 +6608,11 @@ class InstancesDistributionDict(TypedDict, total=False):
     We do not recommend specifying a maximum price because it can lead to
     increased interruptions. When Spot Instances launch, you pay the current
     Spot price. To remove a maximum price that you previously set, include
-    the property but specify an empty string (\"\") for the value.
+    the property but specify an empty string ("") for the value.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify one.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify one.
 
     Valid Range: Minimum value of 0.001
     """
@@ -7026,9 +6844,9 @@ class LaunchInstancesInput(_SerdeShape):
     availability_zone_ids: list[str] | None = ...
     """
     A list of Availability Zone IDs where instances should be launched. Must
-    match or be included in the group's AZ configuration. You cannot
-    specify both AvailabilityZones and AvailabilityZoneIds. Required for
-    multi-AZ groups, optional for single-AZ groups.
+    match or be included in the group's AZ configuration. You cannot specify
+    both AvailabilityZones and AvailabilityZoneIds. Required for multi-AZ
+    groups, optional for single-AZ groups.
     """
     subnet_ids: list[str] | None = ...
     """
@@ -7072,9 +6890,9 @@ class LaunchInstancesInputDict(TypedDict, total=False):
     availability_zone_ids: Sequence[str] | None
     """
     A list of Availability Zone IDs where instances should be launched. Must
-    match or be included in the group's AZ configuration. You cannot
-    specify both AvailabilityZones and AvailabilityZoneIds. Required for
-    multi-AZ groups, optional for single-AZ groups.
+    match or be included in the group's AZ configuration. You cannot specify
+    both AvailabilityZones and AvailabilityZoneIds. Required for multi-AZ
+    groups, optional for single-AZ groups.
     """
     subnet_ids: Sequence[str] | None
     """
@@ -7156,7 +6974,6 @@ class LaunchTemplateOverrides(_SerdeShape):
     the Auto Scaling group has a mixed instances policy:
 
     - Override the instance type that is specified in the launch template.
-
     - Use multiple instance types.
 
     Specify the instance types that you want, or define your instance
@@ -7199,18 +7016,18 @@ class LaunchTemplateOverrides(_SerdeShape):
     instance
     weights](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups-instance-weighting.html)
     in the *Amazon EC2 Auto Scaling User Guide*. Value must be in the range
-    of 1--999.
+    of 1–999.
 
     If you specify a value for `WeightedCapacity` for one instance type, you
     must specify a value for `WeightedCapacity` for all of them.
 
     Warning:
-        Every Auto Scaling group has three size parameters (`DesiredCapacity`,
-        `MaxSize`, and `MinSize`). Usually, you set these sizes based on a
-        specific number of instances. However, if you configure a mixed
-        instances policy that defines weights for the instance types, you must
-        specify these sizes with the same units that you use for weighting
-        instances.
+        Every Auto Scaling group has three size parameters
+        (`DesiredCapacity`, `MaxSize`, and `MinSize`). Usually, you set
+        these sizes based on a specific number of instances. However, if you
+        configure a mixed instances policy that defines weights for the
+        instance types, you must specify these sizes with the same units
+        that you use for weighting instances.
     """
     launch_template_specification: LaunchTemplateSpecification | None = ...
     """
@@ -7254,9 +7071,7 @@ class LaunchTemplateOverrides(_SerdeShape):
     For `ReplaceRootVolume` operations:
 
     - All overrides in the `MixedInstancesPolicy` must specify an ImageId
-
     - The AMI must contain only a single root volume
-
     - Root volume replacement doesn't support multi-volume AMIs
     """
 
@@ -7289,18 +7104,18 @@ class LaunchTemplateOverridesDict(TypedDict, total=False):
     instance
     weights](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups-instance-weighting.html)
     in the *Amazon EC2 Auto Scaling User Guide*. Value must be in the range
-    of 1--999.
+    of 1–999.
 
     If you specify a value for `WeightedCapacity` for one instance type, you
     must specify a value for `WeightedCapacity` for all of them.
 
     Warning:
-        Every Auto Scaling group has three size parameters (`DesiredCapacity`,
-        `MaxSize`, and `MinSize`). Usually, you set these sizes based on a
-        specific number of instances. However, if you configure a mixed
-        instances policy that defines weights for the instance types, you must
-        specify these sizes with the same units that you use for weighting
-        instances.
+        Every Auto Scaling group has three size parameters
+        (`DesiredCapacity`, `MaxSize`, and `MinSize`). Usually, you set
+        these sizes based on a specific number of instances. However, if you
+        configure a mixed instances policy that defines weights for the
+        instance types, you must specify these sizes with the same units
+        that you use for weighting instances.
     """
     launch_template_specification: (
         LaunchTemplateSpecification | LaunchTemplateSpecificationDict | None
@@ -7346,9 +7161,7 @@ class LaunchTemplateOverridesDict(TypedDict, total=False):
     For `ReplaceRootVolume` operations:
 
     - All overrides in the `MixedInstancesPolicy` must specify an ImageId
-
     - The AMI must contain only a single root volume
-
     - Root volume replacement doesn't support multi-volume AMIs
     """
 
@@ -7519,7 +7332,6 @@ class LifecycleHookSpecification(_SerdeShape):
 
     - To create a lifecycle hook for scale-out events, specify
       `autoscaling:EC2_INSTANCE_LAUNCHING`.
-
     - To create a lifecycle hook for scale-in events, specify
       `autoscaling:EC2_INSTANCE_TERMINATING`.
     """
@@ -7573,7 +7385,6 @@ class LifecycleHookSpecificationDict(TypedDict, total=False):
 
     - To create a lifecycle hook for scale-out events, specify
       `autoscaling:EC2_INSTANCE_LAUNCHING`.
-
     - To create a lifecycle hook for scale-in events, specify
       `autoscaling:EC2_INSTANCE_TERMINATING`.
     """
@@ -7677,21 +7488,17 @@ class LoadBalancerState(_SerdeShape):
 
     - `Adding` - The Auto Scaling instances are being registered with the
       load balancer.
-
     - `Added` - All Auto Scaling instances are registered with the load
       balancer.
-
     - `InService` - At least one Auto Scaling instance passed an `ELB`
       health check. Note that the load balancer enters this state
       immediately if you attach it in the
-      [CreateAutoScalingGroup](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html)
+    [CreateAutoScalingGroup](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html)
       API call.
-
     - `Removing` - The Auto Scaling instances are being deregistered from
       the load balancer. If connection draining is enabled, Elastic Load
       Balancing waits for in-flight requests to complete before
       deregistering the instances.
-
     - `Removed` - All Auto Scaling instances are deregistered from the load
       balancer.
     """
@@ -7708,21 +7515,17 @@ class LoadBalancerTargetGroupState(_SerdeShape):
 
     - `Adding` - The Auto Scaling instances are being registered with the
       target group.
-
     - `Added` - All Auto Scaling instances are registered with the target
       group.
-
     - `InService` - At least one Auto Scaling instance passed an `ELB`
       health check. Note that the target group enters this state immediately
       if you attach it in the
-      [CreateAutoScalingGroup](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html)
+    [CreateAutoScalingGroup](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html)
       API call.
-
     - `Removing` - The Auto Scaling instances are being deregistered from
       the target group. If connection draining is enabled, Elastic Load
       Balancing waits for in-flight requests to complete before
       deregistering the instances.
-
     - `Removed` - All Auto Scaling instances are deregistered from the
       target group.
     """
@@ -7854,43 +7657,24 @@ class MetricCollectionType(_SerdeShape):
     One of the following metrics:
 
     - `GroupMinSize`
-
     - `GroupMaxSize`
-
     - `GroupDesiredCapacity`
-
     - `GroupInServiceInstances`
-
     - `GroupPendingInstances`
-
     - `GroupStandbyInstances`
-
     - `GroupTerminatingInstances`
-
     - `GroupTotalInstances`
-
     - `GroupInServiceCapacity`
-
     - `GroupPendingCapacity`
-
     - `GroupStandbyCapacity`
-
     - `GroupTerminatingCapacity`
-
     - `GroupTotalCapacity`
-
     - `WarmPoolDesiredCapacity`
-
     - `WarmPoolWarmedCapacity`
-
     - `WarmPoolPendingCapacity`
-
     - `WarmPoolTerminatingCapacity`
-
     - `WarmPoolTotalCapacity`
-
     - `GroupAndWarmPoolDesiredCapacity`
-
     - `GroupAndWarmPoolTotalCapacity`
     """
 
@@ -8164,12 +7948,12 @@ class NetworkBandwidthGbpsRequest(_SerdeShape):
     for an Auto Scaling group.
 
     Note:
-        Setting the minimum bandwidth does not guarantee that your instance will
-        achieve the minimum bandwidth. Amazon EC2 will identify instance types
-        that support the specified minimum bandwidth, but the actual bandwidth
-        of your instance might go below the specified minimum at times. For more
-        information, see [Available instance
-        bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
+        Setting the minimum bandwidth does not guarantee that your instance
+        will achieve the minimum bandwidth. Amazon EC2 will identify
+        instance types that support the specified minimum bandwidth, but the
+        actual bandwidth of your instance might go below the specified
+        minimum at times. For more information, see [Available instance
+    bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -8221,13 +8005,9 @@ class NotificationConfiguration(_SerdeShape):
     One of the following event notification types:
 
     - `autoscaling:EC2_INSTANCE_LAUNCH`
-
     - `autoscaling:EC2_INSTANCE_LAUNCH_ERROR`
-
     - `autoscaling:EC2_INSTANCE_TERMINATE`
-
     - `autoscaling:EC2_INSTANCE_TERMINATE_ERROR`
-
     - `autoscaling:TEST_NOTIFICATION`
     """
 
@@ -8270,32 +8050,26 @@ class PerformanceFactorReferenceRequest(_SerdeShape):
     The instance family to use as a baseline reference.
 
     Note:
-        Make sure that you specify the correct value for the instance family.
-        The instance family is everything before the period (.) in the instance
-        type name. For example, in the instance `c6i.large`, the instance family
-        is `c6i`, not `c6`. For more information, see [Amazon EC2 instance type
-        naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Make sure that you specify the correct value for the instance
+        family. The instance family is everything before the period (.) in
+        the instance type name. For example, in the instance `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance types are *not supported* for performance
     protection.
 
     - `c1`
-
     - `g3| g3s`
-
     - `hpc7g`
-
     - `m1| m2`
-
     - `mac1 | mac2 | mac2-m1ultra | mac2-m2 | mac2-m2pro`
-
     - `p3dn | p4d | p5`
-
     - `t1`
-
-    - `u-12tb1 | u-18tb1 | u-24tb1 | u-3tb1 | u-6tb1 | u-9tb1 | u7i-12tb | u7in-16tb | u7in-24tb | u7in-32tb`
+    - `u-12tb1 | u-18tb1 | u-24tb1 | u-3tb1 | u-6tb1 | u-9tb1 | u7i-12tb |
+    u7in-16tb | u7in-24tb | u7in-32tb`
 
     If you performance protection by specifying a supported instance family,
     the returned instance types will exclude the preceding unsupported
@@ -8313,32 +8087,26 @@ class PerformanceFactorReferenceRequestDict(TypedDict, total=False):
     The instance family to use as a baseline reference.
 
     Note:
-        Make sure that you specify the correct value for the instance family.
-        The instance family is everything before the period (.) in the instance
-        type name. For example, in the instance `c6i.large`, the instance family
-        is `c6i`, not `c6`. For more information, see [Amazon EC2 instance type
-        naming
-        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        Make sure that you specify the correct value for the instance
+        family. The instance family is everything before the period (.) in
+        the instance type name. For example, in the instance `c6i.large`,
+        the instance family is `c6i`, not `c6`. For more information, see
+        [Amazon EC2 instance type naming
+    conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
         in *Amazon EC2 Instance Types*.
 
     The following instance types are *not supported* for performance
     protection.
 
     - `c1`
-
     - `g3| g3s`
-
     - `hpc7g`
-
     - `m1| m2`
-
     - `mac1 | mac2 | mac2-m1ultra | mac2-m2 | mac2-m2pro`
-
     - `p3dn | p4d | p5`
-
     - `t1`
-
-    - `u-12tb1 | u-18tb1 | u-24tb1 | u-3tb1 | u-6tb1 | u-9tb1 | u7i-12tb | u7in-16tb | u7in-24tb | u7in-32tb`
+    - `u-12tb1 | u-18tb1 | u-24tb1 | u-3tb1 | u-6tb1 | u-9tb1 | u7i-12tb |
+    u7in-16tb | u7in-24tb | u7in-32tb`
 
     If you performance protection by specifying a supported instance family,
     the returned instance types will exclude the preceding unsupported
@@ -8373,24 +8141,20 @@ class PredefinedMetricSpecification(_SerdeShape):
 
     - `ASGAverageCPUUtilization` - Average CPU utilization of the Auto
       Scaling group.
-
     - `ASGAverageCPUUtilizationHighResolution` - Average CPU utilization of
       the Auto Scaling group using a high-resolution metric.
-
     - `ASGAverageNetworkIn` - Average number of bytes received on all
       network interfaces by the Auto Scaling group.
-
     - `ASGAverageNetworkOut` - Average number of bytes sent out on all
       network interfaces by the Auto Scaling group.
-
     - `ALBRequestCountPerTarget` - Average Application Load Balancer request
       count per target for your Auto Scaling group.
 
     Warning:
         To help ensure that target tracking has metric data to use for the
-        `ASGAverageCPUUtilizationHighResolution` metric type, configure the Auto
-        Scaling group's launch template and existing instances to publish
-        high-resolution CPU utilization metrics.
+        `ASGAverageCPUUtilizationHighResolution` metric type, configure the
+        Auto Scaling group's launch template and existing instances to
+        publish high-resolution CPU utilization metrics.
     """
     resource_label: str | None = ...
     """
@@ -8408,11 +8172,10 @@ class PredefinedMetricSpecification(_SerdeShape):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -8430,24 +8193,20 @@ class PredefinedMetricSpecificationDict(TypedDict, total=False):
 
     - `ASGAverageCPUUtilization` - Average CPU utilization of the Auto
       Scaling group.
-
     - `ASGAverageCPUUtilizationHighResolution` - Average CPU utilization of
       the Auto Scaling group using a high-resolution metric.
-
     - `ASGAverageNetworkIn` - Average number of bytes received on all
       network interfaces by the Auto Scaling group.
-
     - `ASGAverageNetworkOut` - Average number of bytes sent out on all
       network interfaces by the Auto Scaling group.
-
     - `ALBRequestCountPerTarget` - Average Application Load Balancer request
       count per target for your Auto Scaling group.
 
     Warning:
         To help ensure that target tracking has metric data to use for the
-        `ASGAverageCPUUtilizationHighResolution` metric type, configure the Auto
-        Scaling group's launch template and existing instances to publish
-        high-resolution CPU utilization metrics.
+        `ASGAverageCPUUtilizationHighResolution` metric type, configure the
+        Auto Scaling group's launch template and existing instances to
+        publish high-resolution CPU utilization metrics.
     """
     resource_label: str | None
     """
@@ -8465,11 +8224,10 @@ class PredefinedMetricSpecificationDict(TypedDict, total=False):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -8531,7 +8289,6 @@ class PredictiveScalingConfiguration(_SerdeShape):
     - `HonorMaxCapacity` - Amazon EC2 Auto Scaling can't increase the
       maximum capacity of the group when the forecast capacity is close to
       or exceeds the maximum capacity.
-
     - `IncreaseMaxCapacity` - Amazon EC2 Auto Scaling can increase the
       maximum capacity of the group when the forecast capacity is close to
       or exceeds the maximum capacity. The upper limit is determined by the
@@ -8539,11 +8296,12 @@ class PredictiveScalingConfiguration(_SerdeShape):
 
     Warning:
         Use caution when allowing the maximum capacity to be automatically
-        increased. This can lead to more instances being launched than intended
-        if the increased maximum capacity is not monitored and managed. The
-        increased maximum capacity then becomes the new normal maximum capacity
-        for the Auto Scaling group until you manually update it. The maximum
-        capacity does not automatically decrease back to the original maximum.
+        increased. This can lead to more instances being launched than
+        intended if the increased maximum capacity is not monitored and
+        managed. The increased maximum capacity then becomes the new normal
+        maximum capacity for the Auto Scaling group until you manually
+        update it. The maximum capacity does not automatically decrease back
+        to the original maximum.
     """
     max_capacity_buffer: int | None = ...
     """
@@ -8610,7 +8368,6 @@ class PredictiveScalingConfigurationDict(TypedDict, total=False):
     - `HonorMaxCapacity` - Amazon EC2 Auto Scaling can't increase the
       maximum capacity of the group when the forecast capacity is close to
       or exceeds the maximum capacity.
-
     - `IncreaseMaxCapacity` - Amazon EC2 Auto Scaling can increase the
       maximum capacity of the group when the forecast capacity is close to
       or exceeds the maximum capacity. The upper limit is determined by the
@@ -8618,11 +8375,12 @@ class PredictiveScalingConfigurationDict(TypedDict, total=False):
 
     Warning:
         Use caution when allowing the maximum capacity to be automatically
-        increased. This can lead to more instances being launched than intended
-        if the increased maximum capacity is not monitored and managed. The
-        increased maximum capacity then becomes the new normal maximum capacity
-        for the Auto Scaling group until you manually update it. The maximum
-        capacity does not automatically decrease back to the original maximum.
+        increased. This can lead to more instances being launched than
+        intended if the increased maximum capacity is not monitored and
+        managed. The increased maximum capacity then becomes the new normal
+        maximum capacity for the Auto Scaling group until you manually
+        update it. The maximum capacity does not automatically decrease back
+        to the original maximum.
     """
     max_capacity_buffer: int | None
     """
@@ -8728,22 +8486,18 @@ class PredictiveScalingMetricSpecification(_SerdeShape):
       corresponding target group, so you also provide a resource label for
       the Application Load Balancer target group that is attached to your
       Auto Scaling group.
-
     - The number of requests the target group receives per minute provides
       the load metric, and the request count averaged between the members of
       the target group provides the scaling metric. In CloudWatch, this
       refers to the `RequestCount` and `RequestCountPerTarget` metrics,
       respectively.
-
     - For optimal use of predictive scaling, you adhere to the best practice
       of using a dynamic scaling policy to automatically scale between the
       minimum capacity and maximum capacity in response to real-time changes
       in resource utilization.
-
     - Amazon EC2 Auto Scaling consumes data points for the load metric over
       the last 14 days and creates an hourly load forecast for predictive
       scaling. (A minimum of 24 hours of data is required.)
-
     - After creating the load forecast, Amazon EC2 Auto Scaling determines
       when to reduce or increase the capacity of your Auto Scaling group in
       each hour of the forecast period so that the average number of
@@ -8761,11 +8515,12 @@ class PredictiveScalingMetricSpecification(_SerdeShape):
     Specifies the target utilization.
 
     Note:
-        Some metrics are based on a count instead of a percentage, such as the
-        request count for an Application Load Balancer or the number of messages
-        in an SQS queue. If the scaling policy specifies one of these metrics,
-        specify the target utilization as the optimal average request or message
-        count per instance during any one-minute interval.
+        Some metrics are based on a count instead of a percentage, such as
+        the request count for an Application Load Balancer or the number of
+        messages in an SQS queue. If the scaling policy specifies one of
+        these metrics, specify the target utilization as the optimal average
+        request or message count per instance during any one-minute
+        interval.
     """
     predefined_metric_pair_specification: (
         PredictiveScalingPredefinedMetricPair | None
@@ -8804,11 +8559,12 @@ class PredictiveScalingMetricSpecificationDict(TypedDict, total=False):
     Specifies the target utilization.
 
     Note:
-        Some metrics are based on a count instead of a percentage, such as the
-        request count for an Application Load Balancer or the number of messages
-        in an SQS queue. If the scaling policy specifies one of these metrics,
-        specify the target utilization as the optimal average request or message
-        count per instance during any one-minute interval.
+        Some metrics are based on a count instead of a percentage, such as
+        the request count for an Application Load Balancer or the number of
+        messages in an SQS queue. If the scaling policy specifies one of
+        these metrics, specify the target utilization as the optimal average
+        request or message count per instance during any one-minute
+        interval.
     """
     predefined_metric_pair_specification: (
         PredictiveScalingPredefinedMetricPair
@@ -8871,8 +8627,8 @@ class PredictiveScalingPredefinedLoadMetric(_SerdeShape):
     """
     A label that uniquely identifies a specific Application Load Balancer
     target group from which to determine the request count served by your
-    Auto Scaling group. You can't specify a resource label unless the
-    target group is attached to the Auto Scaling group.
+    Auto Scaling group. You can't specify a resource label unless the target
+    group is attached to the Auto Scaling group.
 
     You create the resource label by appending the final portion of the load
     balancer ARN and the final portion of the target group ARN into a single
@@ -8883,11 +8639,10 @@ class PredictiveScalingPredefinedLoadMetric(_SerdeShape):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -8905,8 +8660,8 @@ class PredictiveScalingPredefinedLoadMetricDict(TypedDict, total=False):
     """
     A label that uniquely identifies a specific Application Load Balancer
     target group from which to determine the request count served by your
-    Auto Scaling group. You can't specify a resource label unless the
-    target group is attached to the Auto Scaling group.
+    Auto Scaling group. You can't specify a resource label unless the target
+    group is attached to the Auto Scaling group.
 
     You create the resource label by appending the final portion of the load
     balancer ARN and the final portion of the target group ARN into a single
@@ -8917,11 +8672,10 @@ class PredictiveScalingPredefinedLoadMetricDict(TypedDict, total=False):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -8939,8 +8693,8 @@ class PredictiveScalingPredefinedMetricPair(_SerdeShape):
     Indicates which metrics to use. There are two different types of metrics
     for each metric type: one is a load metric and one is a scaling metric.
     For example, if the metric type is `ASGCPUUtilization`, the Auto Scaling
-    group's total CPU metric is used as the load metric, and the average
-    CPU metric is used for the scaling metric.
+    group's total CPU metric is used as the load metric, and the average CPU
+    metric is used for the scaling metric.
     """
     resource_label: str | None = ...
     """
@@ -8958,11 +8712,10 @@ class PredictiveScalingPredefinedMetricPair(_SerdeShape):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -8979,8 +8732,8 @@ class PredictiveScalingPredefinedMetricPairDict(TypedDict, total=False):
     Indicates which metrics to use. There are two different types of metrics
     for each metric type: one is a load metric and one is a scaling metric.
     For example, if the metric type is `ASGCPUUtilization`, the Auto Scaling
-    group's total CPU metric is used as the load metric, and the average
-    CPU metric is used for the scaling metric.
+    group's total CPU metric is used as the load metric, and the average CPU
+    metric is used for the scaling metric.
     """
     resource_label: str | None
     """
@@ -8998,11 +8751,10 @@ class PredictiveScalingPredefinedMetricPairDict(TypedDict, total=False):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -9039,11 +8791,10 @@ class PredictiveScalingPredefinedScalingMetric(_SerdeShape):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -9073,11 +8824,10 @@ class PredictiveScalingPredefinedScalingMetricDict(TypedDict, total=False):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -9101,21 +8851,13 @@ class ProcessType(_SerdeShape):
     One of the following processes:
 
     - `Launch`
-
     - `Terminate`
-
     - `AddToLoadBalancer`
-
     - `AlarmNotification`
-
     - `AZRebalance`
-
     - `HealthCheck`
-
     - `InstanceRefresh`
-
     - `ReplaceUnhealthy`
-
     - `ScheduledActions`
     """
 
@@ -9169,7 +8911,6 @@ class PutLifecycleHookInput(_SerdeShape):
 
     - To create a lifecycle hook for scale-out events, specify
       `autoscaling:EC2_INSTANCE_LAUNCHING`.
-
     - To create a lifecycle hook for scale-in events, specify
       `autoscaling:EC2_INSTANCE_TERMINATING`.
 
@@ -9236,7 +8977,6 @@ class PutLifecycleHookInputDict(TypedDict, total=False):
 
     - To create a lifecycle hook for scale-out events, specify
       `autoscaling:EC2_INSTANCE_LAUNCHING`.
-
     - To create a lifecycle hook for scale-in events, specify
       `autoscaling:EC2_INSTANCE_TERMINATING`.
 
@@ -9357,11 +9097,8 @@ class PutScalingPolicyInput(_SerdeShape):
     One of the following policy types:
 
     - `TargetTrackingScaling`
-
     - `StepScaling`
-
     - `SimpleScaling` (default)
-
     - `PredictiveScaling`
     """
     adjustment_type: str | None = ...
@@ -9397,8 +9134,8 @@ class PutScalingPolicyInput(_SerdeShape):
 
     Note:
         Some Auto Scaling groups use instance weights. In this case, set the
-        `MinAdjustmentMagnitude` to a value that is at least as large as your
-        largest instance weight.
+        `MinAdjustmentMagnitude` to a value that is at least as large as
+        your largest instance weight.
     """
     scaling_adjustment: int | None = ...
     """
@@ -9453,9 +9190,10 @@ class PutScalingPolicyInput(_SerdeShape):
     `StepScaling`.
 
     Note:
-        The default is to use the value for the default instance warmup defined
-        for the group. If default instance warmup is null, then
-        `EstimatedInstanceWarmup` falls back to the value of default cooldown.
+        The default is to use the value for the default instance warmup
+        defined for the group. If default instance warmup is null, then
+        `EstimatedInstanceWarmup` falls back to the value of default
+        cooldown.
     """
     target_tracking_configuration: TargetTrackingConfiguration | None = ...
     """
@@ -9465,13 +9203,9 @@ class PutScalingPolicyInput(_SerdeShape):
     The following predefined metrics are available:
 
     - `ASGAverageCPUUtilization`
-
     - `ASGAverageCPUUtilizationHighResolution`
-
     - `ASGAverageNetworkIn`
-
     - `ASGAverageNetworkOut`
-
     - `ALBRequestCountPerTarget`
 
     If you specify `ALBRequestCountPerTarget` for the metric, you must
@@ -9519,11 +9253,8 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
     One of the following policy types:
 
     - `TargetTrackingScaling`
-
     - `StepScaling`
-
     - `SimpleScaling` (default)
-
     - `PredictiveScaling`
     """
     adjustment_type: str | None
@@ -9559,8 +9290,8 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
 
     Note:
         Some Auto Scaling groups use instance weights. In this case, set the
-        `MinAdjustmentMagnitude` to a value that is at least as large as your
-        largest instance weight.
+        `MinAdjustmentMagnitude` to a value that is at least as large as
+        your largest instance weight.
     """
     scaling_adjustment: int | None
     """
@@ -9615,9 +9346,10 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
     `StepScaling`.
 
     Note:
-        The default is to use the value for the default instance warmup defined
-        for the group. If default instance warmup is null, then
-        `EstimatedInstanceWarmup` falls back to the value of default cooldown.
+        The default is to use the value for the default instance warmup
+        defined for the group. If default instance warmup is null, then
+        `EstimatedInstanceWarmup` falls back to the value of default
+        cooldown.
     """
     target_tracking_configuration: (
         TargetTrackingConfiguration | TargetTrackingConfigurationDict | None
@@ -9629,13 +9361,9 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
     The following predefined metrics are available:
 
     - `ASGAverageCPUUtilization`
-
     - `ASGAverageCPUUtilizationHighResolution`
-
     - `ASGAverageNetworkIn`
-
     - `ASGAverageNetworkOut`
-
     - `ALBRequestCountPerTarget`
 
     If you specify `ALBRequestCountPerTarget` for the metric, you must
@@ -9718,9 +9446,9 @@ class PutScheduledUpdateGroupActionInput(_SerdeShape):
     """
     The recurring schedule for this action. This format consists of five
     fields separated by white spaces: [Minute] [Hour] [Day_of_Month]
-    [Month_of_Year] [Day_of_Week]. The value must be in quotes (for
-    example, `"30 0 1 1,6,12 *"`). For more information about this format,
-    see [Crontab](http://crontab.org).
+    [Month_of_Year] [Day_of_Week]. The value must be in quotes (for example,
+    `"30 0 1 1,6,12 *"`). For more information about this format, see
+    [Crontab](http://crontab.org).
 
     When `StartTime` and `EndTime` are specified with `Recurrence`, they
     form the boundaries of when the recurring action starts and stops.
@@ -9739,8 +9467,8 @@ class PutScheduledUpdateGroupActionInput(_SerdeShape):
     conditions.
 
     Note:
-        You must specify at least one of the following properties: `MaxSize`,
-        `MinSize`, or `DesiredCapacity`.
+        You must specify at least one of the following properties:
+        `MaxSize`, `MinSize`, or `DesiredCapacity`.
     """
     time_zone: str | None = ...
     """
@@ -9750,7 +9478,7 @@ class PutScheduledUpdateGroupActionInput(_SerdeShape):
     Valid values are the canonical names of the IANA time zones, derived
     from the IANA Time Zone Database (such as `Etc/GMT+9` or
     `Pacific/Tahiti`). For more information, see
-    <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>.
+    [https://en.wikipedia.org/wiki/List_of_tz_database_time_zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
     """
 
 class PutScheduledUpdateGroupActionInputDict(TypedDict, total=False):
@@ -9781,9 +9509,9 @@ class PutScheduledUpdateGroupActionInputDict(TypedDict, total=False):
     """
     The recurring schedule for this action. This format consists of five
     fields separated by white spaces: [Minute] [Hour] [Day_of_Month]
-    [Month_of_Year] [Day_of_Week]. The value must be in quotes (for
-    example, `"30 0 1 1,6,12 *"`). For more information about this format,
-    see [Crontab](http://crontab.org).
+    [Month_of_Year] [Day_of_Week]. The value must be in quotes (for example,
+    `"30 0 1 1,6,12 *"`). For more information about this format, see
+    [Crontab](http://crontab.org).
 
     When `StartTime` and `EndTime` are specified with `Recurrence`, they
     form the boundaries of when the recurring action starts and stops.
@@ -9802,8 +9530,8 @@ class PutScheduledUpdateGroupActionInputDict(TypedDict, total=False):
     conditions.
 
     Note:
-        You must specify at least one of the following properties: `MaxSize`,
-        `MinSize`, or `DesiredCapacity`.
+        You must specify at least one of the following properties:
+        `MaxSize`, `MinSize`, or `DesiredCapacity`.
     """
     time_zone: str | None
     """
@@ -9813,7 +9541,7 @@ class PutScheduledUpdateGroupActionInputDict(TypedDict, total=False):
     Valid values are the canonical names of the IANA time zones, derived
     from the IANA Time Zone Database (such as `Etc/GMT+9` or
     `Pacific/Tahiti`). For more information, see
-    <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>.
+    [https://en.wikipedia.org/wiki/List_of_tz_database_time_zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
     """
 
 @dataclass(kw_only=True)
@@ -9843,15 +9571,16 @@ class PutWarmPoolInput(_SerdeShape):
     group's maximum capacity and its desired capacity.
 
     Warning:
-        If a value for `MaxGroupPreparedCapacity` is not specified, Amazon EC2
-        Auto Scaling launches and maintains the difference between the group's
-        maximum capacity and its desired capacity. If you specify a value for
-        `MaxGroupPreparedCapacity`, Amazon EC2 Auto Scaling uses the difference
-        between the `MaxGroupPreparedCapacity` and the desired capacity instead.
+        If a value for `MaxGroupPreparedCapacity` is not specified, Amazon
+        EC2 Auto Scaling launches and maintains the difference between the
+        group's maximum capacity and its desired capacity. If you specify a
+        value for `MaxGroupPreparedCapacity`, Amazon EC2 Auto Scaling uses
+        the difference between the `MaxGroupPreparedCapacity` and the
+        desired capacity instead.
 
         The size of the warm pool is dynamic. Only when
-        `MaxGroupPreparedCapacity` and `MinSize` are set to the same value does
-        the warm pool have an absolute size.
+        `MaxGroupPreparedCapacity` and `MinSize` are set to the same value
+        does the warm pool have an absolute size.
 
     If the desired capacity of the Auto Scaling group is higher than the
     `MaxGroupPreparedCapacity`, the capacity of the warm pool is 0, unless
@@ -9891,15 +9620,16 @@ class PutWarmPoolInputDict(TypedDict, total=False):
     group's maximum capacity and its desired capacity.
 
     Warning:
-        If a value for `MaxGroupPreparedCapacity` is not specified, Amazon EC2
-        Auto Scaling launches and maintains the difference between the group's
-        maximum capacity and its desired capacity. If you specify a value for
-        `MaxGroupPreparedCapacity`, Amazon EC2 Auto Scaling uses the difference
-        between the `MaxGroupPreparedCapacity` and the desired capacity instead.
+        If a value for `MaxGroupPreparedCapacity` is not specified, Amazon
+        EC2 Auto Scaling launches and maintains the difference between the
+        group's maximum capacity and its desired capacity. If you specify a
+        value for `MaxGroupPreparedCapacity`, Amazon EC2 Auto Scaling uses
+        the difference between the `MaxGroupPreparedCapacity` and the
+        desired capacity instead.
 
         The size of the warm pool is dynamic. Only when
-        `MaxGroupPreparedCapacity` and `MinSize` are set to the same value does
-        the warm pool have an absolute size.
+        `MaxGroupPreparedCapacity` and `MinSize` are set to the same value
+        does the warm pool have an absolute size.
 
     If the desired capacity of the Auto Scaling group is higher than the
     `MaxGroupPreparedCapacity`, the capacity of the warm pool is 0, unless
@@ -10056,11 +9786,9 @@ class RefreshPreferences(_SerdeShape):
     A rollback is not supported in the following situations:
 
     - There is no desired configuration specified for the instance refresh.
-
     - The Auto Scaling group has a launch template that uses an Amazon Web
       Services Systems Manager parameter instead of an AMI ID for the
       `ImageId` property.
-
     - The Auto Scaling group uses the launch template's `$Latest` or
       `$Default` version.
 
@@ -10134,15 +9862,16 @@ class RefreshPreferences(_SerdeShape):
     group, if defined.
 
     Warning:
-        Explicitly setting `MaxHealthyPercentage` to 100 is not equivalent to
-        omitting it. When `MaxHealthyPercentage` is explicitly set and it is
-        mathematically impossible to replace instances while honoring both
-        `MinHealthyPercentage` and `MaxHealthyPercentage` bounds simultaneously,
-        Auto Scaling launches a new instance before terminating an old one
-        (temporarily exceeding the desired capacity). When
-        `MaxHealthyPercentage` is omitted, Auto Scaling terminates an instance
-        and launches its replacement simultaneously. This behavioral difference
-        can affect workflows that depend on instance replacement ordering.
+        Explicitly setting `MaxHealthyPercentage` to 100 is not equivalent
+        to omitting it. When `MaxHealthyPercentage` is explicitly set and it
+        is mathematically impossible to replace instances while honoring
+        both `MinHealthyPercentage` and `MaxHealthyPercentage` bounds
+        simultaneously, Auto Scaling launches a new instance before
+        terminating an old one (temporarily exceeding the desired capacity).
+        When `MaxHealthyPercentage` is omitted, Auto Scaling terminates an
+        instance and launches its replacement simultaneously. This
+        behavioral difference can affect workflows that depend on instance
+        replacement ordering.
     """
     bake_time: int | None = ...
     """
@@ -10221,11 +9950,9 @@ class RefreshPreferencesDict(TypedDict, total=False):
     A rollback is not supported in the following situations:
 
     - There is no desired configuration specified for the instance refresh.
-
     - The Auto Scaling group has a launch template that uses an Amazon Web
       Services Systems Manager parameter instead of an AMI ID for the
       `ImageId` property.
-
     - The Auto Scaling group uses the launch template's `$Latest` or
       `$Default` version.
 
@@ -10299,15 +10026,16 @@ class RefreshPreferencesDict(TypedDict, total=False):
     group, if defined.
 
     Warning:
-        Explicitly setting `MaxHealthyPercentage` to 100 is not equivalent to
-        omitting it. When `MaxHealthyPercentage` is explicitly set and it is
-        mathematically impossible to replace instances while honoring both
-        `MinHealthyPercentage` and `MaxHealthyPercentage` bounds simultaneously,
-        Auto Scaling launches a new instance before terminating an old one
-        (temporarily exceeding the desired capacity). When
-        `MaxHealthyPercentage` is omitted, Auto Scaling terminates an instance
-        and launches its replacement simultaneously. This behavioral difference
-        can affect workflows that depend on instance replacement ordering.
+        Explicitly setting `MaxHealthyPercentage` to 100 is not equivalent
+        to omitting it. When `MaxHealthyPercentage` is explicitly set and it
+        is mathematically impossible to replace instances while honoring
+        both `MinHealthyPercentage` and `MaxHealthyPercentage` bounds
+        simultaneously, Auto Scaling launches a new instance before
+        terminating an old one (temporarily exceeding the desired capacity).
+        When `MaxHealthyPercentage` is omitted, Auto Scaling terminates an
+        instance and launches its replacement simultaneously. This
+        behavioral difference can affect workflows that depend on instance
+        replacement ordering.
     """
     bake_time: int | None
     """
@@ -10357,21 +10085,13 @@ class ResumeProcessesInput(_SerdeShape):
     One or more of the following processes:
 
     - `Launch`
-
     - `Terminate`
-
     - `AddToLoadBalancer`
-
     - `AlarmNotification`
-
     - `AZRebalance`
-
     - `HealthCheck`
-
     - `InstanceRefresh`
-
     - `ReplaceUnhealthy`
-
     - `ScheduledActions`
 
     If you omit this property, all processes are specified.
@@ -10387,21 +10107,13 @@ class ResumeProcessesInputDict(TypedDict, total=False):
     One or more of the following processes:
 
     - `Launch`
-
     - `Terminate`
-
     - `AddToLoadBalancer`
-
     - `AlarmNotification`
-
     - `AZRebalance`
-
     - `HealthCheck`
-
     - `InstanceRefresh`
-
     - `ReplaceUnhealthy`
-
     - `ScheduledActions`
 
     If you omit this property, all processes are specified.
@@ -10532,8 +10244,8 @@ class ScaleInProtectedInstances(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class ScalingActivityInProgressFault(ServiceError, _SerdeShape):
     """
-    The operation can't be performed because there are scaling activities
-    in progress.
+    The operation can't be performed because there are scaling activities in
+    progress.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -10577,11 +10289,8 @@ class ScalingPolicy(_SerdeShape):
     One of the following policy types:
 
     - `TargetTrackingScaling`
-
     - `StepScaling`
-
     - `SimpleScaling` (default)
-
     - `PredictiveScaling`
 
     For more information, see [Target tracking scaling
@@ -10710,9 +10419,9 @@ class ScheduledUpdateGroupActionRequest(_SerdeShape):
     """
     The recurring schedule for the action, in Unix cron syntax format. This
     format consists of five fields separated by white spaces: [Minute]
-    [Hour] [Day_of_Month] [Month_of_Year] [Day_of_Week]. The value
-    must be in quotes (for example, `"30 0 1 1,6,12 *"`). For more
-    information about this format, see [Crontab](http://crontab.org).
+    [Hour] [Day_of_Month] [Month_of_Year] [Day_of_Week]. The value must be
+    in quotes (for example, `"30 0 1 1,6,12 *"`). For more information about
+    this format, see [Crontab](http://crontab.org).
 
     When `StartTime` and `EndTime` are specified with `Recurrence`, they
     form the boundaries of when the recurring action starts and stops.
@@ -10737,7 +10446,7 @@ class ScheduledUpdateGroupActionRequest(_SerdeShape):
     Valid values are the canonical names of the IANA time zones, derived
     from the IANA Time Zone Database (such as `Etc/GMT+9` or
     `Pacific/Tahiti`). For more information, see
-    <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>.
+    [https://en.wikipedia.org/wiki/List_of_tz_database_time_zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
     """
 
 class ScheduledUpdateGroupActionRequestDict(TypedDict, total=False):
@@ -10764,9 +10473,9 @@ class ScheduledUpdateGroupActionRequestDict(TypedDict, total=False):
     """
     The recurring schedule for the action, in Unix cron syntax format. This
     format consists of five fields separated by white spaces: [Minute]
-    [Hour] [Day_of_Month] [Month_of_Year] [Day_of_Week]. The value
-    must be in quotes (for example, `"30 0 1 1,6,12 *"`). For more
-    information about this format, see [Crontab](http://crontab.org).
+    [Hour] [Day_of_Month] [Month_of_Year] [Day_of_Week]. The value must be
+    in quotes (for example, `"30 0 1 1,6,12 *"`). For more information about
+    this format, see [Crontab](http://crontab.org).
 
     When `StartTime` and `EndTime` are specified with `Recurrence`, they
     form the boundaries of when the recurring action starts and stops.
@@ -10791,7 +10500,7 @@ class ScheduledUpdateGroupActionRequestDict(TypedDict, total=False):
     Valid values are the canonical names of the IANA time zones, derived
     from the IANA Time Zone Database (such as `Etc/GMT+9` or
     `Pacific/Tahiti`). For more information, see
-    <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>.
+    [https://en.wikipedia.org/wiki/List_of_tz_database_time_zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
     """
 
 @dataclass(kw_only=True)
@@ -10984,12 +10693,13 @@ class StartInstanceRefreshInput(_SerdeShape):
     configuration.
 
     Note:
-        When you specify a new launch template or a new version of the current
-        launch template for your desired configuration, consider enabling the
-        `SkipMatching` property in preferences. If it's enabled, Amazon EC2
-        Auto Scaling skips replacing instances that already use the specified
-        launch template and instance types. This can help you reduce the number
-        of replacements that are required to apply updates.
+        When you specify a new launch template or a new version of the
+        current launch template for your desired configuration, consider
+        enabling the `SkipMatching` property in preferences. If it's
+        enabled, Amazon EC2 Auto Scaling skips replacing instances that
+        already use the specified launch template and instance types. This
+        can help you reduce the number of replacements that are required to
+        apply updates.
     """
     preferences: RefreshPreferences | None = ...
     """
@@ -11001,13 +10711,9 @@ class StartInstanceRefreshInput(_SerdeShape):
     additional features, such as the following:
 
     - Auto rollback
-
     - Checkpoints
-
     - CloudWatch alarms
-
     - Skip matching
-
     - Bake time
     """
 
@@ -11032,12 +10738,13 @@ class StartInstanceRefreshInputDict(TypedDict, total=False):
     configuration.
 
     Note:
-        When you specify a new launch template or a new version of the current
-        launch template for your desired configuration, consider enabling the
-        `SkipMatching` property in preferences. If it's enabled, Amazon EC2
-        Auto Scaling skips replacing instances that already use the specified
-        launch template and instance types. This can help you reduce the number
-        of replacements that are required to apply updates.
+        When you specify a new launch template or a new version of the
+        current launch template for your desired configuration, consider
+        enabling the `SkipMatching` property in preferences. If it's
+        enabled, Amazon EC2 Auto Scaling skips replacing instances that
+        already use the specified launch template and instance types. This
+        can help you reduce the number of replacements that are required to
+        apply updates.
     """
     preferences: RefreshPreferences | RefreshPreferencesDict | None
     """
@@ -11049,13 +10756,9 @@ class StartInstanceRefreshInputDict(TypedDict, total=False):
     additional features, such as the following:
 
     - Auto rollback
-
     - Checkpoints
-
     - CloudWatch alarms
-
     - Skip matching
-
     - Bake time
     """
 

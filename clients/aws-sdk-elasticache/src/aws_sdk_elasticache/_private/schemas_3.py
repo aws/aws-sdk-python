@@ -17,10 +17,10 @@ _s = "smithy.api#input"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _CSGN = "CacheSecurityGroupName"
 _St = "Status"
@@ -362,11 +362,11 @@ CACHE_SUBNET_GROUP_IN_USE: StaticSchema = (
     n0,
     _CSGIU,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CacheSubnetGroupInUse", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -580,11 +580,11 @@ DEFAULT_USER_ASSOCIATED_TO_USER_GROUP_FAULT: StaticSchema = (
     n0,
     _DUATUGF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DefaultUserAssociatedToUserGroup", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1655,11 +1655,11 @@ RESERVED_CACHE_NODES_OFFERING_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RCNONFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedCacheNodesOfferingNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

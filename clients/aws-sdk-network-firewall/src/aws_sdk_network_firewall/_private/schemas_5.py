@@ -240,10 +240,9 @@ _UTLSICO = "UpdateTLSInspectionConfigurationOutput"
 _cUTLSICRo = "com.amazonaws.networkfirewall#UpdateTLSInspectionConfigurationResponse"
 _UTLSIC = "UpdateTLSInspectionConfiguration"
 _N_ = "NetworkFirewall_20201112"
-_a = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_0"
-_aw = "aws.api#service"
+_sC = "smithy.protocols#rpcv2Cbor"
 
 RESOURCE_CONTEXT: StaticSchema = (
     18,
@@ -1400,10 +1399,7 @@ NETWORK_FIREWALL_20201112: StaticSchema = (
     n0,
     _N_,
     {
-        _a: MappingProxyType({"name": "network-firewall"}),
-        _sC: None,
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Network Firewall",
                 "arnNamespace": "network-firewall",
@@ -1412,5 +1408,7 @@ NETWORK_FIREWALL_20201112: StaticSchema = (
                 "endpointPrefix": "network-firewall",
             }
         ),
+        _a_: None,
+        _sC: None,
     },
 )

@@ -16,10 +16,10 @@ _m = "member"
 _AU = "AccountsUrl"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
@@ -37,6 +37,7 @@ _CSI = "ChangeSetId"
 _Ta = "Tags"
 _LRI = "LogicalResourceId"
 _Rea = "Reason"
+_DELETED = "DELETED"
 _Cha = "Changes"
 _CSN = "ChangeSetName"
 _CTr = "CreationTime"
@@ -95,7 +96,6 @@ _CSII = "CreateStackInstancesInput"
 _Regi = "Regions"
 _PO = "ParameterOverrides"
 _OP = "OperationPreferences"
-_sT = "smithy.api#idempotencyToken"
 _CSIO = "CreateStackInstancesOutput"
 _OIAEE = "OperationIdAlreadyExistsException"
 _OIPE = "OperationInProgressException"
@@ -176,8 +176,15 @@ _SDS = "StackDriftStatus"
 _DCSOe = "DescribeChangeSetOutput"
 _DCSe = "DescribeChangeSet"
 _smith = "smithy.waiters#waitable"
+_DCSHI = "DescribeChangeSetHooksInput"
+_DCSHO = "DescribeChangeSetHooksOutput"
+_H = "Hooks"
+_DCSH = "DescribeChangeSetHooks"
 _MR = "MaxResults"
 _EN = "ExportName"
+_FSIC = "FailedStackInstancesCount"
+_SSS = "StackSetStatus"
+_ACTIVE = "ACTIVE"
 _SSNOI = "StackSetNameOrId"
 
 CREATE_STACK_INPUT: StaticSchema = (
@@ -378,11 +385,11 @@ OPERATION_ID_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _OIAEE,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "OperationIdAlreadyExistsException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -393,11 +400,11 @@ OPERATION_IN_PROGRESS_EXCEPTION: StaticSchema = (
     n0,
     _OIPE,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "OperationInProgressException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -408,11 +415,11 @@ STACK_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SSNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "StackSetNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -423,11 +430,11 @@ STALE_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _SRE,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "StaleRequestException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -514,11 +521,11 @@ CREATED_BUT_MODIFIED_EXCEPTION: StaticSchema = (
     n0,
     _CBME,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "CreatedButModifiedException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -625,11 +632,11 @@ NAME_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _NAEE,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "NameAlreadyExistsException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -842,11 +849,11 @@ STACK_SET_NOT_EMPTY_EXCEPTION: StaticSchema = (
     n0,
     _SSNEE,
     {
-        _smi: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "StackSetNotEmptyException", "httpResponseCode": 409}
         ),
+        _smi: _c,
+        _sE: 409,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1070,9 +1077,61 @@ DESCRIBE_CHANGE_SET: StaticOperationSchema = (
     (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),
 )
 
+DESCRIBE_CHANGE_SET_HOOKS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCSHI,
+    {_s: None},
+    (_CSN, _SN, _NT, _LRI),
+    (
+        (lambda: schemas.CHANGE_SET_NAME_OR_ID, {_sO: None, _smit: None}),
+        (lambda: schemas.STACK_NAME_OR_ID, 0),
+        (NEXT_TOKEN, 0),
+        (lambda: schemas.LOGICAL_RESOURCE_ID, 0),
+    ),
+)
+
+DESCRIBE_CHANGE_SET_HOOKS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCSHO,
+    {_sm: None},
+    (_CSI, _CSN, _H, _S, _NT, _SI, _SN),
+    (
+        (lambda: schemas.CHANGE_SET_ID, 0),
+        (lambda: schemas.CHANGE_SET_NAME, 0),
+        (lambda: schemas.CHANGE_SET_HOOKS, 0),
+        (lambda: schemas.CHANGE_SET_HOOKS_STATUS, 0),
+        (NEXT_TOKEN, 0),
+        (lambda: schemas.STACK_ID, 0),
+        (lambda: schemas.STACK_NAME, 0),
+    ),
+)
+
+DESCRIBE_CHANGE_SET_HOOKS: StaticOperationSchema = (
+    23,
+    n0,
+    _DCSH,
+    0,
+    DESCRIBE_CHANGE_SET_HOOKS_INPUT,
+    DESCRIBE_CHANGE_SET_HOOKS_OUTPUT,
+    (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),
+)
+
 REASON: StaticSchema = (3, n0, _Rea, 0)
 
 EXPORT_NAME: StaticSchema = (3, n0, _EN, 0)
+
+FAILED_STACK_INSTANCES_COUNT: StaticSchema = (7, n0, _FSIC, 0)
+
+STACK_SET_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSS,
+    0,
+    (_ACTIVE, _DELETED),
+    ((-1, {_sV: _ACTIVE}), (-1, {_sV: _DELETED})),
+)
 
 STACK_SET_NAME_OR_ID: StaticSchema = (3, n0, _SSNOI, 0)
 

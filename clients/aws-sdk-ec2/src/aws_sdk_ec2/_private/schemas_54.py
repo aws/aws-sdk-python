@@ -81,7 +81,6 @@ _IIm = "ImageId"
 _NCI = "NetworkCardIndex"
 _EQC = "EnaQueueCount"
 _DI = "DeviceIndex"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _DOT = "DeleteOnTermination"
 _vIo = "volumeId"
@@ -218,6 +217,7 @@ _RIeq = "RequesterId"
 _rIeq = "requesterId"
 _SDC = "SourceDestCheck"
 _sDC = "sourceDestCheck"
+_mR = "maxRules"
 _Bl = "Blackhole"
 _VCIp = "VpnConnectionId"
 _Attr = "Attribute"
@@ -234,6 +234,8 @@ _rIa = "ramdiskId"
 _attr = "attribute"
 _rIes = "reservationId"
 _SGRIe = "SecurityGroupRuleIds"
+_MRUa = "MaxRulesUpdate"
+_mRU = "maxRulesUpdate"
 _ATddre = "AddressingType"
 _aTddr = "addressingType"
 _SPpo = "SpotPrice"
@@ -331,6 +333,12 @@ _RNIAI = "ResetNetworkInterfaceAttributeInput"
 _cRNIAR = "com.amazonaws.ec2#ResetNetworkInterfaceAttributeRequest"
 _RNIAO = "ResetNetworkInterfaceAttributeOutput"
 _RNIA = "ResetNetworkInterfaceAttribute"
+_SGAN = "SecurityGroupAttributeName"
+_RSGAI = "ResetSecurityGroupAttributeInput"
+_cRSGAR = "com.amazonaws.ec2#ResetSecurityGroupAttributeRequest"
+_RSGAO = "ResetSecurityGroupAttributeOutput"
+_cRSGARo = "com.amazonaws.ec2#ResetSecurityGroupAttributeResult"
+_RSGA = "ResetSecurityGroupAttribute"
 _RSAI = "ResetSnapshotAttributeInput"
 _cRSAR = "com.amazonaws.ec2#ResetSnapshotAttributeRequest"
 _RSAO = "ResetSnapshotAttributeOutput"
@@ -542,12 +550,12 @@ REPORT_INSTANCE_STATUS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.INSTANCE_ID_STRING_LIST,
-            {_aQN: _II, _sN: _iI, _sO: None, _smi: None},
+            {_aQN: _II, _sO: None, _sN: _iI, _smi: None},
         ),
-        (REPORT_STATUS_TYPE, {_aQN: _Sta, _sN: _sta, _sO: None, _smi: None}),
+        (REPORT_STATUS_TYPE, {_aQN: _Sta, _sO: None, _sN: _sta, _smi: None}),
         (lambda: schemas.DATE_TIME, {_aQN: _ST, _sN: _sTt}),
         (lambda: schemas.DATE_TIME, {_aQN: _ETnd, _sN: _eTnd}),
-        (REASON_CODES_LIST, {_aQN: _RCeas, _sN: _rCea, _sO: None, _smi: None}),
+        (REASON_CODES_LIST, {_aQN: _RCeas, _sO: None, _sN: _rCea, _smi: None}),
         (REPORT_INSTANCE_STATUS_REQUEST_DESCRIPTION, {_aQN: _Des, _sN: _desc}),
     ),
 )
@@ -574,7 +582,7 @@ REQUEST_SPOT_FLEET_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_CONFIG_DATA,
-            {_aQN: _SFRC, _sN: _sFRC, _sO: None, _smi: None},
+            {_aQN: _SFRC, _sO: None, _sN: _sFRC, _smi: None},
         ),
     ),
 )
@@ -844,10 +852,10 @@ RESET_INSTANCE_ATTRIBUTE_INPUT: StaticSchema = (
     (_DR, _II, _Attr),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (
             lambda: schemas.INSTANCE_ATTRIBUTE_NAME,
-            {_aQN: _Attr, _sN: _attr, _sO: None, _smi: None},
+            {_aQN: _Attr, _sO: None, _sN: _attr, _smi: None},
         ),
     ),
 )
@@ -879,7 +887,7 @@ RESET_NETWORK_INTERFACE_ATTRIBUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _SDC, _sN: _sDC}),
     ),
@@ -899,6 +907,50 @@ RESET_NETWORK_INTERFACE_ATTRIBUTE: StaticOperationSchema = (
     0,
     RESET_NETWORK_INTERFACE_ATTRIBUTE_INPUT,
     RESET_NETWORK_INTERFACE_ATTRIBUTE_OUTPUT,
+    (),
+)
+
+SECURITY_GROUP_ATTRIBUTE_NAME: StaticSchema = (
+    14,
+    n0,
+    _SGAN,
+    0,
+    (_mR,),
+    ((-1, {_sV: _mR}),),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _RSGAI,
+    {_sSI: _cRSGAR, _sm: None},
+    (_GIr, _Attr, _DR),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
+        (SECURITY_GROUP_ATTRIBUTE_NAME, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _RSGAO,
+    {_sSI: _cRSGARo, _smit: None},
+    (_GIr, _MRUa),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.MAX_RULES_UPDATE, {_aQN: _MRUa, _sN: _mRU}),
+    ),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE: StaticOperationSchema = (
+    23,
+    n0,
+    _RSGA,
+    0,
+    RESET_SECURITY_GROUP_ATTRIBUTE_INPUT,
+    RESET_SECURITY_GROUP_ATTRIBUTE_OUTPUT,
     (),
 )
 
@@ -940,7 +992,7 @@ RESTORE_ADDRESS_TO_CLASSIC_INPUT: StaticSchema = (
     (_DR, _PI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _PI, _sN: _pI, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PI, _sO: None, _sN: _pI, _smi: None}),
     ),
 )
 
@@ -1191,7 +1243,7 @@ REVOKE_SECURITY_GROUP_EGRESS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SECURITY_GROUP_ID,
-            {_aQN: _GIr, _sN: _gIr, _sO: None, _smi: None},
+            {_aQN: _GIr, _sO: None, _sN: _gIr, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _SSGN, _sN: _sSGN}),
         (lambda: schemas.STRING, {_aQN: _SSGOI, _sN: _sSGOI}),

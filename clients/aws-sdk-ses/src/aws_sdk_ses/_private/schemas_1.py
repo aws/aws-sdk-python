@@ -8,13 +8,12 @@ from . import schemas
 
 
 n0 = "com.amazonaws.ses"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _AHA = "AddHeaderAction"
-_sm = "smithy.api#required"
 _me = "member"
 _N = "Name"
 _sV = "smithy.api#enumValue"
@@ -162,11 +161,11 @@ INVALID_CLOUD_WATCH_DESTINATION_EXCEPTION: StaticSchema = (
     n0,
     _ICWDE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCloudWatchDestination", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _EDN, _m),
     (
@@ -181,11 +180,11 @@ INVALID_FIREHOSE_DESTINATION_EXCEPTION: StaticSchema = (
     n0,
     _IFDE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidFirehoseDestination", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _EDN, _m),
     (
@@ -200,11 +199,11 @@ INVALID_SNS_DESTINATION_EXCEPTION: StaticSchema = (
     n0,
     _ISNSDE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSNSDestination", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _EDN, _m),
     (
@@ -260,11 +259,11 @@ INVALID_TRACKING_OPTIONS_EXCEPTION: StaticSchema = (
     n0,
     _ITOE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidTrackingOptions", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -275,11 +274,11 @@ TRACKING_OPTIONS_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _TOAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TrackingOptionsAlreadyExistsException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _m),
     ((lambda: schemas.CONFIGURATION_SET_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -340,11 +339,11 @@ CUSTOM_VERIFICATION_EMAIL_INVALID_CONTENT_EXCEPTION: StaticSchema = (
     n0,
     _CVEICE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CustomVerificationEmailInvalidContent", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -355,14 +354,14 @@ CUSTOM_VERIFICATION_EMAIL_TEMPLATE_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _CVETAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "CustomVerificationEmailTemplateAlreadyExists",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CVETN, _m),
     ((TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -373,11 +372,11 @@ FROM_EMAIL_ADDRESS_NOT_VERIFIED_EXCEPTION: StaticSchema = (
     n0,
     _FEANVE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "FromEmailAddressNotVerified", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_FEA, _m),
     ((FROM_ADDRESS, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -601,11 +600,11 @@ INVALID_LAMBDA_FUNCTION_EXCEPTION: StaticSchema = (
     n0,
     _ILFE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidLambdaFunction", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_FAu, _m),
     ((lambda: schemas.AMAZON_RESOURCE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -616,11 +615,11 @@ INVALID_S3_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _ISCE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidS3Configuration", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_Bu, _m),
     ((S3_BUCKET_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -631,9 +630,9 @@ INVALID_SNS_TOPIC_EXCEPTION: StaticSchema = (
     n0,
     _ISTE,
     {
+        _aQE: MappingProxyType({"code": "InvalidSnsTopic", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSnsTopic", "httpResponseCode": 400}),
     },
     (_To, _m),
     ((lambda: schemas.AMAZON_RESOURCE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -713,9 +712,9 @@ INVALID_TEMPLATE_EXCEPTION: StaticSchema = (
     n0,
     _ITE,
     {
+        _aQE: MappingProxyType({"code": "InvalidTemplate", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidTemplate", "httpResponseCode": 400}),
     },
     (_TN, _m),
     ((TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -750,14 +749,14 @@ CUSTOM_VERIFICATION_EMAIL_TEMPLATE_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _CVETDNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "CustomVerificationEmailTemplateDoesNotExist",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CVETN, _m),
     ((TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -835,11 +834,11 @@ EVENT_DESTINATION_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _EDDNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDestinationDoesNotExist", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _EDN, _m),
     (
@@ -854,11 +853,11 @@ TEMPLATE_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _TDNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TemplateDoesNotExist", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_TN, _m),
     ((TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),

@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -219,8 +217,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CREATE_BROKER",
     "CREATE_CONFIGURATION",
@@ -248,28 +247,120 @@ _operation_names = (
     "UPDATE_CONFIGURATION",
     "UPDATE_USER",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "ActionRequired",
+    "AuthenticationStrategy",
+    "AvailabilityZone",
+    "BadRequestException",
+    "BrokerEngineType",
+    "BrokerInstance",
+    "BrokerInstanceOption",
+    "BrokerState",
+    "BrokerStorageType",
+    "BrokerSummary",
+    "ChangeType",
+    "Configuration",
+    "ConfigurationId",
+    "ConfigurationRevision",
+    "Configurations",
+    "ConflictException",
+    "CreateBrokerInput",
+    "CreateBrokerOutput",
+    "CreateConfigurationInput",
+    "CreateConfigurationOutput",
+    "CreateTagsInput",
+    "CreateTagsOutput",
+    "CreateUserInput",
+    "CreateUserOutput",
+    "DataReplicationCounterpart",
+    "DataReplicationMetadataOutput",
+    "DataReplicationMode",
+    "DayOfWeek",
+    "DeleteBrokerInput",
+    "DeleteBrokerOutput",
+    "DeleteConfigurationInput",
+    "DeleteConfigurationOutput",
+    "DeleteTagsInput",
+    "DeleteTagsOutput",
+    "DeleteUserInput",
+    "DeleteUserOutput",
+    "DeploymentMode",
+    "DescribeBrokerEngineTypesInput",
+    "DescribeBrokerEngineTypesOutput",
+    "DescribeBrokerInput",
+    "DescribeBrokerInstanceOptionsInput",
+    "DescribeBrokerInstanceOptionsOutput",
+    "DescribeBrokerOutput",
+    "DescribeConfigurationInput",
+    "DescribeConfigurationOutput",
+    "DescribeConfigurationRevisionInput",
+    "DescribeConfigurationRevisionOutput",
+    "DescribeSharedResourcesInput",
+    "DescribeSharedResourcesOutput",
+    "DescribeUserInput",
+    "DescribeUserOutput",
+    "EncryptionOptions",
+    "EngineType",
+    "EngineVersion",
+    "ForbiddenException",
+    "InternalServerErrorException",
+    "LdapServerMetadataInput",
+    "LdapServerMetadataOutput",
+    "ListBrokersInput",
+    "ListBrokersOutput",
+    "ListConfigurationRevisionsInput",
+    "ListConfigurationRevisionsOutput",
+    "ListConfigurationsInput",
+    "ListConfigurationsOutput",
+    "ListTagsInput",
+    "ListTagsOutput",
+    "ListUsersInput",
+    "ListUsersOutput",
+    "Logs",
+    "LogsSummary",
+    "NotFoundException",
+    "PendingLogs",
+    "PromoteInput",
+    "PromoteMode",
+    "PromoteOutput",
+    "RebootBrokerInput",
+    "RebootBrokerOutput",
+    "ResourceShareError",
+    "SanitizationWarning",
+    "SanitizationWarningReason",
+    "SharedResource",
+    "SharedResourceError",
+    "SharedResourceErrorCode",
+    "SharedResourceStatus",
+    "SharedResourceType",
+    "UnauthorizedException",
+    "UpdateBrokerInput",
+    "UpdateBrokerOutput",
+    "UpdateConfigurationInput",
+    "UpdateConfigurationOutput",
+    "UpdateUserInput",
+    "UpdateUserOutput",
+    "User",
+    "UserPendingChanges",
+    "UserSummary",
+    "WeeklyStartTime",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["CREATE_BROKER"] = (

@@ -16,9 +16,9 @@ _AIMU = "AbortIncompleteMultipartUpload"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _B = "Bucket"
-_sP = "smithy.rules#contextParam"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _K = "Key"
 _sQ = "smithy.api#httpQuery"
 _sH = "smithy.api#httpHeader"
@@ -40,7 +40,6 @@ _De = "Destination"
 _ACT = "AccessControlTranslation"
 _APAc = "AccessPointArn"
 _sFm = "smithy.api#xmlFlattened"
-_sPm = "smithy.api#httpPayload"
 _Ex = "Expiration"
 _SC = "StorageClass"
 _SI = "STANDARD_IA"
@@ -72,7 +71,6 @@ _Fi = "Filter"
 _Ru = "Rules"
 _Rul = "Rule"
 _Dat = "Date"
-_LRAO = "LifecycleRuleAndOperator"
 _OSGT = "ObjectSizeGreaterThan"
 _OSLT = "ObjectSizeLessThan"
 _LRF = "LifecycleRuleFilter"
@@ -297,23 +295,14 @@ _EOR = "ExistingObjectReplication"
 _RPL = "ReplicationPrefixList"
 _RROO = "ReplicationRuleOrOperator"
 _Pre = "Prefixes"
+_RRNO = "ReplicationRuleNotOperator"
+_Or = "Or"
+_RRAO = "ReplicationRuleAndOperator"
+_No = "Not"
+_RRF = "ReplicationRuleFilter"
 _RCe = "ReplicationConfiguration"
 _GBRO = "GetBucketReplicationOutput"
 _GBR = "GetBucketReplication"
-
-LIFECYCLE_RULE_AND_OPERATOR: StaticSchema = (
-    18,
-    n0,
-    _LRAO,
-    0,
-    (_Pr, _Tags, _OSGT, _OSLT),
-    (
-        (lambda: schemas.PREFIX, 0),
-        (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
-        (lambda: schemas.OBJECT_SIZE_GREATER_THAN_BYTES, 0),
-        (lambda: schemas.OBJECT_SIZE_LESS_THAN_BYTES, 0),
-    ),
-)
 
 LIFECYCLE_RULE_FILTER: StaticSchema = (
     18,
@@ -326,7 +315,7 @@ LIFECYCLE_RULE_FILTER: StaticSchema = (
         (lambda: schemas.TAG, 0),
         (lambda: schemas.OBJECT_SIZE_GREATER_THAN_BYTES, 0),
         (lambda: schemas.OBJECT_SIZE_LESS_THAN_BYTES, 0),
-        (LIFECYCLE_RULE_AND_OPERATOR, 0),
+        (lambda: schemas.LIFECYCLE_RULE_AND_OPERATOR, 0),
     ),
 )
 
@@ -411,8 +400,8 @@ LIFECYCLE_RULE: StaticSchema = (
         (lambda: schemas.PREFIX, 0),
         (LIFECYCLE_RULE_FILTER, 0),
         (EXPIRATION_STATUS, 1),
-        (TRANSITION_LIST, {_sN: _Tr, _sFm: None}),
-        (NONCURRENT_VERSION_TRANSITION_LIST, {_sN: _NVT, _sFm: None}),
+        (TRANSITION_LIST, {_sFm: None, _sN: _Tr}),
+        (NONCURRENT_VERSION_TRANSITION_LIST, {_sFm: None, _sN: _NVT}),
         (NONCURRENT_VERSION_EXPIRATION, 0),
         (lambda: schemas.ABORT_INCOMPLETE_MULTIPART_UPLOAD, 0),
     ),
@@ -438,7 +427,7 @@ GET_BUCKET_LOCATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -458,11 +447,11 @@ GET_BUCKET_LOCATION: StaticOperationSchema = (
     n0,
     _GBL,
     {
+        _aUXO: None,
+        _smith: MappingProxyType({"method": "GET", "uri": "/?location", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "GET", "uri": "/?location", "code": 200}),
-        _aUXO: None,
     },
     GET_BUCKET_LOCATION_INPUT,
     GET_BUCKET_LOCATION_OUTPUT,
@@ -478,7 +467,7 @@ GET_BUCKET_LOGGING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -498,10 +487,10 @@ GET_BUCKET_LOGGING: StaticOperationSchema = (
     n0,
     _GBLe,
     {
+        _smith: MappingProxyType({"method": "GET", "uri": "/?logging", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "GET", "uri": "/?logging", "code": 200}),
     },
     GET_BUCKET_LOGGING_INPUT,
     GET_BUCKET_LOGGING_OUTPUT,
@@ -597,7 +586,7 @@ GET_BUCKET_METADATA_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -617,11 +606,11 @@ GET_BUCKET_METADATA_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GBMC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?metadataConfiguration", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_METADATA_CONFIGURATION_INPUT,
@@ -748,7 +737,7 @@ GET_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -768,11 +757,11 @@ GET_BUCKET_METADATA_TABLE_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GBMTC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?metadataTable", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_METADATA_TABLE_CONFIGURATION_INPUT,
@@ -825,7 +814,7 @@ GET_BUCKET_METRICS_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.METRICS_ID, {_sQ: _i, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
@@ -846,15 +835,15 @@ GET_BUCKET_METRICS_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GBMCe,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/?metrics&x-id=GetBucketMetricsConfiguration",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_METRICS_CONFIGURATION_INPUT,
@@ -870,7 +859,7 @@ METRICS_AND_OPERATOR: StaticSchema = (
     (_Pr, _Tags, _APAc),
     (
         (lambda: schemas.PREFIX, 0),
-        (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
+        (lambda: schemas.TAG_SET, {_sFm: None, _sN: _Tag}),
         (lambda: schemas.ACCESS_POINT_ARN, 0),
     ),
 )
@@ -907,7 +896,7 @@ GET_BUCKET_NOTIFICATION_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -920,9 +909,9 @@ GET_BUCKET_NOTIFICATION_CONFIGURATION_OUTPUT: StaticSchema = (
     {_sSI: _cNC, _smi: None},
     (_TCo, _QCu, _LFCa, _EBC),
     (
-        (lambda: TOPIC_CONFIGURATION_LIST, {_sN: _TC, _sFm: None}),
-        (lambda: QUEUE_CONFIGURATION_LIST, {_sN: _QC, _sFm: None}),
-        (lambda: LAMBDA_FUNCTION_CONFIGURATION_LIST, {_sN: _CFC, _sFm: None}),
+        (lambda: TOPIC_CONFIGURATION_LIST, {_sFm: None, _sN: _TC}),
+        (lambda: QUEUE_CONFIGURATION_LIST, {_sFm: None, _sN: _QC}),
+        (lambda: LAMBDA_FUNCTION_CONFIGURATION_LIST, {_sFm: None, _sN: _CFC}),
         (lambda: EVENT_BRIDGE_CONFIGURATION, 0),
     ),
 )
@@ -932,11 +921,11 @@ GET_BUCKET_NOTIFICATION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GBNC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?notification", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_NOTIFICATION_CONFIGURATION_INPUT,
@@ -1057,7 +1046,7 @@ S3_KEY_FILTER: StaticSchema = (
     _SKF,
     0,
     (_FRi,),
-    ((FILTER_RULE_LIST, {_sN: _FR, _sFm: None}),),
+    ((FILTER_RULE_LIST, {_sFm: None, _sN: _FR}),),
 )
 
 NOTIFICATION_CONFIGURATION_FILTER: StaticSchema = (
@@ -1082,7 +1071,7 @@ LAMBDA_FUNCTION_CONFIGURATION: StaticSchema = (
     (
         (NOTIFICATION_ID, 0),
         (LAMBDA_FUNCTION_ARN, {_sN: _CF, _sm: None}),
-        (EVENT_LIST, {_sN: _Ev, _sFm: None, _sm: None}),
+        (EVENT_LIST, {_sFm: None, _sN: _Ev, _sm: None}),
         (NOTIFICATION_CONFIGURATION_FILTER, 0),
     ),
 )
@@ -1107,7 +1096,7 @@ QUEUE_CONFIGURATION: StaticSchema = (
     (
         (NOTIFICATION_ID, 0),
         (QUEUE_ARN, {_sN: _Qu, _sm: None}),
-        (EVENT_LIST, {_sN: _Ev, _sFm: None, _sm: None}),
+        (EVENT_LIST, {_sFm: None, _sN: _Ev, _sm: None}),
         (NOTIFICATION_CONFIGURATION_FILTER, 0),
     ),
 )
@@ -1132,7 +1121,7 @@ TOPIC_CONFIGURATION: StaticSchema = (
     (
         (NOTIFICATION_ID, 0),
         (TOPIC_ARN, {_sN: _To, _sm: None}),
-        (EVENT_LIST, {_sN: _Ev, _sFm: None, _sm: None}),
+        (EVENT_LIST, {_sFm: None, _sN: _Ev, _sm: None}),
         (NOTIFICATION_CONFIGURATION_FILTER, 0),
     ),
 )
@@ -1155,7 +1144,7 @@ GET_BUCKET_OWNERSHIP_CONTROLS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1175,11 +1164,11 @@ GET_BUCKET_OWNERSHIP_CONTROLS: StaticOperationSchema = (
     n0,
     _GBOC,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?ownershipControls", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_OWNERSHIP_CONTROLS_INPUT,
@@ -1211,7 +1200,7 @@ OWNERSHIP_CONTROLS: StaticSchema = (
     _OC,
     0,
     (_Ru,),
-    ((OWNERSHIP_CONTROLS_RULES, {_sN: _Rul, _sFm: None, _sm: None}),),
+    ((OWNERSHIP_CONTROLS_RULES, {_sFm: None, _sN: _Rul, _sm: None}),),
 )
 
 GET_BUCKET_POLICY_INPUT: StaticSchema = (
@@ -1223,7 +1212,7 @@ GET_BUCKET_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1243,10 +1232,10 @@ GET_BUCKET_POLICY: StaticOperationSchema = (
     n0,
     _GBP,
     {
+        _smith: MappingProxyType({"method": "GET", "uri": "/?policy", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "GET", "uri": "/?policy", "code": 200}),
     },
     GET_BUCKET_POLICY_INPUT,
     GET_BUCKET_POLICY_OUTPUT,
@@ -1264,7 +1253,7 @@ GET_BUCKET_POLICY_STATUS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1284,11 +1273,11 @@ GET_BUCKET_POLICY_STATUS: StaticOperationSchema = (
     n0,
     _GBPS,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?policyStatus", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_POLICY_STATUS_INPUT,
@@ -1309,7 +1298,7 @@ GET_BUCKET_REPLICATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1329,11 +1318,11 @@ GET_BUCKET_REPLICATION: StaticOperationSchema = (
     n0,
     _GBR,
     {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "GET", "uri": "/?replication", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_REPLICATION_INPUT,
@@ -1479,7 +1468,47 @@ REPLICATION_RULE_OR_OPERATOR: StaticSchema = (
     0,
     (_Pre, _Tags),
     (
-        (REPLICATION_PREFIX_LIST, {_sN: _Pr, _sFm: None}),
-        (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
+        (REPLICATION_PREFIX_LIST, {_sFm: None, _sN: _Pr}),
+        (lambda: schemas.TAG_SET, {_sFm: None, _sN: _Tag}),
+    ),
+)
+
+REPLICATION_RULE_NOT_OPERATOR: StaticSchema = (
+    18,
+    n0,
+    _RRNO,
+    0,
+    (_Pr, _Tag, _Or),
+    (
+        (lambda: schemas.PREFIX, 0),
+        (lambda: schemas.TAG, 0),
+        (REPLICATION_RULE_OR_OPERATOR, 0),
+    ),
+)
+
+REPLICATION_RULE_AND_OPERATOR: StaticSchema = (
+    18,
+    n0,
+    _RRAO,
+    0,
+    (_Pr, _Tags, _No),
+    (
+        (lambda: schemas.PREFIX, 0),
+        (lambda: schemas.TAG_SET, {_sFm: None, _sN: _Tag}),
+        (REPLICATION_RULE_NOT_OPERATOR, 0),
+    ),
+)
+
+REPLICATION_RULE_FILTER: StaticSchema = (
+    18,
+    n0,
+    _RRF,
+    0,
+    (_Pr, _Tag, _A, _No),
+    (
+        (lambda: schemas.PREFIX, 0),
+        (lambda: schemas.TAG, 0),
+        (REPLICATION_RULE_AND_OPERATOR, 0),
+        (REPLICATION_RULE_NOT_OPERATOR, 0),
     ),
 )

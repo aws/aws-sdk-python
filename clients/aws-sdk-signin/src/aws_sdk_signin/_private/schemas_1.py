@@ -14,7 +14,6 @@ _c = "client"
 _e = "error"
 _sm = "smithy.api#required"
 _m = "message"
-_smi = "smithy.api#sensitive"
 _sN = "smithy.api#jsonName"
 _sA = "sessionArn"
 _me = "member"
@@ -22,8 +21,8 @@ _smit = "smithy.api#input"
 _pA = "principalArn"
 _smith = "smithy.api#output"
 _sE = "smithy.api#httpError"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
+_sCP = "smithy.rules#staticContextParams"
 _C = "Condition"
 _k = "key"
 _v = "value"
@@ -44,7 +43,6 @@ _SI = "StatementId"
 _DRPSI = "DeleteResourcePermissionStatementInput"
 _sI = "statementId"
 _cT = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
 _DRPSO = "DeleteResourcePermissionStatementOutput"
 _DRPS = "DeleteResourcePermissionStatement"
 _EP = "ExcludedPrincipal"
@@ -156,8 +154,7 @@ _ROATWIAMO = "RevokeOAuth2TokenWithIAMOutput"
 _cROATWIAMRo = "com.amazonaws.signin#RevokeOAuth2TokenWithIAMResponse"
 _ROATWIAM = "RevokeOAuth2TokenWithIAM"
 _Si = "Signin"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 DELETE_CONSOLE_AUTHORIZATION_CONFIGURATION_INPUT: StaticSchema = (
@@ -183,10 +180,10 @@ DELETE_CONSOLE_AUTHORIZATION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DCAC,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/delete-console-authorization-configuration"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     DELETE_CONSOLE_AUTHORIZATION_CONFIGURATION_INPUT,
     DELETE_CONSOLE_AUTHORIZATION_CONFIGURATION_OUTPUT,
@@ -222,10 +219,10 @@ DELETE_RESOURCE_PERMISSION_STATEMENT: StaticOperationSchema = (
     n0,
     _DRPS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/delete-resource-permission-statement"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     DELETE_RESOURCE_PERMISSION_STATEMENT_INPUT,
     DELETE_RESOURCE_PERMISSION_STATEMENT_OUTPUT,
@@ -263,10 +260,10 @@ GET_CONSOLE_AUTHORIZATION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GCAC,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/get-console-authorization-configuration"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     GET_CONSOLE_AUTHORIZATION_CONFIGURATION_INPUT,
     GET_CONSOLE_AUTHORIZATION_CONFIGURATION_OUTPUT,
@@ -295,8 +292,8 @@ GET_RESOURCE_POLICY: StaticOperationSchema = (
     n0,
     _GRP,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType({"method": "POST", "uri": "/get-resource-policy"}),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     GET_RESOURCE_POLICY_INPUT,
     GET_RESOURCE_POLICY_OUTPUT,
@@ -375,8 +372,8 @@ GET_SESSION: StaticOperationSchema = (
     n0,
     _GS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType({"method": "POST", "uri": "/get-session"}),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     GET_SESSION_INPUT,
     GET_SESSION_OUTPUT,
@@ -444,10 +441,10 @@ INTROSPECT_O_AUTH2_TOKEN_WITH_IAM: StaticOperationSchema = (
     n0,
     _IOATWIAM,
     {
-        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v1/introspect?x-amz-client-auth-method=iam"}
         ),
+        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
     },
     INTROSPECT_O_AUTH2_TOKEN_WITH_IAM_INPUT,
     INTROSPECT_O_AUTH2_TOKEN_WITH_IAM_OUTPUT,
@@ -484,10 +481,10 @@ LIST_RESOURCE_PERMISSION_STATEMENTS: StaticOperationSchema = (
     n0,
     _LRPS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/list-resource-permission-statements"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     LIST_RESOURCE_PERMISSION_STATEMENTS_INPUT,
     LIST_RESOURCE_PERMISSION_STATEMENTS_OUTPUT,
@@ -551,8 +548,8 @@ LIST_SESSIONS: StaticOperationSchema = (
     n0,
     _LS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType({"method": "POST", "uri": "/list-sessions"}),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     LIST_SESSIONS_INPUT,
     LIST_SESSIONS_OUTPUT,
@@ -608,10 +605,10 @@ PUT_CONSOLE_AUTHORIZATION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _PCAC,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/put-console-authorization-configuration"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     PUT_CONSOLE_AUTHORIZATION_CONFIGURATION_INPUT,
     PUT_CONSOLE_AUTHORIZATION_CONFIGURATION_OUTPUT,
@@ -667,10 +664,10 @@ PUT_RESOURCE_PERMISSION_STATEMENT: StaticOperationSchema = (
     n0,
     _PRPS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/put-resource-permission-statement"}
         ),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     PUT_RESOURCE_PERMISSION_STATEMENT_INPUT,
     PUT_RESOURCE_PERMISSION_STATEMENT_OUTPUT,
@@ -716,10 +713,10 @@ REVOKE_O_AUTH2_TOKEN_WITH_IAM: StaticOperationSchema = (
     n0,
     _ROATWIAM,
     {
-        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v1/revoke?x-amz-client-auth-method=iam"}
         ),
+        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
     },
     REVOKE_O_AUTH2_TOKEN_WITH_IAM_INPUT,
     REVOKE_O_AUTH2_TOKEN_WITH_IAM_OUTPUT,
@@ -736,8 +733,7 @@ SIGNIN: StaticSchema = (
     n0,
     _Si,
     {
-        _aw: MappingProxyType({"name": "signin"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {"sdkId": "Signin", "arnNamespace": "signin", "endpointPrefix": "signin"}
         ),
         _aJ: None,

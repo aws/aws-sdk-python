@@ -56,7 +56,9 @@ if TYPE_CHECKING:
         AdminUpdateDeviceStatusOutput,
         AdminUpdateUserAttributesOutput,
         AdminUserGlobalSignOutOutput,
+        AssociateManagedLoginBrandingOutput,
         AssociateSoftwareTokenOutput,
+        AssociateTermsOutput,
         CancelPointInTimeRecoveryOutput,
         ChangePasswordOutput,
         CompleteWebAuthnRegistrationOutput,
@@ -101,6 +103,8 @@ if TYPE_CHECKING:
         DescribeUserPoolClientOutput,
         DescribeUserPoolDomainOutput,
         DescribeUserPoolOutput,
+        DisassociateManagedLoginBrandingOutput,
+        DisassociateTermsOutput,
         ForgetDeviceOutput,
         ForgotPasswordOutput,
         GetCSVHeaderOutput,
@@ -128,9 +132,12 @@ if TYPE_CHECKING:
         ListDevicesOutput,
         ListGroupsOutput,
         ListIdentityProvidersOutput,
+        ListManagedLoginBrandingAssociationsOutput,
+        ListManagedLoginBrandingsOutput,
         ListPointInTimeRecoveriesOutput,
         ListResourceServersOutput,
         ListTagsForResourceOutput,
+        ListTermsAssociationsOutput,
         ListTermsOutput,
         ListUserImportJobsOutput,
         ListUserPoolClientSecretsOutput,
@@ -206,16 +213,14 @@ class AsyncCognitoIdentityProviderClient(
     with operations in the Amazon Cognito user pools API as any of the
     following subjects.
 
-    1.  An administrator who wants to configure user pools, app clients,
-        users, groups, or other user pool functions.
-
-    2.  A server-side app, like a web application, that wants to use its
-        Amazon Web Services privileges to manage, authenticate, or authorize
-        a user.
-
-    3.  A client-side app, like a mobile app, that wants to make
-        unauthenticated requests to manage, authenticate, or authorize a
-        user.
+    1. An administrator who wants to configure user pools, app clients,
+       users, groups, or other user pool functions.
+    2. A server-side app, like a web application, that wants to use its
+       Amazon Web Services privileges to manage, authenticate, or authorize
+       a user.
+    3. A client-side app, like a mobile app, that wants to make
+       unauthenticated requests to manage, authenticate, or authorize a
+       user.
 
     For more information, see [Understanding API, OIDC, and managed login
     pages
@@ -269,18 +274,17 @@ class AsyncCognitoIdentityProviderClient(
         attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -325,6 +329,9 @@ class AsyncCognitoIdentityProviderClient(
         Creates a new client secret for an existing confidential user pool app
         client. Supports up to 2 active secrets per app client for zero-downtime
         credential rotation workflows.
+
+        `DescribeUserPoolClient` and `UpdateUserPoolClient` don't return secrets
+        that you add with this operation.
 
         Args:
             plugins:
@@ -371,18 +378,17 @@ class AsyncCognitoIdentityProviderClient(
         `cognito:groups` claim to their access and identity tokens.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -433,18 +439,17 @@ class AsyncCognitoIdentityProviderClient(
         operation on the back end.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         To configure your user pool to require administrative confirmation of
         users, set `AllowAdminCreateUserOnly` to `true` in a `CreateUserPool` or
@@ -505,44 +510,45 @@ class AsyncCognitoIdentityProviderClient(
         `FORCE_CHANGE_PASSWORD` state until they sign in and set their password.
         Your invitation message template must have the `{####}` password
         placeholder if your users have passwords. If your template doesn't have
-        this placeholder, Amazon Cognito doesn't deliver the invitation
-        message. In this case, you must update your message template and resend
-        the password with a new `AdminCreateUser` request with a `MessageAction`
+        this placeholder, Amazon Cognito doesn't deliver the invitation message.
+        In this case, you must update your message template and resend the
+        password with a new `AdminCreateUser` request with a `MessageAction`
         value of `RESEND`.
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -593,18 +599,17 @@ class AsyncCognitoIdentityProviderClient(
         one.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -648,18 +653,17 @@ class AsyncCognitoIdentityProviderClient(
         Deletes a user profile in your user pool.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -706,18 +710,17 @@ class AsyncCognitoIdentityProviderClient(
         receives will no longer have the deleted attributes.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -789,18 +792,17 @@ class AsyncCognitoIdentityProviderClient(
         their SAML assertion.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -846,18 +848,17 @@ class AsyncCognitoIdentityProviderClient(
         `ListUsers` API requests.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -902,18 +903,17 @@ class AsyncCognitoIdentityProviderClient(
         disabled.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -961,18 +961,17 @@ class AsyncCognitoIdentityProviderClient(
         devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1018,18 +1017,17 @@ class AsyncCognitoIdentityProviderClient(
         devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1077,18 +1075,17 @@ class AsyncCognitoIdentityProviderClient(
         the purpose of billing.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1133,24 +1130,22 @@ class AsyncCognitoIdentityProviderClient(
         Lists the authentication options for a user in a user pool. Returns the
         following:
 
-        1.  The user's multi-factor authentication (MFA) preferences.
-
-        2.  The user's options for choice-based authentication with the
-            `USER_AUTH` flow.
+        1. The user's multi-factor authentication (MFA) preferences.
+        2. The user's options for choice-based authentication with the
+           `USER_AUTH` flow.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1199,38 +1194,39 @@ class AsyncCognitoIdentityProviderClient(
         flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html).
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1286,23 +1282,24 @@ class AsyncCognitoIdentityProviderClient(
 
         Note:
             The maximum number of federated identities linked to a user is five.
+
         Warning:
-            Because this API allows a user with an external federated identity to
-            sign in as a local user, it is critical that it only be used with
+            Because this API allows a user with an external federated identity
+            to sign in as a local user, it is critical that it only be used with
             external IdPs and linked attributes that you trust.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1344,25 +1341,24 @@ class AsyncCognitoIdentityProviderClient(
     ) -> AdminListDevicesOutput:
         """
         Lists a user's registered devices. Remembered devices are used in
-        authentication services where you offer a \"Remember me\" option for
-        users who you want to permit to sign in without MFA from a trusted
-        device. Users can bypass MFA while your application performs device SRP
+        authentication services where you offer a \"Remember me\" option for users
+        who you want to permit to sign in without MFA from a trusted device.
+        Users can bypass MFA while your application performs device SRP
         authentication on the back end. For more information, see [Working with
         devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1411,18 +1407,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1534,18 +1529,17 @@ class AsyncCognitoIdentityProviderClient(
         history](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-event-user-history).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1709,18 +1703,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1762,7 +1755,7 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.AdminResetUserPasswordInputDict],
     ) -> AdminResetUserPasswordOutput:
         """
-        Begins the password reset process. Sets the requested user's account
+        Begins the password reset process. Sets the requested user’s account
         into a `RESET_REQUIRED` status, and sends them a password-reset code.
         Your user pool also sends the user a notification with a reset code and
         the information that their password has been reset. At sign-in, your
@@ -1773,38 +1766,39 @@ class AsyncCognitoIdentityProviderClient(
         recovery configured.
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1858,38 +1852,39 @@ class AsyncCognitoIdentityProviderClient(
         triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html).
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -1985,18 +1980,17 @@ class AsyncCognitoIdentityProviderClient(
         MFA option will be returned during sign-in.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2072,18 +2066,17 @@ class AsyncCognitoIdentityProviderClient(
         profile](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation-consolidate-users.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2130,18 +2123,17 @@ class AsyncCognitoIdentityProviderClient(
         (TOTP) software token MFA.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2198,18 +2190,17 @@ class AsyncCognitoIdentityProviderClient(
         a level you don't agree with.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2251,28 +2242,27 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.AdminUpdateDeviceStatusInputDict],
     ) -> AdminUpdateDeviceStatusOutput:
         """
-        Updates the status of a user's device so that it is marked as
-        remembered or not remembered for the purpose of device authentication.
-        Device authentication is a \"remember me\" mechanism that silently
-        completes sign-in from trusted devices with a device key instead of a
+        Updates the status of a user's device so that it is marked as remembered
+        or not remembered for the purpose of device authentication. Device
+        authentication is a \"remember me\" mechanism that silently completes
+        sign-in from trusted devices with a device key instead of a
         user-provided MFA code. This operation changes the status of a device
         without deleting it, so you can enable it again later. For more
         information about device authentication, see [Working with
         devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2326,37 +2316,38 @@ class AsyncCognitoIdentityProviderClient(
         or `phone_number_verified` attribute to `true`.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -2408,20 +2399,20 @@ class AsyncCognitoIdentityProviderClient(
           that you authorize with a signed-out user's access tokens. For more
           information, see [Using the Amazon Cognito user pools API and user
           pool
-          endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
           Amazon Cognito returns an `Access Token has been revoked` error when
           your app attempts to authorize a user pools API request with a revoked
           access token that contains the scope `aws.cognito.signin.user.admin`.
 
         - Amazon Cognito no longer accepts a signed-out user's ID token in a
-          [GetId](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html)
+        [GetId](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html)
           request to an identity pool with `ServerSideTokenCheck` enabled for
           its user pool IdP configuration in
-          [CognitoIdentityProvider](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html).
+        [CognitoIdentityProvider](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html).
 
-        - Amazon Cognito no longer accepts a signed-out user's refresh tokens
-          in refresh requests.
+        - Amazon Cognito no longer accepts a signed-out user's refresh tokens in
+          refresh requests.
 
         Other requests might be valid until your user's token expires. This
         operation doesn't clear the [managed
@@ -2432,18 +2423,17 @@ class AsyncCognitoIdentityProviderClient(
         endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2462,6 +2452,77 @@ class AsyncCognitoIdentityProviderClient(
         return await self._invoke(
             self._select_input(_models.ADMIN_USER_GLOBAL_SIGN_OUT, args, kwargs),
             _models.ADMIN_USER_GLOBAL_SIGN_OUT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def associate_managed_login_branding(
+        self,
+        request: _models.AssociateManagedLoginBrandingInput
+        | _models.AssociateManagedLoginBrandingInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AssociateManagedLoginBrandingOutput: ...
+
+    @_overload
+    async def associate_managed_login_branding(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AssociateManagedLoginBrandingInputDict],
+    ) -> AssociateManagedLoginBrandingOutput:
+        """
+        Assigns an Amazon Cognito managed login branding style to an app client.
+        The app client then displays that style in managed login. You can assign
+        one style to multiple app clients and reuse a single style across your
+        user pool.
+
+        When the app client currently displays another style, this operation
+        moves it to the requested style in one step, so that managed login is
+        never without a style. The style that the app client left remains in
+        your user pool, even when it has no other app clients. You can assign it
+        to app clients again, or delete it.
+
+        When the app client already displays the requested style, this operation
+        changes nothing and returns the existing assignment.
+
+        You can assign a style to a maximum of 100 app clients. For more
+        information about quotas, see [Quotas in Amazon
+        Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AssociateManagedLoginBrandingOutput`.
+        """
+
+    async def associate_managed_login_branding(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AssociateManagedLoginBrandingOutput:
+        return await self._invoke(
+            self._select_input(_models.ASSOCIATE_MANAGED_LOGIN_BRANDING, args, kwargs),
+            _models.ASSOCIATE_MANAGED_LOGIN_BRANDING,
             [],
             plugins,
         )
@@ -2488,18 +2549,18 @@ class AsyncCognitoIdentityProviderClient(
         Begins setup of time-based one-time password (TOTP) multi-factor
         authentication (MFA) for a user, with a unique private key that Amazon
         Cognito generates and returns in the API response. You can authorize an
-        `AssociateSoftwareToken` request with either the user's access token,
-        or a session string from a challenge response that you received from
-        Amazon Cognito.
+        `AssociateSoftwareToken` request with either the user's access token, or
+        a session string from a challenge response that you received from Amazon
+        Cognito.
 
         Note:
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Authorize this action with a signed-in user's access token. It must
         include the scope `aws.cognito.signin.user.admin`.
@@ -2521,6 +2582,84 @@ class AsyncCognitoIdentityProviderClient(
         return await self._invoke(
             self._select_input(_models.ASSOCIATE_SOFTWARE_TOKEN, args, kwargs),
             _models.ASSOCIATE_SOFTWARE_TOKEN,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def associate_terms(
+        self,
+        request: _models.AssociateTermsInput | _models.AssociateTermsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AssociateTermsOutput: ...
+
+    @_overload
+    async def associate_terms(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AssociateTermsInputDict],
+    ) -> AssociateTermsOutput:
+        """
+        Assigns a set of Amazon Cognito terms documents to an app client. The
+        app client then displays links to those documents in the sign-up page of
+        managed login. You can assign one set of terms documents to multiple app
+        clients and reuse a single set across your user pool.
+
+        An app client displays one set of terms documents for each `TermsName`,
+        for example one `terms-of-use` document and one `privacy-policy`
+        document. When the app client is already assigned another set with the
+        same `TermsName`, this operation moves it to the requested set in one
+        step. The set that the app client left remains in your user pool, even
+        when it has no other app clients. You can assign it to app clients
+        again, or delete it.
+
+        When the `TermsName` differs, the app client keeps its existing
+        assignment and gains an additional one.
+
+        When the app client is already assigned the requested terms documents,
+        this operation changes nothing and returns the existing assignment.
+
+        You can assign a set of terms documents to a maximum of 100 app clients.
+        For more information about quotas, see [Quotas in Amazon
+        Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AssociateTermsOutput`.
+        """
+
+    async def associate_terms(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AssociateTermsOutput:
+        return await self._invoke(
+            self._select_input(_models.ASSOCIATE_TERMS, args, kwargs),
+            _models.ASSOCIATE_TERMS,
             [],
             plugins,
         )
@@ -2554,18 +2693,17 @@ class AsyncCognitoIdentityProviderClient(
         You can't cancel a recovery after you start it with a request.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2615,10 +2753,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -2719,10 +2857,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -2771,10 +2909,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -2831,10 +2969,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -2875,25 +3013,24 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.CreateCIMDPolicyInputDict],
     ) -> CreateCIMDPolicyOutput:
         """
-        Creates a Client ID Metadata Document (CIMD) policy for an app client. A
-        CIMD policy lets OAuth clients identify themselves to your user pool
-        with an HTTPS URL as their client ID. Amazon Cognito retrieves the
+        Creates a Client ID Metadata Document (CIMD) policy for an app client.
+        With a CIMD policy, OAuth clients can identify themselves to your user
+        pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the
         client metadata document from that URL and accepts the client only when
         the URL matches one of the URL patterns in the policy.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2939,18 +3076,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -2999,18 +3135,17 @@ class AsyncCognitoIdentityProviderClient(
         sign-in](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3052,9 +3187,13 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.CreateManagedLoginBrandingInputDict],
     ) -> CreateManagedLoginBrandingOutput:
         """
-        Creates a new set of branding settings for a user pool style and
-        associates it with an app client. This operation is the programmatic
-        option for the creation of a new style in the branding editor.
+        Creates a new set of branding settings for a user pool style in Amazon
+        Cognito. This operation programmatically creates a new style in the
+        branding editor.
+
+        To assign the new style to an app client immediately, provide a
+        `ClientId`. To create a style that you want to assign to app clients
+        later, omit `ClientId` and then assign the style with .
 
         Provides values for UI customization in a `Settings` JSON object and
         image files in an `Assets` array. To send the JSON object `Document`
@@ -3071,18 +3210,17 @@ class AsyncCognitoIdentityProviderClient(
         multiple requests, each with a size smaller than the limit.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3131,18 +3269,17 @@ class AsyncCognitoIdentityProviderClient(
         servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3183,10 +3320,14 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.CreateTermsInputDict],
     ) -> CreateTermsOutput:
         """
-        Creates terms documents for the requested app client. When Terms and
-        conditions and Privacy policy documents are configured, the app client
-        displays links to them in the sign-up page of managed login for the app
-        client.
+        Creates terms documents in an Amazon Cognito user pool. When Terms and
+        conditions and Privacy policy documents are configured, an app client
+        that is assigned them displays links to them in the sign-up page of
+        managed login for the app client.
+
+        To assign the new terms documents to an app client immediately, provide
+        a `ClientId`. To create terms documents that you want to assign to app
+        clients later, omit `ClientId` and then assign them with .
 
         You can provide URLs for terms documents in the languages that are
         supported by [managed login
@@ -3204,18 +3345,17 @@ class AsyncCognitoIdentityProviderClient(
         documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3262,18 +3402,17 @@ class AsyncCognitoIdentityProviderClient(
         costs to your Amazon Web Services bill.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3318,41 +3457,43 @@ class AsyncCognitoIdentityProviderClient(
         advanced configuration options.
 
         Warning:
-            If you don't provide a value for an attribute, Amazon Cognito sets it
-            to its default value.
+            If you don't provide a value for an attribute, Amazon Cognito sets
+            it to its default value.
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3400,25 +3541,24 @@ class AsyncCognitoIdentityProviderClient(
         Unlike app clients created in the console, Amazon Cognito doesn't
         automatically assign a branding style to app clients that you configure
         with this API operation. Managed login and classic hosted UI pages
-        aren't available for your client until after you apply a branding
-        style.
+        aren't available for your client until after you apply a branding style.
 
         Warning:
-            If you don't provide a value for an attribute, Amazon Cognito sets it
-            to its default value.
+            If you don't provide a value for an attribute, Amazon Cognito sets
+            it to its default value.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3477,18 +3617,17 @@ class AsyncCognitoIdentityProviderClient(
         domain](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-add-custom-domain.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3536,18 +3675,17 @@ class AsyncCognitoIdentityProviderClient(
         permissions to create user pools in the target Region.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3591,18 +3729,17 @@ class AsyncCognitoIdentityProviderClient(
         Deletes a Client ID Metadata Document (CIMD) policy.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3651,18 +3788,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3710,18 +3846,17 @@ class AsyncCognitoIdentityProviderClient(
         sign-in](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3770,18 +3905,21 @@ class AsyncCognitoIdentityProviderClient(
         domain branding version.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            You can't delete a style that more than one app client displays.
+            Remove the additional assignments with before you delete the style.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3833,18 +3971,17 @@ class AsyncCognitoIdentityProviderClient(
         servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3888,18 +4025,22 @@ class AsyncCognitoIdentityProviderClient(
         Deletes the terms documents with the requested ID from your app client.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            You can't delete terms documents that more than one app client
+            displays. Remove the additional assignments with before you delete
+            the documents.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -3950,10 +4091,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -4006,10 +4147,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -4108,6 +4249,12 @@ class AsyncCognitoIdentityProviderClient(
         Deletes a user pool app client. After you delete an app client, users
         can no longer sign in to the associated application.
 
+        Note:
+            Deleting an app client doesn't delete the managed login branding
+            style or the terms documents that the app client displayed. Those
+            resources remain in your user pool, and you can assign them to other
+            app clients or delete them.
+
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -4150,6 +4297,10 @@ class AsyncCognitoIdentityProviderClient(
         """
         Deletes a specific client secret from a user pool app client. You cannot
         delete the last remaining secret for an app client.
+
+        When you delete the secret that the app client had when you created it,
+        `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer return
+        `ClientSecret` for the app client.
 
         Args:
             plugins:
@@ -4240,18 +4391,17 @@ class AsyncCognitoIdentityProviderClient(
         primary Region.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4303,10 +4453,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -4351,18 +4501,17 @@ class AsyncCognitoIdentityProviderClient(
         policy.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4543,18 +4692,17 @@ class AsyncCognitoIdentityProviderClient(
         or discard it with a request.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4691,18 +4839,17 @@ class AsyncCognitoIdentityProviderClient(
         documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4755,18 +4902,17 @@ class AsyncCognitoIdentityProviderClient(
         denies requests to `DescribeTermsByClient`.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4856,18 +5002,17 @@ class AsyncCognitoIdentityProviderClient(
         programmatically replicate the configuration to another user pool.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4915,19 +5060,27 @@ class AsyncCognitoIdentityProviderClient(
         more information about app clients, see [App
         clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
+        The response includes `ClientSecret` only when Amazon Cognito generated
+        the app client's original secret and you haven't deleted it. The
+        response doesn't include custom secrets that you provided, or secrets
+        that you added with `AddUserPoolClientSecret`. After you delete the
+        original secret with `DeleteUserPoolClientSecret`, the response doesn't
+        include `ClientSecret`. To get the IDs and creation dates of all of an
+        app client's secrets without their values, use
+        `ListUserPoolClientSecrets`.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -4973,24 +5126,24 @@ class AsyncCognitoIdentityProviderClient(
         configuration.
 
         Note:
-            This operation doesn't return results when you query a prefix domain in
-            a secondary Region. Prefix domains are Region-specific and can only be
-            described in the Region where they were created. To describe a prefix
-            domain for a replica user pool, make the request to the primary
-            Region's endpoint.
+            This operation doesn't return results when you query a prefix domain
+            in a secondary Region. Prefix domains are Region-specific and can
+            only be described in the Region where they were created. To describe
+            a prefix domain for a replica user pool, make the request to the
+            primary Region's endpoint.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5009,6 +5162,141 @@ class AsyncCognitoIdentityProviderClient(
         return await self._invoke(
             self._select_input(_models.DESCRIBE_USER_POOL_DOMAIN, args, kwargs),
             _models.DESCRIBE_USER_POOL_DOMAIN,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def disassociate_managed_login_branding(
+        self,
+        request: _models.DisassociateManagedLoginBrandingInput
+        | _models.DisassociateManagedLoginBrandingInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisassociateManagedLoginBrandingOutput: ...
+
+    @_overload
+    async def disassociate_managed_login_branding(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisassociateManagedLoginBrandingInputDict],
+    ) -> DisassociateManagedLoginBrandingOutput:
+        """
+        Removes the assignment of a managed login branding style from an app
+        client. The app client then displays the default Amazon Cognito style in
+        managed login.
+
+        The branding style remains in your user pool, even when the requested
+        app client was its last one. You can assign it to app clients again, or
+        delete it with .
+
+        When the requested app client doesn't display the requested style, this
+        operation changes nothing and succeeds. When the requested style doesn't
+        exist, this operation returns a `ResourceNotFoundException` error.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisassociateManagedLoginBrandingOutput`.
+        """
+
+    async def disassociate_managed_login_branding(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisassociateManagedLoginBrandingOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DISASSOCIATE_MANAGED_LOGIN_BRANDING, args, kwargs
+            ),
+            _models.DISASSOCIATE_MANAGED_LOGIN_BRANDING,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def disassociate_terms(
+        self,
+        request: _models.DisassociateTermsInput | _models.DisassociateTermsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisassociateTermsOutput: ...
+
+    @_overload
+    async def disassociate_terms(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisassociateTermsInputDict],
+    ) -> DisassociateTermsOutput:
+        """
+        Removes the assignment of a set of terms documents from an app client.
+        The sign-up page of managed login for the app client stops displaying
+        links to those documents.
+
+        The terms documents remain in your user pool, even when the requested
+        app client was their last one. You can assign them to app clients again,
+        or delete them with .
+
+        When the requested app client isn't assigned the requested terms
+        documents, this operation changes nothing and succeeds. When the
+        requested terms documents don't exist, this operation returns a
+        `ResourceNotFoundException` error.
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisassociateTermsOutput`.
+        """
+
+    async def disassociate_terms(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisassociateTermsOutput:
+        return await self._invoke(
+            self._select_input(_models.DISASSOCIATE_TERMS, args, kwargs),
+            _models.DISASSOCIATE_TERMS,
             [],
             plugins,
         )
@@ -5043,10 +5331,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -5104,29 +5392,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -5184,10 +5474,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -5238,18 +5528,17 @@ class AsyncCognitoIdentityProviderClient(
         file](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5302,9 +5591,9 @@ class AsyncCognitoIdentityProviderClient(
         If you also present an `ActorToken` that identifies an intermediary
         service, the issued token carries an `act` claim that identifies the
         intermediary, and downstream services can distinguish a user acting
-        directly from an intermediary acting on the user's behalf. If you
-        don't present an `ActorToken`, the issued token appears as if the user
-        acted directly.
+        directly from an intermediary acting on the user's behalf. If you don't
+        present an `ActorToken`, the issued token appears as if the user acted
+        directly.
 
         To use this operation, you must have IAM credentials, or you must
         present the requesting app client's `ClientId` and, if the client has a
@@ -5366,10 +5655,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -5418,18 +5707,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5525,18 +5813,17 @@ class AsyncCognitoIdentityProviderClient(
         logs](https://docs.aws.amazon.com/cognito/latest/developerguide/exporting-quotas-and-usage.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5581,18 +5868,17 @@ class AsyncCognitoIdentityProviderClient(
         Returns the current provisioned limit for a specific API category.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5647,18 +5933,17 @@ class AsyncCognitoIdentityProviderClient(
         requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-signing-encryption.html#cognito-user-pools-SAML-signing).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -5802,10 +6087,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -5857,29 +6142,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -5926,10 +6213,9 @@ class AsyncCognitoIdentityProviderClient(
         Lists the authentication options for the currently signed-in user.
         Returns the following:
 
-        1.  The user's multi-factor authentication (MFA) preferences.
-
-        2.  The user's options for choice-based authentication with the
-            `USER_AUTH` flow.
+        1. The user's multi-factor authentication (MFA) preferences.
+        2. The user's options for choice-based authentication with the
+           `USER_AUTH` flow.
 
         Authorize this action with a signed-in user's access token. It must
         include the scope `aws.cognito.signin.user.admin`.
@@ -5938,10 +6224,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -6035,28 +6321,24 @@ class AsyncCognitoIdentityProviderClient(
         describes the following:
 
         - The WebAuthn relying party (RP) ID and user-verification settings.
-
         - The required, optional, or disabled state of MFA for all user pool
           users.
-
         - The message templates for email and SMS MFA.
-
         - The enabled or disabled state of time-based one-time password (TOTP)
           MFA.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6154,20 +6436,20 @@ class AsyncCognitoIdentityProviderClient(
           that you authorize with a signed-out user's access tokens. For more
           information, see [Using the Amazon Cognito user pools API and user
           pool
-          endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
           Amazon Cognito returns an `Access Token has been revoked` error when
           your app attempts to authorize a user pools API request with a revoked
           access token that contains the scope `aws.cognito.signin.user.admin`.
 
         - Amazon Cognito no longer accepts a signed-out user's ID token in a
-          [GetId](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html)
+        [GetId](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html)
           request to an identity pool with `ServerSideTokenCheck` enabled for
           its user pool IdP configuration in
-          [CognitoIdentityProvider](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html).
+        [CognitoIdentityProvider](https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html).
 
-        - Amazon Cognito no longer accepts a signed-out user's refresh tokens
-          in refresh requests.
+        - Amazon Cognito no longer accepts a signed-out user's refresh tokens in
+          refresh requests.
 
         Other requests might be valid until your user's token expires. This
         operation doesn't clear the [managed
@@ -6184,10 +6466,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -6239,29 +6521,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -6316,12 +6600,12 @@ class AsyncCognitoIdentityProviderClient(
         recovery preview doesn't depend on the size of your user pool.
 
         Warning:
-            Point-in-time recovery is a disaster recovery feature. Use it to recover
-            from accidental or unauthorized changes that affect your user data, for
-            example the deletion or corruption of many users. Don't use
-            point-in-time recovery to remove users that were created recently or to
-            revert changes to individual users. To delete or update individual
-            users, use operations like and .
+            Point-in-time recovery is a disaster recovery feature. Use it to
+            recover from accidental or unauthorized changes that affect your
+            user data, for example the deletion or corruption of many users.
+            Don't use point-in-time recovery to remove users that were created
+            recently or to revert changes to individual users. To delete or
+            update individual users, use operations like and .
 
         While a recovery is in progress, Amazon Cognito blocks operations that
         write to the user pool, for example user sign-up, user creation, and
@@ -6332,11 +6616,9 @@ class AsyncCognitoIdentityProviderClient(
           MFA challenge can't complete sign-in. Sign-in with the
           `NEW_PASSWORD_REQUIRED`, `MFA_SETUP`, and `SOFTWARE_TOKEN_MFA`
           challenges fails until the recovery ends.
-
         - Federated users can sign in only if they have previously signed in to
           the user pool and their attributes from the external identity provider
           haven't changed.
-
         - You can't create or start user import jobs. Start your import jobs
           after the recovery ends.
 
@@ -6356,64 +6638,54 @@ class AsyncCognitoIdentityProviderClient(
         The following requirements and limits apply to point-in-time recovery:
 
         - Your user pool must be on the Essentials or Plus [feature
-          plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html).
+        plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html).
           With the Essentials feature plan, you can recover your user pool to a
           point in time up to 1 day in the past. With the Plus feature plan, you
           can recover up to 14 days in the past. Your user pool must have been
           on the required feature plan at the recovery point. For example, to
           recover to a point in time 14 days ago, your user pool must have been
           on the Plus feature plan for the past 14 days.
-
         - The recovery point must be at least 15 minutes in the past and can't
           be earlier than the creation time of the user pool.
-
         - A user pool can have only one active recovery at a time.
-
         - An Amazon Web Services account can have up to five active recoveries
           at a time across all of its user pools. An organization in Amazon Web
           Services Organizations can have up to ten active recoveries at a time
           across all of its accounts.
-
         - You can complete one recovery of a user pool in a 24-hour period.
-
         - You can create up to three recovery previews of a user pool, ten
           recovery previews in an Amazon Web Services account, and 15 recovery
           previews in an organization in Amazon Web Services Organizations in a
           24-hour period. You can create up to ten recovery previews of a user
           pool in a 30-day period.
-
         - You can't initiate a recovery while a user import job is in progress
           in your user pool. Wait for the import job to complete, or stop it
           with a request, and then initiate the recovery.
-
         - In a user pool with multi-Region replication, you can initiate a
           recovery only in the primary Amazon Web Services Region, and only
           after replication is complete.
-
         - If your user pool uses a customer managed key in KMS for encryption,
           the key must remain enabled and accessible to Amazon Cognito for the
           duration of the recovery.
-
-        - Some user pools don't support point-in-time recovery, for example
-          some older user pools and user pools that contain user data with
-          characters or formats that point-in-time recovery doesn't support. If
-          your user pool doesn't support it, Amazon Cognito returns an error
-          when you initiate a recovery. To get help with this limitation,
-          contact Amazon Web Services Support.
+        - Some user pools don't support point-in-time recovery, for example some
+          older user pools and user pools that contain user data with characters
+          or formats that point-in-time recovery doesn't support. If your user
+          pool doesn't support it, Amazon Cognito returns an error when you
+          initiate a recovery. To get help with this limitation, contact Amazon
+          Web Services Support.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6457,18 +6729,17 @@ class AsyncCognitoIdentityProviderClient(
         Lists the Client ID Metadata Document (CIMD) policies in a user pool.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6582,18 +6853,17 @@ class AsyncCognitoIdentityProviderClient(
         state of each URL.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6714,10 +6984,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -6761,18 +7031,17 @@ class AsyncCognitoIdentityProviderClient(
         Given a user pool ID, returns user pool groups and their details.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6880,18 +7149,17 @@ class AsyncCognitoIdentityProviderClient(
         sign-in](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -6983,6 +7251,131 @@ class AsyncCognitoIdentityProviderClient(
         )
 
     @_overload
+    async def list_managed_login_branding_associations(
+        self,
+        request: _models.ListManagedLoginBrandingAssociationsInput
+        | _models.ListManagedLoginBrandingAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListManagedLoginBrandingAssociationsOutput: ...
+
+    @_overload
+    async def list_managed_login_branding_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListManagedLoginBrandingAssociationsInputDict],
+    ) -> ListManagedLoginBrandingAssociationsOutput:
+        """
+        Returns the app clients that display a managed login branding style.
+        Results are paginated. To retrieve additional results, present the
+        pagination token from the response in a new request with the same
+        parameters.
+
+        A pagination token is bound to the user pool and the branding style that
+        you requested it with. To list the app clients of another style, start a
+        new request without a pagination token.
+
+        When the requested style doesn't exist in the requested user pool, this
+        operation returns a `ResourceNotFoundException` error.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListManagedLoginBrandingAssociationsOutput`.
+        """
+
+    async def list_managed_login_branding_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListManagedLoginBrandingAssociationsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS, args, kwargs
+            ),
+            _models.LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def list_managed_login_brandings(
+        self,
+        request: _models.ListManagedLoginBrandingsInput
+        | _models.ListManagedLoginBrandingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListManagedLoginBrandingsOutput: ...
+
+    @_overload
+    async def list_managed_login_brandings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListManagedLoginBrandingsInputDict],
+    ) -> ListManagedLoginBrandingsOutput:
+        """
+        Returns the managed login branding styles in a user pool, with a summary
+        of each. Results are paginated. To retrieve additional results, present
+        the pagination token from the response in a new request with the same
+        parameters.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListManagedLoginBrandingsOutput`.
+        """
+
+    async def list_managed_login_brandings(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListManagedLoginBrandingsOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_MANAGED_LOGIN_BRANDINGS, args, kwargs),
+            _models.LIST_MANAGED_LOGIN_BRANDINGS,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def list_point_in_time_recoveries(
         self,
         request: _models.ListPointInTimeRecoveriesInput
@@ -7007,18 +7400,17 @@ class AsyncCognitoIdentityProviderClient(
         recovery preview of a recovery, make a request.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7066,18 +7458,17 @@ class AsyncCognitoIdentityProviderClient(
         servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7233,18 +7624,17 @@ class AsyncCognitoIdentityProviderClient(
         Returns details about all terms documents for the requested user pool.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7263,6 +7653,73 @@ class AsyncCognitoIdentityProviderClient(
         return await self._invoke(
             self._select_input(_models.LIST_TERMS, args, kwargs),
             _models.LIST_TERMS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def list_terms_associations(
+        self,
+        request: _models.ListTermsAssociationsInput
+        | _models.ListTermsAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListTermsAssociationsOutput: ...
+
+    @_overload
+    async def list_terms_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListTermsAssociationsInputDict],
+    ) -> ListTermsAssociationsOutput:
+        """
+        Returns the app clients that display a set of terms documents. Results
+        are paginated. To retrieve additional results, present the pagination
+        token from the response in a new request with the same parameters.
+
+        A pagination token is bound to the user pool and the terms documents
+        that you requested it with. To list the app clients of another set of
+        terms documents, start a new request without a pagination token.
+
+        When the requested terms documents don't exist in the requested user
+        pool, this operation returns a `ResourceNotFoundException` error.
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListTermsAssociationsOutput`.
+        """
+
+    async def list_terms_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListTermsAssociationsOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_TERMS_ASSOCIATIONS, args, kwargs),
+            _models.LIST_TERMS_ASSOCIATIONS,
             [],
             plugins,
         )
@@ -7292,18 +7749,17 @@ class AsyncCognitoIdentityProviderClient(
         file](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7351,18 +7807,17 @@ class AsyncCognitoIdentityProviderClient(
         clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7523,18 +7978,17 @@ class AsyncCognitoIdentityProviderClient(
         returns quickly and successfully.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7579,18 +8033,17 @@ class AsyncCognitoIdentityProviderClient(
         account.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7706,18 +8159,17 @@ class AsyncCognitoIdentityProviderClient(
         configuration of an individual user, use `AdminGetUser`.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7820,8 +8272,8 @@ class AsyncCognitoIdentityProviderClient(
         """
         Lists the active sessions for the currently signed-in user. Amazon
         Cognito authorizes this operation with the user's access token and
-        returns all of the user's active sessions across every app client in
-        the user pool, including both token sessions and SSO sessions. The
+        returns all of the user's active sessions across every app client in the
+        user pool, including both token sessions and SSO sessions. The
         `IsCurrentSession` field identifies the session that the calling access
         token belongs to. The results are eventually consistent, and new
         sessions are typically included within a few seconds.
@@ -7871,18 +8323,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -7995,10 +8446,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -8050,29 +8501,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -8130,29 +8583,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -8195,18 +8650,18 @@ class AsyncCognitoIdentityProviderClient(
     ) -> RevokeTokenOutput:
         """
         Revokes all of the access tokens generated by, and at the same time as,
-        the specified refresh token. After a token is revoked, you can't use
-        the revoked token to access Amazon Cognito user APIs, or to authorize
-        access to your resource server.
+        the specified refresh token. After a token is revoked, you can't use the
+        revoked token to access Amazon Cognito user APIs, or to authorize access
+        to your resource server.
 
         Note:
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -8342,12 +8797,9 @@ class AsyncCognitoIdentityProviderClient(
         configuration for the following.
 
         - Responses to risks with adaptive authentication
-
         - Responses to vulnerable passwords with compromised-credentials
           detection
-
         - Notifications to users who have had risky activity detected
-
         - IP-address denylist and allowlist
 
         To set the risk configuration for the user pool to defaults, send this
@@ -8414,18 +8866,17 @@ class AsyncCognitoIdentityProviderClient(
         `ALL` configuration.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -8486,10 +8937,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -8588,24 +9039,25 @@ class AsyncCognitoIdentityProviderClient(
         flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html#amazon-cognito-user-pools-authentication-flow-methods-passkey).
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -8707,10 +9159,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -8758,29 +9210,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         You might receive a `LimitExceeded` exception in response to this
@@ -8843,18 +9297,17 @@ class AsyncCognitoIdentityProviderClient(
         You can't cancel a recovery after you start it.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9155,10 +9608,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -9203,18 +9656,17 @@ class AsyncCognitoIdentityProviderClient(
         policy.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9256,24 +9708,23 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.UpdateClientMetadataURLStateInputDict],
     ) -> UpdateClientMetadataURLStateOutput:
         """
-        Changes the cache state of a client metadata document URL for a client
-        ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito
+        Changes the cache state of a client metadata document URL for a Client
+        ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito
         retrieve the client metadata document again, or invalidate it to remove
         the cached document.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9314,10 +9765,10 @@ class AsyncCognitoIdentityProviderClient(
         **kwargs: _Unpack[_models.UpdateDeviceStatusInputDict],
     ) -> UpdateDeviceStatusOutput:
         """
-        Updates the status of a the currently signed-in user's device so that
-        it is marked as remembered or not remembered for the purpose of device
-        authentication. Device authentication is a \"remember me\" mechanism
-        that silently completes sign-in from trusted devices with a device key
+        Updates the status of a the currently signed-in user's device so that it
+        is marked as remembered or not remembered for the purpose of device
+        authentication. Device authentication is a \"remember me\" mechanism that
+        silently completes sign-in from trusted devices with a device key
         instead of a user-provided MFA code. This operation changes the status
         of a device without deleting it, so you can enable it again later. For
         more information about device authentication, see [Working with
@@ -9330,10 +9781,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -9380,18 +9831,17 @@ class AsyncCognitoIdentityProviderClient(
         pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9440,18 +9890,17 @@ class AsyncCognitoIdentityProviderClient(
         sign-in](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9508,18 +9957,17 @@ class AsyncCognitoIdentityProviderClient(
         multiple requests, each with a size smaller than the limit.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9565,23 +10013,23 @@ class AsyncCognitoIdentityProviderClient(
         be between the default limit and your account-level maximum limit in
         Service Quotas.
 
-        Managed login user pools don't support adjustments to the
-        `UserAuthentication` or `UserFederation` categories. To increase these
-        limits, submit a Service Quotas increase request.
+        If you use managed login user pools, submit an Amazon Web Services
+        Support case and receive Amazon Cognito approval before you adjust the
+        `UserAuthentication` or `UserFederation` categories. Without approval,
+        adjustments succeed but don't apply to managed login.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9629,21 +10077,21 @@ class AsyncCognitoIdentityProviderClient(
         servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html).
 
         Warning:
-            If you don't provide a value for an attribute, it is set to the default
-            value.
+            If you don't provide a value for an attribute, it is set to the
+            default value.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9705,18 +10153,23 @@ class AsyncCognitoIdentityProviderClient(
         documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            You can't rename terms documents that more than one app client
+            displays. To give an app client terms documents with a different
+            name, assign it another set of documents with . To change where the
+            current documents point, update `Links`.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9772,29 +10225,31 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
 
         Args:
@@ -9842,8 +10297,8 @@ class AsyncCognitoIdentityProviderClient(
         you want to make.
 
         Warning:
-            If you don't provide a value for an attribute, Amazon Cognito sets it
-            to its default value.
+            If you don't provide a value for an attribute, Amazon Cognito sets
+            it to its default value.
 
         In secondary regions for user pools with multi-region replication,
         regional configurations for email, SMS, Lambda functions, and tags can
@@ -9852,38 +10307,39 @@ class AsyncCognitoIdentityProviderClient(
         maintain consistency across replicas.
 
         Note:
-            This action might generate an SMS text message. Starting June 1, 2021,
-            US telecom carriers require you to register an origination phone number
-            before you can send SMS messages to US phone numbers. If you use SMS
-            text messages in Amazon Cognito, you must register a phone number with
-            [Amazon Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
+            This action might generate an SMS text message. Starting June 1,
+            2021, US telecom carriers require you to register an origination
+            phone number before you can send SMS messages to US phone numbers.
+            If you use SMS text messages in Amazon Cognito, you must register a
+            phone number with [Amazon
+            Pinpoint](https://console.aws.amazon.com/pinpoint/home/). Amazon
             Cognito uses the registered number automatically. Otherwise, Amazon
-            Cognito users who must receive SMS messages might not be able to sign
-            up, activate their accounts, or sign in.
+            Cognito users who must receive SMS messages might not be able to
+            sign up, activate their accounts, or sign in.
 
             If you have never used SMS text messages with Amazon Cognito or any
-            other Amazon Web Services service, Amazon Simple Notification Service
-            might place your account in the SMS sandbox. In *[sandbox
-            mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)* ,
-            you can send messages only to verified phone numbers. After you test
-            your app while in the sandbox environment, you can move out of the
-            sandbox and into production. For more information, see [SMS message
-            settings for Amazon Cognito user
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
+            other Amazon Web Services service, Amazon Simple Notification
+            Service might place your account in the SMS sandbox. In *[sandbox
+        mode](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html)*
+            , you can send messages only to verified phone numbers. After you
+            test your app while in the sandbox environment, you can move out of
+            the sandbox and into production. For more information, see [SMS
+            message settings for Amazon Cognito user
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html)
             in the *Amazon Cognito Developer Guide*.
+
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -9931,28 +10387,26 @@ class AsyncCognitoIdentityProviderClient(
         to include the changes that you want to make.
 
         Warning:
-            If you don't provide a value for an attribute, Amazon Cognito sets it
-            to its default value.
+            If you don't provide a value for an attribute, Amazon Cognito sets
+            it to its default value.
 
         Unlike app clients created in the console, Amazon Cognito doesn't
         automatically assign a branding style to app clients that you configure
         with this API operation. Managed login and classic hosted UI pages
-        aren't available for your client until after you apply a branding
-        style.
+        aren't available for your client until after you apply a branding style.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -10023,18 +10477,17 @@ class AsyncCognitoIdentityProviderClient(
         domain](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-add-custom-domain.html).
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -10081,18 +10534,17 @@ class AsyncCognitoIdentityProviderClient(
         can be made in both primary and secondary regions of the user pool.
 
         Note:
-            Amazon Cognito evaluates Identity and Access Management (IAM) policies
-            in requests for this API operation. For this operation, you must use IAM
-            credentials to authorize requests, and you must grant yourself the
-            corresponding IAM permission in a policy.
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
 
             **Learn more**
 
             - [Signing Amazon Web Services API
-            Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
-
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
 
         Args:
             plugins:
@@ -10136,18 +10588,18 @@ class AsyncCognitoIdentityProviderClient(
         """
         Registers the current user's time-based one-time password (TOTP)
         authenticator with a code generated in their authenticator app from a
-        private key that's supplied by your user pool. Marks the user's
-        software token MFA status as \"verified\" if successful. The request
-        takes an access token or a session string, but not both.
+        private key that's supplied by your user pool. Marks the user's software
+        token MFA status as \"verified\" if successful. The request takes an
+        access token or a session string, but not both.
 
         Note:
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:
@@ -10205,10 +10657,10 @@ class AsyncCognitoIdentityProviderClient(
             Amazon Cognito doesn't evaluate Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             can't use IAM credentials to authorize requests, and you can't grant
-            IAM permissions in policies. For more information about authorization
-            models in Amazon Cognito, see [Using the Amazon Cognito user pools API
-            and user pool
-            endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
+            IAM permissions in policies. For more information about
+            authorization models in Amazon Cognito, see [Using the Amazon
+            Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html).
 
         Args:
             plugins:

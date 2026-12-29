@@ -224,15 +224,13 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
         - **Success message** - Returned if the Lambda function completes
           successfully and the intent state is fulfilled or ready fulfillment if
           the message is present.
-
         - **Failed message** - The failed message is returned if the Lambda
           function throws an exception or if the Lambda function returns a
           failed intent state without a message.
-
         - **Timeout message** - If you don't configure a timeout message and a
-          timeout, and the Lambda function doesn't return within 30 seconds,
-          the timeout message is returned. If you configure a timeout, the
-          timeout message is returned when the period times out.
+          timeout, and the Lambda function doesn't return within 30 seconds, the
+          timeout message is returned. If you configure a timeout, the timeout
+          message is returned when the period times out.
 
         For more information, see [Completion
         message](https://docs.aws.amazon.com/lexv2/latest/dg/streaming-progress.html#progress-complete.html).
@@ -285,7 +283,6 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
         base64 encoded before you send them to Amazon Lex V2.
 
         - requestAttributes
-
         - sessionState
 
         The following response fields are compressed using gzip and then base64
@@ -293,13 +290,9 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
         decode and decompress them.
 
         - inputTranscript
-
         - interpretations
-
         - messages
-
         - requestAttributes
-
         - sessionState
 
         The example contains a Java application that compresses and encodes a
@@ -313,15 +306,13 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
         - **Success message** - Returned if the Lambda function completes
           successfully and the intent state is fulfilled or ready fulfillment if
           the message is present.
-
         - **Failed message** - The failed message is returned if the Lambda
           function throws an exception or if the Lambda function returns a
           failed intent state without a message.
-
         - **Timeout message** - If you don't configure a timeout message and a
-          timeout, and the Lambda function doesn't return within 30 seconds,
-          the timeout message is returned. If you configure a timeout, the
-          timeout message is returned when the period times out.
+          timeout, and the Lambda function doesn't return within 30 seconds, the
+          timeout message is returned. If you configure a timeout, the timeout
+          message is returned when the period times out.
 
         For more information, see [Completion
         message](https://docs.aws.amazon.com/lexv2/latest/dg/streaming-progress.html#progress-complete.html).

@@ -565,12 +565,11 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
 
         You can provide the model data source in one of the following ways:
 
-        - `customModelDataSource` --- Specify a SageMaker AI model package ARN.
+        - `customModelDataSource` — Specify a SageMaker AI model package ARN.
           Amazon Bedrock resolves the model package to retrieve the model
           artifacts. This is the preferred method for new SageMaker AI training
           outputs.
-
-        - `modelSourceConfig` --- Specify an Amazon S3 URI pointing to the
+        - `modelSourceConfig` — Specify an Amazon S3 URI pointing to the
           Amazon-managed Amazon S3 bucket containing your model artifacts.
 
         To use the model for inference, you must purchase Provisioned Throughput
@@ -584,18 +583,17 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         states:
 
         - `Creating` - Initial state during validation and registration
-
         - `Active` - Model is ready for use in inference
-
         - `Failed` - Creation process encountered an error
 
         **Related APIs**
 
-        - [GetCustomModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModel.html)
-
-        - [ListCustomModels](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModels.html)
-
-        - [DeleteCustomModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModel.html)
+        -
+        [GetCustomModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModel.html)
+        -
+        [ListCustomModels](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModels.html)
+        -
+        [DeleteCustomModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModel.html)
 
         Args:
             plugins:
@@ -649,11 +647,12 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         The following actions are related to the `CreateCustomModelDeployment`
         operation:
 
-        - [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
-
-        - [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
-
-        - [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
+        -
+        [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
+        -
+        [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
+        -
+        [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
 
         Args:
             plugins:
@@ -787,15 +786,12 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
 
         - **Content filters** - Adjust filter strengths to block input prompts
           or model responses containing harmful content.
-
         - **Denied topics** - Define a set of topics that are undesirable in the
           context of your application. These topics will be blocked if detected
           in user queries or model responses.
-
         - **Word filters** - Configure filters to block undesirable words,
           phrases, and profanity. Such words can include offensive terms,
           competitor names etc.
-
         - **Sensitive information filters** - Block or mask sensitive
           information such as personally identifiable information (PII) or
           custom regex in user inputs and model responses.
@@ -1555,11 +1551,12 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         The following actions are related to the `DeleteCustomModelDeployment`
         operation:
 
-        - [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
-
-        - [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
-
-        - [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
+        -
+        [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
+        -
+        [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
+        -
+        [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
 
         Args:
             plugins:
@@ -1691,7 +1688,6 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         - To delete a guardrail, only specify the ARN of the guardrail in the
           `guardrailIdentifier` field. If you delete a guardrail, all of its
           versions will be deleted.
-
         - To delete a version of a guardrail, specify the ARN of the guardrail
           in the `guardrailIdentifier` field and the version in the
           `guardrailVersion` field.
@@ -2518,7 +2514,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
                 invocations.
 
         Returns:
-            An instance of `GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput`.
+            An instance of
+            `GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput`.
         """
 
     async def get_automated_reasoning_policy_build_workflow_result_assets(
@@ -2741,11 +2738,12 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         The following actions are related to the `GetCustomModelDeployment`
         operation:
 
-        - [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
-
-        - [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
-
-        - [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
+        -
+        [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
+        -
+        [ListCustomModelDeployments](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html)
+        -
+        [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
 
         Args:
             plugins:
@@ -3683,7 +3681,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
                 invocations.
 
         Returns:
-            An instance of `GetTrustedAccessProgramOrganizationEnrollmentOutput`.
+            An instance of
+            `GetTrustedAccessProgramOrganizationEnrollmentOutput`.
         """
 
     async def get_trusted_access_program_organization_enrollment(
@@ -4409,11 +4408,12 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         The following actions are related to the `ListCustomModelDeployments`
         operation:
 
-        - [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
-
-        - [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
-
-        - [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
+        -
+        [CreateCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html)
+        -
+        [GetCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html)
+        -
+        [DeleteCustomModelDeployment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html)
 
         Args:
             plugins:
@@ -6394,8 +6394,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         **kwargs: _Unpack[_models.PutAccountDataRetentionStorageInputDict],
     ) -> PutAccountDataRetentionStorageOutput:
         """
-        Creates or replaces the calling account's retention storage record for
-        a model provider. Amazon Bedrock identifies the account from your
+        Creates or replaces the calling account's retention storage record for a
+        model provider. Amazon Bedrock identifies the account from your
         authenticated request. Requires resolved trusted access eligibility for
         a storage-capable program of the provider at a covering scope; otherwise
         returns ConflictException. Writes replace the whole record; the last
@@ -6766,7 +6766,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
                 invocations.
 
         Returns:
-            An instance of `PutTrustedAccessProgramOrganizationEnrollmentOutput`.
+            An instance of
+            `PutTrustedAccessProgramOrganizationEnrollmentOutput`.
         """
 
     async def put_trusted_access_program_organization_enrollment(
@@ -7080,14 +7081,13 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
         ],
     ) -> StartTrustedAccessProgramOrganizationApplicationOutput:
         """
-        Prepare a provider application handoff for the calling account's
-        current organization. Requires operation permission and
-        management-account or Bedrock-specific delegated-administrator
-        authority. This does not submit an application, grant eligibility, or
-        change enrollment. Programs without self-service applications return
-        ValidationException with guidance to contact the AWS account team.
-        Repeated calls can issue fresh tokens. Successful responses use
-        Cache-Control: no-store.
+        Prepare a provider application handoff for the calling account's current
+        organization. Requires operation permission and management-account or
+        Bedrock-specific delegated-administrator authority. This does not submit
+        an application, grant eligibility, or change enrollment. Programs
+        without self-service applications return ValidationException with
+        guidance to contact the AWS account team. Repeated calls can issue fresh
+        tokens. Successful responses use Cache-Control: no-store.
 
         Args:
             plugins:
@@ -7097,7 +7097,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
                 invocations.
 
         Returns:
-            An instance of `StartTrustedAccessProgramOrganizationApplicationOutput`.
+            An instance of
+            `StartTrustedAccessProgramOrganizationApplicationOutput`.
         """
 
     async def start_trusted_access_program_organization_application(
@@ -7634,32 +7635,29 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
 
         - Specify topics for the guardrail to deny in the `topicPolicyConfig`
           object. Each
-          [GuardrailTopicConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailTopicConfig.html)
+        [GuardrailTopicConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailTopicConfig.html)
           object in the `topicsConfig` list pertains to one topic.
 
           - Give a `name` and `description` so that the guardrail can properly
             identify the topic.
-
           - Specify `DENY` in the `type` field.
-
           - (Optional) Provide up to five prompts that you would categorize as
             belonging to the topic in the `examples` list.
 
         - Specify filter strengths for the harmful categories defined in Amazon
           Bedrock in the `contentPolicyConfig` object. Each
-          [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html)
+        [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html)
           object in the `filtersConfig` list pertains to a harmful category. For
           more information, see [Content
-          filters](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters).
+        filters](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters).
           For more information about the fields in a content filter, see
-          [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html).
+        [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html).
 
           - Specify the category in the `type` field.
-
           - Specify the strength of the filter for prompts in the
             `inputStrength` field and for model responses in the `strength`
             field of the
-            [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html).
+        [GuardrailContentFilterConfig](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html).
 
         - (Optional) For security, include the ARN of a KMS key in the
           `kmsKeyId` field.

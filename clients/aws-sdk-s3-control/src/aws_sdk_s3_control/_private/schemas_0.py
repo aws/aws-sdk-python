@@ -56,7 +56,6 @@ _LS = "LocationScope"
 _AGLL = "AccessGrantsLocationsList"
 _AGLc = "AccessGrantsLocation"
 _AKI = "AccessKeyId"
-_smi = "smithy.api#sensitive"
 _SAPA = "S3AccessPointArn"
 _A = "Alias"
 _APBN = "AccessPointBucketName"
@@ -112,9 +111,8 @@ _AAGICO = "AssociateAccessGrantsIdentityCenterOutput"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _AAGIC = "AssociateAccessGrantsIdentityCenter"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _ACTs = "AsyncCreationTimestamp"
 _MLS = "MaxLength1024String"
 _AED = "AsyncErrorDetails"
@@ -231,9 +229,8 @@ _OLTCA = "ObjectLambdaTransformationConfigurationAction"
 _HO = "HeadObject"
 _LO = "ListObjects"
 _LOV = "ListObjectsV2"
-_OLTCAL = "ObjectLambdaTransformationConfigurationActionsList"
-_Ac = "Action"
 _OLAPN = "ObjectLambdaAccessPointName"
+_EM = "ExceptionMessage"
 _NEMLSo = "NonEmptyMaxLength256String"
 _NEMLSon = "NonEmptyMaxLength1024String"
 _SBAS = "S3BucketArnString"
@@ -638,9 +635,6 @@ ASSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER: StaticOperationSchema = (
     n0,
     _AAGIC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -648,7 +642,9 @@ ASSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     ASSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER_INPUT,
     ASSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER_OUTPUT,
@@ -894,9 +890,6 @@ CREATE_ACCESS_GRANT: StaticOperationSchema = (
     n0,
     _CAG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -904,7 +897,9 @@ CREATE_ACCESS_GRANT: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     CREATE_ACCESS_GRANT_INPUT,
     CREATE_ACCESS_GRANT_OUTPUT,
@@ -953,13 +948,12 @@ CREATE_ACCESS_GRANTS_INSTANCE: StaticOperationSchema = (
     n0,
     _CAGIr,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/accessgrantsinstance", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     CREATE_ACCESS_GRANTS_INSTANCE_INPUT,
     CREATE_ACCESS_GRANTS_INSTANCE_OUTPUT,
@@ -1008,9 +1002,6 @@ CREATE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
     n0,
     _CAGL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -1018,7 +1009,9 @@ CREATE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     CREATE_ACCESS_GRANTS_LOCATION_INPUT,
     CREATE_ACCESS_GRANTS_LOCATION_OUTPUT,
@@ -1083,7 +1076,7 @@ CREATE_ACCESS_POINT_INPUT: StaticSchema = (
         ),
         (
             ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
         (BUCKET_NAME, {_sP: MappingProxyType({"name": "Bucket"}), _sm: None}),
         (VPC_CONFIGURATION, 0),
@@ -1108,11 +1101,11 @@ CREATE_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _CAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/accesspoint/{Name}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     CREATE_ACCESS_POINT_INPUT,
@@ -1151,16 +1144,9 @@ OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTION: StaticSchema = (
     ((-1, {_sV: _GO}), (-1, {_sV: _HO}), (-1, {_sV: _LO}), (-1, {_sV: _LOV})),
 )
 
-OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _OLTCAL,
-    0,
-    (_m,),
-    ((OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTION, {_sN: _Ac}),),
-)
-
 OBJECT_LAMBDA_ACCESS_POINT_NAME: StaticSchema = (3, n0, _OLAPN, 0)
+
+EXCEPTION_MESSAGE: StaticSchema = (3, n0, _EM, 0)
 
 NON_EMPTY_MAX_LENGTH256_STRING: StaticSchema = (3, n0, _NEMLSo, 0)
 

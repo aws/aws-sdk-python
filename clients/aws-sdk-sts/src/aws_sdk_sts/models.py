@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -62,13 +60,13 @@ _registry = ModelRegistry(
         "IDPRejectedClaimException": "IDP_REJECTED_CLAIM_EXCEPTION",
         "InsufficientSessionLifetimeException": "INSUFFICIENT_SESSION_LIFETIME_EXCEPTION",
         "InvalidAttestationDocumentException": "INVALID_ATTESTATION_DOCUMENT_EXCEPTION",
-        "invalidAttestationDocumentReason": "INVALID_ATTESTATION_DOCUMENT_REASON",
+        "InvalidAttestationDocumentReason": "INVALID_ATTESTATION_DOCUMENT_REASON",
         "InvalidAuthorizationMessageException": "INVALID_AUTHORIZATION_MESSAGE_EXCEPTION",
         "InvalidContextAssertionException": "INVALID_CONTEXT_ASSERTION_EXCEPTION",
         "InvalidIdentityTokenException": "INVALID_IDENTITY_TOKEN_EXCEPTION",
         "InvalidSubjectCredentialsException": "INVALID_SUBJECT_CREDENTIALS_EXCEPTION",
         "InvalidWorkloadIdentityConfigurationException": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_EXCEPTION",
-        "invalidWorkloadIdentityConfigurationReason": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON",
+        "InvalidWorkloadIdentityConfigurationReason": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON",
         "IssueWorkloadIdentityContextInput": "ISSUE_WORKLOAD_IDENTITY_CONTEXT_INPUT",
         "IssueWorkloadIdentityContextOutput": "ISSUE_WORKLOAD_IDENTITY_CONTEXT_OUTPUT",
         "JWTPayloadSizeExceededException": "JWT_PAYLOAD_SIZE_EXCEEDED_EXCEPTION",
@@ -89,8 +87,14 @@ _registry = ModelRegistry(
         "TransactionContext": "TRANSACTION_CONTEXT",
         "TrustBundleEntry": "TRUST_BUNDLE_ENTRY",
         "TrustedIdentityPropagationContext": "TRUSTED_IDENTITY_PROPAGATION_CONTEXT",
-        "webIdentityTokenSubjectModeType": "WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE",
-        "webIdentityTokenTypeType": "WEB_IDENTITY_TOKEN_TYPE_TYPE",
+        "WebIdentityTokenSubjectModeType": "WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE",
+        "WebIdentityTokenTypeType": "WEB_IDENTITY_TOKEN_TYPE_TYPE",
+    },
+    target_names={
+        "com.amazonaws.sts#invalidAttestationDocumentReason": "InvalidAttestationDocumentReason",
+        "com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason": "InvalidWorkloadIdentityConfigurationReason",
+        "com.amazonaws.sts#webIdentityTokenSubjectModeType": "WebIdentityTokenSubjectModeType",
+        "com.amazonaws.sts#webIdentityTokenTypeType": "WebIdentityTokenTypeType",
     },
     shape_names=frozenset(
         {
@@ -131,11 +135,13 @@ _registry = ModelRegistry(
             "IDPRejectedClaimException",
             "InsufficientSessionLifetimeException",
             "InvalidAttestationDocumentException",
+            "InvalidAttestationDocumentReason",
             "InvalidAuthorizationMessageException",
             "InvalidContextAssertionException",
             "InvalidIdentityTokenException",
             "InvalidSubjectCredentialsException",
             "InvalidWorkloadIdentityConfigurationException",
+            "InvalidWorkloadIdentityConfigurationReason",
             "IssueWorkloadIdentityContextInput",
             "IssueWorkloadIdentityContextOutput",
             "JWTPayloadSizeExceededException",
@@ -156,16 +162,15 @@ _registry = ModelRegistry(
             "TransactionContext",
             "TrustBundleEntry",
             "TrustedIdentityPropagationContext",
-            "invalidAttestationDocumentReason",
-            "invalidWorkloadIdentityConfigurationReason",
-            "webIdentityTokenSubjectModeType",
-            "webIdentityTokenTypeType",
+            "WebIdentityTokenSubjectModeType",
+            "WebIdentityTokenTypeType",
         }
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ASSUME_ROLE",
     "ASSUME_ROLE_WITH_SAML",
@@ -183,28 +188,90 @@ _operation_names = (
     "GET_WEB_IDENTITY_TOKEN",
     "ISSUE_WORKLOAD_IDENTITY_CONTEXT",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AssumedRoleUser",
+    "AssumeRoleInput",
+    "AssumeRoleOutput",
+    "AssumeRoleWithSAMLInput",
+    "AssumeRoleWithSAMLOutput",
+    "AssumeRoleWithWebIdentityInput",
+    "AssumeRoleWithWebIdentityOutput",
+    "AssumeRootInput",
+    "AssumeRootOutput",
+    "Credentials",
+    "DecodeAuthorizationMessageInput",
+    "DecodeAuthorizationMessageOutput",
+    "ExpiredTokenException",
+    "ExpiredTradeInTokenException",
+    "FederatedUser",
+    "GetAccessKeyInfoInput",
+    "GetAccessKeyInfoOutput",
+    "GetCallerIdentityInput",
+    "GetCallerIdentityOutput",
+    "GetCertificateInput",
+    "GetCertificateOutput",
+    "GetDelegatedAccessTokenInput",
+    "GetDelegatedAccessTokenOutput",
+    "GetFederationTokenInput",
+    "GetFederationTokenOutput",
+    "GetScopedCredentialsInput",
+    "GetScopedCredentialsOutput",
+    "GetSessionTokenInput",
+    "GetSessionTokenOutput",
+    "GetTrustBundlesInput",
+    "GetTrustBundlesOutput",
+    "GetWebIdentityTokenInput",
+    "GetWebIdentityTokenOutput",
+    "IDPCommunicationErrorException",
+    "IDPRejectedClaimException",
+    "InsufficientSessionLifetimeException",
+    "InvalidAttestationDocumentException",
+    "InvalidAttestationDocumentReason",
+    "InvalidAuthorizationMessageException",
+    "InvalidContextAssertionException",
+    "InvalidIdentityTokenException",
+    "InvalidSubjectCredentialsException",
+    "InvalidWorkloadIdentityConfigurationException",
+    "InvalidWorkloadIdentityConfigurationReason",
+    "IssueWorkloadIdentityContextInput",
+    "IssueWorkloadIdentityContextOutput",
+    "JWTPayloadSizeExceededException",
+    "MalformedCertificateSigningRequestException",
+    "MalformedPolicyDocumentException",
+    "OriginIdentity",
+    "OutboundWebIdentityFederationDisabledException",
+    "PackedPolicyTooLargeException",
+    "PolicyDescriptorType",
+    "ProvidedContext",
+    "RegionalSignerUnavailableException",
+    "RegionDisabledException",
+    "ResourceNotFoundException",
+    "ScopedSession",
+    "SessionDurationEscalationException",
+    "SignerNotConfiguredException",
+    "Tag",
+    "TransactionContext",
+    "TrustBundleEntry",
+    "TrustedIdentityPropagationContext",
+    "WebIdentityTokenSubjectModeType",
+    "WebIdentityTokenTypeType",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["ASSUME_ROLE"] = (

@@ -230,11 +230,7 @@ _ABORTED = "ABORTED"
 _CIP = "COMMIT_IN_PROGRESS"
 _DLPL = "DataLakePrincipalList"
 _RAMRSA = "RAMResourceShareArn"
-_Ti = "Timestamp"
-_EE = "ExpiredException"
-_TEh = "ThrottledException"
-_smithyap = "smithy.api#retryable"
-_QIS = "QueryIdString"
+_LMT = "LastModifiedTimestamp"
 
 PERMISSION: StaticSchema = (
     14,
@@ -1090,24 +1086,4 @@ DATA_LAKE_PRINCIPAL_LIST: StaticSchema = (
 
 RAM_RESOURCE_SHARE_ARN: StaticSchema = (3, n0, _RAMRSA, 0)
 
-TIMESTAMP: StaticSchema = (4, n0, _Ti, 0)
-
-EXPIRED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _EE,
-    {_smi: _c, _sE: 410},
-    (_M,),
-    ((MESSAGE_STRING, 0),),
-)
-
-THROTTLED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TEh,
-    {_smi: _c, _sE: 429, _smithyap: MappingProxyType({"throttling": True})},
-    (_M,),
-    ((MESSAGE_STRING, 0),),
-)
-
-QUERY_ID_STRING: StaticSchema = (3, n0, _QIS, 0)
+LAST_MODIFIED_TIMESTAMP: StaticSchema = (4, n0, _LMT, 0)

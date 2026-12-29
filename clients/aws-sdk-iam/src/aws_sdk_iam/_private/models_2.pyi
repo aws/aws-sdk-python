@@ -523,12 +523,12 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     Note:
         In the Amazon Web Services Management Console, the custom password
         policy option **Allow users to change their own password** gives IAM
-        users permissions to `iam:ChangePassword` for only their user and to the
-        `iam:GetAccountPasswordPolicy` action. This option does not attach a
-        permissions policy to each user, rather the permissions are applied at
-        the account-level for all users by IAM. IAM users with
-        `iam:ChangePassword` permission and active access keys can reset their
-        own expired console password using the CLI or API.
+        users permissions to `iam:ChangePassword` for only their user and to
+        the `iam:GetAccountPasswordPolicy` action. This option does not
+        attach a permissions policy to each user, rather the permissions are
+        applied at the account-level for all users by IAM. IAM users with
+        `iam:ChangePassword` permission and active access keys can reset
+        their own expired console password using the CLI or API.
     """
 
 class UpdateAccountPasswordPolicyInputDict(TypedDict, total=False):
@@ -624,12 +624,12 @@ class UpdateAccountPasswordPolicyInputDict(TypedDict, total=False):
     Note:
         In the Amazon Web Services Management Console, the custom password
         policy option **Allow users to change their own password** gives IAM
-        users permissions to `iam:ChangePassword` for only their user and to the
-        `iam:GetAccountPasswordPolicy` action. This option does not attach a
-        permissions policy to each user, rather the permissions are applied at
-        the account-level for all users by IAM. IAM users with
-        `iam:ChangePassword` permission and active access keys can reset their
-        own expired console password using the CLI or API.
+        users permissions to `iam:ChangePassword` for only their user and to
+        the `iam:GetAccountPasswordPolicy` action. This option does not
+        attach a permissions policy to each user, rather the permissions are
+        applied at the account-level for all users by IAM. IAM users with
+        `iam:ChangePassword` permission and active access keys can reset
+        their own expired console password using the CLI or API.
     """
 
 @dataclass(kw_only=True)
@@ -671,10 +671,8 @@ class UpdateAssumeRolePolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -705,10 +703,8 @@ class UpdateAssumeRolePolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -788,7 +784,7 @@ class UpdateGroupInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 class UpdateGroupInputDict(TypedDict, total=False):
@@ -824,7 +820,7 @@ class UpdateGroupInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 @dataclass(kw_only=True)
@@ -861,10 +857,8 @@ class UpdateLoginProfileInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -935,10 +929,8 @@ class UpdateLoginProfileInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -1251,8 +1243,8 @@ class UpdateRoleInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        IAM role credentials provided by Amazon EC2 instances assigned to the
-        role are not subject to the specified maximum session duration.
+        IAM role credentials provided by Amazon EC2 instances assigned to
+        the role are not subject to the specified maximum session duration.
     """
     max_signin_session_duration: int | None = ...
     """
@@ -1319,8 +1311,8 @@ class UpdateRoleInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        IAM role credentials provided by Amazon EC2 instances assigned to the
-        role are not subject to the specified maximum session duration.
+        IAM role credentials provided by Amazon EC2 instances assigned to
+        the role are not subject to the specified maximum session duration.
     """
     max_signin_session_duration: int | None
     """
@@ -1829,7 +1821,7 @@ class UpdateUserInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 class UpdateUserInputDict(TypedDict, total=False):
@@ -1865,7 +1857,7 @@ class UpdateUserInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 @dataclass(kw_only=True)
@@ -1975,10 +1967,8 @@ class UploadServerCertificateInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -1991,10 +1981,8 @@ class UploadServerCertificateInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2008,10 +1996,8 @@ class UploadServerCertificateInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2024,9 +2010,9 @@ class UploadServerCertificateInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class UploadServerCertificateInputDict(TypedDict, total=False):
@@ -2073,10 +2059,8 @@ class UploadServerCertificateInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2089,10 +2073,8 @@ class UploadServerCertificateInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2106,10 +2088,8 @@ class UploadServerCertificateInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2122,9 +2102,9 @@ class UploadServerCertificateInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -2178,10 +2158,8 @@ class UploadSigningCertificateInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2207,10 +2185,8 @@ class UploadSigningCertificateInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2258,10 +2234,8 @@ class UploadSSHPublicKeyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2290,10 +2264,8 @@ class UploadSSHPublicKeyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2324,11 +2296,12 @@ class User(_SerdeShape):
     This data type is used as a response element in the following
     operations:
 
-    - [CreateUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateUser.html)
-
-    - [GetUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html)
-
-    - [ListUsers](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)
+    -
+    [CreateUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateUser.html)
+    -
+    [GetUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html)
+    -
+    [ListUsers](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)
     """
 
     path: str
@@ -2374,7 +2347,6 @@ class User(_SerdeShape):
     with a password. This can be because:
 
     - The user never had a password.
-
     - A password exists but has not been used since IAM started tracking
       this information on October 20, 2014.
 
@@ -2725,17 +2697,14 @@ class WorkloadIdentityOutboundSignerSummary(_SerdeShape):
     than storing it. The start time counts as inside the signing window and
     the end time as outside it. Returned for X.509 signers only.
 
-    - `IN_TRANSITION` -- Attached, but `StartSigningTime` has not arrived.
-      IAM publishes the signer's trust material so that verifiers can
-      obtain it before the signer starts signing.
-
-    - `ACTIVE` -- Signing new credentials. This is the only status that
+    - `IN_TRANSITION` – Attached, but `StartSigningTime` has not arrived.
+      IAM publishes the signer's trust material so that verifiers can obtain
+      it before the signer starts signing.
+    - `ACTIVE` – Signing new credentials. This is the only status that
       issues credentials.
-
-    - `VALIDATING` -- No longer signing, but IAM still publishes the
-      signer's trust material, so credentials it issued still verify.
-
-    - `INACTIVE` -- Retired. The signer neither signs nor verifies.
+    - `VALIDATING` – No longer signing, but IAM still publishes the signer's
+      trust material, so credentials it issued still verify.
+    - `INACTIVE` – Retired. The signer neither signs nor verifies.
     """
     signing_algorithm: str | None = ...
     """
@@ -2756,9 +2725,9 @@ class WorkloadIdentityOutboundSignerSummary(_SerdeShape):
     """
     discovery_expiration_time: datetime | None = ...
     """
-    The date and time, in ISO 8601 date-time format, when the signer's
-    trust material stops being published. Absent while the trust material
-    remains published. Returned for X.509 signers only.
+    The date and time, in ISO 8601 date-time format, when the signer's trust
+    material stops being published. Absent while the trust material remains
+    published. Returned for X.509 signers only.
     """
 
 class WorkloadIdentityOutboundSignerTypeType(UnknownEnumMixin, StrEnum):
@@ -2859,12 +2828,11 @@ class WorkloadIdentityProviderSchemeType(UnknownEnumMixin, StrEnum):
     Contains the naming scheme of the identifiers minted under a workload
     identity provider.
 
-    - `SPIFFE` -- Renders the identifier in the form defined by SPIFFE
+    - `SPIFFE` – Renders the identifier in the form defined by SPIFFE
       (Secure Production Identity Framework For Everyone), an open standard
       for workload identity, rooted at the provider's
       `WorkloadIdentityDomain`.
-
-    - `NONE` -- Renders the path alone, with neither the `spiffe://` prefix
+    - `NONE` – Renders the path alone, with neither the `spiffe://` prefix
       nor the domain.
     """
 
@@ -3061,9 +3029,9 @@ class WorkloadIdentityX509OutboundSignerDetail(_SerdeShape):
     """
     discovery_expiration_time: datetime | None = ...
     """
-    The date and time, in ISO 8601 date-time format, when the signer's
-    trust material stops being published. Absent while the trust material
-    stays published. Once set, it is later than `EndSigningTime`, because
-    the trust material outlives the signing window so that credentials the
+    The date and time, in ISO 8601 date-time format, when the signer's trust
+    material stops being published. Absent while the trust material stays
+    published. Once set, it is later than `EndSigningTime`, because the
+    trust material outlives the signing window so that credentials the
     signer already issued keep verifying until they expire.
     """

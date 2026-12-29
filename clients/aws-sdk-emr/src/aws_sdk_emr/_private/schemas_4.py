@@ -226,9 +226,8 @@ _NSP = "NewSupportedProducts"
 _PGCl = "PlacementGroupConfigs"
 _RJF = "RunJobFlow"
 _EMRl = "ElasticMapReduce"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 REMOVE_TAGS_INPUT: StaticSchema = (
@@ -1196,9 +1195,7 @@ ELASTIC_MAP_REDUCE: StaticSchema = (
     n0,
     _EMRl,
     {
-        _a: MappingProxyType({"name": "elasticmapreduce"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "EMR",
                 "arnNamespace": "elasticmapreduce",
@@ -1208,6 +1205,7 @@ ELASTIC_MAP_REDUCE: StaticSchema = (
                 "endpointPrefix": "elasticmapreduce",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://elasticmapreduce.amazonaws.com/doc/2009-03-31"}
         ),

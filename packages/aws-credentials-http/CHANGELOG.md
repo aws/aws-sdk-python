@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.5
+
+### Enhancements
+* Accept the EKS Pod Identity IPv6 address in any written form, such as with its zeros spelled out.
+
+### Dependencies
+* Bump `smithy-core` from `~=0.15.0` to `~=0.16.0`.
+* Bump `smithy-http` from `~=0.12.0` to `~=0.13.0`.
+* Bump `smithy-aws-core` from `~=0.18.0` to `~=0.19.0`.
+
 ## v0.5.4
 
 ### Enhancements

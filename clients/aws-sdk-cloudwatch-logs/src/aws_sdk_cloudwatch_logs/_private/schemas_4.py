@@ -14,13 +14,13 @@ _pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _sm = "smithy.api#default"
 _k = "key"
-_smi = "smithy.api#required"
 _v = "value"
 _n = "name"
 _C = "Count"
 _t = "timestamp"
 _d = "description"
 _fP = "filterPattern"
+_sA = "secretArn"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _lGN = "logGroupName"
@@ -30,8 +30,6 @@ _smith = "smithy.api#output"
 _i = "identifier"
 _cT = "creationTime"
 _dV = "defaultValue"
-_id = "id"
-_de = "delivery"
 _lSNP = "logStreamNamePrefix"
 _lSN = "logStreamName"
 _qI = "queryId"
@@ -50,7 +48,6 @@ _mR = "maxResults"
 _fNP = "filterNamePrefix"
 _mN = "metricName"
 _mNe = "metricNamespace"
-_MV = "MetricValue"
 _SUt = "StandardUnit"
 _Sec = "Seconds"
 _Mi = "Microseconds"
@@ -162,10 +159,29 @@ _DA = "DestinationArn"
 _Dis = "Distribution"
 _Ra = "Random"
 _BLS = "ByLogStream"
+_HBU = "HttpBasicUsername"
+_HBA = "HttpBasicAuthentication"
+_us = "username"
+_HA = "HttpAuthentication"
+_aK = "apiKey"
+_bT = "bearerToken"
+_hB = "httpBasic"
+_HEU = "HttpEndpointUrl"
+_HHV = "HttpHeaderValue"
+_HH = "HttpHeaders"
+_HMPSIB = "HttpMaxPayloadSizeInBytes"
+_ODC = "OtlpDestinationConfiguration"
+_end = "endpoint"
+_lE = "logsEndpoint"
+_tE = "tracesEndpoint"
+_mPSIB = "maxPayloadSizeInBytes"
+_he = "headers"
+_au = "authentication"
 _SFu = "SubscriptionFilter"
 _dA = "destinationArn"
 _dis = "distribution"
 _eSF = "emitSystemFields"
+_oD = "otlpDestination"
 _SFub = "SubscriptionFilters"
 _DSFOe = "DescribeSubscriptionFiltersOutput"
 _cDSFRom = "com.amazonaws.cloudwatchlogs#DescribeSubscriptionFiltersResponse"
@@ -261,19 +277,6 @@ _fi = "first"
 _LAST = "LAST"
 _la = "last"
 _FU = "ForceUpdate"
-_FK = "FromKey"
-_GDPPI = "GetDataProtectionPolicyInput"
-_cGDPPR = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyRequest"
-_GDPPO = "GetDataProtectionPolicyOutput"
-_cGDPPRo = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyResponse"
-_GDPP = "GetDataProtectionPolicy"
-_GDI = "GetDeliveryInput"
-_cGDR = "com.amazonaws.cloudwatchlogs#GetDeliveryRequest"
-_GDO = "GetDeliveryOutput"
-_cGDRo = "com.amazonaws.cloudwatchlogs#GetDeliveryResponse"
-_GD = "GetDelivery"
-
-METRIC_VALUE: StaticSchema = (3, n0, _MV, 0)
 
 STANDARD_UNIT: StaticSchema = (
     14,
@@ -349,7 +352,7 @@ METRIC_TRANSFORMATION: StaticSchema = (
     (
         (lambda: schemas.METRIC_NAME, 1),
         (lambda: schemas.METRIC_NAMESPACE, 1),
-        (METRIC_VALUE, 1),
+        (lambda: schemas.METRIC_VALUE, 1),
         (lambda: schemas.DEFAULT_VALUE, 0),
         (lambda: schemas.DIMENSIONS, 0),
         (STANDARD_UNIT, 0),
@@ -676,12 +679,67 @@ DISTRIBUTION: StaticSchema = (
     ((-1, {_sV: _Ra}), (-1, {_sV: _BLS})),
 )
 
+HTTP_BASIC_USERNAME: StaticSchema = (3, n0, _HBU, 0)
+
+HTTP_BASIC_AUTHENTICATION: StaticSchema = (
+    18,
+    n0,
+    _HBA,
+    0,
+    (_us, _sA),
+    ((HTTP_BASIC_USERNAME, 1), (lambda: schemas.SECRET_ARN, 1)),
+)
+
+HTTP_AUTHENTICATION: StaticSchema = (
+    19,
+    n0,
+    _HA,
+    0,
+    (_aK, _bT, _hB),
+    (
+        (lambda: schemas.API_KEY_AUTHENTICATION, 0),
+        (lambda: schemas.BEARER_TOKEN_AUTHENTICATION, 0),
+        (HTTP_BASIC_AUTHENTICATION, 0),
+    ),
+)
+
+HTTP_ENDPOINT_URL: StaticSchema = (3, n0, _HEU, 0)
+
+HTTP_HEADER_VALUE: StaticSchema = (3, n0, _HHV, 0)
+
+HTTP_HEADERS: StaticSchema = (
+    17,
+    n0,
+    _HH,
+    0,
+    (_k, _v),
+    ((lambda: schemas.HTTP_HEADER_NAME, 0), (HTTP_HEADER_VALUE, 0)),
+)
+
+HTTP_MAX_PAYLOAD_SIZE_IN_BYTES: StaticSchema = (7, n0, _HMPSIB, 0)
+
+OTLP_DESTINATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _ODC,
+    0,
+    (_end, _lE, _tE, _mPSIB, _he, _au),
+    (
+        (HTTP_ENDPOINT_URL, 0),
+        (HTTP_ENDPOINT_URL, 0),
+        (HTTP_ENDPOINT_URL, 0),
+        (HTTP_MAX_PAYLOAD_SIZE_IN_BYTES, 0),
+        (HTTP_HEADERS, 0),
+        (HTTP_AUTHENTICATION, 1),
+    ),
+)
+
 SUBSCRIPTION_FILTER: StaticSchema = (
     18,
     n0,
     _SFu,
     0,
-    (_fN, _lGN, _fP, _dA, _rA, _dis, _aOTL, _cT, _fSC, _eSF),
+    (_fN, _lGN, _fP, _dA, _rA, _dis, _aOTL, _cT, _fSC, _eSF, _oD),
     (
         (lambda: schemas.FILTER_NAME, 0),
         (lambda: schemas.LOG_GROUP_NAME, 0),
@@ -693,6 +751,7 @@ SUBSCRIPTION_FILTER: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.FIELD_SELECTION_CRITERIA, 0),
         (lambda: schemas.EMIT_SYSTEM_FIELDS, 0),
+        (OTLP_DESTINATION_CONFIGURATION, 0),
     ),
 )
 
@@ -979,76 +1038,3 @@ FLATTENED_ELEMENT: StaticSchema = (
 )
 
 FORCE_UPDATE: StaticSchema = (2, n0, _FU, 0)
-
-FROM_KEY: StaticSchema = (3, n0, _FK, 0)
-
-GET_DATA_PROTECTION_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDPPI,
-    {_sSI: _cGDPPR, _smit: None},
-    (_lGIo,),
-    ((lambda: schemas.LOG_GROUP_IDENTIFIER, 1),),
-)
-
-GET_DATA_PROTECTION_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDPPO,
-    {_sSI: _cGDPPRo, _smith: None},
-    (_lGIo, _pD, _lUT),
-    (
-        (lambda: schemas.LOG_GROUP_IDENTIFIER, 0),
-        (lambda: schemas.DATA_PROTECTION_POLICY_DOCUMENT, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-GET_DATA_PROTECTION_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GDPP,
-    0,
-    GET_DATA_PROTECTION_POLICY_INPUT,
-    GET_DATA_PROTECTION_POLICY_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.OPERATION_ABORTED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-    ),
-)
-
-GET_DELIVERY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    {_sSI: _cGDR, _smit: None},
-    (_id,),
-    ((lambda: schemas.DELIVERY_ID, 1),),
-)
-
-GET_DELIVERY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDO,
-    {_sSI: _cGDRo, _smith: None},
-    (_de,),
-    ((lambda: schemas.DELIVERY, 0),),
-)
-
-GET_DELIVERY: StaticOperationSchema = (
-    23,
-    n0,
-    _GD,
-    0,
-    GET_DELIVERY_INPUT,
-    GET_DELIVERY_OUTPUT,
-    (
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)

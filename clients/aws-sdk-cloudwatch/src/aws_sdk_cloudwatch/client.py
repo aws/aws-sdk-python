@@ -172,7 +172,7 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         permission on the key to read the encrypted data.
 
         Only the `default` dataset is supported. The `default` dataset is
-        implicit for every account in every Region --- you do not need to create
+        implicit for every account in every Region — you do not need to create
         it before calling this operation.
 
         You can call `AssociateDatasetKmsKey` on a dataset that is already
@@ -185,9 +185,9 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
             deletion, is pending import, is unavailable, or has been disabled,
             Amazon CloudWatch does not require `kms:Decrypt` permission on the
             current key and the rotation proceeds. If the key was only disabled,
-            consider re-enabling it instead of rotating, because re-enabling allows
-            Amazon CloudWatch to resume decrypting your existing metric data
-            encrypted with that key.
+            consider re-enabling it instead of rotating, because re-enabling
+            allows Amazon CloudWatch to resume decrypting your existing metric
+            data encrypted with that key.
 
         The KMS key that you specify must meet all of the following
         requirements:
@@ -196,20 +196,15 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
           `SYMMETRIC_DEFAULT`, key usage `ENCRYPT_DECRYPT`). Asymmetric keys,
           HMAC keys, and key material types other than `SYMMETRIC_DEFAULT` are
           not supported.
-
         - It must be enabled and not pending deletion.
-
         - Its key policy must grant the CloudWatch service principal
           (`cloudwatch.amazonaws.com`) these permissions: `kms:DescribeKey`,
           `kms:GenerateDataKey`, `kms:Encrypt`, `kms:Decrypt`, and
           `kms:ReEncrypt*`. Amazon CloudWatch requires these permissions to
           manage the data on your behalf.
-
         - The calling principal must have `kms:Decrypt` permission on the key.
-
         - It must be specified as a fully qualified key ARN. Key IDs, aliases,
           and alias ARNs are not accepted.
-
         - It must be in the same Amazon Web Services Region as the dataset.
 
         Before completing the association, Amazon CloudWatch validates the key
@@ -405,16 +400,17 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         Note:
             It is possible to create a loop or cycle of composite alarms, where
-            composite alarm A depends on composite alarm B, and composite alarm B
-            also depends on composite alarm A. In this scenario, you can't delete
-            any composite alarm that is part of the cycle because there is always
-            still a composite alarm that depends on that alarm that you want to
-            delete.
+            composite alarm A depends on composite alarm B, and composite alarm
+            B also depends on composite alarm A. In this scenario, you can't
+            delete any composite alarm that is part of the cycle because there
+            is always still a composite alarm that depends on that alarm that
+            you want to delete.
 
-            To get out of such a situation, you must break the cycle by changing the
-            rule of one of the composite alarms in the cycle to remove a dependency
-            that creates the cycle. The simplest change to make to break a cycle is
-            to change the `AlarmRule` of one of the alarms to `false`.
+            To get out of such a situation, you must break the cycle by changing
+            the rule of one of the composite alarms in the cycle to remove a
+            dependency that creates the cycle. The simplest change to make to
+            break a cycle is to change the `AlarmRule` of one of the alarms to
+            `false`.
 
             Additionally, the evaluation of composite alarms stops if CloudWatch
             detects a cycle in the evaluation path.
@@ -913,8 +909,8 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         To use this operation and return information about composite alarms, you
         must be signed on with the `cloudwatch:DescribeAlarms` permission that
-        is scoped to `*`. You can't return information about composite alarms
-        if your `cloudwatch:DescribeAlarms` permission has a narrower scope.
+        is scoped to `*`. You can't return information about composite alarms if
+        your `cloudwatch:DescribeAlarms` permission has a narrower scope.
 
         Args:
             plugins:
@@ -1606,17 +1602,20 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         Note:
             If the currently associated key has been deleted, is scheduled for
             deletion, is pending import, is unavailable, or has been disabled,
-            Amazon CloudWatch does not require `kms:Decrypt` permission on that key
-            and the disassociation proceeds. If the key was only disabled, consider
-            re-enabling it instead of disassociating, because re-enabling allows
-            Amazon CloudWatch to resume decrypting your existing metric data.
+            Amazon CloudWatch does not require `kms:Decrypt` permission on that
+            key and the disassociation proceeds. If the key was only disabled,
+            consider re-enabling it instead of disassociating, because
+            re-enabling allows Amazon CloudWatch to resume decrypting your
+            existing metric data.
+
         Warning:
-            Disassociating a KMS key from a dataset does not immediately remove the
-            `kms:Decrypt` requirement on data plane operations. For up to three
-            hours after disassociation, callers must continue to have `kms:Decrypt`
-            permission on the previously associated key. Some data might still be
-            encrypted with that key during this window. After this enforcement
-            window elapses, the `kms:Decrypt` requirement is lifted.
+            Disassociating a KMS key from a dataset does not immediately remove
+            the `kms:Decrypt` requirement on data plane operations. For up to
+            three hours after disassociation, callers must continue to have
+            `kms:Decrypt` permission on the previously associated key. Some data
+            might still be encrypted with that key during this window. After
+            this enforcement window elapses, the `kms:Decrypt` requirement is
+            lifted.
 
         For more information about using customer managed keys with Amazon
         CloudWatch, see [Encryption at rest with customer managed
@@ -1754,9 +1753,7 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         - **SCHEDULED**: The mute rule is configured and will become active in
           the future
-
         - **ACTIVE**: The mute rule is currently muting alarm actions
-
         - **EXPIRED**: The mute rule has passed its expiration date and will no
           longer become active
 
@@ -1938,7 +1935,7 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         is currently associated with it.
 
         Only the `default` dataset is supported. The `default` dataset is
-        implicit for every account in every Region --- you can call `GetDataset`
+        implicit for every account in every Region — you can call `GetDataset`
         for it without first creating it. If no customer managed KMS key has
         been associated with the dataset, the response omits the `KmsKeyArn`
         field, indicating that data is encrypted at rest using an Amazon Web
@@ -1996,31 +1993,31 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         You can also optionally return one or more statistics about each data
         point in the time series. These statistics can include the following:
 
-        - `UniqueContributors` \\-- the number of unique contributors for each
+        - `UniqueContributors` -- the number of unique contributors for each
           data point.
 
-        - `MaxContributorValue` \\-- the value of the top contributor for each
+        - `MaxContributorValue` -- the value of the top contributor for each
           data point. The identity of the contributor might change for each data
           point in the graph.
 
           If this rule aggregates by COUNT, the top contributor for each data
           point is the contributor with the most occurrences in that period. If
           the rule aggregates by SUM, the top contributor is the contributor
-          with the highest sum in the log field specified by the rule's
-          `Value`, during that period.
+          with the highest sum in the log field specified by the rule's `Value`,
+          during that period.
 
-        - `SampleCount` \\-- the number of data points matched by the rule.
+        - `SampleCount` -- the number of data points matched by the rule.
 
-        - `Sum` \\-- the sum of the values from all contributors during the time
+        - `Sum` -- the sum of the values from all contributors during the time
           period represented by that data point.
 
-        - `Minimum` \\-- the minimum value from a single observation during the
+        - `Minimum` -- the minimum value from a single observation during the
           time period represented by that data point.
 
-        - `Maximum` \\-- the maximum value from a single observation during the
+        - `Maximum` -- the maximum value from a single observation during the
           time period represented by that data point.
 
-        - `Average` \\-- the average value from all contributors during the time
+        - `Average` -- the average value from all contributors during the time
           period represented by that data point.
 
         Args:
@@ -2096,13 +2093,10 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
           hours. These data points are high-resolution metrics and are available
           only for custom metrics that have been defined with a
           `StorageResolution` of 1.
-
         - Data points with a period of 60 seconds (1-minute) are available for
           15 days.
-
         - Data points with a period of 300 seconds (5-minute) are available for
           63 days.
-
         - Data points with a period of 3600 seconds (1 hour) are available for
           455 days (15 months).
 
@@ -2124,14 +2118,14 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         **Using Metrics Insights queries with metric math**
 
-        You can't mix a Metric Insights query and metric math syntax in the
-        same expression, but you can reference results from a Metrics Insights
-        query within other Metric math expressions. A Metrics Insights query
-        without a **GROUP BY** clause returns a single time-series (TS), and can
-        be used as input for a metric math expression that expects a single time
-        series. A Metrics Insights query with a **GROUP BY** clause returns an
-        array of time-series (TS[]), and can be used as input for a metric
-        math expression that expects an array of time series.
+        You can't mix a Metric Insights query and metric math syntax in the same
+        expression, but you can reference results from a Metrics Insights query
+        within other Metric math expressions. A Metrics Insights query without a
+        **GROUP BY** clause returns a single time-series (TS), and can be used
+        as input for a metric math expression that expects a single time series.
+        A Metrics Insights query with a **GROUP BY** clause returns an array of
+        time-series (TS[]), and can be used as input for a metric math
+        expression that expects an array of time series.
 
         Args:
             plugins:
@@ -2303,7 +2297,6 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         is true:
 
         - The SampleCount value of the statistic set is 1.
-
         - The Min and the Max values of the statistic set are equal.
 
         Percentile statistics are not available for metrics when any of the
@@ -2315,13 +2308,10 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
           hours. These data points are high-resolution metrics and are available
           only for custom metrics that have been defined with a
           `StorageResolution` of 1.
-
         - Data points with a period of 60 seconds (1-minute) are available for
           15 days.
-
         - Data points with a period of 300 seconds (5-minute) are available for
           63 days.
-
         - Data points with a period of 3600 seconds (1 hour) are available for
           455 days (15 months).
 
@@ -2430,11 +2420,11 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         Note:
             `GetMetricWidgetImage` is not available in the Amazon Web Services
-            GovCloud (US) Regions. In those Regions, calls to this operation fail.
-            For the list of Amazon CloudWatch features that are not available in
-            Amazon Web Services GovCloud (US), see [Amazon CloudWatch in Amazon Web
-            Services GovCloud
-            (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-cw.html).
+            GovCloud (US) Regions. In those Regions, calls to this operation
+            fail. For the list of Amazon CloudWatch features that are not
+            available in Amazon Web Services GovCloud (US), see [Amazon
+            CloudWatch in Amazon Web Services GovCloud
+        (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-cw.html).
 
         The graph you retrieve can include all CloudWatch metric graph features,
         including metric math and horizontal and vertical annotations.
@@ -2443,7 +2433,6 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         `GetMetricWidgetImage` action has the following limits:
 
         - As many as 100 metrics in the graph.
-
         - Up to 100 KB uncompressed payload.
 
         Args:
@@ -2943,8 +2932,8 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         To list definitions, you need the
         `cloudwatch:ListMetricDataQueryDefinitions` permission. This permission
-        applies to all definitions in the account and Region. The results
-        aren't filtered by tags.
+        applies to all definitions in the account and Region. The results aren't
+        filtered by tags.
 
         Args:
             plugins:
@@ -3478,25 +3467,23 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         Composite alarms can take the following actions:
 
         - Notify Amazon SNS topics.
-
         - Invoke Lambda functions.
-
         - Create OpsItems in Systems Manager Ops Center.
-
         - Create incidents in Systems Manager Incident Manager.
 
         Note:
             It is possible to create a loop or cycle of composite alarms, where
-            composite alarm A depends on composite alarm B, and composite alarm B
-            also depends on composite alarm A. In this scenario, you can't delete
-            any composite alarm that is part of the cycle because there is always
-            still a composite alarm that depends on that alarm that you want to
-            delete.
+            composite alarm A depends on composite alarm B, and composite alarm
+            B also depends on composite alarm A. In this scenario, you can't
+            delete any composite alarm that is part of the cycle because there
+            is always still a composite alarm that depends on that alarm that
+            you want to delete.
 
-            To get out of such a situation, you must break the cycle by changing the
-            rule of one of the composite alarms in the cycle to remove a dependency
-            that creates the cycle. The simplest change to make to break a cycle is
-            to change the `AlarmRule` of one of the alarms to `false`.
+            To get out of such a situation, you must break the cycle by changing
+            the rule of one of the composite alarms in the cycle to remove a
+            dependency that creates the cycle. The simplest change to make to
+            break a cycle is to change the `AlarmRule` of one of the alarms to
+            `false`.
 
             Additionally, the evaluation of composite alarms stops if CloudWatch
             detects a cycle in the evaluation path.
@@ -3808,7 +3795,6 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         - The `iam:CreateServiceLinkedRole` permission for all alarms with EC2
           actions
-
         - The `iam:CreateServiceLinkedRole` permissions to create an alarm with
           Systems Manager OpsItem or response plan actions.
 
@@ -3834,17 +3820,16 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
           **CloudWatch-CrossAccountSharingRole**. If it does not already have
           this role, you must create it using the instructions in **Set up a
           sharing account** in [Cross-account cross-Region CloudWatch
-          console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#enable-cross-account-cross-Region).
+        console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#enable-cross-account-cross-Region).
           The policy for that role must grant access to the ID of the account
           where you are creating the alarm.
-
         - The account where you are creating the alarm (the *monitoring
           account*) must already have a service-linked role named
           **AWSServiceRoleForCloudWatchCrossAccount** to allow CloudWatch to
           assume the sharing role in the sharing account. If it does not, you
           must create it following the directions in **Set up a monitoring
           account** in [Cross-account cross-Region CloudWatch
-          console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#enable-cross-account-cross-Region).
+        console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#enable-cross-account-cross-Region).
 
         Args:
             plugins:
@@ -3943,7 +3928,6 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
 
         - The `SampleCount` value of the statistic set is 1 and `Min`, `Max`,
           and `Sum` are all equal.
-
         - The `Min` and `Max` are equal, and `Sum` is equal to `Min` multiplied
           by `SampleCount`.
 
@@ -4073,10 +4057,8 @@ class CloudWatchClient(AwsClient[CloudWatchConfig]):
         following:
 
         - Stream metrics from all metric namespaces in the account.
-
         - Stream metrics from all metric namespaces in the account, except for
           the namespaces that you list in `ExcludeFilters`.
-
         - Stream metrics from only the metric namespaces that you list in
           `IncludeFilters`.
 

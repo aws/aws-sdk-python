@@ -562,16 +562,12 @@ class NativeIndexConfiguration(_SerdeShape):
 
     - Version 2 supports a single Date field (created_at OR last_updated_at)
       for recency boosting
-
     - Version 2 supports a single String field with an ordered list of up to
       5 values
-
     - Version 2 introduces number-based boost levels (ONE, TWO) alongside
       the text-based levels
-
     - Version 2 allows specifying prioritization between Date and String
       fields
-
     - Version 2 maintains backward compatibility with existing
       configurations
     """
@@ -599,16 +595,12 @@ class NativeIndexConfigurationDict(TypedDict, total=False):
 
     - Version 2 supports a single Date field (created_at OR last_updated_at)
       for recency boosting
-
     - Version 2 supports a single String field with an ordered list of up to
       5 values
-
     - Version 2 introduces number-based boost levels (ONE, TWO) alongside
       the text-based levels
-
     - Version 2 allows specifying prioritization between Date and String
       fields
-
     - Version 2 maintains backward compatibility with existing
       configurations
     """
@@ -781,10 +773,10 @@ class OrchestrationConfiguration(_SerdeShape):
     Amazon Q Business application.
 
     Note:
-        Chat orchestration is optimized to work for English language content.
-        For more details on language support in Amazon Q Business, see
-        [Supported
-        languages](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/supported-languages.html).
+        Chat orchestration is optimized to work for English language
+        content. For more details on language support in Amazon Q Business,
+        see [Supported
+    languages](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/supported-languages.html).
     """
 
     control: str
@@ -861,7 +853,7 @@ class PersonalizationConfiguration(_SerdeShape):
     personalization_control_mode: str
     """
     An option to allow Amazon Q Business to customize chat responses using
-    user specific metadata---specifically, location and job information---in
+    user specific metadata—specifically, location and job information—in
     your IAM Identity Center instance.
     """
 
@@ -871,7 +863,7 @@ class PersonalizationConfigurationDict(TypedDict, total=False):
     personalization_control_mode: Required[str]
     """
     An option to allow Amazon Q Business to customize chat responses using
-    user specific metadata---specifically, location and job information---in
+    user specific metadata—specifically, location and job information—in
     your IAM Identity Center instance.
     """
 
@@ -1230,19 +1222,18 @@ class PutGroupInput(_SerdeShape):
     group_name: str | None = ...
     """
     The list that contains your users or sub groups that belong the same
-    group. For example, the group \"Company\" includes the user \"CEO\" and
-    the sub groups \"Research\", \"Engineering\", and \"Sales and
-    Marketing\".
+    group. For example, the group "Company" includes the user "CEO" and the
+    sub groups "Research", "Engineering", and "Sales and Marketing".
     """
     data_source_id: str | None = ...
     """
     The identifier of the data source for which you want to map users to
     their groups. This is useful if a group is tied to multiple data
     sources, but you only want the group to access documents of a certain
-    data source. For example, the groups \"Research\", \"Engineering\", and
-    \"Sales and Marketing\" are all tied to the company's documents stored
-    in the data sources Confluence and Salesforce. However, \"Sales and
-    Marketing\" team only needs access to customer-related documents stored
+    data source. For example, the groups "Research", "Engineering", and
+    "Sales and Marketing" are all tied to the company's documents stored in
+    the data sources Confluence and Salesforce. However, "Sales and
+    Marketing" team only needs access to customer-related documents stored
     in Salesforce.
     """
     type: str | None = ...
@@ -1275,19 +1266,18 @@ class PutGroupInputDict(TypedDict, total=False):
     group_name: Required[str]
     """
     The list that contains your users or sub groups that belong the same
-    group. For example, the group \"Company\" includes the user \"CEO\" and
-    the sub groups \"Research\", \"Engineering\", and \"Sales and
-    Marketing\".
+    group. For example, the group "Company" includes the user "CEO" and the
+    sub groups "Research", "Engineering", and "Sales and Marketing".
     """
     data_source_id: str | None
     """
     The identifier of the data source for which you want to map users to
     their groups. This is useful if a group is tied to multiple data
     sources, but you only want the group to access documents of a certain
-    data source. For example, the groups \"Research\", \"Engineering\", and
-    \"Sales and Marketing\" are all tied to the company's documents stored
-    in the data sources Confluence and Salesforce. However, \"Sales and
-    Marketing\" team only needs access to customer-related documents stored
+    data source. For example, the groups "Research", "Engineering", and
+    "Sales and Marketing" are all tied to the company's documents stored in
+    the data sources Confluence and Salesforce. However, "Sales and
+    Marketing" team only needs access to customer-related documents stored
     in Salesforce.
     """
     type: Required[str]
@@ -1389,7 +1379,7 @@ class RelevantContent(_SerdeShape):
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """
-    The application or plugin resource you want to use doesn't exist. Make
+    The application or plugin resource you want to use doesn’t exist. Make
     sure you have provided the correct resource and try again.
     """
 
@@ -1868,8 +1858,8 @@ class SourceAttribution(_SerdeShape):
     """
     The identifier of the index containing the source document's metadata
     and access control information. This links the citation back to the
-    specific Amazon Q Business index where the document's searchable
-    content and permissions are stored.
+    specific Amazon Q Business index where the document's searchable content
+    and permissions are stored.
     """
     datasource_id: str | None = ...
     """
@@ -1877,7 +1867,7 @@ class SourceAttribution(_SerdeShape):
     This field is not present if the document is ingested by directly
     calling the BatchPutDocument API (similar to checkDocumentAccess). If
     the document is from a file-upload data source, the datasource will be
-    \"uploaded-docs-file-stat-datasourceid\".
+    "uploaded-docs-file-stat-datasourceid".
     """
 
 @dataclass
@@ -2018,14 +2008,15 @@ class StringAttributeBoostingConfiguration(_SerdeShape):
     Provides information on boosting `STRING` type document attributes.
 
     Note:
-        For `STRING` and `STRING_LIST` type document attributes to be used for
-        boosting on the console and the API, they must be enabled for search
-        using the
-        [DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
+        For `STRING` and `STRING_LIST` type document attributes to be used
+        for boosting on the console and the API, they must be enabled for
+        search using the
+    [DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
         object of the
-        [UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
+    [UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
         API. If you haven't enabled searching on these attributes, you can't
-        boost attributes of these data types on either the console or the API.
+        boost attributes of these data types on either the console or the
+        API.
 
     For more information on how boosting document attributes work in Amazon
     Q Business, see [Boosting using document
@@ -2096,14 +2087,15 @@ class StringListAttributeBoostingConfiguration(_SerdeShape):
     `NativeIndexConfiguration` version 2.
 
     Note:
-        For `STRING` and `STRING_LIST` type document attributes to be used for
-        boosting on the console and the API, they must be enabled for search
-        using the
-        [DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
+        For `STRING` and `STRING_LIST` type document attributes to be used
+        for boosting on the console and the API, they must be enabled for
+        search using the
+    [DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
         object of the
-        [UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
+    [UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
         API. If you haven't enabled searching on these attributes, you can't
-        boost attributes of these data types on either the console or the API.
+        boost attributes of these data types on either the console or the
+        API.
 
     For more information on how boosting document attributes work in Amazon
     Q Business, see [Boosting using document
@@ -2228,10 +2220,7 @@ class SubscriptionPrincipalGroupDict(TypedDict):
 SubscriptionPrincipalDict = Union[
     SubscriptionPrincipalUserDict | SubscriptionPrincipalGroupDict
 ]
-"""
-Dictionary form of `SubscriptionPrincipal`, setting exactly one
-variant.
-"""
+"""Dictionary form of `SubscriptionPrincipal`, setting exactly one variant."""
 
 class SubscriptionType(UnknownEnumMixin, StrEnum):
     Q_LITE = "Q_LITE"
@@ -2349,7 +2338,6 @@ class TextOutputEvent(_SerdeShape):
     Business currently supports two types of messages:
 
     - `RESPONSE` - The Amazon Q Business system response.
-
     - `GROUNDED_RESPONSE` - The corrected, hallucination-reduced, response
       returned by Amazon Q Business. Available only if hallucination
       reduction is supported and configured for the application and detected
@@ -2512,7 +2500,7 @@ class UpdateApplicationInput(_SerdeShape):
     identity_center_instance_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the IAM Identity Center instance you
-    are either creating for---or connecting to---your Amazon Q Business
+    are either creating for—or connecting to—your Amazon Q Business
     application.
     """
     display_name: str | None = ...
@@ -2553,7 +2541,7 @@ class UpdateApplicationInputDict(TypedDict, total=False):
     identity_center_instance_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM Identity Center instance you
-    are either creating for---or connecting to---your Amazon Q Business
+    are either creating for—or connecting to—your Amazon Q Business
     application.
     """
     display_name: str | None
@@ -3275,11 +3263,10 @@ class UpdateWebExperienceInput(_SerdeShape):
     domain name, and the port number (if specified).
 
     Note:
-        - Any values except `null` submitted as part of this update will replace
-        all previous values.
-
-        - You must only submit a *base URL* and not a full path. For example,
-        `https://docs.aws.amazon.com`.
+        - Any values except `null` submitted as part of this update will
+          replace all previous values.
+        - You must only submit a *base URL* and not a full path. For
+          example, `https://docs.aws.amazon.com`.
     """
     browser_extension_configuration: BrowserExtensionConfiguration | None = ...
     """
@@ -3287,11 +3274,12 @@ class UpdateWebExperienceInput(_SerdeShape):
     experience.
 
     Note:
-        For Amazon Q Business application using external OIDC-compliant identity
-        providers (IdPs). The IdP administrator must add the browser extension
-        sign-in redirect URLs to the IdP application. For more information, see
-        [Configure external OIDC identity provider for your browser
-        extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
+        For Amazon Q Business application using external OIDC-compliant
+        identity providers (IdPs). The IdP administrator must add the
+        browser extension sign-in redirect URLs to the IdP application. For
+        more information, see [Configure external OIDC identity provider for
+        your browser
+    extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
     """
     customization_configuration: CustomizationConfiguration | None = ...
     """
@@ -3350,11 +3338,10 @@ class UpdateWebExperienceInputDict(TypedDict, total=False):
     domain name, and the port number (if specified).
 
     Note:
-        - Any values except `null` submitted as part of this update will replace
-        all previous values.
-
-        - You must only submit a *base URL* and not a full path. For example,
-        `https://docs.aws.amazon.com`.
+        - Any values except `null` submitted as part of this update will
+          replace all previous values.
+        - You must only submit a *base URL* and not a full path. For
+          example, `https://docs.aws.amazon.com`.
     """
     browser_extension_configuration: (
         BrowserExtensionConfiguration | BrowserExtensionConfigurationDict | None
@@ -3364,11 +3351,12 @@ class UpdateWebExperienceInputDict(TypedDict, total=False):
     experience.
 
     Note:
-        For Amazon Q Business application using external OIDC-compliant identity
-        providers (IdPs). The IdP administrator must add the browser extension
-        sign-in redirect URLs to the IdP application. For more information, see
-        [Configure external OIDC identity provider for your browser
-        extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
+        For Amazon Q Business application using external OIDC-compliant
+        identity providers (IdPs). The IdP administrator must add the
+        browser extension sign-in redirect URLs to the IdP application. For
+        more information, see [Configure external OIDC identity provider for
+        your browser
+    extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
     """
     customization_configuration: (
         CustomizationConfiguration | CustomizationConfigurationDict | None
@@ -3588,8 +3576,8 @@ WebExperienceAuthConfigurationDict = Union[
     WebExperienceAuthConfigurationSamlConfigurationDict
 ]
 """
-Dictionary form of `WebExperienceAuthConfiguration`, setting exactly
-one variant.
+Dictionary form of `WebExperienceAuthConfiguration`, setting exactly one
+variant.
 """
 
 class WebExperienceSamplePromptsControlMode(UnknownEnumMixin, StrEnum):

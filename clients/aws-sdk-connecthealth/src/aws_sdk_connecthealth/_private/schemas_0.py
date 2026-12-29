@@ -4,8 +4,6 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.connecthealth"
 _ADE = "AccessDeniedException"
@@ -18,8 +16,6 @@ _SI = "SubscriptionId"
 _ASI = "ActivateSubscriptionInput"
 _sm = "smithy.api#input"
 _dI = "domainId"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sI = "subscriptionId"
 _SA = "SubscriptionArn"
 _SS = "SubscriptionStatus"
@@ -44,6 +40,7 @@ _RNFE = "ResourceNotFoundException"
 _VE = "ValidationException"
 _AS = "ActivateSubscription"
 _smithy = "smithy.api#http"
+_ABS = "AllBaseSections"
 _EM = "ErrorMessage"
 _U = "Uri"
 _PSAGS = "PostStreamArtifactGenerationStatus"
@@ -58,10 +55,34 @@ _fR = "failureReason"
 _ASIr = "ArtifactSourceId"
 _AC = "AudioChunk"
 _AO = "AudioOffset"
-_BSS = "BoundedSafeString"
+_BSN = "BaseSectionName"
+_CC = "CHIEF_COMPLAINT"
+_HOPI = "HISTORY_OF_PRESENT_ILLNESS"
+_ROS = "REVIEW_OF_SYSTEMS"
+_PMH = "PAST_MEDICAL_HISTORY"
+_PFH = "PAST_FAMILY_HISTORY"
+_PSH = "PAST_SOCIAL_HISTORY"
+_PE = "PHYSICAL_EXAMINATION"
+_DT = "DIAGNOSTIC_TESTING"
+_ASSESSMENT = "ASSESSMENT"
+_PLAN = "PLAN"
+_DATA = "DATA"
+_GOAL = "GOAL"
+_PROGRESS = "PROGRESS"
+_INTERVENTION = "INTERVENTION"
+_RESPONSE = "RESPONSE"
+_SITUATION = "SITUATION"
+_BEHAVIOR = "BEHAVIOR"
+_SUBJECTIVE = "SUBJECTIVE"
+_OBJECTIVE = "OBJECTIVE"
+_SNL = "SectionNameList"
+_me = "member"
+_BSS = "BaseSectionSelection"
+_aS = "allSections"
+_sN = "sectionNames"
+_BSSo = "BoundedSafeString"
 _CI = "ChecklistId"
 _CIK = "ChecklistItemKey"
-_smithya = "smithy.api#sensitive"
 _CIS = "ChecklistItemStatus"
 _DISCUSSED = "DISCUSSED"
 _PD = "PARTIALLY_DISCUSSED"
@@ -69,7 +90,6 @@ _ND = "NOT_DISCUSSED"
 _CIh = "ChecklistItem"
 _iK = "itemKey"
 _CIL = "ChecklistItemList"
-_me = "member"
 _C = "Checklist"
 _cI = "checklistId"
 _i = "items"
@@ -94,6 +114,8 @@ _BS = "BEHAVIORAL_SOAP"
 _CT = "CustomTemplate"
 _tT = "templateType"
 _tI = "templateInstructions"
+_smithyap = "smithy.api#default"
+_bSTI = "baseSectionsToInclude"
 _MNT = "ManagedNoteTemplate"
 _PS = "PHYSICAL_SOAP"
 _MT = "ManagedTemplate"
@@ -117,7 +139,6 @@ _CDI = "CreateDatasetInput"
 _n = "name"
 _co = "config"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _DA = "DatasetArn"
 _DIa = "DatasetId"
 _DS = "DatasetStatus"
@@ -125,7 +146,7 @@ _CREATING = "CREATING"
 _CF = "CREATE_FAILED"
 _DELETING = "DELETING"
 _DF = "DELETE_FAILED"
-_DT = "DatasetType"
+_DTa = "DatasetType"
 _MC = "MEDICAL_CODING"
 _CDO = "CreateDatasetOutput"
 _dIa = "datasetId"
@@ -172,15 +193,6 @@ _DSe = "DeactivateSubscription"
 _DDI = "DeleteDatasetInput"
 _DDO = "DeleteDatasetOutput"
 _DD = "DeleteDataset"
-_DDIe = "DeleteDomainInput"
-_DDOe = "DeleteDomainOutput"
-_DDe = "DeleteDomain"
-_GDI = "GetDatasetInput"
-_GDO = "GetDatasetOutput"
-_sD = "statusDetails"
-_ar = "artifacts"
-_uA = "updatedAt"
-_GD = "GetDataset"
 
 ACCESS_DENIED_EXCEPTION: StaticSchema = (
     18,
@@ -285,6 +297,8 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
 
 VALIDATION_EXCEPTION: StaticSchema = (18, n0, _VE, {_s: _c, _sE: 400}, (_m,), ((3, 0),))
 
+ALL_BASE_SECTIONS: StaticSchema = (18, n0, _ABS, 0)
+
 ERROR_MESSAGE: StaticSchema = (3, n0, _EM, 0)
 
 URI: StaticSchema = (3, n0, _U, 0)
@@ -319,7 +333,67 @@ AUDIO_CHUNK: StaticSchema = (1, n0, _AC, 0)
 
 AUDIO_OFFSET: StaticSchema = (10, n0, _AO, 0)
 
-BOUNDED_SAFE_STRING: StaticSchema = (3, n0, _BSS, 0)
+BASE_SECTION_NAME: StaticSchema = (
+    14,
+    n0,
+    _BSN,
+    0,
+    (
+        _CC,
+        _HOPI,
+        _ROS,
+        _PMH,
+        _PFH,
+        _PSH,
+        _PE,
+        _DT,
+        _ASSESSMENT,
+        _PLAN,
+        _DATA,
+        _GOAL,
+        _PROGRESS,
+        _INTERVENTION,
+        _RESPONSE,
+        _SITUATION,
+        _BEHAVIOR,
+        _SUBJECTIVE,
+        _OBJECTIVE,
+    ),
+    (
+        (-1, {_sV: _CC}),
+        (-1, {_sV: _HOPI}),
+        (-1, {_sV: _ROS}),
+        (-1, {_sV: _PMH}),
+        (-1, {_sV: _PFH}),
+        (-1, {_sV: _PSH}),
+        (-1, {_sV: _PE}),
+        (-1, {_sV: _DT}),
+        (-1, {_sV: _ASSESSMENT}),
+        (-1, {_sV: _PLAN}),
+        (-1, {_sV: _DATA}),
+        (-1, {_sV: _GOAL}),
+        (-1, {_sV: _PROGRESS}),
+        (-1, {_sV: _INTERVENTION}),
+        (-1, {_sV: _RESPONSE}),
+        (-1, {_sV: _SITUATION}),
+        (-1, {_sV: _BEHAVIOR}),
+        (-1, {_sV: _SUBJECTIVE}),
+        (-1, {_sV: _OBJECTIVE}),
+    ),
+)
+
+SECTION_NAME_LIST: StaticSchema = (16, n0, _SNL, 0, (_me,), ((BASE_SECTION_NAME, 0),))
+
+BASE_SECTION_SELECTION: StaticSchema = (
+    19,
+    n0,
+    _BSS,
+    0,
+    (_aS, _sN),
+    ((ALL_BASE_SECTIONS, 0), (SECTION_NAME_LIST, 0)),
+)
+
+BOUNDED_SAFE_STRING: StaticSchema = (3, n0, _BSSo, 0)
 
 CHECKLIST_ID: StaticSchema = (3, n0, _CI, 0)
 
@@ -408,8 +482,12 @@ CUSTOM_TEMPLATE: StaticSchema = (
     n0,
     _CT,
     0,
-    (_tT, _tI),
-    ((CUSTOM_TEMPLATE_BASE, 1), (TEMPLATE_INSTRUCTIONS, 1)),
+    (_tT, _tI, _bSTI),
+    (
+        (CUSTOM_TEMPLATE_BASE, 1),
+        (TEMPLATE_INSTRUCTIONS, {_smithyap: ()}),
+        (BASE_SECTION_SELECTION, 0),
+    ),
 )
 
 MANAGED_NOTE_TEMPLATE: StaticSchema = (
@@ -573,7 +651,7 @@ DATASET_STATUS: StaticSchema = (
     ),
 )
 
-DATASET_TYPE: StaticSchema = (14, n0, _DT, 0, (_MC,), ((-1, {_sV: _MC}),))
+DATASET_TYPE: StaticSchema = (14, n0, _DTa, 0, (_MC,), ((-1, {_sV: _MC}),))
 
 SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
@@ -819,87 +897,6 @@ DELETE_DATASET: StaticOperationSchema = (
     (
         ACCESS_DENIED_EXCEPTION,
         CONFLICT_EXCEPTION,
-        INTERNAL_SERVER_EXCEPTION,
-        RESOURCE_NOT_FOUND_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        VALIDATION_EXCEPTION,
-    ),
-)
-
-DELETE_DOMAIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDIe,
-    {_sm: None},
-    (_dI,),
-    ((DOMAIN_ID, 9),),
-)
-
-DELETE_DOMAIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDOe,
-    {_smit: None},
-    (_dI, _a, _st),
-    ((DOMAIN_ID, 1), (DOMAIN_ARN, 1), (DOMAIN_STATUS, 1)),
-)
-
-DELETE_DOMAIN: StaticOperationSchema = (
-    23,
-    n0,
-    _DDe,
-    {_smithy: MappingProxyType({"method": "DELETE", "uri": "/domain/{domainId}"})},
-    DELETE_DOMAIN_INPUT,
-    DELETE_DOMAIN_OUTPUT,
-    (RESOURCE_NOT_FOUND_EXCEPTION,),
-)
-
-GET_DATASET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    {_sm: None},
-    (_dI, _dIa),
-    ((DOMAIN_ID, 9), (DATASET_ID, 9)),
-)
-
-GET_DATASET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDO,
-    {_smit: None},
-    (_a, _dIa, _n, _t, _co, _st, _sD, _ar, _cA, _uA),
-    (
-        (DATASET_ARN, 1),
-        (DATASET_ID, 1),
-        (BOUNDED_SAFE_STRING, 1),
-        (DATASET_TYPE, 1),
-        (DATASET_CONFIG, 1),
-        (DATASET_STATUS, 1),
-        (BOUNDED_SAFE_STRING, 0),
-        (lambda: schemas.DATASET_ARTIFACTS, 0),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-GET_DATASET: StaticOperationSchema = (
-    23,
-    n0,
-    _GD,
-    {
-        _smithy: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/domains/{domainId}/datasets/{datasetId}",
-            }
-        )
-    },
-    GET_DATASET_INPUT,
-    GET_DATASET_OUTPUT,
-    (
-        ACCESS_DENIED_EXCEPTION,
         INTERNAL_SERVER_EXCEPTION,
         RESOURCE_NOT_FOUND_EXCEPTION,
         THROTTLING_EXCEPTION,

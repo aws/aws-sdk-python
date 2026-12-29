@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "04933cbf99a3929069ef0080565dc50e53084a0b05de0c5c1af7c68b3cc8bbcd",
+    "pyproject.toml": "8a8fced1969f39ee7737a8df8e779e35a5a6beec2a8994c61b7328c200e91b7d",
+    "src/aws_sdk_iotfleetwise/__init__.py": "674145a1643a58c0efe0ee2b62c1107b6e10a170f3df6d6bbcd3c42e47cecb19",
+    "src/aws_sdk_iotfleetwise/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_iotfleetwise/_private/endpoints.py": "d3e07fab3eecf006a01a444be5333971c479254944417ad8e9907421f1904890",
+    "src/aws_sdk_iotfleetwise/_private/schemas.py": "9884498391583d8dc04b071e7ad008aeb77ff928c879275657aefcecbd493000",
+    "src/aws_sdk_iotfleetwise/_private/schemas_0.py": "bee063e69ff7a26844ef272fdc240c5b3f99e3b5e409800677fade9fc809e9db",
+    "src/aws_sdk_iotfleetwise/_private/schemas_1.py": "7a311dee16bbef530d82d882d43cac169fd2fccf0ea5fb8d91106e4954a9b737",
+    "src/aws_sdk_iotfleetwise/_private/schemas_2.py": "0ad3088d8282b890474a2eb80aa4f9d3b4f57564fe16a4e7926578526bc73ec4",
+    "src/aws_sdk_iotfleetwise/_private/schemas_3.py": "dbf30042e1faf0e9766f4fc01938d40100cacc3f9c9edde31ca0dd3812c99ecd",
+    "src/aws_sdk_iotfleetwise/_private/schemas_4.py": "6a71a064ccd259938d88f9dd1992f2ec0f14f0d2e0ed7788a030f2216e0dd78b",
+    "src/aws_sdk_iotfleetwise/aio/__init__.py": "e4dace1d17ef85b27702e83ee77f8657fb4935e8e1d0702148c4b6b9c0f4f9ab",
+    "src/aws_sdk_iotfleetwise/aio/client.py": "6250de47fac138c4a2a9d1141c3d5d7d4725af721789af9ac8723c82b940e769",
+    "src/aws_sdk_iotfleetwise/aio/config.py": "f0c1c519a6e1953863e842f4b39e8f1dca9d7cea7e8a1735ea0297d76b8d641a",
+    "src/aws_sdk_iotfleetwise/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_iotfleetwise/client.py": "9f2834d9e6e71825c6a702a106c4e565211fdb9d412e40ada7a2ee22afcc50cc",
+    "src/aws_sdk_iotfleetwise/config.py": "c543c39f65836fd83373d5a0bc32cae8914060082d996fc88d616224d2e7df51",
+    "src/aws_sdk_iotfleetwise/models.py": "a9c2d5d21603e49c3aa877415030dd6a653323277ead1515095827bef3e22d95",
+    "src/aws_sdk_iotfleetwise/models.pyi": "75ab61b600a1b909255efd06bf9f5aea948aed817dcebd094cbaad73f5597cce",
+    "src/aws_sdk_iotfleetwise/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "f62a2cc8ea1d1e49c3633a1d5b0e919995b58e15396ddcf59c64d69bda14b3a3",
+    "tests/test_awsjson10_protocol.py": "415b5685cf7549b6528bb03780d1d3a24e8a595246f64403737e8d87051b4345",
+    "tests/test_endpoints.py": "6aa4e451855f59b65b86e30baa41d03ed2bef7ae1710b726ba14c4b6b0e8cacd",
+    "tests/test_model_conformance.py": "75cd7e6a023b1fd9306aab78779b24c8f139559775fe01a813b3014fae4e2884"
+  },
+  "version": 1
+}

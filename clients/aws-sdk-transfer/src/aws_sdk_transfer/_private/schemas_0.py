@@ -6,13 +6,12 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
 
 n0 = "com.amazonaws.transfer"
-_SPKB = "SshPublicKeyBody"
 _SEM = "ServiceErrorMessage"
 _ADE = "AccessDeniedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AAI = "AddressAllocationId"
 _AAId = "AddressAllocationIds"
@@ -22,7 +21,6 @@ _R = "Role"
 _HD = "HomeDirectory"
 _CDT = "CustomDirectoriesType"
 _FFD = "FailedFilesDirectory"
-_sm = "smithy.api#required"
 _MFD = "MdnFilesDirectory"
 _PFD = "PayloadFilesDirectory"
 _SFD = "StatusFilesDirectory"
@@ -124,7 +122,6 @@ _SHA__ = "SHA512"
 _SHA___ = "SHA1"
 _DEFAULT = "DEFAULT"
 _MS = "MessageSubject"
-_smith = "smithy.api#sensitive"
 _PCT = "PreserveContentType"
 _SA = "SigningAlg"
 _ACC = "As2ConnectorConfig"
@@ -204,6 +201,9 @@ _RCA = "ResourceConfigurationArn"
 _PN = "PortNumber"
 _CEC = "ConnectorEgressConfig"
 _VL = "VpcLattice"
+_CET = "ConnectorEgressType"
+_SM = "SERVICE_MANAGED"
+_VL_ = "VPC_LATTICE"
 _FP = "FilePath"
 _CIo = "ConnectorId"
 _SIec = "SecretId"
@@ -226,9 +226,6 @@ _UN = "UserName"
 _WAAE = "WebAppAccessEndpoint"
 _WAI = "WebAppId"
 _WDor = "WorkflowDescription"
-_SPKI = "SshPublicKeyId"
-
-SSH_PUBLIC_KEY_BODY: StaticSchema = (3, n0, _SPKB, 0)
 
 SERVICE_ERROR_MESSAGE: StaticSchema = (3, n0, _SEM, 0)
 
@@ -237,9 +234,9 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _ADE,
     {
+        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
         _s: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
     },
     (_M,),
     ((SERVICE_ERROR_MESSAGE, 0),),
@@ -412,9 +409,9 @@ SERVICE_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _SUE,
     {
+        _aQE: MappingProxyType({"code": "ServiceUnavailable", "httpResponseCode": 503}),
         _s: _se,
         _sE: 503,
-        _aQE: MappingProxyType({"code": "ServiceUnavailable", "httpResponseCode": 503}),
     },
     (_M,),
     ((SERVICE_ERROR_MESSAGE, 0),),
@@ -1043,6 +1040,15 @@ CONNECTOR_EGRESS_CONFIG: StaticSchema = (
     ((CONNECTOR_VPC_LATTICE_EGRESS_CONFIG, 0),),
 )
 
+CONNECTOR_EGRESS_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CET,
+    0,
+    (_SM, _VL_),
+    ((-1, {_sV: _SM}), (-1, {_sV: _VL_})),
+)
+
 FILE_PATH: StaticSchema = (3, n0, _FP, 0)
 
 CONNECTOR_ID: StaticSchema = (3, n0, _CIo, 0)
@@ -1091,5 +1097,3 @@ WEB_APP_ACCESS_ENDPOINT: StaticSchema = (3, n0, _WAAE, 0)
 WEB_APP_ID: StaticSchema = (3, n0, _WAI, 0)
 
 WORKFLOW_DESCRIPTION: StaticSchema = (3, n0, _WDor, 0)
-
-SSH_PUBLIC_KEY_ID: StaticSchema = (3, n0, _SPKI, 0)

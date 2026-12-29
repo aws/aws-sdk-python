@@ -103,20 +103,15 @@ class CognitoIdentityClient(AwsClient[CognitoIdentityConfig]):
         account. The keys for `SupportedLoginProviders` are as follows:
 
         - Facebook: `graph.facebook.com`
-
         - Google: `accounts.google.com`
-
         - Sign in With Apple: `appleid.apple.com`
-
         - Amazon: `www.amazon.com`
-
         - Twitter: `api.twitter.com`
-
         - Digits: `www.digits.com`
 
         Warning:
-            If you don't provide a value for a parameter, Amazon Cognito sets it to
-            its default value.
+            If you don't provide a value for a parameter, Amazon Cognito sets it
+            to its default value.
 
         You must use Amazon Web Services developer credentials to call this
         operation.
@@ -1237,8 +1232,8 @@ class CognitoIdentityClient(AwsClient[CognitoIdentityConfig]):
         Updates the configuration of an identity pool.
 
         Warning:
-            If you don't provide a value for a parameter, Amazon Cognito sets it to
-            its default value.
+            If you don't provide a value for a parameter, Amazon Cognito sets it
+            to its default value.
 
         You must use Amazon Web Services developer credentials to call this
         operation.

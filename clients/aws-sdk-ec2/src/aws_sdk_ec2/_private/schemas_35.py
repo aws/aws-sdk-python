@@ -44,6 +44,8 @@ _IT = "InstanceType"
 _iT = "instanceType"
 _RNe = "RegionName"
 _stan = "standard"
+_PIAr = "PrivateIpAddress"
+_pIAr = "privateIpAddress"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _CTl = "ClientToken"
@@ -112,14 +114,14 @@ _RIIese = "ReservedInstancesIds"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _OIS = "OptInStatus"
 _oIS = "optInStatus"
 _Ge = "Geography"
 _GSe = "GeographySet"
 _gSe = "geographySet"
-_mR = "maxResults"
+_mRa = "maxResults"
 _mar = "marketplace"
 _MDa = "MaxDuration"
 _MDi = "MinDuration"
@@ -378,6 +380,7 @@ _SIIec = "SecondaryInterfaceIds"
 _SIAe = "SecondaryInterfaceAttachment"
 _SIIA = "SecondaryInterfaceIpv6Address"
 _SIIAL = "SecondaryInterfaceIpv6AddressList"
+_SIIAe = "SecondaryInterfaceIpv4Address"
 _DSIOe = "DescribeSecondaryInterfacesOutput"
 _cDSIRoma = "com.amazonaws.ec2#DescribeSecondaryInterfacesResult"
 _DSIesc = "DescribeSecondaryInterfaces"
@@ -483,7 +486,7 @@ DESCRIBE_REPLACE_ROOT_VOLUME_TASKS_INPUT: StaticSchema = (
     n0,
     _DRRVTI,
     {_sSI: _cDRRVTR, _sm: None},
-    (_RRVTIe, _Fil, _MR, _NTex, _DR),
+    (_RRVTIe, _Fil, _MRa, _NTex, _DR),
     (
         (REPLACE_ROOT_VOLUME_TASK_IDS, {_sN: _RRVTI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -896,7 +899,7 @@ DESCRIBE_RESERVED_INSTANCES_OFFERINGS_INPUT: StaticSchema = (
         _ITnst,
         _OTf,
         _NTex,
-        _MR,
+        _MRa,
     ),
     (
         (lambda: schemas.STRING, 0),
@@ -914,7 +917,7 @@ DESCRIBE_RESERVED_INSTANCES_OFFERINGS_INPUT: StaticSchema = (
         (lambda: schemas.TENANCY, {_aQN: _ITnst, _sN: _iTns}),
         (OFFERING_TYPE_VALUES, {_aQN: _OTf, _sN: _oTf}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 
@@ -1027,7 +1030,7 @@ DESCRIBE_ROUTE_SERVER_ENDPOINTS_INPUT: StaticSchema = (
     n0,
     _DRSEIe,
     {_sSI: _cDRSERom, _sm: None},
-    (_RSEIo, _NTex, _MR, _Fil, _DR),
+    (_RSEIo, _NTex, _MRa, _Fil, _DR),
     (
         (ROUTE_SERVER_ENDPOINT_IDS_LIST, {_sN: _RSEI}),
         (lambda: schemas.STRING, 0),
@@ -1082,7 +1085,7 @@ DESCRIBE_ROUTE_SERVER_PEERS_INPUT: StaticSchema = (
     n0,
     _DRSPIe,
     {_sSI: _cDRSPRom, _sm: None},
-    (_RSPIo, _NTex, _MR, _Fil, _DR),
+    (_RSPIo, _NTex, _MRa, _Fil, _DR),
     (
         (ROUTE_SERVER_PEER_IDS_LIST, {_sN: _RSPI}),
         (lambda: schemas.STRING, 0),
@@ -1137,7 +1140,7 @@ DESCRIBE_ROUTE_SERVERS_INPUT: StaticSchema = (
     n0,
     _DRSIe,
     {_sSI: _cDRSRom, _sm: None},
-    (_RSIo, _NTex, _MR, _Fil, _DR),
+    (_RSIo, _NTex, _MRa, _Fil, _DR),
     (
         (ROUTE_SERVER_IDS_LIST, {_sN: _RSI}),
         (lambda: schemas.STRING, 0),
@@ -1194,7 +1197,7 @@ DESCRIBE_ROUTE_TABLES_INPUT: StaticSchema = (
     n0,
     _DRTIe,
     {_sSI: _cDRTRo, _sm: None},
-    (_NTex, _MR, _DR, _RTIou, _Fil),
+    (_NTex, _MRa, _DR, _RTIou, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (DESCRIBE_ROUTE_TABLES_MAX_RESULTS, 0),
@@ -1278,7 +1281,7 @@ DESCRIBE_SCHEDULED_INSTANCE_AVAILABILITY_INPUT: StaticSchema = (
     n0,
     _DSIAI,
     {_sSI: _cDSIAR, _sm: None},
-    (_DR, _Fil, _FSSTR, _MR, _MSDIH, _MSDIHi, _NTex, _Rec),
+    (_DR, _Fil, _FSSTR, _MRa, _MSDIH, _MSDIHi, _NTex, _Rec),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1408,7 +1411,7 @@ DESCRIBE_SCHEDULED_INSTANCES_INPUT: StaticSchema = (
     n0,
     _DSII,
     {_sSI: _cDSIR, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SIIch, _SSTR),
+    (_DR, _Fil, _MRa, _NTex, _SIIch, _SSTR),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1507,7 +1510,7 @@ DESCRIBE_SECONDARY_INTERFACES_INPUT: StaticSchema = (
     n0,
     _DSIIe,
     {_sSI: _cDSIRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SIIec),
+    (_DR, _Fil, _MRa, _NTex, _SIIec),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1574,4 +1577,13 @@ SECONDARY_INTERFACE_IPV6_ADDRESS_LIST: StaticSchema = (
     0,
     (_me,),
     ((SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
+)
+
+SECONDARY_INTERFACE_IPV4_ADDRESS: StaticSchema = (
+    18,
+    n0,
+    _SIIAe,
+    0,
+    (_PIAr,),
+    ((lambda: schemas.STRING, {_aQN: _PIAr, _sN: _pIAr}),),
 )

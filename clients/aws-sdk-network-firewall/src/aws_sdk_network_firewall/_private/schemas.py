@@ -285,11 +285,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "PROTOCOL_NUMBER",
         "PROTOCOL_NUMBERS",
         "TCP_FLAG",
-        "FLAGS",
     ),
     (
         "PORT",
         "FIREWALL_POLICY_V2_RESPONSE",
+        "FLAGS",
         "TCP_FLAG_FIELD",
         "TCP_FLAGS",
         "MATCH_ATTRIBUTES",

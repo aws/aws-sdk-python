@@ -26,7 +26,7 @@ CLIENTS = REPO / "clients"
 POINTER = CODEGEN_DIR / "smithy-python.toml"
 SYNC_CHANGELOG = REPO / "CODEGEN_SYNC_CHANGELOG.md"
 DEVELOP = "origin/develop"
-SMITHY_PYTHON_COMMITS = "https://github.com/smithy-lang/smithy-python/commits"
+SMITHY_PYTHON_COMPARE = "https://github.com/smithy-lang/smithy-python/compare"
 # An older file is assumed to be left over from a previous sync.
 SYNC_CHANGELOG_MAX_AGE_SECONDS = 8 * 60 * 60
 _SMITHY_REQUIREMENT = re.compile(
@@ -62,7 +62,7 @@ def _pointer_commits() -> tuple[str, str]:
 
 
 def _description(previous: str, commit: str) -> str:
-    changes = f"{SMITHY_PYTHON_COMMITS}/{previous}..{commit}"
+    changes = f"{SMITHY_PYTHON_COMPARE}/{previous}...{commit}"
     reminder = f"write the changelog text for this codegen sync of {changes}"
     if not SYNC_CHANGELOG.exists():
         SYNC_CHANGELOG.touch()

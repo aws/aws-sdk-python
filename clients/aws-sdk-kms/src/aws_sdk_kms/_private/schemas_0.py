@@ -29,10 +29,10 @@ _AL = "AliasList"
 _m = "member"
 _EMT = "ErrorMessageType"
 _AEE = "AlreadyExistsException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _ADT = "AttestationDocumentType"
 _AWSAIT = "AWSAccountIdType"
@@ -45,7 +45,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cCKDR = "com.amazonaws.kms#CancelKeyDeletionRequest"
 _smi = "smithy.api#input"
 _KI = "KeyId"
-_smit = "smithy.api#required"
 _CKDO = "CancelKeyDeletionOutput"
 _cCKDRo = "com.amazonaws.kms#CancelKeyDeletionResponse"
 _smith = "smithy.api#output"
@@ -111,7 +110,6 @@ _CKST = "CustomKeyStoreType"
 _AC = "AWS_CLOUDHSM"
 _EKS = "EXTERNAL_KEY_STORE"
 _KSPT = "KeyStorePasswordType"
-_smithy = "smithy.api#sensitive"
 _TACT = "TrustAnchorCertificateType"
 _XPAAKIT = "XksProxyAuthenticationAccessKeyIdType"
 _XPARSAKT = "XksProxyAuthenticationRawSecretAccessKeyType"
@@ -224,7 +222,6 @@ _DTe = "DescriptionType"
 _PT = "PolicyType"
 _IME = "InvalidMarkerException"
 _PNT = "PolicyNameType"
-_IGIE = "InvalidGrantIdException"
 
 ACCOUNT_ID_TYPE: StaticSchema = (3, n0, _AIT, 0)
 
@@ -276,9 +273,9 @@ ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _AEE,
     {
+        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 409}),
         _s: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 409}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -333,9 +330,9 @@ DEPENDENCY_TIMEOUT_EXCEPTION: StaticSchema = (
     n0,
     _DTE,
     {
+        _aQE: MappingProxyType({"code": "DependencyTimeout", "httpResponseCode": 503}),
         _s: _se,
         _sE: 503,
-        _aQE: MappingProxyType({"code": "DependencyTimeout", "httpResponseCode": 503}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -346,9 +343,9 @@ INVALID_ARN_EXCEPTION: StaticSchema = (
     n0,
     _IAE,
     {
+        _aQE: MappingProxyType({"code": "InvalidArn", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidArn", "httpResponseCode": 400}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -359,9 +356,9 @@ KMS_INTERNAL_EXCEPTION: StaticSchema = (
     n0,
     _KMSIE,
     {
+        _aQE: MappingProxyType({"code": "KMSInternal", "httpResponseCode": 500}),
         _s: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "KMSInternal", "httpResponseCode": 500}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -372,11 +369,11 @@ KMS_INVALID_STATE_EXCEPTION: StaticSchema = (
     n0,
     _KMSISE,
     {
-        _s: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "KMSInvalidStateException", "httpResponseCode": 409}
         ),
+        _s: _c,
+        _sE: 409,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -387,9 +384,9 @@ NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _NFE,
     {
+        _aQE: MappingProxyType({"code": "NotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "NotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -404,11 +401,11 @@ CLOUD_HSM_CLUSTER_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _CHCIUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudHsmClusterInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -419,14 +416,14 @@ CLOUD_HSM_CLUSTER_INVALID_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _CHCICE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "CloudHsmClusterInvalidConfigurationException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -437,11 +434,11 @@ CLOUD_HSM_CLUSTER_NOT_ACTIVE_EXCEPTION: StaticSchema = (
     n0,
     _CHCNAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudHsmClusterNotActiveException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -452,11 +449,11 @@ CLOUD_HSM_CLUSTER_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CHCNFE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudHsmClusterNotFoundException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -467,11 +464,11 @@ CLOUD_HSM_CLUSTER_NOT_RELATED_EXCEPTION: StaticSchema = (
     n0,
     _CHCNRE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CloudHsmClusterNotRelatedException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -484,9 +481,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _CE,
     {
+        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
         _s: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -531,11 +528,11 @@ CUSTOM_KEY_STORE_INVALID_STATE_EXCEPTION: StaticSchema = (
     n0,
     _CKSISE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CustomKeyStoreInvalidStateException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -546,11 +543,11 @@ CUSTOM_KEY_STORE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CKSNFE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CustomKeyStoreNotFoundException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -652,9 +649,9 @@ INVALID_ALIAS_NAME_EXCEPTION: StaticSchema = (
     n0,
     _IANE,
     {
+        _aQE: MappingProxyType({"code": "InvalidAliasName", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidAliasName", "httpResponseCode": 400}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -665,9 +662,9 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
+        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -787,11 +784,11 @@ CUSTOM_KEY_STORE_NAME_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _CKSNIUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CustomKeyStoreNameInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -802,11 +799,11 @@ INCORRECT_TRUST_ANCHOR_EXCEPTION: StaticSchema = (
     n0,
     _ITAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IncorrectTrustAnchorException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -817,14 +814,14 @@ XKS_PROXY_INCORRECT_AUTHENTICATION_CREDENTIAL_EXCEPTION: StaticSchema = (
     n0,
     _XPIACE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "XksProxyIncorrectAuthenticationCredentialException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -835,11 +832,11 @@ XKS_PROXY_INVALID_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _XPICE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksProxyInvalidConfigurationException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -850,11 +847,11 @@ XKS_PROXY_INVALID_RESPONSE_EXCEPTION: StaticSchema = (
     n0,
     _XPIRE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksProxyInvalidResponseException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -865,11 +862,11 @@ XKS_PROXY_URI_ENDPOINT_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _XPUEIUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksProxyUriEndpointInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -880,11 +877,11 @@ XKS_PROXY_URI_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _XPUIUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksProxyUriInUseException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -895,11 +892,11 @@ XKS_PROXY_URI_UNREACHABLE_EXCEPTION: StaticSchema = (
     n0,
     _XPUUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksProxyUriUnreachableException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -910,14 +907,14 @@ XKS_PROXY_VPC_ENDPOINT_SERVICE_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _XPVESIUE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "XksProxyVpcEndpointServiceInUseException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -928,14 +925,14 @@ XKS_PROXY_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _XPVESICE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "XksProxyVpcEndpointServiceInvalidConfigurationException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -946,14 +943,14 @@ XKS_PROXY_VPC_ENDPOINT_SERVICE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _XPVESNFE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "XksProxyVpcEndpointServiceNotFoundException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -1106,9 +1103,9 @@ DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _DE,
     {
+        _aQE: MappingProxyType({"code": "Disabled", "httpResponseCode": 409}),
         _s: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "Disabled", "httpResponseCode": 409}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -1119,9 +1116,9 @@ DRY_RUN_OPERATION_EXCEPTION: StaticSchema = (
     n0,
     _DROE,
     {
+        _aQE: MappingProxyType({"code": "DryRunOperation", "httpResponseCode": 412}),
         _s: _c,
         _sE: 412,
-        _aQE: MappingProxyType({"code": "DryRunOperation", "httpResponseCode": 412}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -1132,9 +1129,9 @@ INVALID_GRANT_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _IGTE,
     {
+        _aQE: MappingProxyType({"code": "InvalidGrantToken", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidGrantToken", "httpResponseCode": 400}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
@@ -1172,25 +1169,12 @@ INVALID_MARKER_EXCEPTION: StaticSchema = (
     n0,
     _IME,
     {
+        _aQE: MappingProxyType({"code": "InvalidMarker", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidMarker", "httpResponseCode": 400}),
     },
     (_me,),
     ((ERROR_MESSAGE_TYPE, 0),),
 )
 
 POLICY_NAME_TYPE: StaticSchema = (3, n0, _PNT, 0)
-
-INVALID_GRANT_ID_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IGIE,
-    {
-        _s: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidGrantId", "httpResponseCode": 400}),
-    },
-    (_me,),
-    ((ERROR_MESSAGE_TYPE, 0),),
-)

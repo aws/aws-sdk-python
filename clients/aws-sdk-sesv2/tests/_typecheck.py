@@ -37,10 +37,29 @@ from aws_sdk_sesv2.models import (
     Complaint,
     ConfigurationOverrides,
     ConfigurationOverridesDict,
+    ConfigurationSetListManagementOptions,
+    ConfigurationSetListManagementOptionsDict,
     Contact,
+    ContactAttributeBooleanExpression,
+    ContactAttributeBooleanExpressionDict,
+    ContactAttributeDateExpression,
+    ContactAttributeDateExpressionDict,
+    ContactAttributeExistenceExpression,
+    ContactAttributeExistenceExpressionDict,
+    ContactAttributeExpressionDict,
+    ContactAttributeFilter,
+    ContactAttributeFilterDict,
+    ContactAttributeFilterGroup,
+    ContactAttributeFilterGroupDict,
+    ContactAttributeNumberExpression,
+    ContactAttributeNumberExpressionDict,
+    ContactAttributeStringExpression,
+    ContactAttributeStringExpressionDict,
+    ContactAttributesSchemaDetail,
     ContactList,
     ContactListDestination,
     ContactListDestinationDict,
+    ContactListOptionsDict,
     Content,
     ContentDict,
     CreateConfigurationSetEventDestinationInput,
@@ -64,6 +83,9 @@ from aws_sdk_sesv2.models import (
     CreateDeliverabilityTestReportInput,
     CreateDeliverabilityTestReportInputDict,
     CreateDeliverabilityTestReportOutput,
+    CreateDnsSetupUrlInput,
+    CreateDnsSetupUrlInputDict,
+    CreateDnsSetupUrlOutput,
     CreateEmailIdentityInput,
     CreateEmailIdentityInputDict,
     CreateEmailIdentityOutput,
@@ -151,12 +173,26 @@ from aws_sdk_sesv2.models import (
     DkimAttributes,
     DkimSigningAttributes,
     DkimSigningAttributesDict,
+    DnsSetupBimi,
+    DnsSetupBimiDict,
+    DnsSetupDkim,
+    DnsSetupDkimDict,
+    DnsSetupDmarc,
+    DnsSetupDmarcDict,
+    DnsSetupMailFrom,
+    DnsSetupMailFromDict,
+    DnsSetupRecords,
+    DnsSetupRecordsResult,
+    DnsSetupTracking,
+    DnsSetupTrackingDict,
     DomainDeliverabilityCampaign,
     DomainDeliverabilityTrackingOption,
     DomainDeliverabilityTrackingOptionDict,
     DomainIspPlacement,
     EmailAddressInsightsMailboxEvaluations,
     EmailAddressInsightsVerdict,
+    EmailAddressValidation,
+    EmailAddressValidationDict,
     EmailContent,
     EmailContentDict,
     EmailInsights,
@@ -235,6 +271,9 @@ from aws_sdk_sesv2.models import (
     GetExportJobInput,
     GetExportJobInputDict,
     GetExportJobOutput,
+    GetHealthInput,
+    GetHealthInputDict,
+    GetHealthOutput,
     GetImportJobInput,
     GetImportJobInputDict,
     GetImportJobOutput,
@@ -244,6 +283,9 @@ from aws_sdk_sesv2.models import (
     GetMultiRegionEndpointInput,
     GetMultiRegionEndpointInputDict,
     GetMultiRegionEndpointOutput,
+    GetRecommendationInput,
+    GetRecommendationInputDict,
+    GetRecommendationOutput,
     GetReputationEntityInput,
     GetReputationEntityInputDict,
     GetReputationEntityOutput,
@@ -257,6 +299,8 @@ from aws_sdk_sesv2.models import (
     GuardianAttributesDict,
     GuardianOptions,
     GuardianOptionsDict,
+    HealthIssue,
+    HealthVital,
     IdentityCertificate,
     IdentityInfo,
     ImportDataSource,
@@ -313,6 +357,9 @@ from aws_sdk_sesv2.models import (
     ListMultiRegionEndpointsInput,
     ListMultiRegionEndpointsInputDict,
     ListMultiRegionEndpointsOutput,
+    ListRecommendationEventsInput,
+    ListRecommendationEventsInputDict,
+    ListRecommendationEventsOutput,
     ListRecommendationsInput,
     ListRecommendationsInputDict,
     ListRecommendationsOutput,
@@ -355,6 +402,8 @@ from aws_sdk_sesv2.models import (
     MetricsDataSource,
     MetricsDataSourceDict,
     MultiRegionEndpoint,
+    NoContactListOptions,
+    NoContactListOptionsDict,
     OverallVolume,
     PinpointDestination,
     PinpointDestinationDict,
@@ -438,6 +487,9 @@ from aws_sdk_sesv2.models import (
     RawMessage,
     RawMessageDict,
     Recommendation,
+    RecommendationAction,
+    RecommendationDetails,
+    RecommendationEvent,
     ReplacementEmailContent,
     ReplacementEmailContentDict,
     ReplacementTemplate,
@@ -534,6 +586,9 @@ from aws_sdk_sesv2.models import (
     UpdateEmailTemplateInput,
     UpdateEmailTemplateInputDict,
     UpdateEmailTemplateOutput,
+    UpdateRecommendationInput,
+    UpdateRecommendationInputDict,
+    UpdateRecommendationOutput,
     UpdateReputationEntityCustomerManagedStatusInput,
     UpdateReputationEntityCustomerManagedStatusInputDict,
     UpdateReputationEntityCustomerManagedStatusOutput,
@@ -577,7 +632,16 @@ CloudWatchDimensionConfiguration(
 )
 Complaint()
 ConfigurationOverrides()
+ConfigurationSetListManagementOptions(contact_list_name=_)
 Contact()
+ContactAttributeBooleanExpression(attribute_name=_, operator=_)
+ContactAttributeDateExpression(attribute_name=_, operator=_, value=_)
+ContactAttributeExistenceExpression(attribute_name=_, operator=_)
+ContactAttributeFilter(logical_operator=_, filter_groups=_)
+ContactAttributeFilterGroup(logical_operator=_, expressions=_)
+ContactAttributeNumberExpression(attribute_name=_, operator=_)
+ContactAttributesSchemaDetail(type=_, status=_)
+ContactAttributeStringExpression(attribute_name=_, operator=_, values=_)
 ContactList()
 ContactListDestination(contact_list_name=_, contact_list_import_action=_)
 Content(data=_)
@@ -595,6 +659,8 @@ CreateDedicatedIpPoolInput()
 CreateDedicatedIpPoolOutput()
 CreateDeliverabilityTestReportInput()
 CreateDeliverabilityTestReportOutput(report_id=_, deliverability_test_status=_)
+CreateDnsSetupUrlInput()
+CreateDnsSetupUrlOutput(setup_records=_)
 CreateEmailIdentityInput()
 CreateEmailIdentityOutput()
 CreateEmailIdentityPolicyInput()
@@ -653,11 +719,19 @@ DisassociateEmailIdentityCertificateInput()
 DisassociateEmailIdentityCertificateOutput()
 DkimAttributes()
 DkimSigningAttributes()
+DnsSetupBimi(logo_url=_)
+DnsSetupDkim()
+DnsSetupDmarc()
+DnsSetupMailFrom()
+DnsSetupRecords()
+DnsSetupRecordsResult(outcome=_)
+DnsSetupTracking(subdomain_prefix=_)
 DomainDeliverabilityCampaign()
 DomainDeliverabilityTrackingOption()
 DomainIspPlacement()
 EmailAddressInsightsMailboxEvaluations()
 EmailAddressInsightsVerdict()
+EmailAddressValidation(status=_)
 EmailContent()
 EmailInsights()
 EmailTemplateContent()
@@ -712,12 +786,16 @@ GetEmailTemplateInput()
 GetEmailTemplateOutput(template_name=_, template_content=_)
 GetExportJobInput()
 GetExportJobOutput()
+GetHealthInput()
+GetHealthOutput(status=_, vitals=_)
 GetImportJobInput()
 GetImportJobOutput()
 GetMessageInsightsInput()
 GetMessageInsightsOutput()
 GetMultiRegionEndpointInput()
 GetMultiRegionEndpointOutput()
+GetRecommendationInput()
+GetRecommendationOutput(recommendation=_)
 GetReputationEntityInput()
 GetReputationEntityOutput()
 GetSuppressedDestinationInput()
@@ -726,6 +804,8 @@ GetTenantInput()
 GetTenantOutput()
 GuardianAttributes()
 GuardianOptions()
+HealthIssue(title=_, points=_, recommendation_ids=_)
+HealthVital(vital_name=_, status=_, issues=_)
 IdentityCertificate()
 IdentityInfo()
 ImportDataSource(s3_url=_, data_format=_)
@@ -763,6 +843,8 @@ ListImportJobsOutput()
 ListManagementOptions(contact_list_name=_)
 ListMultiRegionEndpointsInput()
 ListMultiRegionEndpointsOutput()
+ListRecommendationEventsInput()
+ListRecommendationEventsOutput(events=_)
 ListRecommendationsInput()
 ListRecommendationsOutput()
 ListReputationEntitiesInput()
@@ -792,6 +874,7 @@ MetricDataError()
 MetricDataResult()
 MetricsDataSource(dimensions=_, namespace=_, metrics=_, start_date=_, end_date=_)
 MultiRegionEndpoint()
+NoContactListOptions()
 OverallVolume()
 PinpointDestination()
 PlacementStatistics()
@@ -848,6 +931,9 @@ PutTenantSuppressionAttributesInput()
 PutTenantSuppressionAttributesOutput()
 RawMessage(data=_)
 Recommendation()
+RecommendationAction(description=_, action_type=_, status=_)
+RecommendationDetails(recommendation_id=_, status=_)
+RecommendationEvent(event_id=_, type=_, timestamp=_, description=_)
 ReplacementEmailContent()
 ReplacementTemplate()
 ReputationEntity()
@@ -909,6 +995,8 @@ UpdateEmailIdentityPolicyInput()
 UpdateEmailIdentityPolicyOutput()
 UpdateEmailTemplateInput()
 UpdateEmailTemplateOutput()
+UpdateRecommendationInput()
+UpdateRecommendationOutput()
 UpdateReputationEntityCustomerManagedStatusInput()
 UpdateReputationEntityCustomerManagedStatusOutput()
 UpdateReputationEntityPolicyInput()
@@ -942,20 +1030,41 @@ _params_10: CloudWatchDimensionConfigurationDict = {
     "default_dimension_value": _,
 }
 _params_11: ConfigurationOverridesDict = {}
-_params_12: ContactListDestinationDict = {
+_params_12: ConfigurationSetListManagementOptionsDict = {"contact_list_name": _}
+_params_13: ContactAttributeBooleanExpressionDict = {"attribute_name": _, "operator": _}
+_params_14: ContactAttributeDateExpressionDict = {
+    "attribute_name": _,
+    "operator": _,
+    "value": _,
+}
+_params_15: ContactAttributeExistenceExpressionDict = {
+    "attribute_name": _,
+    "operator": _,
+}
+_params_16: ContactAttributeExpressionDict = {"string_expression": _}
+_params_17: ContactAttributeFilterDict = {"logical_operator": _, "filter_groups": _}
+_params_18: ContactAttributeFilterGroupDict = {"logical_operator": _, "expressions": _}
+_params_19: ContactAttributeNumberExpressionDict = {"attribute_name": _, "operator": _}
+_params_20: ContactAttributeStringExpressionDict = {
+    "attribute_name": _,
+    "operator": _,
+    "values": _,
+}
+_params_21: ContactListDestinationDict = {
     "contact_list_name": _,
     "contact_list_import_action": _,
 }
-_params_13: ContentDict = {"data": _}
-_params_14: CreateConfigurationSetEventDestinationInputDict = {
+_params_22: ContactListOptionsDict = {"no_contact_list_options": _}
+_params_23: ContentDict = {"data": _}
+_params_24: CreateConfigurationSetEventDestinationInputDict = {
     "configuration_set_name": _,
     "event_destination_name": _,
     "event_destination": _,
 }
-_params_15: CreateConfigurationSetInputDict = {"configuration_set_name": _}
-_params_16: CreateContactInputDict = {"contact_list_name": _, "email_address": _}
-_params_17: CreateContactListInputDict = {"contact_list_name": _}
-_params_18: CreateCustomVerificationEmailTemplateInputDict = {
+_params_25: CreateConfigurationSetInputDict = {"configuration_set_name": _}
+_params_26: CreateContactInputDict = {"contact_list_name": _, "email_address": _}
+_params_27: CreateContactListInputDict = {"contact_list_name": _}
+_params_28: CreateCustomVerificationEmailTemplateInputDict = {
     "template_name": _,
     "from_email_address": _,
     "template_subject": _,
@@ -963,233 +1072,244 @@ _params_18: CreateCustomVerificationEmailTemplateInputDict = {
     "success_redirection_url": _,
     "failure_redirection_url": _,
 }
-_params_19: CreateDedicatedIpPoolInputDict = {"pool_name": _}
-_params_20: CreateDeliverabilityTestReportInputDict = {
+_params_29: CreateDedicatedIpPoolInputDict = {"pool_name": _}
+_params_30: CreateDeliverabilityTestReportInputDict = {
     "from_email_address": _,
     "content": _,
 }
-_params_21: CreateEmailIdentityInputDict = {"email_identity": _}
-_params_22: CreateEmailIdentityPolicyInputDict = {
+_params_31: CreateDnsSetupUrlInputDict = {"email_identity": _}
+_params_32: CreateEmailIdentityInputDict = {"email_identity": _}
+_params_33: CreateEmailIdentityPolicyInputDict = {
     "email_identity": _,
     "policy_name": _,
     "policy": _,
 }
-_params_23: CreateEmailTemplateInputDict = {"template_name": _, "template_content": _}
-_params_24: CreateExportJobInputDict = {
+_params_34: CreateEmailTemplateInputDict = {"template_name": _, "template_content": _}
+_params_35: CreateExportJobInputDict = {
     "export_data_source": _,
     "export_destination": _,
 }
-_params_25: CreateImportJobInputDict = {
+_params_36: CreateImportJobInputDict = {
     "import_destination": _,
     "import_data_source": _,
 }
-_params_26: CreateMultiRegionEndpointInputDict = {"endpoint_name": _, "details": _}
-_params_27: CreateTenantInputDict = {"tenant_name": _}
-_params_28: CreateTenantResourceAssociationInputDict = {
+_params_37: CreateMultiRegionEndpointInputDict = {"endpoint_name": _, "details": _}
+_params_38: CreateTenantInputDict = {"tenant_name": _}
+_params_39: CreateTenantResourceAssociationInputDict = {
     "tenant_name": _,
     "resource_arn": _,
 }
-_params_29: DashboardAttributesDict = {}
-_params_30: DashboardOptionsDict = {}
-_params_31: DefaultSigningSchemeDict = {}
-_params_32: DeleteConfigurationSetEventDestinationInputDict = {
+_params_40: DashboardAttributesDict = {}
+_params_41: DashboardOptionsDict = {}
+_params_42: DefaultSigningSchemeDict = {}
+_params_43: DeleteConfigurationSetEventDestinationInputDict = {
     "configuration_set_name": _,
     "event_destination_name": _,
 }
-_params_33: DeleteConfigurationSetInputDict = {"configuration_set_name": _}
-_params_34: DeleteContactInputDict = {"contact_list_name": _, "email_address": _}
-_params_35: DeleteContactListInputDict = {"contact_list_name": _}
-_params_36: DeleteCustomVerificationEmailTemplateInputDict = {"template_name": _}
-_params_37: DeleteDedicatedIpPoolInputDict = {"pool_name": _}
-_params_38: DeleteEmailIdentityInputDict = {"email_identity": _}
-_params_39: DeleteEmailIdentityPolicyInputDict = {"email_identity": _, "policy_name": _}
-_params_40: DeleteEmailTemplateInputDict = {"template_name": _}
-_params_41: DeleteMultiRegionEndpointInputDict = {"endpoint_name": _}
-_params_42: DeleteSuppressedDestinationInputDict = {"email_address": _}
-_params_43: DeleteTenantInputDict = {"tenant_name": _}
-_params_44: DeleteTenantResourceAssociationInputDict = {
+_params_44: DeleteConfigurationSetInputDict = {"configuration_set_name": _}
+_params_45: DeleteContactInputDict = {"contact_list_name": _, "email_address": _}
+_params_46: DeleteContactListInputDict = {"contact_list_name": _}
+_params_47: DeleteCustomVerificationEmailTemplateInputDict = {"template_name": _}
+_params_48: DeleteDedicatedIpPoolInputDict = {"pool_name": _}
+_params_49: DeleteEmailIdentityInputDict = {"email_identity": _}
+_params_50: DeleteEmailIdentityPolicyInputDict = {"email_identity": _, "policy_name": _}
+_params_51: DeleteEmailTemplateInputDict = {"template_name": _}
+_params_52: DeleteMultiRegionEndpointInputDict = {"endpoint_name": _}
+_params_53: DeleteSuppressedDestinationInputDict = {"email_address": _}
+_params_54: DeleteTenantInputDict = {"tenant_name": _}
+_params_55: DeleteTenantResourceAssociationInputDict = {
     "tenant_name": _,
     "resource_arn": _,
 }
-_params_45: DeliveryOptionsDict = {}
-_params_46: DestinationDict = {}
-_params_47: DetailsDict = {"routes_details": _}
-_params_48: DisassociateEmailIdentityCertificateInputDict = {"email_identity": _}
-_params_49: DkimSigningAttributesDict = {}
-_params_50: DomainDeliverabilityTrackingOptionDict = {}
-_params_51: EmailContentDict = {}
-_params_52: EmailTemplateContentDict = {}
-_params_53: EventBridgeDestinationDict = {"event_bus_arn": _}
-_params_54: EventDestinationDefinitionDict = {}
-_params_55: ExportDataSourceDict = {}
-_params_56: ExportDestinationDict = {"data_format": _}
-_params_57: ExportMetricDict = {}
-_params_58: GetAccountInputDict = {}
-_params_59: GetBlacklistReportsInputDict = {"blacklist_item_names": _}
-_params_60: GetConfigurationSetEventDestinationsInputDict = {
+_params_56: DeliveryOptionsDict = {}
+_params_57: DestinationDict = {}
+_params_58: DetailsDict = {"routes_details": _}
+_params_59: DisassociateEmailIdentityCertificateInputDict = {"email_identity": _}
+_params_60: DkimSigningAttributesDict = {}
+_params_61: DnsSetupBimiDict = {"logo_url": _}
+_params_62: DnsSetupDkimDict = {}
+_params_63: DnsSetupDmarcDict = {}
+_params_64: DnsSetupMailFromDict = {}
+_params_65: DnsSetupTrackingDict = {"subdomain_prefix": _}
+_params_66: DomainDeliverabilityTrackingOptionDict = {}
+_params_67: EmailAddressValidationDict = {"status": _}
+_params_68: EmailContentDict = {}
+_params_69: EmailTemplateContentDict = {}
+_params_70: EventBridgeDestinationDict = {"event_bus_arn": _}
+_params_71: EventDestinationDefinitionDict = {}
+_params_72: ExportDataSourceDict = {}
+_params_73: ExportDestinationDict = {"data_format": _}
+_params_74: ExportMetricDict = {}
+_params_75: GetAccountInputDict = {}
+_params_76: GetBlacklistReportsInputDict = {"blacklist_item_names": _}
+_params_77: GetConfigurationSetEventDestinationsInputDict = {
     "configuration_set_name": _
 }
-_params_61: GetConfigurationSetInputDict = {"configuration_set_name": _}
-_params_62: GetContactInputDict = {"contact_list_name": _, "email_address": _}
-_params_63: GetContactListInputDict = {"contact_list_name": _}
-_params_64: GetCustomVerificationEmailTemplateInputDict = {"template_name": _}
-_params_65: GetDedicatedIpInputDict = {"ip": _}
-_params_66: GetDedicatedIpPoolInputDict = {"pool_name": _}
-_params_67: GetDedicatedIpsInputDict = {}
-_params_68: GetDeliverabilityDashboardOptionsInputDict = {}
-_params_69: GetDeliverabilityTestReportInputDict = {"report_id": _}
-_params_70: GetDomainDeliverabilityCampaignInputDict = {"campaign_id": _}
-_params_71: GetDomainStatisticsReportInputDict = {
+_params_78: GetConfigurationSetInputDict = {"configuration_set_name": _}
+_params_79: GetContactInputDict = {"contact_list_name": _, "email_address": _}
+_params_80: GetContactListInputDict = {"contact_list_name": _}
+_params_81: GetCustomVerificationEmailTemplateInputDict = {"template_name": _}
+_params_82: GetDedicatedIpInputDict = {"ip": _}
+_params_83: GetDedicatedIpPoolInputDict = {"pool_name": _}
+_params_84: GetDedicatedIpsInputDict = {}
+_params_85: GetDeliverabilityDashboardOptionsInputDict = {}
+_params_86: GetDeliverabilityTestReportInputDict = {"report_id": _}
+_params_87: GetDomainDeliverabilityCampaignInputDict = {"campaign_id": _}
+_params_88: GetDomainStatisticsReportInputDict = {
     "domain": _,
     "start_date": _,
     "end_date": _,
 }
-_params_72: GetEmailAddressInsightsInputDict = {"email_address": _}
-_params_73: GetEmailIdentityInputDict = {"email_identity": _}
-_params_74: GetEmailIdentityPoliciesInputDict = {"email_identity": _}
-_params_75: GetEmailTemplateInputDict = {"template_name": _}
-_params_76: GetExportJobInputDict = {"job_id": _}
-_params_77: GetImportJobInputDict = {"job_id": _}
-_params_78: GetMessageInsightsInputDict = {"message_id": _}
-_params_79: GetMultiRegionEndpointInputDict = {"endpoint_name": _}
-_params_80: GetReputationEntityInputDict = {
+_params_89: GetEmailAddressInsightsInputDict = {"email_address": _}
+_params_90: GetEmailIdentityInputDict = {"email_identity": _}
+_params_91: GetEmailIdentityPoliciesInputDict = {"email_identity": _}
+_params_92: GetEmailTemplateInputDict = {"template_name": _}
+_params_93: GetExportJobInputDict = {"job_id": _}
+_params_94: GetHealthInputDict = {}
+_params_95: GetImportJobInputDict = {"job_id": _}
+_params_96: GetMessageInsightsInputDict = {"message_id": _}
+_params_97: GetMultiRegionEndpointInputDict = {"endpoint_name": _}
+_params_98: GetRecommendationInputDict = {"recommendation_id": _}
+_params_99: GetReputationEntityInputDict = {
     "reputation_entity_reference": _,
     "reputation_entity_type": _,
 }
-_params_81: GetSuppressedDestinationInputDict = {"email_address": _}
-_params_82: GetTenantInputDict = {"tenant_name": _}
-_params_83: GuardianAttributesDict = {}
-_params_84: GuardianOptionsDict = {}
-_params_85: ImportDataSourceDict = {"s3_url": _, "data_format": _}
-_params_86: ImportDestinationDict = {}
-_params_87: InboxPlacementTrackingOptionDict = {}
-_params_88: KinesisFirehoseDestinationDict = {
+_params_100: GetSuppressedDestinationInputDict = {"email_address": _}
+_params_101: GetTenantInputDict = {"tenant_name": _}
+_params_102: GuardianAttributesDict = {}
+_params_103: GuardianOptionsDict = {}
+_params_104: ImportDataSourceDict = {"s3_url": _, "data_format": _}
+_params_105: ImportDestinationDict = {}
+_params_106: InboxPlacementTrackingOptionDict = {}
+_params_107: KinesisFirehoseDestinationDict = {
     "iam_role_arn": _,
     "delivery_stream_arn": _,
 }
-_params_89: ListConfigurationSetsInputDict = {}
-_params_90: ListContactListsInputDict = {}
-_params_91: ListContactsFilterDict = {}
-_params_92: ListContactsInputDict = {"contact_list_name": _}
-_params_93: ListCustomVerificationEmailTemplatesInputDict = {}
-_params_94: ListDedicatedIpPoolsInputDict = {}
-_params_95: ListDeliverabilityTestReportsInputDict = {}
-_params_96: ListDomainDeliverabilityCampaignsInputDict = {
+_params_108: ListConfigurationSetsInputDict = {}
+_params_109: ListContactListsInputDict = {}
+_params_110: ListContactsFilterDict = {}
+_params_111: ListContactsInputDict = {"contact_list_name": _}
+_params_112: ListCustomVerificationEmailTemplatesInputDict = {}
+_params_113: ListDedicatedIpPoolsInputDict = {}
+_params_114: ListDeliverabilityTestReportsInputDict = {}
+_params_115: ListDomainDeliverabilityCampaignsInputDict = {
     "start_date": _,
     "end_date": _,
     "subscribed_domain": _,
 }
-_params_97: ListEmailIdentitiesInputDict = {}
-_params_98: ListEmailIdentityCertificatesInputDict = {"email_identity": _}
-_params_99: ListEmailTemplatesInputDict = {}
-_params_100: ListExportJobsInputDict = {}
-_params_101: ListImportJobsInputDict = {}
-_params_102: ListManagementOptionsDict = {"contact_list_name": _}
-_params_103: ListMultiRegionEndpointsInputDict = {}
-_params_104: ListRecommendationsInputDict = {}
-_params_105: ListReputationEntitiesInputDict = {}
-_params_106: ListResourceTenantsInputDict = {"resource_arn": _}
-_params_107: ListSuppressedDestinationsInputDict = {}
-_params_108: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_109: ListTenantResourcesInputDict = {"tenant_name": _}
-_params_110: ListTenantsInputDict = {}
-_params_111: MessageDict = {"subject": _, "body": _}
-_params_112: MessageHeaderDict = {"name": _, "value": _}
-_params_113: MessageInsightsDataSourceDict = {"start_date": _, "end_date": _}
-_params_114: MessageInsightsFiltersDict = {}
-_params_115: MessageSecurityOptionsDict = {}
-_params_116: MessageTagDict = {"name": _, "value": _}
-_params_117: MessageThreadingDict = {}
-_params_118: MetricsDataSourceDict = {
+_params_116: ListEmailIdentitiesInputDict = {}
+_params_117: ListEmailIdentityCertificatesInputDict = {"email_identity": _}
+_params_118: ListEmailTemplatesInputDict = {}
+_params_119: ListExportJobsInputDict = {}
+_params_120: ListImportJobsInputDict = {}
+_params_121: ListManagementOptionsDict = {"contact_list_name": _}
+_params_122: ListMultiRegionEndpointsInputDict = {}
+_params_123: ListRecommendationEventsInputDict = {"recommendation_id": _}
+_params_124: ListRecommendationsInputDict = {}
+_params_125: ListReputationEntitiesInputDict = {}
+_params_126: ListResourceTenantsInputDict = {"resource_arn": _}
+_params_127: ListSuppressedDestinationsInputDict = {}
+_params_128: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_129: ListTenantResourcesInputDict = {"tenant_name": _}
+_params_130: ListTenantsInputDict = {}
+_params_131: MessageDict = {"subject": _, "body": _}
+_params_132: MessageHeaderDict = {"name": _, "value": _}
+_params_133: MessageInsightsDataSourceDict = {"start_date": _, "end_date": _}
+_params_134: MessageInsightsFiltersDict = {}
+_params_135: MessageSecurityOptionsDict = {}
+_params_136: MessageTagDict = {"name": _, "value": _}
+_params_137: MessageThreadingDict = {}
+_params_138: MetricsDataSourceDict = {
     "dimensions": _,
     "namespace": _,
     "metrics": _,
     "start_date": _,
     "end_date": _,
 }
-_params_119: PinpointDestinationDict = {}
-_params_120: PutAccountDedicatedIpWarmupAttributesInputDict = {}
-_params_121: PutAccountDeliveryAttributesInputDict = {"shared_pool_delivery_mode": _}
-_params_122: PutAccountDetailsInputDict = {"mail_type": _, "website_url": _}
-_params_123: PutAccountPricingAttributesInputDict = {"plan": _}
-_params_124: PutAccountSendingAttributesInputDict = {}
-_params_125: PutAccountSuppressionAttributesInputDict = {}
-_params_126: PutAccountVdmAttributesInputDict = {"vdm_attributes": _}
-_params_127: PutConfigurationSetArchivingOptionsInputDict = {
+_params_139: NoContactListOptionsDict = {}
+_params_140: PinpointDestinationDict = {}
+_params_141: PutAccountDedicatedIpWarmupAttributesInputDict = {}
+_params_142: PutAccountDeliveryAttributesInputDict = {"shared_pool_delivery_mode": _}
+_params_143: PutAccountDetailsInputDict = {"mail_type": _, "website_url": _}
+_params_144: PutAccountPricingAttributesInputDict = {"plan": _}
+_params_145: PutAccountSendingAttributesInputDict = {}
+_params_146: PutAccountSuppressionAttributesInputDict = {}
+_params_147: PutAccountVdmAttributesInputDict = {"vdm_attributes": _}
+_params_148: PutConfigurationSetArchivingOptionsInputDict = {
     "configuration_set_name": _
 }
-_params_128: PutConfigurationSetDeliveryOptionsInputDict = {"configuration_set_name": _}
-_params_129: PutConfigurationSetReputationOptionsInputDict = {
+_params_149: PutConfigurationSetDeliveryOptionsInputDict = {"configuration_set_name": _}
+_params_150: PutConfigurationSetReputationOptionsInputDict = {
     "configuration_set_name": _
 }
-_params_130: PutConfigurationSetSendingOptionsInputDict = {"configuration_set_name": _}
-_params_131: PutConfigurationSetSuppressionOptionsInputDict = {
+_params_151: PutConfigurationSetSendingOptionsInputDict = {"configuration_set_name": _}
+_params_152: PutConfigurationSetSuppressionOptionsInputDict = {
     "configuration_set_name": _
 }
-_params_132: PutConfigurationSetTrackingOptionsInputDict = {"configuration_set_name": _}
-_params_133: PutConfigurationSetVdmOptionsInputDict = {"configuration_set_name": _}
-_params_134: PutDedicatedIpInPoolInputDict = {"ip": _, "destination_pool_name": _}
-_params_135: PutDedicatedIpPoolScalingAttributesInputDict = {
+_params_153: PutConfigurationSetTrackingOptionsInputDict = {"configuration_set_name": _}
+_params_154: PutConfigurationSetVdmOptionsInputDict = {"configuration_set_name": _}
+_params_155: PutDedicatedIpInPoolInputDict = {"ip": _, "destination_pool_name": _}
+_params_156: PutDedicatedIpPoolScalingAttributesInputDict = {
     "pool_name": _,
     "scaling_mode": _,
 }
-_params_136: PutDedicatedIpWarmupAttributesInputDict = {"ip": _, "warmup_percentage": _}
-_params_137: PutDeliverabilityDashboardOptionInputDict = {}
-_params_138: PutEmailIdentityConfigurationSetAttributesInputDict = {"email_identity": _}
-_params_139: PutEmailIdentityDkimAttributesInputDict = {"email_identity": _}
-_params_140: PutEmailIdentityDkimSigningAttributesInputDict = {
+_params_157: PutDedicatedIpWarmupAttributesInputDict = {"ip": _, "warmup_percentage": _}
+_params_158: PutDeliverabilityDashboardOptionInputDict = {}
+_params_159: PutEmailIdentityConfigurationSetAttributesInputDict = {"email_identity": _}
+_params_160: PutEmailIdentityDkimAttributesInputDict = {"email_identity": _}
+_params_161: PutEmailIdentityDkimSigningAttributesInputDict = {
     "email_identity": _,
     "signing_attributes_origin": _,
 }
-_params_141: PutEmailIdentityFeedbackAttributesInputDict = {"email_identity": _}
-_params_142: PutEmailIdentityMailFromAttributesInputDict = {"email_identity": _}
-_params_143: PutSuppressedDestinationInputDict = {"email_address": _, "reason": _}
-_params_144: PutTenantSuppressionAttributesInputDict = {"tenant_name": _}
-_params_145: RawMessageDict = {"data": _}
-_params_146: ReplacementEmailContentDict = {}
-_params_147: ReplacementTemplateDict = {}
-_params_148: ReputationOptionsDict = {}
-_params_149: RouteDetailsDict = {"region": _}
-_params_150: SendBulkEmailInputDict = {"default_content": _, "bulk_email_entries": _}
-_params_151: SendCustomVerificationEmailInputDict = {
+_params_162: PutEmailIdentityFeedbackAttributesInputDict = {"email_identity": _}
+_params_163: PutEmailIdentityMailFromAttributesInputDict = {"email_identity": _}
+_params_164: PutSuppressedDestinationInputDict = {"email_address": _, "reason": _}
+_params_165: PutTenantSuppressionAttributesInputDict = {"tenant_name": _}
+_params_166: RawMessageDict = {"data": _}
+_params_167: ReplacementEmailContentDict = {}
+_params_168: ReplacementTemplateDict = {}
+_params_169: ReputationOptionsDict = {}
+_params_170: RouteDetailsDict = {"region": _}
+_params_171: SendBulkEmailInputDict = {"default_content": _, "bulk_email_entries": _}
+_params_172: SendCustomVerificationEmailInputDict = {
     "email_address": _,
     "template_name": _,
 }
-_params_152: SendEmailInputDict = {"content": _}
-_params_153: SendingOptionsDict = {}
-_params_154: SigningSchemeDict = {"default_scheme": _}
-_params_155: SmimeSigningSchemeDict = {}
-_params_156: SnsDestinationDict = {"topic_arn": _}
-_params_157: SuppressionConditionThresholdDict = {"condition_threshold_enabled": _}
-_params_158: SuppressionConfidenceThresholdDict = {"confidence_verdict_threshold": _}
-_params_159: SuppressionListDestinationDict = {"suppression_list_import_action": _}
-_params_160: SuppressionOptionsDict = {}
-_params_161: SuppressionValidationAttributesDict = {"condition_threshold": _}
-_params_162: SuppressionValidationOptionsDict = {"condition_threshold": _}
-_params_163: TagDict = {"key": _, "value": _}
-_params_164: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_165: TemplateDict = {}
-_params_166: TenantSuppressionAttributesDict = {}
-_params_167: TestRenderEmailTemplateInputDict = {"template_name": _, "template_data": _}
-_params_168: TopicDict = {
+_params_173: SendEmailInputDict = {"content": _}
+_params_174: SendingOptionsDict = {}
+_params_175: SigningSchemeDict = {"default_scheme": _}
+_params_176: SmimeSigningSchemeDict = {}
+_params_177: SnsDestinationDict = {"topic_arn": _}
+_params_178: SuppressionConditionThresholdDict = {"condition_threshold_enabled": _}
+_params_179: SuppressionConfidenceThresholdDict = {"confidence_verdict_threshold": _}
+_params_180: SuppressionListDestinationDict = {"suppression_list_import_action": _}
+_params_181: SuppressionOptionsDict = {}
+_params_182: SuppressionValidationAttributesDict = {"condition_threshold": _}
+_params_183: SuppressionValidationOptionsDict = {"condition_threshold": _}
+_params_184: TagDict = {"key": _, "value": _}
+_params_185: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_186: TemplateDict = {}
+_params_187: TenantSuppressionAttributesDict = {}
+_params_188: TestRenderEmailTemplateInputDict = {"template_name": _, "template_data": _}
+_params_189: TopicDict = {
     "topic_name": _,
     "display_name": _,
     "default_subscription_status": _,
 }
-_params_169: TopicFilterDict = {}
-_params_170: TopicPreferenceDict = {"topic_name": _, "subscription_status": _}
-_params_171: TrackingConfigurationOverridesDict = {}
-_params_172: TrackingOptionsDict = {}
-_params_173: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_174: UpdateConfigurationSetEventDestinationInputDict = {
+_params_190: TopicFilterDict = {}
+_params_191: TopicPreferenceDict = {"topic_name": _, "subscription_status": _}
+_params_192: TrackingConfigurationOverridesDict = {}
+_params_193: TrackingOptionsDict = {}
+_params_194: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_195: UpdateConfigurationSetEventDestinationInputDict = {
     "configuration_set_name": _,
     "event_destination_name": _,
     "event_destination": _,
 }
-_params_175: UpdateConfigurationSetInputDict = {"configuration_set_name": _}
-_params_176: UpdateContactInputDict = {"contact_list_name": _, "email_address": _}
-_params_177: UpdateContactListInputDict = {"contact_list_name": _}
-_params_178: UpdateCustomVerificationEmailTemplateInputDict = {
+_params_196: UpdateConfigurationSetInputDict = {"configuration_set_name": _}
+_params_197: UpdateContactInputDict = {"contact_list_name": _, "email_address": _}
+_params_198: UpdateContactListInputDict = {"contact_list_name": _}
+_params_199: UpdateCustomVerificationEmailTemplateInputDict = {
     "template_name": _,
     "from_email_address": _,
     "template_subject": _,
@@ -1197,24 +1317,25 @@ _params_178: UpdateCustomVerificationEmailTemplateInputDict = {
     "success_redirection_url": _,
     "failure_redirection_url": _,
 }
-_params_179: UpdateEmailIdentityPolicyInputDict = {
+_params_200: UpdateEmailIdentityPolicyInputDict = {
     "email_identity": _,
     "policy_name": _,
     "policy": _,
 }
-_params_180: UpdateEmailTemplateInputDict = {"template_name": _, "template_content": _}
-_params_181: UpdateReputationEntityCustomerManagedStatusInputDict = {
+_params_201: UpdateEmailTemplateInputDict = {"template_name": _, "template_content": _}
+_params_202: UpdateRecommendationInputDict = {"recommendation_id": _}
+_params_203: UpdateReputationEntityCustomerManagedStatusInputDict = {
     "reputation_entity_type": _,
     "reputation_entity_reference": _,
     "sending_status": _,
 }
-_params_182: UpdateReputationEntityPolicyInputDict = {
+_params_204: UpdateReputationEntityPolicyInputDict = {
     "reputation_entity_type": _,
     "reputation_entity_reference": _,
     "reputation_entity_policy": _,
 }
-_params_183: VdmAttributesDict = {"vdm_enabled": _}
-_params_184: VdmOptionsDict = {}
+_params_205: VdmAttributesDict = {"vdm_enabled": _}
+_params_206: VdmOptionsDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1298,6 +1419,10 @@ async def check_async_calls(client: AsyncSESv2Client) -> None:
     await client.create_deliverability_test_report(
         _request(CreateDeliverabilityTestReportInputDict)
     )
+    await client.create_dns_setup_url(email_identity=_)
+    await client.create_dns_setup_url(**_request(CreateDnsSetupUrlInputDict))
+    await client.create_dns_setup_url(_request(CreateDnsSetupUrlInput))
+    await client.create_dns_setup_url(_request(CreateDnsSetupUrlInputDict))
     await client.create_email_identity(email_identity=_)
     await client.create_email_identity(**_request(CreateEmailIdentityInputDict))
     await client.create_email_identity(_request(CreateEmailIdentityInput))
@@ -1556,6 +1681,10 @@ async def check_async_calls(client: AsyncSESv2Client) -> None:
     await client.get_export_job(**_request(GetExportJobInputDict))
     await client.get_export_job(_request(GetExportJobInput))
     await client.get_export_job(_request(GetExportJobInputDict))
+    await client.get_health()
+    await client.get_health(**_request(GetHealthInputDict))
+    await client.get_health(_request(GetHealthInput))
+    await client.get_health(_request(GetHealthInputDict))
     await client.get_import_job(job_id=_)
     await client.get_import_job(**_request(GetImportJobInputDict))
     await client.get_import_job(_request(GetImportJobInput))
@@ -1568,6 +1697,10 @@ async def check_async_calls(client: AsyncSESv2Client) -> None:
     await client.get_multi_region_endpoint(**_request(GetMultiRegionEndpointInputDict))
     await client.get_multi_region_endpoint(_request(GetMultiRegionEndpointInput))
     await client.get_multi_region_endpoint(_request(GetMultiRegionEndpointInputDict))
+    await client.get_recommendation(recommendation_id=_)
+    await client.get_recommendation(**_request(GetRecommendationInputDict))
+    await client.get_recommendation(_request(GetRecommendationInput))
+    await client.get_recommendation(_request(GetRecommendationInputDict))
     await client.get_reputation_entity(
         reputation_entity_reference=_, reputation_entity_type=_
     )
@@ -1666,6 +1799,12 @@ async def check_async_calls(client: AsyncSESv2Client) -> None:
     await client.list_multi_region_endpoints(
         _request(ListMultiRegionEndpointsInputDict)
     )
+    await client.list_recommendation_events(recommendation_id=_)
+    await client.list_recommendation_events(
+        **_request(ListRecommendationEventsInputDict)
+    )
+    await client.list_recommendation_events(_request(ListRecommendationEventsInput))
+    await client.list_recommendation_events(_request(ListRecommendationEventsInputDict))
     await client.list_recommendations()
     await client.list_recommendations(**_request(ListRecommendationsInputDict))
     await client.list_recommendations(_request(ListRecommendationsInput))
@@ -2015,6 +2154,10 @@ async def check_async_calls(client: AsyncSESv2Client) -> None:
     await client.update_email_template(**_request(UpdateEmailTemplateInputDict))
     await client.update_email_template(_request(UpdateEmailTemplateInput))
     await client.update_email_template(_request(UpdateEmailTemplateInputDict))
+    await client.update_recommendation(recommendation_id=_)
+    await client.update_recommendation(**_request(UpdateRecommendationInputDict))
+    await client.update_recommendation(_request(UpdateRecommendationInput))
+    await client.update_recommendation(_request(UpdateRecommendationInputDict))
     await client.update_reputation_entity_customer_managed_status(
         reputation_entity_type=_, reputation_entity_reference=_, sending_status=_
     )
@@ -2118,6 +2261,10 @@ def check_sync_calls(client: SESv2Client) -> None:
     client.create_deliverability_test_report(
         _request(CreateDeliverabilityTestReportInputDict)
     )
+    client.create_dns_setup_url(email_identity=_)
+    client.create_dns_setup_url(**_request(CreateDnsSetupUrlInputDict))
+    client.create_dns_setup_url(_request(CreateDnsSetupUrlInput))
+    client.create_dns_setup_url(_request(CreateDnsSetupUrlInputDict))
     client.create_email_identity(email_identity=_)
     client.create_email_identity(**_request(CreateEmailIdentityInputDict))
     client.create_email_identity(_request(CreateEmailIdentityInput))
@@ -2344,6 +2491,10 @@ def check_sync_calls(client: SESv2Client) -> None:
     client.get_export_job(**_request(GetExportJobInputDict))
     client.get_export_job(_request(GetExportJobInput))
     client.get_export_job(_request(GetExportJobInputDict))
+    client.get_health()
+    client.get_health(**_request(GetHealthInputDict))
+    client.get_health(_request(GetHealthInput))
+    client.get_health(_request(GetHealthInputDict))
     client.get_import_job(job_id=_)
     client.get_import_job(**_request(GetImportJobInputDict))
     client.get_import_job(_request(GetImportJobInput))
@@ -2356,6 +2507,10 @@ def check_sync_calls(client: SESv2Client) -> None:
     client.get_multi_region_endpoint(**_request(GetMultiRegionEndpointInputDict))
     client.get_multi_region_endpoint(_request(GetMultiRegionEndpointInput))
     client.get_multi_region_endpoint(_request(GetMultiRegionEndpointInputDict))
+    client.get_recommendation(recommendation_id=_)
+    client.get_recommendation(**_request(GetRecommendationInputDict))
+    client.get_recommendation(_request(GetRecommendationInput))
+    client.get_recommendation(_request(GetRecommendationInputDict))
     client.get_reputation_entity(
         reputation_entity_reference=_, reputation_entity_type=_
     )
@@ -2448,6 +2603,10 @@ def check_sync_calls(client: SESv2Client) -> None:
     client.list_multi_region_endpoints(**_request(ListMultiRegionEndpointsInputDict))
     client.list_multi_region_endpoints(_request(ListMultiRegionEndpointsInput))
     client.list_multi_region_endpoints(_request(ListMultiRegionEndpointsInputDict))
+    client.list_recommendation_events(recommendation_id=_)
+    client.list_recommendation_events(**_request(ListRecommendationEventsInputDict))
+    client.list_recommendation_events(_request(ListRecommendationEventsInput))
+    client.list_recommendation_events(_request(ListRecommendationEventsInputDict))
     client.list_recommendations()
     client.list_recommendations(**_request(ListRecommendationsInputDict))
     client.list_recommendations(_request(ListRecommendationsInput))
@@ -2775,6 +2934,10 @@ def check_sync_calls(client: SESv2Client) -> None:
     client.update_email_template(**_request(UpdateEmailTemplateInputDict))
     client.update_email_template(_request(UpdateEmailTemplateInput))
     client.update_email_template(_request(UpdateEmailTemplateInputDict))
+    client.update_recommendation(recommendation_id=_)
+    client.update_recommendation(**_request(UpdateRecommendationInputDict))
+    client.update_recommendation(_request(UpdateRecommendationInput))
+    client.update_recommendation(_request(UpdateRecommendationInputDict))
     client.update_reputation_entity_customer_managed_status(
         reputation_entity_type=_, reputation_entity_reference=_, sending_status=_
     )

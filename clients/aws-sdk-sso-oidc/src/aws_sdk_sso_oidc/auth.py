@@ -15,13 +15,22 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "CreateToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.ssooidc#CreateToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "RegisterClient":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.ssooidc#RegisterClient"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "StartDeviceAuthorization":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.ssooidc#StartDeviceAuthorization"
+        ):
             return auth_options
 
         if (option := _generate_sigv4_option(auth_parameters)) is not None:

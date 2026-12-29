@@ -12,7 +12,6 @@ _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _II = "InvitationId"
@@ -57,7 +56,6 @@ _Ph = "Phase"
 _p = "phase"
 _AA = "AccountAnalysis"
 _AIcc = "AccountId"
-_smithy = "smithy.api#sensitive"
 _aIc = "accountId"
 _BPA = "BlockPublicAccess"
 _bPAl = "blockPublicAccess"
@@ -426,7 +424,6 @@ _HS = "HIGH_SEVERITY"
 _SR = "SAME_RESOURCE"
 _SB_ = "SAME_BEHAVIOR"
 _CRor = "CorrelationReasons"
-_RFI = "RelatedFindingIds"
 
 ACTOR_IDS: StaticSchema = (16, n0, _AIct, 0, (_me,), ((lambda: schemas.STRING, 0),))
 
@@ -1362,5 +1359,3 @@ CORRELATION_REASONS: StaticSchema = (
     (_me,),
     ((CORRELATION_REASON, 0),),
 )
-
-RELATED_FINDING_IDS: StaticSchema = (16, n0, _RFI, 0, (_me,), ((FINDING_ID, 0),))

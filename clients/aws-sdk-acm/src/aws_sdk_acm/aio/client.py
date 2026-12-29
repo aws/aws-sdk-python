@@ -458,19 +458,20 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
 
         Note:
             You cannot delete an ACM certificate that is being used by another
-            Amazon Web Services service. To delete a certificate that is in use, you
-            must first remove the certificate association using the console or the
-            CLI for the associated service.
+            Amazon Web Services service. To delete a certificate that is in use,
+            you must first remove the certificate association using the console
+            or the CLI for the associated service.
 
-            Deleting a certificate issued by a private certificate authority (CA)
-            has no effect on the CA. You will continue to be charged for the CA
-            until it is deleted. For more information, see [Deleting Your Private
-            CA](https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html)
+            Deleting a certificate issued by a private certificate authority
+            (CA) has no effect on the CA. You will continue to be charged for
+            the CA until it is deleted. For more information, see [Deleting Your
+            Private
+        CA](https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html)
             in the *Private Certificate Authority User Guide*.
 
             You cannot delete a certificate with a `CertificateKeyPairOrigin` of
-            `ACME`. ACM automatically deletes these certificates 1 year after they
-            expire.
+            `ACME`. ACM automatically deletes these certificates 1 year after
+            they expire.
 
         Deleting a certificate issued by a private certificate authority (CA)
         has no effect on the CA. You will continue to be charged for the CA
@@ -1550,44 +1551,34 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
 
         Note:
             ACM does not provide [managed
-            renewal](https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html)
+        renewal](https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html)
             for certificates that you import.
 
         Note the following guidelines when importing third party certificates:
 
         - You must enter the private key that matches the certificate you are
           importing.
-
         - The private key must be unencrypted. You cannot import a private key
           that is protected by a password or a passphrase.
-
         - The private key must be no larger than 5 KB (5,120 bytes).
-
         - The certificate, private key, and certificate chain must be
           PEM-encoded.
-
         - The current time must be between the `Not Before` and `Not After`
           certificate fields.
-
         - The `Issuer` field must not be empty.
-
         - The OCSP authority URL, if present, must not exceed 1000 characters.
-
         - To import a new certificate, omit the `CertificateArn` argument.
           Include this argument only when you want to replace a previously
           imported certificate.
-
         - When you import a certificate by using the CLI, you must specify the
           certificate, the certificate chain, and the private key by their file
           names preceded by `fileb://`. For example, you can specify a
           certificate saved in the `C:\\temp` folder as
           `fileb://C:\\temp\\certificate_to_import.pem`. If you are making an HTTP
           or HTTPS Query request, include these arguments as BLOBs.
-
         - When you import a certificate by using an SDK, you must specify the
           certificate, the certificate chain, and the private key files in the
           manner required by the programming language you're using.
-
         - The cryptographic algorithm of an imported certificate must match the
           algorithm of the signing CA. For example, if the signing CA key type
           is RSA, then the certificate key type must also be RSA.
@@ -2206,11 +2197,13 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
             By default, this action does not return certificates with a
             `CertificateKeyPairOrigin` of `ACME`. To include ACME certificates,
             specify `ACME` in the `CertificateKeyPairOrigins` filter.
+
         Note:
             By default, this action does not return certificates with a
-            `RootHierarchyType` of `N2_AMAZON_MANAGED` or `N2_SFG2_AMAZON_MANAGED`.
-            To list only Amazon N2 certificates, specify one or both of these values
-            in the `RootHierarchyTypes` filter.
+            `RootHierarchyType` of `N2_AMAZON_MANAGED` or
+            `N2_SFG2_AMAZON_MANAGED`. To list only Amazon N2 certificates,
+            specify one or both of these values in the `RootHierarchyTypes`
+            filter.
 
         Args:
             plugins:
@@ -2340,10 +2333,10 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
         neither of these accounts, the operation returns AccessDeniedException.
         The message names the unmet condition. The operation returns
         ResourceNotFoundException in two cases, each with its own message: - The
-        inventory is not configured: no PutInventoryConfiguration call has
-        run. - The inventory has no certificate with the identifier. Do not
-        match on the message to tell the cases apart. GetInventoryConfiguration
-        says whether the inventory is configured. Before the first
+        inventory is not configured: no PutInventoryConfiguration call has run.
+        - The inventory has no certificate with the identifier. Do not match on
+        the message to tell the cases apart. GetInventoryConfiguration says
+        whether the inventory is configured. Before the first
         PutInventoryConfiguration call, only the management account can call it;
         a delegated administrator receives AccessDeniedException.
 
@@ -3161,9 +3154,9 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
         Note:
             ACM behavior differs from the [RFC
             6125](https://datatracker.ietf.org/doc/html/rfc6125#appendix-B.2)
-            specification of the certificate validation process. ACM first checks
-            for a Subject Alternative Name, and, if it finds one, ignores the common
-            name (CN).
+            specification of the certificate validation process. ACM first
+            checks for a Subject Alternative Name, and, if it finds one, ignores
+            the common name (CN).
 
         After successful completion of the `RequestCertificate` action, there is
         a delay of several seconds before you can retrieve information about the
@@ -3844,8 +3837,8 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
 
         Note:
             Use this action for all ACM resource types except the `certificate`
-            resource type. For certificate resources, use RemoveTagsFromCertificate
-            instead.
+            resource type. For certificate resources, use
+            RemoveTagsFromCertificate instead.
 
         To add one or more tags, use the TagResource action. To view all of the
         tags that have been applied to a resource, use the ListTagsForResource
@@ -4042,24 +4035,24 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
         Certificate Manager. - The caller is neither the management account nor
         the delegated administrator. - The certificate authority is in the
         caller's own account. Call the AWS Private CA operation in that account
-        instead. - The organization has no certificate inventory
-        configuration. - Certificate actions for organizations are turned off.
-        Certificate actions are the operations that act on certificates and
-        certificate authorities in member accounts. Turn them on with
-        LifecycleManagement in PutInventoryConfiguration. - The certificate
-        authority's Region is outside the RegionalScope of the configuration. -
-        The certificate authority's account is not an active member of the
-        organization, or is outside the AccountScope of the configuration. - The
-        Regions enabled for the certificate authority's account are not
-        recorded yet. - AWS Certificate Manager is not authorized to act in the
-        certificate authority's account, because the account is not in the
-        organization or access setup there has not finished. If member
-        operations are not available in the Region you call, the operation
-        returns AccessDeniedException with the message Unauthorized, before any
-        of the checks above. An ARN that is malformed, does not name an AWS
-        Private CA certificate authority, is in another partition, or names an
-        unknown Region also returns AccessDeniedException with the message
-        Unauthorized. A call outside the organization's home Region returns
+        instead. - The organization has no certificate inventory configuration.
+        - Certificate actions for organizations are turned off. Certificate
+        actions are the operations that act on certificates and certificate
+        authorities in member accounts. Turn them on with LifecycleManagement in
+        PutInventoryConfiguration. - The certificate authority's Region is
+        outside the RegionalScope of the configuration. - The certificate
+        authority's account is not an active member of the organization, or is
+        outside the AccountScope of the configuration. - The Regions enabled for
+        the certificate authority's account are not recorded yet. - AWS
+        Certificate Manager is not authorized to act in the certificate
+        authority's account, because the account is not in the organization or
+        access setup there has not finished. If member operations are not
+        available in the Region you call, the operation returns
+        AccessDeniedException with the message Unauthorized, before any of the
+        checks above. An ARN that is malformed, does not name an AWS Private CA
+        certificate authority, is in another partition, or names an unknown
+        Region also returns AccessDeniedException with the message Unauthorized.
+        A call outside the organization's home Region returns
         ResourceNotFoundException, and the message names the home Region. A
         certificate authority ARN whose Region is not enabled for its account,
         or where AWS Private CA is not available, returns ValidationException. A

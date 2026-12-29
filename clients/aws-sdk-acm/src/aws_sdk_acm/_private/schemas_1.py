@@ -8,13 +8,12 @@ from . import schemas
 
 
 n0 = "com.amazonaws.acm"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#required"
 _ANY = "ANY"
 _V = "Value"
 _ENABLED = "ENABLED"
@@ -236,7 +235,6 @@ _PO = "PrevalidationOptions"
 _CADVI = "CreateAcmeDomainValidationInput"
 _cCADVR = "com.amazonaws.acm#CreateAcmeDomainValidationRequest"
 _ITd = "IdempotencyToken"
-_sT = "smithy.api#idempotencyToken"
 _CADVO = "CreateAcmeDomainValidationOutput"
 _cCADVRo = "com.amazonaws.acm#CreateAcmeDomainValidationResponse"
 _ISE = "InternalServerException"
@@ -281,9 +279,8 @@ _DC = "DeleteCertificate"
 _DMCI = "DeleteMemberCertificateInput"
 _DMCO = "DeleteMemberCertificateOutput"
 _DMC = "DeleteMemberCertificate"
-_MCAA = "MemberCertificateAuthorityArn"
-_NT = "NextToken"
-_ISEn = "InvalidStateException"
+_RIPE = "RequestInProgressException"
+_LEE = "LimitExceededException"
 
 ACM_REVOCATION_REASON: StaticSchema = (
     14,
@@ -430,9 +427,9 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
+        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
     },
     (_me, _tR),
     ((AVAILABILITY_ERROR_MESSAGE, 0), (THROTTLING_REASON_LIST, 0)),
@@ -454,9 +451,9 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VE,
     {
+        _aQE: MappingProxyType({"code": "ValidationError", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ValidationError", "httpResponseCode": 400}),
     },
     (_me,),
     ((VALIDATION_EXCEPTION_MESSAGE, 0),),
@@ -1312,14 +1309,19 @@ DELETE_MEMBER_CERTIFICATE: StaticOperationSchema = (
     ),
 )
 
-MEMBER_CERTIFICATE_AUTHORITY_ARN: StaticSchema = (3, n0, _MCAA, 0)
-
-NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
-
-INVALID_STATE_EXCEPTION: StaticSchema = (
+REQUEST_IN_PROGRESS_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _ISEn,
+    _RIPE,
+    {_s: _c},
+    (_me,),
+    ((lambda: schemas.STRING, 0),),
+)
+
+LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _LEE,
     {_s: _c},
     (_me,),
     ((lambda: schemas.STRING, 0),),

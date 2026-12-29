@@ -14,6 +14,127 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AnalyzerStatus",
+    "Bm25Score",
+    "CREATE_INDEX",
+    "CREATE_VECTOR_BUCKET",
+    "ConflictException",
+    "CreateIndexInput",
+    "CreateIndexOutput",
+    "CreateVectorBucketInput",
+    "CreateVectorBucketOutput",
+    "DELETE_INDEX",
+    "DELETE_VECTORS",
+    "DELETE_VECTOR_BUCKET",
+    "DELETE_VECTOR_BUCKET_POLICY",
+    "DataType",
+    "DeleteIndexInput",
+    "DeleteIndexOutput",
+    "DeleteVectorBucketInput",
+    "DeleteVectorBucketOutput",
+    "DeleteVectorBucketPolicyInput",
+    "DeleteVectorBucketPolicyOutput",
+    "DeleteVectorsInput",
+    "DeleteVectorsOutput",
+    "DistanceMetric",
+    "EncryptionConfiguration",
+    "GET_INDEX",
+    "GET_VECTORS",
+    "GET_VECTOR_BUCKET",
+    "GET_VECTOR_BUCKET_LOGGING",
+    "GET_VECTOR_BUCKET_POLICY",
+    "GetIndexInput",
+    "GetIndexOutput",
+    "GetOutputVector",
+    "GetVectorBucketInput",
+    "GetVectorBucketLoggingInput",
+    "GetVectorBucketLoggingOutput",
+    "GetVectorBucketOutput",
+    "GetVectorBucketPolicyInput",
+    "GetVectorBucketPolicyOutput",
+    "GetVectorsInput",
+    "GetVectorsOutput",
+    "Index",
+    "IndexMode",
+    "IndexSummary",
+    "InternalServerException",
+    "KmsDisabledException",
+    "KmsInvalidKeyUsageException",
+    "KmsInvalidStateException",
+    "KmsNotFoundException",
+    "LIST_INDEXES",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_VECTORS",
+    "LIST_VECTOR_BUCKETS",
+    "LanguageCode",
+    "ListIndexesInput",
+    "ListIndexesOutput",
+    "ListOutputVector",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListVectorBucketsInput",
+    "ListVectorBucketsOutput",
+    "ListVectorsInput",
+    "ListVectorsOutput",
+    "LoggingEnabled",
+    "MetadataConfiguration",
+    "MetadataConfigurationAdd",
+    "MetadataConfigurationDelete",
+    "NotFoundException",
+    "PUT_VECTORS",
+    "PUT_VECTOR_BUCKET_DEFAULT_INDEX_MODE",
+    "PUT_VECTOR_BUCKET_LOGGING",
+    "PUT_VECTOR_BUCKET_POLICY",
+    "PartitionDateSource",
+    "PartitionedPrefix",
+    "PutInputVector",
+    "PutVectorBucketDefaultIndexModeInput",
+    "PutVectorBucketDefaultIndexModeOutput",
+    "PutVectorBucketLoggingInput",
+    "PutVectorBucketLoggingOutput",
+    "PutVectorBucketPolicyInput",
+    "PutVectorBucketPolicyOutput",
+    "PutVectorsInput",
+    "PutVectorsOutput",
+    "QUERY_VECTORS",
+    "QueryOutputVector",
+    "QueryScores",
+    "QueryText",
+    "QueryVectorsInput",
+    "QueryVectorsOutput",
+    "RequestTimeoutException",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "SseType",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetObjectKeyFormat",
+    "TextSearchConfiguration",
+    "TextSearchConfigurationKey",
+    "TooManyRequestsException",
+    "UNTAG_RESOURCE",
+    "UPDATE_INDEX_MODE",
+    "UPDATE_METADATA_CONFIGURATION",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateIndexModeInput",
+    "UpdateIndexModeOutput",
+    "UpdateMetadataConfigurationInput",
+    "UpdateMetadataConfigurationOutput",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VectorBucket",
+    "VectorBucketLoggingStatus",
+    "VectorBucketSummary",
+    "VectorData",
+    "VectorDataFloat32",
+    "VectorDataUnknown",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -113,7 +234,8 @@ class CreateIndexInput(_SerdeShape):
 
     Note:
         You must have the `s3vectors:TagResource` permission in addition to
-        `s3vectors:CreateIndex` permission to create a vector index with tags.
+        `s3vectors:CreateIndex` permission to create a vector index with
+        tags.
     """
 
 class CreateIndexInputDict(TypedDict, total=False):
@@ -155,7 +277,8 @@ class CreateIndexInputDict(TypedDict, total=False):
 
     Note:
         You must have the `s3vectors:TagResource` permission in addition to
-        `s3vectors:CreateIndex` permission to create a vector index with tags.
+        `s3vectors:CreateIndex` permission to create a vector index with
+        tags.
     """
 
 @dataclass(kw_only=True)
@@ -196,8 +319,8 @@ class CreateVectorBucketInput(_SerdeShape):
 
     Note:
         You must have the `s3vectors:TagResource` permission in addition to
-        `s3vectors:CreateVectorBucket` permission to create a vector bucket with
-        tags.
+        `s3vectors:CreateVectorBucket` permission to create a vector bucket
+        with tags.
     """
 
 class CreateVectorBucketInputDict(TypedDict, total=False):
@@ -225,8 +348,8 @@ class CreateVectorBucketInputDict(TypedDict, total=False):
 
     Note:
         You must have the `s3vectors:TagResource` permission in addition to
-        `s3vectors:CreateVectorBucket` permission to create a vector bucket with
-        tags.
+        `s3vectors:CreateVectorBucket` permission to create a vector bucket
+        with tags.
     """
 
 @dataclass(kw_only=True)
@@ -681,7 +804,6 @@ class Index(_SerdeShape):
     Valid values:
 
     - `CLASSIC` - Applies metadata filters during the vector search.
-
     - `ENHANCED` - Applies metadata filters before the vector search.
     """
 
@@ -733,7 +855,6 @@ class KmsInvalidKeyUsageException(ServiceError, _SerdeShape):
 
     - The `KeyUsage` value of the KMS key is incompatible with the API
       operation.
-
     - The encryption algorithm or signing algorithm specified for the
       operation is incompatible with the type of key material in the KMS key
       (`KeySpec`).
@@ -1114,13 +1235,13 @@ class LoggingEnabled(_SerdeShape):
     The name of the general purpose bucket that logs are delivered to. The
     bucket must be in the same Amazon Web Services Region and owned by the
     same Amazon Web Services account as the vector bucket. The bucket can't
-    use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object
-    Lock enabled.
+    use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object Lock
+    enabled.
 
     The bucket also can't have Requester Pays enabled. S3 Vectors doesn't
     check for Requester Pays when you enable or update logging. If the
-    target bucket has Requester Pays enabled, log records can't be
-    delivered and are lost.
+    target bucket has Requester Pays enabled, log records can't be delivered
+    and are lost.
 
     You can deliver logs from multiple vector buckets to the same target
     bucket. In this case, choose a different `targetPrefix` for each vector
@@ -1146,13 +1267,13 @@ class LoggingEnabledDict(TypedDict, total=False):
     The name of the general purpose bucket that logs are delivered to. The
     bucket must be in the same Amazon Web Services Region and owned by the
     same Amazon Web Services account as the vector bucket. The bucket can't
-    use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object
-    Lock enabled.
+    use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object Lock
+    enabled.
 
     The bucket also can't have Requester Pays enabled. S3 Vectors doesn't
     check for Requester Pays when you enable or update logging. If the
-    target bucket has Requester Pays enabled, log records can't be
-    delivered and are lost.
+    target bucket has Requester Pays enabled, log records can't be delivered
+    and are lost.
 
     You can deliver logs from multiple vector buckets to the same target
     bucket. In this case, choose a different `targetPrefix` for each vector
@@ -1310,7 +1431,6 @@ class PutInputVector(_SerdeShape):
 
     - For the `cosine` distance metric, zero vectors (vectors containing all
       zeros) aren't allowed.
-
     - For both `cosine` and `euclidean` distance metrics, vector data must
       contain only valid floating-point values. Invalid values such as NaN
       (Not a Number) or Infinity aren't allowed.
@@ -1338,7 +1458,6 @@ class PutInputVectorDict(TypedDict, total=False):
 
     - For the `cosine` distance metric, zero vectors (vectors containing all
       zeros) aren't allowed.
-
     - For both `cosine` and `euclidean` distance metrics, vector data must
       contain only valid floating-point values. Invalid values such as NaN
       (Not a Number) or Infinity aren't allowed.
@@ -1499,7 +1618,7 @@ class PutVectorsInput(_SerdeShape):
     The vectors to add to a vector index. The number of vectors in a single
     request must not exceed the resource capacity, otherwise the request
     will be rejected with the error `ServiceUnavailableException` with the
-    error message \"Currently unable to handle the request\".
+    error message "Currently unable to handle the request".
     """
 
 class PutVectorsInputDict(TypedDict, total=False):
@@ -1516,7 +1635,7 @@ class PutVectorsInputDict(TypedDict, total=False):
     The vectors to add to a vector index. The number of vectors in a single
     request must not exceed the resource capacity, otherwise the request
     will be rejected with the error `ServiceUnavailableException` with the
-    error message \"Currently unable to handle the request\".
+    error message "Currently unable to handle the request".
     """
 
 @dataclass(kw_only=True)
@@ -1620,15 +1739,14 @@ class QueryVectorsInput(_SerdeShape):
     """
     query_mode: str | None = ...
     """
-    The mode to use to process the query. If you don't specify a query
-    mode, the operation uses the mode that's currently configured for the
-    vector index.
+    The mode to use to process the query. If you don't specify a query mode,
+    the operation uses the mode that's currently configured for the vector
+    index.
 
     Valid values:
 
     - `CLASSIC` - Applies metadata filters during the vector search. You
       can't specify `CLASSIC` for an `ENHANCED` index.
-
     - `ENHANCED` - Applies metadata filters before the vector search.
     """
     return_metadata: bool | None = ...
@@ -1652,8 +1770,8 @@ class QueryVectorsInput(_SerdeShape):
     Indicates whether to include relevance scores in the response.
     Full-text-only results can include BM25 scores. Hybrid results can also
     include a Reciprocal Rank Fusion (RRF) score and vector distance. This
-    setting doesn't add scores to vector-only requests. The default value
-    is `false`.
+    setting doesn't add scores to vector-only requests. The default value is
+    `false`.
     """
     next_token: str | None = ...
     """
@@ -1690,15 +1808,14 @@ class QueryVectorsInputDict(TypedDict, total=False):
     """
     query_mode: str | None
     """
-    The mode to use to process the query. If you don't specify a query
-    mode, the operation uses the mode that's currently configured for the
-    vector index.
+    The mode to use to process the query. If you don't specify a query mode,
+    the operation uses the mode that's currently configured for the vector
+    index.
 
     Valid values:
 
     - `CLASSIC` - Applies metadata filters during the vector search. You
       can't specify `CLASSIC` for an `ENHANCED` index.
-
     - `ENHANCED` - Applies metadata filters before the vector search.
     """
     return_metadata: bool | None
@@ -1722,8 +1839,8 @@ class QueryVectorsInputDict(TypedDict, total=False):
     Indicates whether to include relevance scores in the response.
     Full-text-only results can include BM25 scores. Hybrid results can also
     include a Reciprocal Rank Fusion (RRF) score and vector distance. This
-    setting doesn't add scores to vector-only requests. The default value
-    is `false`.
+    setting doesn't add scores to vector-only requests. The default value is
+    `false`.
     """
     next_token: str | None
     """
@@ -1810,8 +1927,8 @@ class TagResourceInput(_SerdeShape):
     resource_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the Amazon S3 Vectors resource that
-    you're applying tags to. The tagged resource can be a vector bucket or
-    a vector index.
+    you're applying tags to. The tagged resource can be a vector bucket or a
+    vector index.
     """
     tags: dict[str, str] | None = ...
     """
@@ -1827,8 +1944,8 @@ class TagResourceInputDict(TypedDict, total=False):
     resource_arn: Required[str]
     """
     The Amazon Resource Name (ARN) of the Amazon S3 Vectors resource that
-    you're applying tags to. The tagged resource can be a vector bucket or
-    a vector index.
+    you're applying tags to. The tagged resource can be a vector bucket or a
+    vector index.
     """
     tags: Required[Mapping[str, str]]
     """
@@ -1943,13 +2060,13 @@ class UntagResourceInput(_SerdeShape):
     resource_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the Amazon S3 Vectors resource that
-    you're removing tags from. The tagged resource can be a vector bucket
-    or a vector index.
+    you're removing tags from. The tagged resource can be a vector bucket or
+    a vector index.
     """
     tag_keys: list[str] | None = ...
     """
-    The array of tag keys that you're removing from the S3 Vectors
-    resource. For more information, see [Tagging for cost allocation or
+    The array of tag keys that you're removing from the S3 Vectors resource.
+    For more information, see [Tagging for cost allocation or
     attribute-based access control
     (ABAC)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html).
     """
@@ -1960,13 +2077,13 @@ class UntagResourceInputDict(TypedDict, total=False):
     resource_arn: Required[str]
     """
     The Amazon Resource Name (ARN) of the Amazon S3 Vectors resource that
-    you're removing tags from. The tagged resource can be a vector bucket
-    or a vector index.
+    you're removing tags from. The tagged resource can be a vector bucket or
+    a vector index.
     """
     tag_keys: Required[Sequence[str]]
     """
-    The array of tag keys that you're removing from the S3 Vectors
-    resource. For more information, see [Tagging for cost allocation or
+    The array of tag keys that you're removing from the S3 Vectors resource.
+    For more information, see [Tagging for cost allocation or
     attribute-based access control
     (ABAC)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html).
     """
@@ -2002,7 +2119,6 @@ class UpdateIndexModeInput(_SerdeShape):
     - `CLASSIC` - Applies metadata filters during the vector search. You can
       specify `CLASSIC` only for a vector index in a vector bucket created
       before September 30, 2026.
-
     - `ENHANCED` - Applies metadata filters before the vector search.
     """
 
@@ -2024,7 +2140,6 @@ class UpdateIndexModeInputDict(TypedDict, total=False):
     - `CLASSIC` - Applies metadata filters during the vector search. You can
       specify `CLASSIC` only for a vector index in a vector bucket created
       before September 30, 2026.
-
     - `ENHANCED` - Applies metadata filters before the vector search.
     """
 

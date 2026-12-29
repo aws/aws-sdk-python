@@ -2057,7 +2057,7 @@
                                     "ScalableDimension": "dynamodb:table:WriteCapacityUnits",
                                     "Schedule": "at(2019-05-20T18:35:00)",
                                     "ResourceId": "table/my-table",
-                                    "CreationTime": 1561571888.361,
+                                    "CreationTime": 1.561571888361E9,
                                     "ScheduledActionARN": "arn:aws:autoscaling:us-west-2:123456789012:scheduledAction:2d36aa3b-cdf9-4565-b290-81db519b227d:resource/dynamodb/table/my-table:scheduledActionName/my-first-scheduled-action",
                                     "ScalableTargetAction": {
                                         "MinCapacity": 15,
@@ -2070,7 +2070,7 @@
                                     "ScalableDimension": "dynamodb:table:WriteCapacityUnits",
                                     "Schedule": "at(2019-05-20T18:40:00)",
                                     "ResourceId": "table/my-table",
-                                    "CreationTime": 1561571946.021,
+                                    "CreationTime": 1.561571946021E9,
                                     "ScheduledActionARN": "arn:aws:autoscaling:us-west-2:123456789012:scheduledAction:2d36aa3b-cdf9-4565-b290-81db519b227d:resource/dynamodb/table/my-table:scheduledActionName/my-second-scheduled-action",
                                     "ScalableTargetAction": {
                                         "MinCapacity": 5,

@@ -113,22 +113,19 @@ logger = logging.getLogger(__name__)
 
 class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     """
-    Amazon Route 53 is a highly available and scalable Domain Name System
-    (DNS) web service. Route 53 performs four main functions:
+    Amazon Route 53 is a highly available and scalable Domain Name System
+    (DNS) web service. Route 53 performs four main functions:
 
-    - **Domain registration** -- Route 53 lets you register domain names
-      such as example.com.
-
-    - **Domain Name System (DNS) service** -- Route 53 translates friendly
+    - **Domain registration** – Route 53 lets you register domain names such
+      as example.com.
+    - **Domain Name System (DNS) service** – Route 53 translates friendly
       domain names into IP addresses using a global network of authoritative
       DNS servers, and provides DNS resolution within your VPCs for private
       hosted zones.
-
-    - **Health checking** -- Route 53 sends automated requests to your
+    - **Health checking** – Route 53 sends automated requests to your
       application, over the internet or from within your VPC for private
       endpoints, to verify that it's reachable, available, and functional.
-
-    - **Resolver** -- Route 53 Resolver lets you forward DNS queries from a
+    - **Resolver** – Route 53 Resolver lets you forward DNS queries from a
       VPC that you created using Amazon VPC to DNS resolvers in your
       network, and from your network to resolvers in your VPC.
 
@@ -147,10 +144,10 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     Reusable Delegation Sets
 
     :   By default, each hosted zone that you create gets a different set of
-        four name servers---a different delegation set. If you create a lot
-        of hosted zones, maintaining different delegation sets can be
-        difficult and time consuming. Route 53 lets you create a delegation
-        set that you can reuse with multiple hosted zones.
+        four name servers—a different delegation set. If you create a lot of
+        hosted zones, maintaining different delegation sets can be difficult
+        and time consuming. Route 53 lets you create a delegation set that
+        you can reuse with multiple hosted zones.
 
     Resource Record Sets
 
@@ -165,14 +162,14 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         resource record sets. You can then associate a traffic policy with a
         domain name or subdomain name, such as www.example.com, by creating
         a traffic policy instance. When users submit DNS queries for the
-        domain or subdomain, Route 53 responds based on the traffic policy
+        domain or subdomain, Route 53 responds based on the traffic policy
         that you used to create the traffic policy instance.
 
     Health Checks
 
-    :   Route 53 health checks monitor the health and performance of your
+    :   Route 53 health checks monitor the health and performance of your
         web applications, web servers, and other resources. At regular
-        intervals that you specify, Route 53 submits automated requests to
+        intervals that you specify, Route 53 submits automated requests to
         your application, server, or other resource, over the internet or
         from within your VPC for private endpoints, to verify that it's
         reachable, available, and functional.
@@ -180,10 +177,10 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     Domain Registrations
 
     :   When you want to get a new domain name, such as example.com, you can
-        register it with Route 53. You can also transfer the registration
-        for existing domains from other registrars to Route 53.
+        register it with Route 53. You can also transfer the registration
+        for existing domains from other registrars to Route 53.
 
-    DNS--DNSSEC
+    DNS–DNSSEC
 
     :   You can protect your domain from DNS spoofing or a man-in-the-middle
         attack, by configuring Domain Name System Security Extensions
@@ -191,17 +188,17 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
     Query Logs
 
-    :   You can configure Route 53 to log information about the DNS queries
-        that Route 53 receives, such as the domain or subdomain that was
+    :   You can configure Route 53 to log information about the DNS queries
+        that Route 53 receives, such as the domain or subdomain that was
         requested, the date and time of the request, and the DNS record type
         (such as A or AAAA).
 
-        You can also configure Route 53 Resolver to log information about
+        You can also configure Route 53 Resolver to log information about
         the DNS queries that originate in Amazon VPCs.
 
     Outbound and Inbound Endpoints, and Rules
 
-    :   You can configure Route 53 Resolver to forward DNS queries from your
+    :   You can configure Route 53 Resolver to forward DNS queries from your
         VPC to your network or vice versa. DNS queries pass through an
         outbound endpoint on their way from a VPC to your network, and they
         pass through an inbound endpoint on their way from your network to a
@@ -214,30 +211,30 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     :   A tag is a label that you assign to an Amazon Web Services resource.
         Each tag consists of a key and a value, both of which you define.
         You can use tags for a variety of purposes; one common use is to
-        categorize and track your Route 53 costs.
+        categorize and track your Route 53 costs.
 
     Profiles
 
-    :   A *profile* is a named container that groups DNS
-        configurations---such as private hosted zone associations, Resolver
-        rules, and DNS Firewall rule groups---into a single reusable unit.
-        You can associate a profile with multiple VPCs and share it across
-        Amazon Web Services accounts so that each VPC inherits the same DNS
-        settings without requiring individual configuration.
+    :   A *profile* is a named container that groups DNS configurations—such
+        as private hosted zone associations, Resolver rules, and DNS
+        Firewall rule groups—into a single reusable unit. You can associate
+        a profile with multiple VPCs and share it across Amazon Web Services
+        accounts so that each VPC inherits the same DNS settings without
+        requiring individual configuration.
 
     DNS Firewall
 
     :   A *DNS Firewall rule group* is an ordered collection of rules that
-        each pair a domain list with an action---allow, block, or alert. You
+        each pair a domain list with an action—allow, block, or alert. You
         associate rule groups with your VPCs to filter outbound DNS queries
         made by VPC resources, preventing connections to known-malicious
         domains or restricting access to only approved domains.
 
-    You can also use the Route 53 API to get the current limit on Route 53
+    You can also use the Route 53 API to get the current limit on Route 53
     objects that you can create, such as hosted zones and health checks.
 
-    For information about Route 53 concepts and about how to use the
-    Route 53 console, see the [Amazon Route 53 Developer
+    For information about Route 53 concepts and about how to use the Route
+    53 console, see the [Amazon Route 53 Developer
     Guide](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/).
     """
 
@@ -319,28 +316,29 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
             To perform the association, the VPC and the private hosted zone must
             already exist. You can't convert a public hosted zone into a private
             hosted zone.
+
         Note:
-            If you want to associate a VPC that was created by using one Amazon Web
-            Services account with a private hosted zone that was created by using a
-            different account, the Amazon Web Services account that created the
-            private hosted zone must first submit a
+            If you want to associate a VPC that was created by using one Amazon
+            Web Services account with a private hosted zone that was created by
+            using a different account, the Amazon Web Services account that
+            created the private hosted zone must first submit a
             `CreateVPCAssociationAuthorization` request. Then the account that
             created the VPC must submit an `AssociateVPCWithHostedZone` request.
+
         Note:
-            When granting access, the hosted zone and the Amazon VPC must belong to
-            the same partition. A partition is a group of Amazon Web Services
-            Regions. Each Amazon Web Services account is scoped to one partition.
+            When granting access, the hosted zone and the Amazon VPC must belong
+            to the same partition. A partition is a group of Amazon Web Services
+            Regions. Each Amazon Web Services account is scoped to one
+            partition.
 
             The following are the supported partitions:
 
             - `aws` - Amazon Web Services Regions
-
             - `aws-cn` - China Regions
-
             - `aws-us-gov` - Amazon Web Services GovCloud (US) Region
 
             For more information, see [Access
-            Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+        Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
             in the *Amazon Web Services General Reference*.
 
         Args:
@@ -401,7 +399,6 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Use `ChangeCidrCollection` to perform the following actions:
 
         - `PUT`: Create a CIDR block within the specified collection.
-
         - ` DELETE_IF_EXISTS`: Delete an existing CIDR block from the
           collection.
 
@@ -463,8 +460,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         list of change items, known as a change batch. Change batches are
         considered transactional changes. Route 53 validates the changes in the
         request and then either makes all or none of the changes in the change
-        batch request. This ensures that DNS routing isn't adversely affected
-        by partial changes to the resource record sets in a hosted zone.
+        batch request. This ensures that DNS routing isn't adversely affected by
+        partial changes to the resource record sets in a hosted zone.
 
         For example, suppose a change batch request contains two changes: it
         deletes the `CNAME` resource record set for www.example.com and creates
@@ -476,8 +473,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         exist.
 
         Note:
-            If you try to delete the same resource record set more than once in a
-            single change batch, Route 53 returns an `InvalidChangeBatch` error.
+            If you try to delete the same resource record set more than once in
+            a single change batch, Route 53 returns an `InvalidChangeBatch`
+            error.
 
         **Protected Resource Record Sets**
 
@@ -510,10 +508,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Use `ChangeResourceRecordsSetsRequest` to perform the following actions:
 
         - `CREATE`: Creates a resource record set that has the specified values.
-
         - `DELETE`: Deletes an existing resource record set that has the
           specified values.
-
         - `UPSERT`: If a resource set doesn't exist, Route 53 creates it. If a
           resource set exists Route 53 updates it with the values in the
           request.
@@ -687,10 +683,10 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         **ELB Load Balancers**
 
-        If you're registering EC2 instances with an Elastic Load Balancing
-        (ELB) load balancer, do not create Amazon Route 53 health checks for the
-        EC2 instances. When you register an EC2 instance with a load balancer,
-        you configure settings for an ELB health check, which performs a similar
+        If you're registering EC2 instances with an Elastic Load Balancing (ELB)
+        load balancer, do not create Amazon Route 53 health checks for the EC2
+        instances. When you register an EC2 instance with a load balancer, you
+        configure settings for an ELB health check, which performs a similar
         function to a Route 53 health check.
 
         **Private Hosted Zones**
@@ -701,14 +697,11 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         - For a public health check, Route 53 health checkers are outside the
           VPC. To check the health of an endpoint within a VPC by IP address,
           you must assign a public IP address to the instance in the VPC.
-
         - To check the health of an endpoint within a VPC by using a private IP
           address, use a private endpoint health check (`EndpointType` of
           `PRIVATE`). For more information, see `CreateHealthCheckSource`.
-
         - You can configure a health checker to check the health of an external
           resource that the instance relies on, such as a database server.
-
         - You can create a CloudWatch metric, associate an alarm with the
           metric, and then create a health check that is based on the state of
           the alarm. For example, you might create a CloudWatch metric that
@@ -717,7 +710,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
           the state of the alarm. For information about creating CloudWatch
           metrics and alarms by using the CloudWatch console, see the [Amazon
           CloudWatch User
-          Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html).
+        Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html).
 
         Args:
             plugins:
@@ -760,24 +753,24 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     ) -> CreateHealthCheckSourceOutput:
         """
         Creates a health check source, which defines the virtual private cloud
-        (VPC), subnets, and security groups from which Route 53 sends private
+        (VPC), subnets, and security groups from which Route 53 sends private
         endpoint health check requests. To use this operation, you must have the
         `route53:CreateHealthCheckSource` permission. You must also have
         permission to create a service-linked role.
 
-        Specify a VPC, one subnet in each Availability Zone that Route 53 uses
+        Specify a VPC, one subnet in each Availability Zone that Route 53 uses
         for private endpoint health checks in the Amazon Web Services Region,
         and one or more security groups for each subnet. The security groups
         must allow outbound traffic to the endpoints that you want to check.
 
-        Route 53 creates a health check source asynchronously, and the initial
+        Route 53 creates a health check source asynchronously, and the initial
         `HealthCheckSourceStatus` is `CREATE_PENDING`. Call
         `GetHealthCheckSource` until the status is `CREATE_COMPLETED` before you
         create health checks that use the source. You can't change the
         configuration of a health check source after you create it.
 
-        If AWS Identity and Access Management (IAM) is still deleting the
-        Route 53 service-linked role for your account, the request fails with
+        If AWS Identity and Access Management (IAM) is still deleting the Route
+        53 service-linked role for your account, the request fails with
         `InvalidInput`. Retry after the deletion completes.
 
         Args:
@@ -828,12 +821,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         VPCs).
 
         Warning:
-            You can't convert a public hosted zone to a private hosted zone or vice
-            versa. Instead, you must create a new hosted zone with the same name and
-            create new resource record sets.
+            You can't convert a public hosted zone to a private hosted zone or
+            vice versa. Instead, you must create a new hosted zone with the same
+            name and create new resource record sets.
 
-        For more information about charges for hosted zones, see [Amazon
-        Route 53 Pricing](http://aws.amazon.com/route53/pricing/).
+        For more information about charges for hosted zones, see [Amazon Route
+        53 Pricing](http://aws.amazon.com/route53/pricing/).
 
         Note the following:
 
@@ -842,25 +835,25 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         - For public hosted zones, Route 53 automatically creates a default SOA
           record and four NS records for the zone. For more information about
-          SOA and NS records, see [NS and SOA Records that Route 53 Creates for
+          SOA and NS records, see [NS and SOA Records that Route 53 Creates for
           a Hosted
-          Zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html)
+        Zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html)
           in the *Amazon Route 53 Developer Guide*.
 
           If you want to use the same name servers for multiple public hosted
           zones, you can optionally associate a reusable delegation set with the
           hosted zone. See the `DelegationSetId` element.
 
-        - If your domain is registered with a registrar other than Route 53, you
+        - If your domain is registered with a registrar other than Route 53, you
           must update the name servers with your registrar to make Route 53 the
           DNS service for the domain. For more information, see [Migrating DNS
-          Service for an Existing Domain to Amazon
-          Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/MigratingDNS.html)
+          Service for an Existing Domain to Amazon Route
+        53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/MigratingDNS.html)
           in the *Amazon Route 53 Developer Guide*.
 
         When you submit a `CreateHostedZone` request, the initial status of the
         hosted zone is `PENDING`. For public hosted zones, this means that the
-        NS and SOA records are not yet available on all Route 53 DNS servers.
+        NS and SOA records are not yet available on all Route 53 DNS servers.
         When the NS and SOA records are available, the status of the zone
         changes to `INSYNC`.
 
@@ -868,21 +861,19 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         `ec2:DescribeVpcs` permission.
 
         Note:
-            When creating private hosted zones, the Amazon VPC must belong to the
-            same partition where the hosted zone is created. A partition is a group
-            of Amazon Web Services Regions. Each Amazon Web Services account is
-            scoped to one partition.
+            When creating private hosted zones, the Amazon VPC must belong to
+            the same partition where the hosted zone is created. A partition is
+            a group of Amazon Web Services Regions. Each Amazon Web Services
+            account is scoped to one partition.
 
             The following are the supported partitions:
 
             - `aws` - Amazon Web Services Regions
-
             - `aws-cn` - China Regions
-
             - `aws-us-gov` - Amazon Web Services GovCloud (US) Region
 
             For more information, see [Access
-            Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+        Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
             in the *Amazon Web Services General Reference*.
 
         Args:
@@ -976,11 +967,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         receives for a specified public hosted zone, such as the following:
 
         - Route 53 edge location that responded to the DNS query
-
         - Domain or subdomain that was requested
-
         - DNS record type, such as A or AAAA
-
         - DNS response code, such as `NoError` or `ServFail`
 
         Log Group and Resource Policy
@@ -989,65 +977,65 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
             following operations.
 
             Note:
-            If you create a query logging configuration using the Route 53
-            console, Route 53 performs these operations automatically.
-            1.  Create a CloudWatch Logs log group, and make note of the ARN,
-                which you specify when you create a query logging configuration.
-                Note the following:
+                If you create a query logging configuration using the Route 53
+                console, Route 53 performs these operations automatically.
 
-                - You must create the log group in the us-east-1 region.
+            1. Create a CloudWatch Logs log group, and make note of the ARN,
+               which you specify when you create a query logging configuration.
+               Note the following:
 
-                - You must use the same Amazon Web Services account to create
-                  the log group and the hosted zone that you want to configure
-                  query logging for.
+               - You must create the log group in the us-east-1 region.
 
-                - When you create log groups for query logging, we recommend
-                  that you use a consistent prefix, for example:
+               - You must use the same Amazon Web Services account to create the
+                 log group and the hosted zone that you want to configure query
+                 logging for.
 
-                  `/aws/route53/`*`hosted zone name`*` `
+               - When you create log groups for query logging, we recommend that
+                 you use a consistent prefix, for example:
 
-                  In the next step, you'll create a resource policy, which
-                  controls access to one or more log groups and the associated
-                  Amazon Web Services resources, such as Route 53 hosted zones.
-                  There's a limit on the number of resource policies that you
-                  can create, so we recommend that you use a consistent prefix
-                  so you can use the same resource policy for all the log groups
-                  that you create for query logging.
+                 `/aws/route53/hosted zone name `
 
-            2.  Create a CloudWatch Logs resource policy, and give it the
-                permissions that Route 53 needs to create log streams and to
-                send query logs to log streams. You must create the CloudWatch
-                Logs resource policy in the us-east-1 region. For the value of
-                `Resource`, specify the ARN for the log group that you created
-                in the previous step. To use the same resource policy for all
-                the CloudWatch Logs log groups that you created for query
-                logging configurations, replace the hosted zone name with `*`,
-                for example:
+                 In the next step, you'll create a resource policy, which
+                 controls access to one or more log groups and the associated
+                 Amazon Web Services resources, such as Route 53 hosted zones.
+                 There's a limit on the number of resource policies that you can
+                 create, so we recommend that you use a consistent prefix so you
+                 can use the same resource policy for all the log groups that
+                 you create for query logging.
 
-                `arn:aws:logs:us-east-1:123412341234:log-group:/aws/route53/*`
+            2. Create a CloudWatch Logs resource policy, and give it the
+               permissions that Route 53 needs to create log streams and to send
+               query logs to log streams. You must create the CloudWatch Logs
+               resource policy in the us-east-1 region. For the value of
+               `Resource`, specify the ARN for the log group that you created in
+               the previous step. To use the same resource policy for all the
+               CloudWatch Logs log groups that you created for query logging
+               configurations, replace the hosted zone name with `*`, for
+               example:
 
-                To avoid the confused deputy problem, a security issue where an
-                entity without a permission for an action can coerce a
-                more-privileged entity to perform it, you can optionally limit
-                the permissions that a service has to a resource in a
-                resource-based policy by supplying the following values:
+               `arn:aws:logs:us-east-1:123412341234:log-group:/aws/route53/*`
 
-                - For `aws:SourceArn`, supply the hosted zone ARN used in
-                  creating the query logging configuration. For example,
-                  `aws:SourceArn: arn:aws:route53:::hostedzone/hosted zone ID`.
+               To avoid the confused deputy problem, a security issue where an
+               entity without a permission for an action can coerce a
+               more-privileged entity to perform it, you can optionally limit
+               the permissions that a service has to a resource in a
+               resource-based policy by supplying the following values:
 
-                - For `aws:SourceAccount`, supply the account ID for the account
-                  that creates the query logging configuration. For example,
-                  `aws:SourceAccount:111111111111`.
+               - For `aws:SourceArn`, supply the hosted zone ARN used in
+                 creating the query logging configuration. For example,
+                 `aws:SourceArn: arn:aws:route53:::hostedzone/hosted zone ID`.
+               - For `aws:SourceAccount`, supply the account ID for the account
+                 that creates the query logging configuration. For example,
+                 `aws:SourceAccount:111111111111`.
 
-                For more information, see [The confused deputy
-                problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)
-                in the *Amazon Web Services IAM User Guide*.
+               For more information, see [The confused deputy
+        problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)
+               in the *Amazon Web Services IAM User Guide*.
 
-                Note:
-            You can't use the CloudWatch console to create or edit a
-            resource policy. You must use the CloudWatch API, one of the
-            Amazon Web Services SDKs, or the CLI.
+               Note:
+                   You can't use the CloudWatch console to create or edit a
+                   resource policy. You must use the CloudWatch API, one of the
+                   Amazon Web Services SDKs, or the CLI.
 
         Log Streams and Edge Locations
 
@@ -1058,12 +1046,11 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
               edge location responds to DNS queries for the specified hosted
               zone. That log stream is used to log all queries that Route 53
               responds to for that edge location.
-
             - Begins to send query logs to the applicable log stream.
 
             The name of each log stream is in the following format:
 
-            ` `*`hosted zone ID`*`/`*`edge location code`*` `
+            ` hosted zone ID/edge location code `
 
             The edge location code is a three-letter code and an arbitrarily
             assigned number, for example, DFW3. The three-letter code typically
@@ -1078,22 +1065,22 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         :   Query logs contain only the queries that DNS resolvers forward to
             Route 53. If a DNS resolver has already cached the response to a
             query (such as the IP address for a load balancer for example.com),
-            the resolver will continue to return the cached response. It
-            doesn't forward another query to Route 53 until the TTL for the
+            the resolver will continue to return the cached response. It doesn't
+            forward another query to Route 53 until the TTL for the
             corresponding resource record set expires. Depending on how many DNS
             queries are submitted for a resource record set, and depending on
             the TTL for that resource record set, query logs might contain
             information about only one query out of every several thousand
             queries that are submitted to DNS. For more information about how
             DNS works, see [Routing Internet Traffic to Your Website or Web
-            Application](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html)
+        Application](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html)
             in the *Amazon Route 53 Developer Guide*.
 
         Log File Format
 
         :   For a list of the values in each query log and the format of each
             value, see [Logging DNS
-            Queries](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html)
+        Queries](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html)
             in the *Amazon Route 53 Developer Guide*.
 
         Pricing
@@ -1105,7 +1092,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         :   If you want Route 53 to stop sending query logs to CloudWatch Logs,
             delete the query logging configuration. For more information, see
-            [DeleteQueryLoggingConfig](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteQueryLoggingConfig.html).
+        [DeleteQueryLoggingConfig](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteQueryLoggingConfig.html).
 
         Args:
             plugins:
@@ -1175,7 +1162,6 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         - If every entry already has a protection, Route 53 returns a
           `ProtectionAlreadyExists` error.
-
         - For any other combination of failures, Route 53 returns an
           `InvalidResourceRecordSetProtectionBatch` error.
 
@@ -1246,18 +1232,13 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         delegation set is comparable to the process for configuring white label
         name servers. You need to perform the following steps:
 
-        1.  Create a reusable delegation set.
-
-        2.  Recreate hosted zones, and reduce the TTL to 60 seconds or less.
-
-        3.  Recreate resource record sets in the new hosted zones.
-
-        4.  Change the registrar's name servers to use the name servers for the
-            new hosted zones.
-
-        5.  Monitor traffic for the website or application.
-
-        6.  Change TTLs back to their original values.
+        1. Create a reusable delegation set.
+        2. Recreate hosted zones, and reduce the TTL to 60 seconds or less.
+        3. Recreate resource record sets in the new hosted zones.
+        4. Change the registrar's name servers to use the name servers for the
+           new hosted zones.
+        5. Monitor traffic for the website or application.
+        6. Change TTLs back to their original values.
 
         If you want to migrate existing hosted zones to use a reusable
         delegation set, the existing hosted zones can't use any of the name
@@ -1265,14 +1246,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         hosted zones do use one or more name servers that are assigned to the
         reusable delegation set, you can do one of the following:
 
-        - For small numbers of hosted zones---up to a few hundred---it's
-          relatively easy to create reusable delegation sets until you get one
-          that has four name servers that don't overlap with any of the name
-          servers in your hosted zones.
-
+        - For small numbers of hosted zones—up to a few hundred—it's relatively
+          easy to create reusable delegation sets until you get one that has
+          four name servers that don't overlap with any of the name servers in
+          your hosted zones.
         - For larger numbers of hosted zones, the easiest solution is to use
           more than one reusable delegation set.
-
         - For larger numbers of hosted zones, you can also migrate hosted zones
           that have overlapping name servers to hosted zones that don't have
           overlapping name servers, then migrate the hosted zones again to use
@@ -1372,11 +1351,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         Note:
             After you submit an `CreateTrafficPolicyInstance` request, there's a
-            brief delay while Amazon Route 53 creates the resource record sets that
-            are specified in the traffic policy definition. Use
-            `GetTrafficPolicyInstance` with the `id` of new traffic policy instance
-            to confirm that the `CreateTrafficPolicyInstance` request completed
-            successfully. For more information, see the `State` response element.
+            brief delay while Amazon Route 53 creates the resource record sets
+            that are specified in the traffic policy definition. Use
+            `GetTrafficPolicyInstance` with the `id` of new traffic policy
+            instance to confirm that the `CreateTrafficPolicyInstance` request
+            completed successfully. For more information, see the `State`
+            response element.
 
         Args:
             plugins:
@@ -1610,22 +1590,22 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Deletes a health check.
 
         Warning:
-            Amazon Route 53 does not prevent you from deleting a health check even
-            if the health check is associated with one or more resource record sets.
-            If you delete a health check and you don't update the associated
-            resource record sets, the future status of the health check can't be
-            predicted and may change. This will affect the routing of DNS queries
-            for your DNS failover configuration. For more information, see
-            [Replacing and Deleting Health
-            Checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-deleting.html#health-checks-deleting.html)
+            Amazon Route 53 does not prevent you from deleting a health check
+            even if the health check is associated with one or more resource
+            record sets. If you delete a health check and you don't update the
+            associated resource record sets, the future status of the health
+            check can't be predicted and may change. This will affect the
+            routing of DNS queries for your DNS failover configuration. For more
+            information, see [Replacing and Deleting Health
+        Checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-deleting.html#health-checks-deleting.html)
             in the *Amazon Route 53 Developer Guide*.
 
-        If you're using Cloud Map and you configured Cloud Map to create a
-        Route 53 health check when you register an instance, you can't use the
-        Route 53 `DeleteHealthCheck` command to delete the health check. The
-        health check is deleted automatically when you deregister the instance;
-        there can be a delay of several hours before the health check is deleted
-        from Route 53.
+        If you're using Cloud Map and you configured Cloud Map to create a Route
+        53 health check when you register an instance, you can't use the Route
+        53 `DeleteHealthCheck` command to delete the health check. The health
+        check is deleted automatically when you deregister the instance; there
+        can be a delay of several hours before the health check is deleted from
+        Route 53.
 
         Args:
             plugins:
@@ -1674,7 +1654,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         `CREATE_PENDING` or `CREATE_IN_PROGRESS`. Wait until the status is
         `CREATE_COMPLETED` or `CREATE_FAILED`, and then try again.
 
-        Route 53 deletes a health check source asynchronously, and the initial
+        Route 53 deletes a health check source asynchronously, and the initial
         `HealthCheckSourceStatus` is `DELETE_PENDING`. Call
         `GetHealthCheckSource` to track progress. After the deletion completes,
         `GetHealthCheckSource` returns `NoSuchHealthCheckSource` and the health
@@ -1730,7 +1710,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         If the hosted zone was created by another service, such as Cloud Map,
         see [Deleting Public Hosted Zones That Were Created by Another
         Service](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DeleteHostedZone.html#delete-public-hosted-zone-created-by-another-service)
-        in the *Amazon Route 53 Developer Guide* for information about how to
+        in the *Amazon Route 53 Developer Guide* for information about how to
         delete it. (The process is the same for public and private hosted zones
         that were created by another service.)
 
@@ -1740,21 +1720,21 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         instead of deleting the hosted zone.
 
         Warning:
-            If you delete a hosted zone, you can't undelete it. You must create a
-            new hosted zone and update the name servers for your domain
-            registration, which can require up to 48 hours to take effect. (If you
-            delegated responsibility for a subdomain to a hosted zone and you delete
-            the child hosted zone, you must update the name servers in the parent
-            hosted zone.) In addition, if you delete a hosted zone, someone could
-            hijack the domain and route traffic to their own resources using your
-            domain name.
+            If you delete a hosted zone, you can't undelete it. You must create
+            a new hosted zone and update the name servers for your domain
+            registration, which can require up to 48 hours to take effect. (If
+            you delegated responsibility for a subdomain to a hosted zone and
+            you delete the child hosted zone, you must update the name servers
+            in the parent hosted zone.) In addition, if you delete a hosted
+            zone, someone could hijack the domain and route traffic to their own
+            resources using your domain name.
 
         If you want to avoid the monthly charge for the hosted zone, you can
         transfer DNS service for the domain to a free DNS service. When you
         transfer DNS service, you have to update the name servers for the domain
-        registration. If the domain is registered with Route 53, see
+        registration. If the domain is registered with Route 53, see
         [UpdateDomainNameservers](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_UpdateDomainNameservers.html)
-        for information about how to replace Route 53 name servers with name
+        for information about how to replace Route 53 name servers with name
         servers for the new DNS service. If the domain is registered with
         another registrar, use the method provided by the registrar to update
         name servers for the domain registration. For more information, perform
@@ -1778,7 +1758,6 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         - Use the `GetHostedZone` action to request information about the hosted
           zone.
-
         - Use the `ListHostedZones` action to get a list of the hosted zones
           associated with the current Amazon Web Services account.
 
@@ -2035,13 +2014,11 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         the traffic policy. Note the following:
 
         - Deleted traffic policies aren't listed if you run
-          [ListTrafficPolicies](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListTrafficPolicies.html).
-
+        [ListTrafficPolicies](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListTrafficPolicies.html).
         - There's no way to get a list of deleted policies.
-
         - If you retain the ID of the policy, you can get information about the
           policy, including the traffic policy document, by running
-          [GetTrafficPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetTrafficPolicy.html).
+        [GetTrafficPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetTrafficPolicy.html).
 
         Args:
             plugins:
@@ -2087,8 +2064,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         that Amazon Route 53 created when you created the instance.
 
         Note:
-            In the Route 53 console, traffic policy instances are known as policy
-            records.
+            In the Route 53 console, traffic policy instances are known as
+            policy records.
 
         Args:
             plugins:
@@ -2136,12 +2113,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         to submit a `DeleteVPCAssociationAuthorization` request.
 
         Warning:
-            Sending this request only prevents the Amazon Web Services account that
-            created the VPC from associating the VPC with the Amazon Route 53 hosted
-            zone in the future. If the VPC is already associated with the hosted
-            zone, `DeleteVPCAssociationAuthorization` won't disassociate the VPC
-            from the hosted zone. If you want to delete an existing association, use
-            `DisassociateVPCFromHostedZone`.
+            Sending this request only prevents the Amazon Web Services account
+            that created the VPC from associating the VPC with the Amazon Route
+            53 hosted zone in the future. If the VPC is already associated with
+            the hosted zone, `DeleteVPCAssociationAuthorization` won't
+            disassociate the VPC from the hosted zone. If you want to delete an
+            existing association, use `DisassociateVPCFromHostedZone`.
 
         Args:
             plugins:
@@ -2232,8 +2209,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Disassociates an Amazon Virtual Private Cloud (Amazon VPC) from an
         Amazon Route 53 private hosted zone. Note the following:
 
-        - You can't disassociate the last Amazon VPC from a private hosted
-          zone.
+        - You can't disassociate the last Amazon VPC from a private hosted zone.
 
         - You can't convert a private hosted zone into a public hosted zone.
 
@@ -2249,26 +2225,25 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
           account.
 
           When you run
-          [DisassociateVPCFromHostedZone](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListHostedZonesByVPC.html),
+        [DisassociateVPCFromHostedZone](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListHostedZonesByVPC.html),
           if the hosted zone has a value for `OwningAccount`, you can use
           `DisassociateVPCFromHostedZone`. If the hosted zone has a value for
           `OwningService`, you can't use `DisassociateVPCFromHostedZone`.
 
         Note:
-            When revoking access, the hosted zone and the Amazon VPC must belong to
-            the same partition. A partition is a group of Amazon Web Services
-            Regions. Each Amazon Web Services account is scoped to one partition.
+            When revoking access, the hosted zone and the Amazon VPC must belong
+            to the same partition. A partition is a group of Amazon Web Services
+            Regions. Each Amazon Web Services account is scoped to one
+            partition.
 
             The following are the supported partitions:
 
             - `aws` - Amazon Web Services Regions
-
             - `aws-cn` - China Regions
-
             - `aws-us-gov` - Amazon Web Services GovCloud (US) Region
 
             For more information, see [Access
-            Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+        Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
             in the *Amazon Web Services General Reference*.
 
         Args:
@@ -2362,10 +2337,10 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         case](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-route53).
 
         Note:
-            You can also view account limits in Amazon Web Services Trusted Advisor.
-            Sign in to the Amazon Web Services Management Console and open the
-            Trusted Advisor console at
-            [https://console.aws.amazon.com/trustedadvisor/](https://console.aws.amazon.com/trustedadvisor).
+            You can also view account limits in Amazon Web Services Trusted
+            Advisor. Sign in to the Amazon Web Services Management Console and
+            open the Trusted Advisor console at
+        [https://console.aws.amazon.com/trustedadvisor/](https://console.aws.amazon.com/trustedadvisor).
             Then choose **Service limits** in the navigation pane.
 
         Args:
@@ -2413,7 +2388,6 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         - `PENDING` indicates that the changes in this request have not
           propagated to all Amazon Route 53 DNS servers managing the hosted
           zone. This is the initial status of all change batch requests.
-
         - `INSYNC` indicates that the changes have propagated to all Route 53
           DNS servers managing the hosted zone.
 
@@ -2535,7 +2509,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
             ip-ranges.json, which includes IP address ranges for all Amazon Web
             Services services. For more information, see [IP Address Ranges of
             Amazon Route 53
-            Servers](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-ip-addresses.html)
+        Servers](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-ip-addresses.html)
             in the *Amazon Route 53 Developer Guide*.
 
         Args:
@@ -2628,17 +2602,19 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Use the following syntax to determine whether a continent is supported
         for geolocation:
 
-        `GET /2013-04-01/geolocation?continentcode=`*`two-letter abbreviation for a continent`*` `
+        `GET /2013-04-01/geolocation?continentcode=two-letter abbreviation for a
+        continent `
 
         Use the following syntax to determine whether a country is supported for
         geolocation:
 
-        `GET /2013-04-01/geolocation?countrycode=`*`two-character country code`*` `
+        `GET /2013-04-01/geolocation?countrycode=two-character country code `
 
         Use the following syntax to determine whether a subdivision of a country
         is supported for geolocation:
 
-        `GET /2013-04-01/geolocation?countrycode=`*`two-character country code`*`&subdivisioncode=`*`subdivision code`*` `
+        `GET /2013-04-01/geolocation?countrycode=two-character country
+        code&subdivisioncode=subdivision code `
 
         Args:
             plugins:
@@ -3001,9 +2977,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Gets status of a specified health check.
 
         Warning:
-            This API is intended for use during development to diagnose behavior. It
-            doesn't support production use-cases with high query rates that require
-            immediate and actionable responses.
+            This API is intended for use during development to diagnose
+            behavior. It doesn’t support production use-cases with high query
+            rates that require immediate and actionable responses.
 
         Args:
             plugins:
@@ -3100,11 +3076,11 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         response doesn't contain the values that the resource record set had
         before the change.
 
-        If the change batch isn't in the hosted zone's retained change
-        history, for example because it's in another hosted zone, it expired,
-        or it's from before `RetentionStartsAt`, Route 53 returns a
-        `NoSuchChange` error. If Change History isn't turned on for the hosted
-        zone, Route 53 returns a `FeatureNotEnabled` error.
+        If the change batch isn't in the hosted zone's retained change history,
+        for example because it's in another hosted zone, it expired, or it's
+        from before `RetentionStartsAt`, Route 53 returns a `NoSuchChange`
+        error. If Change History isn't turned on for the hosted zone, Route 53
+        returns a `FeatureNotEnabled` error.
 
         Args:
             plugins:
@@ -3425,11 +3401,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Note:
             Use `GetTrafficPolicyInstance` with the `id` of new traffic policy
             instance to confirm that the `CreateTrafficPolicyInstance` or an
-            `UpdateTrafficPolicyInstance` request completed successfully. For more
-            information, see the `State` response element.
+            `UpdateTrafficPolicyInstance` request completed successfully. For
+            more information, see the `State` response element.
+
         Note:
-            In the Route 53 console, traffic policy instances are known as policy
-            records.
+            In the Route 53 console, traffic policy instances are known as
+            policy records.
 
         Args:
             plugins:
@@ -4557,7 +4534,6 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
           either the current Amazon Web Services account or another Amazon Web
           Services account. Some services, such as Cloud Map, create hosted
           zones using the current account.
-
         - An `OwningService` element, which identifies the Amazon Web Services
           service that created and owns the hosted zone. For example, if a
           hosted zone was created by Amazon Elastic File System (Amazon EFS),
@@ -4570,21 +4546,19 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         API.
 
         Note:
-            When listing private hosted zones, the hosted zone and the Amazon VPC
-            must belong to the same partition where the hosted zones were created. A
-            partition is a group of Amazon Web Services Regions. Each Amazon Web
-            Services account is scoped to one partition.
+            When listing private hosted zones, the hosted zone and the Amazon
+            VPC must belong to the same partition where the hosted zones were
+            created. A partition is a group of Amazon Web Services Regions. Each
+            Amazon Web Services account is scoped to one partition.
 
             The following are the supported partitions:
 
             - `aws` - Amazon Web Services Regions
-
             - `aws-cn` - China Regions
-
             - `aws-us-gov` - Amazon Web Services GovCloud (US) Region
 
             For more information, see [Access
-            Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+        Management](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
             in the *Amazon Web Services General Reference*.
 
         Args:
@@ -5083,7 +5057,7 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Note the trailing dot, which can change the sort order when the record
         name contains characters that appear before `.` (decimal 46) in the
         ASCII table. These characters include the following:
-        `! " # $ % & ' ( ) * + , -`
+        `! \" # $ % & ' ( ) * + , -`
 
         When multiple records have the same DNS name, `ListResourceRecordSets`
         sorts results by the record type.
@@ -5114,7 +5088,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
             greater than or equal to `Type`.
 
             Note:
-            Type is only used to sort between records with the same record Name.
+                Type is only used to sort between records with the same record
+                Name.
 
         **Resource record sets that are PENDING**
 
@@ -5370,9 +5345,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         Note:
             After you submit an `UpdateTrafficPolicyInstance` request, there's a
-            brief delay while Amazon Route 53 creates the resource record sets that
-            are specified in the traffic policy definition. For more information,
-            see the `State` response element.
+            brief delay while Amazon Route 53 creates the resource record sets
+            that are specified in the traffic policy definition. For more
+            information, see the `State` response element.
 
         Route 53 returns a maximum of 100 items in each response. If you have a
         lot of traffic policy instances, you can use the `MaxItems` parameter to
@@ -5424,9 +5399,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Note:
             After you submit a `CreateTrafficPolicyInstance` or an
             `UpdateTrafficPolicyInstance` request, there's a brief delay while
-            Amazon Route 53 creates the resource record sets that are specified in
-            the traffic policy definition. For more information, see the `State`
-            response element.
+            Amazon Route 53 creates the resource record sets that are specified
+            in the traffic policy definition. For more information, see the
+            `State` response element.
 
         Route 53 returns a maximum of 100 items in each response. If you have a
         lot of traffic policy instances, you can use the `MaxItems` parameter to
@@ -5480,9 +5455,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         Note:
             After you submit a `CreateTrafficPolicyInstance` or an
             `UpdateTrafficPolicyInstance` request, there's a brief delay while
-            Amazon Route 53 creates the resource record sets that are specified in
-            the traffic policy definition. For more information, see the `State`
-            response element.
+            Amazon Route 53 creates the resource record sets that are specified
+            in the traffic policy definition. For more information, see the
+            `State` response element.
 
         Route 53 returns a maximum of 100 items in each response. If you have a
         lot of traffic policy instances, you can use the `MaxItems` parameter to
@@ -5633,9 +5608,9 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
 
         Note:
             The `TestDnsAnswer ` returns information similar to what you would
-            expect from the answer section of the `dig` command. Therefore, if you
-            query for the name servers of a subdomain that point to the parent name
-            servers, those will not be returned.
+            expect from the answer section of the `dig` command. Therefore, if
+            you query for the name servers of a subdomain that point to the
+            parent name servers, those will not be returned.
 
         Args:
             plugins:
@@ -5916,12 +5891,12 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         """
         Note:
             After you submit a `UpdateTrafficPolicyInstance` request, there's a
-            brief delay while Route 53 creates the resource record sets that are
+            brief delay while Route 53 creates the resource record sets that are
             specified in the traffic policy definition. Use
             `GetTrafficPolicyInstance` with the `id` of updated traffic policy
             instance confirm that the `UpdateTrafficPolicyInstance` request
-            completed successfully. For more information, see the `State` response
-            element.
+            completed successfully. For more information, see the `State`
+            response element.
 
         Updates the resource record sets in a specified hosted zone that were
         created based on the settings in a specified traffic policy version.
@@ -5931,17 +5906,15 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
         example.com) while it replaces one group of resource record sets with
         another. Route 53 performs the following operations:
 
-        1.  Route 53 creates a new group of resource record sets based on the
-            specified traffic policy. This is true regardless of how significant
-            the differences are between the existing resource record sets and
-            the new resource record sets.
-
-        2.  When all of the new resource record sets have been created, Route 53
-            starts to respond to DNS queries for the root resource record set
-            name (such as example.com) by using the new resource record sets.
-
-        3.  Route 53 deletes the old group of resource record sets that are
-            associated with the root resource record set name.
+        1. Route 53 creates a new group of resource record sets based on the
+           specified traffic policy. This is true regardless of how significant
+           the differences are between the existing resource record sets and the
+           new resource record sets.
+        2. When all of the new resource record sets have been created, Route 53
+           starts to respond to DNS queries for the root resource record set
+           name (such as example.com) by using the new resource record sets.
+        3. Route 53 deletes the old group of resource record sets that are
+           associated with the root resource record set name.
 
         Args:
             plugins:

@@ -61,7 +61,6 @@ _DH = "DocumentHash"
 _DHT = "DocumentHashType"
 _Ty = "Type"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _WI = "WindowId"
 _Pri = "Priority"
 _WTI = "WindowTargetId"
@@ -282,10 +281,10 @@ FEATURE_NOT_AVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _FNAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "FeatureNotAvailableException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -465,10 +464,10 @@ AUTOMATION_STEP_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ASNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationStepNotFoundException", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -479,10 +478,10 @@ INVALID_AUTOMATION_SIGNAL_EXCEPTION: StaticSchema = (
     n0,
     _IASE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidAutomationSignalException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -544,10 +543,10 @@ INVALID_NOTIFICATION_CONFIG: StaticSchema = (
     n0,
     _INC,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidNotificationConfig", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -558,10 +557,10 @@ INVALID_OUTPUT_FOLDER: StaticSchema = (
     n0,
     _IOF,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidOutputFolder", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -569,7 +568,7 @@ INVALID_ROLE: StaticSchema = (
     18,
     n0,
     _IRnv,
-    {_s: _c, _aQE: MappingProxyType({"code": "InvalidRole", "httpResponseCode": 400})},
+    {_aQE: MappingProxyType({"code": "InvalidRole", "httpResponseCode": 400}), _s: _c},
     (_M,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -694,8 +693,8 @@ INVALID_ASSOCIATION: StaticSchema = (
     n0,
     _IAnva,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidAssociation", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -741,10 +740,10 @@ AUTOMATION_DEFINITION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ADNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationDefinitionNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -755,10 +754,10 @@ AUTOMATION_DEFINITION_VERSION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ADVNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationDefinitionVersionNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -769,10 +768,10 @@ AUTOMATION_EXECUTION_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _AELEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationExecutionLimitExceeded", "httpResponseCode": 429}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -783,10 +782,10 @@ INVALID_AUTOMATION_EXECUTION_PARAMETERS_EXCEPTION: StaticSchema = (
     n0,
     _IAEPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidAutomationExecutionParameters", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -850,10 +849,10 @@ AUTOMATION_DEFINITION_NOT_APPROVED_EXCEPTION: StaticSchema = (
     n0,
     _ADNAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationDefinitionNotApproved", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1031,8 +1030,8 @@ TARGET_NOT_CONNECTED: StaticSchema = (
     n0,
     _TNC,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "TargetNotConnected", "httpResponseCode": 430}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1043,10 +1042,10 @@ INVALID_AUTOMATION_STATUS_UPDATE_EXCEPTION: StaticSchema = (
     n0,
     _IASUE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidAutomationStatusUpdateException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1164,10 +1163,10 @@ ASSOCIATION_VERSION_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _AVLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociationVersionLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1178,8 +1177,8 @@ INVALID_UPDATE: StaticSchema = (
     n0,
     _IU,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidUpdate", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1278,7 +1277,7 @@ STATUS_UNCHANGED: StaticSchema = (
     n0,
     _SUta,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "StatusUnchanged", "httpResponseCode": 400}),
+        _s: _c,
     },
 )

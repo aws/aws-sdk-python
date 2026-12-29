@@ -44,10 +44,9 @@ class AddApplicationCloudWatchLoggingOptionInput(_SerdeShape):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 class AddApplicationCloudWatchLoggingOptionInputDict(TypedDict, total=False):
@@ -71,10 +70,9 @@ class AddApplicationCloudWatchLoggingOptionInputDict(TypedDict, total=False):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 @dataclass(kw_only=True)
@@ -1376,8 +1374,8 @@ class CatalogConfigurationUpdateDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class CheckpointConfiguration(_SerdeShape):
     """
-    Describes an application's checkpointing configuration. Checkpointing
-    is the process of persisting application state for fault tolerance. For
+    Describes an application's checkpointing configuration. Checkpointing is
+    the process of persisting application state for fault tolerance. For
     more information, see [Checkpoints for Fault
     Tolerance](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/fault-tolerance/checkpointing/#enabling-and-configuring-checkpointing)
     in the [Apache Flink
@@ -1386,10 +1384,10 @@ class CheckpointConfiguration(_SerdeShape):
 
     configuration_type: str
     """
-    Describes whether the application uses Managed Service for Apache
-    Flink' default checkpointing behavior. You must set this property to
-    `CUSTOM` in order to set the `CheckpointingEnabled`,
-    `CheckpointInterval`, or `MinPauseBetweenCheckpoints` parameters.
+    Describes whether the application uses Managed Service for Apache Flink'
+    default checkpointing behavior. You must set this property to `CUSTOM`
+    in order to set the `CheckpointingEnabled`, `CheckpointInterval`, or
+    `MinPauseBetweenCheckpoints` parameters.
 
     Note:
         If this value is set to `DEFAULT`, the application will use the
@@ -1397,9 +1395,7 @@ class CheckpointConfiguration(_SerdeShape):
         application code:
 
         - **CheckpointingEnabled:** true
-
         - **CheckpointInterval:** 60000
-
         - **MinPauseBetweenCheckpoints:** 5000
     """
     checkpointing_enabled: bool | None = ...
@@ -1409,9 +1405,9 @@ class CheckpointConfiguration(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointingEnabled` value of `true`, even if
-        this value is set to another value using this API or in application
-        code.
+        application will use a `CheckpointingEnabled` value of `true`, even
+        if this value is set to another value using this API or in
+        application code.
     """
     checkpoint_interval: int | None = ...
     """
@@ -1419,8 +1415,9 @@ class CheckpointConfiguration(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointInterval` value of 60000, even if this
-        value is set to another value using this API or in application code.
+        application will use a `CheckpointInterval` value of 60000, even if
+        this value is set to another value using this API or in application
+        code.
     """
     min_pause_between_checkpoints: int | None = ...
     """
@@ -1435,8 +1432,8 @@ class CheckpointConfiguration(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `MinPauseBetweenCheckpoints` value of 5000, even
-        if this value is set using this API or in application code.
+        application will use a `MinPauseBetweenCheckpoints` value of 5000,
+        even if this value is set using this API or in application code.
     """
 
 class CheckpointConfigurationDict(TypedDict, total=False):
@@ -1444,10 +1441,10 @@ class CheckpointConfigurationDict(TypedDict, total=False):
 
     configuration_type: Required[str]
     """
-    Describes whether the application uses Managed Service for Apache
-    Flink' default checkpointing behavior. You must set this property to
-    `CUSTOM` in order to set the `CheckpointingEnabled`,
-    `CheckpointInterval`, or `MinPauseBetweenCheckpoints` parameters.
+    Describes whether the application uses Managed Service for Apache Flink'
+    default checkpointing behavior. You must set this property to `CUSTOM`
+    in order to set the `CheckpointingEnabled`, `CheckpointInterval`, or
+    `MinPauseBetweenCheckpoints` parameters.
 
     Note:
         If this value is set to `DEFAULT`, the application will use the
@@ -1455,9 +1452,7 @@ class CheckpointConfigurationDict(TypedDict, total=False):
         application code:
 
         - **CheckpointingEnabled:** true
-
         - **CheckpointInterval:** 60000
-
         - **MinPauseBetweenCheckpoints:** 5000
     """
     checkpointing_enabled: bool | None
@@ -1467,9 +1462,9 @@ class CheckpointConfigurationDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointingEnabled` value of `true`, even if
-        this value is set to another value using this API or in application
-        code.
+        application will use a `CheckpointingEnabled` value of `true`, even
+        if this value is set to another value using this API or in
+        application code.
     """
     checkpoint_interval: int | None
     """
@@ -1477,8 +1472,9 @@ class CheckpointConfigurationDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointInterval` value of 60000, even if this
-        value is set to another value using this API or in application code.
+        application will use a `CheckpointInterval` value of 60000, even if
+        this value is set to another value using this API or in application
+        code.
     """
     min_pause_between_checkpoints: int | None
     """
@@ -1493,8 +1489,8 @@ class CheckpointConfigurationDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `MinPauseBetweenCheckpoints` value of 5000, even
-        if this value is set using this API or in application code.
+        application will use a `MinPauseBetweenCheckpoints` value of 5000,
+        even if this value is set using this API or in application code.
     """
 
 @dataclass(kw_only=True)
@@ -1515,9 +1511,7 @@ class CheckpointConfigurationDescription(_SerdeShape):
         application code:
 
         - **CheckpointingEnabled:** true
-
         - **CheckpointInterval:** 60000
-
         - **MinPauseBetweenCheckpoints:** 5000
     """
     checkpointing_enabled: bool | None = ...
@@ -1527,9 +1521,9 @@ class CheckpointConfigurationDescription(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointingEnabled` value of `true`, even if
-        this value is set to another value using this API or in application
-        code.
+        application will use a `CheckpointingEnabled` value of `true`, even
+        if this value is set to another value using this API or in
+        application code.
     """
     checkpoint_interval: int | None = ...
     """
@@ -1537,8 +1531,9 @@ class CheckpointConfigurationDescription(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointInterval` value of 60000, even if this
-        value is set to another value using this API or in application code.
+        application will use a `CheckpointInterval` value of 60000, even if
+        this value is set to another value using this API or in application
+        code.
     """
     min_pause_between_checkpoints: int | None = ...
     """
@@ -1547,8 +1542,8 @@ class CheckpointConfigurationDescription(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `MinPauseBetweenCheckpoints` value of 5000, even
-        if this value is set using this API or in application code.
+        application will use a `MinPauseBetweenCheckpoints` value of 5000,
+        even if this value is set using this API or in application code.
     """
 
 @dataclass(kw_only=True)
@@ -1571,9 +1566,7 @@ class CheckpointConfigurationUpdate(_SerdeShape):
         application code:
 
         - **CheckpointingEnabled:** true
-
         - **CheckpointInterval:** 60000
-
         - **MinPauseBetweenCheckpoints:** 5000
     """
     checkpointing_enabled_update: bool | None = ...
@@ -1583,9 +1576,9 @@ class CheckpointConfigurationUpdate(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointingEnabled` value of `true`, even if
-        this value is set to another value using this API or in application
-        code.
+        application will use a `CheckpointingEnabled` value of `true`, even
+        if this value is set to another value using this API or in
+        application code.
     """
     checkpoint_interval_update: int | None = ...
     """
@@ -1594,8 +1587,9 @@ class CheckpointConfigurationUpdate(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointInterval` value of 60000, even if this
-        value is set to another value using this API or in application code.
+        application will use a `CheckpointInterval` value of 60000, even if
+        this value is set to another value using this API or in application
+        code.
     """
     min_pause_between_checkpoints_update: int | None = ...
     """
@@ -1604,8 +1598,8 @@ class CheckpointConfigurationUpdate(_SerdeShape):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `MinPauseBetweenCheckpoints` value of 5000, even
-        if this value is set using this API or in application code.
+        application will use a `MinPauseBetweenCheckpoints` value of 5000,
+        even if this value is set using this API or in application code.
     """
 
 class CheckpointConfigurationUpdateDict(TypedDict, total=False):
@@ -1624,9 +1618,7 @@ class CheckpointConfigurationUpdateDict(TypedDict, total=False):
         application code:
 
         - **CheckpointingEnabled:** true
-
         - **CheckpointInterval:** 60000
-
         - **MinPauseBetweenCheckpoints:** 5000
     """
     checkpointing_enabled_update: bool | None
@@ -1636,9 +1628,9 @@ class CheckpointConfigurationUpdateDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointingEnabled` value of `true`, even if
-        this value is set to another value using this API or in application
-        code.
+        application will use a `CheckpointingEnabled` value of `true`, even
+        if this value is set to another value using this API or in
+        application code.
     """
     checkpoint_interval_update: int | None
     """
@@ -1647,8 +1639,9 @@ class CheckpointConfigurationUpdateDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `CheckpointInterval` value of 60000, even if this
-        value is set to another value using this API or in application code.
+        application will use a `CheckpointInterval` value of 60000, even if
+        this value is set to another value using this API or in application
+        code.
     """
     min_pause_between_checkpoints_update: int | None
     """
@@ -1657,8 +1650,8 @@ class CheckpointConfigurationUpdateDict(TypedDict, total=False):
 
     Note:
         If `CheckpointConfiguration.ConfigurationType` is `DEFAULT`, the
-        application will use a `MinPauseBetweenCheckpoints` value of 5000, even
-        if this value is set using this API or in application code.
+        application will use a `MinPauseBetweenCheckpoints` value of 5000,
+        even if this value is set using this API or in application code.
     """
 
 @dataclass(kw_only=True)
@@ -2086,8 +2079,8 @@ class CSVMappingParameters(_SerdeShape):
     For a SQL-based Kinesis Data Analytics application, provides additional
     mapping information when the record format uses delimiters, such as CSV.
     For example, the following sample records use CSV format, where the
-    records use the *'\\n'* as the row delimiter and a comma (\",\") as
-    the column delimiter:
+    records use the *'\\n'* as the row delimiter and a comma (",") as the
+    column delimiter:
 
     `"name1", "address1"`
 
@@ -2096,13 +2089,13 @@ class CSVMappingParameters(_SerdeShape):
 
     record_row_delimiter: str
     """
-    The row delimiter. For example, in a CSV format, *'\\n'* is the
-    typical row delimiter.
+    The row delimiter. For example, in a CSV format, *'\\n'* is the typical
+    row delimiter.
     """
     record_column_delimiter: str
     """
-    The column delimiter. For example, in a CSV format, a comma (\",\") is
-    the typical column delimiter.
+    The column delimiter. For example, in a CSV format, a comma (",") is the
+    typical column delimiter.
     """
 
 class CSVMappingParametersDict(TypedDict, total=False):
@@ -2110,13 +2103,13 @@ class CSVMappingParametersDict(TypedDict, total=False):
 
     record_row_delimiter: Required[str]
     """
-    The row delimiter. For example, in a CSV format, *'\\n'* is the
-    typical row delimiter.
+    The row delimiter. For example, in a CSV format, *'\\n'* is the typical
+    row delimiter.
     """
     record_column_delimiter: Required[str]
     """
-    The column delimiter. For example, in a CSV format, a comma (\",\") is
-    the typical column delimiter.
+    The column delimiter. For example, in a CSV format, a comma (",") is the
+    typical column delimiter.
     """
 
 @dataclass(kw_only=True)
@@ -2208,10 +2201,9 @@ class DeleteApplicationCloudWatchLoggingOptionInput(_SerdeShape):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 class DeleteApplicationCloudWatchLoggingOptionInputDict(TypedDict, total=False):
@@ -2237,10 +2229,9 @@ class DeleteApplicationCloudWatchLoggingOptionInputDict(TypedDict, total=False):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 @dataclass(kw_only=True)
@@ -2537,10 +2528,9 @@ class DeleteApplicationVpcConfigurationInput(_SerdeShape):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 class DeleteApplicationVpcConfigurationInputDict(TypedDict, total=False):
@@ -2562,10 +2552,9 @@ class DeleteApplicationVpcConfigurationInputDict(TypedDict, total=False):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
 
 @dataclass(kw_only=True)
@@ -3108,10 +3097,10 @@ class ExportDestinationConfiguration(_SerdeShape):
     """
     destination_encryption_configuration: SnapshotEncryptionConfiguration | None = ...
     """
-    The encryption configuration of the exported snapshot data. If you
-    don't specify this parameter, Managed Service for Apache Flink uses a
-    key of type `AWS_OWNED_KEY`. If you specify a KMS key, you must specify
-    the key ARN.
+    The encryption configuration of the exported snapshot data. If you don't
+    specify this parameter, Managed Service for Apache Flink uses a key of
+    type `AWS_OWNED_KEY`. If you specify a KMS key, you must specify the key
+    ARN.
     """
     destination_s3_prefix_location: S3PrefixLocation
     """
@@ -3139,10 +3128,10 @@ class ExportDestinationConfigurationDict(TypedDict, total=False):
         SnapshotEncryptionConfiguration | SnapshotEncryptionConfigurationDict | None
     )
     """
-    The encryption configuration of the exported snapshot data. If you
-    don't specify this parameter, Managed Service for Apache Flink uses a
-    key of type `AWS_OWNED_KEY`. If you specify a KMS key, you must specify
-    the key ARN.
+    The encryption configuration of the exported snapshot data. If you don't
+    specify this parameter, Managed Service for Apache Flink uses a key of
+    type `AWS_OWNED_KEY`. If you specify a KMS key, you must specify the key
+    ARN.
     """
     destination_s3_prefix_location: Required[S3PrefixLocation | S3PrefixLocationDict]
     """
@@ -3207,8 +3196,8 @@ class FlinkApplicationConfiguration(_SerdeShape):
 
     checkpoint_configuration: CheckpointConfiguration | None = ...
     """
-    Describes an application's checkpointing configuration. Checkpointing
-    is the process of persisting application state for fault tolerance. For
+    Describes an application's checkpointing configuration. Checkpointing is
+    the process of persisting application state for fault tolerance. For
     more information, see [Checkpoints for Fault
     Tolerance](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/fault-tolerance/checkpointing/#enabling-and-configuring-checkpointing)
     in the [Apache Flink
@@ -3232,8 +3221,8 @@ class FlinkApplicationConfigurationDict(TypedDict, total=False):
         CheckpointConfiguration | CheckpointConfigurationDict | None
     )
     """
-    Describes an application's checkpointing configuration. Checkpointing
-    is the process of persisting application state for fault tolerance. For
+    Describes an application's checkpointing configuration. Checkpointing is
+    the process of persisting application state for fault tolerance. For
     more information, see [Checkpoints for Fault
     Tolerance](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/fault-tolerance/checkpointing/#enabling-and-configuring-checkpointing)
     in the [Apache Flink
@@ -3265,8 +3254,8 @@ class FlinkApplicationConfigurationDescription(_SerdeShape):
         CheckpointConfigurationDescription | None
     ) = ...
     """
-    Describes an application's checkpointing configuration. Checkpointing
-    is the process of persisting application state for fault tolerance.
+    Describes an application's checkpointing configuration. Checkpointing is
+    the process of persisting application state for fault tolerance.
     """
     monitoring_configuration_description: (
         MonitoringConfigurationDescription | None
@@ -3363,9 +3352,9 @@ class FlinkRunConfiguration(_SerdeShape):
     documentation](https://nightlies.apache.org/flink/flink-docs-release-2.3/).
 
     Note:
-        This value defaults to `false`. If you update your application without
-        specifying this parameter, `AllowNonRestoredState` will be set to
-        `false`, even if it was previously set to `true`.
+        This value defaults to `false`. If you update your application
+        without specifying this parameter, `AllowNonRestoredState` will be
+        set to `false`, even if it was previously set to `true`.
     """
 
 class FlinkRunConfigurationDict(TypedDict, total=False):
@@ -3383,9 +3372,9 @@ class FlinkRunConfigurationDict(TypedDict, total=False):
     documentation](https://nightlies.apache.org/flink/flink-docs-release-2.3/).
 
     Note:
-        This value defaults to `false`. If you update your application without
-        specifying this parameter, `AllowNonRestoredState` will be set to
-        `false`, even if it was previously set to `true`.
+        This value defaults to `false`. If you update your application
+        without specifying this parameter, `AllowNonRestoredState` will be
+        set to `false`, even if it was previously set to `true`.
     """
 
 @dataclass(kw_only=True)
@@ -3597,11 +3586,10 @@ class Input(_SerdeShape):
     name_prefix: str
     """
     The name prefix to use when creating an in-application stream. Suppose
-    that you specify a prefix \"`MyInApplicationStream`.\" Kinesis Data
+    that you specify a prefix "`MyInApplicationStream`." Kinesis Data
     Analytics then creates one or more (as per the `InputParallelism` count
     you specified) in-application streams with the names
-    \"`MyInApplicationStream_001`,\" \"`MyInApplicationStream_002`,\" and so
-    on.
+    "`MyInApplicationStream_001`," "`MyInApplicationStream_002`," and so on.
     """
     input_processing_configuration: InputProcessingConfiguration | None = ...
     """
@@ -3637,11 +3625,10 @@ class InputDict(TypedDict, total=False):
     name_prefix: Required[str]
     """
     The name prefix to use when creating an in-application stream. Suppose
-    that you specify a prefix \"`MyInApplicationStream`.\" Kinesis Data
+    that you specify a prefix "`MyInApplicationStream`." Kinesis Data
     Analytics then creates one or more (as per the `InputParallelism` count
     you specified) in-application streams with the names
-    \"`MyInApplicationStream_001`,\" \"`MyInApplicationStream_002`,\" and so
-    on.
+    "`MyInApplicationStream_001`," "`MyInApplicationStream_002`," and so on.
     """
     input_processing_configuration: (
         InputProcessingConfiguration | InputProcessingConfigurationDict | None
@@ -3743,10 +3730,11 @@ class InputLambdaProcessor(_SerdeShape):
     stream.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 class InputLambdaProcessorDict(TypedDict, total=False):
@@ -3758,10 +3746,11 @@ class InputLambdaProcessorDict(TypedDict, total=False):
     stream.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 @dataclass(kw_only=True)
@@ -3778,10 +3767,11 @@ class InputLambdaProcessorDescription(_SerdeShape):
     records in the stream.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
     role_arn: str | None = ...
     """
@@ -3789,9 +3779,9 @@ class InputLambdaProcessorDescription(_SerdeShape):
     function.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -3808,10 +3798,11 @@ class InputLambdaProcessorUpdate(_SerdeShape):
     used to preprocess the records in the stream.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 class InputLambdaProcessorUpdateDict(TypedDict, total=False):
@@ -3823,10 +3814,11 @@ class InputLambdaProcessorUpdateDict(TypedDict, total=False):
     used to preprocess the records in the stream.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 @dataclass(kw_only=True)
@@ -3981,12 +3973,10 @@ class InputStartingPositionConfiguration(_SerdeShape):
 
     - `NOW` - Start reading just after the most recent record in the stream,
       and start at the request timestamp that the customer issued.
-
     - `TRIM_HORIZON` - Start reading at the last untrimmed record in the
       stream, which is the oldest record available in the stream. This
       option is not available for an Amazon Kinesis Data Firehose delivery
       stream.
-
     - `LAST_STOPPED_POINT` - Resume reading from where the application last
       stopped reading.
     """
@@ -4000,12 +3990,10 @@ class InputStartingPositionConfigurationDict(TypedDict, total=False):
 
     - `NOW` - Start reading just after the most recent record in the stream,
       and start at the request timestamp that the customer issued.
-
     - `TRIM_HORIZON` - Start reading at the last untrimmed record in the
       stream, which is the oldest record available in the stream. This
       option is not available for an Amazon Kinesis Data Firehose delivery
       stream.
-
     - `LAST_STOPPED_POINT` - Resume reading from where the application last
       stopped reading.
     """
@@ -4183,9 +4171,9 @@ class KinesisFirehoseInputDescription(_SerdeShape):
     the stream.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -4239,9 +4227,9 @@ class KinesisFirehoseOutputDescription(_SerdeShape):
     the stream.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -4294,9 +4282,9 @@ class KinesisStreamsInputDescription(_SerdeShape):
     the stream.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -4348,9 +4336,9 @@ class KinesisStreamsOutputDescription(_SerdeShape):
     the stream.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -4391,10 +4379,11 @@ class LambdaOutput(_SerdeShape):
     write to.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 class LambdaOutputDict(TypedDict, total=False):
@@ -4406,10 +4395,11 @@ class LambdaOutputDict(TypedDict, total=False):
     write to.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 @dataclass(kw_only=True)
@@ -4427,16 +4417,16 @@ class LambdaOutputDescription(_SerdeShape):
     to the destination function.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
 class LambdaOutputUpdate(_SerdeShape):
     """
-    When you update an SQL-based Kinesis Data Analytics application's
-    output configuration using the UpdateApplication operation, provides
+    When you update an SQL-based Kinesis Data Analytics application's output
+    configuration using the UpdateApplication operation, provides
     information about an Amazon Lambda function that is configured as the
     destination.
     """
@@ -4447,10 +4437,11 @@ class LambdaOutputUpdate(_SerdeShape):
     function.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 class LambdaOutputUpdateDict(TypedDict, total=False):
@@ -4462,10 +4453,11 @@ class LambdaOutputUpdateDict(TypedDict, total=False):
     function.
 
     Note:
-        To specify an earlier version of the Lambda function than the latest,
-        include the Lambda function version in the Lambda function ARN. For more
-        information about Lambda ARNs, see [Example ARNs: Amazon
-        Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
+        To specify an earlier version of the Lambda function than the
+        latest, include the Lambda function version in the Lambda function
+        ARN. For more information about Lambda ARNs, see [Example ARNs:
+        Amazon
+    Lambda](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-lambda)
     """
 
 @dataclass(kw_only=True)
@@ -5474,8 +5466,9 @@ class ReferenceDataSource(_SerdeShape):
     """The name of the in-application table to create."""
     s3_reference_data_source: S3ReferenceDataSource | None = ...
     """
-    Identifies the S3 bucket and object that contains the reference data. A
-    SQL-based Kinesis Data Analytics application loads reference data only
+    Identifies the S3 bucket and object that contains the reference data.
+
+    A SQL-based Kinesis Data Analytics application loads reference data only
     once. If the data changes, you call the UpdateApplication operation to
     trigger reloading of data into your application.
     """
@@ -5493,8 +5486,9 @@ class ReferenceDataSourceDict(TypedDict, total=False):
     """The name of the in-application table to create."""
     s3_reference_data_source: S3ReferenceDataSource | S3ReferenceDataSourceDict | None
     """
-    Identifies the S3 bucket and object that contains the reference data. A
-    SQL-based Kinesis Data Analytics application loads reference data only
+    Identifies the S3 bucket and object that contains the reference data.
+
+    A SQL-based Kinesis Data Analytics application loads reference data only
     once. If the data changes, you call the UpdateApplication operation to
     trigger reloading of data into your application.
     """
@@ -5983,9 +5977,9 @@ class S3ReferenceDataSourceDescription(_SerdeShape):
     reference table.
 
     Note:
-        Provided for backward compatibility. Applications that are created with
-        the current API version have an application-level service execution role
-        rather than a resource-level role.
+        Provided for backward compatibility. Applications that are created
+        with the current API version have an application-level service
+        execution role rather than a resource-level role.
     """
 
 @dataclass(kw_only=True)
@@ -6555,10 +6549,10 @@ class StopApplicationInput(_SerdeShape):
     taking a snapshot.
 
     Note:
-        Force-stopping your application may lead to data loss or duplication. To
-        prevent data loss or duplicate processing of data during application
-        restarts, we recommend you to take frequent snapshots of your
-        application.
+        Force-stopping your application may lead to data loss or
+        duplication. To prevent data loss or duplicate processing of data
+        during application restarts, we recommend you to take frequent
+        snapshots of your application.
 
     You can only force stop a Managed Service for Apache Flink application.
     You can't force stop a SQL-based Kinesis Data Analytics application.
@@ -6579,10 +6573,10 @@ class StopApplicationInputDict(TypedDict, total=False):
     taking a snapshot.
 
     Note:
-        Force-stopping your application may lead to data loss or duplication. To
-        prevent data loss or duplicate processing of data during application
-        restarts, we recommend you to take frequent snapshots of your
-        application.
+        Force-stopping your application may lead to data loss or
+        duplication. To prevent data loss or duplicate processing of data
+        during application restarts, we recommend you to take frequent
+        snapshots of your application.
 
     You can only force stop a Managed Service for Apache Flink application.
     You can't force stop a SQL-based Kinesis Data Analytics application.
@@ -6781,10 +6775,9 @@ class UpdateApplicationInput(_SerdeShape):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
     runtime_environment_update: str | None = ...
     """
@@ -6793,7 +6786,6 @@ class UpdateApplicationInput(_SerdeShape):
 
     - Ensure your new jar and dependencies are compatible with the new
       runtime selected.
-
     - Ensure your new code's state is compatible with the snapshot from
       which your application will start
     """
@@ -6833,10 +6825,9 @@ class UpdateApplicationInputDict(TypedDict, total=False):
     """
     A value you use to implement strong concurrency for application updates.
     You must provide the `CurrentApplicationVersionId` or the
-    `ConditionalToken`. You get the application's current
-    `ConditionalToken` using DescribeApplication. For better concurrency
-    support, use the `ConditionalToken` parameter instead of
-    `CurrentApplicationVersionId`.
+    `ConditionalToken`. You get the application's current `ConditionalToken`
+    using DescribeApplication. For better concurrency support, use the
+    `ConditionalToken` parameter instead of `CurrentApplicationVersionId`.
     """
     runtime_environment_update: str | None
     """
@@ -6845,7 +6836,6 @@ class UpdateApplicationInputDict(TypedDict, total=False):
 
     - Ensure your new jar and dependencies are compatible with the new
       runtime selected.
-
     - Ensure your new code's state is compatible with the snapshot from
       which your application will start
     """

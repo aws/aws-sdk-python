@@ -774,11 +774,11 @@ class DescribeAuditTaskOutput(_SerdeShape):
 
     task_status: str | None = ...
     """
-    The status of the audit: one of \"IN_PROGRESS\", \"COMPLETED\",
-    \"FAILED\", or \"CANCELED\".
+    The status of the audit: one of "IN_PROGRESS", "COMPLETED", "FAILED", or
+    "CANCELED".
     """
     task_type: str | None = ...
-    """The type of audit: \"ON_DEMAND_AUDIT_TASK\" or \"SCHEDULED_AUDIT_TASK\"."""
+    """The type of audit: "ON_DEMAND_AUDIT_TASK" or "SCHEDULED_AUDIT_TASK"."""
     task_start_time: datetime | None = ...
     """The time the audit started."""
     task_statistics: TaskStatistics | None = ...
@@ -946,10 +946,7 @@ class DescribeCertificateProviderOutput(_SerdeShape):
     certificate_provider_arn: str | None = ...
     """The ARN of the certificate provider."""
     lambda_function_arn: str | None = ...
-    """
-    The Lambda function ARN that's associated with the certificate
-    provider.
-    """
+    """The Lambda function ARN that's associated with the certificate provider."""
     account_default_for_operations: list[str] | None = ...
     """
     A list of the operations that the certificate provider will use to
@@ -1000,14 +997,14 @@ class DescribeCustomMetricOutput(_SerdeShape):
 
     Warning:
         The type `number` only takes a single metric value as an input, but
-        while submitting the metrics value in the DeviceMetrics report, it must
-        be passed as an array with a single value.
+        while submitting the metrics value in the DeviceMetrics report, it
+        must be passed as an array with a single value.
     """
     display_name: str | None = ...
     """
     Field represents a friendly name in the console for the custom metric;
-    doesn't have to be unique. Don't use this name as the metric
-    identifier in the device metric report. Can be updated.
+    doesn't have to be unique. Don't use this name as the metric identifier
+    in the device metric report. Can be updated.
     """
     creation_date: datetime | None = ...
     """The creation date of the custom metric in milliseconds since epoch."""
@@ -1165,31 +1162,23 @@ class DescribeDomainConfigurationOutput(_SerdeShape):
     - `CUSTOM_AUTH_X509` - Use custom authentication and authorization with
       additional details from the X.509 client certificate.
 
-    <!-- -->
-
     - `CUSTOM_AUTH` - Use custom authentication and authorization. For more
       information, see [Custom authentication and
-      authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `AWS_X509` - Use X.509 client certificates without custom
       authentication and authorization. For more information, see [X.509
       client
-      certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
-
-    <!-- -->
+    certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
 
     - `AWS_SIGV4` - Use Amazon Web Services Signature Version 4. For more
       information, see [IAM users, groups, and
-      roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify authentication type. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     application_protocol: str | None = ...
     """
@@ -1197,20 +1186,14 @@ class DescribeDomainConfigurationOutput(_SerdeShape):
 
     - `SECURE_MQTT` - MQTT over TLS.
 
-    <!-- -->
-
     - `MQTT_WSS` - MQTT over WebSocket.
 
-    <!-- -->
-
     - `HTTPS` - HTTP over TLS.
-
-    <!-- -->
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify application_layer protocol. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     client_certificate_config: ClientCertificateConfig | None = ...
     """
@@ -1270,16 +1253,10 @@ class DescribeEndpointInput(_SerdeShape):
 
     - `iot:Data` - Returns a VeriSign signed data endpoint.
 
-    <!-- -->
-
     - `iot:Data-ATS` - Returns an ATS signed data endpoint.
-
-    <!-- -->
 
     - `iot:CredentialProvider` - Returns an IoT credentials provider API
       endpoint.
-
-    <!-- -->
 
     - `iot:Jobs` - Returns an IoT device management Jobs API endpoint.
 
@@ -1298,16 +1275,10 @@ class DescribeEndpointInputDict(TypedDict, total=False):
 
     - `iot:Data` - Returns a VeriSign signed data endpoint.
 
-    <!-- -->
-
     - `iot:Data-ATS` - Returns an ATS signed data endpoint.
-
-    <!-- -->
 
     - `iot:CredentialProvider` - Returns an IoT credentials provider API
       endpoint.
-
-    <!-- -->
 
     - `iot:Jobs` - Returns an IoT device management Jobs API endpoint.
 
@@ -1443,21 +1414,17 @@ class DescribeIndexOutput(_SerdeShape):
     Contains a value that specifies the type of indexing performed. Valid
     values are:
 
-    - REGISTRY -- Your thing index contains only registry data.
-
+    - REGISTRY – Your thing index contains only registry data.
     - REGISTRY_AND_SHADOW - Your thing index contains registry data and
       shadow data.
-
     - REGISTRY_AND_CONNECTIVITY_STATUS - Your thing index contains registry
       data and thing connectivity status data.
-
     - REGISTRY_AND_SHADOW_AND_CONNECTIVITY_STATUS - Your thing index
       contains registry data, shadow data, and thing connectivity status
       data.
-
     - MULTI_INDEXING_MODE - Your thing index contains multiple data sources.
       For more information, see
-      [GetIndexingConfiguration](https://docs.aws.amazon.com/iot/latest/apireference/API_GetIndexingConfiguration.html).
+    [GetIndexingConfiguration](https://docs.aws.amazon.com/iot/latest/apireference/API_GetIndexingConfiguration.html).
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1477,7 +1444,7 @@ class DescribeJobExecutionInput(_SerdeShape):
     """The name of the thing on which the job execution is running."""
     execution_number: int | None = ...
     """
-    A string (consisting of the digits \"0\" through \"9\" which is used to
+    A string (consisting of the digits "0" through "9" which is used to
     specify a particular job execution on a particular device.
     """
 
@@ -1490,7 +1457,7 @@ class DescribeJobExecutionInputDict(TypedDict, total=False):
     """The name of the thing on which the job execution is running."""
     execution_number: int | None
     """
-    A string (consisting of the digits \"0\" through \"9\" which is used to
+    A string (consisting of the digits "0" through "9" which is used to
     specify a particular job execution on a particular device.
     """
 
@@ -1662,9 +1629,9 @@ class DescribeManagedJobTemplateOutput(_SerdeShape):
     inputs for creating a job from a managed template.
 
     Note:
-        `documentParameters` can only be used when creating jobs from Amazon Web
-        Services managed templates. This parameter can't be used with custom
-        job templates or to create jobs from them.
+        `documentParameters` can only be used when creating jobs from Amazon
+        Web Services managed templates. This parameter can't be used with
+        custom job templates or to create jobs from them.
     """
     document: str | None = ...
     """The document schema for a managed job template."""
@@ -2056,7 +2023,7 @@ class DescribeThingOutput(_SerdeShape):
     default_client_id: str | None = ...
     """
     The default MQTT client ID. For a typical device, the thing name is also
-    used as the default MQTT client ID. Although we don't require a mapping
+    used as the default MQTT client ID. Although we don’t require a mapping
     between a thing's registry name and its use of MQTT client IDs,
     certificates, or shadow state, we recommend that you choose a thing name
     and use it as the MQTT client ID for the registry and the Device Shadow
@@ -2080,9 +2047,9 @@ class DescribeThingOutput(_SerdeShape):
     The current version of the thing record in the registry.
 
     Note:
-        To avoid unintentional changes to the information in the registry, you
-        can pass the version information in the `expectedVersion` parameter of
-        the `UpdateThing` and `DeleteThing` calls.
+        To avoid unintentional changes to the information in the registry,
+        you can pass the version information in the `expectedVersion`
+        parameter of the `UpdateThing` and `DeleteThing` calls.
     """
     billing_group_name: str | None = ...
     """The name of the billing group the thing belongs to."""
@@ -2542,9 +2509,9 @@ class DocumentParameter(_SerdeShape):
     runtime when creating a job.
 
     Note:
-        `documentParameters` can only be used when creating jobs from Amazon Web
-        Services managed templates. This parameter can't be used with custom
-        job templates or to create jobs from them.
+        `documentParameters` can only be used when creating jobs from Amazon
+        Web Services managed templates. This parameter can't be used with
+        custom job templates or to create jobs from them.
     """
 
     key: str | None = ...
@@ -2587,9 +2554,7 @@ class DomainConfigurationSummary(_SerdeShape):
     domain, or a default endpoint.
 
     - Data
-
     - Jobs
-
     - CredentialProvider
     """
 
@@ -2651,13 +2616,13 @@ class DynamoDBAction(_SerdeShape):
     hash_key_value: str
     """The hash key value."""
     hash_key_type: str | None = ...
-    """The hash key type. Valid values are \"STRING\" or \"NUMBER\""""
+    """The hash key type. Valid values are "STRING" or "NUMBER\""""
     range_key_field: str | None = ...
     """The range key name."""
     range_key_value: str | None = ...
     """The range key value."""
     range_key_type: str | None = ...
-    """The range key type. Valid values are \"STRING\" or \"NUMBER\""""
+    """The range key type. Valid values are "STRING" or "NUMBER\""""
     payload_field: str | None = ...
     """The action payload. This name can be customized."""
 
@@ -2679,13 +2644,13 @@ class DynamoDBActionDict(TypedDict, total=False):
     hash_key_value: Required[str]
     """The hash key value."""
     hash_key_type: str | None
-    """The hash key type. Valid values are \"STRING\" or \"NUMBER\""""
+    """The hash key type. Valid values are "STRING" or "NUMBER\""""
     range_key_field: str | None
     """The range key name."""
     range_key_value: str | None
     """The range key value."""
     range_key_type: str | None
-    """The range key type. Valid values are \"STRING\" or \"NUMBER\""""
+    """The range key type. Valid values are "STRING" or "NUMBER\""""
     payload_field: str | None
     """The action payload. This name can be customized."""
 
@@ -2705,7 +2670,8 @@ class DynamoDBv2Action(_SerdeShape):
     Specifies the DynamoDB table to which the message data will be written.
     For example:
 
-    `{ "dynamoDBv2": { "roleArn": "aws:iam:12341251:my-role" "putItem": { "tableName": "my-table" } } }`
+    `{ "dynamoDBv2": { "roleArn": "aws:iam:12341251:my-role" "putItem": {
+    "tableName": "my-table" } } }`
 
     Each attribute in the message payload will be written to a separate
     column in the DynamoDB database.
@@ -2721,7 +2687,8 @@ class DynamoDBv2ActionDict(TypedDict, total=False):
     Specifies the DynamoDB table to which the message data will be written.
     For example:
 
-    `{ "dynamoDBv2": { "roleArn": "aws:iam:12341251:my-role" "putItem": { "tableName": "my-table" } } }`
+    `{ "dynamoDBv2": { "roleArn": "aws:iam:12341251:my-role" "putItem": {
+    "tableName": "my-table" } } }`
 
     Each attribute in the message payload will be written to a separate
     column in the DynamoDB database.
@@ -2749,10 +2716,11 @@ class ElasticsearchAction(_SerdeShape):
     domain.
 
     Note:
-        The `Elasticsearch` action can only be used by existing rule actions. To
-        create a new rule action or to update an existing rule action, use the
-        `OpenSearch` rule action instead. For more information, see
-        [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
+        The `Elasticsearch` action can only be used by existing rule
+        actions. To create a new rule action or to update an existing rule
+        action, use the `OpenSearch` rule action instead. For more
+        information, see
+    [OpenSearchAction](https://docs.aws.amazon.com/iot/latest/apireference/API_OpenSearchAction.html).
     """
 
     role_arn: str
@@ -2956,8 +2924,8 @@ class FirehoseAction(_SerdeShape):
     batch_mode: bool | None = ...
     """
     Whether to deliver the Kinesis Data Firehose stream as a batch by using
-    [`PutRecordBatch`](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecordBatch.html)
-    . The default value is `false`.
+    [`PutRecordBatch`](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecordBatch.html).
+    The default value is `false`.
 
     When `batchMode` is `true` and the rule's SQL statement evaluates to an
     Array, each Array element forms one record in the
@@ -2981,8 +2949,8 @@ class FirehoseActionDict(TypedDict, total=False):
     batch_mode: bool | None
     """
     Whether to deliver the Kinesis Data Firehose stream as a batch by using
-    [`PutRecordBatch`](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecordBatch.html)
-    . The default value is `false`.
+    [`PutRecordBatch`](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecordBatch.html).
+    The default value is `false`.
 
     When `batchMode` is `true` and the rule's SQL statement evaluates to an
     Array, each Array element forms one record in the
@@ -3263,7 +3231,7 @@ class GetCommandExecutionOutput(_SerdeShape):
     command_arn: str | None = ...
     """
     The Amazon Resource Number (ARN) of the command. For example,
-    arn:aws:iot:`<region>`{=html}:`<accountid>`{=html}:command/`<commandid>`{=html}
+    arn:aws:iot:`<region>`:`<accountid>`:command/`<commandId>`
     """
     target_arn: str | None = ...
     """
@@ -3356,7 +3324,7 @@ class GetCommandOutput(_SerdeShape):
     command_arn: str | None = ...
     """
     The Amazon Resource Number (ARN) of the command. For example,
-    `arn:aws:iot:``<region>`{=html}`:``<accountid>`{=html}`:command/``<commandid>`{=html}
+    `arn:aws:iot:<region>:<accountid>:command/<commandId>`
     """
     namespace: str | None = ...
     """The namespace of the command."""
@@ -3641,7 +3609,7 @@ class GetPackageVersionOutput(_SerdeShape):
     attributes: dict[str, str] | None = ...
     """
     Metadata that were added to the package version that can be used to
-    define a package version's configuration.
+    define a package version’s configuration.
     """
     artifact: PackageVersionArtifact | None = ...
     """The various components that make up a software package version."""
@@ -3833,7 +3801,7 @@ class GetStatisticsInput(_SerdeShape):
     """The name of the index to search. The default value is `AWS_Things`."""
     query_string: str | None = ...
     """
-    The query used to search. You can specify \"*\" for the query string to
+    The query used to search. You can specify "*" for the query string to
     get the count of all indexed things in your Amazon Web Services account.
     """
     aggregation_field: str | None = ...
@@ -3848,7 +3816,7 @@ class GetStatisticsInputDict(TypedDict, total=False):
     """The name of the index to search. The default value is `AWS_Things`."""
     query_string: Required[str]
     """
-    The query used to search. You can specify \"*\" for the query string to
+    The query used to search. You can specify "*" for the query string to
     get the count of all indexed things in your Amazon Web Services account.
     """
     aggregation_field: str | None
@@ -4191,10 +4159,7 @@ class HttpContextDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class HttpUrlDestinationConfiguration(_SerdeShape):
-    """
-    HTTP URL destination configuration used by the topic rule's HTTP
-    action.
-    """
+    """HTTP URL destination configuration used by the topic rule's HTTP action."""
 
     confirmation_url: str
     """
@@ -4256,12 +4221,11 @@ class IndexingFilter(_SerdeShape):
     - If you store geolocation data in a class/unnamed shadow, set
       `thingIndexingMode` to be `REGISTRY_AND_SHADOW` and specify your
       geolocation data in `geoLocations` filter.
-
     - If you store geolocation data in a named shadow, set
       `namedShadowIndexingMode` to be `ON`, add the shadow name in
       `namedShadowNames` filter, and specify your geolocation data in
       `geoLocations` filter. For more information, see [Managing fleet
-      indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
+    indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
     """
 
     named_shadow_names: list[str] | None = ...
@@ -4375,9 +4339,9 @@ class InfluxDBAction(_SerdeShape):
     The set of tags to write with each data point. Tags are the indexed
     metadata of an InfluxDB data point.
 
-    Tag names and tag values accept substitution templates. A tag name
-    can't use the `@{...}` per-element form. A tag name must resolve to the
-    same value for every element of an array payload.
+    Tag names and tag values accept substitution templates. A tag name can't
+    use the `@{...}` per-element form. A tag name must resolve to the same
+    value for every element of an array payload.
     """
     timestamp_unit: str | None = ...
     """
@@ -4433,9 +4397,9 @@ class InfluxDBActionDict(TypedDict, total=False):
     The set of tags to write with each data point. Tags are the indexed
     metadata of an InfluxDB data point.
 
-    Tag names and tag values accept substitution templates. A tag name
-    can't use the `@{...}` per-element form. A tag name must resolve to the
-    same value for every element of an array payload.
+    Tag names and tag values accept substitution templates. A tag name can't
+    use the `@{...}` per-element form. A tag name must resolve to the same
+    value for every element of an array payload.
     """
     timestamp_unit: str | None
     """
@@ -4466,23 +4430,23 @@ class InfluxDBBatchConfig(_SerdeShape):
     """
     The maximum number of data points to collect in a batch.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     max_batch_open_ms: int | None = ...
     """
     The maximum length of time, in milliseconds, to keep a batch open before
     writing it to InfluxDB.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     max_batch_size_bytes: int | None = ...
     """
     The maximum size of a batch, in bytes, before IoT writes it to InfluxDB.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     batch_across_topics: bool | None = ...
     """
@@ -4500,23 +4464,23 @@ class InfluxDBBatchConfigDict(TypedDict, total=False):
     """
     The maximum number of data points to collect in a batch.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     max_batch_open_ms: int | None
     """
     The maximum length of time, in milliseconds, to keep a batch open before
     writing it to InfluxDB.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     max_batch_size_bytes: int | None
     """
     The maximum size of a batch, in bytes, before IoT writes it to InfluxDB.
 
-    If you don't specify a value, this limit doesn't apply. IoT then
-    closes each batch when another configured limit is reached.
+    If you don't specify a value, this limit doesn't apply. IoT then closes
+    each batch when another configured limit is reached.
     """
     batch_across_topics: bool | None
     """
@@ -4752,8 +4716,8 @@ class InvalidResponseException(ServiceError, _SerdeShape):
 class InvalidStateTransitionException(ServiceError, _SerdeShape):
     """
     An attempt was made to change to an invalid state, for example by
-    deleting a job or a job execution which is \"IN_PROGRESS\" without
-    setting the `force` parameter.
+    deleting a job or a job execution which is "IN_PROGRESS" without setting
+    the `force` parameter.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -4837,8 +4801,8 @@ class IotEventsAction(_SerdeShape):
     """
     The ID of the message. The default `messageId` is a new UUID value.
 
-    When `batchMode` is `true`, you can't specify a `messageId`\\--a new
-    UUID value will be assigned.
+    When `batchMode` is `true`, you can't specify a `messageId`--a new UUID
+    value will be assigned.
 
     Assign a value to this property to ensure that only one input (message)
     with a given `messageId` will be processed by an IoT Events detector.
@@ -4853,13 +4817,13 @@ class IotEventsAction(_SerdeShape):
     When `batchMode` is `true` and the rule SQL statement evaluates to an
     Array, each Array element is treated as a separate message when it's
     sent to IoT Events by calling
-    [`BatchPutMessage`](https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_BatchPutMessage.html)
-    . The resulting array can't have more than 10 messages.
+    [`BatchPutMessage`](https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_BatchPutMessage.html).
+    The resulting array can't have more than 10 messages.
     """
     role_arn: str
     """
     The ARN of the role that grants IoT permission to send an input to an
-    IoT Events detector. (\"Action\":\"iotevents:BatchPutMessage\").
+    IoT Events detector. ("Action":"iotevents:BatchPutMessage").
     """
 
 class IotEventsActionDict(TypedDict, total=False):
@@ -4871,8 +4835,8 @@ class IotEventsActionDict(TypedDict, total=False):
     """
     The ID of the message. The default `messageId` is a new UUID value.
 
-    When `batchMode` is `true`, you can't specify a `messageId`\\--a new
-    UUID value will be assigned.
+    When `batchMode` is `true`, you can't specify a `messageId`--a new UUID
+    value will be assigned.
 
     Assign a value to this property to ensure that only one input (message)
     with a given `messageId` will be processed by an IoT Events detector.
@@ -4887,13 +4851,13 @@ class IotEventsActionDict(TypedDict, total=False):
     When `batchMode` is `true` and the rule SQL statement evaluates to an
     Array, each Array element is treated as a separate message when it's
     sent to IoT Events by calling
-    [`BatchPutMessage`](https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_BatchPutMessage.html)
-    . The resulting array can't have more than 10 messages.
+    [`BatchPutMessage`](https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_BatchPutMessage.html).
+    The resulting array can't have more than 10 messages.
     """
     role_arn: Required[str]
     """
     The ARN of the role that grants IoT permission to send an input to an
-    IoT Events detector. (\"Action\":\"iotevents:BatchPutMessage\").
+    IoT Events detector. ("Action":"iotevents:BatchPutMessage").
     """
 
 @dataclass(kw_only=True)
@@ -4956,7 +4920,7 @@ class Job(_SerdeShape):
     job_arn: str | None = ...
     """
     An ARN identifying the job with format
-    \"arn:aws:iot:region:account:job/jobId\".
+    "arn:aws:iot:region:account:job/jobId".
     """
     job_id: str | None = ...
     """The unique identifier you assigned to this job when it was created."""
@@ -4970,9 +4934,10 @@ class Job(_SerdeShape):
     after the job was completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     status: str | None = ...
     """
@@ -5022,12 +4987,12 @@ class Job(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     job_template_arn: str | None = ...
     """The ARN of the job template used to create the job."""
@@ -5041,9 +5006,9 @@ class Job(_SerdeShape):
     creating a job.
 
     Note:
-        `documentParameters` can only be used when creating jobs from Amazon Web
-        Services managed templates. This parameter can't be used with custom
-        job templates or to create jobs from them.
+        `documentParameters` can only be used when creating jobs from Amazon
+        Web Services managed templates. This parameter can't be used with
+        custom job templates or to create jobs from them.
     """
     is_concurrent: bool | None = ...
     """
@@ -5119,7 +5084,7 @@ class JobExecution(_SerdeShape):
     """
     execution_number: int | None = ...
     """
-    A string (consisting of the digits \"0\" through \"9\") which identifies
+    A string (consisting of the digits "0" through "9") which identifies
     this particular job execution on this particular device. It can be used
     in commands which return or update job execution information.
     """
@@ -5229,7 +5194,7 @@ class JobExecutionSummary(_SerdeShape):
     """
     execution_number: int | None = ...
     """
-    A string (consisting of the digits \"0\" through \"9\") which identifies
+    A string (consisting of the digits "0" through "9") which identifies
     this particular job execution on this particular device. It can be used
     later in commands which return or update job execution information.
     """
@@ -5318,9 +5283,10 @@ class JobSummary(_SerdeShape):
     completed by all things originally in the group.
 
     Note:
-        We recommend that you use continuous jobs instead of snapshot jobs for
-        dynamic thing group targets. By using continuous jobs, devices that join
-        the group receive the job execution even after the job has been created.
+        We recommend that you use continuous jobs instead of snapshot jobs
+        for dynamic thing group targets. By using continuous jobs, devices
+        that join the group receive the job execution even after the job has
+        been created.
     """
     status: str | None = ...
     """The job summary status."""
@@ -5389,7 +5355,7 @@ class KafkaActionDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class KafkaActionHeader(_SerdeShape):
     """
-    Specifies a Kafka header using key-value pairs when you create a Rule's
+    Specifies a Kafka header using key-value pairs when you create a Rule’s
     Kafka Action. You can use these headers to route data from IoT clients
     to downstream Kafka clusters without modifying your message payload.
 

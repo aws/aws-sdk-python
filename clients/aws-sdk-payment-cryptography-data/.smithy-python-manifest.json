@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "3d305b9b0bd43e14fd83082fbec91cd227a8bd2dc6f7fd49d4d2a6e384664e5f",
+    "pyproject.toml": "dbb0df482cdccd51daa8eb5b8d6786aaf3dc525a7bf742bea22c688d47a0f54a",
+    "src/aws_sdk_payment_cryptography_data/__init__.py": "18380fb9986055b66186456cc1ef7c4cc55d5dff4bbf785fd1ade4e2b597905f",
+    "src/aws_sdk_payment_cryptography_data/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_payment_cryptography_data/_private/endpoints.py": "d6a3fb54b7e71e21db0e71decb9c95e2b2db1d911c020d6fc8173785c2c80298",
+    "src/aws_sdk_payment_cryptography_data/_private/schemas.py": "844ba1ebef25b1dc473c36791b5cb57be3307a517119d191d0e474fe9b94b7f8",
+    "src/aws_sdk_payment_cryptography_data/_private/schemas_0.py": "c19585e9c8d306574320628faf6154df14129b9e1f7b19e6e58c723897dbcc1d",
+    "src/aws_sdk_payment_cryptography_data/_private/schemas_1.py": "12da8b49202695a06aefb5c5c72cd070136a3536741b5072dd4b45b052b48276",
+    "src/aws_sdk_payment_cryptography_data/_private/schemas_2.py": "0dde5b00bcac5f033e6dbe4b9beaa806472a2f3869b348d2135b0680f629e571",
+    "src/aws_sdk_payment_cryptography_data/aio/__init__.py": "133a6f8ca5dc6bb7ae2b718e1595c72152f430999c1ea989cb45f76048351297",
+    "src/aws_sdk_payment_cryptography_data/aio/client.py": "f47c6362418b17368f3f1aa2056fb044d86a8d143671ba66827461456c7e07ab",
+    "src/aws_sdk_payment_cryptography_data/aio/config.py": "8c9f1be75cfc6226c9d13dfb72435808dcc66afc99235a9277cc8f9cd3eb1b6b",
+    "src/aws_sdk_payment_cryptography_data/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_payment_cryptography_data/client.py": "b7d1ce01f36368f60abc7f83a62fc508464c34e5f98cb668312796f3f1bcee9a",
+    "src/aws_sdk_payment_cryptography_data/config.py": "785098541cd8653e5335a25787a1ee1e7279baabf38977e2e2c9679d76efe299",
+    "src/aws_sdk_payment_cryptography_data/models.py": "3d0035d7d54627aa3aa032067587e61d02d1f7ac0c7937189faa673c4ad984e0",
+    "src/aws_sdk_payment_cryptography_data/models.pyi": "8c131c0326bbf3a012c9410167538b663a0ebf0b3a4ea02504149808a288e102",
+    "src/aws_sdk_payment_cryptography_data/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "eddd7a39697cb1f54f35f494344f8f8be7219196c5a8404089b96bd6e05c7d43",
+    "tests/test_endpoints.py": "1de219d1f02fd9e26d681a926153e21743d62a4e42d49e84cc81ac407917211e",
+    "tests/test_model_conformance.py": "62ce8a2bfcd190f72f27bebeb16f7297861886dcbe7dc01d0e06528a0f78018d",
+    "tests/test_restjson_protocol.py": "d193367f5f735c33bb081f8f41f03cb5c6ef5a72d76464a55729713cfce7a3d2"
+  },
+  "version": 1
+}

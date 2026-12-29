@@ -8,10 +8,8 @@ from . import schemas
 
 
 n0 = "com.amazonaws.route53"
-_ENABLING = "ENABLING"
 _sV = "smithy.api#enumValue"
 _ENABLED = "ENABLED"
-_DISABLING = "DISABLING"
 _DISABLED = "DISABLED"
 _T = "Type"
 _s = "smithy.api#required"
@@ -20,7 +18,6 @@ _RI = "ResourceId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _CI = "ChangeInfo"
 _I = "Id"
@@ -64,7 +61,9 @@ _CRC = "CidrRoutingConfig"
 _GL = "GeoLocation"
 _GPL = "GeoProximityLocation"
 _HCI = "HealthCheckId"
+_RR = "ResourceRecord"
 _RRe = "ResourceRecords"
+_RRSI = "ResourceRecordSetIdentifier"
 _TPII = "TrafficPolicyInstanceId"
 _TTL = "TTL"
 _RRT = "RRType"
@@ -215,7 +214,6 @@ _HCSC = "HealthCheckSourceConfig"
 _VI = "VpcId"
 _CHCSI = "CreateHealthCheckSourceInput"
 _cCHCSR = "com.amazonaws.route53#CreateHealthCheckSourceRequest"
-_sT = "smithy.api#idempotencyToken"
 _Tag = "Tags"
 _HCSS = "HealthCheckSourceStatus"
 _CP = "CREATE_PENDING"
@@ -258,15 +256,23 @@ _FE = "FeatureEnablement"
 _CHF = "ChangeHistoryFeature"
 _RSA = "RetentionStartsAt"
 _FR = "FailureReason"
-_HZFR = "HostedZoneFailureReasons"
-_AR = "AcceleratedRecovery"
-_FS = "FeatureStatus"
 _HZ = "HostedZone"
 _CHZO = "CreateHostedZoneOutput"
 _cCHZRo = "com.amazonaws.route53#CreateHostedZoneResponse"
 _CHZ = "CreateHostedZone"
 _IV = "IncompatibleVersion"
 _PM = "PageMarker"
+
+RESOURCE_RECORDS: StaticSchema = (
+    16,
+    n0,
+    _RRe,
+    0,
+    (_me,),
+    ((lambda: schemas.RESOURCE_RECORD, {_sN: _RR}),),
+)
+
+RESOURCE_RECORD_SET_IDENTIFIER: StaticSchema = (3, n0, _RRSI, 0)
 
 TTL: StaticSchema = (8, n0, _TTL, 0)
 
@@ -343,14 +349,14 @@ RESOURCE_RECORD_SET: StaticSchema = (
     (
         (lambda: schemas.DNS_NAME, 1),
         (RR_TYPE, 1),
-        (lambda: schemas.RESOURCE_RECORD_SET_IDENTIFIER, 0),
+        (RESOURCE_RECORD_SET_IDENTIFIER, 0),
         (RESOURCE_RECORD_SET_WEIGHT, 0),
         (lambda: schemas.RESOURCE_RECORD_SET_REGION, 0),
         (lambda: schemas.GEO_LOCATION, 0),
         (lambda: schemas.RESOURCE_RECORD_SET_FAILOVER, 0),
         (lambda: schemas.RESOURCE_RECORD_SET_MULTI_VALUE_ANSWER, 0),
         (TTL, 0),
-        (lambda: schemas.RESOURCE_RECORDS, 0),
+        (RESOURCE_RECORDS, 0),
         (lambda: schemas.ALIAS_TARGET, 0),
         (lambda: schemas.HEALTH_CHECK_ID, 0),
         (lambda: schemas.TRAFFIC_POLICY_INSTANCE_ID, 0),
@@ -1161,29 +1167,6 @@ CHANGE_HISTORY_FEATURE: StaticSchema = (
 )
 
 FAILURE_REASON: StaticSchema = (3, n0, _FR, 0)
-
-HOSTED_ZONE_FAILURE_REASONS: StaticSchema = (
-    18,
-    n0,
-    _HZFR,
-    0,
-    (_AR,),
-    ((FAILURE_REASON, 0),),
-)
-
-FEATURE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _FS,
-    0,
-    (_ENABLED, _DISABLED, _ENABLING, _DISABLING),
-    (
-        (-1, {_sV: _ENABLED}),
-        (-1, {_sV: _DISABLED}),
-        (-1, {_sV: _ENABLING}),
-        (-1, {_sV: _DISABLING}),
-    ),
-)
 
 INCOMPATIBLE_VERSION: StaticSchema = (
     18,

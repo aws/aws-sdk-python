@@ -39,7 +39,6 @@ _ASn = "AnalysisStatus"
 _SUCCEEDED = "SUCCEEDED"
 _PROCESSING = "PROCESSING"
 _FAILED = "FAILED"
-_smi = "smithy.api#required"
 _PO = "PaymentOption"
 _TIY = "TermInYears"
 _SPT = "SavingsPlansType"
@@ -192,7 +191,6 @@ _RAe = "RequestedAt"
 _CA = "CompletedAt"
 _BS = "BackfillStatus"
 _LUA = "LastUpdatedAt"
-_CATBRL = "CostAllocationTagBackfillRequestList"
 _LCATBHO = "ListCostAllocationTagBackfillHistoryOutput"
 _cLCATBHRo = "com.amazonaws.costexplorer#ListCostAllocationTagBackfillHistoryResponse"
 _BR = "BackfillRequests"
@@ -1089,7 +1087,7 @@ LIST_COST_ALLOCATION_TAG_BACKFILL_HISTORY_OUTPUT: StaticSchema = (
     {_sSI: _cLCATBHRo, _smit: None},
     (_BR, _NTe),
     (
-        (lambda: COST_ALLOCATION_TAG_BACKFILL_REQUEST_LIST, 0),
+        (lambda: schemas.COST_ALLOCATION_TAG_BACKFILL_REQUEST_LIST, 0),
         (lambda: schemas.NEXT_PAGE_TOKEN, 0),
     ),
 )
@@ -1129,13 +1127,4 @@ COST_ALLOCATION_TAG_BACKFILL_REQUEST: StaticSchema = (
         (COST_ALLOCATION_TAG_BACKFILL_STATUS, 0),
         (lambda: schemas.ZONED_DATE_TIME, 0),
     ),
-)
-
-COST_ALLOCATION_TAG_BACKFILL_REQUEST_LIST: StaticSchema = (
-    16,
-    n0,
-    _CATBRL,
-    0,
-    (_m,),
-    ((COST_ALLOCATION_TAG_BACKFILL_REQUEST, 0),),
 )

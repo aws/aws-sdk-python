@@ -71,7 +71,6 @@ _sMt = "statusMessage"
 _desc = "description"
 _PIo = "PoolId"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _CAe = "CertificateArn"
 _CSBN = "CertificateS3BucketName"
@@ -133,7 +132,7 @@ _VCIp = "VpnConnectionId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _met = "metric"
 _Stati = "Statistic"
@@ -156,8 +155,15 @@ _CMSa = "CapacityManagerStatus"
 _cMSa = "capacityManagerStatus"
 _OArg = "OrganizationsAccess"
 _oArg = "organizationsAccess"
+_SCAE = "SerialConsoleAccessEnabled"
+_sCAE = "serialConsoleAccessEnabled"
 _Prop = "Propagation"
 _propa = "propagation"
+_ESCAI = "EnableSerialConsoleAccessInput"
+_cESCAR = "com.amazonaws.ec2#EnableSerialConsoleAccessRequest"
+_ESCAO = "EnableSerialConsoleAccessOutput"
+_cESCARo = "com.amazonaws.ec2#EnableSerialConsoleAccessResult"
+_ESCA = "EnableSerialConsoleAccess"
 _ESBPAI = "EnableSnapshotBlockPublicAccessInput"
 _cESBPAR = "com.amazonaws.ec2#EnableSnapshotBlockPublicAccessRequest"
 _ESBPAO = "EnableSnapshotBlockPublicAccessOutput"
@@ -445,6 +451,34 @@ _Dime = "Dimension"
 _CMCa = "CapacityManagerCondition"
 _CMCS = "CapacityManagerConditionSet"
 
+ENABLE_SERIAL_CONSOLE_ACCESS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ESCAI,
+    {_sSI: _cESCAR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ESCAO,
+    {_sSI: _cESCARo, _smit: None},
+    (_SCAE,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _SCAE, _sN: _sCAE}),),
+)
+
+ENABLE_SERIAL_CONSOLE_ACCESS: StaticOperationSchema = (
+    23,
+    n0,
+    _ESCA,
+    0,
+    ENABLE_SERIAL_CONSOLE_ACCESS_INPUT,
+    ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT,
+    (),
+)
+
 ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_INPUT: StaticSchema = (
     18,
     n0,
@@ -547,7 +581,7 @@ ENABLE_VOLUME_IO_INPUT: StaticSchema = (
     (_DR, _VIo),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VOLUME_ID, {_aQN: _VIo, _sN: _vIo, _sO: None, _smi: None}),
+        (lambda: schemas.VOLUME_ID, {_aQN: _VIo, _sO: None, _sN: _vIo, _smi: None}),
     ),
 )
 
@@ -571,7 +605,7 @@ ENABLE_VPC_CLASSIC_LINK_INPUT: StaticSchema = (
     (_DR, _VI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -1247,7 +1281,7 @@ GET_ASSOCIATED_IPV6_POOL_CIDRS_INPUT: StaticSchema = (
     n0,
     _GAIPCI,
     {_sSI: _cGAIPCR, _sm: None},
-    (_PIo, _NTex, _MR, _DR),
+    (_PIo, _NTex, _MRa, _DR),
     (
         (lambda: schemas.IPV6_POOL_EC2_ID, {_sO: None, _smi: None}),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -1322,7 +1356,7 @@ GET_AWS_NETWORK_PERFORMANCE_DATA_INPUT: StaticSchema = (
     n0,
     _GANPDI,
     {_sSI: _cGANPDR, _sm: None},
-    (_DQa, _ST, _ETnd, _MR, _NTex, _DR),
+    (_DQa, _ST, _ETnd, _MRa, _NTex, _DR),
     (
         (DATA_QUERIES, {_sN: _DQ}),
         (lambda: schemas.MILLISECOND_DATE_TIME, 0),

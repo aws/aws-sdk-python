@@ -12,6 +12,121 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ADD_PERMISSION",
+    "AddPermissionInput",
+    "AddPermissionOutput",
+    "BatchEntryIdsNotDistinct",
+    "BatchRequestTooLong",
+    "BatchResultErrorEntry",
+    "CANCEL_MESSAGE_MOVE_TASK",
+    "CHANGE_MESSAGE_VISIBILITY",
+    "CHANGE_MESSAGE_VISIBILITY_BATCH",
+    "CREATE_QUEUE",
+    "CancelMessageMoveTaskInput",
+    "CancelMessageMoveTaskOutput",
+    "ChangeMessageVisibilityBatchInput",
+    "ChangeMessageVisibilityBatchOutput",
+    "ChangeMessageVisibilityBatchRequestEntry",
+    "ChangeMessageVisibilityBatchResultEntry",
+    "ChangeMessageVisibilityInput",
+    "ChangeMessageVisibilityOutput",
+    "CreateQueueInput",
+    "CreateQueueOutput",
+    "DELETE_MESSAGE",
+    "DELETE_MESSAGE_BATCH",
+    "DELETE_QUEUE",
+    "DeleteMessageBatchInput",
+    "DeleteMessageBatchOutput",
+    "DeleteMessageBatchRequestEntry",
+    "DeleteMessageBatchResultEntry",
+    "DeleteMessageInput",
+    "DeleteMessageOutput",
+    "DeleteQueueInput",
+    "DeleteQueueOutput",
+    "EmptyBatchRequest",
+    "GET_QUEUE_ATTRIBUTES",
+    "GET_QUEUE_URL",
+    "GetQueueAttributesInput",
+    "GetQueueAttributesOutput",
+    "GetQueueUrlInput",
+    "GetQueueUrlOutput",
+    "InvalidAddress",
+    "InvalidAttributeName",
+    "InvalidAttributeValue",
+    "InvalidBatchEntryId",
+    "InvalidIdFormat",
+    "InvalidMessageContents",
+    "InvalidSecurity",
+    "KmsAccessDenied",
+    "KmsDisabled",
+    "KmsInvalidKeyUsage",
+    "KmsInvalidState",
+    "KmsNotFound",
+    "KmsOptInRequired",
+    "KmsThrottled",
+    "LIST_DEAD_LETTER_SOURCE_QUEUES",
+    "LIST_MESSAGE_MOVE_TASKS",
+    "LIST_QUEUES",
+    "LIST_QUEUE_TAGS",
+    "ListDeadLetterSourceQueuesInput",
+    "ListDeadLetterSourceQueuesOutput",
+    "ListMessageMoveTasksInput",
+    "ListMessageMoveTasksOutput",
+    "ListMessageMoveTasksResultEntry",
+    "ListQueueTagsInput",
+    "ListQueueTagsOutput",
+    "ListQueuesInput",
+    "ListQueuesOutput",
+    "Message",
+    "MessageAttributeValue",
+    "MessageNotInflight",
+    "MessageSystemAttributeName",
+    "MessageSystemAttributeNameForSends",
+    "MessageSystemAttributeValue",
+    "OverLimit",
+    "PURGE_QUEUE",
+    "PurgeQueueInProgress",
+    "PurgeQueueInput",
+    "PurgeQueueOutput",
+    "QueueAttributeName",
+    "QueueDeletedRecently",
+    "QueueDoesNotExist",
+    "QueueNameExists",
+    "RECEIVE_MESSAGE",
+    "REMOVE_PERMISSION",
+    "ReceiptHandleIsInvalid",
+    "ReceiveMessageInput",
+    "ReceiveMessageOutput",
+    "RemovePermissionInput",
+    "RemovePermissionOutput",
+    "RequestThrottled",
+    "ResourceNotFoundException",
+    "SEND_MESSAGE",
+    "SEND_MESSAGE_BATCH",
+    "SET_QUEUE_ATTRIBUTES",
+    "START_MESSAGE_MOVE_TASK",
+    "SendMessageBatchInput",
+    "SendMessageBatchOutput",
+    "SendMessageBatchRequestEntry",
+    "SendMessageBatchResultEntry",
+    "SendMessageInput",
+    "SendMessageOutput",
+    "ServiceError",
+    "SetQueueAttributesInput",
+    "SetQueueAttributesOutput",
+    "StartMessageMoveTaskInput",
+    "StartMessageMoveTaskOutput",
+    "TAG_QUEUE",
+    "TagQueueInput",
+    "TagQueueOutput",
+    "TooManyEntriesInBatchRequest",
+    "UNTAG_QUEUE",
+    "UnsupportedOperation",
+    "UntagQueueInput",
+    "UntagQueueOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -28,7 +143,7 @@ class ServiceError(ModeledError):
 
 @dataclass(kw_only=True)
 class AddPermissionInput(_SerdeShape):
-    """"""
+    """Dataclass for AddPermissionInput structure."""
 
     queue_url: str | None = ...
     """
@@ -38,9 +153,9 @@ class AddPermissionInput(_SerdeShape):
     """
     label: str | None = ...
     """
-    The unique identification of the permission you're setting (for
-    example, `AliceSendMessage`). Maximum 80 characters. Allowed characters
-    include alphanumeric characters, hyphens (`-`), and underscores (`_`).
+    The unique identification of the permission you're setting (for example,
+    `AliceSendMessage`). Maximum 80 characters. Allowed characters include
+    alphanumeric characters, hyphens (`-`), and underscores (`_`).
     """
     aws_account_ids: list[str] | None = ...
     """
@@ -78,9 +193,9 @@ class AddPermissionInputDict(TypedDict, total=False):
     """
     label: Required[str]
     """
-    The unique identification of the permission you're setting (for
-    example, `AliceSendMessage`). Maximum 80 characters. Allowed characters
-    include alphanumeric characters, hyphens (`-`), and underscores (`_`).
+    The unique identification of the permission you're setting (for example,
+    `AliceSendMessage`). Maximum 80 characters. Allowed characters include
+    alphanumeric characters, hyphens (`-`), and underscores (`_`).
     """
     aws_account_ids: Required[Sequence[str]]
     """
@@ -194,7 +309,7 @@ class CancelMessageMoveTaskOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ChangeMessageVisibilityBatchInput(_SerdeShape):
-    """"""
+    """Dataclass for ChangeMessageVisibilityBatchInput structure."""
 
     queue_url: str | None = ...
     """
@@ -232,14 +347,14 @@ class ChangeMessageVisibilityBatchInputDict(TypedDict, total=False):
 class ChangeMessageVisibilityBatchOutput(_SerdeShape):
     """
     For each message in the batch, the response contains a
-    ` ``ChangeMessageVisibilityBatchResultEntry`` ` tag if the message
-    succeeds or a ` ``BatchResultErrorEntry`` ` tag if the message fails.
+    ` ChangeMessageVisibilityBatchResultEntry ` tag if the message succeeds
+    or a ` BatchResultErrorEntry ` tag if the message fails.
     """
 
     successful: list[ChangeMessageVisibilityBatchResultEntry]
-    """A list of ` ``ChangeMessageVisibilityBatchResultEntry`` ` items."""
+    """A list of ` ChangeMessageVisibilityBatchResultEntry ` items."""
     failed: list[BatchResultErrorEntry]
-    """A list of ` ``BatchResultErrorEntry`` ` items."""
+    """A list of ` BatchResultErrorEntry ` items."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -252,7 +367,7 @@ class ChangeMessageVisibilityBatchOutput(_SerdeShape):
 class ChangeMessageVisibilityBatchRequestEntry(_SerdeShape):
     """
     Encloses a receipt handle and an entry ID for each message in
-    ` ``ChangeMessageVisibilityBatch``.`
+    ` ChangeMessageVisibilityBatch.`
     """
 
     id: str
@@ -263,8 +378,9 @@ class ChangeMessageVisibilityBatchRequestEntry(_SerdeShape):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     receipt_handle: str
     """A receipt handle."""
@@ -282,8 +398,9 @@ class ChangeMessageVisibilityBatchRequestEntryDict(TypedDict, total=False):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     receipt_handle: Required[str]
     """A receipt handle."""
@@ -292,7 +409,7 @@ class ChangeMessageVisibilityBatchRequestEntryDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class ChangeMessageVisibilityBatchResultEntry(_SerdeShape):
-    """Encloses the `Id` of an entry in ` ``ChangeMessageVisibilityBatch``.`"""
+    """Encloses the `Id` of an entry in ` ChangeMessageVisibilityBatch.`"""
 
     id: str
     """
@@ -313,8 +430,7 @@ class ChangeMessageVisibilityInput(_SerdeShape):
     receipt_handle: str | None = ...
     """
     The receipt handle associated with the message, whose visibility timeout
-    is changed. This parameter is returned by the ` ``ReceiveMessage`` `
-    action.
+    is changed. This parameter is returned by the ` ReceiveMessage ` action.
     """
     visibility_timeout: int | None = ...
     """
@@ -334,8 +450,7 @@ class ChangeMessageVisibilityInputDict(TypedDict, total=False):
     receipt_handle: Required[str]
     """
     The receipt handle associated with the message, whose visibility timeout
-    is changed. This parameter is returned by the ` ``ReceiveMessage`` `
-    action.
+    is changed. This parameter is returned by the ` ReceiveMessage ` action.
     """
     visibility_timeout: Required[int]
     """
@@ -357,17 +472,15 @@ class ChangeMessageVisibilityOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateQueueInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateQueueInput structure."""
 
     queue_name: str | None = ...
     """
     The name of the new queue. The following limits apply to this name:
 
     - A queue name can have up to 80 characters.
-
     - Valid values: alphanumeric characters, hyphens (`-`), and underscores
       (`_`).
-
     - A FIFO queue name must end with the `.fifo` suffix.
 
     Queue URLs and names are case-sensitive.
@@ -379,16 +492,14 @@ class CreateQueueInput(_SerdeShape):
     The following lists the names, descriptions, and values of the special
     request parameters that the `CreateQueue` action uses:
 
-    - `DelaySeconds` -- The length of time, in seconds, for which the
+    - `DelaySeconds` – The length of time, in seconds, for which the
       delivery of all messages in the queue is delayed. Valid values: An
       integer from 0 to 900 seconds (15 minutes). Default: 0.
-
-    - `MaximumMessageSize` -- The limit of how many bytes a message can
+    - `MaximumMessageSize` – The limit of how many bytes a message can
       contain before Amazon SQS rejects it. Valid values: An integer from
       1,024 bytes (1 KiB) to 1,048,576 bytes (1 MiB). Default: 1,048,576
       bytes (1 MiB).
-
-    - `MessageRetentionPeriod` -- The length of time, in seconds, for which
+    - `MessageRetentionPeriod` – The length of time, in seconds, for which
       Amazon SQS retains a message. Valid values: An integer from 60 seconds
       (1 minute) to 1,209,600 seconds (14 days). Default: 345,600 (4 days).
       When you change a queue's attributes, the change can take up to 60
@@ -398,61 +509,55 @@ class CreateQueueInput(_SerdeShape):
       potentially causing them to be expired and deleted if the
       `MessageRetentionPeriod` is reduced below the age of existing
       messages.
-
-    - `Policy` -- The queue's policy. A valid Amazon Web Services policy.
-      For more information about policy structure, see [Overview of Amazon
-      Web Services IAM
-      Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
+    - `Policy` – The queue's policy. A valid Amazon Web Services policy. For
+      more information about policy structure, see [Overview of Amazon Web
+      Services IAM
+    Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
       in the *IAM User Guide*.
-
-    - `ReceiveMessageWaitTimeSeconds` -- The length of time, in seconds, for
-      which a ` ``ReceiveMessage`` ` action waits for a message to arrive.
-      Valid values: An integer from 0 to 20 (seconds). Default: 0.
-
-    - `VisibilityTimeout` -- The visibility timeout for the queue, in
+    - `ReceiveMessageWaitTimeSeconds` – The length of time, in seconds, for
+      which a ` ReceiveMessage ` action waits for a message to arrive. Valid
+      values: An integer from 0 to 20 (seconds). Default: 0.
+    - `VisibilityTimeout` – The visibility timeout for the queue, in
       seconds. Valid values: An integer from 0 to 43,200 (12 hours).
       Default: 30. For more information about the visibility timeout, see
       [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -468,38 +573,36 @@ class CreateQueueInput(_SerdeShape):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SQS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
       While the alias of the Amazon Web Services managed CMK for Amazon SQS
       is always `alias/aws/sqs`, the alias of a custom CMK can, for example,
-      be `alias/`*`MyAlias`*` `. For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+      be `alias/MyAlias `. For more examples, see
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `KmsDataKeyReusePeriodSeconds` -- The length of time, in seconds, for
+    - `KmsDataKeyReusePeriodSeconds` – The length of time, in seconds, for
       which Amazon SQS can reuse a [data
-      key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
       to encrypt or decrypt messages before calling KMS again. An integer
       representing seconds, between 60 seconds (1 minute) and 86,400 seconds
       (24 hours). Default: 300 (5 minutes). A shorter time period provides
       better security but results in more calls to KMS which might incur
       charges after Free Tier. For more information, see [How Does the Data
       Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work)
-
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work)
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attributes apply only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `FifoQueue` -- Designates a queue as FIFO. Valid values are `true` and
+    - `FifoQueue` – Designates a queue as FIFO. Valid values are `true` and
       `false`. If you don't specify the `FifoQueue` attribute, Amazon SQS
       creates a standard queue. You can provide this attribute only during
       queue creation. You can't change it for an existing queue. When you
@@ -507,28 +610,25 @@ class CreateQueueInput(_SerdeShape):
       your messages explicitly.
 
       For more information, see [FIFO queue
-      logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
+    logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
       in the *Amazon SQS Developer Guide*.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication.
+    - `ContentBasedDeduplication` – Enables content-based deduplication.
       Valid values are `true` and `false`. For more information, see
       [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*. Note the following:
 
       - Every message must have a unique `MessageDeduplicationId`.
 
         - You may provide a `MessageDeduplicationId` explicitly.
-
         - If you aren't able to provide a `MessageDeduplicationId` and you
           enable `ContentBasedDeduplication` for your queue, Amazon SQS uses
           a SHA-256 hash to generate the `MessageDeduplicationId` using the
           body of the message (but not the attributes of the message).
-
         - If you don't provide a `MessageDeduplicationId` and the queue
           doesn't have `ContentBasedDeduplication` set, the action fails
           with an error.
-
         - If the queue has `ContentBasedDeduplication` set, your
           `MessageDeduplicationId` overrides the generated one.
 
@@ -545,11 +645,10 @@ class CreateQueueInput(_SerdeShape):
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -558,7 +657,6 @@ class CreateQueueInput(_SerdeShape):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for
@@ -579,12 +677,9 @@ class CreateQueueInput(_SerdeShape):
     When you use queue tags, keep the following guidelines in mind:
 
     - Adding more than 50 tags to a queue isn't recommended.
-
     - Tags don't have any semantic meaning. Amazon SQS interprets tags as
       character strings.
-
     - Tags are case-sensitive.
-
     - A new tag with a key identical to that of an existing tag overwrites
       the existing tag.
 
@@ -598,7 +693,7 @@ class CreateQueueInput(_SerdeShape):
 
         Cross-account permissions don't apply to this action. For more
         information, see [Grant cross-account permissions to a role and a
-        username](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-customer-managed-policy-examples.html#grant-cross-account-permissions-to-role-and-user-name)
+    username](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-customer-managed-policy-examples.html#grant-cross-account-permissions-to-role-and-user-name)
         in the *Amazon SQS Developer Guide*.
     """
 
@@ -610,10 +705,8 @@ class CreateQueueInputDict(TypedDict, total=False):
     The name of the new queue. The following limits apply to this name:
 
     - A queue name can have up to 80 characters.
-
     - Valid values: alphanumeric characters, hyphens (`-`), and underscores
       (`_`).
-
     - A FIFO queue name must end with the `.fifo` suffix.
 
     Queue URLs and names are case-sensitive.
@@ -625,16 +718,14 @@ class CreateQueueInputDict(TypedDict, total=False):
     The following lists the names, descriptions, and values of the special
     request parameters that the `CreateQueue` action uses:
 
-    - `DelaySeconds` -- The length of time, in seconds, for which the
+    - `DelaySeconds` – The length of time, in seconds, for which the
       delivery of all messages in the queue is delayed. Valid values: An
       integer from 0 to 900 seconds (15 minutes). Default: 0.
-
-    - `MaximumMessageSize` -- The limit of how many bytes a message can
+    - `MaximumMessageSize` – The limit of how many bytes a message can
       contain before Amazon SQS rejects it. Valid values: An integer from
       1,024 bytes (1 KiB) to 1,048,576 bytes (1 MiB). Default: 1,048,576
       bytes (1 MiB).
-
-    - `MessageRetentionPeriod` -- The length of time, in seconds, for which
+    - `MessageRetentionPeriod` – The length of time, in seconds, for which
       Amazon SQS retains a message. Valid values: An integer from 60 seconds
       (1 minute) to 1,209,600 seconds (14 days). Default: 345,600 (4 days).
       When you change a queue's attributes, the change can take up to 60
@@ -644,61 +735,55 @@ class CreateQueueInputDict(TypedDict, total=False):
       potentially causing them to be expired and deleted if the
       `MessageRetentionPeriod` is reduced below the age of existing
       messages.
-
-    - `Policy` -- The queue's policy. A valid Amazon Web Services policy.
-      For more information about policy structure, see [Overview of Amazon
-      Web Services IAM
-      Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
+    - `Policy` – The queue's policy. A valid Amazon Web Services policy. For
+      more information about policy structure, see [Overview of Amazon Web
+      Services IAM
+    Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
       in the *IAM User Guide*.
-
-    - `ReceiveMessageWaitTimeSeconds` -- The length of time, in seconds, for
-      which a ` ``ReceiveMessage`` ` action waits for a message to arrive.
-      Valid values: An integer from 0 to 20 (seconds). Default: 0.
-
-    - `VisibilityTimeout` -- The visibility timeout for the queue, in
+    - `ReceiveMessageWaitTimeSeconds` – The length of time, in seconds, for
+      which a ` ReceiveMessage ` action waits for a message to arrive. Valid
+      values: An integer from 0 to 20 (seconds). Default: 0.
+    - `VisibilityTimeout` – The visibility timeout for the queue, in
       seconds. Valid values: An integer from 0 to 43,200 (12 hours).
       Default: 30. For more information about the visibility timeout, see
       [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -714,38 +799,36 @@ class CreateQueueInputDict(TypedDict, total=False):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SQS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
       While the alias of the Amazon Web Services managed CMK for Amazon SQS
       is always `alias/aws/sqs`, the alias of a custom CMK can, for example,
-      be `alias/`*`MyAlias`*` `. For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+      be `alias/MyAlias `. For more examples, see
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `KmsDataKeyReusePeriodSeconds` -- The length of time, in seconds, for
+    - `KmsDataKeyReusePeriodSeconds` – The length of time, in seconds, for
       which Amazon SQS can reuse a [data
-      key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
       to encrypt or decrypt messages before calling KMS again. An integer
       representing seconds, between 60 seconds (1 minute) and 86,400 seconds
       (24 hours). Default: 300 (5 minutes). A shorter time period provides
       better security but results in more calls to KMS which might incur
       charges after Free Tier. For more information, see [How Does the Data
       Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work)
-
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work)
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attributes apply only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `FifoQueue` -- Designates a queue as FIFO. Valid values are `true` and
+    - `FifoQueue` – Designates a queue as FIFO. Valid values are `true` and
       `false`. If you don't specify the `FifoQueue` attribute, Amazon SQS
       creates a standard queue. You can provide this attribute only during
       queue creation. You can't change it for an existing queue. When you
@@ -753,28 +836,25 @@ class CreateQueueInputDict(TypedDict, total=False):
       your messages explicitly.
 
       For more information, see [FIFO queue
-      logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
+    logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
       in the *Amazon SQS Developer Guide*.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication.
+    - `ContentBasedDeduplication` – Enables content-based deduplication.
       Valid values are `true` and `false`. For more information, see
       [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*. Note the following:
 
       - Every message must have a unique `MessageDeduplicationId`.
 
         - You may provide a `MessageDeduplicationId` explicitly.
-
         - If you aren't able to provide a `MessageDeduplicationId` and you
           enable `ContentBasedDeduplication` for your queue, Amazon SQS uses
           a SHA-256 hash to generate the `MessageDeduplicationId` using the
           body of the message (but not the attributes of the message).
-
         - If you don't provide a `MessageDeduplicationId` and the queue
           doesn't have `ContentBasedDeduplication` set, the action fails
           with an error.
-
         - If the queue has `ContentBasedDeduplication` set, your
           `MessageDeduplicationId` overrides the generated one.
 
@@ -791,11 +871,10 @@ class CreateQueueInputDict(TypedDict, total=False):
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -804,7 +883,6 @@ class CreateQueueInputDict(TypedDict, total=False):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for
@@ -825,12 +903,9 @@ class CreateQueueInputDict(TypedDict, total=False):
     When you use queue tags, keep the following guidelines in mind:
 
     - Adding more than 50 tags to a queue isn't recommended.
-
     - Tags don't have any semantic meaning. Amazon SQS interprets tags as
       character strings.
-
     - Tags are case-sensitive.
-
     - A new tag with a key identical to that of an existing tag overwrites
       the existing tag.
 
@@ -844,7 +919,7 @@ class CreateQueueInputDict(TypedDict, total=False):
 
         Cross-account permissions don't apply to this action. For more
         information, see [Grant cross-account permissions to a role and a
-        username](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-customer-managed-policy-examples.html#grant-cross-account-permissions-to-role-and-user-name)
+    username](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-customer-managed-policy-examples.html#grant-cross-account-permissions-to-role-and-user-name)
         in the *Amazon SQS Developer Guide*.
     """
 
@@ -864,7 +939,7 @@ class CreateQueueOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteMessageBatchInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteMessageBatchInput structure."""
 
     queue_url: str | None = ...
     """
@@ -893,14 +968,14 @@ class DeleteMessageBatchInputDict(TypedDict, total=False):
 class DeleteMessageBatchOutput(_SerdeShape):
     """
     For each message in the batch, the response contains a
-    ` ``DeleteMessageBatchResultEntry`` ` tag if the message is deleted or a
-    ` ``BatchResultErrorEntry`` ` tag if the message can't be deleted.
+    ` DeleteMessageBatchResultEntry ` tag if the message is deleted or a
+    ` BatchResultErrorEntry ` tag if the message can't be deleted.
     """
 
     successful: list[DeleteMessageBatchResultEntry]
-    """A list of ` ``DeleteMessageBatchResultEntry`` ` items."""
+    """A list of ` DeleteMessageBatchResultEntry ` items."""
     failed: list[BatchResultErrorEntry]
-    """A list of ` ``BatchResultErrorEntry`` ` items."""
+    """A list of ` BatchResultErrorEntry ` items."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -921,8 +996,9 @@ class DeleteMessageBatchRequestEntry(_SerdeShape):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     receipt_handle: str
     """A receipt handle."""
@@ -938,22 +1014,23 @@ class DeleteMessageBatchRequestEntryDict(TypedDict, total=False):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     receipt_handle: Required[str]
     """A receipt handle."""
 
 @dataclass(kw_only=True)
 class DeleteMessageBatchResultEntry(_SerdeShape):
-    """Encloses the `Id` of an entry in ` ``DeleteMessageBatch``.`"""
+    """Encloses the `Id` of an entry in ` DeleteMessageBatch.`"""
 
     id: str
     """Represents a successfully deleted message."""
 
 @dataclass(kw_only=True)
 class DeleteMessageInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteMessageInput structure."""
 
     queue_url: str | None = ...
     """
@@ -990,7 +1067,7 @@ class DeleteMessageOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteQueueInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteQueueInput structure."""
 
     queue_url: str | None = ...
     """
@@ -1035,7 +1112,7 @@ class EmptyBatchRequest(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class GetQueueAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for GetQueueAttributesInput structure."""
 
     queue_url: str | None = ...
     """
@@ -1053,104 +1130,90 @@ class GetQueueAttributesInput(_SerdeShape):
 
     Note:
         In the future, new attributes might be added. If you write code that
-        calls this action, we recommend that you structure your code so that it
-        can handle new attributes gracefully.
+        calls this action, we recommend that you structure your code so that
+        it can handle new attributes gracefully.
 
     The following attributes are supported:
 
     Warning:
         The `ApproximateNumberOfMessagesDelayed`,
         `ApproximateNumberOfMessagesNotVisible`, and
-        `ApproximateNumberOfMessages` metrics may not achieve consistency until
-        at least 1 minute after the producers stop sending messages. This period
-        is required for the queue metadata to reach eventual consistency.
+        `ApproximateNumberOfMessages` metrics may not achieve consistency
+        until at least 1 minute after the producers stop sending messages.
+        This period is required for the queue metadata to reach eventual
+        consistency.
 
-    - `All` -- Returns all values.
-
-    - `ApproximateNumberOfMessages` -- Returns the approximate number of
+    - `All` – Returns all values.
+    - `ApproximateNumberOfMessages` – Returns the approximate number of
       messages available for retrieval from the queue.
-
-    - `ApproximateNumberOfMessagesDelayed` -- Returns the approximate number
+    - `ApproximateNumberOfMessagesDelayed` – Returns the approximate number
       of messages in the queue that are delayed and not available for
       reading immediately. This can happen when the queue is configured as a
       delay queue or when a message has been sent with a delay parameter.
-
-    - `ApproximateNumberOfMessagesNotVisible` -- Returns the approximate
+    - `ApproximateNumberOfMessagesNotVisible` – Returns the approximate
       number of messages that are in flight. Messages are considered to be
       *in flight* if they have been sent to a client but have not yet been
       deleted or have not yet reached the end of their visibility window.
-
-    - `CreatedTimestamp` -- Returns the time when the queue was created in
+    - `CreatedTimestamp` – Returns the time when the queue was created in
       seconds ([epoch time](http://en.wikipedia.org/wiki/Unix_time)).
-
-    - `DelaySeconds` -- Returns the default delay on the queue in seconds.
-
-    - `LastModifiedTimestamp` -- Returns the time when the queue was last
+    - `DelaySeconds` – Returns the default delay on the queue in seconds.
+    - `LastModifiedTimestamp` – Returns the time when the queue was last
       changed in seconds ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time)).
-
-    - `MaximumMessageSize` -- Returns the limit of how many bytes a message
+    - `MaximumMessageSize` – Returns the limit of how many bytes a message
       can contain before Amazon SQS rejects it.
-
-    - `MessageRetentionPeriod` -- Returns the length of time, in seconds,
-      for which Amazon SQS retains a message. When you change a queue's
+    - `MessageRetentionPeriod` – Returns the length of time, in seconds, for
+      which Amazon SQS retains a message. When you change a queue's
       attributes, the change can take up to 60 seconds for most of the
       attributes to propagate throughout the Amazon SQS system. Changes made
       to the `MessageRetentionPeriod` attribute can take up to 15 minutes
       and will impact existing messages in the queue potentially causing
       them to be expired and deleted if the `MessageRetentionPeriod` is
       reduced below the age of existing messages.
-
-    - `Policy` -- Returns the policy of the queue.
-
-    - `QueueArn` -- Returns the Amazon resource name (ARN) of the queue.
-
-    - `ReceiveMessageWaitTimeSeconds` -- Returns the length of time, in
+    - `Policy` – Returns the policy of the queue.
+    - `QueueArn` – Returns the Amazon resource name (ARN) of the queue.
+    - `ReceiveMessageWaitTimeSeconds` – Returns the length of time, in
       seconds, for which the `ReceiveMessage` action waits for a message to
       arrive.
-
-    - `VisibilityTimeout` -- Returns the visibility timeout for the queue.
+    - `VisibilityTimeout` – Returns the visibility timeout for the queue.
       For more information about the visibility timeout, see [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -1166,51 +1229,48 @@ class GetQueueAttributesInput(_SerdeShape):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- Returns the ID of an Amazon Web Services managed
+    - `KmsMasterKeyId` – Returns the ID of an Amazon Web Services managed
       customer master key (CMK) for Amazon SQS or a custom CMK. For more
       information, see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
-
-    - `KmsDataKeyReusePeriodSeconds` -- Returns the length of time, in
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    - `KmsDataKeyReusePeriodSeconds` – Returns the length of time, in
       seconds, for which Amazon SQS can reuse a data key to encrypt or
       decrypt messages before calling KMS again. For more information, see
       [How Does the Data Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
-
-    - `SqsManagedSseEnabled` -- Returns information about whether the queue
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
+    - `SqsManagedSseEnabled` – Returns information about whether the queue
       is using SSE-SQS encryption using SQS owned encryption keys. Only one
       server-side encryption option is supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attributes apply only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `FifoQueue` -- Returns information about whether the queue is FIFO.
-      For more information, see [FIFO queue
-      logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
+    - `FifoQueue` – Returns information about whether the queue is FIFO. For
+      more information, see [FIFO queue
+    logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
       in the *Amazon SQS Developer Guide*.
 
       Note:
-        To determine whether a queue is
-        [FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html),
-        you can check whether `QueueName` ends with the `.fifo` suffix.
+          To determine whether a queue is
+    [FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html),
+          you can check whether `QueueName` ends with the `.fifo` suffix.
 
-    - `ContentBasedDeduplication` -- Returns whether content-based
+    - `ContentBasedDeduplication` – Returns whether content-based
       deduplication is enabled for the queue. For more information, see
       [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -1219,7 +1279,6 @@ class GetQueueAttributesInput(_SerdeShape):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for
@@ -1250,104 +1309,90 @@ class GetQueueAttributesInputDict(TypedDict, total=False):
 
     Note:
         In the future, new attributes might be added. If you write code that
-        calls this action, we recommend that you structure your code so that it
-        can handle new attributes gracefully.
+        calls this action, we recommend that you structure your code so that
+        it can handle new attributes gracefully.
 
     The following attributes are supported:
 
     Warning:
         The `ApproximateNumberOfMessagesDelayed`,
         `ApproximateNumberOfMessagesNotVisible`, and
-        `ApproximateNumberOfMessages` metrics may not achieve consistency until
-        at least 1 minute after the producers stop sending messages. This period
-        is required for the queue metadata to reach eventual consistency.
+        `ApproximateNumberOfMessages` metrics may not achieve consistency
+        until at least 1 minute after the producers stop sending messages.
+        This period is required for the queue metadata to reach eventual
+        consistency.
 
-    - `All` -- Returns all values.
-
-    - `ApproximateNumberOfMessages` -- Returns the approximate number of
+    - `All` – Returns all values.
+    - `ApproximateNumberOfMessages` – Returns the approximate number of
       messages available for retrieval from the queue.
-
-    - `ApproximateNumberOfMessagesDelayed` -- Returns the approximate number
+    - `ApproximateNumberOfMessagesDelayed` – Returns the approximate number
       of messages in the queue that are delayed and not available for
       reading immediately. This can happen when the queue is configured as a
       delay queue or when a message has been sent with a delay parameter.
-
-    - `ApproximateNumberOfMessagesNotVisible` -- Returns the approximate
+    - `ApproximateNumberOfMessagesNotVisible` – Returns the approximate
       number of messages that are in flight. Messages are considered to be
       *in flight* if they have been sent to a client but have not yet been
       deleted or have not yet reached the end of their visibility window.
-
-    - `CreatedTimestamp` -- Returns the time when the queue was created in
+    - `CreatedTimestamp` – Returns the time when the queue was created in
       seconds ([epoch time](http://en.wikipedia.org/wiki/Unix_time)).
-
-    - `DelaySeconds` -- Returns the default delay on the queue in seconds.
-
-    - `LastModifiedTimestamp` -- Returns the time when the queue was last
+    - `DelaySeconds` – Returns the default delay on the queue in seconds.
+    - `LastModifiedTimestamp` – Returns the time when the queue was last
       changed in seconds ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time)).
-
-    - `MaximumMessageSize` -- Returns the limit of how many bytes a message
+    - `MaximumMessageSize` – Returns the limit of how many bytes a message
       can contain before Amazon SQS rejects it.
-
-    - `MessageRetentionPeriod` -- Returns the length of time, in seconds,
-      for which Amazon SQS retains a message. When you change a queue's
+    - `MessageRetentionPeriod` – Returns the length of time, in seconds, for
+      which Amazon SQS retains a message. When you change a queue's
       attributes, the change can take up to 60 seconds for most of the
       attributes to propagate throughout the Amazon SQS system. Changes made
       to the `MessageRetentionPeriod` attribute can take up to 15 minutes
       and will impact existing messages in the queue potentially causing
       them to be expired and deleted if the `MessageRetentionPeriod` is
       reduced below the age of existing messages.
-
-    - `Policy` -- Returns the policy of the queue.
-
-    - `QueueArn` -- Returns the Amazon resource name (ARN) of the queue.
-
-    - `ReceiveMessageWaitTimeSeconds` -- Returns the length of time, in
+    - `Policy` – Returns the policy of the queue.
+    - `QueueArn` – Returns the Amazon resource name (ARN) of the queue.
+    - `ReceiveMessageWaitTimeSeconds` – Returns the length of time, in
       seconds, for which the `ReceiveMessage` action waits for a message to
       arrive.
-
-    - `VisibilityTimeout` -- Returns the visibility timeout for the queue.
+    - `VisibilityTimeout` – Returns the visibility timeout for the queue.
       For more information about the visibility timeout, see [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -1363,51 +1408,48 @@ class GetQueueAttributesInputDict(TypedDict, total=False):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- Returns the ID of an Amazon Web Services managed
+    - `KmsMasterKeyId` – Returns the ID of an Amazon Web Services managed
       customer master key (CMK) for Amazon SQS or a custom CMK. For more
       information, see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
-
-    - `KmsDataKeyReusePeriodSeconds` -- Returns the length of time, in
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    - `KmsDataKeyReusePeriodSeconds` – Returns the length of time, in
       seconds, for which Amazon SQS can reuse a data key to encrypt or
       decrypt messages before calling KMS again. For more information, see
       [How Does the Data Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
-
-    - `SqsManagedSseEnabled` -- Returns information about whether the queue
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
+    - `SqsManagedSseEnabled` – Returns information about whether the queue
       is using SSE-SQS encryption using SQS owned encryption keys. Only one
       server-side encryption option is supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attributes apply only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `FifoQueue` -- Returns information about whether the queue is FIFO.
-      For more information, see [FIFO queue
-      logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
+    - `FifoQueue` – Returns information about whether the queue is FIFO. For
+      more information, see [FIFO queue
+    logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
       in the *Amazon SQS Developer Guide*.
 
       Note:
-        To determine whether a queue is
-        [FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html),
-        you can check whether `QueueName` ends with the `.fifo` suffix.
+          To determine whether a queue is
+    [FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html),
+          you can check whether `QueueName` ends with the `.fifo` suffix.
 
-    - `ContentBasedDeduplication` -- Returns whether content-based
+    - `ContentBasedDeduplication` – Returns whether content-based
       deduplication is enabled for the queue. For more information, see
       [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -1416,7 +1458,6 @@ class GetQueueAttributesInputDict(TypedDict, total=False):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for
@@ -1616,7 +1657,6 @@ class KmsInvalidKeyUsage(ServiceError, _SerdeShape):
 
     - The KeyUsage value of the KMS key is incompatible with the API
       operation.
-
     - The encryption algorithm or signing algorithm specified for the
       operation is incompatible with the type of key material in the KMS key
       (KeySpec).
@@ -1689,7 +1729,7 @@ class KmsThrottled(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class ListDeadLetterSourceQueuesInput(_SerdeShape):
-    """"""
+    """Dataclass for ListDeadLetterSourceQueuesInput structure."""
 
     queue_url: str | None = ...
     """
@@ -1838,7 +1878,7 @@ class ListMessageMoveTasksResultEntry(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ListQueuesInput(_SerdeShape):
-    """"""
+    """Dataclass for ListQueuesInput structure."""
 
     queue_name_prefix: str | None = ...
     """
@@ -1947,21 +1987,15 @@ class Message(_SerdeShape):
     """The message's contents (not URL-encoded)."""
     attributes: dict[str, str] | None = ...
     """
-    A map of the attributes requested in ` ``ReceiveMessage`` ` to their
+    A map of the attributes requested in ` ReceiveMessage ` to their
     respective values. Supported attributes:
 
     - `ApproximateReceiveCount`
-
     - `ApproximateFirstReceiveTimestamp`
-
     - `MessageDeduplicationId`
-
     - `MessageGroupId`
-
     - `SenderId`
-
     - `SentTimestamp`
-
     - `SequenceNumber`
 
     `ApproximateFirstReceiveTimestamp` and `SentTimestamp` are each returned
@@ -1989,7 +2023,7 @@ class MessageAttributeValue(_SerdeShape):
     """
     The user-specified message attribute value. For string data types, the
     `Value` attribute has the same restrictions on the content as the
-    message body. For more information, see ` ``SendMessage``.`
+    message body. For more information, see ` SendMessage.`
 
     `Name`, `type`, `value` and the message body must not be empty or null.
     All parts of the message attribute, including `Name`, `Type`, and
@@ -2086,7 +2120,7 @@ class MessageSystemAttributeValue(_SerdeShape):
     """
     The user-specified message system attribute value. For string data
     types, the `Value` attribute has the same restrictions on the content as
-    the message body. For more information, see ` ``SendMessage``.`
+    the message body. For more information, see ` SendMessage.`
 
     `Name`, `type`, `value` and the message body must not be empty or null.
     """
@@ -2183,7 +2217,7 @@ class PurgeQueueInProgress(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class PurgeQueueInput(_SerdeShape):
-    """"""
+    """Dataclass for PurgeQueueInput structure."""
 
     queue_url: str | None = ...
     """
@@ -2311,93 +2345,91 @@ class ReceiveMessageInput(_SerdeShape):
     attribute_names: list[str] | None = ...
     """
     Warning:
-        This parameter has been discontinued but will be supported for backward
-        compatibility. To provide attribute names, you are encouraged to use
-        `MessageSystemAttributeNames`.
+        This parameter has been discontinued but will be supported for
+        backward compatibility. To provide attribute names, you are
+        encouraged to use `MessageSystemAttributeNames`.
 
     A list of attributes that need to be returned along with each message.
     These attributes include:
 
-    - `All` -- Returns all values.
+    - `All` – Returns all values.
 
-    - `ApproximateFirstReceiveTimestamp` -- Returns the time the message was
+    - `ApproximateFirstReceiveTimestamp` – Returns the time the message was
       first received from the queue ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time) in milliseconds).
 
-    - `ApproximateReceiveCount` -- Returns the number of times a message has
+    - `ApproximateReceiveCount` – Returns the number of times a message has
       been received across all queues but not deleted.
 
-    - `AWSTraceHeader` -- Returns the X-Ray trace header string.
+    - `AWSTraceHeader` – Returns the X-Ray trace header string.
 
     - `SenderId`
 
       - For a user, returns the user ID, for example
         `ABCDEFGHI1JKLMNOPQ23R`.
-
       - For an IAM role, returns the IAM role ID, for example
         `ABCDE1F2GH3I4JK5LMNOP:i-a123b456`.
 
-    - `SentTimestamp` -- Returns the time the message was sent to the queue
+    - `SentTimestamp` – Returns the time the message was sent to the queue
       ([epoch time](http://en.wikipedia.org/wiki/Unix_time) in
       milliseconds).
 
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
-    - `MessageDeduplicationId` -- Returns the value provided by the producer
-      that calls the ` ``SendMessage`` ` action.
+    - `MessageDeduplicationId` – Returns the value provided by the producer
+      that calls the ` SendMessage ` action.
 
-    - `MessageGroupId` -- Returns the value provided by the producer that
-      calls the ` ``SendMessage`` ` action.
+    - `MessageGroupId` – Returns the value provided by the producer that
+      calls the ` SendMessage ` action.
 
-    - `SequenceNumber` -- Returns the value provided by Amazon SQS.
+    - `SequenceNumber` – Returns the value provided by Amazon SQS.
     """
     message_system_attribute_names: list[str] | None = ...
     """
     A list of attributes that need to be returned along with each message.
     These attributes include:
 
-    - `All` -- Returns all values.
+    - `All` – Returns all values.
 
-    - `ApproximateFirstReceiveTimestamp` -- Returns the time the message was
+    - `ApproximateFirstReceiveTimestamp` – Returns the time the message was
       first received from the queue ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time) in milliseconds).
 
-    - `ApproximateReceiveCount` -- Returns the number of times a message has
+    - `ApproximateReceiveCount` – Returns the number of times a message has
       been received across all queues but not deleted.
 
-    - `AWSTraceHeader` -- Returns the X-Ray trace header string.
+    - `AWSTraceHeader` – Returns the X-Ray trace header string.
 
     - `SenderId`
 
       - For a user, returns the user ID, for example
         `ABCDEFGHI1JKLMNOPQ23R`.
-
       - For an IAM role, returns the IAM role ID, for example
         `ABCDE1F2GH3I4JK5LMNOP:i-a123b456`.
 
-    - `SentTimestamp` -- Returns the time the message was sent to the queue
+    - `SentTimestamp` – Returns the time the message was sent to the queue
       ([epoch time](http://en.wikipedia.org/wiki/Unix_time) in
       milliseconds).
 
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
-    - `MessageDeduplicationId` -- Returns the value provided by the producer
-      that calls the ` ``SendMessage`` ` action.
+    - `MessageDeduplicationId` – Returns the value provided by the producer
+      that calls the ` SendMessage ` action.
 
-    - `MessageGroupId` -- Returns the value provided by the producer that
-      calls the ` ``SendMessage`` ` action.
+    - `MessageGroupId` – Returns the value provided by the producer that
+      calls the ` SendMessage ` action.
 
-    - `SequenceNumber` -- Returns the value provided by Amazon SQS.
+    - `SequenceNumber` – Returns the value provided by Amazon SQS.
     """
     message_attribute_names: list[str] | None = ...
     """
@@ -2405,16 +2437,12 @@ class ReceiveMessageInput(_SerdeShape):
 
     - The name can contain alphanumeric characters and the underscore (`_`),
       hyphen (`-`), and period (`.`).
-
     - The name is case-sensitive and must be unique among all attribute
       names for the message.
-
     - The name must not start with AWS-reserved prefixes such as `AWS.` or
       `Amazon.` (or any casing variants).
-
     - The name must not start or end with a period (`.`), and it should not
       have periods in succession (`..`).
-
     - The name can be up to 256 characters long.
 
     When using `ReceiveMessage`, you can send a list of attribute names to
@@ -2443,16 +2471,13 @@ class ReceiveMessageInput(_SerdeShape):
       message simultaneously. If the message is not deleted or its
       visibility timeout is not extended before the timeout expires, it
       becomes visible again and can be retrieved by other consumers.
-
     - Setting an appropriate visibility timeout is crucial. If it's too
       short, the message might become visible again before processing is
-      complete, leading to duplicate processing. If it's too long, it
-      delays the reprocessing of messages if the initial processing fails.
-
+      complete, leading to duplicate processing. If it's too long, it delays
+      the reprocessing of messages if the initial processing fails.
     - You can adjust the visibility timeout using the `--visibility-timeout`
       parameter in the `receive-message` command to match the processing
       time required by your application.
-
     - A message that isn't deleted or a message whose visibility isn't
       extended before the visibility timeout expires counts as a failed
       receive. Depending on the configuration of the queue, the message
@@ -2474,11 +2499,11 @@ class ReceiveMessageInput(_SerdeShape):
     Warning:
         To avoid HTTP errors, ensure that the HTTP response timeout for
         `ReceiveMessage` requests is longer than the `WaitTimeSeconds`
-        parameter. For example, with the Java SDK, you can set HTTP transport
-        settings using the
-        [NettyNioAsyncHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/nio/netty/NettyNioAsyncHttpClient.html)
+        parameter. For example, with the Java SDK, you can set HTTP
+        transport settings using the
+    [NettyNioAsyncHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/nio/netty/NettyNioAsyncHttpClient.html)
         for asynchronous clients, or the
-        [ApacheHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/apache/ApacheHttpClient.html)
+    [ApacheHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/apache/ApacheHttpClient.html)
         for synchronous clients.
     """
     receive_request_attempt_id: str | None = ...
@@ -2505,20 +2530,21 @@ class ReceiveMessageInput(_SerdeShape):
       `ReceiveRequestAttemptId` return the same messages and receipt
       handles. If a retry occurs within the deduplication interval, it
       resets the visibility timeout. For more information, see [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
       Warning:
-        If a caller of the `ReceiveMessage` action still processes messages
-        when the visibility timeout expires and messages become visible,
-        another worker consuming from the same queue can receive the same
-        messages and therefore process duplicates. Also, if a consumer whose
-        message processing time is longer than the visibility timeout tries to
-        delete the processed messages, the action fails with an error.
+          If a caller of the `ReceiveMessage` action still processes
+          messages when the visibility timeout expires and messages become
+          visible, another worker consuming from the same queue can receive
+          the same messages and therefore process duplicates. Also, if a
+          consumer whose message processing time is longer than the
+          visibility timeout tries to delete the processed messages, the
+          action fails with an error.
 
-        To mitigate this effect, ensure that your application observes a safe
-        threshold before the visibility timeout expires and extend the
-        visibility timeout as necessary.
+          To mitigate this effect, ensure that your application observes a
+          safe threshold before the visibility timeout expires and extend
+          the visibility timeout as necessary.
 
     - While messages with a particular `MessageGroupId` are invisible, no
       more messages belonging to the same `MessageGroupId` are returned
@@ -2533,7 +2559,7 @@ class ReceiveMessageInput(_SerdeShape):
 
     The maximum length of `ReceiveRequestAttemptId` is 128 characters.
     `ReceiveRequestAttemptId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `ReceiveRequestAttemptId`, see [Using the
     ReceiveRequestAttemptId Request
@@ -2553,93 +2579,91 @@ class ReceiveMessageInputDict(TypedDict, total=False):
     attribute_names: Sequence[str] | None
     """
     Warning:
-        This parameter has been discontinued but will be supported for backward
-        compatibility. To provide attribute names, you are encouraged to use
-        `MessageSystemAttributeNames`.
+        This parameter has been discontinued but will be supported for
+        backward compatibility. To provide attribute names, you are
+        encouraged to use `MessageSystemAttributeNames`.
 
     A list of attributes that need to be returned along with each message.
     These attributes include:
 
-    - `All` -- Returns all values.
+    - `All` – Returns all values.
 
-    - `ApproximateFirstReceiveTimestamp` -- Returns the time the message was
+    - `ApproximateFirstReceiveTimestamp` – Returns the time the message was
       first received from the queue ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time) in milliseconds).
 
-    - `ApproximateReceiveCount` -- Returns the number of times a message has
+    - `ApproximateReceiveCount` – Returns the number of times a message has
       been received across all queues but not deleted.
 
-    - `AWSTraceHeader` -- Returns the X-Ray trace header string.
+    - `AWSTraceHeader` – Returns the X-Ray trace header string.
 
     - `SenderId`
 
       - For a user, returns the user ID, for example
         `ABCDEFGHI1JKLMNOPQ23R`.
-
       - For an IAM role, returns the IAM role ID, for example
         `ABCDE1F2GH3I4JK5LMNOP:i-a123b456`.
 
-    - `SentTimestamp` -- Returns the time the message was sent to the queue
+    - `SentTimestamp` – Returns the time the message was sent to the queue
       ([epoch time](http://en.wikipedia.org/wiki/Unix_time) in
       milliseconds).
 
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
-    - `MessageDeduplicationId` -- Returns the value provided by the producer
-      that calls the ` ``SendMessage`` ` action.
+    - `MessageDeduplicationId` – Returns the value provided by the producer
+      that calls the ` SendMessage ` action.
 
-    - `MessageGroupId` -- Returns the value provided by the producer that
-      calls the ` ``SendMessage`` ` action.
+    - `MessageGroupId` – Returns the value provided by the producer that
+      calls the ` SendMessage ` action.
 
-    - `SequenceNumber` -- Returns the value provided by Amazon SQS.
+    - `SequenceNumber` – Returns the value provided by Amazon SQS.
     """
     message_system_attribute_names: Sequence[str] | None
     """
     A list of attributes that need to be returned along with each message.
     These attributes include:
 
-    - `All` -- Returns all values.
+    - `All` – Returns all values.
 
-    - `ApproximateFirstReceiveTimestamp` -- Returns the time the message was
+    - `ApproximateFirstReceiveTimestamp` – Returns the time the message was
       first received from the queue ([epoch
       time](http://en.wikipedia.org/wiki/Unix_time) in milliseconds).
 
-    - `ApproximateReceiveCount` -- Returns the number of times a message has
+    - `ApproximateReceiveCount` – Returns the number of times a message has
       been received across all queues but not deleted.
 
-    - `AWSTraceHeader` -- Returns the X-Ray trace header string.
+    - `AWSTraceHeader` – Returns the X-Ray trace header string.
 
     - `SenderId`
 
       - For a user, returns the user ID, for example
         `ABCDEFGHI1JKLMNOPQ23R`.
-
       - For an IAM role, returns the IAM role ID, for example
         `ABCDE1F2GH3I4JK5LMNOP:i-a123b456`.
 
-    - `SentTimestamp` -- Returns the time the message was sent to the queue
+    - `SentTimestamp` – Returns the time the message was sent to the queue
       ([epoch time](http://en.wikipedia.org/wiki/Unix_time) in
       milliseconds).
 
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
-    - `MessageDeduplicationId` -- Returns the value provided by the producer
-      that calls the ` ``SendMessage`` ` action.
+    - `MessageDeduplicationId` – Returns the value provided by the producer
+      that calls the ` SendMessage ` action.
 
-    - `MessageGroupId` -- Returns the value provided by the producer that
-      calls the ` ``SendMessage`` ` action.
+    - `MessageGroupId` – Returns the value provided by the producer that
+      calls the ` SendMessage ` action.
 
-    - `SequenceNumber` -- Returns the value provided by Amazon SQS.
+    - `SequenceNumber` – Returns the value provided by Amazon SQS.
     """
     message_attribute_names: Sequence[str] | None
     """
@@ -2647,16 +2671,12 @@ class ReceiveMessageInputDict(TypedDict, total=False):
 
     - The name can contain alphanumeric characters and the underscore (`_`),
       hyphen (`-`), and period (`.`).
-
     - The name is case-sensitive and must be unique among all attribute
       names for the message.
-
     - The name must not start with AWS-reserved prefixes such as `AWS.` or
       `Amazon.` (or any casing variants).
-
     - The name must not start or end with a period (`.`), and it should not
       have periods in succession (`..`).
-
     - The name can be up to 256 characters long.
 
     When using `ReceiveMessage`, you can send a list of attribute names to
@@ -2685,16 +2705,13 @@ class ReceiveMessageInputDict(TypedDict, total=False):
       message simultaneously. If the message is not deleted or its
       visibility timeout is not extended before the timeout expires, it
       becomes visible again and can be retrieved by other consumers.
-
     - Setting an appropriate visibility timeout is crucial. If it's too
       short, the message might become visible again before processing is
-      complete, leading to duplicate processing. If it's too long, it
-      delays the reprocessing of messages if the initial processing fails.
-
+      complete, leading to duplicate processing. If it's too long, it delays
+      the reprocessing of messages if the initial processing fails.
     - You can adjust the visibility timeout using the `--visibility-timeout`
       parameter in the `receive-message` command to match the processing
       time required by your application.
-
     - A message that isn't deleted or a message whose visibility isn't
       extended before the visibility timeout expires counts as a failed
       receive. Depending on the configuration of the queue, the message
@@ -2716,11 +2733,11 @@ class ReceiveMessageInputDict(TypedDict, total=False):
     Warning:
         To avoid HTTP errors, ensure that the HTTP response timeout for
         `ReceiveMessage` requests is longer than the `WaitTimeSeconds`
-        parameter. For example, with the Java SDK, you can set HTTP transport
-        settings using the
-        [NettyNioAsyncHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/nio/netty/NettyNioAsyncHttpClient.html)
+        parameter. For example, with the Java SDK, you can set HTTP
+        transport settings using the
+    [NettyNioAsyncHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/nio/netty/NettyNioAsyncHttpClient.html)
         for asynchronous clients, or the
-        [ApacheHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/apache/ApacheHttpClient.html)
+    [ApacheHttpClient](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/http/apache/ApacheHttpClient.html)
         for synchronous clients.
     """
     receive_request_attempt_id: str | None
@@ -2747,20 +2764,21 @@ class ReceiveMessageInputDict(TypedDict, total=False):
       `ReceiveRequestAttemptId` return the same messages and receipt
       handles. If a retry occurs within the deduplication interval, it
       resets the visibility timeout. For more information, see [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
       Warning:
-        If a caller of the `ReceiveMessage` action still processes messages
-        when the visibility timeout expires and messages become visible,
-        another worker consuming from the same queue can receive the same
-        messages and therefore process duplicates. Also, if a consumer whose
-        message processing time is longer than the visibility timeout tries to
-        delete the processed messages, the action fails with an error.
+          If a caller of the `ReceiveMessage` action still processes
+          messages when the visibility timeout expires and messages become
+          visible, another worker consuming from the same queue can receive
+          the same messages and therefore process duplicates. Also, if a
+          consumer whose message processing time is longer than the
+          visibility timeout tries to delete the processed messages, the
+          action fails with an error.
 
-        To mitigate this effect, ensure that your application observes a safe
-        threshold before the visibility timeout expires and extend the
-        visibility timeout as necessary.
+          To mitigate this effect, ensure that your application observes a
+          safe threshold before the visibility timeout expires and extend
+          the visibility timeout as necessary.
 
     - While messages with a particular `MessageGroupId` are invisible, no
       more messages belonging to the same `MessageGroupId` are returned
@@ -2775,7 +2793,7 @@ class ReceiveMessageInputDict(TypedDict, total=False):
 
     The maximum length of `ReceiveRequestAttemptId` is 128 characters.
     `ReceiveRequestAttemptId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `ReceiveRequestAttemptId`, see [Using the
     ReceiveRequestAttemptId Request
@@ -2799,7 +2817,7 @@ class ReceiveMessageOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RemovePermissionInput(_SerdeShape):
-    """"""
+    """Dataclass for RemovePermissionInput structure."""
 
     queue_url: str | None = ...
     """
@@ -2810,7 +2828,7 @@ class RemovePermissionInput(_SerdeShape):
     label: str | None = ...
     """
     The identification of the permission to remove. This is the label added
-    using the ` ``AddPermission`` ` action.
+    using the ` AddPermission ` action.
     """
 
 class RemovePermissionInputDict(TypedDict, total=False):
@@ -2825,7 +2843,7 @@ class RemovePermissionInputDict(TypedDict, total=False):
     label: Required[str]
     """
     The identification of the permission to remove. This is the label added
-    using the ` ``AddPermission`` ` action.
+    using the ` AddPermission ` action.
     """
 
 @dataclass(kw_only=True)
@@ -2847,10 +2865,9 @@ class RequestThrottled(ServiceError, _SerdeShape):
 
     - Exceeds the permitted request rate for the queue or for the recipient
       of the request.
-
     - Ensure that the request rate is within the Amazon SQS limits for
       sending messages. For more information, see [Amazon SQS
-      quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-quotas.html#quotas-requests)
+    quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-quotas.html#quotas-requests)
       in the *Amazon SQS Developer Guide*.
     """
 
@@ -2876,7 +2893,7 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class SendMessageBatchInput(_SerdeShape):
-    """"""
+    """Dataclass for SendMessageBatchInput structure."""
 
     queue_url: str | None = ...
     """
@@ -2885,7 +2902,7 @@ class SendMessageBatchInput(_SerdeShape):
     Queue URLs and names are case-sensitive.
     """
     entries: list[SendMessageBatchRequestEntry] | None = ...
-    """A list of ` ``SendMessageBatchRequestEntry`` ` items."""
+    """A list of ` SendMessageBatchRequestEntry ` items."""
 
 class SendMessageBatchInputDict(TypedDict, total=False):
     """Dictionary form of `SendMessageBatchInput`."""
@@ -2899,22 +2916,22 @@ class SendMessageBatchInputDict(TypedDict, total=False):
     entries: Required[
         Sequence[SendMessageBatchRequestEntry | SendMessageBatchRequestEntryDict]
     ]
-    """A list of ` ``SendMessageBatchRequestEntry`` ` items."""
+    """A list of ` SendMessageBatchRequestEntry ` items."""
 
 @dataclass(kw_only=True)
 class SendMessageBatchOutput(_SerdeShape):
     """
     For each message in the batch, the response contains a
-    ` ``SendMessageBatchResultEntry`` ` tag if the message succeeds or a
-    ` ``BatchResultErrorEntry`` ` tag if the message fails.
+    ` SendMessageBatchResultEntry ` tag if the message succeeds or a
+    ` BatchResultErrorEntry ` tag if the message fails.
     """
 
     successful: list[SendMessageBatchResultEntry]
-    """A list of ` ``SendMessageBatchResultEntry`` ` items."""
+    """A list of ` SendMessageBatchResultEntry ` items."""
     failed: list[BatchResultErrorEntry]
     """
-    A list of ` ``BatchResultErrorEntry`` ` items with error details about
-    each message that can't be enqueued.
+    A list of ` BatchResultErrorEntry ` items with error details about each
+    message that can't be enqueued.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2936,8 +2953,9 @@ class SendMessageBatchRequestEntry(_SerdeShape):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     message_body: str
     """The body of the message."""
@@ -2950,8 +2968,8 @@ class SendMessageBatchRequestEntry(_SerdeShape):
     the queue is applied.
 
     Note:
-        When you set `FifoQueue`, you can't set `DelaySeconds` per message. You
-        can set this parameter only on a queue level.
+        When you set `FifoQueue`, you can't set `DelaySeconds` per message.
+        You can set this parameter only on a queue level.
     """
     message_attributes: dict[str, MessageAttributeValue] | None = ...
     """
@@ -2967,11 +2985,10 @@ class SendMessageBatchRequestEntry(_SerdeShape):
 
     Warning:
         - Currently, the only supported message system attribute is
-        `AWSTraceHeader`. Its type must be `String` and its value must be a
-        correctly formatted X-Ray trace header string.
-
+          `AWSTraceHeader`. Its type must be `String` and its value must be
+          a correctly formatted X-Ray trace header string.
         - The size of a message system attribute doesn't count towards the
-        total size of a message.
+          total size of a message.
     """
     message_deduplication_id: str | None = ...
     """
@@ -2988,16 +3005,13 @@ class SendMessageBatchRequestEntry(_SerdeShape):
     - Every message must have a unique `MessageDeduplicationId`,
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your queue, Amazon SQS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the queue
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the queue has `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -3012,19 +3026,20 @@ class SendMessageBatchRequestEntry(_SerdeShape):
       delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SQS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SQS can't detect duplicate
+        messages.
 
-        Amazon SQS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SQS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
 
     The length of `MessageDeduplicationId` is 128 characters.
     `MessageDeduplicationId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `MessageDeduplicationId`, see [Using the
     MessageDeduplicationId
@@ -3074,7 +3089,7 @@ class SendMessageBatchRequestEntry(_SerdeShape):
 
     The length of `MessageGroupId` is 128 characters. Valid values:
     alphanumeric characters and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For best practices of using `MessageGroupId`, see [Using the
     MessageGroupId
@@ -3093,8 +3108,9 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
     Note:
         The `Id`s of a batch request need to be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     message_body: Required[str]
     """The body of the message."""
@@ -3107,8 +3123,8 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
     the queue is applied.
 
     Note:
-        When you set `FifoQueue`, you can't set `DelaySeconds` per message. You
-        can set this parameter only on a queue level.
+        When you set `FifoQueue`, you can't set `DelaySeconds` per message.
+        You can set this parameter only on a queue level.
     """
     message_attributes: (
         Mapping[str, MessageAttributeValue | MessageAttributeValueDict] | None
@@ -3129,11 +3145,10 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
 
     Warning:
         - Currently, the only supported message system attribute is
-        `AWSTraceHeader`. Its type must be `String` and its value must be a
-        correctly formatted X-Ray trace header string.
-
+          `AWSTraceHeader`. Its type must be `String` and its value must be
+          a correctly formatted X-Ray trace header string.
         - The size of a message system attribute doesn't count towards the
-        total size of a message.
+          total size of a message.
     """
     message_deduplication_id: str | None
     """
@@ -3150,16 +3165,13 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
     - Every message must have a unique `MessageDeduplicationId`,
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your queue, Amazon SQS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the queue
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the queue has `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -3174,19 +3186,20 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
       delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SQS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SQS can't detect duplicate
+        messages.
 
-        Amazon SQS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SQS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
 
     The length of `MessageDeduplicationId` is 128 characters.
     `MessageDeduplicationId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `MessageDeduplicationId`, see [Using the
     MessageDeduplicationId
@@ -3236,7 +3249,7 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
 
     The length of `MessageGroupId` is 128 characters. Valid values:
     alphanumeric characters and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For best practices of using `MessageGroupId`, see [Using the
     MessageGroupId
@@ -3248,7 +3261,7 @@ class SendMessageBatchRequestEntryDict(TypedDict, total=False):
 class SendMessageBatchResultEntry(_SerdeShape):
     """
     Encloses a `MessageId` for a successfully-enqueued message in a
-    ` ``SendMessageBatch``.`
+    ` SendMessageBatch.`
     """
 
     id: str
@@ -3292,7 +3305,7 @@ class SendMessageBatchResultEntry(_SerdeShape):
 
 @dataclass(kw_only=True)
 class SendMessageInput(_SerdeShape):
-    """"""
+    """Dataclass for SendMessageInput structure."""
 
     queue_url: str | None = ...
     """
@@ -3307,17 +3320,17 @@ class SendMessageInput(_SerdeShape):
 
     Warning:
         A message can include only XML, JSON, and unformatted text. The
-        following Unicode characters are allowed. For more information, see the
-        [W3C specification for
+        following Unicode characters are allowed. For more information, see
+        the [W3C specification for
         characters](http://www.w3.org/TR/REC-xml/#charsets).
 
         `#x9` | `#xA` | `#xD` | `#x20` to `#xD7FF` | `#xE000` to `#xFFFD` |
         `#x10000` to `#x10FFFF`
 
         If a message contains characters outside the allowed set, Amazon SQS
-        rejects the message and returns an InvalidMessageContents error. Ensure
-        that your message body includes only valid characters to avoid this
-        exception.
+        rejects the message and returns an InvalidMessageContents error.
+        Ensure that your message body includes only valid characters to
+        avoid this exception.
     """
     delay_seconds: int | None = ...
     """
@@ -3328,8 +3341,8 @@ class SendMessageInput(_SerdeShape):
     the queue applies.
 
     Note:
-        When you set `FifoQueue`, you can't set `DelaySeconds` per message. You
-        can set this parameter only on a queue level.
+        When you set `FifoQueue`, you can't set `DelaySeconds` per message.
+        You can set this parameter only on a queue level.
     """
     message_attributes: dict[str, MessageAttributeValue] | None = ...
     """
@@ -3345,11 +3358,10 @@ class SendMessageInput(_SerdeShape):
 
     Warning:
         - Currently, the only supported message system attribute is
-        `AWSTraceHeader`. Its type must be `String` and its value must be a
-        correctly formatted X-Ray trace header string.
-
+          `AWSTraceHeader`. Its type must be `String` and its value must be
+          a correctly formatted X-Ray trace header string.
         - The size of a message system attribute doesn't count towards the
-        total size of a message.
+          total size of a message.
     """
     message_deduplication_id: str | None = ...
     """
@@ -3366,16 +3378,13 @@ class SendMessageInput(_SerdeShape):
     - Every message must have a unique `MessageDeduplicationId`,
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your queue, Amazon SQS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the queue
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the queue has `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -3390,19 +3399,20 @@ class SendMessageInput(_SerdeShape):
       delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SQS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SQS can't detect duplicate
+        messages.
 
-        Amazon SQS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SQS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
 
     The maximum length of `MessageDeduplicationId` is 128 characters.
     `MessageDeduplicationId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `MessageDeduplicationId`, see [Using the
     MessageDeduplicationId
@@ -3452,7 +3462,7 @@ class SendMessageInput(_SerdeShape):
 
     The length of `MessageGroupId` is 128 characters. Valid values:
     alphanumeric characters and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For best practices of using `MessageGroupId`, see [Using the
     MessageGroupId
@@ -3476,17 +3486,17 @@ class SendMessageInputDict(TypedDict, total=False):
 
     Warning:
         A message can include only XML, JSON, and unformatted text. The
-        following Unicode characters are allowed. For more information, see the
-        [W3C specification for
+        following Unicode characters are allowed. For more information, see
+        the [W3C specification for
         characters](http://www.w3.org/TR/REC-xml/#charsets).
 
         `#x9` | `#xA` | `#xD` | `#x20` to `#xD7FF` | `#xE000` to `#xFFFD` |
         `#x10000` to `#x10FFFF`
 
         If a message contains characters outside the allowed set, Amazon SQS
-        rejects the message and returns an InvalidMessageContents error. Ensure
-        that your message body includes only valid characters to avoid this
-        exception.
+        rejects the message and returns an InvalidMessageContents error.
+        Ensure that your message body includes only valid characters to
+        avoid this exception.
     """
     delay_seconds: int | None
     """
@@ -3497,8 +3507,8 @@ class SendMessageInputDict(TypedDict, total=False):
     the queue applies.
 
     Note:
-        When you set `FifoQueue`, you can't set `DelaySeconds` per message. You
-        can set this parameter only on a queue level.
+        When you set `FifoQueue`, you can't set `DelaySeconds` per message.
+        You can set this parameter only on a queue level.
     """
     message_attributes: (
         Mapping[str, MessageAttributeValue | MessageAttributeValueDict] | None
@@ -3519,11 +3529,10 @@ class SendMessageInputDict(TypedDict, total=False):
 
     Warning:
         - Currently, the only supported message system attribute is
-        `AWSTraceHeader`. Its type must be `String` and its value must be a
-        correctly formatted X-Ray trace header string.
-
+          `AWSTraceHeader`. Its type must be `String` and its value must be
+          a correctly formatted X-Ray trace header string.
         - The size of a message system attribute doesn't count towards the
-        total size of a message.
+          total size of a message.
     """
     message_deduplication_id: str | None
     """
@@ -3540,16 +3549,13 @@ class SendMessageInputDict(TypedDict, total=False):
     - Every message must have a unique `MessageDeduplicationId`,
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your queue, Amazon SQS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the queue
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the queue has `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -3564,19 +3570,20 @@ class SendMessageInputDict(TypedDict, total=False):
       delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SQS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SQS can't detect duplicate
+        messages.
 
-        Amazon SQS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SQS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
 
     The maximum length of `MessageDeduplicationId` is 128 characters.
     `MessageDeduplicationId` can contain alphanumeric characters (`a-z`,
-    `A-Z`, `0-9`) and punctuation (`` !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ ``).
+    `A-Z`, `0-9`) and punctuation (``!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~``).
 
     For best practices of using `MessageDeduplicationId`, see [Using the
     MessageDeduplicationId
@@ -3626,7 +3633,7 @@ class SendMessageInputDict(TypedDict, total=False):
 
     The length of `MessageGroupId` is 128 characters. Valid values:
     alphanumeric characters and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For best practices of using `MessageGroupId`, see [Using the
     MessageGroupId
@@ -3688,7 +3695,7 @@ class SendMessageOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class SetQueueAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for SetQueueAttributesInput structure."""
 
     queue_url: str | None = ...
     """
@@ -3703,80 +3710,72 @@ class SetQueueAttributesInput(_SerdeShape):
     The following lists the names, descriptions, and values of the special
     request parameters that the `SetQueueAttributes` action uses:
 
-    - `DelaySeconds` -- The length of time, in seconds, for which the
+    - `DelaySeconds` – The length of time, in seconds, for which the
       delivery of all messages in the queue is delayed. Valid values: An
       integer from 0 to 900 (15 minutes). Default: 0.
-
-    - `MaximumMessageSize` -- The limit of how many bytes a message can
+    - `MaximumMessageSize` – The limit of how many bytes a message can
       contain before Amazon SQS rejects it. Valid values: An integer from
       1,024 bytes (1 KiB) up to 1,048,576 bytes (1 MiB). Default: 1,048,576
       bytes (1 MiB).
-
-    - `MessageRetentionPeriod` -- The length of time, in seconds, for which
+    - `MessageRetentionPeriod` – The length of time, in seconds, for which
       Amazon SQS retains a message. Valid values: An integer representing
       seconds, from 60 (1 minute) to 1,209,600 (14 days). Default: 345,600
-      (4 days). When you change a queue's attributes, the change can take
-      up to 60 seconds for most of the attributes to propagate throughout
-      the Amazon SQS system. Changes made to the `MessageRetentionPeriod`
+      (4 days). When you change a queue's attributes, the change can take up
+      to 60 seconds for most of the attributes to propagate throughout the
+      Amazon SQS system. Changes made to the `MessageRetentionPeriod`
       attribute can take up to 15 minutes and will impact existing messages
       in the queue potentially causing them to be expired and deleted if the
       `MessageRetentionPeriod` is reduced below the age of existing
       messages.
-
-    - `Policy` -- The queue's policy. A valid Amazon Web Services policy.
-      For more information about policy structure, see [Overview of Amazon
-      Web Services IAM
-      Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
+    - `Policy` – The queue's policy. A valid Amazon Web Services policy. For
+      more information about policy structure, see [Overview of Amazon Web
+      Services IAM
+    Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
       in the *Identity and Access Management User Guide*.
-
-    - `ReceiveMessageWaitTimeSeconds` -- The length of time, in seconds, for
-      which a ` ``ReceiveMessage`` ` action waits for a message to arrive.
-      Valid values: An integer from 0 to 20 (seconds). Default: 0.
-
-    - `VisibilityTimeout` -- The visibility timeout for the queue, in
+    - `ReceiveMessageWaitTimeSeconds` – The length of time, in seconds, for
+      which a ` ReceiveMessage ` action waits for a message to arrive. Valid
+      values: An integer from 0 to 20 (seconds). Default: 0.
+    - `VisibilityTimeout` – The visibility timeout for the queue, in
       seconds. Valid values: An integer from 0 to 43,200 (12 hours).
       Default: 30. For more information about the visibility timeout, see
       [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -3792,55 +3791,50 @@ class SetQueueAttributesInput(_SerdeShape):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SQS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
       While the alias of the AWS-managed CMK for Amazon SQS is always
       `alias/aws/sqs`, the alias of a custom CMK can, for example, be
-      `alias/`*`MyAlias`*` `. For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+      `alias/MyAlias `. For more examples, see
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `KmsDataKeyReusePeriodSeconds` -- The length of time, in seconds, for
+    - `KmsDataKeyReusePeriodSeconds` – The length of time, in seconds, for
       which Amazon SQS can reuse a [data
-      key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
       to encrypt or decrypt messages before calling KMS again. An integer
       representing seconds, between 60 seconds (1 minute) and 86,400 seconds
       (24 hours). Default: 300 (5 minutes). A shorter time period provides
       better security but results in more calls to KMS which might incur
       charges after Free Tier. For more information, see [How Does the Data
       Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
-
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attribute applies only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication.
-      For more information, see [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    - `ContentBasedDeduplication` – Enables content-based deduplication. For
+      more information, see [Exactly-once
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*. Note the following:
 
       - Every message must have a unique `MessageDeduplicationId`.
 
         - You may provide a `MessageDeduplicationId` explicitly.
-
         - If you aren't able to provide a `MessageDeduplicationId` and you
           enable `ContentBasedDeduplication` for your queue, Amazon SQS uses
           a SHA-256 hash to generate the `MessageDeduplicationId` using the
           body of the message (but not the attributes of the message).
-
         - If you don't provide a `MessageDeduplicationId` and the queue
           doesn't have `ContentBasedDeduplication` set, the action fails
           with an error.
-
         - If the queue has `ContentBasedDeduplication` set, your
           `MessageDeduplicationId` overrides the generated one.
 
@@ -3857,11 +3851,10 @@ class SetQueueAttributesInput(_SerdeShape):
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -3870,7 +3863,6 @@ class SetQueueAttributesInput(_SerdeShape):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for
@@ -3898,80 +3890,72 @@ class SetQueueAttributesInputDict(TypedDict, total=False):
     The following lists the names, descriptions, and values of the special
     request parameters that the `SetQueueAttributes` action uses:
 
-    - `DelaySeconds` -- The length of time, in seconds, for which the
+    - `DelaySeconds` – The length of time, in seconds, for which the
       delivery of all messages in the queue is delayed. Valid values: An
       integer from 0 to 900 (15 minutes). Default: 0.
-
-    - `MaximumMessageSize` -- The limit of how many bytes a message can
+    - `MaximumMessageSize` – The limit of how many bytes a message can
       contain before Amazon SQS rejects it. Valid values: An integer from
       1,024 bytes (1 KiB) up to 1,048,576 bytes (1 MiB). Default: 1,048,576
       bytes (1 MiB).
-
-    - `MessageRetentionPeriod` -- The length of time, in seconds, for which
+    - `MessageRetentionPeriod` – The length of time, in seconds, for which
       Amazon SQS retains a message. Valid values: An integer representing
       seconds, from 60 (1 minute) to 1,209,600 (14 days). Default: 345,600
-      (4 days). When you change a queue's attributes, the change can take
-      up to 60 seconds for most of the attributes to propagate throughout
-      the Amazon SQS system. Changes made to the `MessageRetentionPeriod`
+      (4 days). When you change a queue's attributes, the change can take up
+      to 60 seconds for most of the attributes to propagate throughout the
+      Amazon SQS system. Changes made to the `MessageRetentionPeriod`
       attribute can take up to 15 minutes and will impact existing messages
       in the queue potentially causing them to be expired and deleted if the
       `MessageRetentionPeriod` is reduced below the age of existing
       messages.
-
-    - `Policy` -- The queue's policy. A valid Amazon Web Services policy.
-      For more information about policy structure, see [Overview of Amazon
-      Web Services IAM
-      Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
+    - `Policy` – The queue's policy. A valid Amazon Web Services policy. For
+      more information about policy structure, see [Overview of Amazon Web
+      Services IAM
+    Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PoliciesOverview.html)
       in the *Identity and Access Management User Guide*.
-
-    - `ReceiveMessageWaitTimeSeconds` -- The length of time, in seconds, for
-      which a ` ``ReceiveMessage`` ` action waits for a message to arrive.
-      Valid values: An integer from 0 to 20 (seconds). Default: 0.
-
-    - `VisibilityTimeout` -- The visibility timeout for the queue, in
+    - `ReceiveMessageWaitTimeSeconds` – The length of time, in seconds, for
+      which a ` ReceiveMessage ` action waits for a message to arrive. Valid
+      values: An integer from 0 to 20 (seconds). Default: 0.
+    - `VisibilityTimeout` – The visibility timeout for the queue, in
       seconds. Valid values: An integer from 0 to 43,200 (12 hours).
       Default: 30. For more information about the visibility timeout, see
       [Visibility
-      Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+    Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
       in the *Amazon SQS Developer Guide*.
 
     The following attributes apply only to [dead-letter
     queues:](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
-    - `RedrivePolicy` -- The string that includes the parameters for the
+    - `RedrivePolicy` – The string that includes the parameters for the
       dead-letter queue functionality of the source queue as a JSON object.
       The parameters are as follows:
 
-      - `deadLetterTargetArn` -- The Amazon Resource Name (ARN) of the
+      - `deadLetterTargetArn` – The Amazon Resource Name (ARN) of the
         dead-letter queue to which Amazon SQS moves messages after the value
         of `maxReceiveCount` is exceeded.
-
-      - `maxReceiveCount` -- The number of times a message is delivered to
+      - `maxReceiveCount` – The number of times a message is delivered to
         the source queue before being moved to the dead-letter queue.
         Default: 10. When the `ReceiveCount` for a message exceeds the
         `maxReceiveCount` for a queue, Amazon SQS moves the message to the
         dead-letter-queue.
 
-    - `RedriveAllowPolicy` -- The string that includes the parameters for
-      the permissions for the dead-letter queue redrive permission and which
+    - `RedriveAllowPolicy` – The string that includes the parameters for the
+      permissions for the dead-letter queue redrive permission and which
       source queues can specify dead-letter queues as a JSON object. The
       parameters are as follows:
 
-      - `redrivePermission` -- The permission type that defines which source
+      - `redrivePermission` – The permission type that defines which source
         queues can specify the current queue as the dead-letter queue. Valid
         values are:
 
-        - `allowAll` -- (Default) Any source queues in this Amazon Web
+        - `allowAll` – (Default) Any source queues in this Amazon Web
           Services account in the same Region can specify this queue as the
           dead-letter queue.
-
-        - `denyAll` -- No source queues can specify this queue as the
+        - `denyAll` – No source queues can specify this queue as the
           dead-letter queue.
-
-        - `byQueue` -- Only queues specified by the `sourceQueueArns`
+        - `byQueue` – Only queues specified by the `sourceQueueArns`
           parameter can specify this queue as the dead-letter queue.
 
-      - `sourceQueueArns` -- The Amazon Resource Names (ARN)s of the source
+      - `sourceQueueArns` – The Amazon Resource Names (ARN)s of the source
         queues that can specify this queue as the dead-letter queue and
         redrive messages. You can specify this parameter only when the
         `redrivePermission` parameter is set to `byQueue`. You can specify
@@ -3987,55 +3971,50 @@ class SetQueueAttributesInputDict(TypedDict, total=False):
     The following attributes apply only to
     [server-side-encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SQS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
+    Terms](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
       While the alias of the AWS-managed CMK for Amazon SQS is always
       `alias/aws/sqs`, the alias of a custom CMK can, for example, be
-      `alias/`*`MyAlias`*` `. For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+      `alias/MyAlias `. For more examples, see
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `KmsDataKeyReusePeriodSeconds` -- The length of time, in seconds, for
+    - `KmsDataKeyReusePeriodSeconds` – The length of time, in seconds, for
       which Amazon SQS can reuse a [data
-      key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys)
       to encrypt or decrypt messages before calling KMS again. An integer
       representing seconds, between 60 seconds (1 minute) and 86,400 seconds
       (24 hours). Default: 300 (5 minutes). A shorter time period provides
       better security but results in more calls to KMS which might incur
       charges after Free Tier. For more information, see [How Does the Data
       Key Reuse Period
-      Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
-
-    - `SqsManagedSseEnabled` -- Enables server-side queue encryption using
+    Work?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work).
+    - `SqsManagedSseEnabled` – Enables server-side queue encryption using
       SQS owned encryption keys. Only one server-side encryption option is
       supported per queue (for example,
-      [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
+    [SSE-KMS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html)
       or
-      [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
+    [SSE-SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sqs-sse-queue.html)).
 
     The following attribute applies only to [FIFO (first-in-first-out)
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html):
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication.
-      For more information, see [Exactly-once
-      processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
+    - `ContentBasedDeduplication` – Enables content-based deduplication. For
+      more information, see [Exactly-once
+    processing](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html)
       in the *Amazon SQS Developer Guide*. Note the following:
 
       - Every message must have a unique `MessageDeduplicationId`.
 
         - You may provide a `MessageDeduplicationId` explicitly.
-
         - If you aren't able to provide a `MessageDeduplicationId` and you
           enable `ContentBasedDeduplication` for your queue, Amazon SQS uses
           a SHA-256 hash to generate the `MessageDeduplicationId` using the
           body of the message (but not the attributes of the message).
-
         - If you don't provide a `MessageDeduplicationId` and the queue
           doesn't have `ContentBasedDeduplication` set, the action fails
           with an error.
-
         - If the queue has `ContentBasedDeduplication` set, your
           `MessageDeduplicationId` overrides the generated one.
 
@@ -4052,11 +4031,10 @@ class SetQueueAttributesInputDict(TypedDict, total=False):
     The following attributes apply only to [high throughput for FIFO
     queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html):
 
-    - `DeduplicationScope` -- Specifies whether message deduplication occurs
+    - `DeduplicationScope` – Specifies whether message deduplication occurs
       at the message group or queue level. Valid values are `messageGroup`
       and `queue`.
-
-    - `FifoThroughputLimit` -- Specifies whether the FIFO queue throughput
+    - `FifoThroughputLimit` – Specifies whether the FIFO queue throughput
       quota applies to the entire queue or per message group. Valid values
       are `perQueue` and `perMessageGroupId`. The `perMessageGroupId` value
       is allowed only when the value for `DeduplicationScope` is
@@ -4065,7 +4043,6 @@ class SetQueueAttributesInputDict(TypedDict, total=False):
     To enable high throughput for FIFO queues, do the following:
 
     - Set `DeduplicationScope` to `messageGroup`.
-
     - Set `FifoThroughputLimit` to `perMessageGroupId`.
 
     If you set these attributes to anything other than the values shown for

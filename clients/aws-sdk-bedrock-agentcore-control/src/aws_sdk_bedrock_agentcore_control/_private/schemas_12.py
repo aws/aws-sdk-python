@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
-_sm = "smithy.api#required"
 _k = "key"
 _v = "value"
 _n = "name"
@@ -18,12 +17,9 @@ _ENABLED = "ENABLED"
 _sVm = "smithy.api#enumValue"
 _DISABLED = "DISABLED"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
@@ -63,6 +59,10 @@ _cSS = "clientSecretSource"
 _cPVr = "credentialProviderVendor"
 _cSA = "clientSecretArn"
 _cSJK = "clientSecretJsonKey"
+_LGNP = "LogGroupNamePrefix"
+_LGNPL = "LogGroupNamePrefixList"
+_LGN = "LogGroupName"
+_LGNL = "LogGroupNamesList"
 _SNe = "ServiceName"
 _SNL = "ServiceNamesList"
 _CWLIC = "CloudWatchLogsInputConfig"
@@ -264,6 +264,21 @@ _GPCPO = "GetPaymentCredentialProviderOutput"
 _cGPCPRo = "com.amazonaws.bedrockagentcorecontrol#GetPaymentCredentialProviderResponse"
 _GPCP = "GetPaymentCredentialProvider"
 
+LOG_GROUP_NAME_PREFIX: StaticSchema = (3, n0, _LGNP, 0)
+
+LOG_GROUP_NAME_PREFIX_LIST: StaticSchema = (
+    16,
+    n0,
+    _LGNPL,
+    0,
+    (_mem,),
+    ((LOG_GROUP_NAME_PREFIX, 0),),
+)
+
+LOG_GROUP_NAME: StaticSchema = (3, n0, _LGN, 0)
+
+LOG_GROUP_NAMES_LIST: StaticSchema = (16, n0, _LGNL, 0, (_mem,), ((LOG_GROUP_NAME, 0),))
+
 SERVICE_NAME: StaticSchema = (3, n0, _SNe, 0)
 
 SERVICE_NAMES_LIST: StaticSchema = (16, n0, _SNL, 0, (_mem,), ((SERVICE_NAME, 0),))
@@ -275,8 +290,8 @@ CLOUD_WATCH_LOGS_INPUT_CONFIG: StaticSchema = (
     0,
     (_lGN, _lGNP, _sNe),
     (
-        (lambda: schemas.LOG_GROUP_NAMES_LIST, {_smi: ()}),
-        (lambda: schemas.LOG_GROUP_NAME_PREFIX_LIST, 0),
+        (LOG_GROUP_NAMES_LIST, {_smi: ()}),
+        (LOG_GROUP_NAME_PREFIX_LIST, 0),
         (SERVICE_NAMES_LIST, 1),
     ),
 )

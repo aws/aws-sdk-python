@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "f1dd0cd8e1163ae431b8d090b34b8b48ec83a11f423b9d95621ac133cd985fef",
+    "pyproject.toml": "6c6a2d38015408dba8186f2626c3c3462d1571229165d43fbed901fae68b27e1",
+    "src/aws_sdk_groundstation/__init__.py": "b183fd38346e4e0f26785ecab6eb77b316fcfc34d3641279db052aa6198abe63",
+    "src/aws_sdk_groundstation/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_groundstation/_private/endpoints.py": "6f9f8fadc90af20de02d4cb8068b878eb0f5fd45a4a8f441a91d81a9b6ad484c",
+    "src/aws_sdk_groundstation/_private/schemas.py": "3678d651414a0c6bf7376bce81457dbbbe0f16ea46395c672cd36d8945ea1543",
+    "src/aws_sdk_groundstation/_private/schemas_0.py": "5d5b9066b9c8f6bb11ecb46ee15ba8e0dee46e66f62d51491aa3d18b324de73f",
+    "src/aws_sdk_groundstation/_private/schemas_1.py": "ecaefa43faf31c1b5ad9ff483d145dcc27b2277d6050488174dee016787a5cbf",
+    "src/aws_sdk_groundstation/_private/schemas_2.py": "802e0c5fcc7b040ef1f9282b0f32be2d45e707debd37d58a6ed8f4a867988ad7",
+    "src/aws_sdk_groundstation/_private/schemas_3.py": "384b6c4de99b902c378a31854638e0eeae138805b44c2e77bfe648525f7f8431",
+    "src/aws_sdk_groundstation/aio/__init__.py": "0a12567ed6daea5fd39d2fa418b121511e2b731aaa6658e2b52781a99a895460",
+    "src/aws_sdk_groundstation/aio/client.py": "14a737de7541514c5d679fdaabb75cbc785caca36039215fd84aa1dcd989a858",
+    "src/aws_sdk_groundstation/aio/config.py": "4ff19aa8efba24018f9273fb42b75becce4e19b01dfb4576c7dc77f024159578",
+    "src/aws_sdk_groundstation/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_groundstation/client.py": "d39aa79c14732f3db95e0dc5019d07585bd71bfe7ec6d5865e07d800dc0e37c6",
+    "src/aws_sdk_groundstation/config.py": "75226224b3c47a92dbabb143517628f4f262f64e6971ccb68f85f322c81f3955",
+    "src/aws_sdk_groundstation/models.py": "ac36a2e28856269a6912d6c405c2c5bb8e2b97f103e50bb9fd48d9aadddcd1a6",
+    "src/aws_sdk_groundstation/models.pyi": "866c9331dd73e758e217c3565bc00a5f1cc3df13d90979f95ea5a6dabb438c4d",
+    "src/aws_sdk_groundstation/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "fca008de3f0610fbbda8cd128e0e4978b4ba114b1501d472c39657088e9b3ab7",
+    "tests/test_endpoints.py": "8a25011c1df49edc78db27b6b5da335a8338127ce46df4d73f7e3bf7332a356d",
+    "tests/test_model_conformance.py": "4a0e7ae553043da2425f036a89588e479902ace9013de4aa682be300f9a8a6c4",
+    "tests/test_restjson_protocol.py": "f43fac80c838d01a1ae91525eb5458f80082061a2e36f69112f007d481413862"
+  },
+  "version": 1
+}

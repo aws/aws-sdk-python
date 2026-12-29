@@ -13,6 +13,315 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccountSendingPausedException",
+    "AddHeaderAction",
+    "AlreadyExistsException",
+    "BehaviorOnMXFailure",
+    "Body",
+    "BounceAction",
+    "BounceType",
+    "BouncedRecipientInfo",
+    "BulkEmailDestination",
+    "BulkEmailDestinationStatus",
+    "BulkEmailStatus",
+    "CLONE_RECEIPT_RULE_SET",
+    "CREATE_CONFIGURATION_SET",
+    "CREATE_CONFIGURATION_SET_EVENT_DESTINATION",
+    "CREATE_CONFIGURATION_SET_TRACKING_OPTIONS",
+    "CREATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE",
+    "CREATE_RECEIPT_FILTER",
+    "CREATE_RECEIPT_RULE",
+    "CREATE_RECEIPT_RULE_SET",
+    "CREATE_TEMPLATE",
+    "CannotDeleteException",
+    "CloneReceiptRuleSetInput",
+    "CloneReceiptRuleSetOutput",
+    "CloudWatchDestination",
+    "CloudWatchDimensionConfiguration",
+    "ConfigurationSet",
+    "ConfigurationSetAlreadyExistsException",
+    "ConfigurationSetAttribute",
+    "ConfigurationSetDoesNotExistException",
+    "ConfigurationSetSendingPausedException",
+    "ConnectAction",
+    "Content",
+    "CreateConfigurationSetEventDestinationInput",
+    "CreateConfigurationSetEventDestinationOutput",
+    "CreateConfigurationSetInput",
+    "CreateConfigurationSetOutput",
+    "CreateConfigurationSetTrackingOptionsInput",
+    "CreateConfigurationSetTrackingOptionsOutput",
+    "CreateCustomVerificationEmailTemplateInput",
+    "CreateCustomVerificationEmailTemplateOutput",
+    "CreateReceiptFilterInput",
+    "CreateReceiptFilterOutput",
+    "CreateReceiptRuleInput",
+    "CreateReceiptRuleOutput",
+    "CreateReceiptRuleSetInput",
+    "CreateReceiptRuleSetOutput",
+    "CreateTemplateInput",
+    "CreateTemplateOutput",
+    "CustomMailFromStatus",
+    "CustomVerificationEmailInvalidContentException",
+    "CustomVerificationEmailTemplate",
+    "CustomVerificationEmailTemplateAlreadyExistsException",
+    "CustomVerificationEmailTemplateDoesNotExistException",
+    "DELETE_CONFIGURATION_SET",
+    "DELETE_CONFIGURATION_SET_EVENT_DESTINATION",
+    "DELETE_CONFIGURATION_SET_TRACKING_OPTIONS",
+    "DELETE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE",
+    "DELETE_IDENTITY",
+    "DELETE_IDENTITY_POLICY",
+    "DELETE_RECEIPT_FILTER",
+    "DELETE_RECEIPT_RULE",
+    "DELETE_RECEIPT_RULE_SET",
+    "DELETE_TEMPLATE",
+    "DELETE_VERIFIED_EMAIL_ADDRESS",
+    "DESCRIBE_ACTIVE_RECEIPT_RULE_SET",
+    "DESCRIBE_CONFIGURATION_SET",
+    "DESCRIBE_RECEIPT_RULE",
+    "DESCRIBE_RECEIPT_RULE_SET",
+    "DeleteConfigurationSetEventDestinationInput",
+    "DeleteConfigurationSetEventDestinationOutput",
+    "DeleteConfigurationSetInput",
+    "DeleteConfigurationSetOutput",
+    "DeleteConfigurationSetTrackingOptionsInput",
+    "DeleteConfigurationSetTrackingOptionsOutput",
+    "DeleteCustomVerificationEmailTemplateInput",
+    "DeleteCustomVerificationEmailTemplateOutput",
+    "DeleteIdentityInput",
+    "DeleteIdentityOutput",
+    "DeleteIdentityPolicyInput",
+    "DeleteIdentityPolicyOutput",
+    "DeleteReceiptFilterInput",
+    "DeleteReceiptFilterOutput",
+    "DeleteReceiptRuleInput",
+    "DeleteReceiptRuleOutput",
+    "DeleteReceiptRuleSetInput",
+    "DeleteReceiptRuleSetOutput",
+    "DeleteTemplateInput",
+    "DeleteTemplateOutput",
+    "DeleteVerifiedEmailAddressInput",
+    "DeleteVerifiedEmailAddressOutput",
+    "DeliveryOptions",
+    "DescribeActiveReceiptRuleSetInput",
+    "DescribeActiveReceiptRuleSetOutput",
+    "DescribeConfigurationSetInput",
+    "DescribeConfigurationSetOutput",
+    "DescribeReceiptRuleInput",
+    "DescribeReceiptRuleOutput",
+    "DescribeReceiptRuleSetInput",
+    "DescribeReceiptRuleSetOutput",
+    "Destination",
+    "DimensionValueSource",
+    "DsnAction",
+    "EventDestination",
+    "EventDestinationAlreadyExistsException",
+    "EventDestinationDoesNotExistException",
+    "EventType",
+    "ExtensionField",
+    "FromEmailAddressNotVerifiedException",
+    "GET_ACCOUNT_SENDING_ENABLED",
+    "GET_CUSTOM_VERIFICATION_EMAIL_TEMPLATE",
+    "GET_IDENTITY_DKIM_ATTRIBUTES",
+    "GET_IDENTITY_MAIL_FROM_DOMAIN_ATTRIBUTES",
+    "GET_IDENTITY_NOTIFICATION_ATTRIBUTES",
+    "GET_IDENTITY_POLICIES",
+    "GET_IDENTITY_VERIFICATION_ATTRIBUTES",
+    "GET_SEND_QUOTA",
+    "GET_SEND_STATISTICS",
+    "GET_TEMPLATE",
+    "GetAccountSendingEnabledInput",
+    "GetAccountSendingEnabledOutput",
+    "GetCustomVerificationEmailTemplateInput",
+    "GetCustomVerificationEmailTemplateOutput",
+    "GetIdentityDkimAttributesInput",
+    "GetIdentityDkimAttributesOutput",
+    "GetIdentityMailFromDomainAttributesInput",
+    "GetIdentityMailFromDomainAttributesOutput",
+    "GetIdentityNotificationAttributesInput",
+    "GetIdentityNotificationAttributesOutput",
+    "GetIdentityPoliciesInput",
+    "GetIdentityPoliciesOutput",
+    "GetIdentityVerificationAttributesInput",
+    "GetIdentityVerificationAttributesOutput",
+    "GetSendQuotaInput",
+    "GetSendQuotaOutput",
+    "GetSendStatisticsInput",
+    "GetSendStatisticsOutput",
+    "GetTemplateInput",
+    "GetTemplateOutput",
+    "IdentityDkimAttributes",
+    "IdentityMailFromDomainAttributes",
+    "IdentityNotificationAttributes",
+    "IdentityType",
+    "IdentityVerificationAttributes",
+    "InvalidCloudWatchDestinationException",
+    "InvalidConfigurationSetException",
+    "InvalidDeliveryOptionsException",
+    "InvalidFirehoseDestinationException",
+    "InvalidLambdaFunctionException",
+    "InvalidPolicyException",
+    "InvalidRenderingParameterException",
+    "InvalidS3ConfigurationException",
+    "InvalidSNSDestinationException",
+    "InvalidSnsTopicException",
+    "InvalidTemplateException",
+    "InvalidTrackingOptionsException",
+    "InvocationType",
+    "KinesisFirehoseDestination",
+    "LIST_CONFIGURATION_SETS",
+    "LIST_CUSTOM_VERIFICATION_EMAIL_TEMPLATES",
+    "LIST_IDENTITIES",
+    "LIST_IDENTITY_POLICIES",
+    "LIST_RECEIPT_FILTERS",
+    "LIST_RECEIPT_RULE_SETS",
+    "LIST_TEMPLATES",
+    "LIST_VERIFIED_EMAIL_ADDRESSES",
+    "LambdaAction",
+    "LimitExceededException",
+    "ListConfigurationSetsInput",
+    "ListConfigurationSetsOutput",
+    "ListCustomVerificationEmailTemplatesInput",
+    "ListCustomVerificationEmailTemplatesOutput",
+    "ListIdentitiesInput",
+    "ListIdentitiesOutput",
+    "ListIdentityPoliciesInput",
+    "ListIdentityPoliciesOutput",
+    "ListReceiptFiltersInput",
+    "ListReceiptFiltersOutput",
+    "ListReceiptRuleSetsInput",
+    "ListReceiptRuleSetsOutput",
+    "ListTemplatesInput",
+    "ListTemplatesOutput",
+    "ListVerifiedEmailAddressesInput",
+    "ListVerifiedEmailAddressesOutput",
+    "MailFromDomainNotVerifiedException",
+    "Message",
+    "MessageDsn",
+    "MessageRejected",
+    "MessageTag",
+    "MissingRenderingAttributeException",
+    "NotificationType",
+    "PUT_CONFIGURATION_SET_DELIVERY_OPTIONS",
+    "PUT_IDENTITY_POLICY",
+    "ProductionAccessNotGrantedException",
+    "PutConfigurationSetDeliveryOptionsInput",
+    "PutConfigurationSetDeliveryOptionsOutput",
+    "PutIdentityPolicyInput",
+    "PutIdentityPolicyOutput",
+    "REORDER_RECEIPT_RULE_SET",
+    "RawMessage",
+    "ReceiptAction",
+    "ReceiptFilter",
+    "ReceiptFilterPolicy",
+    "ReceiptIpFilter",
+    "ReceiptRule",
+    "ReceiptRuleSetMetadata",
+    "RecipientDsnFields",
+    "ReorderReceiptRuleSetInput",
+    "ReorderReceiptRuleSetOutput",
+    "ReputationOptions",
+    "RuleDoesNotExistException",
+    "RuleSetDoesNotExistException",
+    "S3Action",
+    "SEND_BOUNCE",
+    "SEND_BULK_TEMPLATED_EMAIL",
+    "SEND_CUSTOM_VERIFICATION_EMAIL",
+    "SEND_EMAIL",
+    "SEND_RAW_EMAIL",
+    "SEND_TEMPLATED_EMAIL",
+    "SET_ACTIVE_RECEIPT_RULE_SET",
+    "SET_IDENTITY_DKIM_ENABLED",
+    "SET_IDENTITY_FEEDBACK_FORWARDING_ENABLED",
+    "SET_IDENTITY_HEADERS_IN_NOTIFICATIONS_ENABLED",
+    "SET_IDENTITY_MAIL_FROM_DOMAIN",
+    "SET_IDENTITY_NOTIFICATION_TOPIC",
+    "SET_RECEIPT_RULE_POSITION",
+    "SNSAction",
+    "SNSActionEncoding",
+    "SNSDestination",
+    "SendBounceInput",
+    "SendBounceOutput",
+    "SendBulkTemplatedEmailInput",
+    "SendBulkTemplatedEmailOutput",
+    "SendCustomVerificationEmailInput",
+    "SendCustomVerificationEmailOutput",
+    "SendDataPoint",
+    "SendEmailInput",
+    "SendEmailOutput",
+    "SendRawEmailInput",
+    "SendRawEmailOutput",
+    "SendTemplatedEmailInput",
+    "SendTemplatedEmailOutput",
+    "ServiceError",
+    "SetActiveReceiptRuleSetInput",
+    "SetActiveReceiptRuleSetOutput",
+    "SetIdentityDkimEnabledInput",
+    "SetIdentityDkimEnabledOutput",
+    "SetIdentityFeedbackForwardingEnabledInput",
+    "SetIdentityFeedbackForwardingEnabledOutput",
+    "SetIdentityHeadersInNotificationsEnabledInput",
+    "SetIdentityHeadersInNotificationsEnabledOutput",
+    "SetIdentityMailFromDomainInput",
+    "SetIdentityMailFromDomainOutput",
+    "SetIdentityNotificationTopicInput",
+    "SetIdentityNotificationTopicOutput",
+    "SetReceiptRulePositionInput",
+    "SetReceiptRulePositionOutput",
+    "StopAction",
+    "StopScope",
+    "TEST_RENDER_TEMPLATE",
+    "Template",
+    "TemplateDoesNotExistException",
+    "TemplateMetadata",
+    "TestRenderTemplateInput",
+    "TestRenderTemplateOutput",
+    "TlsPolicy",
+    "TrackingOptions",
+    "TrackingOptionsAlreadyExistsException",
+    "TrackingOptionsDoesNotExistException",
+    "UPDATE_ACCOUNT_SENDING_ENABLED",
+    "UPDATE_CONFIGURATION_SET_EVENT_DESTINATION",
+    "UPDATE_CONFIGURATION_SET_REPUTATION_METRICS_ENABLED",
+    "UPDATE_CONFIGURATION_SET_SENDING_ENABLED",
+    "UPDATE_CONFIGURATION_SET_TRACKING_OPTIONS",
+    "UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE",
+    "UPDATE_RECEIPT_RULE",
+    "UPDATE_TEMPLATE",
+    "UpdateAccountSendingEnabledInput",
+    "UpdateAccountSendingEnabledOutput",
+    "UpdateConfigurationSetEventDestinationInput",
+    "UpdateConfigurationSetEventDestinationOutput",
+    "UpdateConfigurationSetReputationMetricsEnabledInput",
+    "UpdateConfigurationSetReputationMetricsEnabledOutput",
+    "UpdateConfigurationSetSendingEnabledInput",
+    "UpdateConfigurationSetSendingEnabledOutput",
+    "UpdateConfigurationSetTrackingOptionsInput",
+    "UpdateConfigurationSetTrackingOptionsOutput",
+    "UpdateCustomVerificationEmailTemplateInput",
+    "UpdateCustomVerificationEmailTemplateOutput",
+    "UpdateReceiptRuleInput",
+    "UpdateReceiptRuleOutput",
+    "UpdateTemplateInput",
+    "UpdateTemplateOutput",
+    "VERIFY_DOMAIN_DKIM",
+    "VERIFY_DOMAIN_IDENTITY",
+    "VERIFY_EMAIL_ADDRESS",
+    "VERIFY_EMAIL_IDENTITY",
+    "VerificationStatus",
+    "VerifyDomainDkimInput",
+    "VerifyDomainDkimOutput",
+    "VerifyDomainIdentityInput",
+    "VerifyDomainIdentityOutput",
+    "VerifyEmailAddressInput",
+    "VerifyEmailAddressOutput",
+    "VerifyEmailIdentityInput",
+    "VerifyEmailIdentityOutput",
+    "WorkmailAction",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -60,7 +369,7 @@ class AddHeaderAction(_SerdeShape):
     """
     The name of the header to add to the incoming message. The name must
     contain at least one character, and can contain up to 50 characters. It
-    consists of alphanumeric (a--z, A--Z, 0--9) characters and dashes.
+    consists of alphanumeric (a–z, A–Z, 0–9) characters and dashes.
     """
     header_value: str
     """
@@ -76,7 +385,7 @@ class AddHeaderActionDict(TypedDict, total=False):
     """
     The name of the header to add to the incoming message. The name must
     contain at least one character, and can contain up to 50 characters. It
-    consists of alphanumeric (a--z, A--Z, 0--9) characters and dashes.
+    consists of alphanumeric (a–z, A–Z, 0–9) characters and dashes.
     """
     header_value: Required[str]
     """
@@ -303,16 +612,16 @@ class BulkEmailDestination(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     replacement_tags: list[MessageTag] | None = ...
@@ -340,16 +649,16 @@ class BulkEmailDestinationDict(TypedDict, total=False):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     replacement_tags: Sequence[MessageTag | MessageTagDict] | None
@@ -382,44 +691,31 @@ class BulkEmailDestinationStatus(_SerdeShape):
 
     - `Success`: Amazon SES accepted the message, and attempts to deliver it
       to the recipients.
-
     - `MessageRejected`: The message was rejected because it contained a
       virus.
-
     - `MailFromDomainNotVerified`: The sender's email address or domain was
       not verified.
-
     - `ConfigurationSetDoesNotExist`: The configuration set you specified
       does not exist.
-
     - `TemplateDoesNotExist`: The template you specified does not exist.
-
     - `AccountSuspended`: Your account has been shut down because of issues
       related to your email sending practices.
-
     - `AccountThrottled`: The number of emails you can send has been reduced
       because your account has exceeded its allocated sending limit.
-
     - `AccountDailyQuotaExceeded`: You have reached or exceeded the maximum
       number of emails you can send from your account in a 24-hour period.
-
     - `InvalidSendingPoolName`: The configuration set you specified refers
       to an IP pool that does not exist.
-
     - `AccountSendingPaused`: Email sending for the Amazon SES account was
       disabled using the UpdateAccountSendingEnabled operation.
-
     - `ConfigurationSetSendingPaused`: Email sending for this configuration
       set was disabled using the UpdateConfigurationSetSendingEnabled
       operation.
-
     - `InvalidParameterValue`: One or more of the parameters you specified
       when calling this operation was invalid. See the error message for
       additional information.
-
     - `TransientFailure`: Amazon SES was unable to process your request
       because of a temporary issue.
-
     - `Failed`: Amazon SES was unable to process your request. See the error
       message for additional information.
     """
@@ -481,11 +777,9 @@ class CloneReceiptRuleSetInput(_SerdeShape):
     The name of the rule set to create. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     original_rule_set_name: str | None = ...
@@ -499,11 +793,9 @@ class CloneReceiptRuleSetInputDict(TypedDict, total=False):
     The name of the rule set to create. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     original_rule_set_name: Required[str]
@@ -569,9 +861,8 @@ class CloudWatchDimensionConfiguration(_SerdeShape):
     The name of an Amazon CloudWatch dimension associated with an email
     sending metric. The name must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), or colons (:).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), or colons (:).
     - Contain 256 characters or fewer.
     """
     dimension_value_source: str
@@ -589,9 +880,8 @@ class CloudWatchDimensionConfiguration(_SerdeShape):
     CloudWatch if you do not provide the value of the dimension when you
     send an email. The default value must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), at signs (@), or periods (.).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), at signs (@), or periods (.).
     - Contain 256 characters or fewer.
     """
 
@@ -603,9 +893,8 @@ class CloudWatchDimensionConfigurationDict(TypedDict, total=False):
     The name of an Amazon CloudWatch dimension associated with an email
     sending metric. The name must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), or colons (:).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), or colons (:).
     - Contain 256 characters or fewer.
     """
     dimension_value_source: Required[str]
@@ -623,9 +912,8 @@ class CloudWatchDimensionConfigurationDict(TypedDict, total=False):
     CloudWatch if you do not provide the value of the dimension when you
     send an email. The default value must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), at signs (@), or periods (.).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), at signs (@), or periods (.).
     - Contain 256 characters or fewer.
     """
 
@@ -649,7 +937,6 @@ class ConfigurationSet(_SerdeShape):
 
     - Contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or
       dashes (-).
-
     - Contain 64 characters or fewer.
     """
 
@@ -663,7 +950,6 @@ class ConfigurationSetDict(TypedDict, total=False):
 
     - Contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or
       dashes (-).
-
     - Contain 64 characters or fewer.
     """
 
@@ -730,9 +1016,10 @@ class ConnectAction(_SerdeShape):
     and starts an email contact in Amazon Connect on your behalf.
 
     Note:
-        When you receive emails, the maximum email size (including headers) is
-        40 MB. Additionally, emails may only have up to 10 attachments. Emails
-        larger than 40 MB or with more than 10 attachments will be bounced.
+        When you receive emails, the maximum email size (including headers)
+        is 40 MB. Additionally, emails may only have up to 10 attachments.
+        Emails larger than 40 MB or with more than 10 attachments will be
+        bounced.
 
     We recommend that you configure this action via Amazon Connect.
     """
@@ -1108,11 +1395,9 @@ class CreateReceiptRuleSetInput(_SerdeShape):
     The name of the rule set to create. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
 
@@ -1124,11 +1409,9 @@ class CreateReceiptRuleSetInputDict(TypedDict, total=False):
     The name of the rule set to create. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
 
@@ -1844,16 +2127,16 @@ class Destination(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
 
@@ -1892,10 +2175,10 @@ class EventDestination(_SerdeShape):
     Contains information about an event destination.
 
     Note:
-        When you create or update an event destination, you must provide one,
-        and only one, destination. The destination can be Amazon CloudWatch,
-        Amazon Kinesis Firehose or Amazon Simple Notification Service (Amazon
-        SNS).
+        When you create or update an event destination, you must provide
+        one, and only one, destination. The destination can be Amazon
+        CloudWatch, Amazon Kinesis Firehose or Amazon Simple Notification
+        Service (Amazon SNS).
 
     Event destinations are associated with configuration sets, which enable
     you to publish email sending events to Amazon CloudWatch, Amazon Kinesis
@@ -1910,9 +2193,8 @@ class EventDestination(_SerdeShape):
     The name of the event destination. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 64 characters or fewer.
     """
     enabled: bool | None = ...
@@ -1928,23 +2210,16 @@ class EventDestination(_SerdeShape):
 
     - `send` - The call was successful and Amazon SES is attempting to
       deliver the email.
-
     - `reject` - Amazon SES determined that the email contained a virus and
       rejected it.
-
-    - `bounce` - The recipient's mail server permanently rejected the
-      email. This corresponds to a hard bounce.
-
+    - `bounce` - The recipient's mail server permanently rejected the email.
+      This corresponds to a hard bounce.
     - `complaint` - The recipient marked the email as spam.
-
     - `delivery` - Amazon SES successfully delivered the email to the
       recipient's mail server.
-
     - `open` - The recipient received the email and opened it in their email
       client.
-
     - `click` - The recipient clicked one or more links in the email.
-
     - `renderingFailure` - Amazon SES did not send the email because of a
       template rendering issue.
     """
@@ -1972,9 +2247,8 @@ class EventDestinationDict(TypedDict, total=False):
     The name of the event destination. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 64 characters or fewer.
     """
     enabled: bool | None
@@ -1990,23 +2264,16 @@ class EventDestinationDict(TypedDict, total=False):
 
     - `send` - The call was successful and Amazon SES is attempting to
       deliver the email.
-
     - `reject` - Amazon SES determined that the email contained a virus and
       rejected it.
-
-    - `bounce` - The recipient's mail server permanently rejected the
-      email. This corresponds to a hard bounce.
-
+    - `bounce` - The recipient's mail server permanently rejected the email.
+      This corresponds to a hard bounce.
     - `complaint` - The recipient marked the email as spam.
-
     - `delivery` - Amazon SES successfully delivered the email to the
       recipient's mail server.
-
     - `open` - The recipient received the email and opened it in their email
       client.
-
     - `click` - The recipient clicked one or more links in the email.
-
     - `renderingFailure` - Amazon SES did not send the email because of a
       template rendering issue.
     """
@@ -2093,7 +2360,7 @@ class ExtensionField(_SerdeShape):
     value: str
     """
     The value of the header to add. Must contain 2048 characters or fewer,
-    and must not contain newline characters (\"\\r\" or \"\\n\").
+    and must not contain newline characters ("\\r" or "\\n").
     """
 
 class ExtensionFieldDict(TypedDict, total=False):
@@ -2108,7 +2375,7 @@ class ExtensionFieldDict(TypedDict, total=False):
     value: Required[str]
     """
     The value of the header to add. Must contain 2048 characters or fewer,
-    and must not contain newline characters (\"\\r\" or \"\\n\").
+    and must not contain newline characters ("\\r" or "\\n").
     """
 
 @dataclass(kw_only=True)
@@ -2446,8 +2713,8 @@ class GetSendQuotaOutput(_SerdeShape):
     account per second.
 
     Note:
-        The rate at which Amazon SES accepts the user's messages might be less
-        than the maximum send rate.
+        The rate at which Amazon SES accepts the user's messages might be
+        less than the maximum send rate.
     """
     sent_last24_hours: float | None = ...
     """The number of emails sent during the previous 24 hours."""
@@ -2641,8 +2908,8 @@ class IdentityVerificationAttributes(_SerdeShape):
 
     verification_status: str
     """
-    The verification status of the identity: \"Pending\", \"Success\",
-    \"Failed\", or \"TemporaryFailure\".
+    The verification status of the identity: "Pending", "Success", "Failed",
+    or "TemporaryFailure".
     """
     verification_token: str | None = ...
     """
@@ -2850,7 +3117,6 @@ class InvalidTrackingOptionsException(ServiceError, _SerdeShape):
     situations:
 
     - When the tracking domain you specified is not verified in Amazon SES.
-
     - When the tracking domain you specified is not a valid domain or
       subdomain.
     """
@@ -2956,9 +3222,9 @@ class LambdaAction(_SerdeShape):
 
     Warning:
         There is a 30-second timeout on `RequestResponse` invocations. You
-        should use `Event` invocation in most cases. Use `RequestResponse` only
-        to make a mail flow decision, such as whether to stop the receipt rule
-        or the receipt rule set.
+        should use `Event` invocation in most cases. Use `RequestResponse`
+        only to make a mail flow decision, such as whether to stop the
+        receipt rule or the receipt rule set.
     """
 
 class LambdaActionDict(TypedDict, total=False):
@@ -2997,9 +3263,9 @@ class LambdaActionDict(TypedDict, total=False):
 
     Warning:
         There is a 30-second timeout on `RequestResponse` invocations. You
-        should use `Event` invocation in most cases. Use `RequestResponse` only
-        to make a mail flow decision, such as whether to stop the receipt rule
-        or the receipt rule set.
+        should use `Event` invocation in most cases. Use `RequestResponse`
+        only to make a mail flow decision, such as whether to stop the
+        receipt rule or the receipt rule set.
     """
 
 @dataclass(kw_only=True)
@@ -3152,8 +3418,8 @@ class ListIdentitiesInput(_SerdeShape):
 
     identity_type: str | None = ...
     """
-    The type of the identities to list. Possible values are \"EmailAddress\"
-    and \"Domain\". If this parameter is omitted, then all identities are
+    The type of the identities to list. Possible values are "EmailAddress"
+    and "Domain". If this parameter is omitted, then all identities are
     listed.
     """
     next_token: str | None = ...
@@ -3169,8 +3435,8 @@ class ListIdentitiesInputDict(TypedDict, total=False):
 
     identity_type: str | None
     """
-    The type of the identities to list. Possible values are \"EmailAddress\"
-    and \"Domain\". If this parameter is omitted, then all identities are
+    The type of the identities to list. Possible values are "EmailAddress"
+    and "Domain". If this parameter is omitted, then all identities are
     listed.
     """
     next_token: str | None
@@ -3535,18 +3801,16 @@ class MessageTag(_SerdeShape):
     """
     The name of the tag. The name must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 256 characters or fewer.
     """
     value: str
     """
     The value of the tag. The value must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 256 characters or fewer.
     """
 
@@ -3557,18 +3821,16 @@ class MessageTagDict(TypedDict, total=False):
     """
     The name of the tag. The name must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 256 characters or fewer.
     """
     value: Required[str]
     """
     The value of the tag. The value must meet the following requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Contain 256 characters or fewer.
     """
 
@@ -3736,13 +3998,13 @@ class RawMessage(_SerdeShape):
     list.
 
     If you are using `SendRawEmail` with sending authorization, you can
-    include X-headers in the raw message to specify the \"Source,\"
-    \"From,\" and \"Return-Path\" addresses. For more information, see the
-    documentation for `SendRawEmail`.
+    include X-headers in the raw message to specify the "Source," "From,"
+    and "Return-Path" addresses. For more information, see the documentation
+    for `SendRawEmail`.
 
     Warning:
-        Do not include these X-headers in the DKIM signature, because they are
-        removed by Amazon SES before sending the email.
+        Do not include these X-headers in the DKIM signature, because they
+        are removed by Amazon SES before sending the email.
 
     For more information, go to the [Amazon SES Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
@@ -3764,13 +4026,13 @@ class RawMessageDict(TypedDict, total=False):
     list.
 
     If you are using `SendRawEmail` with sending authorization, you can
-    include X-headers in the raw message to specify the \"Source,\"
-    \"From,\" and \"Return-Path\" addresses. For more information, see the
-    documentation for `SendRawEmail`.
+    include X-headers in the raw message to specify the "Source," "From,"
+    and "Return-Path" addresses. For more information, see the documentation
+    for `SendRawEmail`.
 
     Warning:
-        Do not include these X-headers in the DKIM signature, because they are
-        removed by Amazon SES before sending the email.
+        Do not include these X-headers in the DKIM signature, because they
+        are removed by Amazon SES before sending the email.
 
     For more information, go to the [Amazon SES Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
@@ -3879,11 +4141,9 @@ class ReceiptFilter(_SerdeShape):
     The name of the IP address filter. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     ip_filter: ReceiptIpFilter
@@ -3900,11 +4160,9 @@ class ReceiptFilterDict(TypedDict, total=False):
     The name of the IP address filter. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     ip_filter: Required[ReceiptIpFilter | ReceiptIpFilterDict]
@@ -3981,11 +4239,9 @@ class ReceiptRule(_SerdeShape):
     The name of the receipt rule. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), or periods (.).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), or periods (.).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     enabled: bool | None = ...
@@ -4023,11 +4279,9 @@ class ReceiptRuleDict(TypedDict, total=False):
     The name of the receipt rule. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), dashes (-), or periods (.).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      dashes (-), or periods (.).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     enabled: bool | None
@@ -4076,11 +4330,9 @@ class ReceiptRuleSetMetadata(_SerdeShape):
     The name of the receipt rule set. The name must meet the following
     requirements:
 
-    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores
-      (_), or dashes (-).
-
+    - Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_),
+      or dashes (-).
     - Start and end with a letter or number.
-
     - Contain 64 characters or fewer.
     """
     created_timestamp: datetime | None = ...
@@ -4108,8 +4360,8 @@ class RecipientDsnFields(_SerdeShape):
     bounced message.
 
     Note:
-        Do not prepend the `FinalRecipient` email address with `rfc 822;`, as
-        described in [RFC 3798](https://tools.ietf.org/html/rfc3798).
+        Do not prepend the `FinalRecipient` email address with `rfc 822;`,
+        as described in [RFC 3798](https://tools.ietf.org/html/rfc3798).
     """
     action: str
     """
@@ -4157,8 +4409,8 @@ class RecipientDsnFieldsDict(TypedDict, total=False):
     bounced message.
 
     Note:
-        Do not prepend the `FinalRecipient` email address with `rfc 822;`, as
-        described in [RFC 3798](https://tools.ietf.org/html/rfc3798).
+        Do not prepend the `FinalRecipient` email address with `rfc 822;`,
+        as described in [RFC 3798](https://tools.ietf.org/html/rfc3798).
     """
     action: Required[str]
     """
@@ -4312,8 +4564,8 @@ class S3Action(_SerdeShape):
     Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
 
     Note:
-        When you save your emails to an Amazon S3 bucket, the maximum email size
-        (including headers) is 40 MB. Emails larger than that bounces.
+        When you save your emails to an Amazon S3 bucket, the maximum email
+        size (including headers) is 40 MB. Emails larger than that bounces.
 
     For information about specifying Amazon S3 actions in receipt rules, see
     the [Amazon SES Developer
@@ -4354,13 +4606,12 @@ class S3Action(_SerdeShape):
       be `arn:aws:kms:us-west-2:123456789012:alias/aws/ses`. If you use the
       Amazon Web Services managed key, you don't need to perform any extra
       steps to give Amazon SES permission to use the key.
-
     - To use a customer managed key that you created in Amazon Web Services
       KMS, provide the ARN of the customer managed key and ensure that you
       add a statement to your key's policy to give Amazon SES permission to
       use it. For more information about giving permissions, see the [Amazon
       SES Developer
-      Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
 
     For more information about key policies, see the [Amazon Web Services
     KMS Developer
@@ -4370,17 +4621,18 @@ class S3Action(_SerdeShape):
 
     Warning:
         Your mail is encrypted by Amazon SES using the Amazon S3 encryption
-        client before the mail is submitted to Amazon S3 for storage. It is not
-        encrypted using Amazon S3 server-side encryption. This means that you
-        must use the Amazon S3 encryption client to decrypt the email after
-        retrieving it from Amazon S3, as the service has no access to use your
-        Amazon Web Services KMS keys for decryption. This encryption client is
-        currently available with the [Amazon Web Services SDK for
-        Java](http://aws.amazon.com/sdk-for-java/) and [Amazon Web Services SDK
-        for Ruby](http://aws.amazon.com/sdk-for-ruby/) only. For more
-        information about client-side encryption using Amazon Web Services KMS
-        managed keys, see the [Amazon S3 Developer
-        Guide](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingClientSideEncryption.html).
+        client before the mail is submitted to Amazon S3 for storage. It is
+        not encrypted using Amazon S3 server-side encryption. This means
+        that you must use the Amazon S3 encryption client to decrypt the
+        email after retrieving it from Amazon S3, as the service has no
+        access to use your Amazon Web Services KMS keys for decryption. This
+        encryption client is currently available with the [Amazon Web
+        Services SDK for Java](http://aws.amazon.com/sdk-for-java/) and
+        [Amazon Web Services SDK for
+        Ruby](http://aws.amazon.com/sdk-for-ruby/) only. For more
+        information about client-side encryption using Amazon Web Services
+        KMS managed keys, see the [Amazon S3 Developer
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingClientSideEncryption.html).
     """
     iam_role_arn: str | None = ...
     """
@@ -4391,17 +4643,15 @@ class S3Action(_SerdeShape):
 
     - `s3:PutObject`, `kms:Encrypt` and `kms:GenerateDataKey` for the given
       Amazon S3 bucket.
-
     - `kms:GenerateDataKey` for the given Amazon Web Services KMS customer
       managed key.
-
     - `sns:Publish` for the given Amazon SNS topic.
 
     Note:
-        If an IAM role ARN is provided, the role (and only the role) is used to
-        access all the given resources (Amazon S3 bucket, Amazon Web Services
-        KMS customer managed key and Amazon SNS topic). Therefore, setting up
-        individual resource access permissions is not required.
+        If an IAM role ARN is provided, the role (and only the role) is used
+        to access all the given resources (Amazon S3 bucket, Amazon Web
+        Services KMS customer managed key and Amazon SNS topic). Therefore,
+        setting up individual resource access permissions is not required.
     """
 
 class S3ActionDict(TypedDict, total=False):
@@ -4441,13 +4691,12 @@ class S3ActionDict(TypedDict, total=False):
       be `arn:aws:kms:us-west-2:123456789012:alias/aws/ses`. If you use the
       Amazon Web Services managed key, you don't need to perform any extra
       steps to give Amazon SES permission to use the key.
-
     - To use a customer managed key that you created in Amazon Web Services
       KMS, provide the ARN of the customer managed key and ensure that you
       add a statement to your key's policy to give Amazon SES permission to
       use it. For more information about giving permissions, see the [Amazon
       SES Developer
-      Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
 
     For more information about key policies, see the [Amazon Web Services
     KMS Developer
@@ -4457,17 +4706,18 @@ class S3ActionDict(TypedDict, total=False):
 
     Warning:
         Your mail is encrypted by Amazon SES using the Amazon S3 encryption
-        client before the mail is submitted to Amazon S3 for storage. It is not
-        encrypted using Amazon S3 server-side encryption. This means that you
-        must use the Amazon S3 encryption client to decrypt the email after
-        retrieving it from Amazon S3, as the service has no access to use your
-        Amazon Web Services KMS keys for decryption. This encryption client is
-        currently available with the [Amazon Web Services SDK for
-        Java](http://aws.amazon.com/sdk-for-java/) and [Amazon Web Services SDK
-        for Ruby](http://aws.amazon.com/sdk-for-ruby/) only. For more
-        information about client-side encryption using Amazon Web Services KMS
-        managed keys, see the [Amazon S3 Developer
-        Guide](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingClientSideEncryption.html).
+        client before the mail is submitted to Amazon S3 for storage. It is
+        not encrypted using Amazon S3 server-side encryption. This means
+        that you must use the Amazon S3 encryption client to decrypt the
+        email after retrieving it from Amazon S3, as the service has no
+        access to use your Amazon Web Services KMS keys for decryption. This
+        encryption client is currently available with the [Amazon Web
+        Services SDK for Java](http://aws.amazon.com/sdk-for-java/) and
+        [Amazon Web Services SDK for
+        Ruby](http://aws.amazon.com/sdk-for-ruby/) only. For more
+        information about client-side encryption using Amazon Web Services
+        KMS managed keys, see the [Amazon S3 Developer
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingClientSideEncryption.html).
     """
     iam_role_arn: str | None
     """
@@ -4478,17 +4728,15 @@ class S3ActionDict(TypedDict, total=False):
 
     - `s3:PutObject`, `kms:Encrypt` and `kms:GenerateDataKey` for the given
       Amazon S3 bucket.
-
     - `kms:GenerateDataKey` for the given Amazon Web Services KMS customer
       managed key.
-
     - `sns:Publish` for the given Amazon SNS topic.
 
     Note:
-        If an IAM role ARN is provided, the role (and only the role) is used to
-        access all the given resources (Amazon S3 bucket, Amazon Web Services
-        KMS customer managed key and Amazon SNS topic). Therefore, setting up
-        individual resource access permissions is not required.
+        If an IAM role ARN is provided, the role (and only the role) is used
+        to access all the given resources (Amazon S3 bucket, Amazon Web
+        Services KMS customer managed key and Amazon SNS topic). Therefore,
+        setting up individual resource access permissions is not required.
     """
 
 @dataclass(kw_only=True)
@@ -4502,8 +4750,8 @@ class SendBounceInput(_SerdeShape):
     """The message ID of the message to be bounced."""
     bounce_sender: str | None = ...
     """
-    The address to use in the \"From\" header of the bounce message. This
-    must be an identity that you have verified with Amazon SES.
+    The address to use in the "From" header of the bounce message. This must
+    be an identity that you have verified with Amazon SES.
     """
     explanation: str | None = ...
     """
@@ -4527,9 +4775,9 @@ class SendBounceInput(_SerdeShape):
     """
     This parameter is used only for sending authorization. It is the ARN of
     the identity that is associated with the sending authorization policy
-    that permits you to use the address in the \"From\" header of the
-    bounce. For more information about sending authorization, see the
-    [Amazon SES Developer
+    that permits you to use the address in the "From" header of the bounce.
+    For more information about sending authorization, see the [Amazon SES
+    Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html).
     """
 
@@ -4540,8 +4788,8 @@ class SendBounceInputDict(TypedDict, total=False):
     """The message ID of the message to be bounced."""
     bounce_sender: Required[str]
     """
-    The address to use in the \"From\" header of the bounce message. This
-    must be an identity that you have verified with Amazon SES.
+    The address to use in the "From" header of the bounce message. This must
+    be an identity that you have verified with Amazon SES.
     """
     explanation: str | None
     """
@@ -4567,9 +4815,9 @@ class SendBounceInputDict(TypedDict, total=False):
     """
     This parameter is used only for sending authorization. It is the ARN of
     the identity that is associated with the sending authorization policy
-    that permits you to use the address in the \"From\" header of the
-    bounce. For more information about sending authorization, see the
-    [Amazon SES Developer
+    that permits you to use the address in the "From" header of the bounce.
+    For more information about sending authorization, see the [Amazon SES
+    Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html).
     """
 
@@ -4612,16 +4860,16 @@ class SendBulkTemplatedEmailInput(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     source_arn: str | None = ...
@@ -4726,16 +4974,16 @@ class SendBulkTemplatedEmailInputDict(TypedDict, total=False):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     source_arn: str | None
@@ -4932,16 +5180,16 @@ class SendEmailInput(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     destination: Destination | None = ...
@@ -5031,16 +5279,16 @@ class SendEmailInputDict(TypedDict, total=False):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     destination: Required[Destination | DestinationDict]
@@ -5135,22 +5383,23 @@ class SendRawEmailInput(_SerdeShape):
     source: str | None = ...
     """
     The identity's email address. If you do not provide a value for this
-    parameter, you must specify a \"From\" address in the raw text of the
+    parameter, you must specify a "From" address in the raw text of the
     message. (You can also specify both.)
 
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described
-        in[RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        in[RFC6531](https://tools.ietf.org/html/rfc6531). For this reason,
+        the email address string must be 7-bit ASCII. If you want to send to
+        or from email addresses that contain Unicode characters in the
+        domain part of an address, you must encode the domain using
+        Punycode. Punycode is not permitted in the local part of the email
+        address (the part before the @ sign) nor in the "friendly from"
+        name. If you want to use Unicode characters in the "friendly from"
+        name, you must encode the "friendly from" name using MIME
+        encoded-word syntax, as described in [Sending raw email using the
+        Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
 
     If you specify the `Source` parameter and have feedback forwarding
@@ -5170,34 +5419,28 @@ class SendRawEmailInput(_SerdeShape):
 
     - The message has to contain a header and a body, separated by a blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be of a content type that Amazon SES supports. For a
       list on unsupported content types, see [Unsupported Attachment
       Types](https://docs.aws.amazon.com/ses/latest/dg/mime-types.html) in
       the *Amazon SES Developer Guide*.
-
     - The entire message must be base64-encoded.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, we highly recommend that
       you encode that content. For more information, see [Sending Raw
       Email](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html)
       in the *Amazon SES Developer Guide*.
-
     - Per [RFC 5321](https://tools.ietf.org/html/rfc5321#section-4.5.3.1.6),
-      the maximum length of each line of text, including the
-      `<crlf>`{=html}, must not exceed 1,000 characters.
+      the maximum length of each line of text, including the `<CRLF>`, must
+      not exceed 1,000 characters.
     """
     from_arn: str | None = ...
     """
     This parameter is used only for sending authorization. It is the ARN of
     the identity that is associated with the sending authorization policy
-    that permits you to specify a particular \"From\" address in the header
-    of the raw email.
+    that permits you to specify a particular "From" address in the header of
+    the raw email.
 
     Instead of using this parameter, you can use the X-header
     `X-SES-FROM-ARN` in the raw message of the email. If you use both the
@@ -5205,9 +5448,10 @@ class SendRawEmailInput(_SerdeShape):
     value of the `FromArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     source_arn: str | None = ...
     """
@@ -5229,9 +5473,10 @@ class SendRawEmailInput(_SerdeShape):
     the value of the `SourceArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     return_path_arn: str | None = ...
     """
@@ -5253,9 +5498,10 @@ class SendRawEmailInput(_SerdeShape):
     uses the value of the `ReturnPathArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     tags: list[MessageTag] | None = ...
     """
@@ -5276,22 +5522,23 @@ class SendRawEmailInputDict(TypedDict, total=False):
     source: str | None
     """
     The identity's email address. If you do not provide a value for this
-    parameter, you must specify a \"From\" address in the raw text of the
+    parameter, you must specify a "From" address in the raw text of the
     message. (You can also specify both.)
 
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described
-        in[RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        in[RFC6531](https://tools.ietf.org/html/rfc6531). For this reason,
+        the email address string must be 7-bit ASCII. If you want to send to
+        or from email addresses that contain Unicode characters in the
+        domain part of an address, you must encode the domain using
+        Punycode. Punycode is not permitted in the local part of the email
+        address (the part before the @ sign) nor in the "friendly from"
+        name. If you want to use Unicode characters in the "friendly from"
+        name, you must encode the "friendly from" name using MIME
+        encoded-word syntax, as described in [Sending raw email using the
+        Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
 
     If you specify the `Source` parameter and have feedback forwarding
@@ -5311,34 +5558,28 @@ class SendRawEmailInputDict(TypedDict, total=False):
 
     - The message has to contain a header and a body, separated by a blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be of a content type that Amazon SES supports. For a
       list on unsupported content types, see [Unsupported Attachment
       Types](https://docs.aws.amazon.com/ses/latest/dg/mime-types.html) in
       the *Amazon SES Developer Guide*.
-
     - The entire message must be base64-encoded.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, we highly recommend that
       you encode that content. For more information, see [Sending Raw
       Email](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html)
       in the *Amazon SES Developer Guide*.
-
     - Per [RFC 5321](https://tools.ietf.org/html/rfc5321#section-4.5.3.1.6),
-      the maximum length of each line of text, including the
-      `<crlf>`{=html}, must not exceed 1,000 characters.
+      the maximum length of each line of text, including the `<CRLF>`, must
+      not exceed 1,000 characters.
     """
     from_arn: str | None
     """
     This parameter is used only for sending authorization. It is the ARN of
     the identity that is associated with the sending authorization policy
-    that permits you to specify a particular \"From\" address in the header
-    of the raw email.
+    that permits you to specify a particular "From" address in the header of
+    the raw email.
 
     Instead of using this parameter, you can use the X-header
     `X-SES-FROM-ARN` in the raw message of the email. If you use both the
@@ -5346,9 +5587,10 @@ class SendRawEmailInputDict(TypedDict, total=False):
     value of the `FromArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     source_arn: str | None
     """
@@ -5370,9 +5612,10 @@ class SendRawEmailInputDict(TypedDict, total=False):
     the value of the `SourceArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     return_path_arn: str | None
     """
@@ -5394,9 +5637,10 @@ class SendRawEmailInputDict(TypedDict, total=False):
     uses the value of the `ReturnPathArn` parameter.
 
     Note:
-        For information about when to use this parameter, see the description of
-        `SendRawEmail` in this guide, or see the [Amazon SES Developer
-        Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
+        For information about when to use this parameter, see the
+        description of `SendRawEmail` in this guide, or see the [Amazon SES
+        Developer
+    Guide](https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-delegate-sender-tasks-email.html).
     """
     tags: Sequence[MessageTag | MessageTagDict] | None
     """
@@ -5450,16 +5694,16 @@ class SendTemplatedEmailInput(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). for this reason, The
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     destination: Destination | None = ...
@@ -5561,16 +5805,16 @@ class SendTemplatedEmailInputDict(TypedDict, total=False):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). for this reason, The
-        email address string must be 7-bit ASCII. If you want to send to or from
-        email addresses that contain Unicode characters in the domain part of an
-        address, you must encode the domain using Punycode. Punycode is not
-        permitted in the local part of the email address (the part before the @
-        sign) nor in the \"friendly from\" name. If you want to use Unicode
-        characters in the \"friendly from\" name, you must encode the \"friendly
-        from\" name using MIME encoded-word syntax, as described in [Sending raw
-        email using the Amazon SES
-        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html). For
-        more information about Punycode, see [RFC
+        email address string must be 7-bit ASCII. If you want to send to or
+        from email addresses that contain Unicode characters in the domain
+        part of an address, you must encode the domain using Punycode.
+        Punycode is not permitted in the local part of the email address
+        (the part before the @ sign) nor in the "friendly from" name. If you
+        want to use Unicode characters in the "friendly from" name, you must
+        encode the "friendly from" name using MIME encoded-word syntax, as
+        described in [Sending raw email using the Amazon SES
+        API](https://docs.aws.amazon.com/ses/latest/dg/send-email-raw.html).
+        For more information about Punycode, see [RFC
         3492](http://tools.ietf.org/html/rfc3492).
     """
     destination: Required[Destination | DestinationDict]
@@ -5884,7 +6128,7 @@ class SetIdentityMailFromDomainInput(_SerdeShape):
     """
     The custom MAIL FROM domain for the verified identity to use. The MAIL
     FROM domain must 1) be a subdomain of the verified identity, 2) not be
-    used in a \"From\" address if the MAIL FROM domain is the destination of
+    used in a "From" address if the MAIL FROM domain is the destination of
     email feedback forwarding (for more information, see the [Amazon SES
     Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/mail-from.html)), and
@@ -5913,7 +6157,7 @@ class SetIdentityMailFromDomainInputDict(TypedDict, total=False):
     """
     The custom MAIL FROM domain for the verified identity to use. The MAIL
     FROM domain must 1) be a subdomain of the verified identity, 2) not be
-    used in a \"From\" address if the MAIL FROM domain is the destination of
+    used in a "From" address if the MAIL FROM domain is the destination of
     email feedback forwarding (for more information, see the [Amazon SES
     Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/mail-from.html)), and
@@ -6079,16 +6323,16 @@ class SNSAction(_SerdeShape):
     itself.
 
     If you own the Amazon SNS topic, you don't need to do anything to give
-    Amazon SES permission to publish emails to it. However, if you don't
-    own the Amazon SNS topic, you need to attach a policy to the topic to
-    give Amazon SES permissions to access it. For information about giving
+    Amazon SES permission to publish emails to it. However, if you don't own
+    the Amazon SNS topic, you need to attach a policy to the topic to give
+    Amazon SES permissions to access it. For information about giving
     permissions, see the [Amazon SES Developer
     Guide](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-permissions.html).
 
     Warning:
         You can only publish emails that are 150 KB or less (including the
-        header) to Amazon SNS. Larger emails bounce. If you anticipate emails
-        larger than 150 KB, use the S3 action instead.
+        header) to Amazon SNS. Larger emails bounce. If you anticipate
+        emails larger than 150 KB, use the S3 action instead.
 
     For information about using a receipt rule to publish an Amazon SNS
     notification, see the [Amazon SES Developer
@@ -6489,7 +6733,10 @@ class UpdateConfigurationSetReputationMetricsEnabledInput(_SerdeShape):
     """
 
 class UpdateConfigurationSetReputationMetricsEnabledInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateConfigurationSetReputationMetricsEnabledInput`."""
+    """
+    Dictionary form of
+    `UpdateConfigurationSetReputationMetricsEnabledInput`.
+    """
 
     configuration_set_name: Required[str]
     """The name of the configuration set to update."""
@@ -6831,13 +7078,12 @@ class VerifyDomainIdentityOutput(_SerdeShape):
     complete domain verification with Amazon SES.
 
     As Amazon SES searches for the TXT record, the domain's verification
-    status is \"Pending\". When Amazon SES detects the record, the domain's
-    verification status changes to \"Success\". If Amazon SES is unable to
+    status is "Pending". When Amazon SES detects the record, the domain's
+    verification status changes to "Success". If Amazon SES is unable to
     detect the record within 72 hours, the domain's verification status
-    changes to \"Failed.\" In that case, to verify the domain, you must
+    changes to "Failed." In that case, to verify the domain, you must
     restart the verification process from the beginning. The domain's
-    verification status also changes to \"Success\" when it is DKIM
-    verified.
+    verification status also changes to "Success" when it is DKIM verified.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6938,12 +7184,12 @@ class WorkmailAction(_SerdeShape):
     The Amazon Resource Name (ARN) of the Amazon WorkMail organization.
     Amazon WorkMail ARNs use the following format:
 
-    `arn:aws:workmail:``<region>`{=html}`:``<awsaccountid>`{=html}`:organization/``<workmailorganizationid>`{=html}
+    `arn:aws:workmail:<region>:<awsAccountId>:organization/<workmailOrganizationId>`
 
     You can find the ID of your organization by using the
     [ListOrganizations](https://docs.aws.amazon.com/workmail/latest/APIReference/API_ListOrganizations.html)
     operation in Amazon WorkMail. Amazon WorkMail organization IDs begin
-    with \"`m-`\", followed by a string of alphanumeric characters.
+    with "`m-`", followed by a string of alphanumeric characters.
 
     For information about Amazon WorkMail organizations, see the [Amazon
     WorkMail Administrator
@@ -6970,12 +7216,12 @@ class WorkmailActionDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the Amazon WorkMail organization.
     Amazon WorkMail ARNs use the following format:
 
-    `arn:aws:workmail:``<region>`{=html}`:``<awsaccountid>`{=html}`:organization/``<workmailorganizationid>`{=html}
+    `arn:aws:workmail:<region>:<awsAccountId>:organization/<workmailOrganizationId>`
 
     You can find the ID of your organization by using the
     [ListOrganizations](https://docs.aws.amazon.com/workmail/latest/APIReference/API_ListOrganizations.html)
     operation in Amazon WorkMail. Amazon WorkMail organization IDs begin
-    with \"`m-`\", followed by a string of alphanumeric characters.
+    with "`m-`", followed by a string of alphanumeric characters.
 
     For information about Amazon WorkMail organizations, see the [Amazon
     WorkMail Administrator

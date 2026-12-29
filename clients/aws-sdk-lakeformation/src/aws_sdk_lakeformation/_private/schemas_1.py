@@ -13,7 +13,6 @@ _m = "member"
 _C = "Condition"
 _E = "Expression"
 _CI = "CatalogId"
-_s = "smithy.api#required"
 _N = "Name"
 _TCI = "TableCatalogId"
 _DN = "DatabaseName"
@@ -43,6 +42,7 @@ _ET = "ETag"
 _AAp = "ApplicationArn"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
+_RAo = "RoleArn"
 _BPREL = "BatchPermissionsRequestEntryList"
 _BGPI = "BatchGrantPermissionsInput"
 _cBGPR = "com.amazonaws.lakeformation#BatchGrantPermissionsRequest"
@@ -191,7 +191,16 @@ _RS = "ResourceShare"
 _DLFICCe = "DescribeLakeFormationIdentityCenterConfiguration"
 _DRIe = "DescribeResourceInput"
 _cDRRom = "com.amazonaws.lakeformation#DescribeResourceRequest"
+_VSer = "VerificationStatus"
+_VERIFIED = "VERIFIED"
+_VF = "VERIFICATION_FAILED"
+_NV = "NOT_VERIFIED"
 _RI = "ResourceInfo"
+_LM = "LastModified"
+_WF = "WithFederation"
+_HAE = "HybridAccessEnabled"
+_WPA = "WithPrivilegedAccess"
+_EROA = "ExpectedResourceOwnerAccount"
 _DROe = "DescribeResourceOutput"
 _cDRRoma = "com.amazonaws.lakeformation#DescribeResourceResponse"
 _DRes = "DescribeResource"
@@ -1120,7 +1129,7 @@ DESCRIBE_RESOURCE_OUTPUT: StaticSchema = (
     _DROe,
     {_sSI: _cDRRoma, _smith: None},
     (_RI,),
-    ((lambda: schemas.RESOURCE_INFO, 0),),
+    ((lambda: RESOURCE_INFO, 0),),
 )
 
 DESCRIBE_RESOURCE: StaticOperationSchema = (
@@ -1139,5 +1148,32 @@ DESCRIBE_RESOURCE: StaticOperationSchema = (
         lambda: schemas.INTERNAL_SERVICE_EXCEPTION,
         lambda: schemas.INVALID_INPUT_EXCEPTION,
         lambda: schemas.OPERATION_TIMEOUT_EXCEPTION,
+    ),
+)
+
+VERIFICATION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _VSer,
+    0,
+    (_VERIFIED, _VF, _NV),
+    ((-1, {_sV: _VERIFIED}), (-1, {_sV: _VF}), (-1, {_sV: _NV})),
+)
+
+RESOURCE_INFO: StaticSchema = (
+    18,
+    n0,
+    _RI,
+    0,
+    (_RA, _RAo, _LM, _WF, _HAE, _WPA, _VSer, _EROA),
+    (
+        (lambda: schemas.RESOURCE_ARN_STRING, 0),
+        (lambda: schemas.IAM_ROLE_ARN, 0),
+        (lambda: schemas.LAST_MODIFIED_TIMESTAMP, 0),
+        (lambda: schemas.NULLABLE_BOOLEAN, 0),
+        (lambda: schemas.NULLABLE_BOOLEAN, 0),
+        (lambda: schemas.NULLABLE_BOOLEAN, 0),
+        (VERIFICATION_STATUS, 0),
+        (lambda: schemas.ACCOUNT_ID_STRING, 0),
     ),
 )

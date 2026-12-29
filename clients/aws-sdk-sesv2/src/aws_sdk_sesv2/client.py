@@ -30,6 +30,7 @@ if TYPE_CHECKING:
         CreateCustomVerificationEmailTemplateOutput,
         CreateDedicatedIpPoolOutput,
         CreateDeliverabilityTestReportOutput,
+        CreateDnsSetupUrlOutput,
         CreateEmailIdentityOutput,
         CreateEmailIdentityPolicyOutput,
         CreateEmailTemplateOutput,
@@ -71,9 +72,11 @@ if TYPE_CHECKING:
         GetEmailIdentityPoliciesOutput,
         GetEmailTemplateOutput,
         GetExportJobOutput,
+        GetHealthOutput,
         GetImportJobOutput,
         GetMessageInsightsOutput,
         GetMultiRegionEndpointOutput,
+        GetRecommendationOutput,
         GetReputationEntityOutput,
         GetSuppressedDestinationOutput,
         GetTenantOutput,
@@ -90,6 +93,7 @@ if TYPE_CHECKING:
         ListExportJobsOutput,
         ListImportJobsOutput,
         ListMultiRegionEndpointsOutput,
+        ListRecommendationEventsOutput,
         ListRecommendationsOutput,
         ListReputationEntitiesOutput,
         ListResourceTenantsOutput,
@@ -135,6 +139,7 @@ if TYPE_CHECKING:
         UpdateCustomVerificationEmailTemplateOutput,
         UpdateEmailIdentityPolicyOutput,
         UpdateEmailTemplateOutput,
+        UpdateRecommendationOutput,
         UpdateReputationEntityCustomerManagedStatusOutput,
         UpdateReputationEntityPolicyOutput,
     )
@@ -193,7 +198,6 @@ class SESv2Client(AwsClient[SESv2Config]):
         - If the email identity is a domain, you must specify a `FromAddress`
           that belongs to that domain or one of its subdomains. The certificate
           applies to messages sent from that address.
-
         - If the email identity is an email address, `FromAddress` is optional.
           If you specify it, it must exactly match the email identity.
 
@@ -641,6 +645,88 @@ class SESv2Client(AwsClient[SESv2Config]):
         )
 
     @_overload
+    def create_dns_setup_url(
+        self,
+        request: _models.CreateDnsSetupUrlInput | _models.CreateDnsSetupUrlInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateDnsSetupUrlOutput: ...
+
+    @_overload
+    def create_dns_setup_url(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateDnsSetupUrlInputDict],
+    ) -> CreateDnsSetupUrlOutput:
+        """
+        Returns a DNS setup URL that you open at the DNS provider of a domain
+        identity to review and approve the DNS records that Amazon SES
+        recommends. Amazon SES doesn't write any DNS records itself. Your DNS
+        provider publishes them only after you approve them there.
+
+        To choose which record sets to request, supply the matching block in the
+        request. You can request the following record sets:
+
+        - `Dkim` – Easy DKIM.
+        - `MailFrom` – A custom MAIL FROM domain.
+        - `Dmarc` – Domain-based Message Authentication, Reporting, and
+          Conformance (DMARC).
+        - `Tracking` – Open and click tracking.
+        - `Bimi` – Brand Indicators for Message Identification (BIMI).
+
+        You must supply at least one of these blocks. If you don't, the request
+        returns a `BadRequestException`.
+
+        For each record set that you request, the `SetupRecords` field in the
+        response reports whether that set was `INCLUDED` in the URL or
+        `SKIPPED`. When a set is skipped, the field also reports the reason.
+
+        Amazon SES skips a record set for one of the following reasons:
+
+        - The records already exist, and Amazon SES keeps them.
+        - The records would conflict with records that Amazon SES manages, or
+          Amazon SES can't resolve the DNS name.
+        - The identity has nothing to publish for the set.
+        - The identity doesn't use Easy DKIM for signing.
+
+        The response includes `SetupUrl` only when at least one requested record
+        set is `INCLUDED`. When no record set is included, the response omits
+        `SetupUrl` and reports the outcome for each requested set. For manual
+        setup, get the DKIM tokens and MAIL FROM domain from `GetEmailIdentity`.
+
+        The `EmailIdentity` that you specify must be a domain identity in your
+        account. If you specify an email address identity, the request returns a
+        `BadRequestException`. If the domain identity doesn't exist in your
+        account, the request returns a `NotFoundException`.
+
+        If the domain's DNS provider doesn't support automatic setup, the
+        request returns a `DnsSetupNotSupportedException`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateDnsSetupUrlOutput`.
+        """
+
+    def create_dns_setup_url(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateDnsSetupUrlOutput:
+        return self._invoke(
+            self._select_input(_models.CREATE_DNS_SETUP_URL, args, kwargs),
+            _models.CREATE_DNS_SETUP_URL,
+            [],
+            plugins,
+        )
+
+    @_overload
     def create_email_identity(
         self,
         request: _models.CreateEmailIdentityInput
@@ -740,8 +826,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         identity (an email address or a domain).
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -1223,6 +1309,9 @@ class SESv2Client(AwsClient[SESv2Config]):
         """
         Deletes a contact list and all of the contacts on that list.
 
+        While a configuration set uses the contact list in its
+        `ContactListOptions`, the request fails.
+
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -1404,8 +1493,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         even if a policy with the specified name does not exist.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -1822,8 +1911,8 @@ class SESv2Client(AwsClient[SESv2Config]):
     ) -> GetConfigurationSetOutput:
         """
         Get information about an existing configuration set, including the
-        dedicated IP pool that it's associated with, whether or not it's
-        enabled for sending email, and more.
+        dedicated IP pool that it's associated with, whether or not it's enabled
+        for sending email, and more.
 
         *Configuration sets* are groups of rules that you can apply to the
         emails you send. You apply a configuration set to an email by including
@@ -2472,9 +2561,9 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.GetEmailIdentityInputDict],
     ) -> GetEmailIdentityOutput:
         """
-        Provides information about a specific identity, including the
-        identity's verification status, sending authorization policies, its
-        DKIM authentication status, and its custom Mail-From settings.
+        Provides information about a specific identity, including the identity's
+        verification status, sending authorization policies, its DKIM
+        authentication status, and its custom Mail-From settings.
 
         Args:
             plugins:
@@ -2522,8 +2611,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         policies at a time.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -2638,6 +2727,50 @@ class SESv2Client(AwsClient[SESv2Config]):
         return self._invoke(
             self._select_input(_models.GET_EXPORT_JOB, args, kwargs),
             _models.GET_EXPORT_JOB,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_health(
+        self,
+        request: _models.GetHealthInput | _models.GetHealthInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetHealthOutput: ...
+
+    @_overload
+    def get_health(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetHealthInputDict],
+    ) -> GetHealthOutput:
+        """
+        Retrieves the health of your Amazon SES account in the current Amazon
+        Web Services Region: a score out of 100, its status, and the state of
+        each vital. For each vital, the response lists the issues that lower its
+        score and the recommendations that fix them.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetHealthOutput`.
+        """
+
+    def get_health(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetHealthOutput:
+        return self._invoke(
+            self._select_input(_models.GET_HEALTH, args, kwargs),
+            _models.GET_HEALTH,
             [],
             plugins,
         )
@@ -2769,6 +2902,48 @@ class SESv2Client(AwsClient[SESv2Config]):
         return self._invoke(
             self._select_input(_models.GET_MULTI_REGION_ENDPOINT, args, kwargs),
             _models.GET_MULTI_REGION_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_recommendation(
+        self,
+        request: _models.GetRecommendationInput | _models.GetRecommendationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetRecommendationOutput: ...
+
+    @_overload
+    def get_recommendation(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetRecommendationInputDict],
+    ) -> GetRecommendationOutput:
+        """
+        Retrieves details about a recommendation for your Amazon SES account in
+        the current Amazon Web Services Region.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetRecommendationOutput`.
+        """
+
+    def get_recommendation(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetRecommendationOutput:
+        return self._invoke(
+            self._select_input(_models.GET_RECOMMENDATION, args, kwargs),
+            _models.GET_RECOMMENDATION,
             [],
             plugins,
         )
@@ -3687,8 +3862,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         Returns a list of all of the email identities that are associated with
         your Amazon Web Services account. An identity can be either an email
         address or a domain. This operation returns identities that are verified
-        as well as those that aren't. This operation returns identities that
-        are associated with Amazon SES and Amazon Pinpoint.
+        as well as those that aren't. This operation returns identities that are
+        associated with Amazon SES and Amazon Pinpoint.
 
         Args:
             plugins:
@@ -4314,6 +4489,118 @@ class SESv2Client(AwsClient[SESv2Config]):
         )
 
     @_overload
+    def list_recommendation_events(
+        self,
+        request: _models.ListRecommendationEventsInput
+        | _models.ListRecommendationEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListRecommendationEventsOutput: ...
+
+    @_overload
+    def list_recommendation_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListRecommendationEventsInputDict],
+    ) -> ListRecommendationEventsOutput:
+        """
+        Lists the history of a recommendation in your Amazon SES account in the
+        current Amazon Web Services Region: what Amazon SES observed, each
+        decision and change, and what Amazon SES observed after a change.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListRecommendationEventsOutput`.
+        """
+
+    def list_recommendation_events(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListRecommendationEventsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_RECOMMENDATION_EVENTS, args, kwargs),
+            _models.LIST_RECOMMENDATION_EVENTS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_recommendation_events(
+        self,
+        request: _models.ListRecommendationEventsInput
+        | _models.ListRecommendationEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]: ...
+
+    @_overload
+    def paginate_list_recommendation_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRecommendationEventsInputDict],
+    ) -> ItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]:
+        """
+        Iterates the pages of the ListRecommendationEvents operation.
+
+        Takes the same request as `list_recommendation_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRecommendationEventsOutput` pages.
+        """
+
+    def paginate_list_recommendation_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListRecommendationEventsOutput, _models.RecommendationEvent
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RECOMMENDATION_EVENTS, args, kwargs),
+                _models.LIST_RECOMMENDATION_EVENTS,
+            ),
+            self.list_recommendation_events,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_recommendations(
         self,
         request: _models.ListRecommendationsInput
@@ -4772,9 +5059,9 @@ class SESv2Client(AwsClient[SESv2Config]):
     ) -> ListTagsForResourceOutput:
         """
         Retrieve a list of the tags (keys and values) that are associated with a
-        specified resource. A *tag* is a label that you optionally define and
-        associate with a resource. Each tag consists of a required *tag key* and
-        an optional associated *tag value*. A tag key is a general label that
+        specified resource. A *tag* is a label that you optionally define and
+        associate with a resource. Each tag consists of a required *tag key* and
+        an optional associated *tag value*. A tag key is a general label that
         acts as a category for more specific tag values. A tag value acts as a
         descriptor within a tag key.
 
@@ -5386,9 +5673,9 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.PutConfigurationSetDeliveryOptionsInputDict],
     ) -> PutConfigurationSetDeliveryOptionsOutput:
         """
-        Associate a configuration set with a dedicated IP pool. You can use
-        dedicated IP pools to create groups of dedicated IP addresses for
-        sending specific types of email.
+        Specify the delivery options for a configuration set. You can associate
+        the configuration set with a dedicated IP pool, and set its TLS policy,
+        maximum delivery time, and shared pool delivery mode.
 
         Args:
             plugins:
@@ -5663,11 +5950,11 @@ class SESv2Client(AwsClient[SESv2Config]):
         Move a dedicated IP address to an existing dedicated IP pool.
 
         Note:
-            The dedicated IP address that you specify must already exist, and must
-            be associated with your Amazon Web Services account.
+            The dedicated IP address that you specify must already exist, and
+            must be associated with your Amazon Web Services account.
 
-            The dedicated IP pool you specify must already exist. You can create a
-            new pool by using the `CreateDedicatedIpPool` operation.
+            The dedicated IP pool you specify must already exist. You can create
+            a new pool by using the `CreateDedicatedIpPool` operation.
 
         Args:
             plugins:
@@ -5756,6 +6043,7 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.PutDedicatedIpWarmupAttributesInputDict],
     ) -> PutDedicatedIpWarmupAttributesOutput:
         """
+        Invokes the PutDedicatedIpWarmupAttributes operation.
 
         Args:
             plugins:
@@ -5947,15 +6235,10 @@ class SESv2Client(AwsClient[SESv2Config]):
 
         - Update the signing attributes for an identity that uses Bring Your Own
           DKIM (BYODKIM).
-
         - Update the key length that should be used for Easy DKIM.
-
         - Change from using no DKIM authentication to using Easy DKIM.
-
         - Change from using no DKIM authentication to using BYODKIM.
-
         - Change from using Easy DKIM to using BYODKIM.
-
         - Change from using BYODKIM to using Easy DKIM.
 
         Args:
@@ -6290,19 +6573,17 @@ class SESv2Client(AwsClient[SESv2Config]):
         Sends an email message. You can use the Amazon SES API v2 to send the
         following types of messages:
 
-        - **Simple** -- A standard email message. When you create this type of
+        - **Simple** – A standard email message. When you create this type of
           message, you specify the sender, the recipient, and the message body,
           and Amazon SES assembles the message for you.
-
-        - **Raw** -- A raw, MIME-formatted email message. When you send this
-          type of email, you have to specify all of the message headers, as well
-          as the message body. You can use this message type to send messages
-          that contain attachments. The message that you specify has to be a
-          valid MIME message.
-
-        - **Templated** -- A message that contains personalization tags. When
-          you send this type of email, Amazon SES API v2 automatically replaces
-          the tags with values that you specify.
+        - **Raw** – A raw, MIME-formatted email message. When you send this type
+          of email, you have to specify all of the message headers, as well as
+          the message body. You can use this message type to send messages that
+          contain attachments. The message that you specify has to be a valid
+          MIME message.
+        - **Templated** – A message that contains personalization tags. When you
+          send this type of email, Amazon SES API v2 automatically replaces the
+          tags with values that you specify.
 
         Args:
             plugins:
@@ -6343,13 +6624,13 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.TagResourceInputDict],
     ) -> TagResourceOutput:
         """
-        Add one or more tags (keys and values) to a specified resource. A
-        *tag* is a label that you optionally define and associate with a
-        resource. Tags can help you categorize and manage resources in different
-        ways, such as by purpose, owner, environment, or other criteria. A
-        resource can have as many as 50 tags.
+        Add one or more tags (keys and values) to a specified resource. A *tag*
+        is a label that you optionally define and associate with a resource.
+        Tags can help you categorize and manage resources in different ways,
+        such as by purpose, owner, environment, or other criteria. A resource
+        can have as many as 50 tags.
 
-        Each tag consists of a required *tag key* and an associated *tag value*,
+        Each tag consists of a required *tag key* and an associated *tag value*,
         both of which you define. A tag key is a general label that acts as a
         category for more specific tag values. A tag value acts as a descriptor
         within a tag key.
@@ -6622,8 +6903,15 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.UpdateContactListInputDict],
     ) -> UpdateContactListOutput:
         """
-        Updates contact list metadata. This operation does a complete
-        replacement.
+        Updates contact list metadata. The request replaces the description and
+        the topics of the contact list. If you don't specify `Description` or
+        `Topics`, Amazon SES API v2 removes it from the contact list. The
+        contact attributes schema changes only if you specify
+        `AttributesSchema`.
+
+        The request fails if it removes a topic that a configuration set uses in
+        its `ContactListOptions`, or if it specifies a different
+        `SubscriptionManagement` value for an existing topic.
 
         Args:
             plugins:
@@ -6721,8 +7009,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         even if a policy with the specified name does not exist.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -6795,6 +7083,65 @@ class SESv2Client(AwsClient[SESv2Config]):
         return self._invoke(
             self._select_input(_models.UPDATE_EMAIL_TEMPLATE, args, kwargs),
             _models.UPDATE_EMAIL_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def update_recommendation(
+        self,
+        request: _models.UpdateRecommendationInput
+        | _models.UpdateRecommendationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateRecommendationOutput: ...
+
+    @_overload
+    def update_recommendation(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateRecommendationInputDict],
+    ) -> UpdateRecommendationOutput:
+        """
+        Records your decision on a recommendation in your Amazon SES account in
+        the current Amazon Web Services Region. `ACCEPTED` lets Amazon SES make
+        the change that the recommendation's action describes. `REJECTED`
+        declines the change.
+
+        A successful response confirms that your decision is recorded. Action
+        execution is asynchronous. Use `GetRecommendation` to check progress. An
+        action status of `SUCCESS` means the action completed. A recommendation
+        status of `FIXED` means the success condition has been met.
+
+        Retry a failed request with the same decision. Repeating a recorded
+        decision preserves it. Retrying `ACCEPTED` can resume action execution.
+
+        `ConflictException` indicates that the decision conflicts with the
+        recommendation's current state. `BadRequestException` indicates a
+        request with no decision to record, because it omits the optional
+        `Status`. `NotFoundException` indicates that the recommendation or
+        action is unavailable.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateRecommendationOutput`.
+        """
+
+    def update_recommendation(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateRecommendationOutput:
+        return self._invoke(
+            self._select_input(_models.UPDATE_RECOMMENDATION, args, kwargs),
+            _models.UPDATE_RECOMMENDATION,
             [],
             plugins,
         )

@@ -137,20 +137,17 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
     The reference structure is as follows:
 
     - For the alphabetical list of API actions, see .
-
     - For the alphabetical list of data types, see .
-
     - For a list of common query parameters, see CommonParameters.
-
     - For descriptions of the error codes, see CommonErrors.
 
     Note:
         Rather than actually running a command, you can use the
-        `--generate-cli-skeleton` parameter with any API call to generate and
-        display a parameter template. You can then use the generated template to
-        customize and use as input on a later command. For details, see
-        [Generate and use a parameter skeleton
-        file](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html#cli-usage-skeleton-generate).
+        `--generate-cli-skeleton` parameter with any API call to generate
+        and display a parameter template. You can then use the generated
+        template to customize and use as input on a later command. For
+        details, see [Generate and use a parameter skeleton
+    file](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html#cli-usage-skeleton-generate).
     """
 
     def __init__(
@@ -236,8 +233,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         process is identified with the `LocalProfileId`.
 
         Note:
-            Specify *either* `BaseDirectory` or `CustomDirectories`, but not both.
-            Specifying both causes the command to fail.
+            Specify *either* `BaseDirectory` or `CustomDirectories`, but not
+            both. Specifying both causes the command to fail.
 
         Args:
             plugins:
@@ -895,7 +892,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         No response returns from this operation.
 
         Note:
-            When you delete a user from a server, the user's information is lost.
+            When you delete a user from a server, the user's information is
+            lost.
 
         Args:
             plugins:
@@ -1153,10 +1151,10 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
 
         Note:
             Transfer Family automatically publishes a Amazon CloudWatch metric
-            called `DaysUntilExpiry` for imported certificates. This metric tracks
-            the number of days until the certificate expires based on the
-            `InactiveDate`. The metric is available in the `AWS/Transfer` namespace
-            and includes the `CertificateId` as a dimension.
+            called `DaysUntilExpiry` for imported certificates. This metric
+            tracks the number of days until the certificate expires based on the
+            `InactiveDate`. The metric is available in the `AWS/Transfer`
+            namespace and includes the `CertificateId` as a dimension.
 
         Args:
             plugins:
@@ -1244,8 +1242,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         Note:
             This API call only returns details for in-progress workflows.
 
-            If you provide an ID for an execution that is not in progress, or if the
-            execution doesn't match the specified workflow ID, you receive a
+            If you provide an ID for an execution that is not in progress, or if
+            the execution doesn't match the specified workflow ID, you receive a
             `ResourceNotFound` exception.
 
         Args:
@@ -1797,23 +1795,23 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         namespace.
 
         Warning:
-            It can take up to a full day after importing a certificate for Transfer
-            Family to emit the `DaysUntilExpiry` metric to your account.
+            It can take up to a full day after importing a certificate for
+            Transfer Family to emit the `DaysUntilExpiry` metric to your
+            account.
+
         Note:
-            If you use the `Certificate` parameter to upload both the certificate
-            and its chain, don't use the `CertificateChain` parameter.
+            If you use the `Certificate` parameter to upload both the
+            certificate and its chain, don't use the `CertificateChain`
+            parameter.
 
         **CloudWatch monitoring**
 
         The `DaysUntilExpiry` metric includes the following specifications:
 
         - **Units:** Count (days)
-
         - **Dimensions:** `CertificateId` (always present), `Description` (if
           provided during certificate import)
-
         - **Statistics:** Minimum, Maximum, Average
-
         - **Frequency:** Published daily
 
         Args:
@@ -2045,8 +2043,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         **kwargs: _Unpack[_models.ListAgreementsInputDict],
     ) -> ListAgreementsOutput:
         """
-        Returns a list of the agreements for the server that's identified by
-        the `ServerId` that you supply. If you want to limit the results to a
+        Returns a list of the agreements for the server that's identified by the
+        `ServerId` that you supply. If you want to limit the results to a
         certain number, supply a value for the `MaxResults` parameter. If you
         ran the command previously and received a value for `NextToken`, you can
         supply that value to continue listing agreements from where you left
@@ -2366,8 +2364,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         Lists all in-progress executions for the specified workflow.
 
         Note:
-            If the specified workflow ID cannot be found, `ListExecutions` returns a
-            `ResourceNotFound` exception.
+            If the specified workflow ID cannot be found, `ListExecutions`
+            returns a `ResourceNotFound` exception.
 
         Args:
             plugins:
@@ -2476,8 +2474,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         `TransferId`.
 
         Note:
-            File transfer results are available up to 7 days after an operation has
-            been requested.
+            File transfer results are available up to 7 days after an operation
+            has been requested.
 
         Args:
             plugins:
@@ -3425,25 +3423,21 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         `StartFileTransfer` API call.
 
         The naming convention for the output file is
-        ` `*`connector-ID`*`-`*`listing-ID`*`.json`. The output file contains
-        the following information:
+        ` connector-ID-listing-ID.json`. The output file contains the following
+        information:
 
         - `filePath`: the complete path of a remote file, relative to the
           directory of the listing request for your SFTP connector on the remote
           server.
-
         - `modifiedTimestamp`: the last time the file was modified, in UTC time
           format. This field is optional. If the remote file attributes don't
           contain a timestamp, it is omitted from the file listing.
-
         - `size`: the size of the file, in bytes. This field is optional. If the
           remote file attributes don't contain a file size, it is omitted from
           the file listing.
-
         - `path`: the complete path of a remote directory, relative to the
           directory of the listing request for your SFTP connector on the remote
           server.
-
         - `truncated`: a flag indicating whether the list output contains all of
           the items contained in the remote directory or not. If your
           `Truncated` output value is true, you can increase the value provided
@@ -3503,7 +3497,6 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
             Web Services storage, you specify one or more `RetrieveFilePaths` to
             identify the files you want to transfer, and a `LocalDirectoryPath`
             to specify the destination folder.
-
           - If you are transferring file to a partner's SFTP server from Amazon
             Web Services storage, you specify one or more `SendFilePaths` to
             identify the files you want to transfer, and a `RemoteDirectoryPath`
@@ -3852,12 +3845,15 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         - If you provide a server ID for a server that uses service-managed
           users, you get an error:
 
-          ` An error occurred (InvalidRequestException) when calling the TestIdentityProvider operation: s-`*`server-ID`*` not configured for external auth `
+          ` An error occurred (InvalidRequestException) when calling the
+        TestIdentityProvider operation: s-server-ID not configured for external
+        auth `
 
         - If you enter a Server ID for the `--server-id` parameter that does not
           identify an actual Transfer server, you receive the following error:
 
-          `An error occurred (ResourceNotFoundException) when calling the TestIdentityProvider operation: Unknown server`.
+          `An error occurred (ResourceNotFoundException) when calling the
+        TestIdentityProvider operation: Unknown server`.
 
           It is possible your sever is in a different region. You can specify a
           region by adding the following: `--region region-code`, such as
@@ -3994,8 +3990,8 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         update, along with the new values for the parameters to update.
 
         Note:
-            Specify *either* `BaseDirectory` or `CustomDirectories`, but not both.
-            Specifying both causes the command to fail.
+            Specify *either* `BaseDirectory` or `CustomDirectories`, but not
+            both. Specifying both causes the command to fail.
 
             If you update an agreement from using base directory to custom
             directories, the base directory is no longer used. Similarly, if you
@@ -4281,7 +4277,9 @@ class AsyncTransferClient(AsyncAwsClient[AsyncTransferConfig]):
         following command updates the user so that their configuration in the
         console shows the *Restricted* flag as selected.
 
-        ` aws transfer update-user --server-id <server-id> --user-name admin-user --home-directory-type LOGICAL --home-directory-mappings "[{\\"Entry\\":\\"/\\", \\"Target\\":\\"/test/admin-user\\"}]"`
+        ` aws transfer update-user --server-id <server-id> --user-name
+        admin-user --home-directory-type LOGICAL --home-directory-mappings
+        \"[{\\\"Entry\\\":\\\"/\\\", \\\"Target\\\":\\\"/test/admin-user\\\"}]\"`
 
         Args:
             plugins:

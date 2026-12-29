@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.inspector2"
-_sm = "smithy.api#required"
 _aI = "accountId"
 _st = "status"
 _mem = "member"
@@ -66,7 +65,6 @@ _cAo = "connectorArn"
 _cAr = "createdAt"
 _sFN = "serverlessFunctionName"
 _cTl = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
 _ep = "epoch"
 _rel = "release"
 _sLH = "sourceLayerHash"

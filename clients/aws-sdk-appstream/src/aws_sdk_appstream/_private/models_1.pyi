@@ -476,13 +476,9 @@ class UpdateAppBlockBuilderInput(_SerdeShape):
     following instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     vpc_config: VpcConfig | None = ...
@@ -544,13 +540,9 @@ class UpdateAppBlockBuilderInputDict(TypedDict, total=False):
     following instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     vpc_config: VpcConfig | VpcConfigDict | None
@@ -812,123 +804,66 @@ class UpdateFleetInput(_SerdeShape):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
 
     The following instance types are available for Elastic fleets:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     compute_capacity: ComputeCapacity | None = ...
@@ -994,14 +929,14 @@ class UpdateFleetInput(_SerdeShape):
     value is 0.
 
     Note:
-        If you enable this feature, we recommend that you specify a value that
-        corresponds exactly to a whole number of minutes (for example, 60, 120,
-        and 180). If you don't do this, the value is rounded to the nearest
-        minute. For example, if you specify a value of 70, users are
-        disconnected after 1 minute of inactivity. If you specify a value that
-        is at the midpoint between two different minutes, the value is rounded
-        up. For example, if you specify a value of 90, users are disconnected
-        after 2 minutes of inactivity.
+        If you enable this feature, we recommend that you specify a value
+        that corresponds exactly to a whole number of minutes (for example,
+        60, 120, and 180). If you don't do this, the value is rounded to the
+        nearest minute. For example, if you specify a value of 70, users are
+        disconnected after 1 minute of inactivity. If you specify a value
+        that is at the midpoint between two different minutes, the value is
+        rounded up. For example, if you specify a value of 90, users are
+        disconnected after 2 minutes of inactivity.
     """
     attributes_to_delete: list[str] | None = ...
     """The fleet attributes to delete."""
@@ -1057,9 +992,9 @@ class UpdateFleetInput(_SerdeShape):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Before disabling IMDSv1, ensure your WorkSpaces Applications images are
-        running the agent version or managed image update released on or after
-        January 16, 2024 to support IMDSv2 enforcement.
+        Before disabling IMDSv1, ensure your WorkSpaces Applications images
+        are running the agent version or managed image update released on or
+        after January 16, 2024 to support IMDSv2 enforcement.
     """
     root_volume_config: VolumeConfig | None = ...
     """
@@ -1082,123 +1017,66 @@ class UpdateFleetInputDict(TypedDict, total=False):
     instance types are available:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
-
     - stream.compute.large
-
     - stream.compute.xlarge
-
     - stream.compute.2xlarge
-
     - stream.compute.4xlarge
-
     - stream.compute.8xlarge
-
     - stream.memory.large
-
     - stream.memory.xlarge
-
     - stream.memory.2xlarge
-
     - stream.memory.4xlarge
-
     - stream.memory.8xlarge
-
     - stream.memory.z1d.large
-
     - stream.memory.z1d.xlarge
-
     - stream.memory.z1d.2xlarge
-
     - stream.memory.z1d.3xlarge
-
     - stream.memory.z1d.6xlarge
-
     - stream.memory.z1d.12xlarge
-
     - stream.graphics.g4dn.xlarge
-
     - stream.graphics.g4dn.2xlarge
-
     - stream.graphics.g4dn.4xlarge
-
     - stream.graphics.g4dn.8xlarge
-
     - stream.graphics.g4dn.12xlarge
-
     - stream.graphics.g4dn.16xlarge
-
     - stream.graphics.g5.xlarge
-
     - stream.graphics.g5.2xlarge
-
     - stream.graphics.g5.4xlarge
-
     - stream.graphics.g5.8xlarge
-
     - stream.graphics.g5.16xlarge
-
     - stream.graphics.g5.12xlarge
-
     - stream.graphics.g5.24xlarge
-
     - stream.graphics.g6.xlarge
-
     - stream.graphics.g6.2xlarge
-
     - stream.graphics.g6.4xlarge
-
     - stream.graphics.g6.8xlarge
-
     - stream.graphics.g6.16xlarge
-
     - stream.graphics.g6.12xlarge
-
     - stream.graphics.g6.24xlarge
-
     - stream.graphics.gr6.4xlarge
-
     - stream.graphics.gr6.8xlarge
-
     - stream.graphics.g6f.large
-
     - stream.graphics.g6f.xlarge
-
     - stream.graphics.g6f.2xlarge
-
     - stream.graphics.g6f.4xlarge
-
     - stream.graphics.gr6f.4xlarge
-
     - stream.graphics.g7.2xlarge
-
     - stream.graphics.g7.4xlarge
-
     - stream.graphics.g7.8xlarge
-
     - stream.graphics.g7.12xlarge
-
     - stream.graphics.g7.24xlarge
-
     - stream.graphics.g7.48xlarge
 
     The following instance types are available for Elastic fleets:
 
     - stream.standard.small
-
     - stream.standard.medium
-
     - stream.standard.large
-
     - stream.standard.xlarge
-
     - stream.standard.2xlarge
     """
     compute_capacity: ComputeCapacity | ComputeCapacityDict | None
@@ -1264,14 +1142,14 @@ class UpdateFleetInputDict(TypedDict, total=False):
     value is 0.
 
     Note:
-        If you enable this feature, we recommend that you specify a value that
-        corresponds exactly to a whole number of minutes (for example, 60, 120,
-        and 180). If you don't do this, the value is rounded to the nearest
-        minute. For example, if you specify a value of 70, users are
-        disconnected after 1 minute of inactivity. If you specify a value that
-        is at the midpoint between two different minutes, the value is rounded
-        up. For example, if you specify a value of 90, users are disconnected
-        after 2 minutes of inactivity.
+        If you enable this feature, we recommend that you specify a value
+        that corresponds exactly to a whole number of minutes (for example,
+        60, 120, and 180). If you don't do this, the value is rounded to the
+        nearest minute. For example, if you specify a value of 70, users are
+        disconnected after 1 minute of inactivity. If you specify a value
+        that is at the midpoint between two different minutes, the value is
+        rounded up. For example, if you specify a value of 90, users are
+        disconnected after 2 minutes of inactivity.
     """
     attributes_to_delete: Sequence[str] | None
     """The fleet attributes to delete."""
@@ -1327,9 +1205,9 @@ class UpdateFleetInputDict(TypedDict, total=False):
     enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 
     Note:
-        Before disabling IMDSv1, ensure your WorkSpaces Applications images are
-        running the agent version or managed image update released on or after
-        January 16, 2024 to support IMDSv2 enforcement.
+        Before disabling IMDSv1, ensure your WorkSpaces Applications images
+        are running the agent version or managed image update released on or
+        after January 16, 2024 to support IMDSv2 enforcement.
     """
     root_volume_config: VolumeConfig | VolumeConfigDict | None
     """
@@ -1832,16 +1710,12 @@ class User(_SerdeShape):
     The status of the user in the user pool. The status can be one of the
     following:
 
-    - UNCONFIRMED -- The user is created but not confirmed.
-
-    - CONFIRMED -- The user is confirmed.
-
-    - ARCHIVED -- The user is no longer active.
-
-    - COMPROMISED -- The user is disabled because of a potential security
+    - UNCONFIRMED – The user is created but not confirmed.
+    - CONFIRMED – The user is confirmed.
+    - ARCHIVED – The user is no longer active.
+    - COMPROMISED – The user is disabled because of a potential security
       threat.
-
-    - UNKNOWN -- The user status is not known.
+    - UNKNOWN – The user status is not known.
     """
     first_name: str | None = ...
     """The first name, or given name, of the user."""
@@ -1857,9 +1731,7 @@ class UserControlMode(UnknownEnumMixin, StrEnum):
     The user control mode for agent sessions.
 
     - VIEW_ONLY - Users can view and observe agent actions as they happen.
-
     - VIEW_STOP - Users can view agent actions and stop the agent if needed.
-
     - DISABLED - Users cannot view or stop the agent session.
     """
 
@@ -1926,12 +1798,13 @@ class UserSetting(_SerdeShape):
         authentication, digital signing, and email encryption.
 
     Note:
-        Smart card redirection was on by default for existing streaming sessions
-        that use a Windows single-session fleet. To preserve that behavior,
-        `SMART_CARD_REDIRECTION` is `ENABLED` by default on existing stacks
-        associated with Windows single-session fleets. To turn it off, call
-        `UpdateStack` with `SMART_CARD_REDIRECTION` set to `DISABLED`, and use
-        an image that includes the latest WorkSpaces Applications agent version.
+        Smart card redirection was on by default for existing streaming
+        sessions that use a Windows single-session fleet. To preserve that
+        behavior, `SMART_CARD_REDIRECTION` is `ENABLED` by default on
+        existing stacks associated with Windows single-session fleets. To
+        turn it off, call `UpdateStack` with `SMART_CARD_REDIRECTION` set to
+        `DISABLED`, and use an image that includes the latest WorkSpaces
+        Applications agent version.
     """
     permission: str | None = ...
     """Specifies whether to turn the action on or off."""
@@ -1945,8 +1818,7 @@ class UserSetting(_SerdeShape):
     and `CLIPBOARD_COPY_TO_LOCAL_DEVICE` actions.
 
     This defaults to 20,971,520 (20 MB) when unspecified and the permission
-    is `ENABLED`. This can't be specified when the permission is
-    `DISABLED`.
+    is `ENABLED`. This can't be specified when the permission is `DISABLED`.
 
     The value can be between 1 and 20,971,520 (20 MB).
     """
@@ -2006,12 +1878,13 @@ class UserSettingDict(TypedDict, total=False):
         authentication, digital signing, and email encryption.
 
     Note:
-        Smart card redirection was on by default for existing streaming sessions
-        that use a Windows single-session fleet. To preserve that behavior,
-        `SMART_CARD_REDIRECTION` is `ENABLED` by default on existing stacks
-        associated with Windows single-session fleets. To turn it off, call
-        `UpdateStack` with `SMART_CARD_REDIRECTION` set to `DISABLED`, and use
-        an image that includes the latest WorkSpaces Applications agent version.
+        Smart card redirection was on by default for existing streaming
+        sessions that use a Windows single-session fleet. To preserve that
+        behavior, `SMART_CARD_REDIRECTION` is `ENABLED` by default on
+        existing stacks associated with Windows single-session fleets. To
+        turn it off, call `UpdateStack` with `SMART_CARD_REDIRECTION` set to
+        `DISABLED`, and use an image that includes the latest WorkSpaces
+        Applications agent version.
     """
     permission: str | None
     """Specifies whether to turn the action on or off."""
@@ -2025,8 +1898,7 @@ class UserSettingDict(TypedDict, total=False):
     and `CLIPBOARD_COPY_TO_LOCAL_DEVICE` actions.
 
     This defaults to 20,971,520 (20 MB) when unspecified and the permission
-    is `ENABLED`. This can't be specified when the permission is
-    `DISABLED`.
+    is `ENABLED`. This can't be specified when the permission is `DISABLED`.
 
     The value can be between 1 and 20,971,520 (20 MB).
     """
@@ -2075,7 +1947,7 @@ class UserStackAssociationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class UserStackAssociationError(_SerdeShape):
     """
-    Describes the error that is returned when a user can't be associated
+    Describes the error that is returned when a user can’t be associated
     with or disassociated from a stack.
     """
 
@@ -2083,12 +1955,12 @@ class UserStackAssociationError(_SerdeShape):
     """Information about the user and associated stack."""
     error_code: str | None = ...
     """
-    The error code for the error that is returned when a user can't be
+    The error code for the error that is returned when a user can’t be
     associated with or disassociated from a stack.
     """
     error_message: str | None = ...
     """
-    The error message for the error that is returned when a user can't be
+    The error message for the error that is returned when a user can’t be
     associated with or disassociated from a stack.
     """
 

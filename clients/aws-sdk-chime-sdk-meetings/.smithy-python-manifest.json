@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "fb83c184e91673891973990a85cf21260b8ebc53412c67c8cb15282ddbd465a4",
+    "pyproject.toml": "b46943c5b1384e36b3ce0619b7c1ae5e996fa9a8281040d5220f569b08f282f9",
+    "src/aws_sdk_chime_sdk_meetings/__init__.py": "ec9e0918696c4771027c80cfff17160649c682f8cb411ed436a0874ba6c22a66",
+    "src/aws_sdk_chime_sdk_meetings/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_chime_sdk_meetings/_private/endpoints.py": "531a5c37d0ca8667b697c2ce429c9c199695de133021169c5da557ee618a0622",
+    "src/aws_sdk_chime_sdk_meetings/_private/schemas.py": "748d8962808e5748f35d2dafded655b1a81f281c9a0a1be32eb5e70b594a8ec8",
+    "src/aws_sdk_chime_sdk_meetings/_private/schemas_0.py": "9c133594d4e35a6c6b2bdfef0d10622645c0585403b697ec3b10e68117498ce6",
+    "src/aws_sdk_chime_sdk_meetings/_private/schemas_1.py": "67fbcaa644ac527f0c271227251ced22eee69da3caa408c54d178ef46098431f",
+    "src/aws_sdk_chime_sdk_meetings/aio/__init__.py": "bf4527f5eaea1df2adf7dea497039a1707b6ae0d38afa4ba8ed18dbb87709dce",
+    "src/aws_sdk_chime_sdk_meetings/aio/client.py": "75c4449a45874058df26e8184e697c9dff894b904e95b61ca716932813cfee12",
+    "src/aws_sdk_chime_sdk_meetings/aio/config.py": "e4e785209a83846812fec540909571484e9dc60cd1e6ea56694c525bd60d9039",
+    "src/aws_sdk_chime_sdk_meetings/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_chime_sdk_meetings/client.py": "f349eefb7e5b26fa1a7a54c31faba7eb07115dad861ae6f5ea54e9889637f2cb",
+    "src/aws_sdk_chime_sdk_meetings/config.py": "ad4c1f94a131f077e1a84a9f320c2f0ceb1f64adaf32a23e487dd1eab1741368",
+    "src/aws_sdk_chime_sdk_meetings/models.py": "1309a72c38e18b51e946d31ef9dda94c0062c6c69cd9c731c8867e54fb289451",
+    "src/aws_sdk_chime_sdk_meetings/models.pyi": "66f4775dc73d39bc3b48cca5db2d2d249901db222e7318103012a535fd98d978",
+    "src/aws_sdk_chime_sdk_meetings/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "3d2544b926981fe295dfdc892d08f43ff840088845f9e8d5abff8056791bc1a5",
+    "tests/test_endpoints.py": "e7835bd45d7b33fd7aee969984eb45e4dade2de70988ae958d53909591e2c695",
+    "tests/test_model_conformance.py": "c6e65b4fa5f51f161fd2f34d8c718476894729e6dd5ef72c9000404f65345868",
+    "tests/test_restjson_protocol.py": "b4e2ebc57e1f7c09f18181c9589c334b30511729cb10ea0ec041e15a663e8762"
+  },
+  "version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "639071e05f58db92a94018886abd4f99c9cc9120affb2594e336023886d11971",
+    "pyproject.toml": "a14e9f5bf3421322c2a2a3edc5142ddc9c80772f6c4c1e4a75e22863ac4f9435",
+    "src/aws_sdk_medical_imaging/__init__.py": "fdcc5ce91ba16595c88fee6c8c1369866f8fc2f08bb51accec8be390bb8b7d32",
+    "src/aws_sdk_medical_imaging/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_medical_imaging/_private/endpoints.py": "05dd549020b3f2e1b80ca25fd9b2078d7a5f3d41afa777990ffd0971a961e0c5",
+    "src/aws_sdk_medical_imaging/_private/schemas.py": "604ff1a845c00154a9812303e8b3336f2e0ffedada0a4869e482cf363aae4200",
+    "src/aws_sdk_medical_imaging/_private/schemas_0.py": "6ff37a2a07544a1ad250500abafde4c50fa6978f48ee01d463904192a4b264fe",
+    "src/aws_sdk_medical_imaging/_private/schemas_1.py": "79de7fc22a371d81feb92673776768aacf942ec934b7b39cefda18d77b5e36c1",
+    "src/aws_sdk_medical_imaging/aio/__init__.py": "e12eb2abd069480acb653a87ad23ca9bcc94ec6332f4585fa2e7d4f6437f5a1c",
+    "src/aws_sdk_medical_imaging/aio/client.py": "1a859cdd28f53f23cd5cfa95f6bf94ff33cc9fce76375a1fa98291081b549777",
+    "src/aws_sdk_medical_imaging/aio/config.py": "c33ece139c93bde955a5c98321a1aef208febc33d844ac8977de00bbca6dc6dc",
+    "src/aws_sdk_medical_imaging/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_medical_imaging/client.py": "e4d10fad736d9880da8ddc58d011f61f38ea312b76fc71eae1c420412bfce780",
+    "src/aws_sdk_medical_imaging/config.py": "abfde238325a51d13b9d382cdb24422d1fd73b481c67c957522078ba4b008849",
+    "src/aws_sdk_medical_imaging/models.py": "36a484a6645f7d6c1cf3eca7701128c46edb910e64b966c07aeda203921c0c43",
+    "src/aws_sdk_medical_imaging/models.pyi": "b116232888c0ad4b07f52d964df073d2c528bcc7791fcb159d407e63e8bbf02f",
+    "src/aws_sdk_medical_imaging/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "4efe900289b2b9d222d10024b4c5600fcb4b231245e731fe31a24abf7c4ee253",
+    "tests/test_endpoints.py": "878d4e25de689d3cd45eba6fa332b93f9737578acaf7123fd084a2693d8fa07e",
+    "tests/test_model_conformance.py": "dd9a7e0ee47b532fb6e5df0615a19c961f832dbb32abca1b7d482652f7a8c3f6",
+    "tests/test_restjson_protocol.py": "babbcd6161f1e6c639bf6582a4c3d21b05fc01eef7604ae344945e14df0fc2e6"
+  },
+  "version": 1
+}

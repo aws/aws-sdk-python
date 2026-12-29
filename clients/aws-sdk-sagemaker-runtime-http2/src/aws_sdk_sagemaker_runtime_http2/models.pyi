@@ -9,6 +9,29 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "INVOKE_ENDPOINT_WITH_BIDIRECTIONAL_STREAM",
+    "InputValidationError",
+    "InternalServerError",
+    "InternalStreamFailure",
+    "InvokeEndpointWithBidirectionalStreamInput",
+    "InvokeEndpointWithBidirectionalStreamOutput",
+    "ModelError",
+    "ModelStreamError",
+    "RequestPayloadPart",
+    "RequestStreamEvent",
+    "RequestStreamEventPayloadPart",
+    "RequestStreamEventUnknown",
+    "ResponsePayloadPart",
+    "ResponseStreamEvent",
+    "ResponseStreamEventInternalStreamFailure",
+    "ResponseStreamEventModelStreamError",
+    "ResponseStreamEventPayloadPart",
+    "ResponseStreamEventUnknown",
+    "ServiceError",
+    "ServiceUnavailableError",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -146,14 +169,11 @@ class RequestPayloadPart(_SerdeShape):
     bytes_: bytes | None = ...
     """The payload bytes."""
     data_type: str | None = ...
-    """
-    Data type header. Can be one of these possible values: \"UTF8\",
-    \"BINARY\".
-    """
+    """Data type header. Can be one of these possible values: "UTF8", "BINARY"."""
     completion_state: str | None = ...
     """
-    Completion state header. Can be one of these possible values:
-    \"PARTIAL\", \"COMPLETE\".
+    Completion state header. Can be one of these possible values: "PARTIAL",
+    "COMPLETE".
     """
     p: str | None = ...
     """Padding string for alignment."""
@@ -187,14 +207,11 @@ class ResponsePayloadPart(_SerdeShape):
     bytes_: bytes | None = ...
     """The payload bytes."""
     data_type: str | None = ...
-    """
-    Data type header. Can be one of these possible values: \"UTF8\",
-    \"BINARY\".
-    """
+    """Data type header. Can be one of these possible values: "UTF8", "BINARY"."""
     completion_state: str | None = ...
     """
-    Completion state header. Can be one of these possible values:
-    \"PARTIAL\", \"COMPLETE\".
+    Completion state header. Can be one of these possible values: "PARTIAL",
+    "COMPLETE".
     """
     p: str | None = ...
     """Padding string for alignment."""

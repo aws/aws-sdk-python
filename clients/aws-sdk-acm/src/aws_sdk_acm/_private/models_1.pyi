@@ -185,11 +185,9 @@ class RequestCertificateInput(_SerdeShape):
     - `(63 octets).(63 octets).(63 octets).(61 octets)` is legal because the
       total length is 253 octets (63+1+63+1+63+1+61) and no label exceeds 63
       octets.
-
     - `(64 octets).(63 octets).(63 octets).(61 octets)` is not legal because
       the total length exceeds 253 octets (64+1+63+1+63+1+61) and the first
       label exceeds 63 octets.
-
     - `(63 octets).(63 octets).(63 octets).(62 octets)` is not legal because
       the total length of the DNS name (63+1+63+1+63+1+62) exceeds 253
       octets.
@@ -258,16 +256,16 @@ class RequestCertificateInput(_SerdeShape):
         Algorithms supported for an ACM certificate request include:
 
         - `RSA_2048`
-
         - `EC_prime256v1`
-
         - `EC_secp384r1`
 
         Other listed algorithms are for imported certificates only.
+
     Note:
-        When you request a private PKI certificate signed by a CA from Amazon
-        Web Services Private CA, the specified signing algorithm family (RSA or
-        ECDSA) must match the algorithm family of the CA's secret key.
+        When you request a private PKI certificate signed by a CA from
+        Amazon Web Services Private CA, the specified signing algorithm
+        family (RSA or ECDSA) must match the algorithm family of the CA's
+        secret key.
 
     Default: RSA_2048
     """
@@ -286,7 +284,6 @@ class RequestCertificateInput(_SerdeShape):
 
     - `CLIENT_AND_SERVER_AUTH` authenticates both the client and the server.
       Valid for both N2 root hierarchy types.
-
     - `CLIENT_AUTH_ONLY` authenticates only the client. Valid only for
       `N2_AMAZON_MANAGED`.
 
@@ -297,11 +294,10 @@ class RequestCertificateInput(_SerdeShape):
     The root hierarchy from which ACM issues the certificate. Specify one of
     the following values to request an Amazon N2 certificate:
 
-    - `N2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root. The maximum validity period, which is also the
       default, is 395 days.
-
-    - `N2_SFG2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_SFG2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root cross-signed by Starfield G2. The maximum validity
       period, which is also the default, is 98 days.
 
@@ -323,9 +319,7 @@ class RequestCertificateInput(_SerdeShape):
         Algorithms supported for an N2 certificate request include:
 
         - `RSA_2048`
-
         - `EC_prime256v1`
-
         - `EC_secp384r1`
     """
 
@@ -375,11 +369,9 @@ class RequestCertificateInputDict(TypedDict, total=False):
     - `(63 octets).(63 octets).(63 octets).(61 octets)` is legal because the
       total length is 253 octets (63+1+63+1+63+1+61) and no label exceeds 63
       octets.
-
     - `(64 octets).(63 octets).(63 octets).(61 octets)` is not legal because
       the total length exceeds 253 octets (64+1+63+1+63+1+61) and the first
       label exceeds 63 octets.
-
     - `(63 octets).(63 octets).(63 octets).(62 octets)` is not legal because
       the total length of the DNS name (63+1+63+1+63+1+62) exceeds 253
       octets.
@@ -450,16 +442,16 @@ class RequestCertificateInputDict(TypedDict, total=False):
         Algorithms supported for an ACM certificate request include:
 
         - `RSA_2048`
-
         - `EC_prime256v1`
-
         - `EC_secp384r1`
 
         Other listed algorithms are for imported certificates only.
+
     Note:
-        When you request a private PKI certificate signed by a CA from Amazon
-        Web Services Private CA, the specified signing algorithm family (RSA or
-        ECDSA) must match the algorithm family of the CA's secret key.
+        When you request a private PKI certificate signed by a CA from
+        Amazon Web Services Private CA, the specified signing algorithm
+        family (RSA or ECDSA) must match the algorithm family of the CA's
+        secret key.
 
     Default: RSA_2048
     """
@@ -478,7 +470,6 @@ class RequestCertificateInputDict(TypedDict, total=False):
 
     - `CLIENT_AND_SERVER_AUTH` authenticates both the client and the server.
       Valid for both N2 root hierarchy types.
-
     - `CLIENT_AUTH_ONLY` authenticates only the client. Valid only for
       `N2_AMAZON_MANAGED`.
 
@@ -489,11 +480,10 @@ class RequestCertificateInputDict(TypedDict, total=False):
     The root hierarchy from which ACM issues the certificate. Specify one of
     the following values to request an Amazon N2 certificate:
 
-    - `N2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root. The maximum validity period, which is also the
       default, is 395 days.
-
-    - `N2_SFG2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_SFG2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root cross-signed by Starfield G2. The maximum validity
       period, which is also the default, is 98 days.
 
@@ -515,9 +505,7 @@ class RequestCertificateInputDict(TypedDict, total=False):
         Algorithms supported for an N2 certificate request include:
 
         - `RSA_2048`
-
         - `EC_prime256v1`
-
         - `EC_secp384r1`
     """
 
@@ -584,13 +572,9 @@ class ResendValidationEmailInput(_SerdeShape):
     the the following five addresses:
 
     - admin@subdomain.example.com
-
     - administrator@subdomain.example.com
-
     - hostmaster@subdomain.example.com
-
     - postmaster@subdomain.example.com
-
     - webmaster@subdomain.example.com
     """
 
@@ -622,13 +606,9 @@ class ResendValidationEmailInputDict(TypedDict, total=False):
     the the following five addresses:
 
     - admin@subdomain.example.com
-
     - administrator@subdomain.example.com
-
     - hostmaster@subdomain.example.com
-
     - postmaster@subdomain.example.com
-
     - webmaster@subdomain.example.com
     """
 
@@ -671,8 +651,8 @@ class ResourceInUseException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """
-    The specified certificate cannot be found in the caller's account or
-    the caller's account cannot be found.
+    The specified certificate cannot be found in the caller's account or the
+    caller's account cannot be found.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -913,10 +893,9 @@ class RootHierarchyType(UnknownEnumMixin, StrEnum):
     """
     The root hierarchy from which a certificate is issued. Valid values:
 
-    - `N2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root.
-
-    - `N2_SFG2_AMAZON_MANAGED` -- An Amazon N2 certificate that chains to an
+    - `N2_SFG2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
       Amazon N2 root cross-signed by Starfield G2.
     """
 
@@ -1454,7 +1433,8 @@ class UpdateCertificateOptionsInput(_SerdeShape):
     """
     ARN of the requested certificate to update. This must be of the form:
 
-    `arn:aws:acm:us-east-1:`*`account`*`:certificate/`*`12345678-1234-1234-1234-123456789012`*` `
+    `arn:aws:acm:us-east-1:account:certificate/12345678-1234-1234-1234-123456789012
+    `
     """
     options: CertificateOptions | None = ...
     """
@@ -1472,7 +1452,8 @@ class UpdateCertificateOptionsInputDict(TypedDict, total=False):
     """
     ARN of the requested certificate to update. This must be of the form:
 
-    `arn:aws:acm:us-east-1:`*`account`*`:certificate/`*`12345678-1234-1234-1234-123456789012`*` `
+    `arn:aws:acm:us-east-1:account:certificate/12345678-1234-1234-1234-123456789012
+    `
     """
     options: Required[CertificateOptions | CertificateOptionsDict]
     """
@@ -1583,12 +1564,10 @@ class UpdateStatus(UnknownEnumMixin, StrEnum):
     """
     The status of a certificate update. Possible values:
 
-    - `PENDING_DOMAIN_VALIDATION` -- The update is waiting for domain
+    - `PENDING_DOMAIN_VALIDATION` – The update is waiting for domain
       validation to complete.
-
-    - `SUCCESS` -- The update completed successfully.
-
-    - `FAILED` -- The update failed.
+    - `SUCCESS` – The update completed successfully.
+    - `FAILED` – The update failed.
     """
 
     PENDING_DOMAIN_VALIDATION = "PENDING_DOMAIN_VALIDATION"
@@ -1607,19 +1586,17 @@ class UpdateSummary(_SerdeShape):
     """
     The status of the certificate update. The following are valid values:
 
-    - `PENDING_DOMAIN_VALIDATION` -- The certificate update is waiting for
+    - `PENDING_DOMAIN_VALIDATION` – The certificate update is waiting for
       domain ownership validation to complete.
-
-    - `SUCCESS` -- The certificate was updated successfully.
-
-    - `FAILED` -- The certificate update failed.
+    - `SUCCESS` – The certificate was updated successfully.
+    - `FAILED` – The certificate update failed.
     """
     type: str | None = ...
     """
     The type of update that was requested for the certificate. The following
     are valid values:
 
-    - `DOMAIN_VALIDATION_METHOD` -- The update changes the domain validation
+    - `DOMAIN_VALIDATION_METHOD` – The update changes the domain validation
       method for the certificate.
     """
     domain_validation_method_update_summary: (
@@ -1638,7 +1615,7 @@ class UpdateType(UnknownEnumMixin, StrEnum):
     """
     The type of certificate update. Valid values:
 
-    - `DOMAIN_VALIDATION_METHOD` -- A change to the domain validation method
+    - `DOMAIN_VALIDATION_METHOD` – A change to the domain validation method
       for the certificate.
     """
 
@@ -1740,12 +1717,10 @@ class ValidationConfiguration(_SerdeShape):
     """
     The validation method for this configuration. Valid values:
 
-    - `DNS` -- Validation using a CNAME record added to your DNS
+    - `DNS` – Validation using a CNAME record added to your DNS
       configuration.
-
-    - `EMAIL` -- Validation using an approval email sent to domain contacts.
-
-    - `HTTP` -- Validation using an HTTP resource placed on your web server.
+    - `EMAIL` – Validation using an approval email sent to domain contacts.
+    - `HTTP` – Validation using an HTTP resource placed on your web server.
     """
     validation_challenge: ValidationChallenge | None = ...
     """
@@ -1759,12 +1734,10 @@ class ValidationConfiguration(_SerdeShape):
     """
     The validation status for this domain. Valid values:
 
-    - `PENDING_VALIDATION` -- The domain is waiting for validation to
+    - `PENDING_VALIDATION` – The domain is waiting for validation to
       complete.
-
-    - `SUCCESS` -- Validation completed successfully.
-
-    - `FAILED` -- Validation failed.
+    - `SUCCESS` – Validation completed successfully.
+    - `FAILED` – Validation failed.
     """
 
 @dataclass(kw_only=True)

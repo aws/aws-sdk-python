@@ -12,13 +12,9 @@ _sV = "smithy.api#enumValue"
 _T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
-_IT = "InstanceType"
 _me = "member"
-_APLc = "AcceleratorPartitionLayouts"
 _RA = "RoleArn"
 _S = "Status"
-_ST = "SourceType"
-_IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
 _Co = "Completed"
@@ -32,23 +28,24 @@ _So = "Source"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
 _ASctiv = "ActivationState"
+_k = "key"
+_v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_SAo = "SourceArn"
 _smi = "smithy.api#output"
 _FR = "FailureReason"
-_DN = "DisplayName"
+_Me = "Message"
+_RNF = "ResourceNotFound"
 _CA = "ClusterArn"
 _Na = "Name"
 _Ur = "Url"
 _De = "Description"
 _AV = "AgentVersion"
+_ETn = "EndTime"
 _VCp = "VpcConfig"
-_CRP = "CapacityReservationPreference"
-_CRC = "CapacityReservationConfig"
-_DELETING = "DELETING"
-_Del = "Deleting"
 _KKI = "KmsKeyId"
+_ODC = "OutputDataConfig"
+_IGn = "InstanceGroups"
 _SCt = "StoppingCondition"
 _DI = "DomainId"
 _ANAT = "AppNetworkAccessType"
@@ -57,21 +54,43 @@ _ADr = "ArtifactDigest"
 _CB = "CreatedBy"
 _AIC = "AsyncInferenceConfig"
 _OCu = "OutputConfig"
+_CNl = "ClusterName"
+_NI = "NodeId"
 _DNev = "DeviceName"
 _AMu = "AuthMode"
+_AMLCC = "AutoMLComputeConfig"
+_AMLJA = "AutoMLJobArn"
+_AMLJAu = "AutoMLJobArtifacts"
+_SCe = "SecurityConfig"
+_DSC = "DataSplitConfig"
+_AMLJIDC = "AutoMLJobInputDataConfig"
+_AMLJN = "AutoMLJobName"
+_AMLJO = "AutoMLJobObjective"
+_AMLJSS = "AutoMLJobSecondaryStatus"
 _STARTING = "STARTING"
 _Star = "Starting"
-_AICv = "AvailableInstanceCount"
-_Succ = "Successful"
-_ERA = "ExecutionRoleArn"
-_TICo = "TotalInstanceCount"
-_STt = "StartTime"
-_MRAle = "MlReservationArn"
+_AMLJS = "AutoMLJobStatus"
+_PFR = "PartialFailureReasons"
+_AMLPTC = "AutoMLProblemTypeConfig"
+_AMLPTCN = "AutoMLProblemTypeConfigName"
+_NLI = "NodeLogicalId"
+_Cod = "Code"
+_CR = "CapacityReservation"
+_SMCRA = "SMCapacityReservationArn"
 _SM = "StatusMessage"
-_CREATING = "CREATING"
-_Cr = "Creating"
-_UPDATING = "UPDATING"
-_Up = "Updating"
+_IF = "INTERNAL_FAILURE"
+_IFn = "InternalFailure"
+_FMa = "FailureMessage"
+_EDv = "EventDetails"
+_EI = "EventId"
+_OI = "OperationId"
+_CSCA = "ClusterSchedulerConfigArn"
+_CSCI = "ClusterSchedulerConfigId"
+_CSCV = "ClusterSchedulerConfigVersion"
+_CSlu = "ClusterStatus"
+_CRAo = "CodeRepositoryArn"
+_GC = "GitConfig"
+_CRN = "CodeRepositoryName"
 _CJAo = "CompilationJobArn"
 _CJS = "CompilationJobStatus"
 _INPROGRESS = "INPROGRESS"
@@ -83,18 +102,34 @@ _CQC = "ComputeQuotaConfig"
 _CQI = "ComputeQuotaId"
 _CQT = "ComputeQuotaTarget"
 _CQV = "ComputeQuotaVersion"
-_CAont = "ContextArn"
+_CAonte = "ContextArn"
 _CNon = "ContextName"
 _CTontex = "ContextType"
 _Pro = "Properties"
 _NCe = "NetworkConfig"
 _ENn = "EndpointName"
+_MDC = "ModelDeployConfig"
+_RIG = "RestrictedInstanceGroups"
+_RIGC = "RestrictedInstanceGroupsConfig"
+_Orc = "Orchestrator"
+_NR = "NodeRecovery"
+_TSCi = "TieredStorageConfig"
+_NPM = "NodeProvisioningMode"
+_CRl = "ClusterRole"
+_ASu = "AutoScaling"
+_ENx = "ExtensionName"
+_EVx = "ExtensionVersion"
+_CVo = "ConfigurationValues"
+_EA = "ExtensionArn"
+_FSai = "FairShare"
+_IRS = "IdleResourceSharing"
+_SCc = "SchedulerConfig"
+_PCr = "PriorityClasses"
 _ICnp = "InputConfig"
 _MPVA = "ModelPackageVersionArn"
 _DQAS = "DataQualityAppSpecification"
 _DQBC = "DataQualityBaselineConfig"
 _DQJI = "DataQualityJobInput"
-_ENI = "EnableNetworkIsolation"
 _JDN = "JobDefinitionName"
 _DQJOC = "DataQualityJobOutputConfig"
 _JR = "JobResources"
@@ -126,31 +161,96 @@ _CRTC = "CrossRegionTrafficConfig"
 _DCC = "DataCaptureConfig"
 _ECx = "ExplainerConfig"
 _MCe = "MetricsConfig"
-_VN = "VariantName"
-_IPnstan = "InstancePools"
-_ATc = "AcceleratorType"
-_MIS = "ManagedInstanceScaling"
-_RCou = "RoutingConfig"
 _TCra = "TracingConfig"
 _PVro = "ProductionVariants"
 _SPVh = "ShadowProductionVariants"
-_ECAn = "EndpointConfigArn"
-_ENxp = "ExperimentName"
-_EAx = "ExperimentArn"
-_FDe = "FeatureDefinitions"
-_FGN = "FeatureGroupName"
-_OSC = "OfflineStoreConfig"
-_OSCn = "OnlineStoreConfig"
-_TCh = "ThroughputConfig"
-_RIFN = "RecordIdentifierFeatureName"
-_ETFN = "EventTimeFeatureName"
-_FGA = "FeatureGroupArn"
 _MRa = "MaxResults"
 _NTe = "NextToken"
-_DIepl = "DeployedImages"
+_SDtat = "StatusDetails"
 _DIer = "DerivedInformation"
 _LGAi = "LineageGroupArn"
 _LMB = "LastModifiedBy"
+_MDR = "ModelDeployResult"
+_RAeso = "ResolvedAttributes"
+_BCe = "BestCandidate"
+_DAMLJVI = "DescribeAutoMLJobV2Input"
+_cDAMLJVR = "com.amazonaws.sagemaker#DescribeAutoMLJobV2Request"
+_DAMLJVO = "DescribeAutoMLJobV2Output"
+_cDAMLJVRo = "com.amazonaws.sagemaker#DescribeAutoMLJobV2Response"
+_DAMLJV = "DescribeAutoMLJobV2"
+_DCRIe = "DescribeCapacityReservationInput"
+_cDCRR = "com.amazonaws.sagemaker#DescribeCapacityReservationRequest"
+_DCROe = "DescribeCapacityReservationOutput"
+_cDCRRo = "com.amazonaws.sagemaker#DescribeCapacityReservationResponse"
+_DCRes = "DescribeCapacityReservation"
+_DCIes = "DescribeClusterInput"
+_cDCRomamaz = "com.amazonaws.sagemaker#DescribeClusterRequest"
+_DCOes = "DescribeClusterOutput"
+_cDCRomamazo = "com.amazonaws.sagemaker#DescribeClusterResponse"
+_DCes = "DescribeCluster"
+_DCEIe = "DescribeClusterEventInput"
+_cDCERom = "com.amazonaws.sagemaker#DescribeClusterEventRequest"
+_DCEOe = "DescribeClusterEventOutput"
+_cDCERoma = "com.amazonaws.sagemaker#DescribeClusterEventResponse"
+_DCEes = "DescribeClusterEvent"
+_DCEIes = "DescribeClusterExtensionInput"
+_cDCERomam = "com.amazonaws.sagemaker#DescribeClusterExtensionRequest"
+_EDxt = "ExtensionDetails"
+_EHIC = "ExtensionHealthIssueCode"
+_IC____ = "INVALID_CONFIGURATION"
+_ICnv = "InvalidConfiguration"
+_CC_ = "CONFIGURATION_CONFLICT"
+_CConf = "ConfigurationConflict"
+_AD__ = "ACCESS_DENIED"
+_ADcc = "AccessDenied"
+_RNF_ = "RESOURCE_NOT_FOUND"
+_DU__ = "DEPENDENCY_UNREACHABLE"
+_DUe = "DependencyUnreachable"
+_EU = "EXTENSION_UNHEALTHY"
+_EUx = "ExtensionUnhealthy"
+_OTHER = "OTHER"
+_Ot = "Other"
+_EHIM = "ExtensionHealthIssueMessage"
+_ENC = "ExtensionNodeCount"
+_EHI = "ExtensionHealthIssue"
+_NCod = "NodeCount"
+_EHIx = "ExtensionHealthIssues"
+_EH = "ExtensionHealth"
+_Iss = "Issues"
+_ENS = "ExtensionNodeSummary"
+_TCo = "TotalCount"
+_ACct = "ActiveCount"
+_DCEOes = "DescribeClusterExtensionOutput"
+_cDCERomama = "com.amazonaws.sagemaker#DescribeClusterExtensionResponse"
+_NSod = "NodeSummary"
+_Hea = "Health"
+_DCEesc = "DescribeClusterExtension"
+_DCNI = "DescribeClusterNodeInput"
+_cDCNR = "com.amazonaws.sagemaker#DescribeClusterNodeRequest"
+_DCNO = "DescribeClusterNodeOutput"
+_cDCNRo = "com.amazonaws.sagemaker#DescribeClusterNodeResponse"
+_ND = "NodeDetails"
+_DCN = "DescribeClusterNode"
+_DCOI = "DescribeClusterOperationInput"
+_cDCOR = "com.amazonaws.sagemaker#DescribeClusterOperationRequest"
+_DCOO = "DescribeClusterOperationOutput"
+_cDCORo = "com.amazonaws.sagemaker#DescribeClusterOperationResponse"
+_SDc = "ScalingDetails"
+_DHCD = "DeepHealthCheckDetails"
+_DCOesc = "DescribeClusterOperation"
+_DCSCIe = "DescribeClusterSchedulerConfigInput"
+_cDCSCRo = "com.amazonaws.sagemaker#DescribeClusterSchedulerConfigRequest"
+_SCCc = "SchedulerConfigComponent"
+_PC_ = "PRIORITY_CLASSES"
+_FS_________ = "FAIR_SHARE"
+_IRS_ = "IDLE_RESOURCE_SHARING"
+_SDM = "StatusDetailsMap"
+_DCSCOe = "DescribeClusterSchedulerConfigOutput"
+_cDCSCRom = "com.amazonaws.sagemaker#DescribeClusterSchedulerConfigResponse"
+_DCSCe = "DescribeClusterSchedulerConfig"
+_DCRIes = "DescribeCodeRepositoryInput"
+_DCROes = "DescribeCodeRepositoryOutput"
+_DCResc = "DescribeCodeRepository"
 _DCJIe = "DescribeCompilationJobInput"
 _cDCJRo = "com.amazonaws.sagemaker#DescribeCompilationJobRequest"
 _IInf = "InferenceImage"
@@ -231,66 +331,492 @@ _PDO = "PresetDeploymentOutput"
 _DEPJ = "DescribeEdgePackagingJob"
 _DEIes = "DescribeEndpointInput"
 _ESn = "EndpointStatus"
-_IPS = "InstancePoolSummary"
-_CICu = "CurrentInstanceCount"
-_IPSL = "InstancePoolSummaryList"
-_VSar = "VariantStatus"
-_AT_ = "ACTIVATING_TRAFFIC"
-_ATct = "ActivatingTraffic"
-_BAKING = "BAKING"
-_Bak = "Baking"
-_VSM = "VariantStatusMessage"
-_PVS = "ProductionVariantStatus"
-_PVSL = "ProductionVariantStatusList"
-_PPVS = "PendingProductionVariantSummary"
-_CWu = "CurrentWeight"
-_DWes = "DesiredWeight"
-_DICes = "DesiredInstanceCount"
-_CSCu = "CurrentServerlessConfig"
-_DSCes = "DesiredServerlessConfig"
-_PPVSL = "PendingProductionVariantSummaryList"
 _PDS = "PendingDeploymentSummary"
-_ECRI = "Ec2CapacityReservationId"
-_ECR = "Ec2CapacityReservation"
-_UBCE = "UsedByCurrentEndpoint"
-_ECRL = "Ec2CapacityReservationsList"
-_PVCRS = "ProductionVariantCapacityReservationSummary"
-_ECRc = "Ec2CapacityReservations"
-_PVSr = "ProductionVariantSummary"
-_PVSLr = "ProductionVariantSummaryList"
 _DEOes = "DescribeEndpointOutput"
 _LDC = "LastDeploymentConfig"
 _DEes = "DescribeEndpoint"
 _smithy = "smithy.waiters#waitable"
-_DECIe = "DescribeEndpointConfigInput"
-_DECOe = "DescribeEndpointConfigOutput"
-_DECe = "DescribeEndpointConfig"
-_DEIesc = "DescribeExperimentInput"
-_cDERom = "com.amazonaws.sagemaker#DescribeExperimentRequest"
-_ESA = "ExperimentSourceArn"
-_ESxp = "ExperimentSource"
-_DEOesc = "DescribeExperimentOutput"
-_cDERoma = "com.amazonaws.sagemaker#DescribeExperimentResponse"
-_DEesc = "DescribeExperiment"
-_DFGIe = "DescribeFeatureGroupInput"
-_cDFGRo = "com.amazonaws.sagemaker#DescribeFeatureGroupRequest"
-_FGS = "FeatureGroupStatus"
-_LUSV = "LastUpdateStatusValue"
-_SUCCESSFUL = "SUCCESSFUL"
-_LUS = "LastUpdateStatus"
-_OSS = "OfflineStoreStatus"
-_OSTSB = "OnlineStoreTotalSizeBytes"
-_DFGOe = "DescribeFeatureGroupOutput"
-_cDFGRom = "com.amazonaws.sagemaker#DescribeFeatureGroupResponse"
-_DFGe = "DescribeFeatureGroup"
 
-DEPLOYED_IMAGES: StaticSchema = (
+DESCRIBE_AUTO_ML_JOB_V2_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAMLJVI,
+    {_sSI: _cDAMLJVR, _sm: None},
+    (_AMLJN,),
+    ((lambda: schemas.AUTO_ML_JOB_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_AUTO_ML_JOB_V2_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAMLJVO,
+    {_sSI: _cDAMLJVRo, _smi: None},
+    (
+        _AMLJN,
+        _AMLJA,
+        _AMLJIDC,
+        _ODC,
+        _RA,
+        _AMLJO,
+        _AMLPTC,
+        _AMLPTCN,
+        _CT,
+        _ETn,
+        _LMT,
+        _FR,
+        _PFR,
+        _BCe,
+        _AMLJS,
+        _AMLJSS,
+        _AMLJAu,
+        _RAeso,
+        _MDC,
+        _MDR,
+        _DSC,
+        _SCe,
+        _AMLCC,
+    ),
+    (
+        (lambda: schemas.AUTO_ML_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_JOB_INPUT_DATA_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_OUTPUT_DATA_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_JOB_OBJECTIVE, 0),
+        (lambda: schemas.AUTO_ML_PROBLEM_TYPE_CONFIG, 0),
+        (lambda: schemas.AUTO_ML_PROBLEM_TYPE_CONFIG_NAME, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_FAILURE_REASON, 0),
+        (lambda: schemas.AUTO_ML_PARTIAL_FAILURE_REASONS, 0),
+        (lambda: schemas.AUTO_ML_CANDIDATE, 0),
+        (lambda: schemas.AUTO_ML_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_JOB_SECONDARY_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.AUTO_ML_JOB_ARTIFACTS, 0),
+        (lambda: schemas.AUTO_ML_RESOLVED_ATTRIBUTES, 0),
+        (lambda: schemas.MODEL_DEPLOY_CONFIG, 0),
+        (lambda: schemas.MODEL_DEPLOY_RESULT, 0),
+        (lambda: schemas.AUTO_ML_DATA_SPLIT_CONFIG, 0),
+        (lambda: schemas.AUTO_ML_SECURITY_CONFIG, 0),
+        (lambda: schemas.AUTO_ML_COMPUTE_CONFIG, 0),
+    ),
+)
+
+DESCRIBE_AUTO_ML_JOB_V2: StaticOperationSchema = (
+    23,
+    n0,
+    _DAMLJV,
+    0,
+    DESCRIBE_AUTO_ML_JOB_V2_INPUT,
+    DESCRIBE_AUTO_ML_JOB_V2_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CAPACITY_RESERVATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCRIe,
+    {_sSI: _cDCRR, _sm: None},
+    (_SMCRA,),
+    ((lambda: schemas.CAPACITY_RESERVATION_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_CAPACITY_RESERVATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCROe,
+    {_sSI: _cDCRRo, _smi: None},
+    (_CR,),
+    ((lambda: schemas.CAPACITY_RESERVATION_DETAIL, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_CAPACITY_RESERVATION: StaticOperationSchema = (
+    23,
+    n0,
+    _DCRes,
+    0,
+    DESCRIBE_CAPACITY_RESERVATION_INPUT,
+    DESCRIBE_CAPACITY_RESERVATION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CLUSTER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCIes,
+    {_sSI: _cDCRomamaz, _sm: None},
+    (_CNl,),
+    ((lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_CLUSTER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCOes,
+    {_sSI: _cDCRomamazo, _smi: None},
+    (
+        _CA,
+        _CNl,
+        _CSlu,
+        _CT,
+        _FMa,
+        _IGn,
+        _RIG,
+        _RIGC,
+        _VCp,
+        _Orc,
+        _TSCi,
+        _NR,
+        _NPM,
+        _CRl,
+        _ASu,
+    ),
+    (
+        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_NAME, 0),
+        (lambda: schemas.CLUSTER_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.CLUSTER_INSTANCE_GROUP_DETAILS_LIST, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_RESTRICTED_INSTANCE_GROUP_DETAILS_LIST, 0),
+        (lambda: schemas.CLUSTER_RESTRICTED_INSTANCE_GROUPS_CONFIG_OUTPUT, 0),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (lambda: schemas.CLUSTER_ORCHESTRATOR, 0),
+        (lambda: schemas.CLUSTER_TIERED_STORAGE_CONFIG, 0),
+        (lambda: schemas.CLUSTER_NODE_RECOVERY, 0),
+        (lambda: schemas.CLUSTER_NODE_PROVISIONING_MODE, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.CLUSTER_AUTO_SCALING_CONFIG_OUTPUT, 0),
+    ),
+)
+
+DESCRIBE_CLUSTER: StaticOperationSchema = (
+    23,
+    n0,
+    _DCes,
+    0,
+    DESCRIBE_CLUSTER_INPUT,
+    DESCRIBE_CLUSTER_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CLUSTER_EVENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCEIe,
+    {_sSI: _cDCERom, _sm: None},
+    (_EI, _CNl),
+    (
+        (lambda: schemas.EVENT_ID, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
+    ),
+)
+
+DESCRIBE_CLUSTER_EVENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCEOe,
+    {_sSI: _cDCERoma, _smi: None},
+    (_EDv,),
+    ((lambda: schemas.CLUSTER_EVENT_DETAIL, 0),),
+)
+
+DESCRIBE_CLUSTER_EVENT: StaticOperationSchema = (
+    23,
+    n0,
+    _DCEes,
+    0,
+    DESCRIBE_CLUSTER_EVENT_INPUT,
+    DESCRIBE_CLUSTER_EVENT_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CLUSTER_EXTENSION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCEIes,
+    {_sSI: _cDCERomam, _sm: None},
+    (_CA, _EA),
+    (
+        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_ARN, {_sO: None, _s: None}),
+    ),
+)
+
+DESCRIBE_CLUSTER_EXTENSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCEOes,
+    {_sSI: _cDCERomama, _smi: None},
+    (_EDxt, _NSod, _Hea),
+    (
+        (lambda: EXTENSION_DETAILS, {_sO: None, _s: None}),
+        (lambda: EXTENSION_NODE_SUMMARY, 0),
+        (lambda: EXTENSION_HEALTH, 0),
+    ),
+)
+
+DESCRIBE_CLUSTER_EXTENSION: StaticOperationSchema = (
+    23,
+    n0,
+    _DCEesc,
+    0,
+    DESCRIBE_CLUSTER_EXTENSION_INPUT,
+    DESCRIBE_CLUSTER_EXTENSION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+EXTENSION_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _EDxt,
+    0,
+    (_CA, _EA, _ENx, _EVx, _S, _CVo, _CT, _LMT),
+    (
+        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_VERSION, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.EXTENSION_CONFIGURATION_VALUES, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+EXTENSION_HEALTH_ISSUE_CODE: StaticSchema = (
+    14,
+    n0,
+    _EHIC,
+    0,
+    (_IC____, _CC_, _AD__, _RNF_, _DU__, _EU, _IF, _OTHER),
+    (
+        (-1, {_sV: _ICnv}),
+        (-1, {_sV: _CConf}),
+        (-1, {_sV: _ADcc}),
+        (-1, {_sV: _RNF}),
+        (-1, {_sV: _DUe}),
+        (-1, {_sV: _EUx}),
+        (-1, {_sV: _IFn}),
+        (-1, {_sV: _Ot}),
+    ),
+)
+
+EXTENSION_HEALTH_ISSUE_MESSAGE: StaticSchema = (3, n0, _EHIM, 0)
+
+EXTENSION_NODE_COUNT: StaticSchema = (7, n0, _ENC, 0)
+
+EXTENSION_HEALTH_ISSUE: StaticSchema = (
+    18,
+    n0,
+    _EHI,
+    0,
+    (_Cod, _Me, _NCod),
+    (
+        (EXTENSION_HEALTH_ISSUE_CODE, {_sO: None, _s: None}),
+        (EXTENSION_HEALTH_ISSUE_MESSAGE, {_sO: None, _s: None}),
+        (EXTENSION_NODE_COUNT, {_sO: None, _s: None}),
+    ),
+)
+
+EXTENSION_HEALTH_ISSUES: StaticSchema = (
     16,
     n0,
-    _DIepl,
+    _EHIx,
     0,
     (_me,),
-    ((lambda: schemas.DEPLOYED_IMAGE, 0),),
+    ((EXTENSION_HEALTH_ISSUE, 0),),
+)
+
+EXTENSION_HEALTH: StaticSchema = (
+    18,
+    n0,
+    _EH,
+    0,
+    (_Iss,),
+    ((EXTENSION_HEALTH_ISSUES, {_sO: None, _s: None}),),
+)
+
+EXTENSION_NODE_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _ENS,
+    0,
+    (_TCo, _ACct),
+    (
+        (EXTENSION_NODE_COUNT, {_sO: None, _s: None}),
+        (EXTENSION_NODE_COUNT, {_sO: None, _s: None}),
+    ),
+)
+
+DESCRIBE_CLUSTER_NODE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCNI,
+    {_sSI: _cDCNR, _sm: None},
+    (_CNl, _NI, _NLI),
+    (
+        (lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_NODE_ID, {_sO: None}),
+        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, {_sO: None}),
+    ),
+)
+
+DESCRIBE_CLUSTER_NODE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCNO,
+    {_sSI: _cDCNRo, _smi: None},
+    (_ND,),
+    ((lambda: schemas.CLUSTER_NODE_DETAILS, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_CLUSTER_NODE: StaticOperationSchema = (
+    23,
+    n0,
+    _DCN,
+    0,
+    DESCRIBE_CLUSTER_NODE_INPUT,
+    DESCRIBE_CLUSTER_NODE_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CLUSTER_OPERATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCOI,
+    {_sSI: _cDCOR, _sm: None},
+    (_CNl, _OI),
+    (
+        (lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_OPERATION_ID, {_sO: None, _s: None}),
+    ),
+)
+
+DESCRIBE_CLUSTER_OPERATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCOO,
+    {_sSI: _cDCORo, _smi: None},
+    (_OI, _CA, _T, _S, _CT, _SDc, _DHCD),
+    (
+        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
+        (lambda: schemas.CLUSTER_ARN, 0),
+        (lambda: schemas.CLUSTER_OPERATION_TYPE, 0),
+        (lambda: schemas.CLUSTER_OPERATION_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.CLUSTER_OPERATION_SCALING_DETAILS_LIST, 0),
+        (lambda: schemas.DEEP_HEALTH_CHECK_CONFIGURATIONS, 0),
+    ),
+)
+
+DESCRIBE_CLUSTER_OPERATION: StaticOperationSchema = (
+    23,
+    n0,
+    _DCOesc,
+    0,
+    DESCRIBE_CLUSTER_OPERATION_INPUT,
+    DESCRIBE_CLUSTER_OPERATION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_CLUSTER_SCHEDULER_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCSCIe,
+    {_sSI: _cDCSCRo, _sm: None},
+    (_CSCI, _CSCV),
+    (
+        (lambda: schemas.CLUSTER_SCHEDULER_CONFIG_ID, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, 0),
+    ),
+)
+
+DESCRIBE_CLUSTER_SCHEDULER_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCSCOe,
+    {_sSI: _cDCSCRom, _smi: None},
+    (_CSCA, _CSCI, _Na, _CSCV, _S, _FR, _SDtat, _CA, _SCc, _De, _CT, _CB, _LMT, _LMB),
+    (
+        (lambda: schemas.CLUSTER_SCHEDULER_CONFIG_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.CLUSTER_SCHEDULER_CONFIG_ID, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
+        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: STATUS_DETAILS_MAP, 0),
+        (lambda: schemas.CLUSTER_ARN, 0),
+        (lambda: schemas.SCHEDULER_CONFIG, 0),
+        (lambda: schemas.ENTITY_DESCRIPTION, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+    ),
+)
+
+DESCRIBE_CLUSTER_SCHEDULER_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _DCSCe,
+    0,
+    DESCRIBE_CLUSTER_SCHEDULER_CONFIG_INPUT,
+    DESCRIBE_CLUSTER_SCHEDULER_CONFIG_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+SCHEDULER_CONFIG_COMPONENT: StaticSchema = (
+    14,
+    n0,
+    _SCCc,
+    0,
+    (_PC_, _FS_________, _IRS_),
+    ((-1, {_sV: _PCr}), (-1, {_sV: _FSai}), (-1, {_sV: _IRS})),
+)
+
+STATUS_DETAILS_MAP: StaticSchema = (
+    17,
+    n0,
+    _SDM,
+    0,
+    (_k, _v),
+    ((SCHEDULER_CONFIG_COMPONENT, 0), (lambda: schemas.SCHEDULER_RESOURCE_STATUS, 0)),
+)
+
+DESCRIBE_CODE_REPOSITORY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCRIes,
+    {_sm: None},
+    (_CRN,),
+    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_CODE_REPOSITORY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCROes,
+    {_smi: None},
+    (_CRN, _CRAo, _CT, _LMT, _GC),
+    (
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.CODE_REPOSITORY_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.CREATION_TIME, {_sO: None, _s: None}),
+        (lambda: schemas.LAST_MODIFIED_TIME, {_sO: None, _s: None}),
+        (lambda: schemas.GIT_CONFIG, 0),
+    ),
+)
+
+DESCRIBE_CODE_REPOSITORY: StaticOperationSchema = (
+    23,
+    n0,
+    _DCResc,
+    0,
+    DESCRIBE_CODE_REPOSITORY_INPUT,
+    DESCRIBE_CODE_REPOSITORY_OUTPUT,
+    (),
 )
 
 DESCRIBE_COMPILATION_JOB_INPUT: StaticSchema = (
@@ -447,7 +973,7 @@ DESCRIBE_CONTEXT_OUTPUT: StaticSchema = (
     n0,
     _DCOescr,
     {_sSI: _cDCRomamazona, _smi: None},
-    (_CNon, _CAont, _So, _CTontex, _De, _Pro, _CT, _CB, _LMT, _LMB, _LGAi),
+    (_CNon, _CAonte, _So, _CTontex, _De, _Pro, _CT, _CB, _LMT, _LMB, _LGAi),
     (
         (lambda: schemas.CONTEXT_NAME, 0),
         (lambda: schemas.CONTEXT_ARN, 0),
@@ -882,7 +1408,7 @@ DESCRIBE_ENDPOINT_OUTPUT: StaticSchema = (
         (lambda: schemas.ENDPOINT_NAME, {_sO: None, _s: None}),
         (lambda: schemas.ENDPOINT_ARN, {_sO: None, _s: None}),
         (lambda: schemas.ENDPOINT_CONFIG_NAME, 0),
-        (lambda: PRODUCTION_VARIANT_SUMMARY_LIST, 0),
+        (lambda: schemas.PRODUCTION_VARIANT_SUMMARY_LIST, 0),
         (lambda: schemas.DATA_CAPTURE_CONFIG_SUMMARY, 0),
         (lambda: schemas.ENDPOINT_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.FAILURE_REASON, 0),
@@ -890,9 +1416,9 @@ DESCRIBE_ENDPOINT_OUTPUT: StaticSchema = (
         (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
         (lambda: schemas.DEPLOYMENT_CONFIG, 0),
         (lambda: schemas.ASYNC_INFERENCE_CONFIG, 0),
-        (lambda: PENDING_DEPLOYMENT_SUMMARY, 0),
+        (lambda: schemas.PENDING_DEPLOYMENT_SUMMARY, 0),
         (lambda: schemas.EXPLAINER_CONFIG, 0),
-        (lambda: PRODUCTION_VARIANT_SUMMARY_LIST, 0),
+        (lambda: schemas.PRODUCTION_VARIANT_SUMMARY_LIST, 0),
         (lambda: schemas.METRICS_CONFIG, 0),
         (lambda: schemas.TRACING_CONFIG, 0),
         (lambda: schemas.CROSS_REGION_TRAFFIC_CONFIG, 0),
@@ -992,404 +1518,4 @@ DESCRIBE_ENDPOINT: StaticOperationSchema = (
     DESCRIBE_ENDPOINT_INPUT,
     DESCRIBE_ENDPOINT_OUTPUT,
     (),
-)
-
-INSTANCE_POOL_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _IPS,
-    0,
-    (_IT, _CICu),
-    (
-        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TASK_COUNT, {_sO: None, _s: None}),
-    ),
-)
-
-INSTANCE_POOL_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _IPSL,
-    0,
-    (_me,),
-    ((INSTANCE_POOL_SUMMARY, 0),),
-)
-
-VARIANT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _VSar,
-    0,
-    (_CREATING, _UPDATING, _DELETING, _AT_, _BAKING),
-    (
-        (-1, {_sV: _Cr}),
-        (-1, {_sV: _Up}),
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _ATct}),
-        (-1, {_sV: _Bak}),
-    ),
-)
-
-VARIANT_STATUS_MESSAGE: StaticSchema = (3, n0, _VSM, 0)
-
-PRODUCTION_VARIANT_STATUS: StaticSchema = (
-    18,
-    n0,
-    _PVS,
-    0,
-    (_S, _SM, _STt),
-    (
-        (VARIANT_STATUS, {_sO: None, _s: None}),
-        (VARIANT_STATUS_MESSAGE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_STATUS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PVSL,
-    0,
-    (_me,),
-    ((PRODUCTION_VARIANT_STATUS, 0),),
-)
-
-PENDING_PRODUCTION_VARIANT_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _PPVS,
-    0,
-    (
-        _VN,
-        _DIepl,
-        _CWu,
-        _DWes,
-        _CICu,
-        _DICes,
-        _IT,
-        _IPnstan,
-        _ATc,
-        _VSar,
-        _CSCu,
-        _DSCes,
-        _MIS,
-        _RCou,
-        _APLc,
-    ),
-    (
-        (lambda: schemas.VARIANT_NAME, {_sO: None, _s: None}),
-        (DEPLOYED_IMAGES, 0),
-        (lambda: schemas.VARIANT_WEIGHT, 0),
-        (lambda: schemas.VARIANT_WEIGHT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_INSTANCE_TYPE, 0),
-        (INSTANCE_POOL_SUMMARY_LIST, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_ACCELERATOR_TYPE, 0),
-        (PRODUCTION_VARIANT_STATUS_LIST, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_ROUTING_CONFIG, 0),
-        (lambda: schemas.ACCELERATOR_PARTITION_LAYOUTS, 0),
-    ),
-)
-
-PENDING_PRODUCTION_VARIANT_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _PPVSL,
-    0,
-    (_me,),
-    ((PENDING_PRODUCTION_VARIANT_SUMMARY, 0),),
-)
-
-PENDING_DEPLOYMENT_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _PDS,
-    0,
-    (_ECN, _PVro, _STt, _SPVh),
-    (
-        (lambda: schemas.ENDPOINT_CONFIG_NAME, {_sO: None, _s: None}),
-        (PENDING_PRODUCTION_VARIANT_SUMMARY_LIST, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (PENDING_PRODUCTION_VARIANT_SUMMARY_LIST, 0),
-    ),
-)
-
-EC2_CAPACITY_RESERVATION_ID: StaticSchema = (3, n0, _ECRI, 0)
-
-EC2_CAPACITY_RESERVATION: StaticSchema = (
-    18,
-    n0,
-    _ECR,
-    0,
-    (_ECRI, _TICo, _AICv, _UBCE),
-    (
-        (EC2_CAPACITY_RESERVATION_ID, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-    ),
-)
-
-EC2_CAPACITY_RESERVATIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _ECRL,
-    0,
-    (_me,),
-    ((EC2_CAPACITY_RESERVATION, 0),),
-)
-
-PRODUCTION_VARIANT_CAPACITY_RESERVATION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _PVCRS,
-    0,
-    (_MRAle, _CRP, _TICo, _AICv, _UBCE, _ECRc),
-    (
-        (lambda: schemas.ML_RESERVATION_ARN, 0),
-        (lambda: schemas.CAPACITY_RESERVATION_PREFERENCE, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (EC2_CAPACITY_RESERVATIONS_LIST, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _PVSr,
-    0,
-    (
-        _VN,
-        _DIepl,
-        _CWu,
-        _DWes,
-        _CICu,
-        _DICes,
-        _IPnstan,
-        _VSar,
-        _CSCu,
-        _DSCes,
-        _MIS,
-        _RCou,
-        _CRC,
-        _APLc,
-    ),
-    (
-        (lambda: schemas.VARIANT_NAME, {_sO: None, _s: None}),
-        (DEPLOYED_IMAGES, 0),
-        (lambda: schemas.VARIANT_WEIGHT, 0),
-        (lambda: schemas.VARIANT_WEIGHT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (lambda: schemas.TASK_COUNT, 0),
-        (INSTANCE_POOL_SUMMARY_LIST, 0),
-        (PRODUCTION_VARIANT_STATUS_LIST, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_SERVERLESS_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_MANAGED_INSTANCE_SCALING, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_ROUTING_CONFIG, 0),
-        (PRODUCTION_VARIANT_CAPACITY_RESERVATION_SUMMARY, 0),
-        (lambda: schemas.ACCELERATOR_PARTITION_LAYOUTS, 0),
-    ),
-)
-
-PRODUCTION_VARIANT_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _PVSLr,
-    0,
-    (_me,),
-    ((PRODUCTION_VARIANT_SUMMARY, 0),),
-)
-
-DESCRIBE_ENDPOINT_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DECIe,
-    {_sm: None},
-    (_ECN,),
-    ((lambda: schemas.ENDPOINT_CONFIG_NAME, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_ENDPOINT_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DECOe,
-    {_smi: None},
-    (
-        _ECN,
-        _ECAn,
-        _PVro,
-        _DCC,
-        _KKI,
-        _CT,
-        _AIC,
-        _ECx,
-        _SPVh,
-        _ERA,
-        _VCp,
-        _ENI,
-        _MCe,
-        _TCra,
-        _CRTC,
-    ),
-    (
-        (lambda: schemas.ENDPOINT_CONFIG_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ENDPOINT_CONFIG_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.PRODUCTION_VARIANT_LIST, {_sO: None, _s: None}),
-        (lambda: schemas.DATA_CAPTURE_CONFIG, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.ASYNC_INFERENCE_CONFIG, 0),
-        (lambda: schemas.EXPLAINER_CONFIG, 0),
-        (lambda: schemas.PRODUCTION_VARIANT_LIST, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.METRICS_CONFIG, 0),
-        (lambda: schemas.TRACING_CONFIG, 0),
-        (lambda: schemas.CROSS_REGION_TRAFFIC_CONFIG, 0),
-    ),
-)
-
-DESCRIBE_ENDPOINT_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _DECe,
-    0,
-    DESCRIBE_ENDPOINT_CONFIG_INPUT,
-    DESCRIBE_ENDPOINT_CONFIG_OUTPUT,
-    (),
-)
-
-DESCRIBE_EXPERIMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DEIesc,
-    {_sSI: _cDERom, _sm: None},
-    (_ENxp,),
-    ((lambda: schemas.EXPERIMENT_ENTITY_NAME, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_EXPERIMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DEOesc,
-    {_sSI: _cDERoma, _smi: None},
-    (_ENxp, _EAx, _DN, _So, _De, _CT, _CB, _LMT, _LMB),
-    (
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
-        (lambda: schemas.EXPERIMENT_ARN, 0),
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
-        (lambda: EXPERIMENT_SOURCE, 0),
-        (lambda: schemas.EXPERIMENT_DESCRIPTION, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-    ),
-)
-
-DESCRIBE_EXPERIMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _DEesc,
-    0,
-    DESCRIBE_EXPERIMENT_INPUT,
-    DESCRIBE_EXPERIMENT_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-EXPERIMENT_SOURCE_ARN: StaticSchema = (3, n0, _ESA, 0)
-
-EXPERIMENT_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _ESxp,
-    0,
-    (_SAo, _ST),
-    ((EXPERIMENT_SOURCE_ARN, {_sO: None, _s: None}), (lambda: schemas.SOURCE_TYPE, 0)),
-)
-
-DESCRIBE_FEATURE_GROUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DFGIe,
-    {_sSI: _cDFGRo, _sm: None},
-    (_FGN, _NTe),
-    (
-        (lambda: schemas.FEATURE_GROUP_NAME_OR_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_FEATURE_GROUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DFGOe,
-    {_sSI: _cDFGRom, _smi: None},
-    (
-        _FGA,
-        _FGN,
-        _RIFN,
-        _ETFN,
-        _FDe,
-        _CT,
-        _LMT,
-        _OSCn,
-        _OSC,
-        _TCh,
-        _RA,
-        _FGS,
-        _OSS,
-        _LUS,
-        _FR,
-        _De,
-        _NTe,
-        _OSTSB,
-    ),
-    (
-        (lambda: schemas.FEATURE_GROUP_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.FEATURE_GROUP_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.FEATURE_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.FEATURE_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.FEATURE_DEFINITIONS, {_sO: None, _s: None}),
-        (lambda: schemas.CREATION_TIME, {_sO: None, _s: None}),
-        (lambda: schemas.LAST_MODIFIED_TIME, 0),
-        (lambda: schemas.ONLINE_STORE_CONFIG, 0),
-        (lambda: schemas.OFFLINE_STORE_CONFIG, 0),
-        (lambda: schemas.THROUGHPUT_CONFIG_DESCRIPTION, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.FEATURE_GROUP_STATUS, 0),
-        (lambda: schemas.OFFLINE_STORE_STATUS, 0),
-        (lambda: schemas.LAST_UPDATE_STATUS, 0),
-        (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.NEXT_TOKEN, {_sO: None, _s: None}),
-        (lambda: schemas.ONLINE_STORE_TOTAL_SIZE_BYTES, 0),
-    ),
-)
-
-DESCRIBE_FEATURE_GROUP: StaticOperationSchema = (
-    23,
-    n0,
-    _DFGe,
-    0,
-    DESCRIBE_FEATURE_GROUP_INPUT,
-    DESCRIBE_FEATURE_GROUP_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-LAST_UPDATE_STATUS_VALUE: StaticSchema = (
-    14,
-    n0,
-    _LUSV,
-    0,
-    (_SUCCESSFUL, _FAILED, _IP),
-    ((-1, {_sV: _Succ}), (-1, {_sV: _F}), (-1, {_sV: _IPn})),
 )

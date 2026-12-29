@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.appconfig"
-_s = "smithy.api#default"
 _D = "Description"
 _N = "Name"
 _A = "Arn"
@@ -21,11 +20,11 @@ _k = "key"
 _v = "value"
 _T = "Type"
 _sSI = "smithy.synthetic#originalShapeId"
-_smi = "smithy.api#input"
-_smit = "smithy.api#required"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
 _cA = "com.amazonaws.appconfig#Application"
-_smith = "smithy.api#output"
-_smithy = "smithy.api#http"
+_smit = "smithy.api#output"
+_smith = "smithy.api#http"
 _KKI = "KmsKeyIdentifier"
 _Co = "Content"
 _AIp = "ApplicationId"
@@ -35,6 +34,7 @@ _RRA = "RetrievalRoleArn"
 _Val = "Validators"
 _cCP = "com.amazonaws.appconfig#ConfigurationProfile"
 _KKA = "KmsKeyArn"
+_smithya = "smithy.api#default"
 _GF = "GrowthFactor"
 _GT = "GrowthType"
 _RT = "ReplicateTo"
@@ -48,6 +48,7 @@ _RB_ = "ROLLED_BACK"
 _REVERTED = "REVERTED"
 _cE = "com.amazonaws.appconfig#Environment"
 _St = "State"
+_E = "Enabled"
 _FK = "FlagKey"
 _AIpp = "ApplicationIdentifier"
 _CPI = "ConfigurationProfileIdentifier"
@@ -74,7 +75,6 @@ _cEA = "com.amazonaws.appconfig#ExtensionAssociation"
 _EA = "ExtensionArn"
 _RAe = "ResourceArn"
 _VLe = "VersionLabel"
-_sP = "smithy.api#httpPayload"
 _CT = "ContentType"
 _CT_ = "Content-Type"
 _cHCV = "com.amazonaws.appconfig#HostedConfigurationVersion"
@@ -87,6 +87,10 @@ _EDI = "ExperimentDefinitionIdentifier"
 _sQ = "smithy.api#httpQuery"
 _EAI = "ExtensionAssociationId"
 _GASI = "GetAccountSettingsInput"
+_DPD = "DeletionProtectionDuration"
+_DPS = "DeletionProtectionSettings"
+_PPIM = "ProtectionPeriodInMinutes"
+_VMS = "VendedMetricsSettings"
 _GASO = "GetAccountSettingsOutput"
 _cAS = "com.amazonaws.appconfig#AccountSettings"
 _DP = "DeletionProtection"
@@ -97,7 +101,6 @@ _cGAR = "com.amazonaws.appconfig#GetApplicationRequest"
 _GAO = "GetApplicationOutput"
 _GA = "GetApplication"
 _SWLBAtri = "StringWithLengthBetween1And64"
-_Ve = "Version"
 _GCI = "GetConfigurationInput"
 _cGCR = "com.amazonaws.appconfig#GetConfigurationRequest"
 _Ap = "Application"
@@ -258,44 +261,56 @@ _cEDo = "com.amazonaws.appconfig#ExperimentDefinitions"
 _LED = "ListExperimentDefinitions"
 _LEREI = "ListExperimentRunEventsInput"
 _cLERER = "com.amazonaws.appconfig#ListExperimentRunEventsRequest"
-_ERET = "ExperimentRunEventType"
-_RS_ = "RUN_STARTED"
-_EU = "EXPOSURE_UPDATED"
-_OU = "OVERRIDES_UPDATED"
-_RS__ = "RUN_STOPPED"
 _LEREO = "ListExperimentRunEventsOutput"
 _cERE = "com.amazonaws.appconfig#ExperimentRunEvents"
 _LERE = "ListExperimentRunEvents"
 
-GET_ACCOUNT_SETTINGS_INPUT: StaticSchema = (18, n0, _GASI, {_sSI: _sU, _smi: None})
+GET_ACCOUNT_SETTINGS_INPUT: StaticSchema = (18, n0, _GASI, {_sSI: _sU, _sm: None})
 
 GET_ACCOUNT_SETTINGS_OUTPUT: StaticSchema = (
     18,
     n0,
     _GASO,
-    {_sSI: _cAS, _smith: None},
+    {_sSI: _cAS, _smit: None},
     (_DP, _VM),
-    (
-        (lambda: schemas.DELETION_PROTECTION_SETTINGS, 0),
-        (lambda: schemas.VENDED_METRICS_SETTINGS, 0),
-    ),
+    ((lambda: DELETION_PROTECTION_SETTINGS, 0), (lambda: VENDED_METRICS_SETTINGS, 0)),
 )
 
 GET_ACCOUNT_SETTINGS: StaticOperationSchema = (
     23,
     n0,
     _GAS,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/settings", "code": 200})},
+    {_smith: MappingProxyType({"method": "GET", "uri": "/settings", "code": 200})},
     GET_ACCOUNT_SETTINGS_INPUT,
     GET_ACCOUNT_SETTINGS_OUTPUT,
     (lambda: schemas.BAD_REQUEST_EXCEPTION, lambda: schemas.INTERNAL_SERVER_EXCEPTION),
+)
+
+DELETION_PROTECTION_DURATION: StaticSchema = (7, n0, _DPD, 0)
+
+DELETION_PROTECTION_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _DPS,
+    0,
+    (_E, _PPIM),
+    ((lambda: schemas.BOOLEAN, {_smithya: None}), (DELETION_PROTECTION_DURATION, 0)),
+)
+
+VENDED_METRICS_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _VMS,
+    0,
+    (_E,),
+    ((lambda: schemas.BOOLEAN, {_smithya: None}),),
 )
 
 GET_APPLICATION_INPUT: StaticSchema = (
     18,
     n0,
     _GAI,
-    {_sSI: _cGAR, _smi: None},
+    {_sSI: _cGAR, _sm: None},
     (_AIp,),
     ((lambda: schemas.NAME, 9),),
 )
@@ -304,7 +319,7 @@ GET_APPLICATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GAO,
-    {_sSI: _cA, _smith: None},
+    {_sSI: _cA, _smit: None},
     (_Id, _N, _D),
     (
         (lambda: schemas.ID, 0),
@@ -318,7 +333,7 @@ GET_APPLICATION: StaticOperationSchema = (
     n0,
     _GA,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "GET", "uri": "/applications/{ApplicationId}", "code": 200}
         )
     },
@@ -333,20 +348,18 @@ GET_APPLICATION: StaticOperationSchema = (
 
 STRING_WITH_LENGTH_BETWEEN1_AND64: StaticSchema = (3, n0, _SWLBAtri, 0)
 
-VERSION: StaticSchema = (3, n0, _Ve, 0)
-
 GET_CONFIGURATION_INPUT: StaticSchema = (
     18,
     n0,
     _GCI,
-    {_sSI: _cGCR, _smi: None},
+    {_sSI: _cGCR, _sm: None},
     (_Ap, _En, _Conf, _CI, _CCV),
     (
         (STRING_WITH_LENGTH_BETWEEN1_AND64, 9),
         (STRING_WITH_LENGTH_BETWEEN1_AND64, 9),
         (STRING_WITH_LENGTH_BETWEEN1_AND64, 9),
-        (STRING_WITH_LENGTH_BETWEEN1_AND64, {_sQ: _ci, _smit: None}),
-        (VERSION, {_sQ: _ccv}),
+        (STRING_WITH_LENGTH_BETWEEN1_AND64, {_sQ: _ci, _smi: None}),
+        (lambda: schemas.VERSION, {_sQ: _ccv}),
     ),
 )
 
@@ -354,11 +367,11 @@ GET_CONFIGURATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GCO,
-    {_sSI: _cC, _smith: None},
+    {_sSI: _cC, _smit: None},
     (_Co, _CV, _CT),
     (
         (lambda: schemas.BLOB, 16),
-        (VERSION, {_sH: _CV_}),
+        (lambda: schemas.VERSION, {_sH: _CV_}),
         (lambda: schemas.STRING, {_sH: _CT_}),
     ),
 )
@@ -368,7 +381,7 @@ GET_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GC,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{Application}/environments/{Environment}/configurations/{Configuration}",
@@ -389,7 +402,7 @@ GET_CONFIGURATION_PROFILE_INPUT: StaticSchema = (
     18,
     n0,
     _GCPI,
-    {_sSI: _cGCPR, _smi: None},
+    {_sSI: _cGCPR, _sm: None},
     (_AIp, _CPIo),
     ((lambda: schemas.NAME, 9), (lambda: schemas.LONG_NAME, 9)),
 )
@@ -398,7 +411,7 @@ GET_CONFIGURATION_PROFILE_OUTPUT: StaticSchema = (
     18,
     n0,
     _GCPO,
-    {_sSI: _cCP, _smith: None},
+    {_sSI: _cCP, _smit: None},
     (_AIp, _Id, _N, _D, _LU, _RRA, _Val, _T, _KKA, _KKI),
     (
         (lambda: schemas.ID, 0),
@@ -419,7 +432,7 @@ GET_CONFIGURATION_PROFILE: StaticOperationSchema = (
     n0,
     _GCP,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
@@ -440,12 +453,12 @@ GET_DEPLOYMENT_INPUT: StaticSchema = (
     18,
     n0,
     _GDI,
-    {_sSI: _cGDR, _smi: None},
+    {_sSI: _cGDR, _sm: None},
     (_AIp, _EInv, _DN),
     (
         (lambda: schemas.NAME, 9),
         (lambda: schemas.NAME, 9),
-        (lambda: schemas.INTEGER, {_s: None, _smit: None, _sL: None}),
+        (lambda: schemas.INTEGER, {_smithya: None, _sL: None, _smi: None}),
     ),
 )
 
@@ -453,7 +466,7 @@ GET_DEPLOYMENT_OUTPUT: StaticSchema = (
     18,
     n0,
     _GDO,
-    {_sSI: _cD, _smith: None},
+    {_sSI: _cD, _smit: None},
     (
         _AIp,
         _EInv,
@@ -483,15 +496,15 @@ GET_DEPLOYMENT_OUTPUT: StaticSchema = (
         (lambda: schemas.ID, 0),
         (lambda: schemas.ID, 0),
         (lambda: schemas.ID, 0),
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
         (lambda: schemas.NAME, 0),
         (lambda: schemas.URI, 0),
-        (VERSION, 0),
+        (lambda: schemas.VERSION, 0),
         (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.GROWTH_TYPE, 0),
         (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: DEPLOYMENT_STATE, 0),
         (lambda: DEPLOYMENT_EVENTS, 0),
         (lambda: schemas.PERCENTAGE, 0),
@@ -509,6 +522,13 @@ GET_DEPLOYMENT: StaticOperationSchema = (
     n0,
     _GD,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "DeploymentComplete": MappingProxyType(
@@ -568,13 +588,6 @@ GET_DEPLOYMENT: StaticOperationSchema = (
                 )
             }
         ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
-                "code": 200,
-            }
-        ),
     },
     GET_DEPLOYMENT_INPUT,
     GET_DEPLOYMENT_OUTPUT,
@@ -594,7 +607,7 @@ APPLIED_EXTENSION: StaticSchema = (
     (
         (lambda: schemas.ID, 0),
         (lambda: schemas.ID, 0),
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
         (lambda: schemas.PARAMETER_VALUE_MAP, 0),
     ),
 )
@@ -665,7 +678,7 @@ GET_DEPLOYMENT_STRATEGY_INPUT: StaticSchema = (
     18,
     n0,
     _GDSI,
-    {_sSI: _cGDSR, _smi: None},
+    {_sSI: _cGDSR, _sm: None},
     (_DSI,),
     ((lambda: schemas.DEPLOYMENT_STRATEGY_ID, 9),),
 )
@@ -674,16 +687,16 @@ GET_DEPLOYMENT_STRATEGY_OUTPUT: StaticSchema = (
     18,
     n0,
     _GDSO,
-    {_sSI: _cDS, _smith: None},
+    {_sSI: _cDS, _smit: None},
     (_Id, _N, _D, _DDIM, _GT, _GF, _FBTIM, _RT),
     (
         (lambda: schemas.ID, 0),
         (lambda: schemas.NAME, 0),
         (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.GROWTH_TYPE, 0),
         (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.REPLICATE_TO, 0),
     ),
 )
@@ -693,7 +706,7 @@ GET_DEPLOYMENT_STRATEGY: StaticOperationSchema = (
     n0,
     _GDS,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/deploymentstrategies/{DeploymentStrategyId}",
@@ -714,7 +727,7 @@ GET_ENVIRONMENT_INPUT: StaticSchema = (
     18,
     n0,
     _GEI,
-    {_sSI: _cGER, _smi: None},
+    {_sSI: _cGER, _sm: None},
     (_AIp, _EInv),
     ((lambda: schemas.NAME, 9), (lambda: schemas.NAME, 9)),
 )
@@ -723,7 +736,7 @@ GET_ENVIRONMENT_OUTPUT: StaticSchema = (
     18,
     n0,
     _GEO,
-    {_sSI: _cE, _smith: None},
+    {_sSI: _cE, _smit: None},
     (_AIp, _Id, _N, _D, _St, _Mon),
     (
         (lambda: schemas.ID, 0),
@@ -740,6 +753,13 @@ GET_ENVIRONMENT: StaticOperationSchema = (
     n0,
     _GE,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "EnvironmentReadyForDeployment": MappingProxyType(
@@ -799,13 +819,6 @@ GET_ENVIRONMENT: StaticOperationSchema = (
                 )
             }
         ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}",
-                "code": 200,
-            }
-        ),
     },
     GET_ENVIRONMENT_INPUT,
     GET_ENVIRONMENT_OUTPUT,
@@ -820,7 +833,7 @@ GET_EXPERIMENT_DEFINITION_INPUT: StaticSchema = (
     18,
     n0,
     _GEDI,
-    {_sSI: _cGEDR, _smi: None},
+    {_sSI: _cGEDR, _sm: None},
     (_AIpp, _EDI),
     ((lambda: schemas.IDENTIFIER, 9), (lambda: schemas.IDENTIFIER, 9)),
 )
@@ -829,7 +842,7 @@ GET_EXPERIMENT_DEFINITION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GEDO,
-    {_sSI: _cED, _smith: None},
+    {_sSI: _cED, _smit: None},
     (
         _AIp,
         _Id,
@@ -873,7 +886,7 @@ GET_EXPERIMENT_DEFINITION: StaticOperationSchema = (
     n0,
     _GED,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
@@ -896,7 +909,7 @@ GET_EXPERIMENT_RUN_INPUT: StaticSchema = (
     18,
     n0,
     _GERI,
-    {_sSI: _cGERR, _smi: None},
+    {_sSI: _cGERR, _sm: None},
     (_AIpp, _EDI, _Run),
     (
         (lambda: schemas.IDENTIFIER, 9),
@@ -909,12 +922,12 @@ GET_EXPERIMENT_RUN_OUTPUT: StaticSchema = (
     18,
     n0,
     _GERO,
-    {_sSI: _cER, _smith: None},
+    {_sSI: _cER, _smit: None},
     (_AIp, _EDIx, _Run, _D, _Sta, _EP, _TO, _Res, _SAt, _UA, _EAn, _EDSx),
     (
         (lambda: schemas.ID, 0),
         (lambda: schemas.ID, 0),
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: EXPERIMENT_RUN_STATUS, 0),
         (lambda: NULLABLE_PERCENTAGE, 0),
@@ -932,7 +945,7 @@ GET_EXPERIMENT_RUN: StaticOperationSchema = (
     n0,
     _GER,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}",
@@ -1019,21 +1032,24 @@ GET_EXTENSION_INPUT: StaticSchema = (
     18,
     n0,
     _GEIe,
-    {_sSI: _cGERo, _smi: None},
+    {_sSI: _cGERo, _sm: None},
     (_EI, _VN),
-    ((lambda: schemas.IDENTIFIER, 9), (lambda: schemas.INTEGER, {_s: None, _sQ: _vn})),
+    (
+        (lambda: schemas.IDENTIFIER, 9),
+        (lambda: schemas.INTEGER, {_smithya: None, _sQ: _vn}),
+    ),
 )
 
 GET_EXTENSION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GEOe,
-    {_sSI: _cEo, _smith: None},
+    {_sSI: _cEo, _smit: None},
     (_Id, _N, _VN, _A, _D, _Act, _Par),
     (
         (lambda: schemas.ID, 0),
         (lambda: schemas.NAME, 0),
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ACTIONS_MAP, 0),
@@ -1046,7 +1062,7 @@ GET_EXTENSION: StaticOperationSchema = (
     n0,
     _GEe,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "GET", "uri": "/extensions/{ExtensionIdentifier}", "code": 200}
         )
     },
@@ -1063,7 +1079,7 @@ GET_EXTENSION_ASSOCIATION_INPUT: StaticSchema = (
     18,
     n0,
     _GEAI,
-    {_sSI: _cGEAR, _smi: None},
+    {_sSI: _cGEAR, _sm: None},
     (_EAI,),
     ((lambda: schemas.ID, 9),),
 )
@@ -1072,7 +1088,7 @@ GET_EXTENSION_ASSOCIATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GEAO,
-    {_sSI: _cEA, _smith: None},
+    {_sSI: _cEA, _smit: None},
     (_Id, _EA, _RAe, _A, _Par, _EVN),
     (
         (lambda: schemas.IDENTIFIER, 0),
@@ -1080,7 +1096,7 @@ GET_EXTENSION_ASSOCIATION_OUTPUT: StaticSchema = (
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.PARAMETER_VALUE_MAP, 0),
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
     ),
 )
 
@@ -1089,7 +1105,7 @@ GET_EXTENSION_ASSOCIATION: StaticOperationSchema = (
     n0,
     _GEA,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/extensionassociations/{ExtensionAssociationId}",
@@ -1110,12 +1126,12 @@ GET_HOSTED_CONFIGURATION_VERSION_INPUT: StaticSchema = (
     18,
     n0,
     _GHCVI,
-    {_sSI: _cGHCVR, _smi: None},
+    {_sSI: _cGHCVR, _sm: None},
     (_AIp, _CPIo, _VN),
     (
         (lambda: schemas.NAME, 9),
         (lambda: schemas.LONG_NAME, 9),
-        (lambda: schemas.INTEGER, {_s: None, _smit: None, _sL: None}),
+        (lambda: schemas.INTEGER, {_smithya: None, _sL: None, _smi: None}),
     ),
 )
 
@@ -1123,12 +1139,12 @@ GET_HOSTED_CONFIGURATION_VERSION_OUTPUT: StaticSchema = (
     18,
     n0,
     _GHCVO,
-    {_sSI: _cHCV, _smith: None},
+    {_sSI: _cHCV, _smit: None},
     (_AIp, _CPIo, _VN, _D, _Co, _CT, _VLe, _KKA),
     (
         (lambda: schemas.ID, {_sH: _AI_}),
         (lambda: schemas.ID, {_sH: _CPI_}),
-        (lambda: schemas.INTEGER, {_s: 0, _sH: _VN_}),
+        (lambda: schemas.INTEGER, {_smithya: 0, _sH: _VN_}),
         (lambda: schemas.DESCRIPTION, {_sH: _D}),
         (lambda: schemas.BLOB, 16),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND255, {_sH: _CT_}),
@@ -1142,7 +1158,7 @@ GET_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
     n0,
     _GHCV,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
@@ -1167,7 +1183,7 @@ LIST_APPLICATIONS_INPUT: StaticSchema = (
     18,
     n0,
     _LAI,
-    {_sSI: _cLAR, _smi: None},
+    {_sSI: _cLAR, _sm: None},
     (_MR, _NT),
     ((MAX_RESULTS, {_sQ: _mr}), (NEXT_TOKEN, {_sQ: _nt})),
 )
@@ -1176,7 +1192,7 @@ LIST_APPLICATIONS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LAO,
-    {_sSI: _cAo, _smith: None},
+    {_sSI: _cAo, _smit: None},
     (_It, _NT),
     ((lambda: APPLICATION_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1185,7 +1201,7 @@ LIST_APPLICATIONS: StaticOperationSchema = (
     23,
     n0,
     _LA,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/applications", "code": 200})},
+    {_smith: MappingProxyType({"method": "GET", "uri": "/applications", "code": 200})},
     LIST_APPLICATIONS_INPUT,
     LIST_APPLICATIONS_OUTPUT,
     (lambda: schemas.BAD_REQUEST_EXCEPTION, lambda: schemas.INTERNAL_SERVER_EXCEPTION),
@@ -1210,7 +1226,7 @@ LIST_CONFIGURATION_PROFILES_INPUT: StaticSchema = (
     18,
     n0,
     _LCPI,
-    {_sSI: _cLCPR, _smi: None},
+    {_sSI: _cLCPR, _sm: None},
     (_AIp, _MR, _NT, _T),
     (
         (lambda: schemas.NAME, 9),
@@ -1224,7 +1240,7 @@ LIST_CONFIGURATION_PROFILES_OUTPUT: StaticSchema = (
     18,
     n0,
     _LCPO,
-    {_sSI: _cCPo, _smith: None},
+    {_sSI: _cCPo, _smit: None},
     (_It, _NT),
     ((lambda: CONFIGURATION_PROFILE_SUMMARY_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1234,7 +1250,7 @@ LIST_CONFIGURATION_PROFILES: StaticOperationSchema = (
     n0,
     _LCP,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationId}/configurationprofiles",
@@ -1289,7 +1305,7 @@ LIST_DEPLOYMENTS_INPUT: StaticSchema = (
     18,
     n0,
     _LDI,
-    {_sSI: _cLDR, _smi: None},
+    {_sSI: _cLDR, _sm: None},
     (_AIp, _EInv, _MR, _NT),
     (
         (lambda: schemas.NAME, 9),
@@ -1303,7 +1319,7 @@ LIST_DEPLOYMENTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LDO,
-    {_sSI: _cDo, _smith: None},
+    {_sSI: _cDo, _smit: None},
     (_It, _NT),
     ((lambda: DEPLOYMENT_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1313,7 +1329,7 @@ LIST_DEPLOYMENTS: StaticOperationSchema = (
     n0,
     _LD,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments",
@@ -1346,14 +1362,14 @@ DEPLOYMENT_SUMMARY: StaticSchema = (
     0,
     (_DN, _CPIo, _CN, _CV, _DDIM, _GT, _GF, _FBTIM, _St, _PC, _SAt, _CAo, _VLe, _T),
     (
-        (lambda: schemas.INTEGER, {_s: 0}),
+        (lambda: schemas.INTEGER, {_smithya: 0}),
         (lambda: schemas.ID, 0),
         (lambda: schemas.NAME, 0),
-        (VERSION, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.VERSION, 0),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.GROWTH_TYPE, 0),
         (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (DEPLOYMENT_STATE, 0),
         (lambda: schemas.PERCENTAGE, 0),
         (lambda: schemas.ISO8601_DATE_TIME, 0),
@@ -1369,7 +1385,7 @@ LIST_DEPLOYMENT_STRATEGIES_INPUT: StaticSchema = (
     18,
     n0,
     _LDSI,
-    {_sSI: _cLDSR, _smi: None},
+    {_sSI: _cLDSR, _sm: None},
     (_MR, _NT),
     ((MAX_RESULTS, {_sQ: _mr}), (NEXT_TOKEN, {_sQ: _nt})),
 )
@@ -1378,7 +1394,7 @@ LIST_DEPLOYMENT_STRATEGIES_OUTPUT: StaticSchema = (
     18,
     n0,
     _LDSO,
-    {_sSI: _cDSo, _smith: None},
+    {_sSI: _cDSo, _smit: None},
     (_It, _NT),
     ((lambda: DEPLOYMENT_STRATEGY_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1388,7 +1404,7 @@ LIST_DEPLOYMENT_STRATEGIES: StaticOperationSchema = (
     n0,
     _LDS,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "GET", "uri": "/deploymentstrategies", "code": 200}
         )
     },
@@ -1407,10 +1423,10 @@ DEPLOYMENT_STRATEGY: StaticSchema = (
         (lambda: schemas.ID, 0),
         (lambda: schemas.NAME, 0),
         (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.GROWTH_TYPE, 0),
         (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (lambda: schemas.MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (lambda: schemas.REPLICATE_TO, 0),
     ),
 )
@@ -1428,7 +1444,7 @@ LIST_ENVIRONMENTS_INPUT: StaticSchema = (
     18,
     n0,
     _LEI,
-    {_sSI: _cLER, _smi: None},
+    {_sSI: _cLER, _sm: None},
     (_AIp, _MR, _NT),
     ((lambda: schemas.NAME, 9), (MAX_RESULTS, {_sQ: _mr}), (NEXT_TOKEN, {_sQ: _nt})),
 )
@@ -1437,7 +1453,7 @@ LIST_ENVIRONMENTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LEO,
-    {_sSI: _cEom, _smith: None},
+    {_sSI: _cEom, _smit: None},
     (_It, _NT),
     ((lambda: ENVIRONMENT_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1447,7 +1463,7 @@ LIST_ENVIRONMENTS: StaticOperationSchema = (
     n0,
     _LE,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationId}/environments",
@@ -1486,7 +1502,7 @@ LIST_EXPERIMENT_DEFINITIONS_INPUT: StaticSchema = (
     18,
     n0,
     _LEDI,
-    {_sSI: _cLEDR, _smi: None},
+    {_sSI: _cLEDR, _sm: None},
     (_AIpp, _CPI, _EIn, _Sta, _MR, _NT),
     (
         (lambda: schemas.IDENTIFIER, {_sQ: _ai}),
@@ -1502,7 +1518,7 @@ LIST_EXPERIMENT_DEFINITIONS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LEDO,
-    {_sSI: _cEDo, _smith: None},
+    {_sSI: _cEDo, _smit: None},
     (_It, _NT),
     ((lambda: EXPERIMENT_DEFINITION_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1512,7 +1528,7 @@ LIST_EXPERIMENT_DEFINITIONS: StaticOperationSchema = (
     n0,
     _LED,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "GET", "uri": "/experimentdefinitions", "code": 200}
         )
     },
@@ -1558,7 +1574,7 @@ LIST_EXPERIMENT_RUN_EVENTS_INPUT: StaticSchema = (
     18,
     n0,
     _LEREI,
-    {_sSI: _cLERER, _smi: None},
+    {_sSI: _cLERER, _sm: None},
     (_AIpp, _EDI, _Run, _MR, _NT),
     (
         (lambda: schemas.IDENTIFIER, 9),
@@ -1573,7 +1589,7 @@ LIST_EXPERIMENT_RUN_EVENTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LEREO,
-    {_sSI: _cERE, _smith: None},
+    {_sSI: _cERE, _smit: None},
     (_It, _NT),
     ((lambda: schemas.EXPERIMENT_RUN_EVENT_LIST, 0), (NEXT_TOKEN, 0)),
 )
@@ -1583,7 +1599,7 @@ LIST_EXPERIMENT_RUN_EVENTS: StaticOperationSchema = (
     n0,
     _LERE,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/events",
@@ -1598,13 +1614,4 @@ LIST_EXPERIMENT_RUN_EVENTS: StaticOperationSchema = (
         lambda: schemas.INTERNAL_SERVER_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
     ),
-)
-
-EXPERIMENT_RUN_EVENT_TYPE: StaticSchema = (
-    14,
-    n0,
-    _ERET,
-    0,
-    (_RS_, _EU, _OU, _RS__),
-    ((-1, {_sV: _RS_}), (-1, {_sV: _EU}), (-1, {_sV: _OU}), (-1, {_sV: _RS__})),
 )

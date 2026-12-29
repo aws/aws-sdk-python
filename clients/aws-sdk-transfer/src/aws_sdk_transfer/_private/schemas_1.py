@@ -40,9 +40,7 @@ _SP = "SftpPort"
 _RCA = "ResourceConfigurationArn"
 _PN = "PortNumber"
 _VL = "VpcLattice"
-_CET = "ConnectorEgressType"
 _SM = "SERVICE_MANAGED"
-_VL_ = "VPC_LATTICE"
 _CEM = "ConnectorErrorMessage"
 _FC = "FailureCode"
 _FP = "FilePath"
@@ -217,15 +215,6 @@ _OUWD = "OnUploadWorkflowDetails"
 _WDo = "WorkflowDetails"
 _OU = "OnUpload"
 _OPU = "OnPartialUpload"
-
-CONNECTOR_EGRESS_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CET,
-    0,
-    (_SM, _VL_),
-    ((-1, {_sV: _SM}), (-1, {_sV: _VL_})),
-)
 
 CONNECTOR_ERROR_MESSAGE: StaticSchema = (3, n0, _CEM, 0)
 
@@ -480,7 +469,7 @@ DESCRIBED_CONNECTOR: StaticSchema = (
         (SERVICE_MANAGED_EGRESS_IP_ADDRESSES, 0),
         (CONNECTOR_SECURITY_POLICY_NAME, 0),
         (DESCRIBED_CONNECTOR_EGRESS_CONFIG, 0),
-        (CONNECTOR_EGRESS_TYPE, {_smithy: _SM, _sm: None}),
+        (lambda: schemas.CONNECTOR_EGRESS_TYPE, {_smithy: _SM, _sm: None}),
         (CONNECTOR_ERROR_MESSAGE, 0),
         (CONNECTOR_STATUS, {_smithy: _ACTIVE, _sm: None}),
         (CONNECTORS_IP_ADDRESS_TYPE, 0),

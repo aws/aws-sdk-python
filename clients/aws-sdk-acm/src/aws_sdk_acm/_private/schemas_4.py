@@ -11,7 +11,6 @@ n0 = "com.amazonaws.acm"
 _AI = "AccountId"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#required"
 _V = "Value"
 _Ma = "Match"
 _DISABLED = "DISABLED"
@@ -289,9 +288,8 @@ _SII = "SearchInventoryInput"
 _SCe = "SearchCertificates"
 _SI = "SearchInventory"
 _CMe = "CertificateManager"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 
 REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING_INPUT: StaticSchema = (
     18,
@@ -1344,9 +1342,7 @@ CERTIFICATE_MANAGER: StaticSchema = (
     n0,
     _CMe,
     {
-        _a: MappingProxyType({"name": "acm"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "ACM",
                 "endpointPrefix": "acm",
@@ -1355,5 +1351,6 @@ CERTIFICATE_MANAGER: StaticSchema = (
                 "cloudFormationName": "CertificateManager",
             }
         ),
+        _a_: None,
     },
 )

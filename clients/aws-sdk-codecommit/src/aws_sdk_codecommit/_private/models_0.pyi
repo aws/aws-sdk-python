@@ -387,14 +387,17 @@ class BatchAssociateApprovalRuleTemplateWithRepositoriesInput(_SerdeShape):
     The names of the repositories you want to associate with the template.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 class BatchAssociateApprovalRuleTemplateWithRepositoriesInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `BatchAssociateApprovalRuleTemplateWithRepositoriesInput`."""
+    """
+    Dictionary form of
+    `BatchAssociateApprovalRuleTemplateWithRepositoriesInput`.
+    """
 
     approval_rule_template_name: Required[str]
     """
@@ -406,8 +409,8 @@ class BatchAssociateApprovalRuleTemplateWithRepositoriesInputDict(
     The names of the repositories you want to associate with the template.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 @dataclass(kw_only=True)
@@ -630,14 +633,17 @@ class BatchDisassociateApprovalRuleTemplateFromRepositoriesInput(_SerdeShape):
     rule template.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 class BatchDisassociateApprovalRuleTemplateFromRepositoriesInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `BatchDisassociateApprovalRuleTemplateFromRepositoriesInput`."""
+    """
+    Dictionary form of
+    `BatchDisassociateApprovalRuleTemplateFromRepositoriesInput`.
+    """
 
     approval_rule_template_name: Required[str]
     """
@@ -650,8 +656,8 @@ class BatchDisassociateApprovalRuleTemplateFromRepositoriesInputDict(
     rule template.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 @dataclass(kw_only=True)
@@ -790,8 +796,8 @@ class BatchGetRepositoriesInput(_SerdeShape):
     The names of the repositories to get information about.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 class BatchGetRepositoriesInputDict(TypedDict, total=False):
@@ -802,8 +808,8 @@ class BatchGetRepositoriesInputDict(TypedDict, total=False):
     The names of the repositories to get information about.
 
     Note:
-        The length constraint limit is for each string in the array. The array
-        itself can be empty.
+        The length constraint limit is for each string in the array. The
+        array itself can be empty.
     """
 
 @dataclass(kw_only=True)
@@ -884,11 +890,8 @@ class BlobMetadata(_SerdeShape):
     include:
 
     - `100644` indicates read/write
-
     - `100755` indicates read/write/execute
-
     - `160000` indicates a submodule
-
     - `120000` indicates a symlink
     """
 
@@ -917,8 +920,9 @@ class BranchInfo(_SerdeShape):
 class BranchNameExistsException(ServiceError, _SerdeShape):
     """
     Cannot create the branch with the specified name because the commit
-    conflicts with an existing branch with the same name. Branch names must
-    be unique.
+    conflicts with an existing branch with the same name.
+
+    Branch names must be unique.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -1485,29 +1489,31 @@ class CreateApprovalRuleTemplateInput(_SerdeShape):
         specify approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following are
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following are counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
     approval_rule_template_description: str | None = ...
@@ -1539,29 +1545,31 @@ class CreateApprovalRuleTemplateInputDict(TypedDict, total=False):
         specify approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following are
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following are counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
     approval_rule_template_description: str | None
@@ -1752,29 +1760,31 @@ class CreatePullRequestApprovalRuleInput(_SerdeShape):
         approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following would be
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following would be counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
 
@@ -1800,29 +1810,31 @@ class CreatePullRequestApprovalRuleInputDict(TypedDict, total=False):
         approvers in an approval pool in one of two ways:
 
         - **CodeCommitApprovers**: This option only requires an Amazon Web
-        Services account and a resource. It can be used for both IAM users and
-        federated access users whose name matches the provided resource name.
-        This is a very powerful option that offers a great deal of
-        flexibility. For example, if you specify the Amazon Web Services
-        account *123456789012* and *Mary_Major*, all of the following would be
-        counted as approvals coming from that user:
+          Services account and a resource. It can be used for both IAM users
+          and federated access users whose name matches the provided
+          resource name. This is a very powerful option that offers a great
+          deal of flexibility. For example, if you specify the Amazon Web
+          Services account *123456789012* and *Mary_Major*, all of the
+          following would be counted as approvals coming from that user:
 
-        - An IAM user in the account
-        (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - An IAM user in the account
+            (arn:aws:iam::*123456789012*:user/*Mary_Major*)
+          - A federated user identified in IAM as Mary_Major
+            (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
 
-        - A federated user identified in IAM as Mary_Major
-        (arn:aws:sts::*123456789012*:federated-user/*Mary_Major*)
+          This option does not recognize an active session of someone
+          assuming the role of CodeCommitReview with a role session name of
+          *Mary_Major*
+    (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
+          unless you include a wildcard (*Mary_Major).
 
-        This option does not recognize an active session of someone assuming
-        the role of CodeCommitReview with a role session name of *Mary_Major*
-        (arn:aws:sts::*123456789012*:assumed-role/CodeCommitReview/*Mary_Major*)
-        unless you include a wildcard (*Mary_Major).
+        - **Fully qualified ARN**: This option allows you to specify the
+          fully qualified Amazon Resource Name (ARN) of the IAM user or
+          role.
 
-        - **Fully qualified ARN**: This option allows you to specify the fully
-        qualified Amazon Resource Name (ARN) of the IAM user or role.
-
-        For more information about IAM ARNs, wildcards, and formats, see [IAM
-        Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
+        For more information about IAM ARNs, wildcards, and formats, see
+        [IAM
+    Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html)
         in the *IAM User Guide*.
     """
 
@@ -1867,9 +1879,9 @@ class CreatePullRequestInput(_SerdeShape):
     that used that token.
 
     Note:
-        The Amazon Web ServicesSDKs prepopulate client request tokens. If you
-        are using an Amazon Web ServicesSDK, an idempotency token is created for
-        you.
+        The Amazon Web ServicesSDKs prepopulate client request tokens. If
+        you are using an Amazon Web ServicesSDK, an idempotency token is
+        created for you.
 
     This field is autopopulated if not provided.
     """
@@ -1900,9 +1912,9 @@ class CreatePullRequestInputDict(TypedDict, total=False):
     that used that token.
 
     Note:
-        The Amazon Web ServicesSDKs prepopulate client request tokens. If you
-        are using an Amazon Web ServicesSDK, an idempotency token is created for
-        you.
+        The Amazon Web ServicesSDKs prepopulate client request tokens. If
+        you are using an Amazon Web ServicesSDK, an idempotency token is
+        created for you.
 
     This field is autopopulated if not provided.
     """
@@ -1932,9 +1944,10 @@ class CreateRepositoryInput(_SerdeShape):
     Note:
         The repository name must be unique across the calling Amazon Web
         Services account. Repository names are limited to 100 alphanumeric,
-        dash, and underscore characters, and cannot include certain characters.
-        For more information about the limits on repository names, see
-        [Quotas](https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html)
+        dash, and underscore characters, and cannot include certain
+        characters. For more information about the limits on repository
+        names, see
+    [Quotas](https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html)
         in the *CodeCommit User Guide*. The suffix .git is prohibited.
     """
     repository_description: str | None = ...
@@ -1942,12 +1955,12 @@ class CreateRepositoryInput(_SerdeShape):
     A comment or description about the new repository.
 
     Note:
-        The description field for a repository accepts all HTML characters and
-        all valid Unicode characters. Applications that do not HTML-encode the
-        description and display it in a webpage can expose users to potentially
-        malicious code. Make sure that you HTML-encode the description field in
-        any application that uses this API to display the repository description
-        on a webpage.
+        The description field for a repository accepts all HTML characters
+        and all valid Unicode characters. Applications that do not
+        HTML-encode the description and display it in a webpage can expose
+        users to potentially malicious code. Make sure that you HTML-encode
+        the description field in any application that uses this API to
+        display the repository description on a webpage.
     """
     tags: dict[str, str] | None = ...
     """One or more tag key-value pairs to use when tagging this repository."""
@@ -1974,9 +1987,10 @@ class CreateRepositoryInputDict(TypedDict, total=False):
     Note:
         The repository name must be unique across the calling Amazon Web
         Services account. Repository names are limited to 100 alphanumeric,
-        dash, and underscore characters, and cannot include certain characters.
-        For more information about the limits on repository names, see
-        [Quotas](https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html)
+        dash, and underscore characters, and cannot include certain
+        characters. For more information about the limits on repository
+        names, see
+    [Quotas](https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html)
         in the *CodeCommit User Guide*. The suffix .git is prohibited.
     """
     repository_description: str | None
@@ -1984,12 +1998,12 @@ class CreateRepositoryInputDict(TypedDict, total=False):
     A comment or description about the new repository.
 
     Note:
-        The description field for a repository accepts all HTML characters and
-        all valid Unicode characters. Applications that do not HTML-encode the
-        description and display it in a webpage can expose users to potentially
-        malicious code. Make sure that you HTML-encode the description field in
-        any application that uses this API to display the repository description
-        on a webpage.
+        The description field for a repository accepts all HTML characters
+        and all valid Unicode characters. Applications that do not
+        HTML-encode the description and display it in a webpage can expose
+        users to potentially malicious code. Make sure that you HTML-encode
+        the description field in any application that uses this API to
+        display the repository description on a webpage.
     """
     tags: Mapping[str, str] | None
     """One or more tag key-value pairs to use when tagging this repository."""
@@ -2438,8 +2452,8 @@ class DeletePullRequestApprovalRuleOutput(_SerdeShape):
     The ID of the deleted approval rule.
 
     Note:
-        If the approval rule was deleted in an earlier API call, the response is
-        200 OK without content.
+        If the approval rule was deleted in an earlier API call, the
+        response is 200 OK without content.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2694,11 +2708,9 @@ class DiffChange(_SerdeShape):
     """
     The type of change for this line. Possible values:
 
-    - `CONTEXT` -- Unchanged line included for surrounding context.
-
-    - `ADD` -- Line added in the after blob.
-
-    - `DELETE` -- Line removed from the before blob.
+    - `CONTEXT` – Unchanged line included for surrounding context.
+    - `ADD` – Line added in the after blob.
+    - `DELETE` – Line removed from the before blob.
     """
     before_line_number: int | None = ...
     """
@@ -2807,7 +2819,10 @@ class DisassociateApprovalRuleTemplateFromRepositoryInput(_SerdeShape):
     """The name of the repository you want to disassociate from the template."""
 
 class DisassociateApprovalRuleTemplateFromRepositoryInputDict(TypedDict, total=False):
-    """Dictionary form of `DisassociateApprovalRuleTemplateFromRepositoryInput`."""
+    """
+    Dictionary form of
+    `DisassociateApprovalRuleTemplateFromRepositoryInput`.
+    """
 
     approval_rule_template_name: Required[str]
     """
@@ -3313,14 +3328,14 @@ class GetBlobDifferencesInput(_SerdeShape):
     """The name of the repository that contains the blobs to compare."""
     after_blob_id: str | None = ...
     """
-    The ID of the \"after\" (destination) blob in the diff. Typically the
+    The ID of the "after" (destination) blob in the diff. Typically the
     value of `afterBlob.blobId` from a `Difference` object returned by
     GetDifferences.
     """
     before_blob_id: str | None = ...
     """
-    The ID of the \"before\" (source) blob in the diff. Typically the value
-    of `beforeBlob.blobId` from a `Difference` object returned by
+    The ID of the "before" (source) blob in the diff. Typically the value of
+    `beforeBlob.blobId` from a `Difference` object returned by
     GetDifferences.
 
     If you do not specify a value, the operation returns a diff against an
@@ -3357,14 +3372,14 @@ class GetBlobDifferencesInputDict(TypedDict, total=False):
     """The name of the repository that contains the blobs to compare."""
     after_blob_id: Required[str]
     """
-    The ID of the \"after\" (destination) blob in the diff. Typically the
+    The ID of the "after" (destination) blob in the diff. Typically the
     value of `afterBlob.blobId` from a `Difference` object returned by
     GetDifferences.
     """
     before_blob_id: str | None
     """
-    The ID of the \"before\" (source) blob in the diff. Typically the value
-    of `beforeBlob.blobId` from a `Difference` object returned by
+    The ID of the "before" (source) blob in the diff. Typically the value of
+    `beforeBlob.blobId` from a `Difference` object returned by
     GetDifferences.
 
     If you do not specify a value, the operation returns a diff against an
@@ -3973,9 +3988,9 @@ class GetFileOutput(_SerdeShape):
     strings such as EXECUTABLE and not numeric values.
 
     Note:
-        The file mode permissions returned by this API are not the standard file
-        mode permission values, such as 100644, but rather extrapolated values.
-        See the supported return values.
+        The file mode permissions returned by this API are not the standard
+        file mode permission values, such as 100644, but rather extrapolated
+        values. See the supported return values.
     """
     file_size: int | None = ...
     """The size of the contents of the file, in bytes."""
@@ -5196,8 +5211,8 @@ class InvalidRepositoryNameException(ServiceError, _SerdeShape):
 
     Note:
         This exception occurs only when a specified repository name is not
-        valid. Other exceptions occur when a required repository parameter is
-        missing, or when a specified repository does not exist.
+        valid. Other exceptions occur when a required repository parameter
+        is missing, or when a specified repository does not exist.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -5554,7 +5569,10 @@ class ListAssociatedApprovalRuleTemplatesForRepositoryInput(_SerdeShape):
     """
 
 class ListAssociatedApprovalRuleTemplatesForRepositoryInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAssociatedApprovalRuleTemplatesForRepositoryInput`."""
+    """
+    Dictionary form of
+    `ListAssociatedApprovalRuleTemplatesForRepositoryInput`.
+    """
 
     repository_name: Required[str]
     """

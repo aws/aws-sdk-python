@@ -33,7 +33,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _iBVA = "imageBuildVersionArn"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _rI = "requestId"
 _smithy = "smithy.api#http"
@@ -102,10 +101,10 @@ _mR = "maxResults"
 _nT = "nextToken"
 _fi = "filters"
 _bN = "byName"
+_LPSL = "LifecyclePolicySummaryList"
 _IPE = "InvalidParameterException"
 _LTFRI = "ListTagsForResourceInput"
 _cLTFRR = "com.amazonaws.imagebuilder#ListTagsForResourceRequest"
-_sLm = "smithy.api#httpLabel"
 _LTFRO = "ListTagsForResourceOutput"
 _cLTFRRo = "com.amazonaws.imagebuilder#ListTagsForResourceResponse"
 _LTFR = "ListTagsForResource"
@@ -234,9 +233,17 @@ _ULPO = "UpdateLifecyclePolicyOutput"
 _cULPRo = "com.amazonaws.imagebuilder#UpdateLifecyclePolicyResponse"
 _ULP = "UpdateLifecyclePolicy"
 _im = "imagebuilder"
-_aws = "aws.auth#sigv4"
-_awsa = "aws.api#service"
+_aws = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+LIFECYCLE_POLICY_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _LPSL,
+    0,
+    (_mem,),
+    ((lambda: schemas.LIFECYCLE_POLICY_SUMMARY, 0),),
+)
 
 INVALID_PARAMETER_EXCEPTION: StaticSchema = (
     18,
@@ -1420,8 +1427,7 @@ IMAGEBUILDER: StaticSchema = (
     n0,
     _im,
     {
-        _aws: MappingProxyType({"name": "imagebuilder"}),
-        _awsa: MappingProxyType(
+        _aws: MappingProxyType(
             {
                 "sdkId": "imagebuilder",
                 "arnNamespace": "imagebuilder",

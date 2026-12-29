@@ -219,7 +219,6 @@ _tA = "targetAction"
 _au = "authentication"
 _aCu = "authenticationConfiguration"
 _WEC = "WebhookErrorCode"
-_WEM = "WebhookErrorMessage"
 _LWO = "ListWebhooksOutput"
 _w = "webhooks"
 _LW = "ListWebhooks"
@@ -1055,5 +1054,3 @@ WEBHOOK_DEFINITION: StaticSchema = (
 )
 
 WEBHOOK_ERROR_CODE: StaticSchema = (3, n0, _WEC, 0)
-
-WEBHOOK_ERROR_MESSAGE: StaticSchema = (3, n0, _WEM, 0)

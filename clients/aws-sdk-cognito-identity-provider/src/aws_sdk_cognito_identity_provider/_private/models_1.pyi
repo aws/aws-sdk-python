@@ -11,16 +11,8 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccountRecoverySettingType,
-    AccountRecoverySettingTypeDict,
     AccountTakeoverRiskConfigurationType,
     AccountTakeoverRiskConfigurationTypeDict,
-    AcrLevelConfigType,
-    AcrLevelConfigTypeDict,
-    AdminCreateUserConfigType,
-    AdminCreateUserConfigTypeDict,
-    AnalyticsConfigurationType,
-    AnalyticsConfigurationTypeDict,
     AnalyticsMetadataType,
     AnalyticsMetadataTypeDict,
     AssetType,
@@ -30,6 +22,7 @@ from ..models import (
     AuthenticationResultType,
     CIMDPolicySummaryType,
     CIMDPolicyType,
+    ClientAuthenticationResultType,
     ClientMetadataURLType,
     ClientSSOSessionConfigType,
     ClientSSOSessionConfigTypeDict,
@@ -39,19 +32,11 @@ from ..models import (
     CodeDeliveryDetailsType,
     CompromisedCredentialsRiskConfigurationType,
     CompromisedCredentialsRiskConfigurationTypeDict,
-    CustomDomainConfigType,
-    CustomDomainConfigTypeDict,
     CustomEmailLambdaVersionConfigType,
     CustomEmailLambdaVersionConfigTypeDict,
     CustomSMSLambdaVersionConfigType,
     CustomSMSLambdaVersionConfigTypeDict,
-    DcrConfigurationType,
-    DcrConfigurationTypeDict,
-    DeviceConfigurationType,
-    DeviceConfigurationTypeDict,
     DeviceType,
-    EmailConfigurationType,
-    EmailConfigurationTypeDict,
     EmailMfaConfigType,
     EmailMfaConfigTypeDict,
     EmailMfaSettingsType,
@@ -63,20 +48,15 @@ from ..models import (
     FirehoseConfigurationType,
     FirehoseConfigurationTypeDict,
     ServiceError,
+    UserContextDataType,
+    UserContextDataTypeDict,
     UserImportJobType,
-    UserPoolAddOnsType,
-    UserPoolAddOnsTypeDict,
     UserPoolClientDescription,
-    UserPoolClientType,
     UserPoolDescriptionType,
-    UserPoolPolicyType,
-    UserPoolPolicyTypeDict,
     UserPoolReplicaType,
     UserPoolTokenSessionConfigType,
     UserPoolTokenSessionConfigTypeDict,
     UserType,
-    VerificationMessageTemplateType,
-    VerificationMessageTemplateTypeDict,
     WebAuthnConfigurationType,
     WebAuthnConfigurationTypeDict,
     WebAuthnCredentialDescription,
@@ -84,6 +64,546 @@ from ..models import (
     WebAuthnMfaSettingsTypeDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class ForgetDeviceOutput(_SerdeShape):
+    """Dataclass for ForgetDeviceOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ForgotPasswordInput(_SerdeShape):
+    """Represents the request to reset a user's password."""
+
+    client_id: str | None = ...
+    """
+    The ID of the user pool app client associated with the current signed-in
+    user.
+    """
+    secret_hash: str | None = ...
+    """
+    A keyed-hash message authentication code (HMAC) calculated using the
+    secret key of a user pool client and username plus the client ID in the
+    message. For more information about `SecretHash`, see [Computing secret
+    hash
+    values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
+    """
+    user_context_data: UserContextDataType | None = ...
+    """
+    Contextual data about your user session like the device fingerprint, IP
+    address, or location. Amazon Cognito threat protection evaluates the
+    risk of an authentication event based on the context that your app
+    generates and passes to Amazon Cognito when it makes API requests.
+
+    For more information, see [Collecting data for threat protection in
+    applications](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html).
+    """
+    username: str | None = ...
+    """
+    The name of the user that you want to query or modify. The value of this
+    parameter is typically your user's username, but it can be any of their
+    alias attributes. If `username` isn't an alias attribute in your user
+    pool, this value must be the `sub` of a local user or the username of a
+    user from a third-party IdP.
+    """
+    analytics_metadata: AnalyticsMetadataType | None = ...
+    """
+    Information that supports analytics outcomes with Amazon Pinpoint,
+    including the user's endpoint ID. The endpoint ID is a destination for
+    Amazon Pinpoint push notifications, for example a device identifier,
+    email address, or phone number.
+    """
+    client_metadata: dict[str, str] | None = ...
+    """
+    A map of custom key-value pairs that you can provide as input for any
+    custom workflows that this action triggers. You create custom workflows
+    by assigning Lambda functions to user pool triggers.
+
+    When Amazon Cognito invokes any of these functions, it passes a JSON
+    payload, which the function receives as input. This payload contains a
+    `clientMetadata` attribute that provides the data that you assigned to
+    the ClientMetadata parameter in your request. In your function code, you
+    can process the `clientMetadata` value to enhance your workflow for your
+    specific needs.
+
+    To review the Lambda trigger types that Amazon Cognito invokes at
+    runtime with API requests, see [Connecting API actions to Lambda
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
+    in the *Amazon Cognito Developer Guide*.
+
+    Note:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
+
+        - Store the `ClientMetadata` value. This data is available only to
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
+        - Validate the `ClientMetadata` value.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
+    """
+
+class ForgotPasswordInputDict(TypedDict, total=False):
+    """Dictionary form of `ForgotPasswordInput`."""
+
+    client_id: Required[str]
+    """
+    The ID of the user pool app client associated with the current signed-in
+    user.
+    """
+    secret_hash: str | None
+    """
+    A keyed-hash message authentication code (HMAC) calculated using the
+    secret key of a user pool client and username plus the client ID in the
+    message. For more information about `SecretHash`, see [Computing secret
+    hash
+    values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
+    """
+    user_context_data: UserContextDataType | UserContextDataTypeDict | None
+    """
+    Contextual data about your user session like the device fingerprint, IP
+    address, or location. Amazon Cognito threat protection evaluates the
+    risk of an authentication event based on the context that your app
+    generates and passes to Amazon Cognito when it makes API requests.
+
+    For more information, see [Collecting data for threat protection in
+    applications](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html).
+    """
+    username: Required[str]
+    """
+    The name of the user that you want to query or modify. The value of this
+    parameter is typically your user's username, but it can be any of their
+    alias attributes. If `username` isn't an alias attribute in your user
+    pool, this value must be the `sub` of a local user or the username of a
+    user from a third-party IdP.
+    """
+    analytics_metadata: AnalyticsMetadataType | AnalyticsMetadataTypeDict | None
+    """
+    Information that supports analytics outcomes with Amazon Pinpoint,
+    including the user's endpoint ID. The endpoint ID is a destination for
+    Amazon Pinpoint push notifications, for example a device identifier,
+    email address, or phone number.
+    """
+    client_metadata: Mapping[str, str] | None
+    """
+    A map of custom key-value pairs that you can provide as input for any
+    custom workflows that this action triggers. You create custom workflows
+    by assigning Lambda functions to user pool triggers.
+
+    When Amazon Cognito invokes any of these functions, it passes a JSON
+    payload, which the function receives as input. This payload contains a
+    `clientMetadata` attribute that provides the data that you assigned to
+    the ClientMetadata parameter in your request. In your function code, you
+    can process the `clientMetadata` value to enhance your workflow for your
+    specific needs.
+
+    To review the Lambda trigger types that Amazon Cognito invokes at
+    runtime with API requests, see [Connecting API actions to Lambda
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
+    in the *Amazon Cognito Developer Guide*.
+
+    Note:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
+
+        - Store the `ClientMetadata` value. This data is available only to
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
+        - Validate the `ClientMetadata` value.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
+    """
+
+@dataclass(kw_only=True)
+class ForgotPasswordOutput(_SerdeShape):
+    """The response from Amazon Cognito to a request to reset a password."""
+
+    code_delivery_details: CodeDeliveryDetailsType | None = ...
+    """
+    Information about the phone number or email address that Amazon Cognito
+    sent the password-recovery code to.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetClientTokenInput(_SerdeShape):
+    """Dataclass for GetClientTokenInput structure."""
+
+    client_id: str | None = ...
+    """
+    The ID of the app client that requests the access token. The app client
+    must have a client secret and the `ALLOW_CLIENT_TOKEN_AUTH`
+    authentication flow.
+    """
+    secret: str | None = ...
+    """An active secret for the app client."""
+    scopes: list[str] | None = ...
+    """
+    The custom scopes to authorize in the access token, in the format
+    `resource-server-identifier/scope-name`. Each scope must belong to a
+    resource server in your user pool. If you don't specify any scopes,
+    Amazon Cognito authorizes the scopes that are configured for the app
+    client.
+    """
+    client_metadata: dict[str, str] | None = ...
+    """
+    A map of custom key-value pairs that you can provide as input for any
+    custom workflows that this action triggers. You create custom workflows
+    by assigning Lambda functions to user pool triggers.
+
+    When Amazon Cognito invokes any of these functions, it passes a JSON
+    payload, which the function receives as input. This payload contains a
+    `clientMetadata` attribute that provides the data that you assigned to
+    the ClientMetadata parameter in your request. In your function code, you
+    can process the `clientMetadata` value to enhance your workflow for your
+    specific needs.
+
+    To review the Lambda trigger types that Amazon Cognito invokes at
+    runtime with API requests, see [Connecting API actions to Lambda
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
+    in the *Amazon Cognito Developer Guide*.
+
+    Note:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
+
+        - Store the `ClientMetadata` value. This data is available only to
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
+        - Validate the `ClientMetadata` value.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
+    """
+
+class GetClientTokenInputDict(TypedDict, total=False):
+    """Dictionary form of `GetClientTokenInput`."""
+
+    client_id: Required[str]
+    """
+    The ID of the app client that requests the access token. The app client
+    must have a client secret and the `ALLOW_CLIENT_TOKEN_AUTH`
+    authentication flow.
+    """
+    secret: Required[str]
+    """An active secret for the app client."""
+    scopes: Sequence[str] | None
+    """
+    The custom scopes to authorize in the access token, in the format
+    `resource-server-identifier/scope-name`. Each scope must belong to a
+    resource server in your user pool. If you don't specify any scopes,
+    Amazon Cognito authorizes the scopes that are configured for the app
+    client.
+    """
+    client_metadata: Mapping[str, str] | None
+    """
+    A map of custom key-value pairs that you can provide as input for any
+    custom workflows that this action triggers. You create custom workflows
+    by assigning Lambda functions to user pool triggers.
+
+    When Amazon Cognito invokes any of these functions, it passes a JSON
+    payload, which the function receives as input. This payload contains a
+    `clientMetadata` attribute that provides the data that you assigned to
+    the ClientMetadata parameter in your request. In your function code, you
+    can process the `clientMetadata` value to enhance your workflow for your
+    specific needs.
+
+    To review the Lambda trigger types that Amazon Cognito invokes at
+    runtime with API requests, see [Connecting API actions to Lambda
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
+    in the *Amazon Cognito Developer Guide*.
+
+    Note:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
+
+        - Store the `ClientMetadata` value. This data is available only to
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
+        - Validate the `ClientMetadata` value.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
+    """
+
+@dataclass(kw_only=True)
+class GetClientTokenOutput(_SerdeShape):
+    """Dataclass for GetClientTokenOutput structure."""
+
+    client_authentication_result: ClientAuthenticationResultType | None = ...
+    """
+    The access token that Amazon Cognito issues for the app client, and its
+    metadata.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetCSVHeaderInput(_SerdeShape):
+    """
+    Represents the request to get the header information of the CSV file for
+    the user import job.
+    """
+
+    user_pool_id: str | None = ...
+    """The ID of the user pool that you want to import users into."""
+
+class GetCSVHeaderInputDict(TypedDict, total=False):
+    """Dictionary form of `GetCSVHeaderInput`."""
+
+    user_pool_id: Required[str]
+    """The ID of the user pool that you want to import users into."""
+
+@dataclass(kw_only=True)
+class GetCSVHeaderOutput(_SerdeShape):
+    """
+    Represents the response from the server to the request to get the header
+    information of the CSV file for the user import job.
+    """
+
+    user_pool_id: str | None = ...
+    """The ID of the requested user pool."""
+    csv_header: list[str] | None = ...
+    """
+    A comma-separated list of attributes from your user pool. Save this
+    output to a `.csv` file and populate it with the attributes of the users
+    that you want to import.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetDerivedTokenInput(_SerdeShape):
+    """Represents the request to exchange a subject token for a new token."""
+
+    client_id: str | None = ...
+    """The ID of the app client that requests the token exchange."""
+    client_secret: str | None = ...
+    """
+    The client secret of the requested app client, if the client has a
+    secret.
+    """
+    subject_token: str | None = ...
+    """
+    The token that you want to exchange for a new token. This is the
+    credential that represents the identity of the party on behalf of whom
+    the request is being made. If you use a Amazon Cognito token, use one
+    that belongs to the user pool of the app client that you use to make the
+    request.
+    """
+    subject_token_type: str | None = ...
+    """
+    The type of the `SubjectToken` that you want to exchange. Valid values:
+
+    - `ACCESS_TOKEN` – The subject token is an access token.
+    - `ID_TOKEN` – The subject token is an ID token.
+    - `SAML2` – The subject token is a SAML 2.0 assertion.
+    """
+    subject_token_provider_name: str | None = ...
+    """
+    The name of the third-party identity provider that issued the
+    `SubjectToken`, if the subject token isn't a Amazon Cognito token.
+    Provide this value when your `SubjectToken` came from a SAML or OIDC
+    provider that you registered with your user pool, so that Amazon Cognito
+    can validate it against that provider's configuration. Omit this
+    parameter for a Amazon Cognito ID or access token.
+    """
+    actor_token: str | None = ...
+    """
+    A token that identifies the intermediary service that is exchanging the
+    token on behalf of the user. When you provide an `ActorToken`, the token
+    that Amazon Cognito issues carries an `act` claim that identifies the
+    intermediary, so that downstream services can distinguish a user acting
+    directly from an intermediary acting on the user's behalf. This token is
+    subject to the same user pool restriction as `SubjectToken`.
+    """
+    actor_token_type: str | None = ...
+    """
+    The type of the `ActorToken` that you provide. Required when you provide
+    an `ActorToken`. Valid values:
+
+    - `ACCESS_TOKEN` – The actor token is an access token.
+    - `ID_TOKEN` – The actor token is an ID token.
+    - `SAML2` – The actor token is a SAML 2.0 assertion.
+    """
+    actor_token_provider_name: str | None = ...
+    """
+    The name of the third-party identity provider that issued the
+    `ActorToken`, if the actor token isn't a Amazon Cognito token.
+    """
+    scopes: list[str] | None = ...
+    """
+    The scopes that you want the new token to have. Amazon Cognito issues a
+    token with the intersection of these requested scopes, the scopes of
+    your `SubjectToken`, and the scopes that are allowed for the requesting
+    app client. If you don't specify any scopes, Amazon Cognito issues a
+    token with the same scopes as your `SubjectToken`.
+    """
+    audiences: list[str] | None = ...
+    """
+    The logical name of the target service where you intend to use the
+    issued token. You can't request both `Audiences` and `Resources` in the
+    same request.
+    """
+    resources: list[str] | None = ...
+    """
+    The identifier of a resource server in your user pool where you intend
+    to use the issued token. You can't request both `Resources` and
+    `Audiences` in the same request.
+    """
+    requested_token_type: str | None = ...
+    """
+    The type of token that you want Amazon Cognito to issue. Valid values:
+
+    - `ACCESS_TOKEN` – Issues an access token.
+    - `ID_TOKEN` – Issues an ID token.
+
+    Amazon Cognito can't issue a SAML assertion, so `SAML2` isn't a valid
+    value for this parameter.
+    """
+
+class GetDerivedTokenInputDict(TypedDict, total=False):
+    """Dictionary form of `GetDerivedTokenInput`."""
+
+    client_id: Required[str]
+    """The ID of the app client that requests the token exchange."""
+    client_secret: str | None
+    """
+    The client secret of the requested app client, if the client has a
+    secret.
+    """
+    subject_token: Required[str]
+    """
+    The token that you want to exchange for a new token. This is the
+    credential that represents the identity of the party on behalf of whom
+    the request is being made. If you use a Amazon Cognito token, use one
+    that belongs to the user pool of the app client that you use to make the
+    request.
+    """
+    subject_token_type: Required[str]
+    """
+    The type of the `SubjectToken` that you want to exchange. Valid values:
+
+    - `ACCESS_TOKEN` – The subject token is an access token.
+    - `ID_TOKEN` – The subject token is an ID token.
+    - `SAML2` – The subject token is a SAML 2.0 assertion.
+    """
+    subject_token_provider_name: str | None
+    """
+    The name of the third-party identity provider that issued the
+    `SubjectToken`, if the subject token isn't a Amazon Cognito token.
+    Provide this value when your `SubjectToken` came from a SAML or OIDC
+    provider that you registered with your user pool, so that Amazon Cognito
+    can validate it against that provider's configuration. Omit this
+    parameter for a Amazon Cognito ID or access token.
+    """
+    actor_token: str | None
+    """
+    A token that identifies the intermediary service that is exchanging the
+    token on behalf of the user. When you provide an `ActorToken`, the token
+    that Amazon Cognito issues carries an `act` claim that identifies the
+    intermediary, so that downstream services can distinguish a user acting
+    directly from an intermediary acting on the user's behalf. This token is
+    subject to the same user pool restriction as `SubjectToken`.
+    """
+    actor_token_type: str | None
+    """
+    The type of the `ActorToken` that you provide. Required when you provide
+    an `ActorToken`. Valid values:
+
+    - `ACCESS_TOKEN` – The actor token is an access token.
+    - `ID_TOKEN` – The actor token is an ID token.
+    - `SAML2` – The actor token is a SAML 2.0 assertion.
+    """
+    actor_token_provider_name: str | None
+    """
+    The name of the third-party identity provider that issued the
+    `ActorToken`, if the actor token isn't a Amazon Cognito token.
+    """
+    scopes: Sequence[str] | None
+    """
+    The scopes that you want the new token to have. Amazon Cognito issues a
+    token with the intersection of these requested scopes, the scopes of
+    your `SubjectToken`, and the scopes that are allowed for the requesting
+    app client. If you don't specify any scopes, Amazon Cognito issues a
+    token with the same scopes as your `SubjectToken`.
+    """
+    audiences: Sequence[str] | None
+    """
+    The logical name of the target service where you intend to use the
+    issued token. You can't request both `Audiences` and `Resources` in the
+    same request.
+    """
+    resources: Sequence[str] | None
+    """
+    The identifier of a resource server in your user pool where you intend
+    to use the issued token. You can't request both `Resources` and
+    `Audiences` in the same request.
+    """
+    requested_token_type: str | None
+    """
+    The type of token that you want Amazon Cognito to issue. Valid values:
+
+    - `ACCESS_TOKEN` – Issues an access token.
+    - `ID_TOKEN` – Issues an ID token.
+
+    Amazon Cognito can't issue a SAML assertion, so `SAML2` isn't a valid
+    value for this parameter.
+    """
+
+@dataclass(kw_only=True)
+class GetDerivedTokenOutput(_SerdeShape):
+    """Represents the response to a token exchange request."""
+
+    issued_token: str
+    """
+    The token that Amazon Cognito issued in response to the token exchange
+    request.
+    """
+    issued_token_type: str
+    """
+    The type of the token in the `IssuedToken` parameter. Valid values:
+
+    - `ACCESS_TOKEN` – The issued token is an access token.
+    - `ID_TOKEN` – The issued token is an ID token.
+    """
+    token_type: str
+    """The type of the issued token. For example, `Bearer`."""
+    expires_in: int | None = ...
+    """The number of seconds until the issued token expires."""
+    scopes: list[str] | None = ...
+    """The scopes that Amazon Cognito granted in the issued token."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class GetDeviceInput(_SerdeShape):
@@ -359,18 +879,16 @@ class GetTokensFromRefreshTokenInput(_SerdeShape):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 class GetTokensFromRefreshTokenInputDict(TypedDict, total=False):
@@ -426,18 +944,16 @@ class GetTokensFromRefreshTokenInputDict(TypedDict, total=False):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 @dataclass(kw_only=True)
@@ -525,18 +1041,16 @@ class GetUserAttributeVerificationCodeInput(_SerdeShape):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 class GetUserAttributeVerificationCodeInputDict(TypedDict, total=False):
@@ -572,18 +1086,16 @@ class GetUserAttributeVerificationCodeInputDict(TypedDict, total=False):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 @dataclass(kw_only=True)
@@ -954,8 +1466,8 @@ class GroupType(_SerdeShape):
     Zero is the highest precedence value. Groups with lower `Precedence`
     values take precedence over groups with higher ornull `Precedence`
     values. If a user belongs to two or more groups, it is the group with
-    the lowest precedence value whose role ARN is given in the user's
-    tokens for the `cognito:roles` and `cognito:preferred_role` claims.
+    the lowest precedence value whose role ARN is given in the user's tokens
+    for the `cognito:roles` and `cognito:preferred_role` claims.
 
     Two groups can have the same `Precedence` value. If this happens,
     neither group takes precedence over the other. If two groups with the
@@ -1019,61 +1531,120 @@ class IdentityProviderType(_SerdeShape):
 
     OpenID Connect (OIDC)
 
-    :   Amazon Cognito accepts the following elements when it can't
-        discover endpoint URLs from `oidc_issuer`: `attributes_url`,
-        `authorize_url`, `jwks_uri`, `token_url`.
+    :   Amazon Cognito accepts the following elements when it can't discover
+        endpoint URLs from `oidc_issuer`: `attributes_url`, `authorize_url`,
+        `jwks_uri`, `token_url`.
 
         Create or update request:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "authorize_scopes": "openid profile email", "authorize_url":
+    "https://auth.example.com/authorize", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "attributes_url_add_attributes": "false", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "attributes_url_add_attributes": "false", "authorize_scopes": "openid
+    profile email", "authorize_url": "https://auth.example.com/authorize",
+    "client_id": "1example23456789", "client_secret":
+    "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
     SAML
 
     :   Create or update request with Metadata URL:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256" }`
 
         Create or update request with Metadata file:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]",
+    "RequestSigningAlgorithm": "rsa-sha256" }`
 
         The value of `MetadataFile` must be the plaintext metadata document
-        with all quote (\") characters escaped by backslashes.
+        with all quote (") characters escaped by backslashes.
 
         Describe response:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "ActiveEncryptionCertificate": "[certificate]", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256", "SLORedirectBindingURI": "https://auth.example.com/slo/saml", "SSORedirectBindingURI": "https://auth.example.com/sso/saml" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "ActiveEncryptionCertificate":
+    "[certificate]", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256", "SLORedirectBindingURI":
+    "https://auth.example.com/slo/saml", "SSORedirectBindingURI":
+    "https://auth.example.com/sso/saml" }`
 
     LoginWithAmazon
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "profile postal_code", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret"`
+        `"ProviderDetails": { "authorize_scopes": "profile postal_code",
+    "client_id": "amzn1.application-oa2-client.1example23456789",
+    "client_secret": "provider-app-client-secret"`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://api.amazon.com/user/profile", "attributes_url_add_attributes": "false", "authorize_scopes": "profile postal_code", "authorize_url": "https://www.amazon.com/ap/oa", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "POST", "token_url": "https://api.amazon.com/auth/o2/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://api.amazon.com/user/profile", "attributes_url_add_attributes":
+    "false", "authorize_scopes": "profile postal_code", "authorize_url":
+    "https://www.amazon.com/ap/oa", "client_id":
+    "amzn1.application-oa2-client.1example23456789", "client_secret":
+    "provider-app-client-secret", "token_request_method": "POST",
+    "token_url": "https://api.amazon.com/auth/o2/token" }`
 
     Google
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email profile openid", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "authorize_scopes": "email profile openid",
+    "client_id": "1example23456789.apps.googleusercontent.com",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://people.googleapis.com/v1/people/me?personFields=", "attributes_url_add_attributes": "true", "authorize_scopes": "email profile openid", "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret", "oidc_issuer": "https://accounts.google.com", "token_request_method": "POST", "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://people.googleapis.com/v1/people/me?personFields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes": "email
+    profile openid", "authorize_url":
+    "https://accounts.google.com/o/oauth2/v2/auth", "client_id":
+    "1example23456789.apps.googleusercontent.com", "client_secret":
+    "provider-app-client-secret", "oidc_issuer":
+    "https://accounts.google.com", "token_request_method": "POST",
+    "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
 
     SignInWithApple
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email name", "client_id": "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE", "team_id": "3EXAMPLE" }`
+        `"ProviderDetails": { "authorize_scopes": "email name", "client_id":
+    "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE",
+    "team_id": "3EXAMPLE" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url_add_attributes": "false", "authorize_scopes": "email name", "authorize_url": "https://appleid.apple.com/auth/authorize", "client_id": "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer": "https://appleid.apple.com", "team_id": "2EXAMPLE", "token_request_method": "POST", "token_url": "https://appleid.apple.com/auth/token" }`
+        `"ProviderDetails": { "attributes_url_add_attributes": "false",
+    "authorize_scopes": "email name", "authorize_url":
+    "https://appleid.apple.com/auth/authorize", "client_id":
+    "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer":
+    "https://appleid.apple.com", "team_id": "2EXAMPLE",
+    "token_request_method": "POST", "token_url":
+    "https://appleid.apple.com/auth/token" }`
 
     Facebook
 
     :   Create or update request:
-        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes": "public_profile, email", "client_id": "1example23456789", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes":
+    "public_profile, email", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "api_version": "v17.0", "attributes_url": "https://graph.facebook.com/v17.0/me?fields=", "attributes_url_add_attributes": "true", "authorize_scopes": "public_profile, email", "authorize_url": "https://www.facebook.com/v17.0/dialog/oauth", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "GET", "token_url": "https://graph.facebook.com/v17.0/oauth/access_token" }`
+        `"ProviderDetails": { "api_version": "v17.0", "attributes_url":
+    "https://graph.facebook.com/v17.0/me?fields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes":
+    "public_profile, email", "authorize_url":
+    "https://www.facebook.com/v17.0/dialog/oauth", "client_id":
+    "1example23456789", "client_secret": "provider-app-client-secret",
+    "token_request_method": "GET", "token_url":
+    "https://graph.facebook.com/v17.0/oauth/access_token" }`
     """
     attribute_mapping: dict[str, str] | None = ...
     """A mapping of IdP attributes to standard and custom user pool attributes."""
@@ -1168,14 +1739,14 @@ class InitiateAuthInput(_SerdeShape):
     USER_AUTH
 
     :   The entry point for [choice-based
-        authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice)
+    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice)
         with passwords, one-time passwords, and WebAuthn authenticators.
         Request a preferred authentication type or review available
         authentication types. From the offered authentication types, select
         one in a challenge response and then authenticate with that method
         in an additional challenge response. To activate this setting, your
         user pool must be in the [Essentials
-        tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
+    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
         or higher.
 
     USER_SRP_AUTH
@@ -1183,27 +1754,27 @@ class InitiateAuthInput(_SerdeShape):
     :   Username-password authentication with the Secure Remote Password
         (SRP) protocol. For more information, see [Use SRP password
         verification in custom authentication
-        flow](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html#Using-SRP-password-verification-in-custom-authentication-flow).
+    flow](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html#Using-SRP-password-verification-in-custom-authentication-flow).
 
     REFRESH_TOKEN_AUTH and REFRESH_TOKEN
 
     :   Receive new ID and access tokens when you pass a `REFRESH_TOKEN`
         parameter with a valid refresh token as the value. For more
         information, see [Using the refresh
-        token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html).
+    token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html).
 
     CUSTOM_AUTH
 
     :   Custom authentication with Lambda triggers. For more information,
         see [Custom authentication challenge Lambda
-        triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html).
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html).
 
     USER_PASSWORD_AUTH
 
     :   Client-side username-password authentication with the password sent
         directly in the request. For more information about client-side and
         server-side authentication, see [SDK authorization
-        models](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html).
+    models](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html).
 
     `ADMIN_USER_PASSWORD_AUTH` is a flow type of `AdminInitiateAuth` and
     isn't valid for InitiateAuth. `ADMIN_NO_SRP_AUTH` is a legacy
@@ -1249,7 +1820,7 @@ class InitiateAuthInput(_SerdeShape):
           For more information about step-up authentication and how Amazon
           Cognito handles multi-factor authentication requirements, see
           [Step-up authentication with ACR and
-          AMR](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html)
+    AMR](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html)
           in the *Amazon Cognito Developer Guide*.
 
         - `MAX_AGE`. An optional integer that sets the maximum number of
@@ -1263,13 +1834,11 @@ class InitiateAuthInput(_SerdeShape):
     USER_SRP_AUTH
 
     :   - `USERNAME` (required)
-
         - `SRP_A` (required)
 
     USER_PASSWORD_AUTH
 
     :   - `USERNAME` (required)
-
         - `PASSWORD` (required)
 
     REFRESH_TOKEN_AUTH/REFRESH_TOKEN
@@ -1279,10 +1848,8 @@ class InitiateAuthInput(_SerdeShape):
     CUSTOM_AUTH
 
     :   - `USERNAME` (required)
-
         - `ChallengeName: SRP_A` (when doing SRP authentication before
           custom challenges)
-
         - `SRP_A: (An SRP_A value)` (when doing SRP authentication before
           custom challenges)
 
@@ -1314,41 +1881,31 @@ class InitiateAuthInput(_SerdeShape):
     the following triggers:
 
     - Pre signup
-
     - Pre authentication
-
     - User migration
 
     This request also invokes the functions for the following triggers, but
     doesn't pass `ClientMetadata`:
 
     - Post authentication
-
     - Custom message
-
     - Pre token generation
-
     - Create auth challenge
-
     - Define auth challenge
-
     - Custom email sender
-
     - Custom SMS sender
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
     client_id: str | None = ...
     """The ID of the app client that your user wants to sign in to."""
@@ -1394,14 +1951,14 @@ class InitiateAuthInputDict(TypedDict, total=False):
     USER_AUTH
 
     :   The entry point for [choice-based
-        authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice)
+    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice)
         with passwords, one-time passwords, and WebAuthn authenticators.
         Request a preferred authentication type or review available
         authentication types. From the offered authentication types, select
         one in a challenge response and then authenticate with that method
         in an additional challenge response. To activate this setting, your
         user pool must be in the [Essentials
-        tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
+    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
         or higher.
 
     USER_SRP_AUTH
@@ -1409,27 +1966,27 @@ class InitiateAuthInputDict(TypedDict, total=False):
     :   Username-password authentication with the Secure Remote Password
         (SRP) protocol. For more information, see [Use SRP password
         verification in custom authentication
-        flow](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html#Using-SRP-password-verification-in-custom-authentication-flow).
+    flow](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html#Using-SRP-password-verification-in-custom-authentication-flow).
 
     REFRESH_TOKEN_AUTH and REFRESH_TOKEN
 
     :   Receive new ID and access tokens when you pass a `REFRESH_TOKEN`
         parameter with a valid refresh token as the value. For more
         information, see [Using the refresh
-        token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html).
+    token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html).
 
     CUSTOM_AUTH
 
     :   Custom authentication with Lambda triggers. For more information,
         see [Custom authentication challenge Lambda
-        triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html).
+    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-challenge.html).
 
     USER_PASSWORD_AUTH
 
     :   Client-side username-password authentication with the password sent
         directly in the request. For more information about client-side and
         server-side authentication, see [SDK authorization
-        models](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html).
+    models](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html).
 
     `ADMIN_USER_PASSWORD_AUTH` is a flow type of `AdminInitiateAuth` and
     isn't valid for InitiateAuth. `ADMIN_NO_SRP_AUTH` is a legacy
@@ -1475,7 +2032,7 @@ class InitiateAuthInputDict(TypedDict, total=False):
           For more information about step-up authentication and how Amazon
           Cognito handles multi-factor authentication requirements, see
           [Step-up authentication with ACR and
-          AMR](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html)
+    AMR](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html)
           in the *Amazon Cognito Developer Guide*.
 
         - `MAX_AGE`. An optional integer that sets the maximum number of
@@ -1489,13 +2046,11 @@ class InitiateAuthInputDict(TypedDict, total=False):
     USER_SRP_AUTH
 
     :   - `USERNAME` (required)
-
         - `SRP_A` (required)
 
     USER_PASSWORD_AUTH
 
     :   - `USERNAME` (required)
-
         - `PASSWORD` (required)
 
     REFRESH_TOKEN_AUTH/REFRESH_TOKEN
@@ -1505,10 +2060,8 @@ class InitiateAuthInputDict(TypedDict, total=False):
     CUSTOM_AUTH
 
     :   - `USERNAME` (required)
-
         - `ChallengeName: SRP_A` (when doing SRP authentication before
           custom challenges)
-
         - `SRP_A: (An SRP_A value)` (when doing SRP authentication before
           custom challenges)
 
@@ -1540,41 +2093,31 @@ class InitiateAuthInputDict(TypedDict, total=False):
     the following triggers:
 
     - Pre signup
-
     - Pre authentication
-
     - User migration
 
     This request also invokes the functions for the following triggers, but
     doesn't pass `ClientMetadata`:
 
     - Post authentication
-
     - Custom message
-
     - Pre token generation
-
     - Create auth challenge
-
     - Define auth challenge
-
     - Custom email sender
-
     - Custom SMS sender
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
     client_id: Required[str]
     """The ID of the app client that your user wants to sign in to."""
@@ -1621,8 +2164,8 @@ class InitiateAuthOutput(_SerdeShape):
 
     Note:
         All of the following challenges require `USERNAME` and, when the app
-        client has a client secret, `SECRET_HASH` in the parameters. Include a
-        `DEVICE_KEY` for device authentication.
+        client has a client secret, `SECRET_HASH` in the parameters. Include
+        a `DEVICE_KEY` for device authentication.
 
     - `WEB_AUTHN`: Respond to the challenge with the results of a successful
       authentication with a WebAuthn authenticator, or passkey, as
@@ -1662,12 +2205,12 @@ class InitiateAuthOutput(_SerdeShape):
 
     - `DEVICE_SRP_AUTH`: Respond with the initial parameters of device SRP
       authentication. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `DEVICE_PASSWORD_VERIFIER`: Respond with `PASSWORD_CLAIM_SIGNATURE`,
       `PASSWORD_CLAIM_SECRET_BLOCK`, and `TIMESTAMP` after client-side SRP
       calculations. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `NEW_PASSWORD_REQUIRED`: For users who are required to change their
       passwords after successful first login. Respond to this challenge with
@@ -1681,13 +2224,13 @@ class InitiateAuthOutput(_SerdeShape):
       provide values for all required attributes.
 
       Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a value
-        for any keys that Amazon Cognito returned in the `requiredAttributes`
-        parameter, then use the `AdminUpdateUserAttributes` or
-        `UpdateUserAttributes` API operation to modify the value of any
-        additional attributes.
+          In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify
+          a required attribute that already has a value. In
+          `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+          value for any keys that Amazon Cognito returned in the
+          `requiredAttributes` parameter, then use the
+          `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+          operation to modify the value of any additional attributes.
 
     - `MFA_SETUP`: For users who are required to setup an MFA factor before
       they can sign in. The MFA types activated for the user pool will be
@@ -1959,7 +2502,7 @@ class IssuerConfigurationType(_SerdeShape):
     ORIGINAL
 
     :   The original issuer configuration for user pools. The issuer URL is
-        hosted in the user pool's region and provides OIDC endpoints
+        hosted in the user pool’s region and provides OIDC endpoints
         specific to that region.
 
         Original issuers have the format of
@@ -1988,7 +2531,7 @@ class IssuerConfigurationTypeDict(TypedDict, total=False):
     ORIGINAL
 
     :   The original issuer configuration for user pools. The issuer URL is
-        hosted in the user pool's region and provides OIDC endpoints
+        hosted in the user pool’s region and provides OIDC endpoints
         specific to that region.
 
         Original issuers have the format of
@@ -2314,8 +2857,8 @@ class LimitDefinitionType(_SerdeShape):
     attributes: dict[str, str]
     """
     The attributes that identify the specific limit. For API rate limits,
-    specify the `Category` key with a value like `UserAuthentication` or
-    `UserCreation`.
+    specify the `Category` key with a value like `UserAuthentication`,
+    `UserFederation`, or `UserCreation`.
     """
 
 class LimitDefinitionTypeDict(TypedDict, total=False):
@@ -2326,8 +2869,8 @@ class LimitDefinitionTypeDict(TypedDict, total=False):
     attributes: Required[Mapping[str, str]]
     """
     The attributes that identify the specific limit. For API rate limits,
-    specify the `Category` key with a value like `UserAuthentication` or
-    `UserCreation`.
+    specify the `Category` key with a value like `UserAuthentication`,
+    `UserFederation`, or `UserCreation`.
     """
 
 @dataclass(kw_only=True)
@@ -2708,6 +3251,144 @@ class ListIdentityProvidersOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class ListManagedLoginBrandingAssociationsInput(_SerdeShape):
+    """Dataclass for ListManagedLoginBrandingAssociationsInput structure."""
+
+    user_pool_id: str | None = ...
+    """The ID of the user pool that contains the branding style."""
+    managed_login_branding_id: str | None = ...
+    """The ID of the branding style whose app clients you want to list."""
+    max_results: int | None = ...
+    """
+    The maximum number of app clients that you want Amazon Cognito to return
+    in the response. When you don't provide a value, Amazon Cognito returns
+    up to 60 app clients.
+    """
+    next_token: str | None = ...
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+class ListManagedLoginBrandingAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListManagedLoginBrandingAssociationsInput`."""
+
+    user_pool_id: Required[str]
+    """The ID of the user pool that contains the branding style."""
+    managed_login_branding_id: Required[str]
+    """The ID of the branding style whose app clients you want to list."""
+    max_results: int | None
+    """
+    The maximum number of app clients that you want Amazon Cognito to return
+    in the response. When you don't provide a value, Amazon Cognito returns
+    up to 60 app clients.
+    """
+    next_token: str | None
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+@dataclass(kw_only=True)
+class ListManagedLoginBrandingAssociationsOutput(_SerdeShape):
+    """Dataclass for ListManagedLoginBrandingAssociationsOutput structure."""
+
+    managed_login_branding_associations: list[ManagedLoginBrandingAssociationType]
+    """
+    The assignments between the requested branding style and the app clients
+    that display it.
+    """
+    next_token: str | None = ...
+    """
+    The identifier that Amazon Cognito returned with the previous request to
+    this operation. When you include a pagination token in your request,
+    Amazon Cognito returns the next set of items in the list. By use of this
+    token, you can paginate through the full list of items.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListManagedLoginBrandingsInput(_SerdeShape):
+    """Dataclass for ListManagedLoginBrandingsInput structure."""
+
+    user_pool_id: str | None = ...
+    """The ID of the user pool where you want to list branding styles."""
+    max_results: int | None = ...
+    """
+    The maximum number of branding styles that you want Amazon Cognito to
+    return in the response. When you don't provide a value, Amazon Cognito
+    returns up to 60 branding styles.
+    """
+    next_token: str | None = ...
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+class ListManagedLoginBrandingsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListManagedLoginBrandingsInput`."""
+
+    user_pool_id: Required[str]
+    """The ID of the user pool where you want to list branding styles."""
+    max_results: int | None
+    """
+    The maximum number of branding styles that you want Amazon Cognito to
+    return in the response. When you don't provide a value, Amazon Cognito
+    returns up to 60 branding styles.
+    """
+    next_token: str | None
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+@dataclass(kw_only=True)
+class ListManagedLoginBrandingsOutput(_SerdeShape):
+    """Dataclass for ListManagedLoginBrandingsOutput structure."""
+
+    managed_login_brandings: list[ManagedLoginBrandingsDescriptionType]
+    """
+    A summary of each branding style in the requested user pool. Includes
+    the unique identifier for later changes to a style.
+    """
+    next_token: str | None = ...
+    """
+    The identifier that Amazon Cognito returned with the previous request to
+    this operation. When you include a pagination token in your request,
+    Amazon Cognito returns the next set of items in the list. By use of this
+    token, you can paginate through the full list of items.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class ListPointInTimeRecoveriesInput(_SerdeShape):
     """Dataclass for ListPointInTimeRecoveriesInput structure."""
 
@@ -2862,6 +3543,77 @@ class ListTagsForResourceOutput(_SerdeShape):
 
     tags: dict[str, str] | None = ...
     """The tags that are assigned to the user pool."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListTermsAssociationsInput(_SerdeShape):
+    """Dataclass for ListTermsAssociationsInput structure."""
+
+    user_pool_id: str | None = ...
+    """The ID of the user pool that contains the terms documents."""
+    terms_id: str | None = ...
+    """The ID of the terms documents whose app clients you want to list."""
+    max_results: int | None = ...
+    """
+    The maximum number of app clients that you want Amazon Cognito to return
+    in the response. When you don't provide a value, Amazon Cognito returns
+    up to 60 app clients.
+    """
+    next_token: str | None = ...
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+class ListTermsAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListTermsAssociationsInput`."""
+
+    user_pool_id: Required[str]
+    """The ID of the user pool that contains the terms documents."""
+    terms_id: Required[str]
+    """The ID of the terms documents whose app clients you want to list."""
+    max_results: int | None
+    """
+    The maximum number of app clients that you want Amazon Cognito to return
+    in the response. When you don't provide a value, Amazon Cognito returns
+    up to 60 app clients.
+    """
+    next_token: str | None
+    """
+    This API operation returns a limited number of results. The pagination
+    token is an identifier that you can present in an additional API request
+    with the same parameters. When you include the pagination token, Amazon
+    Cognito returns the next set of items after the current list. Subsequent
+    requests return a new pagination token. By use of this token, you can
+    paginate through the full list of items.
+    """
+
+@dataclass(kw_only=True)
+class ListTermsAssociationsOutput(_SerdeShape):
+    """Dataclass for ListTermsAssociationsOutput structure."""
+
+    terms_associations: list[TermsAssociationType]
+    """
+    The assignments between the requested terms documents and the app
+    clients that display them.
+    """
+    next_token: str | None = ...
+    """
+    The identifier that Amazon Cognito returned with the previous request to
+    this operation. When you include a pagination token in your request,
+    Amazon Cognito returns the next set of items in the list. By use of this
+    token, you can paginate through the full list of items.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -3421,8 +4173,8 @@ class ListUsersInput(_SerdeShape):
     """
     A JSON array of user attribute names, for example `given_name`, that you
     want Amazon Cognito to include in the response for each user. When you
-    don't provide an `AttributesToGet` parameter, Amazon Cognito returns
-    all attributes for each user.
+    don't provide an `AttributesToGet` parameter, Amazon Cognito returns all
+    attributes for each user.
 
     Use `AttributesToGet` with required attributes in your user pool, or in
     conjunction with `Filter`. Amazon Cognito returns an error if not all
@@ -3457,11 +4209,9 @@ class ListUsersInput(_SerdeShape):
 
     - *AttributeName*: The name of the attribute to search for. You can only
       search for one attribute at a time.
-
     - *Filter-Type*: For an exact match, use `=`, for example,
-      \"`given_name = \\"Jon\\"`\". For a prefix (\"starts with\") match, use
-      `^=`, for example, \"`given_name ^= \\"Jon\\"`\".
-
+      "`given_name = \\"Jon\\"`". For a prefix ("starts with") match, use
+      `^=`, for example, "`given_name ^= \\"Jon\\"`".
     - *AttributeValue*: The attribute value that must be matched for each
       user.
 
@@ -3471,43 +4221,34 @@ class ListUsersInput(_SerdeShape):
     You can only search for the following standard attributes:
 
     - `username` (case-sensitive)
-
     - `email`
-
     - `phone_number`
-
     - `name`
-
     - `given_name`
-
     - `family_name`
-
     - `preferred_username`
-
     - `cognito:user_status` (called **Status** in the Console)
       (case-insensitive)
-
-    - `status (called `**`Enabled`**` in the Console) (case-sensitive)`
-
+    - `status (called Enabled in the Console) (case-sensitive)`
     - `sub`
 
     Custom attributes aren't searchable.
 
     Note:
         You can also list users with a client-side filter. The server-side
-        filter matches no more than one attribute. For an advanced search, use a
-        client-side filter with the `--query` parameter of the `list-users`
-        action in the CLI. When you use a client-side filter, ListUsers returns
-        a paginated list of zero or more users. You can receive multiple pages
-        in a row with zero results. Repeat the query with each pagination token
-        that is returned until you receive a null pagination token value, and
-        then review the combined result.
+        filter matches no more than one attribute. For an advanced search,
+        use a client-side filter with the `--query` parameter of the
+        `list-users` action in the CLI. When you use a client-side filter,
+        ListUsers returns a paginated list of zero or more users. You can
+        receive multiple pages in a row with zero results. Repeat the query
+        with each pagination token that is returned until you receive a null
+        pagination token value, and then review the combined result.
 
-        For more information about server-side and client-side filtering, see
-        [FilteringCLI
-        output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html)
+        For more information about server-side and client-side filtering,
+        see [FilteringCLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html)
         in the [Command Line Interface User
-        Guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    Guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
 
     For more information, see [Searching for Users Using the ListUsers
     API](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-using-listusers-api)
@@ -3525,8 +4266,8 @@ class ListUsersInputDict(TypedDict, total=False):
     """
     A JSON array of user attribute names, for example `given_name`, that you
     want Amazon Cognito to include in the response for each user. When you
-    don't provide an `AttributesToGet` parameter, Amazon Cognito returns
-    all attributes for each user.
+    don't provide an `AttributesToGet` parameter, Amazon Cognito returns all
+    attributes for each user.
 
     Use `AttributesToGet` with required attributes in your user pool, or in
     conjunction with `Filter`. Amazon Cognito returns an error if not all
@@ -3561,11 +4302,9 @@ class ListUsersInputDict(TypedDict, total=False):
 
     - *AttributeName*: The name of the attribute to search for. You can only
       search for one attribute at a time.
-
     - *Filter-Type*: For an exact match, use `=`, for example,
-      \"`given_name = \\"Jon\\"`\". For a prefix (\"starts with\") match, use
-      `^=`, for example, \"`given_name ^= \\"Jon\\"`\".
-
+      "`given_name = \\"Jon\\"`". For a prefix ("starts with") match, use
+      `^=`, for example, "`given_name ^= \\"Jon\\"`".
     - *AttributeValue*: The attribute value that must be matched for each
       user.
 
@@ -3575,43 +4314,34 @@ class ListUsersInputDict(TypedDict, total=False):
     You can only search for the following standard attributes:
 
     - `username` (case-sensitive)
-
     - `email`
-
     - `phone_number`
-
     - `name`
-
     - `given_name`
-
     - `family_name`
-
     - `preferred_username`
-
     - `cognito:user_status` (called **Status** in the Console)
       (case-insensitive)
-
-    - `status (called `**`Enabled`**` in the Console) (case-sensitive)`
-
+    - `status (called Enabled in the Console) (case-sensitive)`
     - `sub`
 
     Custom attributes aren't searchable.
 
     Note:
         You can also list users with a client-side filter. The server-side
-        filter matches no more than one attribute. For an advanced search, use a
-        client-side filter with the `--query` parameter of the `list-users`
-        action in the CLI. When you use a client-side filter, ListUsers returns
-        a paginated list of zero or more users. You can receive multiple pages
-        in a row with zero results. Repeat the query with each pagination token
-        that is returned until you receive a null pagination token value, and
-        then review the combined result.
+        filter matches no more than one attribute. For an advanced search,
+        use a client-side filter with the `--query` parameter of the
+        `list-users` action in the CLI. When you use a client-side filter,
+        ListUsers returns a paginated list of zero or more users. You can
+        receive multiple pages in a row with zero results. Repeat the query
+        with each pagination token that is returned until you receive a null
+        pagination token value, and then review the combined result.
 
-        For more information about server-side and client-side filtering, see
-        [FilteringCLI
-        output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html)
+        For more information about server-side and client-side filtering,
+        see [FilteringCLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html)
         in the [Command Line Interface User
-        Guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    Guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
 
     For more information, see [Searching for Users Using the ListUsers
     API](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-using-listusers-api)
@@ -3831,6 +4561,31 @@ class LogLevel(UnknownEnumMixin, StrEnum):
     INFO = "INFO"
 
 @dataclass(kw_only=True)
+class ManagedLoginBrandingAssociationType(_SerdeShape):
+    """
+    The assignment between a managed login branding style and a user pool
+    app client. The app client displays the style that it's assigned.
+    """
+
+    user_pool_id: str
+    """
+    The ID of the user pool that contains the branding style and the app
+    client.
+    """
+    managed_login_branding_id: str
+    """The ID of the branding style that the app client displays."""
+    client_id: str
+    """The ID of the app client that displays the branding style."""
+    creation_date: datetime
+    """
+    The date and time when the app client was assigned the branding style.
+    When you move an app client from one style to another, this is the date
+    and time of the move. Amazon Cognito returns this timestamp in UNIX
+    epoch time format. Your SDK might render the output in a human-readable
+    format like ISO 8601.
+    """
+
+@dataclass(kw_only=True)
 class ManagedLoginBrandingExistsException(ServiceError, _SerdeShape):
     """
     This exception is thrown when you attempt to apply a managed login
@@ -3846,14 +4601,50 @@ class ManagedLoginBrandingExistsException(ServiceError, _SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class ManagedLoginBrandingsDescriptionType(_SerdeShape):
+    """
+    A summary of a managed login branding style. Doesn't include the style's
+    settings and assets.
+    """
+
+    managed_login_branding_id: str | None = ...
+    """The ID of the branding style."""
+    managed_login_branding_name: str | None = ...
+    """The friendly name of the branding style."""
+    user_pool_id: str | None = ...
+    """The ID of the user pool that contains the branding style."""
+    use_cognito_provided_values: bool | None = ...
+    """
+    Specifies whether the style applies the default branding style options
+    that are managed by Amazon Cognito.
+    """
+    creation_date: datetime | None = ...
+    """
+    The date and time when the item was created. Amazon Cognito returns this
+    timestamp in UNIX epoch time format. Your SDK might render the output in
+    a human-readable format like ISO 8601 or a Java `Date` object.
+    """
+    last_modified_date: datetime | None = ...
+    """
+    The date and time when the item was modified. Amazon Cognito returns
+    this timestamp in UNIX epoch time format. Your SDK might render the
+    output in a human-readable format like ISO 8601 or a Java `Date` object.
+    """
+
+@dataclass(kw_only=True)
 class ManagedLoginBrandingType(_SerdeShape):
     """
-    A managed login branding style that's assigned to a user pool app
-    client.
+    A managed login branding style in a user pool. You can assign a style to
+    multiple app clients, and a style can have no app clients.
     """
 
     managed_login_branding_id: str | None = ...
     """The ID of the managed login branding style."""
+    managed_login_branding_name: str | None = ...
+    """
+    The friendly name of the branding style. Amazon Cognito returns this
+    name in responses and displays it in the branding editor.
+    """
     user_pool_id: str | None = ...
     """The user pool where the branding style is assigned."""
     use_cognito_provided_values: bool | None = ...
@@ -3874,13 +4665,10 @@ class ManagedLoginBrandingType(_SerdeShape):
     future use:
 
     - `signUp`
-
     - `instructions`
-
     - `sessionTimerDisplay`
-
     - `languageSelector` (for localization, see [Managed login
-      localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
+    localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
     """
     assets: list[AssetType] | None = ...
     """
@@ -3998,7 +4786,7 @@ class NewDeviceMetadataType(_SerdeShape):
     user signs in with an unrecognized device. Amazon Cognito presents a new
     device key that you can use to set up [device
     authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html)
-    in a \"Remember me on this device\" authentication model.
+    in a "Remember me on this device" authentication model.
     """
 
     device_key: str | None = ...
@@ -4042,7 +4830,7 @@ class NotifyConfigurationType(_SerdeShape):
     """
     The reply-to email address of an email template. Can be an email address
     in the format `admin@example.com` or
-    `Administrator ``<admin@example.com>`{=html}.
+    `Administrator <admin@example.com>`.
     """
     source_arn: str
     """
@@ -4079,7 +4867,7 @@ class NotifyConfigurationTypeDict(TypedDict, total=False):
     """
     The reply-to email address of an email template. Can be an email address
     in the format `admin@example.com` or
-    `Administrator ``<admin@example.com>`{=html}.
+    `Administrator <admin@example.com>`.
     """
     source_arn: Required[str]
     """
@@ -4253,8 +5041,8 @@ class PasswordPolicyType(_SerdeShape):
     password_history_size: int | None = ...
     """
     The number of previous passwords that you want Amazon Cognito to
-    restrict each user from reusing. Users can't set a password that
-    matches any of `n` previous passwords, where `n` is the value of
+    restrict each user from reusing. Users can't set a password that matches
+    any of `n` previous passwords, where `n` is the value of
     `PasswordHistorySize`.
     """
     temporary_password_validity_days: int | None = ...
@@ -4266,9 +5054,9 @@ class PasswordPolicyType(_SerdeShape):
     `TemporaryPasswordValidityDays` to its default value.
 
     Note:
-        When you set `TemporaryPasswordValidityDays` for a user pool, you can no
-        longer set a value for the legacy `UnusedAccountValidityDays` parameter
-        in that user pool.
+        When you set `TemporaryPasswordValidityDays` for a user pool, you
+        can no longer set a value for the legacy `UnusedAccountValidityDays`
+        parameter in that user pool.
     """
 
 class PasswordPolicyTypeDict(TypedDict, total=False):
@@ -4302,8 +5090,8 @@ class PasswordPolicyTypeDict(TypedDict, total=False):
     password_history_size: int | None
     """
     The number of previous passwords that you want Amazon Cognito to
-    restrict each user from reusing. Users can't set a password that
-    matches any of `n` previous passwords, where `n` is the value of
+    restrict each user from reusing. Users can't set a password that matches
+    any of `n` previous passwords, where `n` is the value of
     `PasswordHistorySize`.
     """
     temporary_password_validity_days: int | None
@@ -4315,9 +5103,9 @@ class PasswordPolicyTypeDict(TypedDict, total=False):
     `TemporaryPasswordValidityDays` to its default value.
 
     Note:
-        When you set `TemporaryPasswordValidityDays` for a user pool, you can no
-        longer set a value for the legacy `UnusedAccountValidityDays` parameter
-        in that user pool.
+        When you set `TemporaryPasswordValidityDays` for a user pool, you
+        can no longer set a value for the legacy `UnusedAccountValidityDays`
+        parameter in that user pool.
     """
 
 @dataclass(kw_only=True)
@@ -4609,18 +5397,16 @@ class ResendConfirmationCodeInput(_SerdeShape):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 class ResendConfirmationCodeInputDict(TypedDict, total=False):
@@ -4680,18 +5466,16 @@ class ResendConfirmationCodeInputDict(TypedDict, total=False):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 @dataclass(kw_only=True)
@@ -4814,8 +5598,8 @@ class RespondToAuthChallengeInput(_SerdeShape):
 
     Note:
         All of the following challenges require `USERNAME` and, when the app
-        client has a client secret, `SECRET_HASH` in the parameters. Include a
-        `DEVICE_KEY` for device authentication.
+        client has a client secret, `SECRET_HASH` in the parameters. Include
+        a `DEVICE_KEY` for device authentication.
 
     - `WEB_AUTHN`: Respond to the challenge with the results of a successful
       authentication with a WebAuthn authenticator, or passkey, as
@@ -4855,12 +5639,12 @@ class RespondToAuthChallengeInput(_SerdeShape):
 
     - `DEVICE_SRP_AUTH`: Respond with the initial parameters of device SRP
       authentication. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `DEVICE_PASSWORD_VERIFIER`: Respond with `PASSWORD_CLAIM_SIGNATURE`,
       `PASSWORD_CLAIM_SECRET_BLOCK`, and `TIMESTAMP` after client-side SRP
       calculations. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `NEW_PASSWORD_REQUIRED`: For users who are required to change their
       passwords after successful first login. Respond to this challenge with
@@ -4874,13 +5658,13 @@ class RespondToAuthChallengeInput(_SerdeShape):
       provide values for all required attributes.
 
       Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a value
-        for any keys that Amazon Cognito returned in the `requiredAttributes`
-        parameter, then use the `AdminUpdateUserAttributes` or
-        `UpdateUserAttributes` API operation to modify the value of any
-        additional attributes.
+          In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify
+          a required attribute that already has a value. In
+          `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+          value for any keys that Amazon Cognito returned in the
+          `requiredAttributes` parameter, then use the
+          `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+          operation to modify the value of any additional attributes.
 
     - `MFA_SETUP`: For users who are required to setup an MFA factor before
       they can sign in. The MFA types activated for the user pool will be
@@ -4915,13 +5699,14 @@ class RespondToAuthChallengeInput(_SerdeShape):
     challenge-response parameters.
 
     Warning:
-        You must provide a SECRET_HASH parameter in all challenge responses to
-        an app client that has a client secret. Include a `DEVICE_KEY` for
-        device authentication.
+        You must provide a SECRET_HASH parameter in all challenge responses
+        to an app client that has a client secret. Include a `DEVICE_KEY`
+        for device authentication.
 
     SELECT_CHALLENGE
 
-    :   `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "USERNAME": "[username]", "ANSWER": "[Challenge name]"}`
+    :   `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "USERNAME": "[username]", "ANSWER": "[Challenge name]"}`
 
         Available challenges are `PASSWORD`, `PASSWORD_SRP`, `EMAIL_OTP`,
         `SMS_OTP`, and `WEB_AUTHN`.
@@ -4929,49 +5714,61 @@ class RespondToAuthChallengeInput(_SerdeShape):
         Complete authentication in the `SELECT_CHALLENGE` response for
         `PASSWORD`, `PASSWORD_SRP`, and `WEB_AUTHN`:
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "WEB_AUTHN", "USERNAME": "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "WEB_AUTHN", "USERNAME": "[username]", "CREDENTIAL":
+    "[AuthenticationResponseJSON]"}`
 
           See
-          [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
+    [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "PASSWORD", "USERNAME": "[username]", "PASSWORD": "[password]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "PASSWORD", "USERNAME": "[username]", "PASSWORD":
+    "[password]"}`
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "PASSWORD_SRP", "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "PASSWORD_SRP", "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
 
         For `SMS_OTP` and `EMAIL_OTP`, respond with the username and answer.
         Your user pool will send a code for the user to submit in the next
         challenge response.
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "SMS_OTP", "USERNAME": "[username]"}`
-
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "EMAIL_OTP", "USERNAME": "[username]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "SMS_OTP", "USERNAME": "[username]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "EMAIL_OTP", "USERNAME": "[username]"}`
 
     WEB_AUTHN
 
-    :   `"ChallengeName": "WEB_AUTHN", "ChallengeResponses": { "USERNAME": "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
+    :   `"ChallengeName": "WEB_AUTHN", "ChallengeResponses": { "USERNAME":
+    "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
 
         See
-        [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
+    [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
 
     PASSWORD
 
-    :   `"ChallengeName": "PASSWORD", "ChallengeResponses": { "USERNAME": "[username]", "PASSWORD": "[password]"}`
+    :   `"ChallengeName": "PASSWORD", "ChallengeResponses": { "USERNAME":
+    "[username]", "PASSWORD": "[password]"}`
 
     PASSWORD_SRP
 
-    :   `"ChallengeName": "PASSWORD_SRP", "ChallengeResponses": { "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
+    :   `"ChallengeName": "PASSWORD_SRP", "ChallengeResponses": {
+    "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
 
     SMS_OTP
 
-    :   `"ChallengeName": "SMS_OTP", "ChallengeResponses": {"SMS_OTP_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "SMS_OTP", "ChallengeResponses": {"SMS_OTP_CODE":
+    "[code]", "USERNAME": "[username]"}`
 
     EMAIL_OTP
 
-    :   `"ChallengeName": "EMAIL_OTP", "ChallengeResponses": {"EMAIL_OTP_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "EMAIL_OTP", "ChallengeResponses":
+    {"EMAIL_OTP_CODE": "[code]", "USERNAME": "[username]"}`
 
     SMS_MFA
 
-    :   `"ChallengeName": "SMS_MFA", "ChallengeResponses": {"SMS_MFA_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "SMS_MFA", "ChallengeResponses": {"SMS_MFA_CODE":
+    "[code]", "USERNAME": "[username]"}`
 
     PASSWORD_VERIFIER
 
@@ -4980,15 +5777,20 @@ class RespondToAuthChallengeInput(_SerdeShape):
         few seconds. When the response time exceeds this period, your user
         pool returns a `NotAuthorizedException` error.
 
-        `"ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses": {"PASSWORD_CLAIM_SIGNATURE": "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
+        `"ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses":
+    {"PASSWORD_CLAIM_SIGNATURE": "[claim_signature]",
+    "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP":
+    [timestamp], "USERNAME": "[username]"}`
 
     CUSTOM_CHALLENGE
 
-    :   `"ChallengeName": "CUSTOM_CHALLENGE", "ChallengeResponses": {"USERNAME": "[username]", "ANSWER": "[challenge_answer]"}`
+    :   `"ChallengeName": "CUSTOM_CHALLENGE", "ChallengeResponses":
+    {"USERNAME": "[username]", "ANSWER": "[challenge_answer]"}`
 
     NEW_PASSWORD_REQUIRED
 
-    :   `"ChallengeName": "NEW_PASSWORD_REQUIRED", "ChallengeResponses": {"NEW_PASSWORD": "[new_password]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "NEW_PASSWORD_REQUIRED", "ChallengeResponses":
+    {"NEW_PASSWORD": "[new_password]", "USERNAME": "[username]"}`
 
         To set any required attributes that `InitiateAuth` returned in an
         `requiredAttributes` parameter, add
@@ -4997,33 +5799,43 @@ class RespondToAuthChallengeInput(_SerdeShape):
         required by your user pool.
 
         Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
-        value for any keys that Amazon Cognito returned in the
-        `requiredAttributes` parameter, then use the
-        `AdminUpdateUserAttributes` or `UpdateUserAttributes` API operation
-        to modify the value of any additional attributes.
+            In a `NEW_PASSWORD_REQUIRED` challenge response, you can't
+            modify a required attribute that already has a value. In
+            `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+            value for any keys that Amazon Cognito returned in the
+            `requiredAttributes` parameter, then use the
+            `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+            operation to modify the value of any additional attributes.
 
     SOFTWARE_TOKEN_MFA
 
-    :   `"ChallengeName": "SOFTWARE_TOKEN_MFA", "ChallengeResponses": {"USERNAME": "[username]", "SOFTWARE_TOKEN_MFA_CODE": [authenticator_code]}`
+    :   `"ChallengeName": "SOFTWARE_TOKEN_MFA", "ChallengeResponses":
+    {"USERNAME": "[username]", "SOFTWARE_TOKEN_MFA_CODE":
+    [authenticator_code]}`
 
     DEVICE_SRP_AUTH
 
-    :   `"ChallengeName": "DEVICE_SRP_AUTH", "ChallengeResponses": {"USERNAME": "[username]", "DEVICE_KEY": "[device_key]", "SRP_A": "[srp_a]"}`
+    :   `"ChallengeName": "DEVICE_SRP_AUTH", "ChallengeResponses":
+    {"USERNAME": "[username]", "DEVICE_KEY": "[device_key]", "SRP_A":
+    "[srp_a]"}`
 
     DEVICE_PASSWORD_VERIFIER
 
-    :   `"ChallengeName": "DEVICE_PASSWORD_VERIFIER", "ChallengeResponses": {"DEVICE_KEY": "[device_key]", "PASSWORD_CLAIM_SIGNATURE": "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
+    :   `"ChallengeName": "DEVICE_PASSWORD_VERIFIER", "ChallengeResponses":
+    {"DEVICE_KEY": "[device_key]", "PASSWORD_CLAIM_SIGNATURE":
+    "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]",
+    "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
 
     MFA_SETUP
 
-    :   `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "SESSION": "[Session ID from VerifySoftwareToken]"`
+    :   `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME":
+    "[username]"}, "SESSION": "[Session ID from VerifySoftwareToken]"`
 
     SELECT_MFA_TYPE
 
-    :   `"ChallengeName": "SELECT_MFA_TYPE", "ChallengeResponses": {"USERNAME": "[username]", "ANSWER": "[SMS_MFA|EMAIL_MFA|SOFTWARE_TOKEN_MFA]"}`
+    :   `"ChallengeName": "SELECT_MFA_TYPE", "ChallengeResponses":
+    {"USERNAME": "[username]", "ANSWER":
+    "[SMS_MFA|EMAIL_MFA|SOFTWARE_TOKEN_MFA]"}`
 
     For more information about `SECRET_HASH`, see [Computing secret hash
     values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
@@ -5067,18 +5879,16 @@ class RespondToAuthChallengeInput(_SerdeShape):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 class RespondToAuthChallengeInputDict(TypedDict, total=False):
@@ -5098,8 +5908,8 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
 
     Note:
         All of the following challenges require `USERNAME` and, when the app
-        client has a client secret, `SECRET_HASH` in the parameters. Include a
-        `DEVICE_KEY` for device authentication.
+        client has a client secret, `SECRET_HASH` in the parameters. Include
+        a `DEVICE_KEY` for device authentication.
 
     - `WEB_AUTHN`: Respond to the challenge with the results of a successful
       authentication with a WebAuthn authenticator, or passkey, as
@@ -5139,12 +5949,12 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
 
     - `DEVICE_SRP_AUTH`: Respond with the initial parameters of device SRP
       authentication. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `DEVICE_PASSWORD_VERIFIER`: Respond with `PASSWORD_CLAIM_SIGNATURE`,
       `PASSWORD_CLAIM_SECRET_BLOCK`, and `TIMESTAMP` after client-side SRP
       calculations. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `NEW_PASSWORD_REQUIRED`: For users who are required to change their
       passwords after successful first login. Respond to this challenge with
@@ -5158,13 +5968,13 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
       provide values for all required attributes.
 
       Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a value
-        for any keys that Amazon Cognito returned in the `requiredAttributes`
-        parameter, then use the `AdminUpdateUserAttributes` or
-        `UpdateUserAttributes` API operation to modify the value of any
-        additional attributes.
+          In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify
+          a required attribute that already has a value. In
+          `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+          value for any keys that Amazon Cognito returned in the
+          `requiredAttributes` parameter, then use the
+          `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+          operation to modify the value of any additional attributes.
 
     - `MFA_SETUP`: For users who are required to setup an MFA factor before
       they can sign in. The MFA types activated for the user pool will be
@@ -5199,13 +6009,14 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
     challenge-response parameters.
 
     Warning:
-        You must provide a SECRET_HASH parameter in all challenge responses to
-        an app client that has a client secret. Include a `DEVICE_KEY` for
-        device authentication.
+        You must provide a SECRET_HASH parameter in all challenge responses
+        to an app client that has a client secret. Include a `DEVICE_KEY`
+        for device authentication.
 
     SELECT_CHALLENGE
 
-    :   `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "USERNAME": "[username]", "ANSWER": "[Challenge name]"}`
+    :   `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "USERNAME": "[username]", "ANSWER": "[Challenge name]"}`
 
         Available challenges are `PASSWORD`, `PASSWORD_SRP`, `EMAIL_OTP`,
         `SMS_OTP`, and `WEB_AUTHN`.
@@ -5213,49 +6024,61 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
         Complete authentication in the `SELECT_CHALLENGE` response for
         `PASSWORD`, `PASSWORD_SRP`, and `WEB_AUTHN`:
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "WEB_AUTHN", "USERNAME": "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "WEB_AUTHN", "USERNAME": "[username]", "CREDENTIAL":
+    "[AuthenticationResponseJSON]"}`
 
           See
-          [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
+    [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "PASSWORD", "USERNAME": "[username]", "PASSWORD": "[password]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "PASSWORD", "USERNAME": "[username]", "PASSWORD":
+    "[password]"}`
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "PASSWORD_SRP", "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "PASSWORD_SRP", "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
 
         For `SMS_OTP` and `EMAIL_OTP`, respond with the username and answer.
         Your user pool will send a code for the user to submit in the next
         challenge response.
 
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "SMS_OTP", "USERNAME": "[username]"}`
-
-        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": { "ANSWER": "EMAIL_OTP", "USERNAME": "[username]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "SMS_OTP", "USERNAME": "[username]"}`
+        - `"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": {
+    "ANSWER": "EMAIL_OTP", "USERNAME": "[username]"}`
 
     WEB_AUTHN
 
-    :   `"ChallengeName": "WEB_AUTHN", "ChallengeResponses": { "USERNAME": "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
+    :   `"ChallengeName": "WEB_AUTHN", "ChallengeResponses": { "USERNAME":
+    "[username]", "CREDENTIAL": "[AuthenticationResponseJSON]"}`
 
         See
-        [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
+    [AuthenticationResponseJSON](https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson).
 
     PASSWORD
 
-    :   `"ChallengeName": "PASSWORD", "ChallengeResponses": { "USERNAME": "[username]", "PASSWORD": "[password]"}`
+    :   `"ChallengeName": "PASSWORD", "ChallengeResponses": { "USERNAME":
+    "[username]", "PASSWORD": "[password]"}`
 
     PASSWORD_SRP
 
-    :   `"ChallengeName": "PASSWORD_SRP", "ChallengeResponses": { "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
+    :   `"ChallengeName": "PASSWORD_SRP", "ChallengeResponses": {
+    "USERNAME": "[username]", "SRP_A": "[SRP_A]"}`
 
     SMS_OTP
 
-    :   `"ChallengeName": "SMS_OTP", "ChallengeResponses": {"SMS_OTP_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "SMS_OTP", "ChallengeResponses": {"SMS_OTP_CODE":
+    "[code]", "USERNAME": "[username]"}`
 
     EMAIL_OTP
 
-    :   `"ChallengeName": "EMAIL_OTP", "ChallengeResponses": {"EMAIL_OTP_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "EMAIL_OTP", "ChallengeResponses":
+    {"EMAIL_OTP_CODE": "[code]", "USERNAME": "[username]"}`
 
     SMS_MFA
 
-    :   `"ChallengeName": "SMS_MFA", "ChallengeResponses": {"SMS_MFA_CODE": "[code]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "SMS_MFA", "ChallengeResponses": {"SMS_MFA_CODE":
+    "[code]", "USERNAME": "[username]"}`
 
     PASSWORD_VERIFIER
 
@@ -5264,15 +6087,20 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
         few seconds. When the response time exceeds this period, your user
         pool returns a `NotAuthorizedException` error.
 
-        `"ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses": {"PASSWORD_CLAIM_SIGNATURE": "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
+        `"ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses":
+    {"PASSWORD_CLAIM_SIGNATURE": "[claim_signature]",
+    "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP":
+    [timestamp], "USERNAME": "[username]"}`
 
     CUSTOM_CHALLENGE
 
-    :   `"ChallengeName": "CUSTOM_CHALLENGE", "ChallengeResponses": {"USERNAME": "[username]", "ANSWER": "[challenge_answer]"}`
+    :   `"ChallengeName": "CUSTOM_CHALLENGE", "ChallengeResponses":
+    {"USERNAME": "[username]", "ANSWER": "[challenge_answer]"}`
 
     NEW_PASSWORD_REQUIRED
 
-    :   `"ChallengeName": "NEW_PASSWORD_REQUIRED", "ChallengeResponses": {"NEW_PASSWORD": "[new_password]", "USERNAME": "[username]"}`
+    :   `"ChallengeName": "NEW_PASSWORD_REQUIRED", "ChallengeResponses":
+    {"NEW_PASSWORD": "[new_password]", "USERNAME": "[username]"}`
 
         To set any required attributes that `InitiateAuth` returned in an
         `requiredAttributes` parameter, add
@@ -5281,33 +6109,43 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
         required by your user pool.
 
         Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
-        value for any keys that Amazon Cognito returned in the
-        `requiredAttributes` parameter, then use the
-        `AdminUpdateUserAttributes` or `UpdateUserAttributes` API operation
-        to modify the value of any additional attributes.
+            In a `NEW_PASSWORD_REQUIRED` challenge response, you can't
+            modify a required attribute that already has a value. In
+            `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+            value for any keys that Amazon Cognito returned in the
+            `requiredAttributes` parameter, then use the
+            `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+            operation to modify the value of any additional attributes.
 
     SOFTWARE_TOKEN_MFA
 
-    :   `"ChallengeName": "SOFTWARE_TOKEN_MFA", "ChallengeResponses": {"USERNAME": "[username]", "SOFTWARE_TOKEN_MFA_CODE": [authenticator_code]}`
+    :   `"ChallengeName": "SOFTWARE_TOKEN_MFA", "ChallengeResponses":
+    {"USERNAME": "[username]", "SOFTWARE_TOKEN_MFA_CODE":
+    [authenticator_code]}`
 
     DEVICE_SRP_AUTH
 
-    :   `"ChallengeName": "DEVICE_SRP_AUTH", "ChallengeResponses": {"USERNAME": "[username]", "DEVICE_KEY": "[device_key]", "SRP_A": "[srp_a]"}`
+    :   `"ChallengeName": "DEVICE_SRP_AUTH", "ChallengeResponses":
+    {"USERNAME": "[username]", "DEVICE_KEY": "[device_key]", "SRP_A":
+    "[srp_a]"}`
 
     DEVICE_PASSWORD_VERIFIER
 
-    :   `"ChallengeName": "DEVICE_PASSWORD_VERIFIER", "ChallengeResponses": {"DEVICE_KEY": "[device_key]", "PASSWORD_CLAIM_SIGNATURE": "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
+    :   `"ChallengeName": "DEVICE_PASSWORD_VERIFIER", "ChallengeResponses":
+    {"DEVICE_KEY": "[device_key]", "PASSWORD_CLAIM_SIGNATURE":
+    "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]",
+    "TIMESTAMP": [timestamp], "USERNAME": "[username]"}`
 
     MFA_SETUP
 
-    :   `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME": "[username]"}, "SESSION": "[Session ID from VerifySoftwareToken]"`
+    :   `"ChallengeName": "MFA_SETUP", "ChallengeResponses": {"USERNAME":
+    "[username]"}, "SESSION": "[Session ID from VerifySoftwareToken]"`
 
     SELECT_MFA_TYPE
 
-    :   `"ChallengeName": "SELECT_MFA_TYPE", "ChallengeResponses": {"USERNAME": "[username]", "ANSWER": "[SMS_MFA|EMAIL_MFA|SOFTWARE_TOKEN_MFA]"}`
+    :   `"ChallengeName": "SELECT_MFA_TYPE", "ChallengeResponses":
+    {"USERNAME": "[username]", "ANSWER":
+    "[SMS_MFA|EMAIL_MFA|SOFTWARE_TOKEN_MFA]"}`
 
     For more information about `SECRET_HASH`, see [Computing secret hash
     values](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash).
@@ -5351,18 +6189,16 @@ class RespondToAuthChallengeInputDict(TypedDict, total=False):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 @dataclass(kw_only=True)
@@ -5377,8 +6213,8 @@ class RespondToAuthChallengeOutput(_SerdeShape):
 
     Note:
         All of the following challenges require `USERNAME` and, when the app
-        client has a client secret, `SECRET_HASH` in the parameters. Include a
-        `DEVICE_KEY` for device authentication.
+        client has a client secret, `SECRET_HASH` in the parameters. Include
+        a `DEVICE_KEY` for device authentication.
 
     - `WEB_AUTHN`: Respond to the challenge with the results of a successful
       authentication with a WebAuthn authenticator, or passkey, as
@@ -5418,12 +6254,12 @@ class RespondToAuthChallengeOutput(_SerdeShape):
 
     - `DEVICE_SRP_AUTH`: Respond with the initial parameters of device SRP
       authentication. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `DEVICE_PASSWORD_VERIFIER`: Respond with `PASSWORD_CLAIM_SIGNATURE`,
       `PASSWORD_CLAIM_SECRET_BLOCK`, and `TIMESTAMP` after client-side SRP
       calculations. For more information, see [Signing in with a
-      device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
+    device](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device).
 
     - `NEW_PASSWORD_REQUIRED`: For users who are required to change their
       passwords after successful first login. Respond to this challenge with
@@ -5437,13 +6273,13 @@ class RespondToAuthChallengeOutput(_SerdeShape):
       provide values for all required attributes.
 
       Note:
-        In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify a
-        required attribute that already has a value. In
-        `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a value
-        for any keys that Amazon Cognito returned in the `requiredAttributes`
-        parameter, then use the `AdminUpdateUserAttributes` or
-        `UpdateUserAttributes` API operation to modify the value of any
-        additional attributes.
+          In a `NEW_PASSWORD_REQUIRED` challenge response, you can't modify
+          a required attribute that already has a value. In
+          `AdminRespondToAuthChallenge` or `RespondToAuthChallenge`, set a
+          value for any keys that Amazon Cognito returned in the
+          `requiredAttributes` parameter, then use the
+          `AdminUpdateUserAttributes` or `UpdateUserAttributes` API
+          operation to modify the value of any additional attributes.
 
     - `MFA_SETUP`: For users who are required to setup an MFA factor before
       they can sign in. The MFA types activated for the user pool will be
@@ -5969,9 +6805,9 @@ class SchemaAttributeType(_SerdeShape):
     """
     Note:
         You should use
-        [WriteAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UserPoolClientType.html#CognitoUserPools-Type-UserPoolClientType-WriteAttributes)
-        in the user pool client to control how attributes can be mutated for new
-        use cases instead of using `DeveloperOnlyAttribute`.
+    [WriteAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UserPoolClientType.html#CognitoUserPools-Type-UserPoolClientType-WriteAttributes)
+        in the user pool client to control how attributes can be mutated for
+        new use cases instead of using `DeveloperOnlyAttribute`.
 
     Specifies whether the attribute type is developer only. This attribute
     can only be modified by an administrator. Users won't be able to modify
@@ -6029,9 +6865,9 @@ class SchemaAttributeTypeDict(TypedDict, total=False):
     """
     Note:
         You should use
-        [WriteAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UserPoolClientType.html#CognitoUserPools-Type-UserPoolClientType-WriteAttributes)
-        in the user pool client to control how attributes can be mutated for new
-        use cases instead of using `DeveloperOnlyAttribute`.
+    [WriteAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UserPoolClientType.html#CognitoUserPools-Type-UserPoolClientType-WriteAttributes)
+        in the user pool client to control how attributes can be mutated for
+        new use cases instead of using `DeveloperOnlyAttribute`.
 
     Specifies whether the attribute type is developer only. This attribute
     can only be modified by an administrator. Users won't be able to modify
@@ -6233,9 +7069,9 @@ class SetRiskConfigurationInput(_SerdeShape):
     user_pool_id: str | None = ...
     """
     The ID of the user pool where you want to set a risk configuration. If
-    you include `UserPoolId` in your request, don't include `ClientId`.
-    When the client ID is null, the same risk configuration is applied to
-    all the clients in the userPool. When you include both `ClientId` and
+    you include `UserPoolId` in your request, don't include `ClientId`. When
+    the client ID is null, the same risk configuration is applied to all the
+    clients in the userPool. When you include both `ClientId` and
     `UserPoolId`, Amazon Cognito maps the configuration to the app client
     only.
     """
@@ -6278,9 +7114,9 @@ class SetRiskConfigurationInputDict(TypedDict, total=False):
     user_pool_id: Required[str]
     """
     The ID of the user pool where you want to set a risk configuration. If
-    you include `UserPoolId` in your request, don't include `ClientId`.
-    When the client ID is null, the same risk configuration is applied to
-    all the clients in the userPool. When you include both `ClientId` and
+    you include `UserPoolId` in your request, don't include `ClientId`. When
+    the client ID is null, the same risk configuration is applied to all the
+    clients in the userPool. When you include both `ClientId` and
     `UserPoolId`, Amazon Cognito maps the configuration to the app client
     only.
     """
@@ -6812,8 +7648,8 @@ class SignInPolicyType(_SerdeShape):
     password, or with other one-time password and hardware factors.
 
     Note:
-        `SOFTWARE_TOKEN` is not currently supported as a first auth factor. Do
-        not include this value in `AllowedFirstAuthFactors`.
+        `SOFTWARE_TOKEN` is not currently supported as a first auth factor.
+        Do not include this value in `AllowedFirstAuthFactors`.
     """
 
 class SignInPolicyTypeDict(TypedDict, total=False):
@@ -6826,8 +7662,8 @@ class SignInPolicyTypeDict(TypedDict, total=False):
     password, or with other one-time password and hardware factors.
 
     Note:
-        `SOFTWARE_TOKEN` is not currently supported as a first auth factor. Do
-        not include this value in `AllowedFirstAuthFactors`.
+        `SOFTWARE_TOKEN` is not currently supported as a first auth factor.
+        Do not include this value in `AllowedFirstAuthFactors`.
     """
 
 @dataclass(kw_only=True)
@@ -6921,18 +7757,16 @@ class SignUpInput(_SerdeShape):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 class SignUpInputDict(TypedDict, total=False):
@@ -7025,18 +7859,16 @@ class SignUpInputDict(TypedDict, total=False):
     in the *Amazon Cognito Developer Guide*.
 
     Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
+        When you use the `ClientMetadata` parameter, note that Amazon
+        Cognito won't do the following:
 
         - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
+          Lambda triggers that are assigned to a user pool to support custom
+          workflows. If your user pool configuration doesn't include
+          triggers, the `ClientMetadata` parameter serves no purpose.
         - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
+        - Encrypt the `ClientMetadata` value. Don't send sensitive
+          information in this parameter.
     """
 
 @dataclass(kw_only=True)
@@ -7561,6 +8393,34 @@ class TagResourceOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class TermsAssociationType(_SerdeShape):
+    """
+    The assignment between a set of terms documents and a user pool app
+    client. The sign-up page of managed login for the app client displays
+    links to the documents that it's assigned. For more information, see
+    [Terms
+    documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+    """
+
+    user_pool_id: str
+    """
+    The ID of the user pool that contains the terms documents and the app
+    client.
+    """
+    terms_id: str
+    """The ID of the terms documents that the app client displays."""
+    client_id: str
+    """The ID of the app client that displays the terms documents."""
+    creation_date: datetime
+    """
+    The date and time when the app client was assigned the terms documents.
+    When you move an app client from one set of terms documents to another
+    with the same `TermsName`, this is the date and time of the move. Amazon
+    Cognito returns this timestamp in UNIX epoch time format. Your SDK might
+    render the output in a human-readable format like ISO 8601.
+    """
+
+@dataclass(kw_only=True)
 class TermsDescriptionType(_SerdeShape):
     """
     The details of a set of terms documents. For more information, see
@@ -7624,8 +8484,12 @@ class TermsType(_SerdeShape):
     """The ID of the terms documents."""
     user_pool_id: str
     """The ID of the user pool that contains the terms documents."""
-    client_id: str
-    """The ID of the app client that the terms documents are assigned to."""
+    client_id: str | None = ...
+    """
+    The ID of the app client that displays the terms documents. When the
+    terms documents have no app client, Amazon Cognito returns an empty
+    string.
+    """
     terms_name: str
     """The type and friendly name of the terms documents."""
     terms_source: str
@@ -7646,7 +8510,8 @@ class TermsType(_SerdeShape):
     language-specific URL.
 
     For example,
-    `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"`.
+    `"cognito:default": "https://terms.example.com", "cognito:spanish":
+    "https://terms.example.com/es"`.
     """
     creation_date: datetime
     """
@@ -8007,19 +8872,28 @@ class UpdateCIMDPolicyInput(_SerdeShape):
     policy.
     """
     policy_name: str | None = ...
-    """A friendly name for the CIMD policy."""
+    """
+    A friendly name for the CIMD policy. If you don't set a value, Amazon
+    Cognito keeps the current name.
+    """
     cache_duration: int | None = ...
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     The value must be between 86,400 seconds (one day) and 31,556,952
-    seconds (one year).
+    seconds (one year). If you don't set a value, Amazon Cognito keeps the
+    current cache duration.
     """
     url_patterns: list[str] | None = ...
     """
     One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    metadata document URL only when it matches one of these patterns.
-    Patterns can contain the `*` wildcard character.
+    metadata document URL only when it matches one of these patterns. Each
+    pattern can contain at most one `*` wildcard, which must replace a whole
+    domain label or path segment. For example,
+    `https://*.example.com/client.json` or
+    `https://client.example.com/cimd/*`.
     """
 
 class UpdateCIMDPolicyInputDict(TypedDict, total=False):
@@ -8035,19 +8909,28 @@ class UpdateCIMDPolicyInputDict(TypedDict, total=False):
     policy.
     """
     policy_name: str | None
-    """A friendly name for the CIMD policy."""
+    """
+    A friendly name for the CIMD policy. If you don't set a value, Amazon
+    Cognito keeps the current name.
+    """
     cache_duration: int | None
     """
     The length of time, in seconds, that Amazon Cognito caches a client
-    metadata document that it retrieved from a URL that matches the policy.
+    metadata document when the document's `Cache-Control` header doesn't set
+    a `max-age` between one day and one year. When the header sets a
+    `max-age` in that range, Amazon Cognito uses the header value instead.
     The value must be between 86,400 seconds (one day) and 31,556,952
-    seconds (one year).
+    seconds (one year). If you don't set a value, Amazon Cognito keeps the
+    current cache duration.
     """
     url_patterns: Required[Sequence[str]]
     """
     One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    metadata document URL only when it matches one of these patterns.
-    Patterns can contain the `*` wildcard character.
+    metadata document URL only when it matches one of these patterns. Each
+    pattern can contain at most one `*` wildcard, which must replace a whole
+    domain label or path segment. For example,
+    `https://*.example.com/client.json` or
+    `https://client.example.com/cimd/*`.
     """
 
 @dataclass(kw_only=True)
@@ -8076,9 +8959,11 @@ class UpdateClientMetadataURLStateInput(_SerdeShape):
     """The client metadata document URL whose cache state you want to change."""
     action: str | None = ...
     """
-    The action to take on the cached client metadata document. `REFRESH`
-    retrieves the document from the URL again. `INVALIDATE` removes the
-    cached document.
+    The action to take on the cached client metadata document. Valid values
+    are as follows:
+
+    - `REFRESH`: Retrieve the document from the URL again.
+    - `INVALIDATE`: Remove the cached document.
     """
 
 class UpdateClientMetadataURLStateInputDict(TypedDict, total=False):
@@ -8092,9 +8977,11 @@ class UpdateClientMetadataURLStateInputDict(TypedDict, total=False):
     """The client metadata document URL whose cache state you want to change."""
     action: Required[str]
     """
-    The action to take on the cached client metadata document. `REFRESH`
-    retrieves the document from the URL again. `INVALIDATE` removes the
-    cached document.
+    The action to take on the cached client metadata document. Valid values
+    are as follows:
+
+    - `REFRESH`: Retrieve the document from the URL again.
+    - `INVALIDATE`: Remove the cached document.
     """
 
 @dataclass(kw_only=True)
@@ -8185,8 +9072,8 @@ class UpdateGroupInput(_SerdeShape):
     Zero is the highest precedence value. Groups with lower `Precedence`
     values take precedence over groups with higher or null `Precedence`
     values. If a user belongs to two or more groups, it is the group with
-    the lowest precedence value whose role ARN is given in the user's
-    tokens for the `cognito:roles` and `cognito:preferred_role` claims.
+    the lowest precedence value whose role ARN is given in the user's tokens
+    for the `cognito:roles` and `cognito:preferred_role` claims.
 
     Two groups can have the same `Precedence` value. If this happens,
     neither group takes precedence over the other. If two groups with the
@@ -8221,8 +9108,8 @@ class UpdateGroupInputDict(TypedDict, total=False):
     Zero is the highest precedence value. Groups with lower `Precedence`
     values take precedence over groups with higher or null `Precedence`
     values. If a user belongs to two or more groups, it is the group with
-    the lowest precedence value whose role ARN is given in the user's
-    tokens for the `cognito:roles` and `cognito:preferred_role` claims.
+    the lowest precedence value whose role ARN is given in the user's tokens
+    for the `cognito:roles` and `cognito:preferred_role` claims.
 
     Two groups can have the same `Precedence` value. If this happens,
     neither group takes precedence over the other. If two groups with the
@@ -8275,61 +9162,120 @@ class UpdateIdentityProviderInput(_SerdeShape):
 
     OpenID Connect (OIDC)
 
-    :   Amazon Cognito accepts the following elements when it can't
-        discover endpoint URLs from `oidc_issuer`: `attributes_url`,
-        `authorize_url`, `jwks_uri`, `token_url`.
+    :   Amazon Cognito accepts the following elements when it can't discover
+        endpoint URLs from `oidc_issuer`: `attributes_url`, `authorize_url`,
+        `jwks_uri`, `token_url`.
 
         Create or update request:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "authorize_scopes": "openid profile email", "authorize_url":
+    "https://auth.example.com/authorize", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "attributes_url_add_attributes": "false", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "attributes_url_add_attributes": "false", "authorize_scopes": "openid
+    profile email", "authorize_url": "https://auth.example.com/authorize",
+    "client_id": "1example23456789", "client_secret":
+    "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
     SAML
 
     :   Create or update request with Metadata URL:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256" }`
 
         Create or update request with Metadata file:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]",
+    "RequestSigningAlgorithm": "rsa-sha256" }`
 
         The value of `MetadataFile` must be the plaintext metadata document
-        with all quote (\") characters escaped by backslashes.
+        with all quote (") characters escaped by backslashes.
 
         Describe response:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "ActiveEncryptionCertificate": "[certificate]", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256", "SLORedirectBindingURI": "https://auth.example.com/slo/saml", "SSORedirectBindingURI": "https://auth.example.com/sso/saml" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "ActiveEncryptionCertificate":
+    "[certificate]", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256", "SLORedirectBindingURI":
+    "https://auth.example.com/slo/saml", "SSORedirectBindingURI":
+    "https://auth.example.com/sso/saml" }`
 
     LoginWithAmazon
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "profile postal_code", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret"`
+        `"ProviderDetails": { "authorize_scopes": "profile postal_code",
+    "client_id": "amzn1.application-oa2-client.1example23456789",
+    "client_secret": "provider-app-client-secret"`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://api.amazon.com/user/profile", "attributes_url_add_attributes": "false", "authorize_scopes": "profile postal_code", "authorize_url": "https://www.amazon.com/ap/oa", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "POST", "token_url": "https://api.amazon.com/auth/o2/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://api.amazon.com/user/profile", "attributes_url_add_attributes":
+    "false", "authorize_scopes": "profile postal_code", "authorize_url":
+    "https://www.amazon.com/ap/oa", "client_id":
+    "amzn1.application-oa2-client.1example23456789", "client_secret":
+    "provider-app-client-secret", "token_request_method": "POST",
+    "token_url": "https://api.amazon.com/auth/o2/token" }`
 
     Google
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email profile openid", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "authorize_scopes": "email profile openid",
+    "client_id": "1example23456789.apps.googleusercontent.com",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://people.googleapis.com/v1/people/me?personFields=", "attributes_url_add_attributes": "true", "authorize_scopes": "email profile openid", "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret", "oidc_issuer": "https://accounts.google.com", "token_request_method": "POST", "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://people.googleapis.com/v1/people/me?personFields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes": "email
+    profile openid", "authorize_url":
+    "https://accounts.google.com/o/oauth2/v2/auth", "client_id":
+    "1example23456789.apps.googleusercontent.com", "client_secret":
+    "provider-app-client-secret", "oidc_issuer":
+    "https://accounts.google.com", "token_request_method": "POST",
+    "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
 
     SignInWithApple
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email name", "client_id": "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE", "team_id": "3EXAMPLE" }`
+        `"ProviderDetails": { "authorize_scopes": "email name", "client_id":
+    "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE",
+    "team_id": "3EXAMPLE" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url_add_attributes": "false", "authorize_scopes": "email name", "authorize_url": "https://appleid.apple.com/auth/authorize", "client_id": "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer": "https://appleid.apple.com", "team_id": "2EXAMPLE", "token_request_method": "POST", "token_url": "https://appleid.apple.com/auth/token" }`
+        `"ProviderDetails": { "attributes_url_add_attributes": "false",
+    "authorize_scopes": "email name", "authorize_url":
+    "https://appleid.apple.com/auth/authorize", "client_id":
+    "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer":
+    "https://appleid.apple.com", "team_id": "2EXAMPLE",
+    "token_request_method": "POST", "token_url":
+    "https://appleid.apple.com/auth/token" }`
 
     Facebook
 
     :   Create or update request:
-        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes": "public_profile, email", "client_id": "1example23456789", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes":
+    "public_profile, email", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "api_version": "v17.0", "attributes_url": "https://graph.facebook.com/v17.0/me?fields=", "attributes_url_add_attributes": "true", "authorize_scopes": "public_profile, email", "authorize_url": "https://www.facebook.com/v17.0/dialog/oauth", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "GET", "token_url": "https://graph.facebook.com/v17.0/oauth/access_token" }`
+        `"ProviderDetails": { "api_version": "v17.0", "attributes_url":
+    "https://graph.facebook.com/v17.0/me?fields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes":
+    "public_profile, email", "authorize_url":
+    "https://www.facebook.com/v17.0/dialog/oauth", "client_id":
+    "1example23456789", "client_secret": "provider-app-client-secret",
+    "token_request_method": "GET", "token_url":
+    "https://graph.facebook.com/v17.0/oauth/access_token" }`
     """
     attribute_mapping: dict[str, str] | None = ...
     """
@@ -8382,61 +9328,120 @@ class UpdateIdentityProviderInputDict(TypedDict, total=False):
 
     OpenID Connect (OIDC)
 
-    :   Amazon Cognito accepts the following elements when it can't
-        discover endpoint URLs from `oidc_issuer`: `attributes_url`,
-        `authorize_url`, `jwks_uri`, `token_url`.
+    :   Amazon Cognito accepts the following elements when it can't discover
+        endpoint URLs from `oidc_issuer`: `attributes_url`, `authorize_url`,
+        `jwks_uri`, `token_url`.
 
         Create or update request:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "authorize_scopes": "openid profile email", "authorize_url":
+    "https://auth.example.com/authorize", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_request_method": "GET", "attributes_url": "https://auth.example.com/userInfo", "attributes_url_add_attributes": "false", "authorize_scopes": "openid profile email", "authorize_url": "https://auth.example.com/authorize", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "oidc_issuer": "https://auth.example.com", "token_url": "https://example.com/token" }`
+        `"ProviderDetails": { "attributes_request_method": "GET",
+    "attributes_url": "https://auth.example.com/userInfo",
+    "attributes_url_add_attributes": "false", "authorize_scopes": "openid
+    profile email", "authorize_url": "https://auth.example.com/authorize",
+    "client_id": "1example23456789", "client_secret":
+    "provider-app-client-secret", "jwks_uri":
+    "https://auth.example.com/.well-known/jwks.json", "oidc_issuer":
+    "https://auth.example.com", "token_url": "https://example.com/token" }`
 
     SAML
 
     :   Create or update request with Metadata URL:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256" }`
 
         Create or update request with Metadata file:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]", "RequestSigningAlgorithm": "rsa-sha256" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "MetadataFile": "[metadata XML]",
+    "RequestSigningAlgorithm": "rsa-sha256" }`
 
         The value of `MetadataFile` must be the plaintext metadata document
-        with all quote (\") characters escaped by backslashes.
+        with all quote (") characters escaped by backslashes.
 
         Describe response:
-        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true", "EncryptedResponses" : "true", "ActiveEncryptionCertificate": "[certificate]", "MetadataURL": "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm": "rsa-sha256", "SLORedirectBindingURI": "https://auth.example.com/slo/saml", "SSORedirectBindingURI": "https://auth.example.com/sso/saml" }`
+        `"ProviderDetails": { "IDPInit": "true", "IDPSignout": "true",
+    "EncryptedResponses" : "true", "ActiveEncryptionCertificate":
+    "[certificate]", "MetadataURL":
+    "https://auth.example.com/sso/saml/metadata", "RequestSigningAlgorithm":
+    "rsa-sha256", "SLORedirectBindingURI":
+    "https://auth.example.com/slo/saml", "SSORedirectBindingURI":
+    "https://auth.example.com/sso/saml" }`
 
     LoginWithAmazon
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "profile postal_code", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret"`
+        `"ProviderDetails": { "authorize_scopes": "profile postal_code",
+    "client_id": "amzn1.application-oa2-client.1example23456789",
+    "client_secret": "provider-app-client-secret"`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://api.amazon.com/user/profile", "attributes_url_add_attributes": "false", "authorize_scopes": "profile postal_code", "authorize_url": "https://www.amazon.com/ap/oa", "client_id": "amzn1.application-oa2-client.1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "POST", "token_url": "https://api.amazon.com/auth/o2/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://api.amazon.com/user/profile", "attributes_url_add_attributes":
+    "false", "authorize_scopes": "profile postal_code", "authorize_url":
+    "https://www.amazon.com/ap/oa", "client_id":
+    "amzn1.application-oa2-client.1example23456789", "client_secret":
+    "provider-app-client-secret", "token_request_method": "POST",
+    "token_url": "https://api.amazon.com/auth/o2/token" }`
 
     Google
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email profile openid", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "authorize_scopes": "email profile openid",
+    "client_id": "1example23456789.apps.googleusercontent.com",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url": "https://people.googleapis.com/v1/people/me?personFields=", "attributes_url_add_attributes": "true", "authorize_scopes": "email profile openid", "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth", "client_id": "1example23456789.apps.googleusercontent.com", "client_secret": "provider-app-client-secret", "oidc_issuer": "https://accounts.google.com", "token_request_method": "POST", "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
+        `"ProviderDetails": { "attributes_url":
+    "https://people.googleapis.com/v1/people/me?personFields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes": "email
+    profile openid", "authorize_url":
+    "https://accounts.google.com/o/oauth2/v2/auth", "client_id":
+    "1example23456789.apps.googleusercontent.com", "client_secret":
+    "provider-app-client-secret", "oidc_issuer":
+    "https://accounts.google.com", "token_request_method": "POST",
+    "token_url": "https://www.googleapis.com/oauth2/v4/token" }`
 
     SignInWithApple
 
     :   Create or update request:
-        `"ProviderDetails": { "authorize_scopes": "email name", "client_id": "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE", "team_id": "3EXAMPLE" }`
+        `"ProviderDetails": { "authorize_scopes": "email name", "client_id":
+    "com.example.cognito", "private_key": "1EXAMPLE", "key_id": "2EXAMPLE",
+    "team_id": "3EXAMPLE" }`
 
         Describe response:
-        `"ProviderDetails": { "attributes_url_add_attributes": "false", "authorize_scopes": "email name", "authorize_url": "https://appleid.apple.com/auth/authorize", "client_id": "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer": "https://appleid.apple.com", "team_id": "2EXAMPLE", "token_request_method": "POST", "token_url": "https://appleid.apple.com/auth/token" }`
+        `"ProviderDetails": { "attributes_url_add_attributes": "false",
+    "authorize_scopes": "email name", "authorize_url":
+    "https://appleid.apple.com/auth/authorize", "client_id":
+    "com.example.cognito", "key_id": "1EXAMPLE", "oidc_issuer":
+    "https://appleid.apple.com", "team_id": "2EXAMPLE",
+    "token_request_method": "POST", "token_url":
+    "https://appleid.apple.com/auth/token" }`
 
     Facebook
 
     :   Create or update request:
-        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes": "public_profile, email", "client_id": "1example23456789", "client_secret": "provider-app-client-secret" }`
+        `"ProviderDetails": { "api_version": "v17.0", "authorize_scopes":
+    "public_profile, email", "client_id": "1example23456789",
+    "client_secret": "provider-app-client-secret" }`
 
         Describe response:
-        `"ProviderDetails": { "api_version": "v17.0", "attributes_url": "https://graph.facebook.com/v17.0/me?fields=", "attributes_url_add_attributes": "true", "authorize_scopes": "public_profile, email", "authorize_url": "https://www.facebook.com/v17.0/dialog/oauth", "client_id": "1example23456789", "client_secret": "provider-app-client-secret", "token_request_method": "GET", "token_url": "https://graph.facebook.com/v17.0/oauth/access_token" }`
+        `"ProviderDetails": { "api_version": "v17.0", "attributes_url":
+    "https://graph.facebook.com/v17.0/me?fields=",
+    "attributes_url_add_attributes": "true", "authorize_scopes":
+    "public_profile, email", "authorize_url":
+    "https://www.facebook.com/v17.0/dialog/oauth", "client_id":
+    "1example23456789", "client_secret": "provider-app-client-secret",
+    "token_request_method": "GET", "token_url":
+    "https://graph.facebook.com/v17.0/oauth/access_token" }`
     """
     attribute_mapping: Mapping[str, str] | None
     """
@@ -8492,6 +9497,12 @@ class UpdateManagedLoginBrandingInput(_SerdeShape):
     """
     managed_login_branding_id: str | None = ...
     """The ID of the managed login branding style that you want to update."""
+    managed_login_branding_name: str | None = ...
+    """
+    The new friendly name that you want to apply to the requested branding
+    style. Amazon Cognito returns this name in responses and displays it in
+    the branding editor.
+    """
     use_cognito_provided_values: bool | None = ...
     """
     When `true`, applies the default branding style options. This option
@@ -8510,13 +9521,10 @@ class UpdateManagedLoginBrandingInput(_SerdeShape):
     future use:
 
     - `signUp`
-
     - `instructions`
-
     - `sessionTimerDisplay`
-
     - `languageSelector` (for localization, see [Managed login
-      localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
+    localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
     """
     assets: list[AssetType] | None = ...
     """
@@ -8535,6 +9543,12 @@ class UpdateManagedLoginBrandingInputDict(TypedDict, total=False):
     """
     managed_login_branding_id: str | None
     """The ID of the managed login branding style that you want to update."""
+    managed_login_branding_name: str | None
+    """
+    The new friendly name that you want to apply to the requested branding
+    style. Amazon Cognito returns this name in responses and displays it in
+    the branding editor.
+    """
     use_cognito_provided_values: bool | None
     """
     When `true`, applies the default branding style options. This option
@@ -8553,13 +9567,10 @@ class UpdateManagedLoginBrandingInputDict(TypedDict, total=False):
     future use:
 
     - `signUp`
-
     - `instructions`
-
     - `sessionTimerDisplay`
-
     - `languageSelector` (for localization, see [Managed login
-      localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
+    localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization)
     """
     assets: Sequence[AssetType | AssetTypeDict] | None
     """
@@ -8617,1738 +9628,4 @@ class UpdateProvisionedLimitOutput(_SerdeShape):
     recover the request identifiers a service's support team needs in order
     to investigate a call. Members of the metadata are individually
     optional.
-    """
-
-class UpdateReplicaStatusType(UnknownEnumMixin, StrEnum):
-    ACTIVE = "ACTIVE"
-    INACTIVE = "INACTIVE"
-
-@dataclass(kw_only=True)
-class UpdateResourceServerInput(_SerdeShape):
-    """Dataclass for UpdateResourceServerInput structure."""
-
-    user_pool_id: str | None = ...
-    """
-    The ID of the user pool that contains the resource server that you want
-    to update.
-    """
-    identifier: str | None = ...
-    """
-    A unique resource server identifier for the resource server. The
-    identifier can be an API friendly name like `solar-system-data`. You can
-    also set an API URL like `https://solar-system-data-api.example.com` as
-    your identifier.
-
-    Amazon Cognito represents scopes in the access token in the format
-    `$resource-server-identifier/$scope`. Longer scope-identifier strings
-    increase the size of your access tokens.
-    """
-    name: str | None = ...
-    """The updated name of the resource server."""
-    scopes: list[ResourceServerScopeType] | None = ...
-    """
-    An array of updated custom scope names and descriptions that you want to
-    associate with your resource server.
-    """
-
-class UpdateResourceServerInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateResourceServerInput`."""
-
-    user_pool_id: Required[str]
-    """
-    The ID of the user pool that contains the resource server that you want
-    to update.
-    """
-    identifier: Required[str]
-    """
-    A unique resource server identifier for the resource server. The
-    identifier can be an API friendly name like `solar-system-data`. You can
-    also set an API URL like `https://solar-system-data-api.example.com` as
-    your identifier.
-
-    Amazon Cognito represents scopes in the access token in the format
-    `$resource-server-identifier/$scope`. Longer scope-identifier strings
-    increase the size of your access tokens.
-    """
-    name: Required[str]
-    """The updated name of the resource server."""
-    scopes: Sequence[ResourceServerScopeType | ResourceServerScopeTypeDict] | None
-    """
-    An array of updated custom scope names and descriptions that you want to
-    associate with your resource server.
-    """
-
-@dataclass(kw_only=True)
-class UpdateResourceServerOutput(_SerdeShape):
-    """Dataclass for UpdateResourceServerOutput structure."""
-
-    resource_server: ResourceServerType
-    """The updated details of the requested resource server."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateTermsInput(_SerdeShape):
-    """Dataclass for UpdateTermsInput structure."""
-
-    terms_id: str | None = ...
-    """The ID of the terms document that you want to update."""
-    user_pool_id: str | None = ...
-    """The ID of the user pool that contains the terms that you want to update."""
-    terms_name: str | None = ...
-    """The new name that you want to apply to the requested terms documents."""
-    terms_source: str | None = ...
-    """
-    This parameter is reserved for future use and currently accepts only one
-    value.
-    """
-    enforcement: str | None = ...
-    """
-    This parameter is reserved for future use and currently accepts only one
-    value.
-    """
-    links: dict[str, str] | None = ...
-    """
-    A map of URLs to languages. For each localized language that will view
-    the requested `TermsName`, assign a URL. A selection of
-    `cognito:default` displays for all languages that don't have a
-    language-specific URL.
-
-    For example,
-    `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"`.
-    """
-
-class UpdateTermsInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateTermsInput`."""
-
-    terms_id: Required[str]
-    """The ID of the terms document that you want to update."""
-    user_pool_id: Required[str]
-    """The ID of the user pool that contains the terms that you want to update."""
-    terms_name: str | None
-    """The new name that you want to apply to the requested terms documents."""
-    terms_source: str | None
-    """
-    This parameter is reserved for future use and currently accepts only one
-    value.
-    """
-    enforcement: str | None
-    """
-    This parameter is reserved for future use and currently accepts only one
-    value.
-    """
-    links: Mapping[str, str] | None
-    """
-    A map of URLs to languages. For each localized language that will view
-    the requested `TermsName`, assign a URL. A selection of
-    `cognito:default` displays for all languages that don't have a
-    language-specific URL.
-
-    For example,
-    `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"`.
-    """
-
-@dataclass(kw_only=True)
-class UpdateTermsOutput(_SerdeShape):
-    """Dataclass for UpdateTermsOutput structure."""
-
-    terms: TermsType | None = ...
-    """A summary of the updates to your terms documents."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserAttributesInput(_SerdeShape):
-    """Represents the request to update user attributes."""
-
-    user_attributes: list[AttributeType] | None = ...
-    """
-    An array of name-value pairs representing user attributes.
-
-    For custom attributes, you must add a `custom:` prefix to the attribute
-    name.
-
-    If you have set an attribute to require verification before Amazon
-    Cognito updates its value, this request doesn't immediately update the
-    value of that attribute. After your user receives and responds to a
-    verification message to verify the new value, Amazon Cognito updates the
-    attribute value. Your user can sign in and receive messages with the
-    original attribute value until they verify the new value.
-    """
-    access_token: str | None = ...
-    """
-    A valid access token that Amazon Cognito issued to the currently
-    signed-in user. Must include a scope claim for
-    `aws.cognito.signin.user.admin`.
-    """
-    client_metadata: dict[str, str] | None = ...
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
-        - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
-    """
-
-class UpdateUserAttributesInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateUserAttributesInput`."""
-
-    user_attributes: Required[Sequence[AttributeType | AttributeTypeDict]]
-    """
-    An array of name-value pairs representing user attributes.
-
-    For custom attributes, you must add a `custom:` prefix to the attribute
-    name.
-
-    If you have set an attribute to require verification before Amazon
-    Cognito updates its value, this request doesn't immediately update the
-    value of that attribute. After your user receives and responds to a
-    verification message to verify the new value, Amazon Cognito updates the
-    attribute value. Your user can sign in and receive messages with the
-    original attribute value until they verify the new value.
-    """
-    access_token: Required[str]
-    """
-    A valid access token that Amazon Cognito issued to the currently
-    signed-in user. Must include a scope claim for
-    `aws.cognito.signin.user.admin`.
-    """
-    client_metadata: Mapping[str, str] | None
-    """
-    A map of custom key-value pairs that you can provide as input for any
-    custom workflows that this action triggers. You create custom workflows
-    by assigning Lambda functions to user pool triggers.
-
-    When Amazon Cognito invokes any of these functions, it passes a JSON
-    payload, which the function receives as input. This payload contains a
-    `clientMetadata` attribute that provides the data that you assigned to
-    the ClientMetadata parameter in your request. In your function code, you
-    can process the `clientMetadata` value to enhance your workflow for your
-    specific needs.
-
-    To review the Lambda trigger types that Amazon Cognito invokes at
-    runtime with API requests, see [Connecting API actions to Lambda
-    triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event)
-    in the *Amazon Cognito Developer Guide*.
-
-    Note:
-        When you use the `ClientMetadata` parameter, note that Amazon Cognito
-        won't do the following:
-
-        - Store the `ClientMetadata` value. This data is available only to
-        Lambda triggers that are assigned to a user pool to support custom
-        workflows. If your user pool configuration doesn't include triggers,
-        the `ClientMetadata` parameter serves no purpose.
-
-        - Validate the `ClientMetadata` value.
-
-        - Encrypt the `ClientMetadata` value. Don't send sensitive information
-        in this parameter.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserAttributesOutput(_SerdeShape):
-    """
-    Represents the response from the server for the request to update user
-    attributes.
-    """
-
-    code_delivery_details_list: list[CodeDeliveryDetailsType] | None = ...
-    """
-    When the attribute-update request includes an email address or phone
-    number attribute, Amazon Cognito sends a message to users with a code
-    that confirms ownership of the new value that they entered. The
-    `CodeDeliveryDetails` object is information about the delivery
-    destination for that link or code. This behavior happens in user pools
-    configured to automatically verify changes to those attributes. For more
-    information, see [Verifying when users change their email or phone
-    number](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#verifying-when-users-change-their-email-or-phone-number).
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolClientInput(_SerdeShape):
-    """Represents the request to update the user pool client."""
-
-    user_pool_id: str | None = ...
-    """The ID of the user pool where you want to update the app client."""
-    client_id: str | None = ...
-    """The ID of the app client that you want to update."""
-    client_name: str | None = ...
-    """A friendly name for the app client."""
-    refresh_token_validity: int | None = ...
-    """
-    The refresh token time limit. After this limit expires, your user can't
-    use their refresh token. To specify the time unit for
-    `RefreshTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set
-    a `TokenValidityUnits` value in your API request.
-
-    For example, when you set `RefreshTokenValidity` as `10` and
-    `TokenValidityUnits` as `days`, your user can refresh their session and
-    retrieve new access and ID tokens for 10 days.
-
-    The default time unit for `RefreshTokenValidity` in an API request is
-    days. You can't set `RefreshTokenValidity` to 0. If you do, Amazon
-    Cognito overrides the value with the default value of 30 days. *Valid
-    range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your refresh tokens are valid for 30 days.
-    """
-    access_token_validity: int | None = ...
-    """
-    The access token time limit. After this limit expires, your user can't
-    use their access token. To specify the time unit for
-    `AccessTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a
-    `TokenValidityUnits` value in your API request.
-
-    For example, when you set `AccessTokenValidity` to `10` and
-    `TokenValidityUnits` to `hours`, your user can authorize access with
-    their access token for 10 hours.
-
-    The default time unit for `AccessTokenValidity` in an API request is
-    hours. *Valid range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your access tokens are valid for one hour.
-    """
-    id_token_validity: int | None = ...
-    """
-    The ID token time limit. After this limit expires, your user can't use
-    their ID token. To specify the time unit for `IdTokenValidity` as
-    `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits`
-    value in your API request.
-
-    For example, when you set `IdTokenValidity` as `10` and
-    `TokenValidityUnits` as `hours`, your user can authenticate their
-    session with their ID token for 10 hours.
-
-    The default time unit for `IdTokenValidity` in an API request is hours.
-    *Valid range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your ID tokens are valid for one hour.
-    """
-    token_validity_units: TokenValidityUnitsType | None = ...
-    """
-    The units that validity times are represented in. The default unit for
-    refresh tokens is days, and the default for ID and access tokens are
-    hours.
-    """
-    read_attributes: list[str] | None = ...
-    """
-    The list of user attributes that you want your app client to have read
-    access to. After your user authenticates in your app, their access token
-    authorizes them to read their own attribute value for any attribute in
-    this list.
-
-    When you don't specify the `ReadAttributes` for your app client, your
-    app can read the values of `email_verified`, `phone_number_verified`,
-    and the standard attributes of your user pool. When your user pool app
-    client has read access to these default attributes, `ReadAttributes`
-    doesn't return any information. Amazon Cognito only populates
-    `ReadAttributes` in the API response if you have specified your own
-    custom set of read attributes.
-    """
-    write_attributes: list[str] | None = ...
-    """
-    The list of user attributes that you want your app client to have write
-    access to. After your user authenticates in your app, their access token
-    authorizes them to set or modify their own attribute value for any
-    attribute in this list.
-
-    When you don't specify the `WriteAttributes` for your app client, your
-    app can write the values of the Standard attributes of your user pool.
-    When your user pool has write access to these default attributes,
-    `WriteAttributes` doesn't return any information. Amazon Cognito only
-    populates `WriteAttributes` in the API response if you have specified
-    your own custom set of write attributes.
-
-    If your app client allows users to sign in through an IdP, this array
-    must include all attributes that you have mapped to IdP attributes.
-    Amazon Cognito updates mapped attributes when users sign in to your
-    application through an IdP. If your app client does not have write
-    access to a mapped attribute, Amazon Cognito throws an error when it
-    tries to update the attribute. For more information, see [Specifying IdP
-    Attribute Mappings for Your user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html).
-    """
-    explicit_auth_flows: list[str] | None = ...
-    """
-    The [authentication
-    flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html)
-    that you want your user pool client to support. For each app client in
-    your user pool, you can sign in your users with any combination of one
-    or more flows, including with a user name and Secure Remote Password
-    (SRP), a user name and password, or a custom authentication process that
-    you define with Lambda functions.
-
-    Note:
-        If you don't specify a value for `ExplicitAuthFlows`, your app client
-        supports `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH`, and
-        `ALLOW_CUSTOM_AUTH`.
-
-    The values for authentication flow options include the following.
-
-    - `ALLOW_USER_AUTH`: Enable selection-based sign-in with `USER_AUTH`.
-      This setting covers username-password, secure remote password (SRP),
-      passwordless, and passkey authentication. This authentiation flow can
-      do username-password and SRP authentication without other
-      `ExplicitAuthFlows` permitting them. For example users can complete an
-      SRP challenge through `USER_AUTH` without the flow `USER_SRP_AUTH`
-      being active for the app client. This flow doesn't include
-      `CUSTOM_AUTH`.
-
-      To activate this setting, your user pool must be in the [Essentials
-      tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-      or higher.
-
-    - `ALLOW_ADMIN_USER_PASSWORD_AUTH`: Enable admin based user password
-      authentication flow `ADMIN_USER_PASSWORD_AUTH`. This setting replaces
-      the `ADMIN_NO_SRP_AUTH` setting. With this authentication flow, your
-      app passes a user name and password to Amazon Cognito in the request,
-      instead of using the Secure Remote Password (SRP) protocol to securely
-      transmit the password.
-
-    - `ALLOW_CUSTOM_AUTH`: Enable Lambda trigger based authentication.
-
-    - `ALLOW_USER_PASSWORD_AUTH`: Enable user password-based authentication.
-      In this flow, Amazon Cognito receives the password in the request
-      instead of using the SRP protocol to verify passwords.
-
-    - `ALLOW_USER_SRP_AUTH`: Enable SRP-based authentication.
-
-    - `ALLOW_REFRESH_TOKEN_AUTH`: Enable authflow to refresh tokens.
-
-    - `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` -- Use this flow to request
-      `GetDerivedToken` token exchanges without an `ActorToken`. The issued
-      token represents the subject user directly.
-
-    - `ALLOW_TOKEN_EXCHANGE_DELEGATION` -- Use this flow to request
-      `GetDerivedToken` token exchanges that include an `ActorToken`. The
-      issued token carries an `act` claim that identifies the intermediary
-      acting on the behalf of the subject.
-
-    In some environments, you will see the values `ADMIN_NO_SRP_AUTH`,
-    `CUSTOM_AUTH_FLOW_ONLY`, or `USER_PASSWORD_AUTH`. You can't assign
-    these legacy `ExplicitAuthFlows` values to user pool clients at the same
-    time as values that begin with `ALLOW_`, like `ALLOW_USER_SRP_AUTH`.
-    """
-    supported_identity_providers: list[str] | None = ...
-    """
-    A list of provider names for the identity providers (IdPs) that are
-    supported on this client. The following are supported: `COGNITO`,
-    `Facebook`, `Google`, `SignInWithApple`, and `LoginWithAmazon`. You can
-    also specify the names that you configured for the SAML and OIDC IdPs in
-    your user pool, for example `MySAMLIdP` or `MyOIDCIdP`.
-
-    This parameter sets the IdPs that [managed
-    login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
-    will display on the login page for your app client. The removal of
-    `COGNITO` from this list doesn't prevent authentication operations for
-    local users with the user pools API in an Amazon Web Services SDK. The
-    only way to prevent SDK-based authentication is to block access with a
-    [WAF
-    rule](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html).
-    """
-    callback_ur_ls: list[str] | None = ...
-    """
-    A list of allowed redirect, or callback, URLs for managed login
-    authentication. These URLs are the paths where you want to send your
-    users' browsers after they complete authentication with managed login
-    or a third-party IdP. Typically, callback URLs are the home of an
-    application that uses OAuth or OIDC libraries to process authentication
-    outcomes.
-
-    A redirect URI must meet the following requirements:
-
-    - Be an absolute URI.
-
-    - Be registered with the authorization server. Amazon Cognito doesn't
-      accept authorization requests with `redirect_uri` values that aren't
-      in the list of `CallbackURLs` that you provide in this parameter.
-
-    - Not include a fragment component.
-
-    See [OAuth 2.0 - Redirection
-    Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2).
-
-    Amazon Cognito requires HTTPS over HTTP except for http://localhost for
-    testing purposes only.
-
-    App callback URLs such as `myapp://example` are also supported.
-    """
-    logout_ur_ls: list[str] | None = ...
-    """
-    A list of allowed logout URLs for managed login authentication. When you
-    pass `logout_uri` and `client_id` parameters to `/logout`, Amazon
-    Cognito signs out your user and redirects them to the logout URL. This
-    parameter describes the URLs that you want to be the permitted targets
-    of `logout_uri`. A typical use of these URLs is when a user selects
-    \"Sign out\" and you redirect them to your public homepage. For more
-    information, see [Logout
-    endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html).
-    """
-    default_redirect_uri: str | None = ...
-    """
-    The default redirect URI. In app clients with one assigned IdP, replaces
-    `redirect_uri` in authentication requests. Must be in the `CallbackURLs`
-    list.
-    """
-    allowed_o_auth_flows: list[str] | None = ...
-    """
-    The OAuth grant types that you want your app client to generate. To
-    create an app client that generates client credentials grants, you must
-    add `client_credentials` as the only allowed OAuth flow.
-
-    code
-
-    :   Use a code grant flow, which provides an authorization code as the
-        response. This code can be exchanged for access tokens with the
-        `/oauth2/token` endpoint.
-
-    implicit
-
-    :   Issue the access token (and, optionally, ID token, based on scopes)
-        directly to your user.
-
-    client_credentials
-
-    :   Issue the access token from the `/oauth2/token` endpoint directly to
-        a non-person user using a combination of the client ID and client
-        secret.
-    """
-    allowed_o_auth_scopes: list[str] | None = ...
-    """
-    The OAuth, OpenID Connect (OIDC), and custom scopes that you want to
-    permit your app client to authorize access with. Scopes govern access
-    control to user pool self-service API operations, user data from the
-    `userInfo` endpoint, and third-party APIs. Scope values include `phone`,
-    `email`, `openid`, and `profile`. The `aws.cognito.signin.user.admin`
-    scope authorizes user self-service operations. Custom scopes with
-    resource servers authorize access to external APIs.
-    """
-    allowed_o_auth_flows_user_pool_client: bool | None = ...
-    """
-    Set to `true` to use OAuth 2.0 authorization server features in your app
-    client.
-
-    This parameter must have a value of `true` before you can configure the
-    following features in your app client.
-
-    - `CallBackURLs`: Callback URLs.
-
-    - `LogoutURLs`: Sign-out redirect URLs.
-
-    - `AllowedOAuthScopes`: OAuth 2.0 scopes.
-
-    - `AllowedOAuthFlows`: Support for authorization code, implicit, and
-      client credentials OAuth 2.0 grants.
-
-    To use authorization server features, configure one of these features in
-    the Amazon Cognito console or set `AllowedOAuthFlowsUserPoolClient` to
-    `true` in a `CreateUserPoolClient` or `UpdateUserPoolClient` API
-    request. If you don't set a value for `AllowedOAuthFlowsUserPoolClient`
-    in a request with the CLI or SDKs, it defaults to `false`. When `false`,
-    only SDK-based API sign-in is permitted.
-    """
-    analytics_configuration: AnalyticsConfigurationType | None = ...
-    """
-    The user pool analytics configuration for collecting metrics and sending
-    them to your Amazon Pinpoint campaign.
-
-    In Amazon Web Services Regions where Amazon Pinpoint isn't available,
-    user pools might not have access to analytics or might be configurable
-    with campaigns in the US East (N. Virginia) Region. For more
-    information, see [Using Amazon Pinpoint
-    analytics](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html).
-    """
-    prevent_user_existence_errors: str | None = ...
-    """
-    When `ENABLED`, suppresses messages that might indicate a valid user
-    exists when someone attempts sign-in. This parameters sets your
-    preference for the errors and responses that you want Amazon Cognito
-    APIs to return during authentication, account confirmation, and password
-    recovery when the user doesn't exist in the user pool. When set to
-    `ENABLED` and the user doesn't exist, authentication returns an error
-    indicating either the username or password was incorrect. Account
-    confirmation and password recovery return a response indicating a code
-    was sent to a simulated destination. When set to `LEGACY`, those APIs
-    return a `UserNotFoundException` exception if the user doesn't exist in
-    the user pool.
-
-    Defaults to `LEGACY`.
-    """
-    enable_token_revocation: bool | None = ...
-    """
-    Activates or deactivates [token
-    revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html)
-    in the target app client.
-    """
-    enable_propagate_additional_user_context_data: bool | None = ...
-    """
-    When `true`, your application can include additional `UserContextData`
-    in authentication requests. This data includes the IP address, and
-    contributes to analysis by threat protection features. For more
-    information about propagation of user context data, see [Adding session
-    data to API
-    requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint).
-    If you don't include this parameter, you can't send the source IP
-    address to Amazon Cognito threat protection features. You can only
-    activate `EnablePropagateAdditionalUserContextData` in an app client
-    that has a client secret.
-    """
-    auth_session_validity: int | None = ...
-    """
-    Amazon Cognito creates a session token for each API request in an
-    authentication flow. `AuthSessionValidity` is the duration, in minutes,
-    of that session token. Your user pool native user must respond to each
-    authentication challenge before the session expires.
-    """
-    refresh_token_rotation: RefreshTokenRotationType | None = ...
-    """
-    The configuration of your app client for refresh token rotation. When
-    enabled, your app client issues new ID, access, and refresh tokens when
-    users renew their sessions with refresh tokens. When disabled, token
-    refresh issues only ID and access tokens.
-    """
-    publish_secrets_in_aws_secrets_manager: bool | None = ...
-    """
-    Specifies whether Amazon Cognito stores and manages this app client's
-    secret in [Amazon Web Services Secrets
-    Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
-    instead of returning the plaintext value. When you set this parameter to
-    `true`, the response returns `ClientSecretArn` instead of
-    `ClientSecret`. By default, Amazon Cognito rotates the secret every 7
-    days. You can change the rotation schedule in Secrets Manager.
-
-    Set to `true` to migrate an existing generated secret into Secrets
-    Manager, or `false` to move it back to Amazon Cognito and delete the
-    Secrets Manager secret. If you omit this parameter, Amazon Cognito
-    doesn't change how it manages the existing secret. Applies only to app
-    clients that already have a generated secret.
-
-    When you set it to `true`, Amazon Cognito starts managing the app
-    client's secret in Secrets Manager and rotates it right away. If the
-    app client has two secrets, that first rotation deletes the older one.
-
-    Warning:
-        When you set this parameter to `false`, Amazon Cognito immediately and
-        permanently deletes the Secrets Manager secret. There's no recovery
-        window. Applications that read the secret from Secrets Manager can no
-        longer get it.
-    """
-
-class UpdateUserPoolClientInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateUserPoolClientInput`."""
-
-    user_pool_id: Required[str]
-    """The ID of the user pool where you want to update the app client."""
-    client_id: Required[str]
-    """The ID of the app client that you want to update."""
-    client_name: str | None
-    """A friendly name for the app client."""
-    refresh_token_validity: int | None
-    """
-    The refresh token time limit. After this limit expires, your user can't
-    use their refresh token. To specify the time unit for
-    `RefreshTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set
-    a `TokenValidityUnits` value in your API request.
-
-    For example, when you set `RefreshTokenValidity` as `10` and
-    `TokenValidityUnits` as `days`, your user can refresh their session and
-    retrieve new access and ID tokens for 10 days.
-
-    The default time unit for `RefreshTokenValidity` in an API request is
-    days. You can't set `RefreshTokenValidity` to 0. If you do, Amazon
-    Cognito overrides the value with the default value of 30 days. *Valid
-    range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your refresh tokens are valid for 30 days.
-    """
-    access_token_validity: int | None
-    """
-    The access token time limit. After this limit expires, your user can't
-    use their access token. To specify the time unit for
-    `AccessTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a
-    `TokenValidityUnits` value in your API request.
-
-    For example, when you set `AccessTokenValidity` to `10` and
-    `TokenValidityUnits` to `hours`, your user can authorize access with
-    their access token for 10 hours.
-
-    The default time unit for `AccessTokenValidity` in an API request is
-    hours. *Valid range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your access tokens are valid for one hour.
-    """
-    id_token_validity: int | None
-    """
-    The ID token time limit. After this limit expires, your user can't use
-    their ID token. To specify the time unit for `IdTokenValidity` as
-    `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits`
-    value in your API request.
-
-    For example, when you set `IdTokenValidity` as `10` and
-    `TokenValidityUnits` as `hours`, your user can authenticate their
-    session with their ID token for 10 hours.
-
-    The default time unit for `IdTokenValidity` in an API request is hours.
-    *Valid range* is displayed below in seconds.
-
-    If you don't specify otherwise in the configuration of your app client,
-    your ID tokens are valid for one hour.
-    """
-    token_validity_units: TokenValidityUnitsType | TokenValidityUnitsTypeDict | None
-    """
-    The units that validity times are represented in. The default unit for
-    refresh tokens is days, and the default for ID and access tokens are
-    hours.
-    """
-    read_attributes: Sequence[str] | None
-    """
-    The list of user attributes that you want your app client to have read
-    access to. After your user authenticates in your app, their access token
-    authorizes them to read their own attribute value for any attribute in
-    this list.
-
-    When you don't specify the `ReadAttributes` for your app client, your
-    app can read the values of `email_verified`, `phone_number_verified`,
-    and the standard attributes of your user pool. When your user pool app
-    client has read access to these default attributes, `ReadAttributes`
-    doesn't return any information. Amazon Cognito only populates
-    `ReadAttributes` in the API response if you have specified your own
-    custom set of read attributes.
-    """
-    write_attributes: Sequence[str] | None
-    """
-    The list of user attributes that you want your app client to have write
-    access to. After your user authenticates in your app, their access token
-    authorizes them to set or modify their own attribute value for any
-    attribute in this list.
-
-    When you don't specify the `WriteAttributes` for your app client, your
-    app can write the values of the Standard attributes of your user pool.
-    When your user pool has write access to these default attributes,
-    `WriteAttributes` doesn't return any information. Amazon Cognito only
-    populates `WriteAttributes` in the API response if you have specified
-    your own custom set of write attributes.
-
-    If your app client allows users to sign in through an IdP, this array
-    must include all attributes that you have mapped to IdP attributes.
-    Amazon Cognito updates mapped attributes when users sign in to your
-    application through an IdP. If your app client does not have write
-    access to a mapped attribute, Amazon Cognito throws an error when it
-    tries to update the attribute. For more information, see [Specifying IdP
-    Attribute Mappings for Your user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html).
-    """
-    explicit_auth_flows: Sequence[str] | None
-    """
-    The [authentication
-    flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html)
-    that you want your user pool client to support. For each app client in
-    your user pool, you can sign in your users with any combination of one
-    or more flows, including with a user name and Secure Remote Password
-    (SRP), a user name and password, or a custom authentication process that
-    you define with Lambda functions.
-
-    Note:
-        If you don't specify a value for `ExplicitAuthFlows`, your app client
-        supports `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH`, and
-        `ALLOW_CUSTOM_AUTH`.
-
-    The values for authentication flow options include the following.
-
-    - `ALLOW_USER_AUTH`: Enable selection-based sign-in with `USER_AUTH`.
-      This setting covers username-password, secure remote password (SRP),
-      passwordless, and passkey authentication. This authentiation flow can
-      do username-password and SRP authentication without other
-      `ExplicitAuthFlows` permitting them. For example users can complete an
-      SRP challenge through `USER_AUTH` without the flow `USER_SRP_AUTH`
-      being active for the app client. This flow doesn't include
-      `CUSTOM_AUTH`.
-
-      To activate this setting, your user pool must be in the [Essentials
-      tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-      or higher.
-
-    - `ALLOW_ADMIN_USER_PASSWORD_AUTH`: Enable admin based user password
-      authentication flow `ADMIN_USER_PASSWORD_AUTH`. This setting replaces
-      the `ADMIN_NO_SRP_AUTH` setting. With this authentication flow, your
-      app passes a user name and password to Amazon Cognito in the request,
-      instead of using the Secure Remote Password (SRP) protocol to securely
-      transmit the password.
-
-    - `ALLOW_CUSTOM_AUTH`: Enable Lambda trigger based authentication.
-
-    - `ALLOW_USER_PASSWORD_AUTH`: Enable user password-based authentication.
-      In this flow, Amazon Cognito receives the password in the request
-      instead of using the SRP protocol to verify passwords.
-
-    - `ALLOW_USER_SRP_AUTH`: Enable SRP-based authentication.
-
-    - `ALLOW_REFRESH_TOKEN_AUTH`: Enable authflow to refresh tokens.
-
-    - `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` -- Use this flow to request
-      `GetDerivedToken` token exchanges without an `ActorToken`. The issued
-      token represents the subject user directly.
-
-    - `ALLOW_TOKEN_EXCHANGE_DELEGATION` -- Use this flow to request
-      `GetDerivedToken` token exchanges that include an `ActorToken`. The
-      issued token carries an `act` claim that identifies the intermediary
-      acting on the behalf of the subject.
-
-    In some environments, you will see the values `ADMIN_NO_SRP_AUTH`,
-    `CUSTOM_AUTH_FLOW_ONLY`, or `USER_PASSWORD_AUTH`. You can't assign
-    these legacy `ExplicitAuthFlows` values to user pool clients at the same
-    time as values that begin with `ALLOW_`, like `ALLOW_USER_SRP_AUTH`.
-    """
-    supported_identity_providers: Sequence[str] | None
-    """
-    A list of provider names for the identity providers (IdPs) that are
-    supported on this client. The following are supported: `COGNITO`,
-    `Facebook`, `Google`, `SignInWithApple`, and `LoginWithAmazon`. You can
-    also specify the names that you configured for the SAML and OIDC IdPs in
-    your user pool, for example `MySAMLIdP` or `MyOIDCIdP`.
-
-    This parameter sets the IdPs that [managed
-    login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
-    will display on the login page for your app client. The removal of
-    `COGNITO` from this list doesn't prevent authentication operations for
-    local users with the user pools API in an Amazon Web Services SDK. The
-    only way to prevent SDK-based authentication is to block access with a
-    [WAF
-    rule](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html).
-    """
-    callback_ur_ls: Sequence[str] | None
-    """
-    A list of allowed redirect, or callback, URLs for managed login
-    authentication. These URLs are the paths where you want to send your
-    users' browsers after they complete authentication with managed login
-    or a third-party IdP. Typically, callback URLs are the home of an
-    application that uses OAuth or OIDC libraries to process authentication
-    outcomes.
-
-    A redirect URI must meet the following requirements:
-
-    - Be an absolute URI.
-
-    - Be registered with the authorization server. Amazon Cognito doesn't
-      accept authorization requests with `redirect_uri` values that aren't
-      in the list of `CallbackURLs` that you provide in this parameter.
-
-    - Not include a fragment component.
-
-    See [OAuth 2.0 - Redirection
-    Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2).
-
-    Amazon Cognito requires HTTPS over HTTP except for http://localhost for
-    testing purposes only.
-
-    App callback URLs such as `myapp://example` are also supported.
-    """
-    logout_ur_ls: Sequence[str] | None
-    """
-    A list of allowed logout URLs for managed login authentication. When you
-    pass `logout_uri` and `client_id` parameters to `/logout`, Amazon
-    Cognito signs out your user and redirects them to the logout URL. This
-    parameter describes the URLs that you want to be the permitted targets
-    of `logout_uri`. A typical use of these URLs is when a user selects
-    \"Sign out\" and you redirect them to your public homepage. For more
-    information, see [Logout
-    endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html).
-    """
-    default_redirect_uri: str | None
-    """
-    The default redirect URI. In app clients with one assigned IdP, replaces
-    `redirect_uri` in authentication requests. Must be in the `CallbackURLs`
-    list.
-    """
-    allowed_o_auth_flows: Sequence[str] | None
-    """
-    The OAuth grant types that you want your app client to generate. To
-    create an app client that generates client credentials grants, you must
-    add `client_credentials` as the only allowed OAuth flow.
-
-    code
-
-    :   Use a code grant flow, which provides an authorization code as the
-        response. This code can be exchanged for access tokens with the
-        `/oauth2/token` endpoint.
-
-    implicit
-
-    :   Issue the access token (and, optionally, ID token, based on scopes)
-        directly to your user.
-
-    client_credentials
-
-    :   Issue the access token from the `/oauth2/token` endpoint directly to
-        a non-person user using a combination of the client ID and client
-        secret.
-    """
-    allowed_o_auth_scopes: Sequence[str] | None
-    """
-    The OAuth, OpenID Connect (OIDC), and custom scopes that you want to
-    permit your app client to authorize access with. Scopes govern access
-    control to user pool self-service API operations, user data from the
-    `userInfo` endpoint, and third-party APIs. Scope values include `phone`,
-    `email`, `openid`, and `profile`. The `aws.cognito.signin.user.admin`
-    scope authorizes user self-service operations. Custom scopes with
-    resource servers authorize access to external APIs.
-    """
-    allowed_o_auth_flows_user_pool_client: bool | None
-    """
-    Set to `true` to use OAuth 2.0 authorization server features in your app
-    client.
-
-    This parameter must have a value of `true` before you can configure the
-    following features in your app client.
-
-    - `CallBackURLs`: Callback URLs.
-
-    - `LogoutURLs`: Sign-out redirect URLs.
-
-    - `AllowedOAuthScopes`: OAuth 2.0 scopes.
-
-    - `AllowedOAuthFlows`: Support for authorization code, implicit, and
-      client credentials OAuth 2.0 grants.
-
-    To use authorization server features, configure one of these features in
-    the Amazon Cognito console or set `AllowedOAuthFlowsUserPoolClient` to
-    `true` in a `CreateUserPoolClient` or `UpdateUserPoolClient` API
-    request. If you don't set a value for `AllowedOAuthFlowsUserPoolClient`
-    in a request with the CLI or SDKs, it defaults to `false`. When `false`,
-    only SDK-based API sign-in is permitted.
-    """
-    analytics_configuration: (
-        AnalyticsConfigurationType | AnalyticsConfigurationTypeDict | None
-    )
-    """
-    The user pool analytics configuration for collecting metrics and sending
-    them to your Amazon Pinpoint campaign.
-
-    In Amazon Web Services Regions where Amazon Pinpoint isn't available,
-    user pools might not have access to analytics or might be configurable
-    with campaigns in the US East (N. Virginia) Region. For more
-    information, see [Using Amazon Pinpoint
-    analytics](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html).
-    """
-    prevent_user_existence_errors: str | None
-    """
-    When `ENABLED`, suppresses messages that might indicate a valid user
-    exists when someone attempts sign-in. This parameters sets your
-    preference for the errors and responses that you want Amazon Cognito
-    APIs to return during authentication, account confirmation, and password
-    recovery when the user doesn't exist in the user pool. When set to
-    `ENABLED` and the user doesn't exist, authentication returns an error
-    indicating either the username or password was incorrect. Account
-    confirmation and password recovery return a response indicating a code
-    was sent to a simulated destination. When set to `LEGACY`, those APIs
-    return a `UserNotFoundException` exception if the user doesn't exist in
-    the user pool.
-
-    Defaults to `LEGACY`.
-    """
-    enable_token_revocation: bool | None
-    """
-    Activates or deactivates [token
-    revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html)
-    in the target app client.
-    """
-    enable_propagate_additional_user_context_data: bool | None
-    """
-    When `true`, your application can include additional `UserContextData`
-    in authentication requests. This data includes the IP address, and
-    contributes to analysis by threat protection features. For more
-    information about propagation of user context data, see [Adding session
-    data to API
-    requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint).
-    If you don't include this parameter, you can't send the source IP
-    address to Amazon Cognito threat protection features. You can only
-    activate `EnablePropagateAdditionalUserContextData` in an app client
-    that has a client secret.
-    """
-    auth_session_validity: int | None
-    """
-    Amazon Cognito creates a session token for each API request in an
-    authentication flow. `AuthSessionValidity` is the duration, in minutes,
-    of that session token. Your user pool native user must respond to each
-    authentication challenge before the session expires.
-    """
-    refresh_token_rotation: (
-        RefreshTokenRotationType | RefreshTokenRotationTypeDict | None
-    )
-    """
-    The configuration of your app client for refresh token rotation. When
-    enabled, your app client issues new ID, access, and refresh tokens when
-    users renew their sessions with refresh tokens. When disabled, token
-    refresh issues only ID and access tokens.
-    """
-    publish_secrets_in_aws_secrets_manager: bool | None
-    """
-    Specifies whether Amazon Cognito stores and manages this app client's
-    secret in [Amazon Web Services Secrets
-    Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
-    instead of returning the plaintext value. When you set this parameter to
-    `true`, the response returns `ClientSecretArn` instead of
-    `ClientSecret`. By default, Amazon Cognito rotates the secret every 7
-    days. You can change the rotation schedule in Secrets Manager.
-
-    Set to `true` to migrate an existing generated secret into Secrets
-    Manager, or `false` to move it back to Amazon Cognito and delete the
-    Secrets Manager secret. If you omit this parameter, Amazon Cognito
-    doesn't change how it manages the existing secret. Applies only to app
-    clients that already have a generated secret.
-
-    When you set it to `true`, Amazon Cognito starts managing the app
-    client's secret in Secrets Manager and rotates it right away. If the
-    app client has two secrets, that first rotation deletes the older one.
-
-    Warning:
-        When you set this parameter to `false`, Amazon Cognito immediately and
-        permanently deletes the Secrets Manager secret. There's no recovery
-        window. Applications that read the secret from Secrets Manager can no
-        longer get it.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolClientOutput(_SerdeShape):
-    """
-    Represents the response from the server to the request to update the
-    user pool client.
-    """
-
-    user_pool_client: UserPoolClientType | None = ...
-    """The updated details of your app client."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolDomainInput(_SerdeShape):
-    """The UpdateUserPoolDomain request input."""
-
-    domain: str | None = ...
-    """
-    The name of the domain that you want to update. For custom domains, this
-    is the fully-qualified domain name, for example `auth.example.com`. For
-    prefix domains, this is the prefix alone, such as `myprefix`.
-    """
-    user_pool_id: str | None = ...
-    """
-    The ID of the user pool that is associated with the domain you're
-    updating.
-    """
-    managed_login_version: int | None = ...
-    """
-    A version number that indicates the state of managed login for your
-    domain. Version `1` is hosted UI (classic). Version `2` is the newer
-    managed login with the branding editor. For more information, see
-    [Managed
-    login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
-    """
-    custom_domain_config: CustomDomainConfigType | None = ...
-    """
-    The configuration for a custom domain that hosts managed login for your
-    application. In an `UpdateUserPoolDomain` request, this parameter
-    specifies an SSL certificate for the managed login hosted webserver. The
-    certificate must be an ACM ARN in `us-east-1`.
-
-    When you create a custom domain, the passkey RP ID defaults to the
-    custom domain. If you had a prefix domain active, this will cause
-    passkey integration for your prefix domain to stop working due to a
-    mismatch in RP ID. To keep the prefix domain passkey integration
-    working, you can explicitly set RP ID to the prefix domain.
-    """
-    routing: RoutingType | None = ...
-    """
-    The routing configuration for the user pool domain. Specifies failover
-    settings for multi-region deployments.
-    """
-
-class UpdateUserPoolDomainInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateUserPoolDomainInput`."""
-
-    domain: Required[str]
-    """
-    The name of the domain that you want to update. For custom domains, this
-    is the fully-qualified domain name, for example `auth.example.com`. For
-    prefix domains, this is the prefix alone, such as `myprefix`.
-    """
-    user_pool_id: Required[str]
-    """
-    The ID of the user pool that is associated with the domain you're
-    updating.
-    """
-    managed_login_version: int | None
-    """
-    A version number that indicates the state of managed login for your
-    domain. Version `1` is hosted UI (classic). Version `2` is the newer
-    managed login with the branding editor. For more information, see
-    [Managed
-    login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
-    """
-    custom_domain_config: CustomDomainConfigType | CustomDomainConfigTypeDict | None
-    """
-    The configuration for a custom domain that hosts managed login for your
-    application. In an `UpdateUserPoolDomain` request, this parameter
-    specifies an SSL certificate for the managed login hosted webserver. The
-    certificate must be an ACM ARN in `us-east-1`.
-
-    When you create a custom domain, the passkey RP ID defaults to the
-    custom domain. If you had a prefix domain active, this will cause
-    passkey integration for your prefix domain to stop working due to a
-    mismatch in RP ID. To keep the prefix domain passkey integration
-    working, you can explicitly set RP ID to the prefix domain.
-    """
-    routing: RoutingType | RoutingTypeDict | None
-    """
-    The routing configuration for the user pool domain. Specifies failover
-    settings for multi-region deployments.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolDomainOutput(_SerdeShape):
-    """The UpdateUserPoolDomain response output."""
-
-    managed_login_version: int | None = ...
-    """
-    A version number that indicates the state of managed login for your
-    domain. Version `1` is hosted UI (classic). Version `2` is the newer
-    managed login with the branding editor. For more information, see
-    [Managed
-    login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
-    """
-    cloud_front_domain: str | None = ...
-    """
-    The fully-qualified domain name (FQDN) of the Amazon CloudFront
-    distribution that hosts your managed login or classic hosted UI pages.
-    You domain-name authority must have an alias record that points requests
-    for your custom domain to this FQDN. Amazon Cognito returns this value
-    if you set a custom domain with `CustomDomainConfig`. If you set an
-    Amazon Cognito prefix domain, this operation returns a blank response.
-    """
-    routing: RoutingType | None = ...
-    """The updated routing configuration for the user pool domain."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolInput(_SerdeShape):
-    """Represents the request to update the user pool."""
-
-    user_pool_id: str | None = ...
-    """The ID of the user pool you want to update."""
-    policies: UserPoolPolicyType | None = ...
-    """
-    The password policy and sign-in policy in the user pool. The password
-    policy sets options like password complexity requirements and password
-    history. The sign-in policy sets the options available to applications
-    in [choice-based
-    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice).
-    """
-    deletion_protection: str | None = ...
-    """
-    When active, `DeletionProtection` prevents accidental deletion of your
-    user pool. Before you can delete a user pool that you have protected
-    against deletion, you must deactivate this feature.
-
-    When you try to delete a protected user pool in a `DeleteUserPool` API
-    request, Amazon Cognito returns an `InvalidParameterException` error. To
-    delete a protected user pool, send a new `DeleteUserPool` request after
-    you deactivate deletion protection in an `UpdateUserPool` API request.
-    """
-    lambda_config: LambdaConfigType | None = ...
-    """
-    A collection of user pool Lambda triggers. Amazon Cognito invokes
-    triggers at several possible stages of authentication operations.
-    Triggers can modify the outcome of the operations that invoked them.
-    """
-    auto_verified_attributes: list[str] | None = ...
-    """
-    The attributes that you want your user pool to automatically verify.
-    Possible values: **email**, **phone_number**. For more information see
-    [Verifying contact information at
-    sign-up](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves).
-    """
-    sms_verification_message: str | None = ...
-    """This parameter is no longer used."""
-    email_verification_message: str | None = ...
-    """This parameter is no longer used."""
-    email_verification_subject: str | None = ...
-    """This parameter is no longer used."""
-    verification_message_template: VerificationMessageTemplateType | None = ...
-    """
-    The template for the verification message that your user pool delivers
-    to users who set an email address or phone number attribute.
-
-    Set the email message type that corresponds to your `DefaultEmailOption`
-    selection. For `CONFIRM_WITH_LINK`, specify an `EmailMessageByLink` and
-    leave `EmailMessage` blank. For `CONFIRM_WITH_CODE`, specify an
-    `EmailMessage` and leave `EmailMessageByLink` blank. When you supply
-    both parameters with either choice, Amazon Cognito returns an error.
-    """
-    sms_authentication_message: str | None = ...
-    """
-    The contents of the SMS message that your user pool sends to users in
-    SMS authentication.
-    """
-    user_attribute_update_settings: UserAttributeUpdateSettingsType | None = ...
-    """
-    The settings for updates to user attributes. These settings include the
-    property `AttributesRequireVerificationBeforeUpdate`, a user-pool
-    setting that tells Amazon Cognito how to handle changes to the value of
-    your users' email address and phone number attributes. For more
-    information, see [Verifying updates to email addresses and phone
-    numbers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html#user-pool-settings-verifications-verify-attribute-updates).
-    """
-    mfa_configuration: str | None = ...
-    """
-    Sets multi-factor authentication (MFA) to be on, off, or optional. When
-    `ON`, all users must set up MFA before they can sign in. When
-    `OPTIONAL`, your application must make a client-side determination of
-    whether a user wants to register an MFA device. For user pools with
-    adaptive authentication with threat protection, choose `OPTIONAL`.
-
-    When `MfaConfiguration` is `OPTIONAL`, managed login doesn't
-    automatically prompt users to set up MFA. Amazon Cognito generates MFA
-    prompts in API responses and in managed login for users who have chosen
-    and configured a preferred MFA factor.
-    """
-    device_configuration: DeviceConfigurationType | None = ...
-    """
-    The device-remembering configuration for a user pool. Device remembering
-    or device tracking is a \"Remember me on this device\" option for user
-    pools that perform authentication with the device key of a trusted
-    device in the back end, instead of a user-provided MFA code. For more
-    information about device authentication, see [Working with user devices
-    in your user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
-    A null value indicates that you have deactivated device remembering in
-    your user pool.
-
-    Note:
-        When you provide a value for any `DeviceConfiguration` field, you
-        activate the Amazon Cognito device-remembering feature. For more
-        information, see [Working with
-        devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
-    """
-    email_configuration: EmailConfigurationType | None = ...
-    """
-    The email configuration of your user pool. The email configuration type
-    sets your preferred sending method, Amazon Web Services Region, and
-    sender for email invitation and verification messages from your user
-    pool.
-    """
-    sms_configuration: SmsConfigurationType | None = ...
-    """
-    The SMS configuration with the settings for your Amazon Cognito user
-    pool to send SMS message with Amazon Simple Notification Service. To
-    send SMS messages with Amazon SNS in the Amazon Web Services Region that
-    you want, the Amazon Cognito user pool uses an Identity and Access
-    Management (IAM) role in your Amazon Web Services account. For more
-    information see [SMS message
-    settings](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html).
-    """
-    user_pool_tags: dict[str, str] | None = ...
-    """
-    The tag keys and values to assign to the user pool. A tag is a label
-    that you can use to categorize and manage user pools in different ways,
-    such as by purpose, owner, environment, or other criteria.
-    """
-    admin_create_user_config: AdminCreateUserConfigType | None = ...
-    """
-    The configuration for administrative creation of users. Includes the
-    template for the invitation message for new users, the duration of
-    temporary passwords, and permitting self-service sign-up.
-    """
-    user_pool_add_ons: UserPoolAddOnsType | None = ...
-    """
-    Contains settings for activation of threat protection, including the
-    operating mode and additional authentication types. To log user security
-    information but take no action, set to `AUDIT`. To configure automatic
-    security responses to potentially unwanted traffic to your user pool,
-    set to `ENFORCED`.
-
-    For more information, see [Adding advanced security to a user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-advanced-security.html).
-    To activate this setting, your user pool must be on the [Plus
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-plus.html).
-    """
-    dcr_configuration: DcrConfigurationType | None = ...
-    """
-    The dynamic client registration configuration for the user pool. With
-    dynamic client registration, applications can register their own app
-    clients at runtime through the registration endpoint of your user pool
-    domain. To activate this setting, your user pool must be in the
-    [Essentials
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-    or higher.
-
-    If you omit this parameter, Amazon Cognito keeps the existing
-    configuration. If you include it, Amazon Cognito replaces the existing
-    configuration with the one that you provide. Members that you omit
-    revert to their default values, and an omitted `EnableStatus` turns
-    dynamic client registration on.
-
-    To change the feature plan of the user pool to Lite, you must also set
-    `EnableStatus` to `Disabled`.
-    """
-    account_recovery_setting: AccountRecoverySettingType | None = ...
-    """
-    The available verified method a user can use to recover their password
-    when they call `ForgotPassword`. You can use this setting to define a
-    preferred method when a user has more than one method available. With
-    this setting, SMS doesn't qualify for a valid password recovery
-    mechanism if the user also has SMS multi-factor authentication (MFA)
-    activated. In the absence of this setting, Amazon Cognito uses the
-    legacy behavior to determine the recovery method where SMS is preferred
-    through email.
-    """
-    pool_name: str | None = ...
-    """The updated name of your user pool."""
-    user_pool_tier: str | None = ...
-    """
-    The user pool [feature
-    plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html),
-    or tier. This parameter determines the eligibility of the user pool for
-    features like managed login, access-token customization, and threat
-    protection. Defaults to `ESSENTIALS`.
-    """
-    key_configuration: KeyConfigurationType | None = ...
-    """
-    The key configuration for the user pool. In secondary regions, this
-    parameter must match the existing configuration and cannot be modified.
-    """
-    issuer_configuration: IssuerConfigurationType | None = ...
-    """
-    The issuer configuration for the user pool. In secondary regions, this
-    parameter must match the existing configuration and cannot be modified.
-    """
-    acr_configuration: dict[str, AcrLevelConfigType] | None = ...
-    """
-    The custom names for the authentication context class reference (ACR)
-    levels in your user pool. This configuration has the same behavior as it
-    does when you create a user pool: you customize only the URI name that
-    Amazon Cognito reports for each of the four fixed ACR levels, and any
-    level that you don't specify keeps its default name. Each name must be
-    unique across all four levels, including default names.
-
-    Configuring custom ACR level names requires the Essentials or Plus
-    feature plan. To activate this setting, your user pool must be in the
-    [Essentials
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-    or higher.
-    """
-
-class UpdateUserPoolInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateUserPoolInput`."""
-
-    user_pool_id: Required[str]
-    """The ID of the user pool you want to update."""
-    policies: UserPoolPolicyType | UserPoolPolicyTypeDict | None
-    """
-    The password policy and sign-in policy in the user pool. The password
-    policy sets options like password complexity requirements and password
-    history. The sign-in policy sets the options available to applications
-    in [choice-based
-    authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice).
-    """
-    deletion_protection: str | None
-    """
-    When active, `DeletionProtection` prevents accidental deletion of your
-    user pool. Before you can delete a user pool that you have protected
-    against deletion, you must deactivate this feature.
-
-    When you try to delete a protected user pool in a `DeleteUserPool` API
-    request, Amazon Cognito returns an `InvalidParameterException` error. To
-    delete a protected user pool, send a new `DeleteUserPool` request after
-    you deactivate deletion protection in an `UpdateUserPool` API request.
-    """
-    lambda_config: LambdaConfigType | LambdaConfigTypeDict | None
-    """
-    A collection of user pool Lambda triggers. Amazon Cognito invokes
-    triggers at several possible stages of authentication operations.
-    Triggers can modify the outcome of the operations that invoked them.
-    """
-    auto_verified_attributes: Sequence[str] | None
-    """
-    The attributes that you want your user pool to automatically verify.
-    Possible values: **email**, **phone_number**. For more information see
-    [Verifying contact information at
-    sign-up](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves).
-    """
-    sms_verification_message: str | None
-    """This parameter is no longer used."""
-    email_verification_message: str | None
-    """This parameter is no longer used."""
-    email_verification_subject: str | None
-    """This parameter is no longer used."""
-    verification_message_template: (
-        VerificationMessageTemplateType | VerificationMessageTemplateTypeDict | None
-    )
-    """
-    The template for the verification message that your user pool delivers
-    to users who set an email address or phone number attribute.
-
-    Set the email message type that corresponds to your `DefaultEmailOption`
-    selection. For `CONFIRM_WITH_LINK`, specify an `EmailMessageByLink` and
-    leave `EmailMessage` blank. For `CONFIRM_WITH_CODE`, specify an
-    `EmailMessage` and leave `EmailMessageByLink` blank. When you supply
-    both parameters with either choice, Amazon Cognito returns an error.
-    """
-    sms_authentication_message: str | None
-    """
-    The contents of the SMS message that your user pool sends to users in
-    SMS authentication.
-    """
-    user_attribute_update_settings: (
-        UserAttributeUpdateSettingsType | UserAttributeUpdateSettingsTypeDict | None
-    )
-    """
-    The settings for updates to user attributes. These settings include the
-    property `AttributesRequireVerificationBeforeUpdate`, a user-pool
-    setting that tells Amazon Cognito how to handle changes to the value of
-    your users' email address and phone number attributes. For more
-    information, see [Verifying updates to email addresses and phone
-    numbers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html#user-pool-settings-verifications-verify-attribute-updates).
-    """
-    mfa_configuration: str | None
-    """
-    Sets multi-factor authentication (MFA) to be on, off, or optional. When
-    `ON`, all users must set up MFA before they can sign in. When
-    `OPTIONAL`, your application must make a client-side determination of
-    whether a user wants to register an MFA device. For user pools with
-    adaptive authentication with threat protection, choose `OPTIONAL`.
-
-    When `MfaConfiguration` is `OPTIONAL`, managed login doesn't
-    automatically prompt users to set up MFA. Amazon Cognito generates MFA
-    prompts in API responses and in managed login for users who have chosen
-    and configured a preferred MFA factor.
-    """
-    device_configuration: DeviceConfigurationType | DeviceConfigurationTypeDict | None
-    """
-    The device-remembering configuration for a user pool. Device remembering
-    or device tracking is a \"Remember me on this device\" option for user
-    pools that perform authentication with the device key of a trusted
-    device in the back end, instead of a user-provided MFA code. For more
-    information about device authentication, see [Working with user devices
-    in your user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
-    A null value indicates that you have deactivated device remembering in
-    your user pool.
-
-    Note:
-        When you provide a value for any `DeviceConfiguration` field, you
-        activate the Amazon Cognito device-remembering feature. For more
-        information, see [Working with
-        devices](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html).
-    """
-    email_configuration: EmailConfigurationType | EmailConfigurationTypeDict | None
-    """
-    The email configuration of your user pool. The email configuration type
-    sets your preferred sending method, Amazon Web Services Region, and
-    sender for email invitation and verification messages from your user
-    pool.
-    """
-    sms_configuration: SmsConfigurationType | SmsConfigurationTypeDict | None
-    """
-    The SMS configuration with the settings for your Amazon Cognito user
-    pool to send SMS message with Amazon Simple Notification Service. To
-    send SMS messages with Amazon SNS in the Amazon Web Services Region that
-    you want, the Amazon Cognito user pool uses an Identity and Access
-    Management (IAM) role in your Amazon Web Services account. For more
-    information see [SMS message
-    settings](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html).
-    """
-    user_pool_tags: Mapping[str, str] | None
-    """
-    The tag keys and values to assign to the user pool. A tag is a label
-    that you can use to categorize and manage user pools in different ways,
-    such as by purpose, owner, environment, or other criteria.
-    """
-    admin_create_user_config: (
-        AdminCreateUserConfigType | AdminCreateUserConfigTypeDict | None
-    )
-    """
-    The configuration for administrative creation of users. Includes the
-    template for the invitation message for new users, the duration of
-    temporary passwords, and permitting self-service sign-up.
-    """
-    user_pool_add_ons: UserPoolAddOnsType | UserPoolAddOnsTypeDict | None
-    """
-    Contains settings for activation of threat protection, including the
-    operating mode and additional authentication types. To log user security
-    information but take no action, set to `AUDIT`. To configure automatic
-    security responses to potentially unwanted traffic to your user pool,
-    set to `ENFORCED`.
-
-    For more information, see [Adding advanced security to a user
-    pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-advanced-security.html).
-    To activate this setting, your user pool must be on the [Plus
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-plus.html).
-    """
-    dcr_configuration: DcrConfigurationType | DcrConfigurationTypeDict | None
-    """
-    The dynamic client registration configuration for the user pool. With
-    dynamic client registration, applications can register their own app
-    clients at runtime through the registration endpoint of your user pool
-    domain. To activate this setting, your user pool must be in the
-    [Essentials
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-    or higher.
-
-    If you omit this parameter, Amazon Cognito keeps the existing
-    configuration. If you include it, Amazon Cognito replaces the existing
-    configuration with the one that you provide. Members that you omit
-    revert to their default values, and an omitted `EnableStatus` turns
-    dynamic client registration on.
-
-    To change the feature plan of the user pool to Lite, you must also set
-    `EnableStatus` to `Disabled`.
-    """
-    account_recovery_setting: (
-        AccountRecoverySettingType | AccountRecoverySettingTypeDict | None
-    )
-    """
-    The available verified method a user can use to recover their password
-    when they call `ForgotPassword`. You can use this setting to define a
-    preferred method when a user has more than one method available. With
-    this setting, SMS doesn't qualify for a valid password recovery
-    mechanism if the user also has SMS multi-factor authentication (MFA)
-    activated. In the absence of this setting, Amazon Cognito uses the
-    legacy behavior to determine the recovery method where SMS is preferred
-    through email.
-    """
-    pool_name: str | None
-    """The updated name of your user pool."""
-    user_pool_tier: str | None
-    """
-    The user pool [feature
-    plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html),
-    or tier. This parameter determines the eligibility of the user pool for
-    features like managed login, access-token customization, and threat
-    protection. Defaults to `ESSENTIALS`.
-    """
-    key_configuration: KeyConfigurationType | KeyConfigurationTypeDict | None
-    """
-    The key configuration for the user pool. In secondary regions, this
-    parameter must match the existing configuration and cannot be modified.
-    """
-    issuer_configuration: IssuerConfigurationType | IssuerConfigurationTypeDict | None
-    """
-    The issuer configuration for the user pool. In secondary regions, this
-    parameter must match the existing configuration and cannot be modified.
-    """
-    acr_configuration: Mapping[str, AcrLevelConfigType | AcrLevelConfigTypeDict] | None
-    """
-    The custom names for the authentication context class reference (ACR)
-    levels in your user pool. This configuration has the same behavior as it
-    does when you create a user pool: you customize only the URI name that
-    Amazon Cognito reports for each of the four fixed ACR levels, and any
-    level that you don't specify keeps its default name. Each name must be
-    unique across all four levels, including default names.
-
-    Configuring custom ACR level names requires the Essentials or Plus
-    feature plan. To activate this setting, your user pool must be in the
-    [Essentials
-    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
-    or higher.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolOutput(_SerdeShape):
-    """
-    Represents the response from the server when you make a request to
-    update the user pool.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UpdateUserPoolReplicaInput(_SerdeShape):
-    """Dataclass for UpdateUserPoolReplicaInput structure."""
-
-    user_pool_id: str | None = ...
-    """The ID of the user pool that contains the replica to update."""
-    region_name: str | None = ...
-    """The Amazon Web Services Region of the replica to update."""
-    status: str | None = ...
-    """The status to set for the replica. Valid values are ACTIVE and INACTIVE."""
-
-class UpdateUserPoolReplicaInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateUserPoolReplicaInput`."""
-
-    user_pool_id: Required[str]
-    """The ID of the user pool that contains the replica to update."""
-    region_name: Required[str]
-    """The Amazon Web Services Region of the replica to update."""
-    status: Required[str]
-    """The status to set for the replica. Valid values are ACTIVE and INACTIVE."""
-
-@dataclass(kw_only=True)
-class UpdateUserPoolReplicaOutput(_SerdeShape):
-    """Dataclass for UpdateUserPoolReplicaOutput structure."""
-
-    user_pool_replica: UserPoolReplicaType | None = ...
-    """Information about the updated user pool replica."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class UserAttributeUpdateSettingsType(_SerdeShape):
-    """
-    The settings for updates to user attributes. These settings include the
-    property `AttributesRequireVerificationBeforeUpdate`, a user-pool
-    setting that tells Amazon Cognito how to handle changes to the value of
-    your users' email address and phone number attributes. For more
-    information, see [Verifying updates to email addresses and phone
-    numbers](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html#user-pool-settings-verifications-verify-attribute-updates).
-    """
-
-    attributes_require_verification_before_update: list[str] | None = ...
-    """
-    Requires that your user verifies their email address, phone number, or
-    both before Amazon Cognito updates the value of that attribute. When you
-    update a user attribute that has this option activated, Amazon Cognito
-    sends a verification message to the new phone number or email address.
-    Amazon Cognito doesn't change the value of the attribute until your user
-    responds to the verification message and confirms the new value.
-
-    When `AttributesRequireVerificationBeforeUpdate` is false, your user
-    pool doesn't require that your users verify attribute changes before
-    Amazon Cognito updates them. In a user pool where
-    `AttributesRequireVerificationBeforeUpdate` is false, API operations
-    that change attribute values can immediately update a user's `email` or
-    `phone_number` attribute.
-    """
-
-class UserAttributeUpdateSettingsTypeDict(TypedDict, total=False):
-    """Dictionary form of `UserAttributeUpdateSettingsType`."""
-
-    attributes_require_verification_before_update: Sequence[str] | None
-    """
-    Requires that your user verifies their email address, phone number, or
-    both before Amazon Cognito updates the value of that attribute. When you
-    update a user attribute that has this option activated, Amazon Cognito
-    sends a verification message to the new phone number or email address.
-    Amazon Cognito doesn't change the value of the attribute until your user
-    responds to the verification message and confirms the new value.
-
-    When `AttributesRequireVerificationBeforeUpdate` is false, your user
-    pool doesn't require that your users verify attribute changes before
-    Amazon Cognito updates them. In a user pool where
-    `AttributesRequireVerificationBeforeUpdate` is false, API operations
-    that change attribute values can immediately update a user's `email` or
-    `phone_number` attribute.
-    """
-
-@dataclass(kw_only=True)
-class UserContextDataType(_SerdeShape):
-    """
-    Contextual data, such as the user's device fingerprint, IP address, or
-    location, used for evaluating the risk of an unexpected event by Amazon
-    Cognito threat protection.
-    """
-
-    ip_address: str | None = ...
-    """The source IP address of your user's device."""
-    encoded_data: str | None = ...
-    """
-    Encoded device-fingerprint details that your app collected with the
-    Amazon Cognito context data collection library. For more information,
-    see [Adding user device and session data to API
-    requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint).
-    """
-
-class UserContextDataTypeDict(TypedDict, total=False):
-    """Dictionary form of `UserContextDataType`."""
-
-    ip_address: str | None
-    """The source IP address of your user's device."""
-    encoded_data: str | None
-    """
-    Encoded device-fingerprint details that your app collected with the
-    Amazon Cognito context data collection library. For more information,
-    see [Adding user device and session data to API
-    requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint).
-    """
-
-@dataclass(kw_only=True)
-class UserImportInProgressException(ServiceError, _SerdeShape):
-    """
-    This exception is thrown when you're trying to modify a user pool while
-    a user import job is in progress for that pool.
-    """
-
-    response_metadata: ErrorResponseMetadata = ...
-    """
-    Metadata about the response that produced this error. Use this to read
-    the error code or to recover the request identifiers a service's
-    support team needs in order to investigate a call. Members of the
-    metadata are individually optional.
     """

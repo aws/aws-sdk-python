@@ -18,7 +18,6 @@ _AGE = "ActionGroupExecutor"
 _l = "lambda"
 _cC = "customControl"
 _AGN = "ActionGroupName"
-_sm = "smithy.api#sensitive"
 _AP = "ApiPath"
 _ET = "ExecutionType"
 _LAMBDA = "LAMBDA"
@@ -106,7 +105,6 @@ _ARRAY = "ARRAY"
 _a = "array"
 _PDa = "ParameterDetail"
 _d = "description"
-_smi = "smithy.api#required"
 _r = "required"
 _PM = "ParameterMap"
 _RCe = "RequireConfirmation"
@@ -250,8 +248,7 @@ _ARC = "AgenticRetrieveCitation"
 _sIt = "startIndex"
 _eI = "endIndex"
 _ref = "references"
-_ARCL = "AgenticRetrieveCitationList"
-_KKA = "KmsKeyArn"
+_MR = "MaxResults"
 _TKa = "TagKey"
 
 NON_BLANK_STRING: StaticSchema = (3, n0, _NBS, 0)
@@ -967,15 +964,6 @@ AGENTIC_RETRIEVE_CITATION: StaticSchema = (
     ((7, 1), (7, 1), (AGENTIC_RETRIEVE_CITATION_REFERENCE_LIST, 1)),
 )
 
-AGENTIC_RETRIEVE_CITATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _ARCL,
-    0,
-    (_me,),
-    ((AGENTIC_RETRIEVE_CITATION, 0),),
-)
-
-KMS_KEY_ARN: StaticSchema = (3, n0, _KKA, 0)
+MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
 
 TAG_KEY: StaticSchema = (3, n0, _TKa, 0)

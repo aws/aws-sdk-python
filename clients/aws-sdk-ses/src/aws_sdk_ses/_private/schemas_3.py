@@ -8,12 +8,11 @@ from . import schemas
 
 
 n0 = "com.amazonaws.ses"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
-_sm = "smithy.api#required"
 _me = "member"
 _N = "Name"
 _AD = "ArrivalDate"
@@ -371,11 +370,11 @@ INVALID_DELIVERY_OPTIONS_EXCEPTION: StaticSchema = (
     n0,
     _IDOE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDeliveryOptions", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -386,9 +385,9 @@ INVALID_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _IPE,
     {
+        _aQE: MappingProxyType({"code": "InvalidPolicy", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidPolicy", "httpResponseCode": 400}),
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -399,11 +398,11 @@ INVALID_RENDERING_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _IRPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidRenderingParameter", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_TN, _m),
     ((lambda: schemas.TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -671,11 +670,11 @@ MAIL_FROM_DOMAIN_NOT_VERIFIED_EXCEPTION: StaticSchema = (
     n0,
     _MFDNVE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MailFromDomainNotVerifiedException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -710,9 +709,9 @@ MESSAGE_REJECTED: StaticSchema = (
     n0,
     _MR,
     {
+        _aQE: MappingProxyType({"code": "MessageRejected", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "MessageRejected", "httpResponseCode": 400}),
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -723,11 +722,11 @@ MISSING_RENDERING_ATTRIBUTE_EXCEPTION: StaticSchema = (
     n0,
     _MRAE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MissingRenderingAttribute", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_TN, _m),
     ((lambda: schemas.TEMPLATE_NAME, 0), (lambda: schemas.ERROR_MESSAGE, 0)),
@@ -738,11 +737,11 @@ PRODUCTION_ACCESS_NOT_GRANTED_EXCEPTION: StaticSchema = (
     n0,
     _PANGE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ProductionAccessNotGranted", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

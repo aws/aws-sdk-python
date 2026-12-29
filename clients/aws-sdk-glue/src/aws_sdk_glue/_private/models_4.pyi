@@ -4,7 +4,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict, Union as _Union
+from typing import Required, TypedDict, Union as _typing_Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
@@ -113,7 +113,6 @@ class RegisterSchemaVersionInput(_SerdeShape):
     - SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema.
       Either `SchemaArn` or `SchemaName` and `RegistryName` has to be
       provided.
-
     - SchemaId$SchemaName: The name of the schema. Either `SchemaArn` or
       `SchemaName` and `RegistryName` has to be provided.
     """
@@ -134,7 +133,6 @@ class RegisterSchemaVersionInputDict(TypedDict, total=False):
     - SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema.
       Either `SchemaArn` or `SchemaName` and `RegistryName` has to be
       provided.
-
     - SchemaId$SchemaName: The name of the schema. Either `SchemaArn` or
       `SchemaName` and `RegistryName` has to be provided.
     """
@@ -872,7 +870,7 @@ class S3CatalogSource(_SerdeShape):
     partition_predicate: str | None = ...
     """
     Partitions satisfying this predicate are deleted. Files within the
-    retention period in these partitions are not deleted. Set to `""` --
+    retention period in these partitions are not deleted. Set to `""` –
     empty by default.
     """
     additional_options: S3SourceAdditionalOptions | None = ...
@@ -890,7 +888,7 @@ class S3CatalogSourceDict(TypedDict, total=False):
     partition_predicate: str | None
     """
     Partitions satisfying this predicate are deleted. Files within the
-    retention period in these partitions are not deleted. Set to `""` --
+    retention period in these partitions are not deleted. Set to `""` –
     empty by default.
     """
     additional_options: S3SourceAdditionalOptions | S3SourceAdditionalOptionsDict | None
@@ -966,7 +964,7 @@ class S3CsvSource(_SerdeShape):
     exclusions: list[str] | None = ...
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None = ...
     """
@@ -979,8 +977,8 @@ class S3CsvSource(_SerdeShape):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None = ...
     """
@@ -993,8 +991,8 @@ class S3CsvSource(_SerdeShape):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None = ...
     """
@@ -1006,8 +1004,8 @@ class S3CsvSource(_SerdeShape):
     """Specifies additional connection options."""
     separator: str
     """
-    Specifies the delimiter character. The default is a comma: \",\", but
-    any other character can be specified.
+    Specifies the delimiter character. The default is a comma: ",", but any
+    other character can be specified.
     """
     escaper: str | None = ...
     """
@@ -1069,7 +1067,7 @@ class S3CsvSourceDict(TypedDict, total=False):
     exclusions: Sequence[str] | None
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None
     """
@@ -1082,8 +1080,8 @@ class S3CsvSourceDict(TypedDict, total=False):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None
     """
@@ -1096,8 +1094,8 @@ class S3CsvSourceDict(TypedDict, total=False):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None
     """
@@ -1111,8 +1109,8 @@ class S3CsvSourceDict(TypedDict, total=False):
     """Specifies additional connection options."""
     separator: Required[str]
     """
-    Specifies the delimiter character. The default is a comma: \",\", but
-    any other character can be specified.
+    Specifies the delimiter character. The default is a comma: ",", but any
+    other character can be specified.
     """
     escaper: str | None
     """
@@ -1969,7 +1967,7 @@ class S3JsonSource(_SerdeShape):
     exclusions: list[str] | None = ...
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None = ...
     """
@@ -1982,8 +1980,8 @@ class S3JsonSource(_SerdeShape):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None = ...
     """
@@ -1996,8 +1994,8 @@ class S3JsonSource(_SerdeShape):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None = ...
     """
@@ -2036,7 +2034,7 @@ class S3JsonSourceDict(TypedDict, total=False):
     exclusions: Sequence[str] | None
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None
     """
@@ -2049,8 +2047,8 @@ class S3JsonSourceDict(TypedDict, total=False):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None
     """
@@ -2063,8 +2061,8 @@ class S3JsonSourceDict(TypedDict, total=False):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None
     """
@@ -2106,7 +2104,7 @@ class S3ParquetSource(_SerdeShape):
     exclusions: list[str] | None = ...
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None = ...
     """
@@ -2119,8 +2117,8 @@ class S3ParquetSource(_SerdeShape):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None = ...
     """
@@ -2133,8 +2131,8 @@ class S3ParquetSource(_SerdeShape):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None = ...
     """
@@ -2163,7 +2161,7 @@ class S3ParquetSourceDict(TypedDict, total=False):
     exclusions: Sequence[str] | None
     """
     A string containing a JSON list of Unix-style glob patterns to exclude.
-    For example, \"[\\\"**.pdf\\\"]\" excludes all PDF files.
+    For example, "[\\"**.pdf\\"]" excludes all PDF files.
     """
     group_size: str | None
     """
@@ -2176,8 +2174,8 @@ class S3ParquetSourceDict(TypedDict, total=False):
     """
     Grouping files is turned on by default when the input contains more than
     50,000 files. To turn on grouping with fewer than 50,000 files, set this
-    parameter to \"inPartition\". To disable grouping when there are more
-    than 50,000 files, set this parameter to `"none"`.
+    parameter to "inPartition". To disable grouping when there are more than
+    50,000 files, set this parameter to `"none"`.
     """
     recurse: bool | None
     """
@@ -2190,8 +2188,8 @@ class S3ParquetSourceDict(TypedDict, total=False):
     listing is likely to be consistent. Files with modification timestamps
     falling within the last maxBand milliseconds are tracked specially when
     using JobBookmarks to account for Amazon S3 eventual consistency. Most
-    users don't need to set this option. The default is 900000
-    milliseconds, or 15 minutes.
+    users don't need to set this option. The default is 900000 milliseconds,
+    or 15 minutes.
     """
     max_files_in_band: int | None
     """
@@ -2707,7 +2705,7 @@ class SearchFilterClauseUnknown(_SerdeShape):
 
     tag: str
 
-SearchFilterClause = _Union[
+SearchFilterClause = _typing_Union[
     SearchFilterClauseAndAllFilters
     | SearchFilterClauseOrAnyFilters
     | SearchFilterClauseAttributeFilter
@@ -2739,7 +2737,7 @@ class SearchFilterClauseMapFilterDict(TypedDict):
     map_filter: SearchMapFilter | SearchMapFilterDict
     """A filter on a map attribute's key-value pair."""
 
-SearchFilterClauseDict = _Union[
+SearchFilterClauseDict = _typing_Union[
     SearchFilterClauseAndAllFiltersDict
     | SearchFilterClauseOrAnyFiltersDict
     | SearchFilterClauseAttributeFilterDict
@@ -2777,7 +2775,7 @@ class SearchFilterValueUnknown(_SerdeShape):
 
     tag: str
 
-SearchFilterValue = _Union[
+SearchFilterValue = _typing_Union[
     SearchFilterValueStringValue | SearchFilterValueLongValue | SearchFilterValueUnknown
 ]
 """
@@ -2796,7 +2794,7 @@ class SearchFilterValueLongValueDict(TypedDict):
     long_value: int
     """A long integer filter value."""
 
-SearchFilterValueDict = _Union[
+SearchFilterValueDict = _typing_Union[
     SearchFilterValueStringValueDict | SearchFilterValueLongValueDict
 ]
 """Dictionary form of `SearchFilterValue`, setting exactly one variant."""
@@ -2838,7 +2836,7 @@ class SearchMapFilterValueUnknown(_SerdeShape):
 
     tag: str
 
-SearchMapFilterValue = _Union[
+SearchMapFilterValue = _typing_Union[
     SearchMapFilterValueStringValue | SearchMapFilterValueUnknown
 ]
 """A map filter value. Currently supports string comparison only."""
@@ -2850,11 +2848,8 @@ class SearchMapFilterValueStringValueDict(TypedDict):
     string_value: str
     """A string filter value."""
 
-SearchMapFilterValueDict = _Union[SearchMapFilterValueStringValueDict]
-"""
-Dictionary form of `SearchMapFilterValue`, setting exactly one
-variant.
-"""
+SearchMapFilterValueDict = _typing_Union[SearchMapFilterValueStringValueDict]
+"""Dictionary form of `SearchMapFilterValue`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class SearchResultItem(_SerdeShape):
@@ -2899,7 +2894,7 @@ class SearchTablesInput(_SerdeShape):
     """Dataclass for SearchTablesInput structure."""
 
     catalog_id: str | None = ...
-    """A unique identifier, consisting of ` `*`account_id`*` `."""
+    """A unique identifier, consisting of ` account_id `."""
     next_token: str | None = ...
     """A continuation token, included if this is a continuation call."""
     filters: list[PropertyPredicate] | None = ...
@@ -2937,7 +2932,6 @@ class SearchTablesInput(_SerdeShape):
     your account. The allowable values are `FOREIGN` or `ALL`.
 
     - If set to `FOREIGN`, will search the tables shared with your account.
-
     - If set to `ALL`, will search the tables shared with your account, as
       well as the tables in yor local account.
     """
@@ -2951,7 +2945,7 @@ class SearchTablesInputDict(TypedDict, total=False):
     """Dictionary form of `SearchTablesInput`."""
 
     catalog_id: str | None
-    """A unique identifier, consisting of ` `*`account_id`*` `."""
+    """A unique identifier, consisting of ` account_id `."""
     next_token: str | None
     """A continuation token, included if this is a continuation call."""
     filters: Sequence[PropertyPredicate | PropertyPredicateDict] | None
@@ -2989,7 +2983,6 @@ class SearchTablesInputDict(TypedDict, total=False):
     your account. The allowable values are `FOREIGN` or `ALL`.
 
     - If set to `FOREIGN`, will search the tables shared with your account.
-
     - If set to `ALL`, will search the tables shared with your account, as
       well as the tables in yor local account.
     """
@@ -3210,10 +3203,7 @@ class Session(_SerdeShape):
     execution_time: float | None = ...
     """The total time the session ran for."""
     dpu_seconds: float | None = ...
-    """
-    The DPUs consumed by the session (formula: ExecutionTime *
-    MaxCapacity).
-    """
+    """The DPUs consumed by the session (formula: ExecutionTime * MaxCapacity)."""
     idle_timeout: int | None = ...
     """The number of minutes when idle before the session times out."""
     profile_name: str | None = ...
@@ -3405,8 +3395,8 @@ class SnowflakeNodeData(_SerdeShape):
     """
     Specifies whether automatic query pushdown is enabled. If pushdown is
     enabled, then when a query is run on Spark, if part of the query can be
-    \"pushed down\" to the Snowflake server, it is pushed down. This
-    improves performance of some queries.
+    "pushed down" to the Snowflake server, it is pushed down. This improves
+    performance of some queries.
     """
     table_schema: list[Option] | None = ...
     """
@@ -3497,8 +3487,8 @@ class SnowflakeNodeDataDict(TypedDict, total=False):
     """
     Specifies whether automatic query pushdown is enabled. If pushdown is
     enabled, then when a query is run on Spark, if part of the query can be
-    \"pushed down\" to the Snowflake server, it is pushed down. This
-    improves performance of some queries.
+    "pushed down" to the Snowflake server, it is pushed down. This improves
+    performance of some queries.
     """
     table_schema: Sequence[Option | OptionDict] | None
     """
@@ -3859,7 +3849,7 @@ class SparkSQL(_SerdeShape):
     """
     A list of aliases. An alias allows you to specify what name to use in
     the SQL for a given input. For example, you have a datasource named
-    \"MyDataSource\". If you specify `From` as MyDataSource, and `Alias` as
+    "MyDataSource". If you specify `From` as MyDataSource, and `Alias` as
     SqlName, then in your SQL you can do:
 
     `select * from SqlName`
@@ -3886,7 +3876,7 @@ class SparkSQLDict(TypedDict, total=False):
     """
     A list of aliases. An alias allows you to specify what name to use in
     the SQL for a given input. For example, you have a datasource named
-    \"MyDataSource\". If you specify `From` as MyDataSource, and `Alias` as
+    "MyDataSource". If you specify `From` as MyDataSource, and `Alias` as
     SqlName, then in your SQL you can do:
 
     `select * from SqlName`
@@ -4564,15 +4554,12 @@ class StartJobRunInput(_SerdeShape):
     are running a Python shell job, an Apache Spark ETL job, or an Apache
     Spark streaming ETL job:
 
-    - When you specify a Python shell job
-      (`JobCommand.Name`=\"pythonshell\"), you can allocate either 0.0625 or
-      1 DPU. The default is 0.0625 DPU.
-
-    - When you specify an Apache Spark ETL job
-      (`JobCommand.Name`=\"glueetl\") or Apache Spark streaming ETL job
-      (`JobCommand.Name`=\"gluestreaming\"), you can allocate from 2 to 100
-      DPUs. The default is 10 DPUs. This job type cannot have a fractional
-      DPU allocation.
+    - When you specify a Python shell job (`JobCommand.Name`="pythonshell"),
+      you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.
+    - When you specify an Apache Spark ETL job (`JobCommand.Name`="glueetl")
+      or Apache Spark streaming ETL job (`JobCommand.Name`="gluestreaming"),
+      you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job
+      type cannot have a fractional DPU allocation.
     """
     security_configuration: str | None = ...
     """
@@ -4591,19 +4578,16 @@ class StartJobRunInput(_SerdeShape):
       GB of memory) with 84GB disk, and provides 1 executor per worker. We
       recommend this worker type for low volume streaming jobs. This worker
       type is only available for Glue version 3.0 or later streaming jobs.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB
       of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -4613,7 +4597,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -4623,7 +4606,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -4632,7 +4614,6 @@ class StartJobRunInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -4641,7 +4622,6 @@ class StartJobRunInput(_SerdeShape):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4650,7 +4630,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4659,7 +4638,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4668,7 +4646,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4677,7 +4654,6 @@ class StartJobRunInput(_SerdeShape):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -4797,15 +4773,12 @@ class StartJobRunInputDict(TypedDict, total=False):
     are running a Python shell job, an Apache Spark ETL job, or an Apache
     Spark streaming ETL job:
 
-    - When you specify a Python shell job
-      (`JobCommand.Name`=\"pythonshell\"), you can allocate either 0.0625 or
-      1 DPU. The default is 0.0625 DPU.
-
-    - When you specify an Apache Spark ETL job
-      (`JobCommand.Name`=\"glueetl\") or Apache Spark streaming ETL job
-      (`JobCommand.Name`=\"gluestreaming\"), you can allocate from 2 to 100
-      DPUs. The default is 10 DPUs. This job type cannot have a fractional
-      DPU allocation.
+    - When you specify a Python shell job (`JobCommand.Name`="pythonshell"),
+      you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.
+    - When you specify an Apache Spark ETL job (`JobCommand.Name`="glueetl")
+      or Apache Spark streaming ETL job (`JobCommand.Name`="gluestreaming"),
+      you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job
+      type cannot have a fractional DPU allocation.
     """
     security_configuration: str | None
     """
@@ -4824,19 +4797,16 @@ class StartJobRunInputDict(TypedDict, total=False):
       GB of memory) with 84GB disk, and provides 1 executor per worker. We
       recommend this worker type for low volume streaming jobs. This worker
       type is only available for Glue version 3.0 or later streaming jobs.
-
     - For the `G.1X` worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB
       of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.2X` worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB
       of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for workloads such as data transforms,
       joins, and queries, to offers a scalable and cost effective way to run
       most jobs.
-
     - For the `G.4X` worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB
       of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -4846,7 +4816,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.8X` worker type, each worker maps to 8 DPU (32 vCPUs, 128
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs whose workloads contain your most
@@ -4856,7 +4825,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.12X` worker type, each worker maps to 12 DPU (48 vCPUs, 192
       GB of memory) with 768GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -4865,7 +4833,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `G.16X` worker type, each worker maps to 16 DPU (64 vCPUs, 256
       GB of memory) with 1024GB disk, and provides 1 executor per worker. We
       recommend this worker type for jobs with very large workloads. This
@@ -4874,7 +4841,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       see [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.1X` worker type, each worker maps to 1 M-DPU (4 vCPUs, 32
       GB of memory) with 94GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4883,7 +4849,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.2X` worker type, each worker maps to 2 M-DPU (8 vCPUs, 64
       GB of memory) with 138GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4892,7 +4857,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.4X` worker type, each worker maps to 4 M-DPU (16 vCPUs, 128
       GB of memory) with 256GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4901,7 +4865,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `R.8X` worker type, each worker maps to 8 M-DPU (32 vCPUs, 256
       GB of memory) with 512GB disk, and provides 1 executor per worker. We
       recommend this worker type for memory-intensive workloads. This worker
@@ -4910,7 +4873,6 @@ class StartJobRunInputDict(TypedDict, total=False):
       [Configuring job properties for Spark
       jobs](https://docs.aws.amazon.com/glue/latest/dg/add-job.html) in the
       developer guide.
-
     - For the `Z.2X` worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB
       of memory) with 128 GB disk, and provides up to 8 Ray workers based on
       the autoscaler.
@@ -6306,10 +6268,8 @@ class TableOptimizer(_SerdeShape):
     The type of table optimizer. The valid values are:
 
     - `compaction`: for managing compaction with a table optimizer.
-
     - `retention`: for managing the retention of snapshot with a table
       optimizer.
-
     - `orphan_file_deletion`: for managing the deletion of orphan files with
       a table optimizer.
     """
@@ -6437,14 +6397,12 @@ class TableOptimizerRun(_SerdeShape):
     - `binpack`: Combines small files into larger files, typically targeting
       sizes over 100MB, while applying any pending deletes. This is the
       recommended compaction strategy for most use cases.
-
     - `sort`: Organizes data based on specified columns which are sorted
       hierarchically during compaction, improving query performance for
       filtered operations. This strategy is recommended when your queries
       frequently filter on specific columns. To use this strategy, you must
       first define a sort order in your Iceberg table properties using the
       `sort_order` table property.
-
     - `z-order`: Optimizes data organization by blending multiple attributes
       into a single scalar value that can be used for sorting, allowing
       efficient querying across multiple dimensions. This strategy is
@@ -6485,7 +6443,7 @@ class TableOptimizerVpcConfigurationUnknown(_SerdeShape):
 
     tag: str
 
-TableOptimizerVpcConfiguration = _Union[
+TableOptimizerVpcConfiguration = _typing_Union[
     TableOptimizerVpcConfigurationGlueConnectionName
     | TableOptimizerVpcConfigurationUnknown
 ]
@@ -6508,12 +6466,12 @@ class TableOptimizerVpcConfigurationGlueConnectionNameDict(TypedDict):
     optimizer.
     """
 
-TableOptimizerVpcConfigurationDict = _Union[
+TableOptimizerVpcConfigurationDict = _typing_Union[
     TableOptimizerVpcConfigurationGlueConnectionNameDict
 ]
 """
-Dictionary form of `TableOptimizerVpcConfiguration`, setting exactly
-one variant.
+Dictionary form of `TableOptimizerVpcConfiguration`, setting exactly one
+variant.
 """
 
 class TableResourceShareType(UnknownEnumMixin, StrEnum):
@@ -6556,7 +6514,7 @@ class TableStatus(_SerdeShape):
     """
     error: ErrorDetail | None = ...
     """
-    An error that will only appear when the state is \"FAILED\". This is a
+    An error that will only appear when the state is "FAILED". This is a
     parent level exception message, there may be different `Error`s for each
     dialect.
     """
@@ -6747,7 +6705,7 @@ class TargetTableConfig(_SerdeShape):
     unnest_spec: str | None = ...
     """
     Specifies how nested objects are flattened to top-level elements. Valid
-    values are: \"TOPLEVEL\", \"FULL\", or \"NOUNNEST\".
+    values are: "TOPLEVEL", "FULL", or "NOUNNEST".
     """
     partition_spec: list[IntegrationPartition] | None = ...
     """Determines the file layout on the target."""
@@ -6762,7 +6720,7 @@ class TargetTableConfigDict(TypedDict, total=False):
     unnest_spec: str | None
     """
     Specifies how nested objects are flattened to top-level elements. Valid
-    values are: \"TOPLEVEL\", \"FULL\", or \"NOUNNEST\".
+    values are: "TOPLEVEL", "FULL", or "NOUNNEST".
     """
     partition_spec: Sequence[IntegrationPartition | IntegrationPartitionDict] | None
     """Determines the file layout on the target."""
@@ -6917,9 +6875,7 @@ class TestConnectionInput(_SerdeShape):
 
     - Required: All of (`HOST`, `PORT`, `JDBC_ENGINE`) or
       `JDBC_CONNECTION_URL`.
-
     - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
-
     - Optional: `JDBC_ENFORCE_SSL`, `CUSTOM_JDBC_CERT`,
       `CUSTOM_JDBC_CERT_STRING`, `SKIP_CUSTOM_JDBC_CERT_VALIDATION`. These
       parameters are used to configure SSL with JDBC.
@@ -6950,9 +6906,7 @@ class TestConnectionInputDict(TypedDict, total=False):
 
     - Required: All of (`HOST`, `PORT`, `JDBC_ENGINE`) or
       `JDBC_CONNECTION_URL`.
-
     - Required: All of (`USERNAME`, `PASSWORD`) or `SECRET_ID`.
-
     - Optional: `JDBC_ENFORCE_SSL`, `CUSTOM_JDBC_CERT`,
       `CUSTOM_JDBC_CERT_STRING`, `SKIP_CUSTOM_JDBC_CERT_VALIDATION`. These
       parameters are used to configure SSL with JDBC.
@@ -7181,7 +7135,7 @@ class TransformFilterCriteria(_SerdeShape):
     """
     Filters the list of machine learning transforms by the last known status
     of the transforms (to indicate whether a transform can be used or not).
-    One of \"NOT_READY\", \"READY\", or \"DELETING\".
+    One of "NOT_READY", "READY", or "DELETING".
     """
     glue_version: str | None = ...
     """
@@ -7202,11 +7156,11 @@ class TransformFilterCriteria(_SerdeShape):
     """Filter on transforms last modified after this date."""
     schema: list[SchemaColumn] | None = ...
     """
-    Filters on datasets with a specific schema. The
-    `Map``<column, type>`{=html} object is an array of key-value pairs
-    representing the schema this transform accepts, where `Column` is the
-    name of a column, and `Type` is the type of the data such as an integer
-    or string. Has an upper bound of 100 columns.
+    Filters on datasets with a specific schema. The `Map<Column, Type>`
+    object is an array of key-value pairs representing the schema this
+    transform accepts, where `Column` is the name of a column, and `Type` is
+    the type of the data such as an integer or string. Has an upper bound of
+    100 columns.
     """
 
 class TransformFilterCriteriaDict(TypedDict, total=False):
@@ -7226,7 +7180,7 @@ class TransformFilterCriteriaDict(TypedDict, total=False):
     """
     Filters the list of machine learning transforms by the last known status
     of the transforms (to indicate whether a transform can be used or not).
-    One of \"NOT_READY\", \"READY\", or \"DELETING\".
+    One of "NOT_READY", "READY", or "DELETING".
     """
     glue_version: str | None
     """
@@ -7247,11 +7201,11 @@ class TransformFilterCriteriaDict(TypedDict, total=False):
     """Filter on transforms last modified after this date."""
     schema: Sequence[SchemaColumn | SchemaColumnDict] | None
     """
-    Filters on datasets with a specific schema. The
-    `Map``<column, type>`{=html} object is an array of key-value pairs
-    representing the schema this transform accepts, where `Column` is the
-    name of a column, and `Type` is the type of the data such as an integer
-    or string. Has an upper bound of 100 columns.
+    Filters on datasets with a specific schema. The `Map<Column, Type>`
+    object is an array of key-value pairs representing the schema this
+    transform accepts, where `Column` is the name of a column, and `Type` is
+    the type of the data such as an integer or string. Has an upper bound of
+    100 columns.
     """
 
 @dataclass(kw_only=True)

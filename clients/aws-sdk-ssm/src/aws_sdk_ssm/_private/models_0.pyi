@@ -193,7 +193,7 @@ class AddTagsToResourceInput(_SerdeShape):
     Note:
         The `ManagedInstance` type for this API operation is for on-premises
         managed nodes. You must specify the name of the managed node in the
-        following format: `mi-`*`ID_number`*` `. For example, `mi-1a2b3c4d5e6f`.
+        following format: `mi-ID_number `. For example, `mi-1a2b3c4d5e6f`.
     """
     resource_id: str | None = ...
     """
@@ -223,8 +223,8 @@ class AddTagsToResourceInput(_SerdeShape):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. You must specify the name of the managed node
-        in the following format: `mi-`*`ID_number`*` `. For example,
+        on-premises managed nodes. You must specify the name of the managed
+        node in the following format: `mi-ID_number `. For example,
         `mi-1a2b3c4d5e6f`.
     """
     tags: list[Tag] | None = ...
@@ -245,7 +245,7 @@ class AddTagsToResourceInputDict(TypedDict, total=False):
     Note:
         The `ManagedInstance` type for this API operation is for on-premises
         managed nodes. You must specify the name of the managed node in the
-        following format: `mi-`*`ID_number`*` `. For example, `mi-1a2b3c4d5e6f`.
+        following format: `mi-ID_number `. For example, `mi-1a2b3c4d5e6f`.
     """
     resource_id: Required[str]
     """
@@ -275,8 +275,8 @@ class AddTagsToResourceInputDict(TypedDict, total=False):
 
     Note:
         The `ManagedInstance` type for this API operation is only for
-        on-premises managed nodes. You must specify the name of the managed node
-        in the following format: `mi-`*`ID_number`*` `. For example,
+        on-premises managed nodes. You must specify the name of the managed
+        node in the following format: `mi-ID_number `. For example,
         `mi-1a2b3c4d5e6f`.
     """
     tags: Required[Sequence[Tag | TagDict]]
@@ -322,7 +322,7 @@ class AlarmConfiguration(_SerdeShape):
     ignore_poll_alarm_failure: bool | None = ...
     """
     When this value is *true*, your automation or command continues to run
-    in cases where we can't retrieve alarm status information from
+    in cases where we can’t retrieve alarm status information from
     CloudWatch. In cases where we successfully retrieve an alarm status of
     OK or INSUFFICIENT_DATA, the automation or command continues to run,
     regardless of this value. Default is *false*.
@@ -336,7 +336,7 @@ class AlarmConfigurationDict(TypedDict, total=False):
     ignore_poll_alarm_failure: bool | None
     """
     When this value is *true*, your automation or command continues to run
-    in cases where we can't retrieve alarm status information from
+    in cases where we can’t retrieve alarm status information from
     CloudWatch. In cases where we successfully retrieve an alarm status of
     OK or INSUFFICIENT_DATA, the automation or command continues to run,
     regardless of this value. Default is *false*.
@@ -485,12 +485,12 @@ class Association(_SerdeShape):
 
     Warning:
         State Manager doesn't support running associations that use a new
-        version of a document if that document is shared from another account.
-        State Manager always runs the `default` version of a document if shared
-        from another account, even though the Systems Manager console shows that
-        a new version was processed. If you want to run an association using a
-        new version of a document shared form another account, you must set the
-        document version to `default`.
+        version of a document if that document is shared from another
+        account. State Manager always runs the `default` version of a
+        document if shared from another account, even though the Systems
+        Manager console shows that a new version was processed. If you want
+        to run an association using a new version of a document shared form
+        another account, you must set the document version to `default`.
     """
     targets: list[Target] | None = ...
     """
@@ -641,8 +641,8 @@ class AssociationDescription(_SerdeShape):
     By default, when you create a new associations, the system runs it
     immediately after it is created and then according to the schedule you
     specified. Specify this option if you don't want an association to run
-    immediately after you create it. This parameter isn't supported for
-    rate expressions.
+    immediately after you create it. This parameter isn't supported for rate
+    expressions.
     """
     calendar_names: list[str] | None = ...
     """
@@ -1022,8 +1022,8 @@ class AssociationVersionInfo(_SerdeShape):
     By default, when you create new associations, the system runs it
     immediately after it is created and then according to the schedule you
     specified. Specify this option if you don't want an association to run
-    immediately after you create it. This parameter isn't supported for
-    rate expressions.
+    immediately after you create it. This parameter isn't supported for rate
+    expressions.
     """
     calendar_names: list[str] | None = ...
     """
@@ -1147,7 +1147,9 @@ class AttachmentsSource(_SerdeShape):
       the full SSM document ARN must be specified instead of the document
       name only. For example:
 
-      `"Values": [ "arn:aws:ssm:us-east-2:111122223333:document/OtherAccountDocument/3/their-file.py" ]`
+      `"Values": [
+    "arn:aws:ssm:us-east-2:111122223333:document/OtherAccountDocument/3/their-file.py"
+    ]`
     """
     name: str | None = ...
     """The name of the document attachment file."""
@@ -1187,7 +1189,9 @@ class AttachmentsSourceDict(TypedDict, total=False):
       the full SSM document ARN must be specified instead of the document
       name only. For example:
 
-      `"Values": [ "arn:aws:ssm:us-east-2:111122223333:document/OtherAccountDocument/3/their-file.py" ]`
+      `"Values": [
+    "arn:aws:ssm:us-east-2:111122223333:document/OtherAccountDocument/3/their-file.py"
+    ]`
     """
     name: str | None
     """The name of the document attachment file."""
@@ -1352,7 +1356,8 @@ class AutomationExecution(_SerdeShape):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     ops_item_id: str | None = ...
     """
@@ -1604,7 +1609,8 @@ class AutomationExecutionMetadata(_SerdeShape):
 
     Note:
         The Automation runbooks specified for the runbook workflow can't run
-        until all required approvals for the change request have been received.
+        until all required approvals for the change request have been
+        received.
     """
     ops_item_id: str | None = ...
     """
@@ -1642,11 +1648,9 @@ class AutomationExecutionPreview(_SerdeShape):
 
     - `Mutating`: The runbook step would make changes to the targets through
       actions that create, modify, or delete resources.
-
     - `Non_Mutating`: The runbook step would retrieve data about resources
       but not make changes to them. This category generally includes
       `Describe*`, `List*`, `Get*`, and similar read-only API actions.
-
     - `Undetermined`: An undetermined step invokes executions performed by
       another orchestration service like Lambda, Step Functions, or Amazon
       Web Services Systems Manager Run Command. An undetermined step might
@@ -1901,7 +1905,7 @@ class CalendarState(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class CancelCommandInput(_SerdeShape):
-    """"""
+    """Dataclass for CancelCommandInput structure."""
 
     command_id: str | None = ...
     """The ID of the command you want to cancel."""
@@ -2154,7 +2158,7 @@ class CloudWatchOutputConfig(_SerdeShape):
     Manager automatically creates a log group for you. The log group uses
     the following naming format:
 
-    `aws/ssm/`*`SystemsManagerDocumentName`*` `
+    `aws/ssm/SystemsManagerDocumentName `
     """
     cloud_watch_output_enabled: bool | None = ...
     """Enables Systems Manager to send command output to CloudWatch Logs."""
@@ -2169,7 +2173,7 @@ class CloudWatchOutputConfigDict(TypedDict, total=False):
     Manager automatically creates a log group for you. The log group uses
     the following naming format:
 
-    `aws/ssm/`*`SystemsManagerDocumentName`*` `
+    `aws/ssm/SystemsManagerDocumentName `
     """
     cloud_watch_output_enabled: bool | None
     """Enables Systems Manager to send command output to CloudWatch Logs."""
@@ -2227,36 +2231,27 @@ class Command(_SerdeShape):
     can be one of the following values:
 
     - Pending: The command hasn't been sent to any managed nodes.
-
     - In Progress: The command has been sent to at least one managed node
       but hasn't reached a final state on all managed nodes.
-
     - Success: The command successfully ran on all invocations. This is a
       terminal state.
-
     - Delivery Timed Out: The value of MaxErrors or more command invocations
       shows a status of Delivery Timed Out. This is a terminal state.
-
     - Execution Timed Out: The value of MaxErrors or more command
       invocations shows a status of Execution Timed Out. This is a terminal
       state.
-
     - Failed: The value of MaxErrors or more command invocations shows a
       status of Failed. This is a terminal state.
-
     - Incomplete: The command was attempted on all managed nodes and one or
       more invocations doesn't have a value of Success but not enough
       invocations failed for the status to be Failed. This is a terminal
       state.
-
     - Cancelled: The command was terminated before it was completed. This is
       a terminal state.
-
     - Rate Exceeded: The number of managed nodes targeted by the command
       exceeded the account limit for pending invocations. The system has
       canceled the command before running it on any managed node. This is a
       terminal state.
-
     - Delayed: The system attempted to send the command to the managed node
       but wasn't successful. The system retries again.
     """
@@ -2339,8 +2334,8 @@ class CommandFilter(_SerdeShape):
     Describes a command filter.
 
     Note:
-        A managed node ID can't be specified when a command status is `Pending`
-        because the command hasn't run on the node yet.
+        A managed node ID can't be specified when a command status is
+        `Pending` because the command hasn't run on the node yet.
     """
 
     key: str
@@ -2370,55 +2365,32 @@ class CommandFilter(_SerdeShape):
       The status values you can specify for `ListCommands` are:
 
       - `Pending`
-
       - `InProgress`
-
       - `Success`
-
       - `Cancelled`
-
       - `Failed`
-
       - `TimedOut` (this includes both Delivery and Execution time outs)
-
       - `AccessDenied`
-
       - `DeliveryTimedOut`
-
       - `ExecutionTimedOut`
-
       - `Incomplete`
-
       - `NoInstancesInTag`
-
       - `LimitExceeded`
 
       The status values you can specify for `ListCommandInvocations` are:
 
       - `Pending`
-
       - `InProgress`
-
       - `Delayed`
-
       - `Success`
-
       - `Cancelled`
-
       - `Failed`
-
       - `TimedOut` (this includes both Delivery and Execution time outs)
-
       - `AccessDenied`
-
       - `DeliveryTimedOut`
-
       - `ExecutionTimedOut`
-
       - `Undeliverable`
-
       - `InvalidPlatform`
-
       - `Terminated`
 
     - **DocumentName**: Specify name of the Amazon Web Services Systems
@@ -2432,7 +2404,6 @@ class CommandFilter(_SerdeShape):
 
       - `Executing`: Returns a list of command executions that are currently
         still running.
-
       - `Complete`: Returns a list of command executions that have already
         completed.
     """
@@ -2467,55 +2438,32 @@ class CommandFilterDict(TypedDict, total=False):
       The status values you can specify for `ListCommands` are:
 
       - `Pending`
-
       - `InProgress`
-
       - `Success`
-
       - `Cancelled`
-
       - `Failed`
-
       - `TimedOut` (this includes both Delivery and Execution time outs)
-
       - `AccessDenied`
-
       - `DeliveryTimedOut`
-
       - `ExecutionTimedOut`
-
       - `Incomplete`
-
       - `NoInstancesInTag`
-
       - `LimitExceeded`
 
       The status values you can specify for `ListCommandInvocations` are:
 
       - `Pending`
-
       - `InProgress`
-
       - `Delayed`
-
       - `Success`
-
       - `Cancelled`
-
       - `Failed`
-
       - `TimedOut` (this includes both Delivery and Execution time outs)
-
       - `AccessDenied`
-
       - `DeliveryTimedOut`
-
       - `ExecutionTimedOut`
-
       - `Undeliverable`
-
       - `InvalidPlatform`
-
       - `Terminated`
 
     - **DocumentName**: Specify name of the Amazon Web Services Systems
@@ -2529,7 +2477,6 @@ class CommandFilterDict(TypedDict, total=False):
 
       - `Executing`: Returns a list of command executions that are currently
         still running.
-
       - `Complete`: Returns a list of command executions that have already
         completed.
     """
@@ -2584,43 +2531,34 @@ class CommandInvocation(_SerdeShape):
     can be one of the following values:
 
     - Pending: The command hasn't been sent to the managed node.
-
     - In Progress: The command has been sent to the managed node but hasn't
       reached a terminal state.
-
     - Success: The execution of the command or plugin was successfully
       completed. This is a terminal state.
-
     - Delivery Timed Out: The command wasn't delivered to the managed node
       before the delivery timeout expired. Delivery timeouts don't count
-      against the parent command's `MaxErrors` limit, but they do
-      contribute to whether the parent command status is Success or
-      Incomplete. This is a terminal state.
-
+      against the parent command's `MaxErrors` limit, but they do contribute
+      to whether the parent command status is Success or Incomplete. This is
+      a terminal state.
     - Execution Timed Out: Command execution started on the managed node,
       but the execution wasn't complete before the execution timeout
       expired. Execution timeouts count against the `MaxErrors` limit of the
       parent command. This is a terminal state.
-
     - Failed: The command wasn't successful on the managed node. For a
-      plugin, this indicates that the result code wasn't zero. For a
-      command invocation, this indicates that the result code for one or
-      more plugins wasn't zero. Invocation failures count against the
-      `MaxErrors` limit of the parent command. This is a terminal state.
-
+      plugin, this indicates that the result code wasn't zero. For a command
+      invocation, this indicates that the result code for one or more
+      plugins wasn't zero. Invocation failures count against the `MaxErrors`
+      limit of the parent command. This is a terminal state.
     - Cancelled: The command was terminated before it was completed. This is
       a terminal state.
-
-    - Undeliverable: The command can't be delivered to the managed node.
-      The managed node might not exist or might not be responding.
-      Undeliverable invocations don't count against the parent command's
-      MaxErrors limit and don't contribute to whether the parent command
-      status is Success or Incomplete. This is a terminal state.
-
+    - Undeliverable: The command can't be delivered to the managed node. The
+      managed node might not exist or might not be responding. Undeliverable
+      invocations don't count against the parent command's MaxErrors limit
+      and don't contribute to whether the parent command status is Success
+      or Incomplete. This is a terminal state.
     - Terminated: The parent command exceeded its MaxErrors limit and
       subsequent command invocations were canceled by the system. This is a
       terminal state.
-
     - Delayed: The system attempted to send the command to the managed node
       but wasn't successful. The system retries again.
     """
@@ -2695,39 +2633,31 @@ class CommandPlugin(_SerdeShape):
     can be one of the following values:
 
     - Pending: The command hasn't been sent to the managed node.
-
     - In Progress: The command has been sent to the managed node but hasn't
       reached a terminal state.
-
     - Success: The execution of the command or plugin was successfully
       completed. This is a terminal state.
-
     - Delivery Timed Out: The command wasn't delivered to the managed node
       before the delivery timeout expired. Delivery timeouts don't count
-      against the parent command's `MaxErrors` limit, but they do
-      contribute to whether the parent command status is Success or
-      Incomplete. This is a terminal state.
-
+      against the parent command's `MaxErrors` limit, but they do contribute
+      to whether the parent command status is Success or Incomplete. This is
+      a terminal state.
     - Execution Timed Out: Command execution started on the managed node,
       but the execution wasn't complete before the execution timeout
       expired. Execution timeouts count against the `MaxErrors` limit of the
       parent command. This is a terminal state.
-
     - Failed: The command wasn't successful on the managed node. For a
-      plugin, this indicates that the result code wasn't zero. For a
-      command invocation, this indicates that the result code for one or
-      more plugins wasn't zero. Invocation failures count against the
-      MaxErrors limit of the parent command. This is a terminal state.
-
+      plugin, this indicates that the result code wasn't zero. For a command
+      invocation, this indicates that the result code for one or more
+      plugins wasn't zero. Invocation failures count against the MaxErrors
+      limit of the parent command. This is a terminal state.
     - Cancelled: The command was terminated before it was completed. This is
       a terminal state.
-
-    - Undeliverable: The command can't be delivered to the managed node.
-      The managed node might not exist, or it might not be responding.
+    - Undeliverable: The command can't be delivered to the managed node. The
+      managed node might not exist, or it might not be responding.
       Undeliverable invocations don't count against the parent command's
       MaxErrors limit, and they don't contribute to whether the parent
       command status is Success or Incomplete. This is a terminal state.
-
     - Terminated: The parent command exceeded its MaxErrors limit and
       subsequent command invocations were canceled by the system. This is a
       terminal state.
@@ -2827,10 +2757,10 @@ class ComplianceExecutionSummary(_SerdeShape):
     Warning:
         For State Manager associations, this timestamp represents when the
         compliance status was captured and reported by the Systems Manager
-        service, not when the underlying association was actually executed on
-        the managed node. To track actual association execution times, use the
-        DescribeAssociationExecutionTargets command or check the association
-        execution history in the Systems Manager console.
+        service, not when the underlying association was actually executed
+        on the managed node. To track actual association execution times,
+        use the DescribeAssociationExecutionTargets command or check the
+        association execution history in the Systems Manager console.
     """
     execution_id: str | None = ...
     """
@@ -2852,10 +2782,10 @@ class ComplianceExecutionSummaryDict(TypedDict, total=False):
     Warning:
         For State Manager associations, this timestamp represents when the
         compliance status was captured and reported by the Systems Manager
-        service, not when the underlying association was actually executed on
-        the managed node. To track actual association execution times, use the
-        DescribeAssociationExecutionTargets command or check the association
-        execution history in the Systems Manager console.
+        service, not when the underlying association was actually executed
+        on the managed node. To track actual association execution times,
+        use the DescribeAssociationExecutionTargets command or check the
+        association execution history in the Systems Manager console.
     """
     execution_id: str | None
     """
@@ -2917,15 +2847,15 @@ class ComplianceItem(_SerdeShape):
 
     Warning:
         For State Manager associations, the `ExecutionTime` value represents
-        when the compliance status was captured and aggregated by the Systems
-        Manager service, not necessarily when the underlying association was
-        executed on the managed node. State Manager updates compliance status
-        for all associations on an instance whenever any association executes,
-        which means multiple associations may show the same execution time even
-        if they were executed at different times.
+        when the compliance status was captured and aggregated by the
+        Systems Manager service, not necessarily when the underlying
+        association was executed on the managed node. State Manager updates
+        compliance status for all associations on an instance whenever any
+        association executes, which means multiple associations may show the
+        same execution time even if they were executed at different times.
     """
     details: dict[str, str] | None = ...
-    """A \"Key\": \"Value\" tag combination for the compliance item."""
+    """A "Key": "Value" tag combination for the compliance item."""
 
 @dataclass(kw_only=True)
 class ComplianceItemEntry(_SerdeShape):
@@ -2954,7 +2884,7 @@ class ComplianceItemEntry(_SerdeShape):
     NON_COMPLIANT.
     """
     details: dict[str, str] | None = ...
-    """A \"Key\": \"Value\" tag combination for the compliance item."""
+    """A "Key": "Value" tag combination for the compliance item."""
 
 class ComplianceItemEntryDict(TypedDict, total=False):
     """Dictionary form of `ComplianceItemEntry`."""
@@ -2982,7 +2912,7 @@ class ComplianceItemEntryDict(TypedDict, total=False):
     NON_COMPLIANT.
     """
     details: Mapping[str, str] | None
-    """A \"Key\": \"Value\" tag combination for the compliance item."""
+    """A "Key": "Value" tag combination for the compliance item."""
 
 class ComplianceQueryOperatorType(UnknownEnumMixin, StrEnum):
     EQUAL = "EQUAL"
@@ -3107,10 +3037,7 @@ class ConfigurationTargetsSubscriptionsDict(TypedDict):
     """A list of Azure subscriptions to target."""
 
 ConfigurationTargetsDict = Union[ConfigurationTargetsSubscriptionsDict]
-"""
-Dictionary form of `ConfigurationTargets`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ConfigurationTargets`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ConflictException(ServiceError, _SerdeShape):
@@ -3174,9 +3101,9 @@ class CreateActivationInput(_SerdeShape):
     expiration_date: datetime | None = ...
     """
     The date by which this activation request should expire, in timestamp
-    format, such as \"2024-07-07T00:00:00\". You can specify a date up to 30
-    days in advance. If you don't provide an expiration date, the
-    activation code expires in 24 hours.
+    format, such as "2024-07-07T00:00:00". You can specify a date up to 30
+    days in advance. If you don't provide an expiration date, the activation
+    code expires in 24 hours.
     """
     tags: list[Tag] | None = ...
     """
@@ -3188,23 +3115,22 @@ class CreateActivationInput(_SerdeShape):
     following key-value pairs:
 
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Warning:
         When you install SSM Agent on your on-premises servers and VMs, you
-        specify an activation ID and code. When you specify the activation ID
-        and code, tags assigned to the activation are automatically applied to
-        the on-premises servers or VMs.
+        specify an activation ID and code. When you specify the activation
+        ID and code, tags assigned to the activation are automatically
+        applied to the on-premises servers or VMs.
 
     You can't add tags to or delete tags from an existing activation. You
     can tag your on-premises servers, edge devices, and VMs after they
     connect to Systems Manager for the first time and are assigned a managed
     node ID. This means they are listed in the Amazon Web Services Systems
-    Manager console with an ID that is prefixed with \"mi-\". For
-    information about how to add tags to your managed nodes, see
-    AddTagsToResource. For information about how to remove tags from your
-    managed nodes, see RemoveTagsFromResource.
+    Manager console with an ID that is prefixed with "mi-". For information
+    about how to add tags to your managed nodes, see AddTagsToResource. For
+    information about how to remove tags from your managed nodes, see
+    RemoveTagsFromResource.
     """
     registration_metadata: list[RegistrationMetadataItem] | None = ...
     """Reserved for internal use."""
@@ -3251,9 +3177,9 @@ class CreateActivationInputDict(TypedDict, total=False):
     expiration_date: datetime | None
     """
     The date by which this activation request should expire, in timestamp
-    format, such as \"2024-07-07T00:00:00\". You can specify a date up to 30
-    days in advance. If you don't provide an expiration date, the
-    activation code expires in 24 hours.
+    format, such as "2024-07-07T00:00:00". You can specify a date up to 30
+    days in advance. If you don't provide an expiration date, the activation
+    code expires in 24 hours.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -3265,23 +3191,22 @@ class CreateActivationInputDict(TypedDict, total=False):
     following key-value pairs:
 
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Warning:
         When you install SSM Agent on your on-premises servers and VMs, you
-        specify an activation ID and code. When you specify the activation ID
-        and code, tags assigned to the activation are automatically applied to
-        the on-premises servers or VMs.
+        specify an activation ID and code. When you specify the activation
+        ID and code, tags assigned to the activation are automatically
+        applied to the on-premises servers or VMs.
 
     You can't add tags to or delete tags from an existing activation. You
     can tag your on-premises servers, edge devices, and VMs after they
     connect to Systems Manager for the first time and are assigned a managed
     node ID. This means they are listed in the Amazon Web Services Systems
-    Manager console with an ID that is prefixed with \"mi-\". For
-    information about how to add tags to your managed nodes, see
-    AddTagsToResource. For information about how to remove tags from your
-    managed nodes, see RemoveTagsFromResource.
+    Manager console with an ID that is prefixed with "mi-". For information
+    about how to add tags to your managed nodes, see AddTagsToResource. For
+    information about how to remove tags from your managed nodes, see
+    RemoveTagsFromResource.
     """
     registration_metadata: (
         Sequence[RegistrationMetadataItem | RegistrationMetadataItemDict] | None
@@ -3331,8 +3256,8 @@ class CreateAssociationBatchInput(_SerdeShape):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 class CreateAssociationBatchInputDict(TypedDict, total=False):
@@ -3359,8 +3284,8 @@ class CreateAssociationBatchInputDict(TypedDict, total=False):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 @dataclass(kw_only=True)
@@ -3398,7 +3323,7 @@ class CreateAssociationBatchRequestEntry(_SerdeShape):
     Services accounts, you must specify the complete SSM document ARN, in
     the following format:
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:aws:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -3413,14 +3338,14 @@ class CreateAssociationBatchRequestEntry(_SerdeShape):
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     parameters: dict[str, list[str]] | None = ...
     """A description of the parameters for a document."""
@@ -3538,11 +3463,9 @@ class CreateAssociationBatchRequestEntry(_SerdeShape):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateAssociationBatchRequestEntry.html#systemsmanager-Type-CreateAssociationBatchRequestEntry-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is created, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      created, but only according to the specified schedule.
     """
     target_maps: list[dict[str, list[str]]] | None = ...
     """
@@ -3570,7 +3493,7 @@ class CreateAssociationBatchRequestEntryDict(TypedDict, total=False):
     Services accounts, you must specify the complete SSM document ARN, in
     the following format:
 
-    `arn:aws:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:aws:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -3585,14 +3508,14 @@ class CreateAssociationBatchRequestEntryDict(TypedDict, total=False):
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     parameters: Mapping[str, Sequence[str]] | None
     """A description of the parameters for a document."""
@@ -3712,11 +3635,9 @@ class CreateAssociationBatchRequestEntryDict(TypedDict, total=False):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateAssociationBatchRequestEntry.html#systemsmanager-Type-CreateAssociationBatchRequestEntry-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is created, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      created, but only according to the specified schedule.
     """
     target_maps: Sequence[Mapping[str, Sequence[str]]] | None
     """
@@ -3746,7 +3667,7 @@ class CreateAssociationInput(_SerdeShape):
     from other Amazon Web Services accounts, you must specify the complete
     SSM document ARN, in the following format:
 
-    `arn:`*`partition`*`:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:partition:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -3763,26 +3684,26 @@ class CreateAssociationInput(_SerdeShape):
 
     Warning:
         State Manager doesn't support running associations that use a new
-        version of a document if that document is shared from another account.
-        State Manager always runs the `default` version of a document if shared
-        from another account, even though the Systems Manager console shows that
-        a new version was processed. If you want to run an association using a
-        new version of a document shared form another account, you must set the
-        document version to `default`.
+        version of a document if that document is shared from another
+        account. State Manager always runs the `default` version of a
+        document if shared from another account, even though the Systems
+        Manager console shows that a new version was processed. If you want
+        to run an association using a new version of a document shared form
+        another account, you must set the document version to `default`.
     """
     instance_id: str | None = ...
     """
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     parameters: dict[str, list[str]] | None = ...
     """The parameters for the runtime configuration of the document."""
@@ -3858,8 +3779,8 @@ class CreateAssociationInput(_SerdeShape):
 
     In `MANUAL` mode, you must specify the `AssociationId` as a parameter
     for the PutComplianceItems API operation. In this case, compliance data
-    isn't managed by State Manager. It is managed by your direct call to
-    the PutComplianceItems API operation.
+    isn't managed by State Manager. It is managed by your direct call to the
+    PutComplianceItems API operation.
 
     By default, all associations use `AUTO` mode.
     """
@@ -3930,11 +3851,9 @@ class CreateAssociationInput(_SerdeShape):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateAssociation.html#systemsmanager-CreateAssociation-request-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is created, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      created, but only according to the specified schedule.
     """
     target_maps: list[dict[str, list[str]]] | None = ...
     """
@@ -3969,8 +3888,8 @@ class CreateAssociationInput(_SerdeShape):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 class CreateAssociationInputDict(TypedDict, total=False):
@@ -3989,7 +3908,7 @@ class CreateAssociationInputDict(TypedDict, total=False):
     from other Amazon Web Services accounts, you must specify the complete
     SSM document ARN, in the following format:
 
-    `arn:`*`partition`*`:ssm:`*`region`*`:`*`account-id`*`:document/`*`document-name`*` `
+    `arn:partition:ssm:region:account-id:document/document-name `
 
     For example:
 
@@ -4006,26 +3925,26 @@ class CreateAssociationInputDict(TypedDict, total=False):
 
     Warning:
         State Manager doesn't support running associations that use a new
-        version of a document if that document is shared from another account.
-        State Manager always runs the `default` version of a document if shared
-        from another account, even though the Systems Manager console shows that
-        a new version was processed. If you want to run an association using a
-        new version of a document shared form another account, you must set the
-        document version to `default`.
+        version of a document if that document is shared from another
+        account. State Manager always runs the `default` version of a
+        document if shared from another account, even though the Systems
+        Manager console shows that a new version was processed. If you want
+        to run an association using a new version of a document shared form
+        another account, you must set the document version to `default`.
     """
     instance_id: str | None
     """
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     parameters: Mapping[str, Sequence[str]] | None
     """The parameters for the runtime configuration of the document."""
@@ -4103,8 +4022,8 @@ class CreateAssociationInputDict(TypedDict, total=False):
 
     In `MANUAL` mode, you must specify the `AssociationId` as a parameter
     for the PutComplianceItems API operation. In this case, compliance data
-    isn't managed by State Manager. It is managed by your direct call to
-    the PutComplianceItems API operation.
+    isn't managed by State Manager. It is managed by your direct call to the
+    PutComplianceItems API operation.
 
     By default, all associations use `AUTO` mode.
     """
@@ -4175,11 +4094,9 @@ class CreateAssociationInputDict(TypedDict, total=False):
     - The association for which you specify a duration is cancelable
       according to the parameters of the SSM command document or Automation
       runbook associated with this execution.
-
-    - The command specifies the
-      ` `[`ApplyOnlyAtCronInterval`](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateAssociation.html#systemsmanager-CreateAssociation-request-ApplyOnlyAtCronInterval)` `
-      parameter, which means that the association doesn't run immediately
-      after it is created, but only according to the specified schedule.
+    - The command specifies the ` ApplyOnlyAtCronInterval ` parameter, which
+      means that the association doesn't run immediately after it is
+      created, but only according to the specified schedule.
     """
     target_maps: Sequence[Mapping[str, Sequence[str]]] | None
     """
@@ -4214,8 +4131,8 @@ class CreateAssociationInputDict(TypedDict, total=False):
         actions on your behalf.
 
         Service-linked role support in State Manager is being phased out.
-        Associations relying on service-linked role may require updates in the
-        future to continue functioning properly.
+        Associations relying on service-linked role may require updates in
+        the future to continue functioning properly.
     """
 
 @dataclass(kw_only=True)
@@ -4325,13 +4242,11 @@ class CreateDocumentInput(_SerdeShape):
     Systems Manager User Guide*.
 
     - [Create an SSM document
-      (console)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-console)
-
+    (console)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-console)
     - [Create an SSM document (command
-      line)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-cli)
-
+    line)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-cli)
     - [Create an SSM document
-      (API)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-api)
+    (API)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-api)
     """
     requires: list[DocumentRequires] | None = ...
     """
@@ -4355,18 +4270,14 @@ class CreateDocumentInput(_SerdeShape):
 
     Warning:
         You can't use the following strings as document name prefixes. These
-        are reserved by Amazon Web Services for use as document name prefixes:
+        are reserved by Amazon Web Services for use as document name
+        prefixes:
 
         - `aws`
-
         - `amazon`
-
         - `amzn`
-
         - `AWSEC2`
-
         - `AWSConfigRemediation`
-
         - `AWSSupport`
     """
     display_name: str | None = ...
@@ -4387,8 +4298,8 @@ class CreateDocumentInput(_SerdeShape):
     The type of document to create.
 
     Note:
-        The `DeploymentStrategy` document type is an internal-use-only document
-        type reserved for AppConfig.
+        The `DeploymentStrategy` document type is an internal-use-only
+        document type reserved for AppConfig.
     """
     document_format: str | None = ...
     """
@@ -4415,7 +4326,6 @@ class CreateDocumentInput(_SerdeShape):
     this case, you could specify the following key-value pairs:
 
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Note:
@@ -4428,9 +4338,7 @@ class CreateDocumentInput(_SerdeShape):
     include the following:
 
     - `AWS` - The document runs against Amazon Web Services resources.
-
     - `Azure` - The document runs against Microsoft Azure resources.
-
     - `GCP` - The document runs against Google Cloud resources.
 
     If you don't specify a value, the default is `AWS`.
@@ -4451,13 +4359,11 @@ class CreateDocumentInputDict(TypedDict, total=False):
     Systems Manager User Guide*.
 
     - [Create an SSM document
-      (console)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-console)
-
+    (console)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-console)
     - [Create an SSM document (command
-      line)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-cli)
-
+    line)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-cli)
     - [Create an SSM document
-      (API)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-api)
+    (API)](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-using.html#create-ssm-document-api)
     """
     requires: Sequence[DocumentRequires | DocumentRequiresDict] | None
     """
@@ -4481,18 +4387,14 @@ class CreateDocumentInputDict(TypedDict, total=False):
 
     Warning:
         You can't use the following strings as document name prefixes. These
-        are reserved by Amazon Web Services for use as document name prefixes:
+        are reserved by Amazon Web Services for use as document name
+        prefixes:
 
         - `aws`
-
         - `amazon`
-
         - `amzn`
-
         - `AWSEC2`
-
         - `AWSConfigRemediation`
-
         - `AWSSupport`
     """
     display_name: str | None
@@ -4513,8 +4415,8 @@ class CreateDocumentInputDict(TypedDict, total=False):
     The type of document to create.
 
     Note:
-        The `DeploymentStrategy` document type is an internal-use-only document
-        type reserved for AppConfig.
+        The `DeploymentStrategy` document type is an internal-use-only
+        document type reserved for AppConfig.
     """
     document_format: str | None
     """
@@ -4541,7 +4443,6 @@ class CreateDocumentInputDict(TypedDict, total=False):
     this case, you could specify the following key-value pairs:
 
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Note:
@@ -4554,9 +4455,7 @@ class CreateDocumentInputDict(TypedDict, total=False):
     include the following:
 
     - `AWS` - The document runs against Amazon Web Services resources.
-
     - `Azure` - The document runs against Microsoft Azure resources.
-
     - `GCP` - The document runs against Google Cloud resources.
 
     If you don't specify a value, the default is `AWS`.
@@ -4594,8 +4493,8 @@ class CreateMaintenanceWindowInput(_SerdeShape):
     activation of the maintenance window until the specified future date.
 
     Note:
-        When using a rate schedule, if you provide a start date that occurs in
-        the past, the current date and time are used as the start date.
+        When using a rate schedule, if you provide a start date that occurs
+        in the past, the current date and time are used as the start date.
     """
     end_date: str | None = ...
     """
@@ -4613,9 +4512,9 @@ class CreateMaintenanceWindowInput(_SerdeShape):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None = ...
     """
@@ -4664,14 +4563,12 @@ class CreateMaintenanceWindowInput(_SerdeShape):
     following key-value pairs:
 
     - `Key=TaskType,Value=AgentUpdate`
-
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Note:
-        To add tags to an existing maintenance window, use the AddTagsToResource
-        operation.
+        To add tags to an existing maintenance window, use the
+        AddTagsToResource operation.
     """
 
 class CreateMaintenanceWindowInputDict(TypedDict, total=False):
@@ -4691,8 +4588,8 @@ class CreateMaintenanceWindowInputDict(TypedDict, total=False):
     activation of the maintenance window until the specified future date.
 
     Note:
-        When using a rate schedule, if you provide a start date that occurs in
-        the past, the current date and time are used as the start date.
+        When using a rate schedule, if you provide a start date that occurs
+        in the past, the current date and time are used as the start date.
     """
     end_date: str | None
     """
@@ -4710,9 +4607,9 @@ class CreateMaintenanceWindowInputDict(TypedDict, total=False):
     """
     The time zone that the scheduled maintenance window executions are based
     on, in Internet Assigned Numbers Authority (IANA) format. For example:
-    \"America/Los_Angeles\", \"UTC\", or \"Asia/Seoul\". For more
-    information, see the [Time Zone
-    Database](https://www.iana.org/time-zones) on the IANA website.
+    "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see
+    the [Time Zone Database](https://www.iana.org/time-zones) on the IANA
+    website.
     """
     schedule_offset: int | None
     """
@@ -4761,14 +4658,12 @@ class CreateMaintenanceWindowInputDict(TypedDict, total=False):
     following key-value pairs:
 
     - `Key=TaskType,Value=AgentUpdate`
-
     - `Key=OS,Value=Windows`
-
     - `Key=Environment,Value=Production`
 
     Note:
-        To add tags to an existing maintenance window, use the AddTagsToResource
-        operation.
+        To add tags to an existing maintenance window, use the
+        AddTagsToResource operation.
     """
 
 @dataclass(kw_only=True)
@@ -4795,8 +4690,8 @@ class CreateOpsItemInput(_SerdeShape):
     Markdown format.
 
     Note:
-        Provide enough information so that users viewing this OpsItem for the
-        first time understand the issue.
+        Provide enough information so that users viewing this OpsItem for
+        the first time understand the issue.
     """
     ops_item_type: str | None = ...
     """
@@ -4819,11 +4714,11 @@ class CreateOpsItemInput(_SerdeShape):
       approving or rejecting change requests.
 
       Warning:
-        Amazon Web Services Systems Manager Change Manager is no longer open
-        to new customers. Existing customers can continue to use the service
-        as normal. For more information, see [Amazon Web Services Systems
-        Manager Change Manager availability
-        change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
+          Amazon Web Services Systems Manager Change Manager is no longer
+          open to new customers. Existing customers can continue to use the
+          service as normal. For more information, see [Amazon Web Services
+          Systems Manager Change Manager availability
+    change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
     """
     operational_data: dict[str, OpsItemDataValue] | None = ...
     """
@@ -4875,8 +4770,8 @@ class CreateOpsItemInput(_SerdeShape):
     The origin of the OpsItem, such as Amazon EC2 or Systems Manager.
 
     Note:
-        The source name can't contain the following strings: `aws`, `amazon`,
-        and `amzn`.
+        The source name can't contain the following strings: `aws`,
+        `amazon`, and `amzn`.
     """
     title: str | None = ...
     """
@@ -4892,10 +4787,10 @@ class CreateOpsItemInput(_SerdeShape):
     `Key=Department,Value=Finance`
 
     Warning:
-        To add tags to a new OpsItem, a user must have IAM permissions for both
-        the `ssm:CreateOpsItems` operation and the `ssm:AddTagsToResource`
-        operation. To add tags to an existing OpsItem, use the AddTagsToResource
-        operation.
+        To add tags to a new OpsItem, a user must have IAM permissions for
+        both the `ssm:CreateOpsItems` operation and the
+        `ssm:AddTagsToResource` operation. To add tags to an existing
+        OpsItem, use the AddTagsToResource operation.
     """
     category: str | None = ...
     """Specify a category to assign to an OpsItem."""
@@ -4939,8 +4834,8 @@ class CreateOpsItemInputDict(TypedDict, total=False):
     Markdown format.
 
     Note:
-        Provide enough information so that users viewing this OpsItem for the
-        first time understand the issue.
+        Provide enough information so that users viewing this OpsItem for
+        the first time understand the issue.
     """
     ops_item_type: str | None
     """
@@ -4963,11 +4858,11 @@ class CreateOpsItemInputDict(TypedDict, total=False):
       approving or rejecting change requests.
 
       Warning:
-        Amazon Web Services Systems Manager Change Manager is no longer open
-        to new customers. Existing customers can continue to use the service
-        as normal. For more information, see [Amazon Web Services Systems
-        Manager Change Manager availability
-        change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
+          Amazon Web Services Systems Manager Change Manager is no longer
+          open to new customers. Existing customers can continue to use the
+          service as normal. For more information, see [Amazon Web Services
+          Systems Manager Change Manager availability
+    change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
     """
     operational_data: Mapping[str, OpsItemDataValue | OpsItemDataValueDict] | None
     """
@@ -5019,8 +4914,8 @@ class CreateOpsItemInputDict(TypedDict, total=False):
     The origin of the OpsItem, such as Amazon EC2 or Systems Manager.
 
     Note:
-        The source name can't contain the following strings: `aws`, `amazon`,
-        and `amzn`.
+        The source name can't contain the following strings: `aws`,
+        `amazon`, and `amzn`.
     """
     title: Required[str]
     """
@@ -5036,10 +4931,10 @@ class CreateOpsItemInputDict(TypedDict, total=False):
     `Key=Department,Value=Finance`
 
     Warning:
-        To add tags to a new OpsItem, a user must have IAM permissions for both
-        the `ssm:CreateOpsItems` operation and the `ssm:AddTagsToResource`
-        operation. To add tags to an existing OpsItem, use the AddTagsToResource
-        operation.
+        To add tags to a new OpsItem, a user must have IAM permissions for
+        both the `ssm:CreateOpsItems` operation and the
+        `ssm:AddTagsToResource` operation. To add tags to an existing
+        OpsItem, use the AddTagsToResource operation.
     """
     category: str | None
     """Specify a category to assign to an OpsItem."""
@@ -5108,7 +5003,6 @@ class CreateOpsMetadataInput(_SerdeShape):
     case, you could specify the following key-value pairs:
 
     - `Key=Environment,Value=Production`
-
     - `Key=Region,Value=us-east-2`
     """
 
@@ -5129,7 +5023,6 @@ class CreateOpsMetadataInputDict(TypedDict, total=False):
     case, you could specify the following key-value pairs:
 
     - `Key=Environment,Value=Production`
-
     - `Key=Region,Value=us-east-2`
     """
 
@@ -5166,9 +5059,9 @@ class CreatePatchBaselineInput(_SerdeShape):
     A set of global filters used to include patches in the baseline.
 
     Warning:
-        The `GlobalFilters` parameter can be configured only by using the CLI or
-        an Amazon Web Services SDK. It can't be configured from the Patch
-        Manager console, and its value isn't displayed in the console.
+        The `GlobalFilters` parameter can be configured only by using the
+        CLI or an Amazon Web Services SDK. It can't be configured from the
+        Patch Manager console, and its value isn't displayed in the console.
     """
     approval_rules: PatchRuleGroup | None = ...
     """A set of rules used to include patches in the baseline."""
@@ -5226,8 +5119,8 @@ class CreatePatchBaselineInput(_SerdeShape):
     BLOCK
 
     :   **All OSs**: Packages in the rejected patches list, and packages
-        that include them as dependencies, aren't installed by Patch
-        Manager under any circumstances.
+        that include them as dependencies, aren't installed by Patch Manager
+        under any circumstances.
 
         State value assignment for patch compliance:
 
@@ -5235,7 +5128,6 @@ class CreatePatchBaselineInput(_SerdeShape):
           patches list, or is installed outside of Patch Manager afterward,
           it's considered noncompliant with the patch baseline and its
           status is reported as `INSTALLED_REJECTED`.
-
         - If an update attempts to install a dependency package that is now
           rejected by the baseline, when previous versions of the package
           were not rejected, the package being updated is reported as
@@ -5281,7 +5173,6 @@ class CreatePatchBaselineInput(_SerdeShape):
     following key-value pairs:
 
     - `Key=PatchSeverity,Value=Critical`
-
     - `Key=OS,Value=Windows`
 
     Note:
@@ -5304,9 +5195,9 @@ class CreatePatchBaselineInputDict(TypedDict, total=False):
     A set of global filters used to include patches in the baseline.
 
     Warning:
-        The `GlobalFilters` parameter can be configured only by using the CLI or
-        an Amazon Web Services SDK. It can't be configured from the Patch
-        Manager console, and its value isn't displayed in the console.
+        The `GlobalFilters` parameter can be configured only by using the
+        CLI or an Amazon Web Services SDK. It can't be configured from the
+        Patch Manager console, and its value isn't displayed in the console.
     """
     approval_rules: PatchRuleGroup | PatchRuleGroupDict | None
     """A set of rules used to include patches in the baseline."""
@@ -5364,8 +5255,8 @@ class CreatePatchBaselineInputDict(TypedDict, total=False):
     BLOCK
 
     :   **All OSs**: Packages in the rejected patches list, and packages
-        that include them as dependencies, aren't installed by Patch
-        Manager under any circumstances.
+        that include them as dependencies, aren't installed by Patch Manager
+        under any circumstances.
 
         State value assignment for patch compliance:
 
@@ -5373,7 +5264,6 @@ class CreatePatchBaselineInputDict(TypedDict, total=False):
           patches list, or is installed outside of Patch Manager afterward,
           it's considered noncompliant with the patch baseline and its
           status is reported as `INSTALLED_REJECTED`.
-
         - If an update attempts to install a dependency package that is now
           rejected by the baseline, when previous versions of the package
           were not rejected, the package being updated is reported as
@@ -5419,7 +5309,6 @@ class CreatePatchBaselineInputDict(TypedDict, total=False):
     following key-value pairs:
 
     - `Key=PatchSeverity,Value=Critical`
-
     - `Key=OS,Value=Windows`
 
     Note:
@@ -5580,14 +5469,14 @@ class DeleteAssociationInput(_SerdeShape):
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     association_id: str | None = ...
     """The association ID that you want to delete."""
@@ -5602,14 +5491,14 @@ class DeleteAssociationInputDict(TypedDict, total=False):
     The managed node ID.
 
     Note:
-        `InstanceId` has been deprecated. To specify a managed node ID for an
-        association, use the `Targets` parameter. Requests that include the
-        parameter `InstanceID` with Systems Manager documents (SSM documents)
-        that use schema version 2.0 or later will fail. In addition, if you use
-        the parameter `InstanceId`, you can't use the parameters
-        `AssociationName`, `DocumentVersion`, `MaxErrors`, `MaxConcurrency`,
-        `OutputLocation`, or `ScheduleExpression`. To use these parameters, you
-        must use the `Targets` parameter.
+        `InstanceId` has been deprecated. To specify a managed node ID for
+        an association, use the `Targets` parameter. Requests that include
+        the parameter `InstanceID` with Systems Manager documents (SSM
+        documents) that use schema version 2.0 or later will fail. In
+        addition, if you use the parameter `InstanceId`, you can't use the
+        parameters `AssociationName`, `DocumentVersion`, `MaxErrors`,
+        `MaxConcurrency`, `OutputLocation`, or `ScheduleExpression`. To use
+        these parameters, you must use the `Targets` parameter.
     """
     association_id: str | None
     """The association ID that you want to delete."""
@@ -6057,10 +5946,9 @@ class DeleteResourcePolicyInput(_SerdeShape):
     `Document` resource type. The operation ignores this parameter for other
     resource types. Optional. Defaults to `RemoveSharing`.
 
-    - `RemoveSharing` -- Deletes the resource policy and removes sharing of
+    - `RemoveSharing` – Deletes the resource policy and removes sharing of
       the document.
-
-    - `RollbackMigration` -- Reverts the document to Custom sharing,
+    - `RollbackMigration` – Reverts the document to Custom sharing,
       preserving existing consumer access, instead of removing the policy.
     """
 
@@ -6085,10 +5973,9 @@ class DeleteResourcePolicyInputDict(TypedDict, total=False):
     `Document` resource type. The operation ignores this parameter for other
     resource types. Optional. Defaults to `RemoveSharing`.
 
-    - `RemoveSharing` -- Deletes the resource policy and removes sharing of
+    - `RemoveSharing` – Deletes the resource policy and removes sharing of
       the document.
-
-    - `RollbackMigration` -- Reverts the document to Custom sharing,
+    - `RollbackMigration` – Reverts the document to Custom sharing,
       preserving existing consumer access, instead of removing the policy.
     """
 
@@ -6759,15 +6646,17 @@ class DescribeAvailablePatchesInput(_SerdeShape):
     **Linux**
 
     Warning:
-        When specifying filters for Linux patches, you must specify a key-pair
-        for `PRODUCT`. For example, using the Command Line Interface (CLI), the
-        following command fails:
+        When specifying filters for Linux patches, you must specify a
+        key-pair for `PRODUCT`. For example, using the Command Line
+        Interface (CLI), the following command fails:
 
-        `aws ssm describe-available-patches --filters Key=CVE_ID,Values=CVE-2018-3615`
+        `aws ssm describe-available-patches --filters
+    Key=CVE_ID,Values=CVE-2018-3615`
 
         However, the following command succeeds:
 
-        `aws ssm describe-available-patches --filters Key=PRODUCT,Values=AmazonLinux2018.03 Key=CVE_ID,Values=CVE-2018-3615`
+        `aws ssm describe-available-patches --filters
+    Key=PRODUCT,Values=AmazonLinux2018.03 Key=CVE_ID,Values=CVE-2018-3615`
 
     Supported keys for Linux managed node patches include the following:
 
@@ -6864,15 +6753,17 @@ class DescribeAvailablePatchesInputDict(TypedDict, total=False):
     **Linux**
 
     Warning:
-        When specifying filters for Linux patches, you must specify a key-pair
-        for `PRODUCT`. For example, using the Command Line Interface (CLI), the
-        following command fails:
+        When specifying filters for Linux patches, you must specify a
+        key-pair for `PRODUCT`. For example, using the Command Line
+        Interface (CLI), the following command fails:
 
-        `aws ssm describe-available-patches --filters Key=CVE_ID,Values=CVE-2018-3615`
+        `aws ssm describe-available-patches --filters
+    Key=CVE_ID,Values=CVE-2018-3615`
 
         However, the following command succeeds:
 
-        `aws ssm describe-available-patches --filters Key=PRODUCT,Values=AmazonLinux2018.03 Key=CVE_ID,Values=CVE-2018-3615`
+        `aws ssm describe-available-patches --filters
+    Key=PRODUCT,Values=AmazonLinux2018.03 Key=CVE_ID,Values=CVE-2018-3615`
 
     Supported keys for Linux managed node patches include the following:
 
@@ -6957,8 +6848,8 @@ class DescribeDocumentInput(_SerdeShape):
 
     Note:
         If you're calling a shared SSM document from a different Amazon Web
-        Services account, `Name` is the full Amazon Resource Name (ARN) of the
-        document.
+        Services account, `Name` is the full Amazon Resource Name (ARN) of
+        the document.
     """
     document_version: str | None = ...
     """
@@ -6981,8 +6872,8 @@ class DescribeDocumentInputDict(TypedDict, total=False):
 
     Note:
         If you're calling a shared SSM document from a different Amazon Web
-        Services account, `Name` is the full Amazon Resource Name (ARN) of the
-        document.
+        Services account, `Name` is the full Amazon Resource Name (ARN) of
+        the document.
     """
     document_version: str | None
     """
@@ -7247,8 +7138,8 @@ class DescribeInstanceInformationInput(_SerdeShape):
     node information by filtering based on tags applied to managed nodes.
 
     Note:
-        Attempting to use `InstanceInformationFilterList` and `Filters` leads to
-        an exception error.
+        Attempting to use `InstanceInformationFilterList` and `Filters`
+        leads to an exception error.
     """
     filters: list[InstanceInformationStringFilter] | None = ...
     """
@@ -7282,8 +7173,8 @@ class DescribeInstanceInformationInputDict(TypedDict, total=False):
     node information by filtering based on tags applied to managed nodes.
 
     Note:
-        Attempting to use `InstanceInformationFilterList` and `Filters` leads to
-        an exception error.
+        Attempting to use `InstanceInformationFilterList` and `Filters`
+        leads to an exception error.
     """
     filters: (
         Sequence[InstanceInformationStringFilter | InstanceInformationStringFilterDict]
@@ -7360,7 +7251,7 @@ class DescribeInstancePatchesInput(_SerdeShape):
       `InstalledPendingReboot`
 
       For lists of all `State` values, see [Patch compliance state
-      values](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-compliance-states.html)
+    values](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-compliance-states.html)
       in the *Amazon Web Services Systems Manager User Guide*.
     """
     next_token: str | None = ...
@@ -7403,7 +7294,7 @@ class DescribeInstancePatchesInputDict(TypedDict, total=False):
       `InstalledPendingReboot`
 
       For lists of all `State` values, see [Patch compliance state
-      values](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-compliance-states.html)
+    values](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-compliance-states.html)
       in the *Amazon Web Services Systems Manager User Guide*.
     """
     next_token: str | None
@@ -7423,17 +7314,11 @@ class DescribeInstancePatchesOutput(_SerdeShape):
     Each entry in the array is a structure containing:
 
     - Title (string)
-
     - KBId (string)
-
     - Classification (string)
-
     - Severity (string)
-
-    - State (string, such as \"INSTALLED\" or \"FAILED\")
-
+    - State (string, such as "INSTALLED" or "FAILED")
     - InstalledTime (DateTime)
-
     - InstalledBy (string)
     """
     next_token: str | None = ...
@@ -7463,10 +7348,8 @@ class DescribeInstancePatchStatesForPatchGroupInput(_SerdeShape):
     Each entry in the array is a structure containing:
 
     - Key (string between 1 and 200 characters)
-
     - Values (array containing a single string)
-
-    - Type (string \"Equal\", \"NotEqual\", \"LessThan\", \"GreaterThan\")
+    - Type (string "Equal", "NotEqual", "LessThan", "GreaterThan")
     """
     next_token: str | None = ...
     """
@@ -7489,10 +7372,8 @@ class DescribeInstancePatchStatesForPatchGroupInputDict(TypedDict, total=False):
     Each entry in the array is a structure containing:
 
     - Key (string between 1 and 200 characters)
-
     - Values (array containing a single string)
-
-    - Type (string \"Equal\", \"NotEqual\", \"LessThan\", \"GreaterThan\")
+    - Type (string "Equal", "NotEqual", "LessThan", "GreaterThan")
     """
     next_token: str | None
     """
@@ -7707,7 +7588,6 @@ class DescribeMaintenanceWindowExecutionsInput(_SerdeShape):
 
     - Key. A string between 1 and 128 characters. Supported keys include
       `ExecutedBefore` and `ExecutedAfter`.
-
     - Values. An array of strings, each between 1 and 256 characters.
       Supported values are date/time strings in a valid ISO 8601 date/time
       format, such as `2024-11-04T05:00:00Z`.
@@ -7735,7 +7615,6 @@ class DescribeMaintenanceWindowExecutionsInputDict(TypedDict, total=False):
 
     - Key. A string between 1 and 128 characters. Supported keys include
       `ExecutedBefore` and `ExecutedAfter`.
-
     - Values. An array of strings, each between 1 and 256 characters.
       Supported values are date/time strings in a valid ISO 8601 date/time
       format, such as `2024-11-04T05:00:00Z`.
@@ -7807,7 +7686,10 @@ class DescribeMaintenanceWindowExecutionTaskInvocationsInput(_SerdeShape):
 class DescribeMaintenanceWindowExecutionTaskInvocationsInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DescribeMaintenanceWindowExecutionTaskInvocationsInput`."""
+    """
+    Dictionary form of
+    `DescribeMaintenanceWindowExecutionTaskInvocationsInput`.
+    """
 
     window_execution_id: Required[str]
     """The ID of the maintenance window execution the task is part of."""
@@ -8349,7 +8231,7 @@ class DescribeOpsItemsInput(_SerdeShape):
 
     **If you filter the response by using the OperationalData operator,
     specify a key-value pair by using the following JSON format:
-    {\"key\":\"key_name\",\"value\":\"a_value\"}
+    {"key":"key_name","value":"a_value"}
     """
     max_results: int | None = ...
     """
@@ -8432,7 +8314,7 @@ class DescribeOpsItemsInputDict(TypedDict, total=False):
 
     **If you filter the response by using the OperationalData operator,
     specify a key-value pair by using the following JSON format:
-    {\"key\":\"key_name\",\"value\":\"a_value\"}
+    {"key":"key_name","value":"a_value"}
     """
     max_results: int | None
     """
@@ -8489,17 +8371,18 @@ class DescribeParametersInput(_SerdeShape):
     Lists parameters that are shared with you.
 
     Note:
-        By default when using this option, the command returns parameters that
-        have been shared using a standard Resource Access Manager Resource
-        Share. In order for a parameter that was shared using the
+        By default when using this option, the command returns parameters
+        that have been shared using a standard Resource Access Manager
+        Resource Share. In order for a parameter that was shared using the
         PutResourcePolicy command to be returned, the associated
-        `RAM Resource Share Created From Policy` must have been promoted to a
-        standard Resource Share using the RAM
-        [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
+        `RAM Resource Share Created From Policy` must have been promoted to
+        a standard Resource Share using the RAM
+    [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
         API operation.
 
-        For more information about sharing parameters, see [Working with shared
-        parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
+        For more information about sharing parameters, see [Working with
+        shared
+    parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
 
@@ -8528,17 +8411,18 @@ class DescribeParametersInputDict(TypedDict, total=False):
     Lists parameters that are shared with you.
 
     Note:
-        By default when using this option, the command returns parameters that
-        have been shared using a standard Resource Access Manager Resource
-        Share. In order for a parameter that was shared using the
+        By default when using this option, the command returns parameters
+        that have been shared using a standard Resource Access Manager
+        Resource Share. In order for a parameter that was shared using the
         PutResourcePolicy command to be returned, the associated
-        `RAM Resource Share Created From Policy` must have been promoted to a
-        standard Resource Share using the RAM
-        [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
+        `RAM Resource Share Created From Policy` must have been promoted to
+        a standard Resource Share using the RAM
+    [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
         API operation.
 
-        For more information about sharing parameters, see [Working with shared
-        parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
+        For more information about sharing parameters, see [Working with
+        shared
+    parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
         in the *Amazon Web Services Systems Manager User Guide*.
     """
 
@@ -8697,7 +8581,6 @@ class DescribePatchGroupsOutput(_SerdeShape):
 
     - `PatchGroup`: string (between 1 and 256 characters. Regex:
       `^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$)`
-
     - `PatchBaselineIdentity`: A `PatchBaselineIdentity` element.
     """
     next_token: str | None = ...
@@ -8894,7 +8777,7 @@ class DescribeSessionsInput(_SerdeShape):
     state: str | None = ...
     """
     The session status to retrieve a list of sessions for. For example,
-    \"Active\".
+    "Active".
     """
     max_results: int | None = ...
     """
@@ -8919,7 +8802,7 @@ class DescribeSessionsInputDict(TypedDict, total=False):
     state: Required[str]
     """
     The session status to retrieve a list of sessions for. For example,
-    \"Active\".
+    "Active".
     """
     max_results: int | None
     """
@@ -9069,8 +8952,8 @@ class DocumentDescription(_SerdeShape):
     """
     A message returned by Amazon Web Services Systems Manager that explains
     the `Status` value. For example, a `Failed` status might be explained by
-    the `StatusInformation` message, \"The specified S3 bucket doesn't
-    exist. Verify that the URL of the S3 bucket is correct.\"
+    the `StatusInformation` message, "The specified S3 bucket doesn't exist.
+    Verify that the URL of the S3 bucket is correct."
     """
     document_version: str | None = ...
     """The document version."""
@@ -9250,9 +9133,7 @@ class DocumentKeyValuesFilter(_SerdeShape):
         following values:
 
         - `AWS` - Documents that run against Amazon Web Services resources.
-
         - `Azure` - Documents that run against Microsoft Azure resources.
-
         - `GCP` - Documents that run against Google Cloud resources.
 
         If you created a document before Systems Manager supported cloud
@@ -9261,19 +9142,12 @@ class DocumentKeyValuesFilter(_SerdeShape):
     DocumentType
 
     :   - `ApplicationConfiguration`
-
         - `ApplicationConfigurationSchema`
-
         - `Automation`
-
         - `ChangeCalendar`
-
         - `Command`
-
         - `Package`
-
         - `Policy`
-
         - `Session`
 
     Owner
@@ -9282,19 +9156,14 @@ class DocumentKeyValuesFilter(_SerdeShape):
         example: `Key=Owner,Values=Self`.
 
         - `Amazon`
-
         - `Private`
-
         - `Public`
-
         - `Self`
-
         - `ThirdParty`
 
     PlatformTypes
 
     :   - `Linux`
-
         - `Windows`
 
     `Name` is another Amazon Web Services-provided key. If you use `Name` as
@@ -9321,7 +9190,8 @@ class DocumentKeyValuesFilter(_SerdeShape):
     For example, if you created a key called region and are using the Amazon
     Web Services CLI to call the `list-documents` command:
 
-    `aws ssm list-documents --filters Key=tag:region,Values=east,west Key=Owner,Values=Self`
+    `aws ssm list-documents --filters Key=tag:region,Values=east,west
+    Key=Owner,Values=Self`
     """
 
     key: str | None = ...
@@ -9389,8 +9259,8 @@ class DocumentParameterType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class DocumentPermissionLimit(ServiceError, _SerdeShape):
     """
-    The document can't be shared with more Amazon Web Services accounts.
-    You can specify a maximum of 20 accounts per API operation to share a
+    The document can't be shared with more Amazon Web Services accounts. You
+    can specify a maximum of 20 accounts per API operation to share a
     private document.
 
     By default, you can share a private document with a maximum of 1,000
@@ -9610,8 +9480,8 @@ class DocumentVersionInfo(_SerdeShape):
     """
     A message returned by Amazon Web Services Systems Manager that explains
     the `Status` value. For example, a `Failed` status might be explained by
-    the `StatusInformation` message, \"The specified S3 bucket doesn't
-    exist. Verify that the URL of the S3 bucket is correct.\"
+    the `StatusInformation` message, "The specified S3 bucket doesn't exist.
+    Verify that the URL of the S3 bucket is correct."
     """
     review_status: str | None = ...
     """

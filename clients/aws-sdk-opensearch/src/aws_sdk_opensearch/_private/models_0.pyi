@@ -331,7 +331,6 @@ class AdditionalLimit(_SerdeShape):
     - `MaximumNumberOfDataNodesSupported` - This attribute only applies to
       master nodes and specifies the maximum number of data nodes of a given
       instance type a master node can support.
-
     - `MaximumNumberOfDataNodesWithoutMasterNode` - This attribute only
       applies to data nodes and specifies the maximum number of data nodes
       of a given instance type can exist without a master node governing
@@ -453,17 +452,14 @@ class AdvancedOptionsStatus(_SerdeShape):
       you want to configure access policies for domain sub-resources, such
       as specific indexes and domain APIs, you must disable this property.
       Default is true.
-
     - `"indices.fielddata.cache.size": "80" ` - Note the use of a string
       rather than a boolean. Specifies the percentage of heap space
       allocated to field data. Default is unbounded.
-
     - `"indices.query.bool.max_clause_count": "1024"` - Note the use of a
       string rather than a boolean. Specifies the maximum number of clauses
       allowed in a Lucene boolean query. Default is 1,024. Queries with more
       than the permitted number of clauses result in a `TooManyClauses`
       error.
-
     - `"override_main_response_version": "true" | "false"` - Note the use of
       a string rather than a boolean. Specifies whether the domain reports
       its version as 7.10 to allow Elasticsearch OSS clients and plugins to
@@ -1080,10 +1076,10 @@ class AutomatedSnapshotPauseRequestOptions(_SerdeShape):
     Specifies the automated snapshot pause request options for the domain.
 
     Warning:
-        Suspending snapshots reduces data protection. You cannot restore your
-        domain to points in time when snapshots are suspended. Use this feature
-        only for short-term operational needs such as migrations or maintenance
-        windows.
+        Suspending snapshots reduces data protection. You cannot restore
+        your domain to points in time when snapshots are suspended. Use this
+        feature only for short-term operational needs such as migrations or
+        maintenance windows.
 
     Maximum suspension duration: 3 days.
     """
@@ -1146,10 +1142,10 @@ class AutoTuneMaintenanceSchedule(_SerdeShape):
     """
     Note:
         This object is deprecated. Use the domain's [off-peak
-        window](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html)
+    window](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html)
         to schedule Auto-Tune optimizations. For migration instructions, see
         [Migrating from Auto-Tune maintenance
-        windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html#off-peak-migrate).
+    windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html#off-peak-migrate).
 
     The Auto-Tune maintenance schedule. For more information, see [Auto-Tune
     for Amazon OpenSearch
@@ -1379,10 +1375,8 @@ class AvailabilityZoneInfo(_SerdeShape):
     and `StandBy`.
 
     - `Active` - Data nodes in the Availability Zone are in use.
-
     - `StandBy` - Data nodes in the Availability Zone are in a standby
       state.
-
     - `NotAvailable` - Unable to retrieve information.
     """
     configured_data_node_count: str | None = ...
@@ -1746,10 +1740,7 @@ class CatalogConfigurationServiceManagedS3TablesDict(TypedDict):
     """
 
 CatalogConfigurationDict = Union[CatalogConfigurationServiceManagedS3TablesDict]
-"""
-Dictionary form of `CatalogConfiguration`, setting exactly one
-variant.
-"""
+"""Dictionary form of `CatalogConfiguration`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class CatalogOptions(_SerdeShape):
@@ -2208,26 +2199,16 @@ class CompareDomainConfigurationInput(_SerdeShape):
     the categories you name are read and returned.
 
     - `aliases`
-
     - `alerting_monitors`
-
     - `cluster_settings`
-
     - `component_templates`
-
     - `ingest_pipelines`
-
-    - `ism_policies` --- index state management policies
-
+    - `ism_policies` — index state management policies
     - `security_action_groups`
-
     - `security_internal_users`
-
     - `security_role_mappings`
-
     - `security_roles`
-
-    - `templates` --- index templates
+    - `templates` — index templates
 
     The set of categories grows over time, so this list is not fixed. A
     category the service does not recognise is rejected with the supported
@@ -2247,26 +2228,16 @@ class CompareDomainConfigurationInputDict(TypedDict, total=False):
     the categories you name are read and returned.
 
     - `aliases`
-
     - `alerting_monitors`
-
     - `cluster_settings`
-
     - `component_templates`
-
     - `ingest_pipelines`
-
-    - `ism_policies` --- index state management policies
-
+    - `ism_policies` — index state management policies
     - `security_action_groups`
-
     - `security_internal_users`
-
     - `security_role_mappings`
-
     - `security_roles`
-
-    - `templates` --- index templates
+    - `templates` — index templates
 
     The set of categories grows over time, so this list is not fixed. A
     category the service does not recognise is rejected with the supported
@@ -2337,7 +2308,6 @@ class ConnectionMode(UnknownEnumMixin, StrEnum):
 
     - **DIRECT** - Used for cross-cluster search or cross-cluster
       replication.
-
     - **VPC_ENDPOINT** - Used for remote reindex between Amazon OpenSearch
       Service VPC domains.
     """
@@ -2571,17 +2541,14 @@ class CreateDomainInput(_SerdeShape):
       you want to configure access policies for domain sub-resources, such
       as specific indexes and domain APIs, you must disable this property.
       Default is true.
-
     - `"indices.fielddata.cache.size": "80" ` - Note the use of a string
       rather than a boolean. Specifies the percentage of heap space
       allocated to field data. Default is unbounded.
-
     - `"indices.query.bool.max_clause_count": "1024"` - Note the use of a
       string rather than a boolean. Specifies the maximum number of clauses
       allowed in a Lucene boolean query. Default is 1,024. Queries with more
       than the permitted number of clauses result in a `TooManyClauses`
       error.
-
     - `"override_main_response_version": "true" | "false"` - Note the use of
       a string rather than a boolean. Specifies whether the domain reports
       its version as 7.10 to allow Elasticsearch OSS clients and plugins to
@@ -2633,10 +2600,10 @@ class CreateDomainInput(_SerdeShape):
     Specifies the automated snapshot pause options for the domain.
 
     Warning:
-        Suspending snapshots reduces data protection. You cannot restore your
-        domain to points in time when snapshots are suspended. Use this feature
-        only for short-term operational needs such as migrations or maintenance
-        windows.
+        Suspending snapshots reduces data protection. You cannot restore
+        your domain to points in time when snapshots are suspended. Use this
+        feature only for short-term operational needs such as migrations or
+        maintenance windows.
 
     Maximum suspension duration: 3 days.
     """
@@ -2726,17 +2693,14 @@ class CreateDomainInputDict(TypedDict, total=False):
       you want to configure access policies for domain sub-resources, such
       as specific indexes and domain APIs, you must disable this property.
       Default is true.
-
     - `"indices.fielddata.cache.size": "80" ` - Note the use of a string
       rather than a boolean. Specifies the percentage of heap space
       allocated to field data. Default is unbounded.
-
     - `"indices.query.bool.max_clause_count": "1024"` - Note the use of a
       string rather than a boolean. Specifies the maximum number of clauses
       allowed in a Lucene boolean query. Default is 1,024. Queries with more
       than the permitted number of clauses result in a `TooManyClauses`
       error.
-
     - `"override_main_response_version": "true" | "false"` - Note the use of
       a string rather than a boolean. Specifies whether the domain reports
       its version as 7.10 to allow Elasticsearch OSS clients and plugins to
@@ -2800,10 +2764,10 @@ class CreateDomainInputDict(TypedDict, total=False):
     Specifies the automated snapshot pause options for the domain.
 
     Warning:
-        Suspending snapshots reduces data protection. You cannot restore your
-        domain to points in time when snapshots are suspended. Use this feature
-        only for short-term operational needs such as migrations or maintenance
-        windows.
+        Suspending snapshots reduces data protection. You cannot restore
+        your domain to points in time when snapshots are suspended. Use this
+        feature only for short-term operational needs such as migrations or
+        maintenance windows.
 
     Maximum suspension duration: 3 days.
     """
@@ -3494,8 +3458,8 @@ class DeleteDomainInputDict(TypedDict, total=False):
 class DeleteDomainOutput(_SerdeShape):
     """
     The results of a `DeleteDomain` request. Contains the status of the
-    pending deletion, or a \"domain not found\" error if the domain and all
-    of its resources have been deleted.
+    pending deletion, or a "domain not found" error if the domain and all of
+    its resources have been deleted.
     """
 
     domain_status: DomainStatus | None = ...
@@ -4072,7 +4036,6 @@ class DescribeDomainHealthOutput(_SerdeShape):
     The current state of the domain.
 
     - `Processing` - The domain has updates in progress.
-
     - `Active` - Requested changes have been processed and deployed to the
       domain.
     """
@@ -4118,7 +4081,6 @@ class DescribeDomainHealthOutput(_SerdeShape):
     Indicates whether the domain has an elected master node.
 
     - **Available** - The domain has an elected master node.
-
     - **UnAvailable** - The master node hasn't yet been elected, and a
       quorum to elect a new master node hasn't been reached.
     """
@@ -4127,13 +4089,10 @@ class DescribeDomainHealthOutput(_SerdeShape):
     The current health status of your cluster.
 
     - `Red` - At least one primary shard is not allocated to any node.
-
     - `Yellow` - All primary shards are allocated to nodes, but some
-      replicas aren't.
-
+      replicas aren’t.
     - `Green` - All primary shards and their replicas are allocated to
       nodes.
-
     - `NotAvailable` - Unable to retrieve cluster health.
     """
     total_shards: str | None = ...
@@ -5235,17 +5194,13 @@ class DomainEndpointOptions(_SerdeShape):
 
     - **Policy-Min-TLS-1-0-2019-07:** TLS security policy that supports TLS
       version 1.0 to TLS version 1.2
-
     - **Policy-Min-TLS-1-2-2019-07:** TLS security policy that supports only
       TLS version 1.2
-
     - **Policy-Min-TLS-1-2-PFS-2023-10:** TLS security policy that supports
       TLS version 1.2 to TLS version 1.3 with perfect forward secrecy cipher
       suites
-
     - **Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08:** TLS security policy that
       supports TLS version 1.3 with FIPS
-
     - **Policy-Min-TLS-1-2-FIPS-PQ-2026-10:** TLS security policy that
       supports TLS version 1.2 to TLS version 1.3 with FIPS and post-quantum
       cipher suites
@@ -5272,17 +5227,13 @@ class DomainEndpointOptionsDict(TypedDict, total=False):
 
     - **Policy-Min-TLS-1-0-2019-07:** TLS security policy that supports TLS
       version 1.0 to TLS version 1.2
-
     - **Policy-Min-TLS-1-2-2019-07:** TLS security policy that supports only
       TLS version 1.2
-
     - **Policy-Min-TLS-1-2-PFS-2023-10:** TLS security policy that supports
       TLS version 1.2 to TLS version 1.3 with perfect forward secrecy cipher
       suites
-
     - **Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08:** TLS security policy that
       supports TLS version 1.3 with FIPS
-
     - **Policy-Min-TLS-1-2-FIPS-PQ-2026-10:** TLS security policy that
       supports TLS version 1.2 to TLS version 1.3 with FIPS and post-quantum
       cipher suites
@@ -5494,10 +5445,9 @@ class DomainStatus(_SerdeShape):
     endpoints. For example:
 
     - **IPv4 IP addresses** -
-      `'vpc','vpc-endpoint-h2dsd34efgyghrtguk5gt6j2foh4.us-east-1.es.amazonaws.com'`
-
+    `'vpc','vpc-endpoint-h2dsd34efgyghrtguk5gt6j2foh4.us-east-1.es.amazonaws.com'`
     - **Dual stack IP addresses** -
-      `'vpcv2':'vpc-endpoint-h2dsd34efgyghrtguk5gt6j2foh4.aos.us-east-1.on.aws'`
+    `'vpcv2':'vpc-endpoint-h2dsd34efgyghrtguk5gt6j2foh4.aos.us-east-1.on.aws'`
     """
     domain_endpoint_v2_hosted_zone_id: str | None = ...
     """The dual stack hosted zone ID for the domain."""
@@ -5646,12 +5596,9 @@ class DryRunResults(_SerdeShape):
     Possible values are:
 
     - **Blue/Green** - The update requires a blue/green deployment.
-
     - **DynamicUpdate** - No blue/green deployment required
-
     - **Undetermined** - The domain is in the middle of an update and can't
       predict the deployment type. Try again after the update is complete.
-
     - **None** - The request doesn't include any configuration changes.
     """
     message: str | None = ...
@@ -5748,8 +5695,8 @@ class EncryptionAtRestOptions(_SerdeShape):
     Specifies whether the domain should encrypt data at rest, and if so, the
     Key Management Service (KMS) key to use. Can only be used when creating
     a new domain or enabling encryption at rest for the first time on an
-    existing domain. You can't modify this parameter after it's already
-    been specified.
+    existing domain. You can't modify this parameter after it's already been
+    specified.
     """
 
     enabled: bool | None = ...
@@ -5808,8 +5755,8 @@ class EncryptionMode(UnknownEnumMixin, StrEnum):
 class EngineMode(UnknownEnumMixin, StrEnum):
     """
     The engine mode for the domain. Valid values are `GENERAL` (the standard
-    OpenSearch engine) and `OPTIMIZED`. If you don't specify an engine
-    mode, `GENERAL` is used. `OPTIMIZED` requires OpenSearch 3.5 or later,
+    OpenSearch engine) and `OPTIMIZED`. If you don't specify an engine mode,
+    `GENERAL` is used. `OPTIMIZED` requires OpenSearch 3.5 or later,
     OpenSearch Optimized instance types (OR1, OR2, OM2, or OI2) for the data
     tier, and is available only for the `OBSERVABILITY` use cases. The
     engine mode can't be changed after the domain is created.

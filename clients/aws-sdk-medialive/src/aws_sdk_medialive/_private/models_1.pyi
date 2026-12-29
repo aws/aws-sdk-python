@@ -11,6 +11,7 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AccountConfiguration,
     AudioDescription,
     AudioDescriptionDict,
     AudioFeedInput,
@@ -35,14 +36,16 @@ from ..models import (
     CaptionDescriptionDict,
     CaptionLanguageMapping,
     CaptionLanguageMappingDict,
+    CdiInputSpecification,
+    ChannelEgressEndpoint,
+    ChannelEngineVersionResponse,
     ClusterNetworkSettings,
     ColorCorrectionSettings,
     ColorCorrectionSettingsDict,
     ColorSpacePassthroughSettings,
     ColorSpacePassthroughSettingsDict,
+    InputDestination,
     InputDeviceHdSettings,
-    InputDeviceMediaConnectConfigurableSettings,
-    InputDeviceMediaConnectConfigurableSettingsDict,
     InputDeviceNetworkSettings,
     InputDeviceSettings,
     InputDeviceUhdSettings,
@@ -52,15 +55,16 @@ from ..models import (
     InputLossBehaviorDict,
     InputLossFailoverSettings,
     InputLossFailoverSettingsDict,
-    InputRequestDestinationRoute,
-    InputRequestDestinationRouteDict,
     InputSettings,
     InputSettingsDict,
     InputSource,
+    InputSpecification,
     InputWhitelistRule,
     IpPool,
+    JpegXsInputSpecification,
     KeyProviderSettings,
     KeyProviderSettingsDict,
+    MaintenanceStatus,
     MediaConnectFlow,
     MediaResource,
     MonitorDeployment,
@@ -77,6 +81,7 @@ from ..models import (
     NodeInterfaceMapping,
     NoneFilterSettings,
     NoneFilterSettingsDict,
+    OutputDestination,
     OutputGroup,
     OutputGroupDict,
     OutputLocationRef,
@@ -85,6 +90,7 @@ from ..models import (
     OutputLockingSettingsDict,
     PerceptualFilterSettings,
     PerceptualFilterSettingsDict,
+    PipelineDetail,
     Rec601Settings,
     Rec601SettingsDict,
     Rec709Settings,
@@ -119,8 +125,237 @@ from ..models import (
     VideoBlackFailoverSettingsDict,
     VideoDescription,
     VideoDescriptionDict,
+    VpcOutputSettingsDescription,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DeleteSignalMapInput(_SerdeShape):
+    """Placeholder documentation for DeleteSignalMapRequest"""
+
+    identifier: str | None = ...
+    """A signal map's identifier. Can be either be its id or current name."""
+
+class DeleteSignalMapInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteSignalMapInput`."""
+
+    identifier: Required[str]
+    """A signal map's identifier. Can be either be its id or current name."""
+
+@dataclass(kw_only=True)
+class DeleteSignalMapOutput(_SerdeShape):
+    """Dataclass for DeleteSignalMapOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteTagsInput(_SerdeShape):
+    """Placeholder documentation for DeleteTagsRequest"""
+
+    resource_arn: str | None = ...
+    """Placeholder documentation for __string"""
+    tag_keys: list[str] | None = ...
+    """An array of tag keys to delete"""
+
+class DeleteTagsInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteTagsInput`."""
+
+    resource_arn: Required[str]
+    """Placeholder documentation for __string"""
+    tag_keys: Sequence[str] | None
+    """An array of tag keys to delete"""
+
+@dataclass(kw_only=True)
+class DeleteTagsOutput(_SerdeShape):
+    """Dataclass for DeleteTagsOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeAccountConfigurationInput(_SerdeShape):
+    """Placeholder documentation for DescribeAccountConfigurationRequest"""
+
+class DescribeAccountConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeAccountConfigurationInput`."""
+
+@dataclass(kw_only=True)
+class DescribeAccountConfigurationOutput(_SerdeShape):
+    """Placeholder documentation for DescribeAccountConfigurationResponse"""
+
+    account_configuration: AccountConfiguration | None = ...
+    """Placeholder documentation for AccountConfiguration"""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeAnywhereSettings(_SerdeShape):
+    """Elemental anywhere settings"""
+
+    channel_placement_group_id: str | None = ...
+    """The ID of the channel placement group for the channel."""
+    cluster_id: str | None = ...
+    """The ID of the cluster for the channel."""
+
+@dataclass(kw_only=True)
+class DescribeChannelInput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelRequest"""
+
+    channel_id: str | None = ...
+    """channel ID"""
+
+class DescribeChannelInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeChannelInput`."""
+
+    channel_id: Required[str]
+    """channel ID"""
+
+@dataclass(kw_only=True)
+class DescribeChannelOutput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelResponse"""
+
+    arn: str | None = ...
+    """The unique arn of the channel."""
+    cdi_input_specification: CdiInputSpecification | None = ...
+    """Specification of CDI inputs for this channel"""
+    channel_class: str | None = ...
+    """
+    The class for this channel. STANDARD for a channel with two pipelines or
+    SINGLE_PIPELINE for a channel with one pipeline.
+    """
+    destinations: list[OutputDestination] | None = ...
+    """
+    A list of destinations of the channel. For UDP outputs, there is one
+    destination per output. For other types (HLS, for example), there is one
+    destination per packager.
+    """
+    egress_endpoints: list[ChannelEgressEndpoint] | None = ...
+    """The endpoints where outgoing connections initiate from"""
+    encoder_settings: EncoderSettings | None = ...
+    """Encoder Settings"""
+    id: str | None = ...
+    """The unique id of the channel."""
+    input_attachments: list[InputAttachment] | None = ...
+    """List of input attachments for channel."""
+    input_specification: InputSpecification | None = ...
+    """Specification of network and file inputs for this channel"""
+    log_level: str | None = ...
+    """The log level being written to CloudWatch Logs."""
+    maintenance: MaintenanceStatus | None = ...
+    """Maintenance settings for this channel."""
+    name: str | None = ...
+    """The name of the channel. (user-mutable)"""
+    pipeline_details: list[PipelineDetail] | None = ...
+    """Runtime details for the pipelines of a running channel."""
+    pipelines_running_count: int | None = ...
+    """The number of currently healthy pipelines."""
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the role assumed when running the
+    Channel.
+    """
+    state: str | None = ...
+    """Placeholder documentation for ChannelState"""
+    tags: dict[str, str] | None = ...
+    """A collection of key-value pairs."""
+    vpc: VpcOutputSettingsDescription | None = ...
+    """Settings for VPC output"""
+    anywhere_settings: DescribeAnywhereSettings | None = ...
+    """Anywhere settings for this channel."""
+    channel_engine_version: ChannelEngineVersionResponse | None = ...
+    """Requested engine version for this channel."""
+    linked_channel_settings: DescribeLinkedChannelSettings | None = ...
+    """Linked Channel Settings for this channel."""
+    channel_security_groups: list[str] | None = ...
+    """A list of IDs for all the Input Security Groups attached to the channel."""
+    inference_settings: DescribeInferenceSettings | None = ...
+    """
+    Include this setting to include Elemental Inference features in this
+    channel.
+    """
+    jpeg_xs_input_specification: JpegXsInputSpecification | None = ...
+    """
+    Specification of the JPEG XS (TR-07) input for this channel. This field
+    is present only on a channel that ingests JPEG XS video in an MPEG-2
+    transport stream. Such a channel uses this specification instead of
+    inputSpecification, and every input attached to it is a MEDIACONNECT or
+    MEDIACONNECT_ROUTER input.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeChannelPlacementGroupInput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelPlacementGroupRequest"""
+
+    channel_placement_group_id: str | None = ...
+    """The ID of the channel placement group."""
+    cluster_id: str | None = ...
+    """The ID of the cluster."""
+
+class DescribeChannelPlacementGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeChannelPlacementGroupInput`."""
+
+    channel_placement_group_id: Required[str]
+    """The ID of the channel placement group."""
+    cluster_id: Required[str]
+    """The ID of the cluster."""
+
+@dataclass(kw_only=True)
+class DescribeChannelPlacementGroupOutput(_SerdeShape):
+    """Placeholder documentation for DescribeChannelPlacementGroupResponse"""
+
+    arn: str | None = ...
+    """
+    The ARN of this ChannelPlacementGroup. It is automatically assigned when
+    the ChannelPlacementGroup is created.
+    """
+    channels: list[str] | None = ...
+    """Used in ListChannelPlacementGroupsResult"""
+    cluster_id: str | None = ...
+    """The ID of the Cluster that the Node belongs to."""
+    id: str | None = ...
+    """
+    The ID of the ChannelPlacementGroup. Unique in the AWS account. The ID
+    is the resource-id portion of the ARN.
+    """
+    name: str | None = ...
+    """The name that you specified for the ChannelPlacementGroup."""
+    nodes: list[str] | None = ...
+    """
+    An array with one item, which is the single Node that is associated with
+    the ChannelPlacementGroup.
+    """
+    state: str | None = ...
+    """The current state of the ChannelPlacementGroup."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class DescribeChannelPlacementGroupSummary(_SerdeShape):
@@ -1053,7 +1288,7 @@ class DescribeThumbnailsInput(_SerdeShape):
     channel_id: str | None = ...
     """Unique ID of the channel"""
     pipeline_id: str | None = ...
-    """Pipeline ID (\"0\" or \"1\")"""
+    """Pipeline ID ("0" or "1")"""
     thumbnail_type: str | None = ...
     """thumbnail type"""
 
@@ -1063,7 +1298,7 @@ class DescribeThumbnailsInputDict(TypedDict, total=False):
     channel_id: Required[str]
     """Unique ID of the channel"""
     pipeline_id: str | None
-    """Pipeline ID (\"0\" or \"1\")"""
+    """Pipeline ID ("0" or "1")"""
     thumbnail_type: str | None
     """thumbnail type"""
 
@@ -1315,7 +1550,7 @@ class DvbSubDestinationSettings(_SerdeShape):
     Similarly, setting a left alignment will align captions to the bottom
     left of the output. If x and y positions are given in conjunction with
     the alignment parameter, the font will be justified (either left or
-    centered) relative to those coordinates. Selecting \"smart\"
+    centered) relative to those coordinates. Selecting "smart"
     justification will left-justify live subtitles and center-justify
     pre-recorded subtitles. This option is not valid for source captions
     that are STL or 608/embedded. These source settings are already
@@ -1450,7 +1685,7 @@ class DvbSubDestinationSettingsDict(TypedDict, total=False):
     Similarly, setting a left alignment will align captions to the bottom
     left of the output. If x and y positions are given in conjunction with
     the alignment parameter, the font will be justified (either left or
-    centered) relative to those coordinates. Selecting \"smart\"
+    centered) relative to those coordinates. Selecting "smart"
     justification will left-justify live subtitles and center-justify
     pre-recorded subtitles. This option is not valid for source captions
     that are STL or 608/embedded. These source settings are already
@@ -2176,11 +2411,11 @@ class EmbeddedDestinationSettings(_SerdeShape):
     style_control: str | None = ...
     """
     Controls the source of position and style information for the output
-    captions. - \"passthrough\": Carry the caption position and style from
+    captions. - "passthrough": Carry the caption position and style from
     the source captions. When the source captions are embedded, SCTE-20, or
     ancillary, the position and style are preserved exactly. When the source
     captions are another format, the position and any supported style are
-    carried over. - \"manual\": Applies the specified styling and
+    carried over. - "manual": Applies the specified styling and
     positioning. All other styling and positioning is given default values.
     """
     caption_service_channel: int | None = ...
@@ -2188,7 +2423,7 @@ class EmbeddedDestinationSettings(_SerdeShape):
     CC Channel / Service number for 608/708 encode mode. Serves as both the
     608 CC channel and the 708 service number (e.g., 1 = CC1 + Service 1).
     Only takes effect when the source is non-embedded (teletext, smart
-    captions, etc.) --- ignored in passthrough mode. Range 1-4: valid for
+    captions, etc.) — ignored in passthrough mode. Range 1-4: valid for
     embedded608Only, embedded708Only, or embedded608And708. Range 5-63:
     valid for embedded708Only.
     """
@@ -2196,9 +2431,9 @@ class EmbeddedDestinationSettings(_SerdeShape):
     """
     Controls what the encoder generates when in encode mode (non-embedded
     source → embedded destination). Ignored in passthrough mode (embedded
-    source → embedded destination). - \"embedded608Only\": Generate CEA-608
-    CC pairs only (channel must be 1-4) - \"embedded708Only\": Generate
-    CEA-708 service blocks only (channel 1-63) - \"embedded608And708\":
+    source → embedded destination). - "embedded608Only": Generate CEA-608
+    CC pairs only (channel must be 1-4) - "embedded708Only": Generate
+    CEA-708 service blocks only (channel 1-63) - "embedded608And708":
     Generate both 608 CC pairs and 708 service blocks (channel 1-4 gets
     both, 5-63 gets 708 only)
     """
@@ -2216,11 +2451,11 @@ class EmbeddedDestinationSettingsDict(TypedDict, total=False):
     style_control: str | None
     """
     Controls the source of position and style information for the output
-    captions. - \"passthrough\": Carry the caption position and style from
+    captions. - "passthrough": Carry the caption position and style from
     the source captions. When the source captions are embedded, SCTE-20, or
     ancillary, the position and style are preserved exactly. When the source
     captions are another format, the position and any supported style are
-    carried over. - \"manual\": Applies the specified styling and
+    carried over. - "manual": Applies the specified styling and
     positioning. All other styling and positioning is given default values.
     """
     caption_service_channel: int | None
@@ -2228,7 +2463,7 @@ class EmbeddedDestinationSettingsDict(TypedDict, total=False):
     CC Channel / Service number for 608/708 encode mode. Serves as both the
     608 CC channel and the 708 service number (e.g., 1 = CC1 + Service 1).
     Only takes effect when the source is non-embedded (teletext, smart
-    captions, etc.) --- ignored in passthrough mode. Range 1-4: valid for
+    captions, etc.) — ignored in passthrough mode. Range 1-4: valid for
     embedded608Only, embedded708Only, or embedded608And708. Range 5-63:
     valid for embedded708Only.
     """
@@ -2236,9 +2471,9 @@ class EmbeddedDestinationSettingsDict(TypedDict, total=False):
     """
     Controls what the encoder generates when in encode mode (non-embedded
     source → embedded destination). Ignored in passthrough mode (embedded
-    source → embedded destination). - \"embedded608Only\": Generate CEA-608
-    CC pairs only (channel must be 1-4) - \"embedded708Only\": Generate
-    CEA-708 service blocks only (channel 1-63) - \"embedded608And708\":
+    source → embedded destination). - "embedded608Only": Generate CEA-608
+    CC pairs only (channel must be 1-4) - "embedded708Only": Generate
+    CEA-708 service blocks only (channel 1-63) - "embedded608And708":
     Generate both 608 CC pairs and 708 service blocks (channel 1-4 gets
     both, 5-63 gets 708 only)
     """
@@ -2246,11 +2481,11 @@ class EmbeddedDestinationSettingsDict(TypedDict, total=False):
 class EmbeddedDestinationStyleControl(UnknownEnumMixin, StrEnum):
     """
     Controls the source of position and style information for embedded
-    outputs. - \"passthrough\": Carry the caption position and style from
+    outputs. - "passthrough": Carry the caption position and style from
     the source captions. When the source captions are embedded, SCTE-20, or
     ancillary, the position and style are preserved exactly. When the source
     captions are another format, the position and any supported style are
-    carried over. - \"manual\": Use the position specified in the
+    carried over. - "manual": Use the position specified in the
     destination's position field.
     """
 
@@ -2259,9 +2494,9 @@ class EmbeddedDestinationStyleControl(UnknownEnumMixin, StrEnum):
 
 class EmbeddedModeType(UnknownEnumMixin, StrEnum):
     """
-    Controls what the embedded encoder generates. - \"embedded_608_only\":
-    CEA-608 CC pairs only - \"embedded_708_only\": CEA-708 service blocks
-    only - \"embedded_608_and_708\": Both 608 and 708
+    Controls what the embedded encoder generates. - "embedded_608_only":
+    CEA-608 CC pairs only - "embedded_708_only": CEA-708 service blocks
+    only - "embedded_608_and_708": Both 608 and 708
     """
 
     EMBEDDED_608_AND_708 = "EMBEDDED_608_AND_708"
@@ -2287,13 +2522,13 @@ class EmbeddedSourceSettings(_SerdeShape):
 
     convert608_to708: str | None = ...
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     scte20_detection: str | None = ...
     """
-    Set to \"auto\" to handle streams with intermittent and/or non-aligned
+    Set to "auto" to handle streams with intermittent and/or non-aligned
     SCTE-20 and Embedded captions.
     """
     source608_channel_number: int | None = ...
@@ -2309,13 +2544,13 @@ class EmbeddedSourceSettingsDict(TypedDict, total=False):
 
     convert608_to708: str | None
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     scte20_detection: str | None
     """
-    Set to \"auto\" to handle streams with intermittent and/or non-aligned
+    Set to "auto" to handle streams with intermittent and/or non-aligned
     SCTE-20 and Embedded captions.
     """
     source608_channel_number: int | None
@@ -2429,7 +2664,7 @@ class EpochLockingSettings(_SerdeShape):
     """
     Optional. Enter a time for the jam sync. The default is midnight UTC.
     When epoch locking is enabled, MediaLive performs a daily jam sync on
-    every output encode to ensure timecodes don't diverge from the wall
+    every output encode to ensure timecodes don’t diverge from the wall
     clock. The jam sync applies only to encodes with frame rate of 29.97 or
     59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the
     MM:SS portion to 00:00.
@@ -2450,7 +2685,7 @@ class EpochLockingSettingsDict(TypedDict, total=False):
     """
     Optional. Enter a time for the jam sync. The default is midnight UTC.
     When epoch locking is enabled, MediaLive performs a daily jam sync on
-    every output encode to ensure timecodes don't diverge from the wall
+    every output encode to ensure timecodes don’t diverge from the wall
     clock. The jam sync applies only to encodes with frame rate of 29.97 or
     59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the
     MM:SS portion to 00:00.
@@ -2796,7 +3031,7 @@ class FixedModeScheduleActionStartSettings(_SerdeShape):
     action to be added to the schedule: actions are always added to the
     schedule immediately.) UTC format: yyyy-mm-ddThh:mm:ss.nnnZ. All the
     letters are digits (for example, mm might be 01) except for the two
-    constants \"T\" for time and \"Z\" for \"UTC format\".
+    constants "T" for time and "Z" for "UTC format".
     """
 
 class FixedModeScheduleActionStartSettingsDict(TypedDict, total=False):
@@ -2808,7 +3043,7 @@ class FixedModeScheduleActionStartSettingsDict(TypedDict, total=False):
     action to be added to the schedule: actions are always added to the
     schedule immediately.) UTC format: yyyy-mm-ddThh:mm:ss.nnnZ. All the
     letters are digits (for example, mm might be 01) except for the two
-    constants \"T\" for time and \"Z\" for \"UTC format\".
+    constants "T" for time and "Z" for "UTC format".
     """
 
 @dataclass(kw_only=True)
@@ -2953,7 +3188,7 @@ class FrameCaptureGroupSettings(_SerdeShape):
     MediaStore container, plus a file name prefix (for example,
     mediastoressl://sportsDelivery/20180820/curling-). The final file names
     consist of the prefix from the destination field (for example,
-    \"curling-\") + name modifier + the counter (5 digits, starting from
+    "curling-") + name modifier + the counter (5 digits, starting from
     00001) + extension (which is always .jpg). For example,
     curling-low.00001.jpg
     """
@@ -2971,7 +3206,7 @@ class FrameCaptureGroupSettingsDict(TypedDict, total=False):
     MediaStore container, plus a file name prefix (for example,
     mediastoressl://sportsDelivery/20180820/curling-). The final file names
     consist of the prefix from the destination field (for example,
-    \"curling-\") + name modifier + the counter (5 digits, starting from
+    "curling-") + name modifier + the counter (5 digits, starting from
     00001) + extension (which is always .jpg). For example,
     curling-low.00001.jpg
     """
@@ -3403,9 +3638,9 @@ class GlobalConfiguration(_SerdeShape):
     """
     Indicates the action to take when the current input completes (e.g.
     end-of-file). When switchAndLoopInputs is configured the encoder will
-    restart at the beginning of the first input. When \"none\" is configured
+    restart at the beginning of the first input. When "none" is configured
     the encoder will transcode either black, a solid color, or a user
-    specified slate images per the \"Input Loss Behavior\" configuration
+    specified slate images per the "Input Loss Behavior" configuration
     until the next input switch occurs (which is controlled through the
     Channel Schedule API).
     """
@@ -3447,9 +3682,9 @@ class GlobalConfigurationDict(TypedDict, total=False):
     """
     Indicates the action to take when the current input completes (e.g.
     end-of-file). When switchAndLoopInputs is configured the encoder will
-    restart at the beginning of the first input. When \"none\" is configured
+    restart at the beginning of the first input. When "none" is configured
     the encoder will transcode either black, a solid color, or a user
-    specified slate images per the \"Input Loss Behavior\" configuration
+    specified slate images per the "Input Loss Behavior" configuration
     until the next input switch occurs (which is controlled through the
     Channel Schedule API).
     """
@@ -3572,15 +3807,15 @@ class H264FilterSettings(_SerdeShape):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | None = ...
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -3601,15 +3836,15 @@ class H264FilterSettingsDict(TypedDict, total=False):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | NoneFilterSettingsDict | None
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -3734,9 +3969,9 @@ class H264Settings(_SerdeShape):
     afd_signaling: str | None = ...
     """
     Indicates that AFD values will be written into the output stream. If
-    afdSignaling is \"auto\", the system will try to preserve the input AFD
+    afdSignaling is "auto", the system will try to preserve the input AFD
     value (in cases where multiple AFD values are valid). If set to
-    \"fixed\", the AFD value will be the value configured in the fixedAfd
+    "fixed", the AFD value will be the value configured in the fixedAfd
     parameter.
     """
     bitrate: int | None = ...
@@ -3792,7 +4027,7 @@ class H264Settings(_SerdeShape):
     """
     force_field_pictures: str | None = ...
     """
-    This setting applies only when scan type is \"interlaced.\" It controls
+    This setting applies only when scan type is "interlaced." It controls
     whether coding is performed on a field basis or on a frame basis. (When
     the video is progressive, the coding is always performed on a frame
     basis.) enabled: Force MediaLive to code on a field basis, so that odd
@@ -3804,9 +4039,9 @@ class H264Settings(_SerdeShape):
     framerate_control: str | None = ...
     """
     This field indicates how the output video frame rate is specified. If
-    \"specified\" is selected then the output video frame rate is determined
+    "specified" is selected then the output video frame rate is determined
     by framerateNumerator and framerateDenominator, else if
-    \"initializeFromSource\" is selected then the output video frame rate
+    "initializeFromSource" is selected then the output video frame rate
     will be set equal to the input video frame rate of the first input.
     """
     framerate_denominator: int | None = ...
@@ -3871,9 +4106,9 @@ class H264Settings(_SerdeShape):
     par_control: str | None = ...
     """
     This field indicates how the output pixel aspect ratio is specified. If
-    \"specified\" is selected then the output video pixel aspect ratio is
+    "specified" is selected then the output video pixel aspect ratio is
     determined by parNumerator and parDenominator, else if
-    \"initializeFromSource\" is selected then the output pixsel aspect ratio
+    "initializeFromSource" is selected then the output pixsel aspect ratio
     will be set equal to the input video pixel aspect ratio of the first
     input.
     """
@@ -3904,7 +4139,7 @@ class H264Settings(_SerdeShape):
     level: 6. Max bitrate: 1M to 1.5M To let MediaLive decide, leave the
     QVBR quality level field empty, and in Max bitrate enter the maximum
     rate you want in the video. For more information, see the section called
-    \"Video - rate control mode\" in the MediaLive user guide
+    "Video - rate control mode" in the MediaLive user guide
     """
     rate_control_mode: str | None = ...
     """
@@ -4018,9 +4253,9 @@ class H264SettingsDict(TypedDict, total=False):
     afd_signaling: str | None
     """
     Indicates that AFD values will be written into the output stream. If
-    afdSignaling is \"auto\", the system will try to preserve the input AFD
+    afdSignaling is "auto", the system will try to preserve the input AFD
     value (in cases where multiple AFD values are valid). If set to
-    \"fixed\", the AFD value will be the value configured in the fixedAfd
+    "fixed", the AFD value will be the value configured in the fixedAfd
     parameter.
     """
     bitrate: int | None
@@ -4076,7 +4311,7 @@ class H264SettingsDict(TypedDict, total=False):
     """
     force_field_pictures: str | None
     """
-    This setting applies only when scan type is \"interlaced.\" It controls
+    This setting applies only when scan type is "interlaced." It controls
     whether coding is performed on a field basis or on a frame basis. (When
     the video is progressive, the coding is always performed on a frame
     basis.) enabled: Force MediaLive to code on a field basis, so that odd
@@ -4088,9 +4323,9 @@ class H264SettingsDict(TypedDict, total=False):
     framerate_control: str | None
     """
     This field indicates how the output video frame rate is specified. If
-    \"specified\" is selected then the output video frame rate is determined
+    "specified" is selected then the output video frame rate is determined
     by framerateNumerator and framerateDenominator, else if
-    \"initializeFromSource\" is selected then the output video frame rate
+    "initializeFromSource" is selected then the output video frame rate
     will be set equal to the input video frame rate of the first input.
     """
     framerate_denominator: int | None
@@ -4155,9 +4390,9 @@ class H264SettingsDict(TypedDict, total=False):
     par_control: str | None
     """
     This field indicates how the output pixel aspect ratio is specified. If
-    \"specified\" is selected then the output video pixel aspect ratio is
+    "specified" is selected then the output video pixel aspect ratio is
     determined by parNumerator and parDenominator, else if
-    \"initializeFromSource\" is selected then the output pixsel aspect ratio
+    "initializeFromSource" is selected then the output pixsel aspect ratio
     will be set equal to the input video pixel aspect ratio of the first
     input.
     """
@@ -4188,7 +4423,7 @@ class H264SettingsDict(TypedDict, total=False):
     level: 6. Max bitrate: 1M to 1.5M To let MediaLive decide, leave the
     QVBR quality level field empty, and in Max bitrate enter the maximum
     rate you want in the video. For more information, see the section called
-    \"Video - rate control mode\" in the MediaLive user guide
+    "Video - rate control mode" in the MediaLive user guide
     """
     rate_control_mode: str | None
     """
@@ -4408,15 +4643,15 @@ class H265FilterSettings(_SerdeShape):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | None = ...
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -4437,15 +4672,15 @@ class H265FilterSettingsDict(TypedDict, total=False):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | NoneFilterSettingsDict | None
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -4551,9 +4786,9 @@ class H265Settings(_SerdeShape):
     afd_signaling: str | None = ...
     """
     Indicates that AFD values will be written into the output stream. If
-    afdSignaling is \"auto\", the system will try to preserve the input AFD
+    afdSignaling is "auto", the system will try to preserve the input AFD
     value (in cases where multiple AFD values are valid). If set to
-    \"fixed\", the AFD value will be the value configured in the fixedAfd
+    "fixed", the AFD value will be the value configured in the fixedAfd
     parameter.
     """
     alternative_transfer_function: str | None = ...
@@ -4711,13 +4946,13 @@ class H265Settings(_SerdeShape):
     mv_over_picture_boundaries: str | None = ...
     """
     If you are setting up the picture as a tile, you must set this to
-    \"disabled\". In all other configurations, you typically enter
-    \"enabled\".
+    "disabled". In all other configurations, you typically enter
+    "enabled".
     """
     mv_temporal_predictor: str | None = ...
     """
     If you are setting up the picture as a tile, you must set this to
-    \"disabled\". In other configurations, you typically enter \"enabled\".
+    "disabled". In other configurations, you typically enter "enabled".
     """
     tile_height: int | None = ...
     """
@@ -4731,10 +4966,10 @@ class H265Settings(_SerdeShape):
     """
     tile_padding: str | None = ...
     """
-    Set to \"padded\" to force MediaLive to add padding to the frame, to
+    Set to "padded" to force MediaLive to add padding to the frame, to
     obtain a frame that is a whole multiple of the tile size. If you are
-    setting up the picture as a tile, you must enter \"padded\". In all
-    other configurations, you typically enter \"none\".
+    setting up the picture as a tile, you must enter "padded". In all
+    other configurations, you typically enter "none".
     """
     tile_width: int | None = ...
     """
@@ -4743,10 +4978,10 @@ class H265Settings(_SerdeShape):
     """
     treeblock_size: str | None = ...
     """
-    Select the tree block size used for encoding. If you enter \"auto\", the
+    Select the tree block size used for encoding. If you enter "auto", the
     encoder will pick the best size. If you are setting up the picture as a
     tile, you must set this to 32x32. In all other configurations, you
-    typically enter \"auto\".
+    typically enter "auto".
     """
     min_qp: int | None = ...
     """
@@ -4804,9 +5039,9 @@ class H265SettingsDict(TypedDict, total=False):
     afd_signaling: str | None
     """
     Indicates that AFD values will be written into the output stream. If
-    afdSignaling is \"auto\", the system will try to preserve the input AFD
+    afdSignaling is "auto", the system will try to preserve the input AFD
     value (in cases where multiple AFD values are valid). If set to
-    \"fixed\", the AFD value will be the value configured in the fixedAfd
+    "fixed", the AFD value will be the value configured in the fixedAfd
     parameter.
     """
     alternative_transfer_function: str | None
@@ -4964,13 +5199,13 @@ class H265SettingsDict(TypedDict, total=False):
     mv_over_picture_boundaries: str | None
     """
     If you are setting up the picture as a tile, you must set this to
-    \"disabled\". In all other configurations, you typically enter
-    \"enabled\".
+    "disabled". In all other configurations, you typically enter
+    "enabled".
     """
     mv_temporal_predictor: str | None
     """
     If you are setting up the picture as a tile, you must set this to
-    \"disabled\". In other configurations, you typically enter \"enabled\".
+    "disabled". In other configurations, you typically enter "enabled".
     """
     tile_height: int | None
     """
@@ -4984,10 +5219,10 @@ class H265SettingsDict(TypedDict, total=False):
     """
     tile_padding: str | None
     """
-    Set to \"padded\" to force MediaLive to add padding to the frame, to
+    Set to "padded" to force MediaLive to add padding to the frame, to
     obtain a frame that is a whole multiple of the tile size. If you are
-    setting up the picture as a tile, you must enter \"padded\". In all
-    other configurations, you typically enter \"none\".
+    setting up the picture as a tile, you must enter "padded". In all
+    other configurations, you typically enter "none".
     """
     tile_width: int | None
     """
@@ -4996,10 +5231,10 @@ class H265SettingsDict(TypedDict, total=False):
     """
     treeblock_size: str | None
     """
-    Select the tree block size used for encoding. If you enter \"auto\", the
+    Select the tree block size used for encoding. If you enter "auto", the
     encoder will pick the best size. If you are setting up the picture as a
     tile, you must set this to 32x32. In all other configurations, you
-    typically enter \"auto\".
+    typically enter "auto".
     """
     min_qp: int | None
     """
@@ -5144,7 +5379,7 @@ class HlsAkamaiSettings(_SerdeShape):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None = ...
     """
@@ -5178,7 +5413,7 @@ class HlsAkamaiSettingsDict(TypedDict, total=False):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None
     """
@@ -5215,7 +5450,7 @@ class HlsBasicPutSettings(_SerdeShape):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None = ...
     """
@@ -5237,7 +5472,7 @@ class HlsBasicPutSettingsDict(TypedDict, total=False):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None
     """
@@ -5357,7 +5592,7 @@ class HlsGroupSettings(_SerdeShape):
     caption_language_mappings: list[CaptionLanguageMapping] | None = ...
     """
     Mapping of up to 4 caption channels to caption languages. Is only
-    meaningful if captionLanguageSetting is set to \"insert\".
+    meaningful if captionLanguageSetting is set to "insert".
     """
     caption_language_setting: str | None = ...
     """
@@ -5374,7 +5609,7 @@ class HlsGroupSettings(_SerdeShape):
     """
     client_cache: str | None = ...
     """
-    When set to \"disabled\", sets the #EXT-X-ALLOW-CACHE:no tag in the
+    When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the
     manifest, which prevents clients from saving media segments for later
     replay.
     """
@@ -5387,7 +5622,7 @@ class HlsGroupSettings(_SerdeShape):
     """
     For use with encryptionType. This is a 128-bit, 16-byte hex value
     represented by a 32-character text string. If ivSource is set to
-    \"explicit\" then this parameter is required and is used as the IV for
+    "explicit" then this parameter is required and is used as the IV for
     encryption.
     """
     destination: OutputLocationRef | None = ...
@@ -5425,7 +5660,7 @@ class HlsGroupSettings(_SerdeShape):
     field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to
     indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries
     identifying the I-frame position. For example,
-    #EXT-X-BYTERANGE:160364@1461888\"
+    #EXT-X-BYTERANGE:160364@1461888"
     """
     incomplete_segment_behavior: str | None = ...
     """
@@ -5450,23 +5685,23 @@ class HlsGroupSettings(_SerdeShape):
     """
     For use with encryptionType. The IV (Initialization Vector) is a 128-bit
     number used in conjunction with the key for encrypting blocks. If set to
-    \"include\", IV is listed in the manifest, otherwise the IV is not in
+    "include", IV is listed in the manifest, otherwise the IV is not in
     the manifest.
     """
     iv_source: str | None = ...
     """
     For use with encryptionType. The IV (Initialization Vector) is a 128-bit
     number used in conjunction with the key for encrypting blocks. If this
-    setting is \"followsSegmentNumber\", it will cause the IV to change
+    setting is "followsSegmentNumber", it will cause the IV to change
     every segment (to match the segment number). If this is set to
-    \"explicit\", you must enter a constantIv value.
+    "explicit", you must enter a constantIv value.
     """
     keep_segments: int | None = ...
     """
     Applies only if Mode field is LIVE. Specifies the number of media
     segments to retain in the destination directory. This number should be
     bigger than indexNSegments (Num segments). We recommend (value = (2 x
-    indexNsegments) + 1). If this \"keep segments\" number is too low, the
+    indexNsegments) + 1). If this "keep segments" number is too low, the
     following might happen: the player is still reading a media manifest
     file that lists this segment, but that segment has been removed from the
     destination directory (as directed by indexNSegments). This situation
@@ -5476,7 +5711,7 @@ class HlsGroupSettings(_SerdeShape):
     """
     The value specifies how the key is represented in the resource
     identified by the URI. If parameter is absent, an implicit value of
-    \"identity\" is used. A reverse DNS string can also be given.
+    "identity" is used. A reverse DNS string can also be given.
     """
     key_format_versions: str | None = ...
     """
@@ -5501,12 +5736,12 @@ class HlsGroupSettings(_SerdeShape):
     """
     mode: str | None = ...
     """
-    If \"vod\", all segments are indexed and kept permanently in the
-    destination and manifest. If \"live\", only the number segments
+    If "vod", all segments are indexed and kept permanently in the
+    destination and manifest. If "live", only the number segments
     specified in keepSegments and indexNSegments are kept; newer segments
     replace older segments, which may prevent players from rewinding all the
     way to the beginning of the event. VOD mode uses HLS EXT-X-PLAYLIST-TYPE
-    of EVENT while the channel is running, converting it to a \"VOD\" type
+    of EVENT while the channel is running, converting it to a "VOD" type
     manifest on completion of the stream.
     """
     output_selection: str | None = ...
@@ -5629,7 +5864,7 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     )
     """
     Mapping of up to 4 caption channels to caption languages. Is only
-    meaningful if captionLanguageSetting is set to \"insert\".
+    meaningful if captionLanguageSetting is set to "insert".
     """
     caption_language_setting: str | None
     """
@@ -5646,7 +5881,7 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     """
     client_cache: str | None
     """
-    When set to \"disabled\", sets the #EXT-X-ALLOW-CACHE:no tag in the
+    When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the
     manifest, which prevents clients from saving media segments for later
     replay.
     """
@@ -5659,7 +5894,7 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     """
     For use with encryptionType. This is a 128-bit, 16-byte hex value
     represented by a 32-character text string. If ivSource is set to
-    \"explicit\" then this parameter is required and is used as the IV for
+    "explicit" then this parameter is required and is used as the IV for
     encryption.
     """
     destination: OutputLocationRef | OutputLocationRefDict | None
@@ -5697,7 +5932,7 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to
     indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries
     identifying the I-frame position. For example,
-    #EXT-X-BYTERANGE:160364@1461888\"
+    #EXT-X-BYTERANGE:160364@1461888"
     """
     incomplete_segment_behavior: str | None
     """
@@ -5722,23 +5957,23 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     """
     For use with encryptionType. The IV (Initialization Vector) is a 128-bit
     number used in conjunction with the key for encrypting blocks. If set to
-    \"include\", IV is listed in the manifest, otherwise the IV is not in
+    "include", IV is listed in the manifest, otherwise the IV is not in
     the manifest.
     """
     iv_source: str | None
     """
     For use with encryptionType. The IV (Initialization Vector) is a 128-bit
     number used in conjunction with the key for encrypting blocks. If this
-    setting is \"followsSegmentNumber\", it will cause the IV to change
+    setting is "followsSegmentNumber", it will cause the IV to change
     every segment (to match the segment number). If this is set to
-    \"explicit\", you must enter a constantIv value.
+    "explicit", you must enter a constantIv value.
     """
     keep_segments: int | None
     """
     Applies only if Mode field is LIVE. Specifies the number of media
     segments to retain in the destination directory. This number should be
     bigger than indexNSegments (Num segments). We recommend (value = (2 x
-    indexNsegments) + 1). If this \"keep segments\" number is too low, the
+    indexNsegments) + 1). If this "keep segments" number is too low, the
     following might happen: the player is still reading a media manifest
     file that lists this segment, but that segment has been removed from the
     destination directory (as directed by indexNSegments). This situation
@@ -5748,7 +5983,7 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     """
     The value specifies how the key is represented in the resource
     identified by the URI. If parameter is absent, an implicit value of
-    \"identity\" is used. A reverse DNS string can also be given.
+    "identity" is used. A reverse DNS string can also be given.
     """
     key_format_versions: str | None
     """
@@ -5773,12 +6008,12 @@ class HlsGroupSettingsDict(TypedDict, total=False):
     """
     mode: str | None
     """
-    If \"vod\", all segments are indexed and kept permanently in the
-    destination and manifest. If \"live\", only the number segments
+    If "vod", all segments are indexed and kept permanently in the
+    destination and manifest. If "live", only the number segments
     specified in keepSegments and indexNSegments are kept; newer segments
     replace older segments, which may prevent players from rewinding all the
     way to the beginning of the event. VOD mode uses HLS EXT-X-PLAYLIST-TYPE
-    of EVENT while the channel is running, converting it to a \"VOD\" type
+    of EVENT while the channel is running, converting it to a "VOD" type
     manifest on completion of the stream.
     """
     output_selection: str | None
@@ -6032,7 +6267,7 @@ class HlsMediaStoreSettings(_SerdeShape):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None = ...
     """
@@ -6059,7 +6294,7 @@ class HlsMediaStoreSettingsDict(TypedDict, total=False):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None
     """
@@ -6103,7 +6338,7 @@ class HlsOutputSettings(_SerdeShape):
     name_modifier: str | None = ...
     """
     String concatenated to the end of the destination filename. Accepts
-    \\\"Format Identifiers\\\":#formatIdentifierParameters.
+    \\"Format Identifiers\\":#formatIdentifierParameters.
     """
     segment_modifier: str | None = ...
     """String concatenated to end of segment filenames."""
@@ -6125,7 +6360,7 @@ class HlsOutputSettingsDict(TypedDict, total=False):
     name_modifier: str | None
     """
     String concatenated to the end of the destination filename. Accepts
-    \\\"Format Identifiers\\\":#formatIdentifierParameters.
+    \\"Format Identifiers\\":#formatIdentifierParameters.
     """
     segment_modifier: str | None
     """String concatenated to end of segment filenames."""
@@ -6264,7 +6499,7 @@ class HlsWebdavSettings(_SerdeShape):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None = ...
     """
@@ -6288,7 +6523,7 @@ class HlsWebdavSettingsDict(TypedDict, total=False):
     """
     Number of retry attempts that will be made before the Live Event is put
     into an error state. Applies only if the CDN destination URI begins with
-    \"s3\" or \"mediastore\". For other URIs, the value is always 3.
+    "s3" or "mediastore". For other URIs, the value is always 3.
     """
     restart_delay: int | None
     """
@@ -6343,7 +6578,7 @@ class Id3SegmentTaggingScheduleActionSettingsDict(TypedDict, total=False):
 
 class IFrameOnlyPlaylistType(UnknownEnumMixin, StrEnum):
     """
-    When set to \"standard\", an I-Frame only playlist will be written out
+    When set to "standard", an I-Frame only playlist will be written out
     for each video output in the output group. This I-Frame only playlist
     will contain byte range offsets pointing to the I-frame(s) in each
     segment.
@@ -6609,273 +6844,3 @@ class InputDenoiseFilter(UnknownEnumMixin, StrEnum):
 
     DISABLED = "DISABLED"
     ENABLED = "ENABLED"
-
-@dataclass(kw_only=True)
-class InputDestination(_SerdeShape):
-    """The settings for a PUSH type input."""
-
-    ip: str | None = ...
-    """
-    The system-generated static IP address of endpoint. It remains fixed for
-    the lifetime of the input.
-    """
-    port: str | None = ...
-    """The port number for the input."""
-    url: str | None = ...
-    """This represents the endpoint that the customer stream will be pushed to."""
-    vpc: InputDestinationVpc | None = ...
-    """The properties for a VPC type input destination."""
-    network: str | None = ...
-    """The ID of the attached network."""
-    network_routes: list[InputDestinationRoute] | None = ...
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-
-@dataclass(kw_only=True)
-class InputDestinationRequest(_SerdeShape):
-    """Endpoint settings for a PUSH type input."""
-
-    stream_name: str | None = ...
-    """A unique name for the location the RTMP stream is being pushed to."""
-    network: str | None = ...
-    """
-    If the push input has an input location of ON-PREM, ID the ID of the
-    attached network.
-    """
-    network_routes: list[InputRequestDestinationRoute] | None = ...
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-    static_ip_address: str | None = ...
-    """
-    If the push input has an input location of ON-PREM it's optional to
-    specify what the ip address of the input is going to be on the customer
-    local network.
-    """
-
-class InputDestinationRequestDict(TypedDict, total=False):
-    """Dictionary form of `InputDestinationRequest`."""
-
-    stream_name: str | None
-    """A unique name for the location the RTMP stream is being pushed to."""
-    network: str | None
-    """
-    If the push input has an input location of ON-PREM, ID the ID of the
-    attached network.
-    """
-    network_routes: (
-        Sequence[InputRequestDestinationRoute | InputRequestDestinationRouteDict] | None
-    )
-    """
-    If the push input has an input location of ON-PREM it's a requirement
-    to specify what the route of the input is going to be on the customer
-    local network.
-    """
-    static_ip_address: str | None
-    """
-    If the push input has an input location of ON-PREM it's optional to
-    specify what the ip address of the input is going to be on the customer
-    local network.
-    """
-
-@dataclass(kw_only=True)
-class InputDestinationRoute(_SerdeShape):
-    """A network route configuration."""
-
-    cidr: str | None = ...
-    """The CIDR of the route."""
-    gateway: str | None = ...
-    """An optional gateway for the route."""
-
-@dataclass(kw_only=True)
-class InputDestinationVpc(_SerdeShape):
-    """The properties for a VPC type input destination."""
-
-    availability_zone: str | None = ...
-    """The availability zone of the Input destination."""
-    network_interface_id: str | None = ...
-    """The network interface ID of the Input destination in the VPC."""
-
-class InputDeviceActiveInput(UnknownEnumMixin, StrEnum):
-    """The source at the input device that is currently active."""
-
-    HDMI = "HDMI"
-    SDI = "SDI"
-
-class InputDeviceCodec(UnknownEnumMixin, StrEnum):
-    """The codec to use on the video that the device produces."""
-
-    HEVC = "HEVC"
-    AVC = "AVC"
-
-@dataclass(kw_only=True)
-class InputDeviceConfigurableAudioChannelPairConfig(_SerdeShape):
-    """
-    One audio configuration that specifies the format for one audio pair
-    that the device produces as output.
-    """
-
-    id: int | None = ...
-    """The ID for one audio pair configuration, a value from 1 to 8."""
-    profile: str | None = ...
-    """
-    The profile to set for one audio pair configuration. Choose an
-    enumeration value. Each value describes one audio configuration using
-    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
-    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
-    case the device won't produce audio for this pair.
-    """
-
-class InputDeviceConfigurableAudioChannelPairConfigDict(TypedDict, total=False):
-    """Dictionary form of `InputDeviceConfigurableAudioChannelPairConfig`."""
-
-    id: int | None
-    """The ID for one audio pair configuration, a value from 1 to 8."""
-    profile: str | None
-    """
-    The profile to set for one audio pair configuration. Choose an
-    enumeration value. Each value describes one audio configuration using
-    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
-    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
-    case the device won't produce audio for this pair.
-    """
-
-class InputDeviceConfigurableAudioChannelPairProfile(UnknownEnumMixin, StrEnum):
-    """
-    Property of InputDeviceConfigurableAudioChannelPairConfig, which
-    configures one audio channel that the device produces.
-    """
-
-    DISABLED = "DISABLED"
-    VBR_AAC_HHE_16000 = "VBR-AAC_HHE-16000"
-    VBR_AAC_HE_64000 = "VBR-AAC_HE-64000"
-    VBR_AAC_LC_128000 = "VBR-AAC_LC-128000"
-    CBR_AAC_HQ_192000 = "CBR-AAC_HQ-192000"
-    CBR_AAC_HQ_256000 = "CBR-AAC_HQ-256000"
-    CBR_AAC_HQ_384000 = "CBR-AAC_HQ-384000"
-    CBR_AAC_HQ_512000 = "CBR-AAC_HQ-512000"
-
-@dataclass(kw_only=True)
-class InputDeviceConfigurableSettings(_SerdeShape):
-    """Configurable settings for the input device."""
-
-    configured_input: str | None = ...
-    """
-    The input source that you want to use. If the device has a source
-    connected to only one of its input ports, or if you don't care which
-    source the device sends, specify Auto. If the device has sources
-    connected to both its input ports, and you want to use a specific
-    source, specify the source.
-    """
-    max_bitrate: int | None = ...
-    """
-    The maximum bitrate in bits per second. Set a value here to throttle the
-    bitrate of the source video.
-    """
-    latency_ms: int | None = ...
-    """The Link device's buffer size (latency) in milliseconds (ms)."""
-    codec: str | None = ...
-    """
-    Choose the codec for the video that the device produces. Only UHD
-    devices can specify this parameter.
-    """
-    mediaconnect_settings: InputDeviceMediaConnectConfigurableSettings | None = ...
-    """
-    To attach this device to a MediaConnect flow, specify these parameters.
-    To detach an existing flow, enter {} for the value of
-    mediaconnectSettings. Only UHD devices can specify this parameter.
-    """
-    audio_channel_pairs: (
-        list[InputDeviceConfigurableAudioChannelPairConfig] | None
-    ) = ...
-    """
-    An array of eight audio configurations, one for each audio pair in the
-    source. Set up each audio configuration either to exclude the pair, or
-    to format it and include it in the output from the device. This
-    parameter applies only to UHD devices, and only when the device is
-    configured as the source for a MediaConnect flow. For an HD device, you
-    configure the audio by setting up audio selectors in the channel
-    configuration.
-    """
-    input_resolution: str | None = ...
-    """
-    Choose the resolution of the Link device's source (HD or UHD). Make
-    sure the resolution matches the current source from the device. This
-    value determines MediaLive resource allocation and billing for this
-    input. Only UHD devices can specify this parameter.
-    """
-
-class InputDeviceConfigurableSettingsDict(TypedDict, total=False):
-    """Dictionary form of `InputDeviceConfigurableSettings`."""
-
-    configured_input: str | None
-    """
-    The input source that you want to use. If the device has a source
-    connected to only one of its input ports, or if you don't care which
-    source the device sends, specify Auto. If the device has sources
-    connected to both its input ports, and you want to use a specific
-    source, specify the source.
-    """
-    max_bitrate: int | None
-    """
-    The maximum bitrate in bits per second. Set a value here to throttle the
-    bitrate of the source video.
-    """
-    latency_ms: int | None
-    """The Link device's buffer size (latency) in milliseconds (ms)."""
-    codec: str | None
-    """
-    Choose the codec for the video that the device produces. Only UHD
-    devices can specify this parameter.
-    """
-    mediaconnect_settings: (
-        InputDeviceMediaConnectConfigurableSettings
-        | InputDeviceMediaConnectConfigurableSettingsDict
-        | None
-    )
-    """
-    To attach this device to a MediaConnect flow, specify these parameters.
-    To detach an existing flow, enter {} for the value of
-    mediaconnectSettings. Only UHD devices can specify this parameter.
-    """
-    audio_channel_pairs: (
-        Sequence[
-            InputDeviceConfigurableAudioChannelPairConfig
-            | InputDeviceConfigurableAudioChannelPairConfigDict
-        ]
-        | None
-    )
-    """
-    An array of eight audio configurations, one for each audio pair in the
-    source. Set up each audio configuration either to exclude the pair, or
-    to format it and include it in the output from the device. This
-    parameter applies only to UHD devices, and only when the device is
-    configured as the source for a MediaConnect flow. For an HD device, you
-    configure the audio by setting up audio selectors in the channel
-    configuration.
-    """
-    input_resolution: str | None
-    """
-    Choose the resolution of the Link device's source (HD or UHD). Make
-    sure the resolution matches the current source from the device. This
-    value determines MediaLive resource allocation and billing for this
-    input. Only UHD devices can specify this parameter.
-    """
-
-class InputDeviceConfiguredInput(UnknownEnumMixin, StrEnum):
-    """The source to activate (use) from the input device."""
-
-    AUTO = "AUTO"
-    HDMI = "HDMI"
-    SDI = "SDI"
-
-class InputDeviceConnectionState(UnknownEnumMixin, StrEnum):
-    """The state of the connection between the input device and AWS."""
-
-    DISCONNECTED = "DISCONNECTED"
-    CONNECTED = "CONNECTED"

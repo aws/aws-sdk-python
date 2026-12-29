@@ -34,6 +34,8 @@ _de = "deleting"
 _del = "deleted"
 _St = "State"
 _st = "state"
+_CT = "CreationTime"
+_cT = "creationTime"
 _TGMDI = "TransitGatewayMulticastDomainId"
 _SI = "SubnetIds"
 _as = "associating"
@@ -72,6 +74,7 @@ _ICB = "Ipv6CidrBlock"
 _iCB = "ipv6CidrBlock"
 _act = "active"
 _Ci = "Cidr"
+_ci = "cidr"
 _Ar = "Arn"
 _ar = "arn"
 _N = "Name"
@@ -89,21 +92,25 @@ _MB = "ManagedBy"
 _acc = "account"
 _mB = "managedBy"
 _Pri = "Principal"
+_Des = "Description"
 _AIs = "AssociationId"
 _aIs = "associationId"
 _PIAr = "PrivateIpAddress"
 _PIP = "PublicIpv4Pool"
 _Rea = "Reason"
 _rea = "reason"
+_ipv = "ipv4"
+_ipv_ = "ipv6"
 _Asn = "Asn"
 _AAs = "AsnAssociation"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
+_desc = "description"
 _Af = "Affinity"
 _CTl = "ClientToken"
 _NL = "NetmaskLength"
-_sT = "smithy.api#idempotencyToken"
 _AIl = "AllocationIds"
+_SGIe = "SecurityGroupIds"
 _PIAri = "PrivateIpAddresses"
 _ASSOCIATING = "ASSOCIATING"
 _DISASSOCIATING = "DISASSOCIATING"
@@ -413,15 +420,23 @@ _ATGRTO = "AssociateTransitGatewayRouteTableOutput"
 _cATGRTRo = "com.amazonaws.ec2#AssociateTransitGatewayRouteTableResult"
 _ATGRT = "AssociateTransitGatewayRouteTable"
 _gIr = "groupId"
-_smith = "smithy.api#sensitive"
+_VAII = "VerifiedAccessInstanceId"
+_vAII = "verifiedAccessInstanceId"
+_LUTa = "LastUpdatedTime"
+_lUTa = "lastUpdatedTime"
+_SSs = "SseSpecification"
+_sSs = "sseSpecification"
 _GN = "GroupName"
 _gN = "groupName"
-_pre = "prefix"
 _PN = "PartitionNumber"
 _pN = "partitionNumber"
 _VPo = "VolumePlacement"
+_DTe = "DeletionTime"
+_dT = "deletionTime"
 _Ten = "Tenancy"
 _ten = "tenancy"
+_RTes = "ReservationType"
+_rTe = "reservationType"
 _CPIo = "CoipPoolId"
 _HT = "HostnameType"
 _in_ = "ip_name"
@@ -437,19 +452,49 @@ _SDp = "SpreadDomain"
 _sDp = "spreadDomain"
 _HRGA = "HostResourceGroupArn"
 _hRGA = "hostResourceGroupArn"
+_IAT = "IpAddressType"
+_du = "dualstack"
+_SGIS = "SecurityGroupIdSet"
+_sGIS = "securityGroupIdSet"
 _ORper = "OperatorRequest"
-_SCRT = "SubnetCidrReservationType"
-_expl = "explicit"
+_SCRIu = "SubnetCidrReservationId"
+_SCRu = "SubnetCidrReservation"
+_sCRIu = "subnetCidrReservationId"
+_VAGI = "VerifiedAccessGroupId"
+_ETn = "EndpointType"
+_ATtta = "AttachmentType"
+_DCA = "DomainCertificateArn"
+_ADp = "ApplicationDomain"
+_LBO = "LoadBalancerOptions"
+_NIO = "NetworkInterfaceOptions"
+_ROd = "RdsOptions"
+_COi = "CidrOptions"
+_VAE = "VerifiedAccessEndpoint"
+_vAGI = "verifiedAccessGroupId"
+_VAEI = "VerifiedAccessEndpointId"
+_vAEI = "verifiedAccessEndpointId"
+_aDp = "applicationDomain"
+_eTn = "endpointType"
+_aTtta = "attachmentType"
+_dCA = "domainCertificateArn"
+_EDnd = "EndpointDomain"
+_eDnd = "endpointDomain"
+_DVD = "DeviceValidationDomain"
+_dVD = "deviceValidationDomain"
+_lBO = "loadBalancerOptions"
+_nIO = "networkInterfaceOptions"
+_rOd = "rdsOptions"
+_cOi = "cidrOptions"
 _FSRSC = "FastSnapshotRestoreStateCode"
 _opt = "optimizing"
 _pCr = "productCodes"
 _IIPAI = "IamInstanceProfileAssociationId"
 _BDML = "BlockDeviceMappingList"
 _AVr = "ArchitectureValues"
-_i__________________________________________________________________________ = "i386"
-_x______________________________________________________ = "x86_64"
+_i__________________________________________________________________________________________ = "i386"
+_x__________________________________________________________________ = "x86_64"
 _arm = "arm64"
-_xm____________ = "x86_64_mac"
+_xm________________ = "x86_64_mac"
 _am______ = "arm64_mac"
 _SISL = "SnapshotIdStringList"
 _FCAPAIL = "FlexCostAllocationPolicyAssociationIdList"
@@ -1066,7 +1111,7 @@ ASSOCIATE_NAT_GATEWAY_ADDRESS_INPUT: StaticSchema = (
     (_NGI, _AIl, _PIAri, _DR, _AZ, _AZI),
     (
         (lambda: schemas.NAT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.ALLOCATION_ID_LIST, {_sN: _AI, _sO: None, _smi: None}),
+        (lambda: schemas.ALLOCATION_ID_LIST, {_sO: None, _sN: _AI, _smi: None}),
         (lambda: schemas.IP_LIST, {_sN: _PIAr}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.AVAILABILITY_ZONE_NAME, 0),
@@ -1304,7 +1349,7 @@ ASSOCIATE_ROUTE_TABLE_INPUT: StaticSchema = (
         (SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
     ),
 )
@@ -1401,7 +1446,7 @@ ASSOCIATE_SUBNET_CIDR_BLOCK_INPUT: StaticSchema = (
     (
         (lambda: schemas.IPAM_POOL_ID, 0),
         (NETMASK_LENGTH, 0),
-        (SUBNET_ID, {_aQN: _SIu, _sN: _sI, _sO: None, _smi: None}),
+        (SUBNET_ID, {_aQN: _SIu, _sO: None, _sN: _sI, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _ICB, _sN: _iCB}),
     ),
 )
@@ -1649,6 +1694,15 @@ VOLUME_PLACEMENT: StaticSchema = (
     ((lambda: schemas.PLACEMENT_GROUP_ID, 0), (lambda: schemas.INTEGER, 0)),
 )
 
+IP_ADDRESS_TYPE: StaticSchema = (
+    14,
+    n0,
+    _IAT,
+    0,
+    (_ipv, _du, _ipv_),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
+)
+
 OPERATOR_REQUEST: StaticSchema = (
     18,
     n0,
@@ -1658,13 +1712,86 @@ OPERATOR_REQUEST: StaticSchema = (
     ((lambda: schemas.STRING, 0),),
 )
 
-SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
-    14,
+SUBNET_CIDR_RESERVATION: StaticSchema = (
+    18,
     n0,
-    _SCRT,
+    _SCRu,
     0,
-    (_pre, _expl),
-    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+    (_SCRIu, _SIu, _Ci, _RTes, _OIw, _Des, _Tag),
+    (
+        (lambda: schemas.SUBNET_CIDR_RESERVATION_ID, {_aQN: _SCRIu, _sN: _sCRIu}),
+        (SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+VERIFIED_ACCESS_ENDPOINT: StaticSchema = (
+    18,
+    n0,
+    _VAE,
+    0,
+    (
+        _VAII,
+        _VAGI,
+        _VAEI,
+        _ADp,
+        _ETn,
+        _ATtta,
+        _DCA,
+        _EDnd,
+        _DVD,
+        _SGIe,
+        _LBO,
+        _NIO,
+        _Sta,
+        _Des,
+        _CT,
+        _LUTa,
+        _DTe,
+        _Tag,
+        _SSs,
+        _ROd,
+        _COi,
+    ),
+    (
+        (lambda: schemas.STRING, {_aQN: _VAII, _sN: _vAII}),
+        (lambda: schemas.STRING, {_aQN: _VAGI, _sN: _vAGI}),
+        (lambda: schemas.STRING, {_aQN: _VAEI, _sN: _vAEI}),
+        (lambda: schemas.STRING, {_aQN: _ADp, _sN: _aDp}),
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_TYPE, {_aQN: _ETn, _sN: _eTn}),
+        (
+            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ATTACHMENT_TYPE,
+            {_aQN: _ATtta, _sN: _aTtta},
+        ),
+        (lambda: schemas.STRING, {_aQN: _DCA, _sN: _dCA}),
+        (lambda: schemas.STRING, {_aQN: _EDnd, _sN: _eDnd}),
+        (lambda: schemas.STRING, {_aQN: _DVD, _sN: _dVD}),
+        (lambda: schemas.SECURITY_GROUP_ID_LIST, {_aQN: _SGIS, _sN: _sGIS}),
+        (
+            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_LOAD_BALANCER_OPTIONS,
+            {_aQN: _LBO, _sN: _lBO},
+        ),
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ENI_OPTIONS, {_aQN: _NIO, _sN: _nIO}),
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_STATUS, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.STRING, {_aQN: _CT, _sN: _cT}),
+        (lambda: schemas.STRING, {_aQN: _LUTa, _sN: _lUTa}),
+        (lambda: schemas.STRING, {_aQN: _DTe, _sN: _dT}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (
+            lambda: schemas.VERIFIED_ACCESS_SSE_SPECIFICATION_RESPONSE,
+            {_aQN: _SSs, _sN: _sSs},
+        ),
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS, {_aQN: _ROd, _sN: _rOd}),
+        (
+            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_CIDR_OPTIONS,
+            {_aQN: _COi, _sN: _cOi},
+        ),
+    ),
 )
 
 FAST_SNAPSHOT_RESTORE_STATE_CODE: StaticSchema = (
@@ -1699,22 +1826,25 @@ ARCHITECTURE_VALUES: StaticSchema = (
     _AVr,
     0,
     (
-        _i__________________________________________________________________________,
-        _x______________________________________________________,
+        _i__________________________________________________________________________________________,
+        _x__________________________________________________________________,
         _arm,
-        _xm____________,
+        _xm________________,
         _am______,
     ),
     (
         (
             -1,
             {
-                _sV: _i__________________________________________________________________________
+                _sV: _i__________________________________________________________________________________________
             },
         ),
-        (-1, {_sV: _x______________________________________________________}),
+        (
+            -1,
+            {_sV: _x__________________________________________________________________},
+        ),
         (-1, {_sV: _arm}),
-        (-1, {_sV: _xm____________}),
+        (-1, {_sV: _xm________________}),
         (-1, {_sV: _am______}),
     ),
 )

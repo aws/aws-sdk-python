@@ -342,10 +342,7 @@ class IAMFederationOptionsInput(_SerdeShape):
     identifier.
     """
     roles_key: str | None = ...
-    """
-    The key in the SAML assertion that contains the user's role
-    information.
-    """
+    """The key in the SAML assertion that contains the user's role information."""
 
 class IAMFederationOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `IAMFederationOptionsInput`."""
@@ -361,10 +358,7 @@ class IAMFederationOptionsInputDict(TypedDict, total=False):
     identifier.
     """
     roles_key: str | None
-    """
-    The key in the SAML assertion that contains the user's role
-    information.
-    """
+    """The key in the SAML assertion that contains the user's role information."""
 
 @dataclass(kw_only=True)
 class IAMFederationOptionsOutput(_SerdeShape):
@@ -587,20 +581,13 @@ class InboundConnectionStatus(_SerdeShape):
 
     - **PENDING_ACCEPTANCE** - Inbound connection is not yet accepted by the
       remote domain owner.
-
     - **APPROVED**: Inbound connection is pending acceptance by the remote
       domain owner.
-
     - **PROVISIONING**: Inbound connection is being provisioned.
-
     - **ACTIVE**: Inbound connection is active and ready to use.
-
     - **REJECTING**: Inbound connection rejection is in process.
-
     - **REJECTED**: Inbound connection is rejected.
-
     - **DELETING**: Inbound connection deletion is in progress.
-
     - **DELETED**: Inbound connection is deleted and can no longer be used.
     """
     message: str | None = ...
@@ -685,20 +672,13 @@ class IngestionJobDetail(_SerdeShape):
     following values:
 
     - `CREATING` - The ingestion job is being created.
-
     - `ACTIVE` - The ingestion job is running.
-
     - `COMPLETED` - The ingestion job finished processing the source.
-
     - `CANCELLING` - The ingestion job is being cancelled.
-
     - `CANCELLED` - The ingestion job was cancelled.
-
     - `FAILED` - The ingestion job stopped because of an error. For details,
       see `FailureReasons`.
-
     - `CREATE_FAILED` - The ingestion job could not be created.
-
     - `CANCEL_FAILED` - The ingestion job could not be cancelled.
     """
     created_at: datetime | None = ...
@@ -711,18 +691,13 @@ class IngestionJobDetail(_SerdeShape):
     following values:
 
     - `STARTING` - The ingestion job is preparing to process the source.
-
     - `SCANNING` - The ingestion job is listing objects in the Amazon S3
       source.
-
     - `INGESTION_IN_PROGRESS` - The ingestion job is indexing documents.
-
     - `INGESTION_COMPLETE` - The ingestion job finished indexing all
       discovered objects.
-
     - `STOPPED` - Processing stopped, for example because the job was
       cancelled.
-
     - `FAILED` - Processing stopped because of an error.
     """
     statistics: IngestionStatistics | None = ...
@@ -931,15 +906,10 @@ class IngestionStreamDetail(_SerdeShape):
     following values:
 
     - `CREATING` - The ingestion stream is being created.
-
     - `ACTIVE` - The ingestion stream is running.
-
     - `DELETING` - The ingestion stream is being deleted.
-
     - `DELETED` - The ingestion stream was deleted.
-
     - `CREATE_FAILED` - The ingestion stream could not be created.
-
     - `DELETE_FAILED` - The ingestion stream could not be deleted.
     """
     created_at: datetime | None = ...
@@ -952,18 +922,13 @@ class IngestionStreamDetail(_SerdeShape):
     following values:
 
     - `STARTING` - The ingestion stream is preparing to process the source.
-
     - `SCANNING` - The ingestion stream is scanning existing objects in a
       bucket that has `InitialScan` enabled.
-
     - `INGESTION_IN_PROGRESS` - The ingestion stream is indexing documents.
-
     - `INGESTION_COMPLETE` - The ingestion stream finished indexing all
       objects received so far.
-
     - `STOPPED` - Processing stopped, for example because the stream was
       deleted.
-
     - `FAILED` - Processing stopped because of an error.
     """
     statistics: IngestionStatistics | None = ...
@@ -1401,8 +1366,8 @@ class InvalidPaginationTokenException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidTypeException(ServiceError, _SerdeShape):
     """
-    An exception for trying to create or access a sub-resource that's
-    either invalid or not supported.
+    An exception for trying to create or access a sub-resource that's either
+    invalid or not supported.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -2614,8 +2579,8 @@ class LogPublishingOption(_SerdeShape):
     Logs](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createdomain-configure-slow-logs.html).
 
     Note:
-        After you enable log publishing, you still have to enable the collection
-        of slow logs using the OpenSearch REST API.
+        After you enable log publishing, you still have to enable the
+        collection of slow logs using the OpenSearch REST API.
     """
 
     cloud_watch_logs_log_group_arn: str | None = ...
@@ -2656,15 +2621,12 @@ class LogType(UnknownEnumMixin, StrEnum):
     - **INDEX_SLOW_LOGS** - Index slow logs contain insert requests that
       took more time than the configured index query log threshold to
       execute.
-
     - **SEARCH_SLOW_LOGS** - Search slow logs contain search queries that
       took more time than the configured search query log threshold to
       execute.
-
     - **ES_APPLICATION_LOGS** - OpenSearch application logs contain
       information about errors and warnings raised during the operation of
       the service and can be useful for troubleshooting.
-
     - **AUDIT_LOGS** - Audit logs contain records of user requests for
       access to the domain.
     """
@@ -2900,11 +2862,10 @@ class ModifyingProperties(_SerdeShape):
     The type of value that is currently being modified. Properties can have
     two types:
 
-    - `PLAIN_TEXT`: Contain direct values such as \"1\", \"True\", or
-      \"c5.large.search\".
-
+    - `PLAIN_TEXT`: Contain direct values such as "1", "True", or
+      "c5.large.search".
     - `STRINGIFIED_JSON`: Contain content in JSON format, such as
-      {\"Enabled\":\"True\"}\".
+      {"Enabled":"True"}".
     """
 
 class NaturalLanguageQueryGenerationCurrentState(UnknownEnumMixin, StrEnum):
@@ -3251,7 +3212,6 @@ class OptionState(UnknownEnumMixin, StrEnum):
     following:
 
     - **Processing** - The requested change is still in progress.
-
     - **Active** - The requested change is processed and deployed to the
       domain.
     """
@@ -3304,27 +3264,18 @@ class OutboundConnectionStatus(_SerdeShape):
     following:
 
     - **VALIDATING** - The outbound connection request is being validated.
-
     - **VALIDATION_FAILED** - Validation failed for the connection request.
-
     - **PENDING_ACCEPTANCE**: Outbound connection request is validated and
       is not yet accepted by the remote domain owner.
-
     - **APPROVED** - Outbound connection has been approved by the remote
       domain owner for getting provisioned.
-
     - **PROVISIONING** - Outbound connection request is in process.
-
     - **ACTIVE** - Outbound connection is active and ready to use.
-
     - **REJECTING** - Outbound connection rejection by remote domain owner
       is in progress.
-
     - **REJECTED** - Outbound connection request is rejected by remote
       domain owner.
-
     - **DELETING** - Outbound connection deletion is in progress.
-
     - **DELETED** - Outbound connection is deleted and can no longer be
       used.
     """
@@ -3963,21 +3914,14 @@ class ReplicationPeer(_SerdeShape):
     The state of the relationship:
 
     - `PENDING_SETUP` - replication is being established.
-
     - `ACTIVE` - replication is running.
-
     - `SWITCHING_OVER` - a planned promotion is in progress.
-
     - `FAILING_OVER` - an unplanned promotion is in progress.
-
     - `PENDING_REMOVAL` - replication is being stopped.
-
     - `DETACHED` - the relationship has ended.
-
     - `EJECTED` - a failover promoted the other domain. The former primary
       keeps the data it had when it was ejected and stays read-only until
       you remove the peer, or discard that data and pair again.
-
     - `FAILED` - setup or teardown could not complete. You can still remove
       the relationship.
 
@@ -4366,8 +4310,8 @@ class SAMLOptionsInput(_SerdeShape):
     """The SAML Identity Provider's information."""
     master_user_name: str | None = ...
     """
-    The SAML master user name, which is stored in the domain's internal
-    user database.
+    The SAML master user name, which is stored in the domain's internal user
+    database.
     """
     master_backend_role: str | None = ...
     """The backend role that the SAML master user is mapped to."""
@@ -4396,8 +4340,8 @@ class SAMLOptionsInputDict(TypedDict, total=False):
     """The SAML Identity Provider's information."""
     master_user_name: str | None
     """
-    The SAML master user name, which is stored in the domain's internal
-    user database.
+    The SAML master user name, which is stored in the domain's internal user
+    database.
     """
     master_backend_role: str | None
     """The backend role that the SAML master user is mapped to."""
@@ -4666,7 +4610,6 @@ class SkipUnavailableStatus(UnknownEnumMixin, StrEnum):
 
     - **ENABLED** - The `SkipUnavailable` setting is enabled for the
       connection.
-
     - **DISABLED** - The `SkipUnavailable` setting is disabled for the
       connection.
     """
@@ -4887,11 +4830,9 @@ class StartServiceSoftwareUpdateInput(_SerdeShape):
 
     - `NOW` - Immediately schedules the update to happen in the current hour
       if there's capacity available.
-
     - `TIMESTAMP` - Lets you specify a custom date and time to apply the
       update. If you specify this value, you must also provide a value for
       `DesiredStartTime`.
-
     - `OFF_PEAK_WINDOW` - Marks the update to be picked up during an
       upcoming off-peak window. There's no guarantee that the update will
       happen during the next immediate window. Depending on capacity, it
@@ -4921,11 +4862,9 @@ class StartServiceSoftwareUpdateInputDict(TypedDict, total=False):
 
     - `NOW` - Immediately schedules the update to happen in the current hour
       if there's capacity available.
-
     - `TIMESTAMP` - Lets you specify a custom date and time to apply the
       update. If you specify this value, you must also provide a value for
       `DesiredStartTime`.
-
     - `OFF_PEAK_WINDOW` - Marks the update to be picked up during an
       upcoming off-peak window. There's no guarantee that the update will
       happen during the next immediate window. Depending on capacity, it
@@ -4986,19 +4925,14 @@ class StorageTypeLimit(_SerdeShape):
 
     - **MinimumVolumeSize** - Minimum volume size that is available for the
       given storage type. Can be empty if not applicable.
-
     - **MaximumVolumeSize** - Maximum volume size that is available for the
       given storage type. Can be empty if not applicable.
-
     - **MaximumIops** - Maximum amount of IOPS that is available for the
       given the storage type. Can be empty if not applicable.
-
     - **MinimumIops** - Minimum amount of IOPS that is available for the
       given the storage type. Can be empty if not applicable.
-
     - **MaximumThroughput** - Maximum amount of throughput that is available
       for the given the storage type. Can be empty if not applicable.
-
     - **MinimumThroughput** - Minimum amount of throughput that is available
       for the given the storage type. Can be empty if not applicable.
     """
@@ -5488,11 +5422,9 @@ class UpdateDomainConfigInput(_SerdeShape):
       you want to configure access policies for domain sub-resources, such
       as specific indexes and domain APIs, you must disable this property.
       Default is true.
-
     - `"indices.fielddata.cache.size": "80" ` - Note the use of a string
       rather than a boolean. Specifies the percentage of heap space
       allocated to field data. Default is unbounded.
-
     - `"indices.query.bool.max_clause_count": "1024"` - Note the use of a
       string rather than a boolean. Specifies the maximum number of clauses
       allowed in a Lucene boolean query. Default is 1,024. Queries with more
@@ -5549,10 +5481,9 @@ class UpdateDomainConfigInput(_SerdeShape):
 
     - `Basic` only returns the type of deployment (blue/green or dynamic)
       that the update will cause.
-
     - `Verbose` runs an additional check to validate the changes you're
       making. For more information, see [Validating a domain
-      update](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check).
+    update](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check).
     """
     off_peak_window_options: OffPeakWindowOptions | None = ...
     """Off-peak window options for the domain."""
@@ -5567,10 +5498,10 @@ class UpdateDomainConfigInput(_SerdeShape):
     Specifies the automated snapshot pause options for the domain.
 
     Warning:
-        Suspending snapshots reduces data protection. You cannot restore your
-        domain to points in time when snapshots are suspended. Use this feature
-        only for short-term operational needs such as migrations or maintenance
-        windows.
+        Suspending snapshots reduces data protection. You cannot restore
+        your domain to points in time when snapshots are suspended. Use this
+        feature only for short-term operational needs such as migrations or
+        maintenance windows.
 
     Maximum suspension duration: 3 days.
     """
@@ -5640,11 +5571,9 @@ class UpdateDomainConfigInputDict(TypedDict, total=False):
       you want to configure access policies for domain sub-resources, such
       as specific indexes and domain APIs, you must disable this property.
       Default is true.
-
     - `"indices.fielddata.cache.size": "80" ` - Note the use of a string
       rather than a boolean. Specifies the percentage of heap space
       allocated to field data. Default is unbounded.
-
     - `"indices.query.bool.max_clause_count": "1024"` - Note the use of a
       string rather than a boolean. Specifies the maximum number of clauses
       allowed in a Lucene boolean query. Default is 1,024. Queries with more
@@ -5711,10 +5640,9 @@ class UpdateDomainConfigInputDict(TypedDict, total=False):
 
     - `Basic` only returns the type of deployment (blue/green or dynamic)
       that the update will cause.
-
     - `Verbose` runs an additional check to validate the changes you're
       making. For more information, see [Validating a domain
-      update](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check).
+    update](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check).
     """
     off_peak_window_options: OffPeakWindowOptions | OffPeakWindowOptionsDict | None
     """Off-peak window options for the domain."""
@@ -5735,10 +5663,10 @@ class UpdateDomainConfigInputDict(TypedDict, total=False):
     Specifies the automated snapshot pause options for the domain.
 
     Warning:
-        Suspending snapshots reduces data protection. You cannot restore your
-        domain to points in time when snapshots are suspended. Use this feature
-        only for short-term operational needs such as migrations or maintenance
-        windows.
+        Suspending snapshots reduces data protection. You cannot restore
+        your domain to points in time when snapshots are suspended. Use this
+        feature only for short-term operational needs such as migrations or
+        maintenance windows.
 
     Maximum suspension duration: 3 days.
     """
@@ -5960,15 +5888,13 @@ class UpdateScheduledActionInput(_SerdeShape):
 
     - `NOW` - Immediately schedules the update to happen in the current hour
       if there's capacity available.
-
     - `TIMESTAMP` - Lets you specify a custom date and time to apply the
       update. If you specify this value, you must also provide a value for
       `DesiredStartTime`.
-
     - `OFF_PEAK_WINDOW` - Marks the action to be picked up during an
-      upcoming off-peak window. There's no guarantee that the change will
-      be implemented during the next immediate window. Depending on
-      capacity, it might happen in subsequent days.
+      upcoming off-peak window. There's no guarantee that the change will be
+      implemented during the next immediate window. Depending on capacity,
+      it might happen in subsequent days.
     """
     desired_start_time: int | None = ...
     """
@@ -6002,15 +5928,13 @@ class UpdateScheduledActionInputDict(TypedDict, total=False):
 
     - `NOW` - Immediately schedules the update to happen in the current hour
       if there's capacity available.
-
     - `TIMESTAMP` - Lets you specify a custom date and time to apply the
       update. If you specify this value, you must also provide a value for
       `DesiredStartTime`.
-
     - `OFF_PEAK_WINDOW` - Marks the action to be picked up during an
-      upcoming off-peak window. There's no guarantee that the change will
-      be implemented during the next immediate window. Depending on
-      capacity, it might happen in subsequent days.
+      upcoming off-peak window. There's no guarantee that the change will be
+      implemented during the next immediate window. Depending on capacity,
+      it might happen in subsequent days.
     """
     desired_start_time: int | None
     """

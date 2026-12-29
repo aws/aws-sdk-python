@@ -15,16 +15,15 @@ _SMPKE = "SM2PKE"
 _AN = "AliasName"
 _CD = "CreationDate"
 _m = "member"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _KI = "KeyId"
-_smit = "smithy.api#required"
 _smith = "smithy.api#output"
 _se = "server"
 _CKSI = "CustomKeyStoreId"
@@ -32,7 +31,6 @@ _sU = "smithy.api#Unit"
 _CKST = "CustomKeyStoreType"
 _AC = "AWS_CLOUDHSM"
 _EKS = "EXTERNAL_KEY_STORE"
-_smithy = "smithy.api#sensitive"
 _AKI = "AccessKeyId"
 _CKSN = "CustomKeyStoreName"
 _CHCI = "CloudHsmClusterId"
@@ -672,11 +670,11 @@ MALFORMED_POLICY_DOCUMENT_EXCEPTION: StaticSchema = (
     n0,
     _MPDE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MalformedPolicyDocument", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -687,9 +685,9 @@ TAG_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
+        _aQE: MappingProxyType({"code": "TagException", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TagException", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -700,11 +698,11 @@ UNSUPPORTED_OPERATION_EXCEPTION: StaticSchema = (
     n0,
     _UOE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOperation", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -715,9 +713,9 @@ XKS_KEY_ALREADY_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _XKAIUE,
     {
+        _aQE: MappingProxyType({"code": "XksKeyAlreadyInUse", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "XksKeyAlreadyInUse", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -728,11 +726,11 @@ XKS_KEY_INVALID_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _XKICE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksKeyInvalidConfiguration", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -743,11 +741,11 @@ XKS_KEY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _XKNFE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "XksKeyNotFoundException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -758,11 +756,11 @@ CUSTOM_KEY_STORE_HAS_CM_KS_EXCEPTION: StaticSchema = (
     n0,
     _CKSHCMKE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CustomKeyStoreHasCMKsException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -817,7 +815,23 @@ DATA_KEY_PAIR_SPEC: StaticSchema = (
     n0,
     _DKPS,
     0,
-    (_R, _R_, _R__, _ENP, _ENP_, _ENP__, _ESP, _SM, _ENE, _MK, _MK_, _MK__),
+    (
+        _R,
+        _R_,
+        _R__,
+        _ENP,
+        _ENP_,
+        _ENP__,
+        _ESP,
+        _SM,
+        _ENE,
+        _MK,
+        _MK_,
+        _MK__,
+        _MD,
+        _MD_,
+        _MD__,
+    ),
     (
         (-1, {_sV: _R}),
         (-1, {_sV: _R_}),
@@ -831,6 +845,9 @@ DATA_KEY_PAIR_SPEC: StaticSchema = (
         (-1, {_sV: _MK}),
         (-1, {_sV: _MK_}),
         (-1, {_sV: _MK__}),
+        (-1, {_sV: _MD}),
+        (-1, {_sV: _MD_}),
+        (-1, {_sV: _MD__}),
     ),
 )
 
@@ -899,9 +916,9 @@ INVALID_CIPHERTEXT_EXCEPTION: StaticSchema = (
     n0,
     _ICE,
     {
+        _aQE: MappingProxyType({"code": "InvalidCiphertext", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidCiphertext", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -912,9 +929,9 @@ INVALID_KEY_USAGE_EXCEPTION: StaticSchema = (
     n0,
     _IKUE,
     {
+        _aQE: MappingProxyType({"code": "InvalidKeyUsage", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidKeyUsage", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -925,9 +942,9 @@ KEY_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _KUE,
     {
+        _aQE: MappingProxyType({"code": "KeyUnavailable", "httpResponseCode": 500}),
         _s: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "KeyUnavailable", "httpResponseCode": 500}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -1022,11 +1039,11 @@ INCORRECT_KEY_EXCEPTION: StaticSchema = (
     n0,
     _IKE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IncorrectKeyException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),

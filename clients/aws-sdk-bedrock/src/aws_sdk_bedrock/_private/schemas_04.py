@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrock"
 _s = "smithy.api#default"
 _me = "member"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _cA = "createdAt"
 _uA = "updatedAt"
@@ -24,9 +23,7 @@ _F = "Failed"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _jN = "jobName"
-_sT = "smithy.api#idempotencyToken"
 _jA = "jobArn"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _fM = "failureMessage"
 _CT = "CREATION_TIME"
@@ -38,7 +35,6 @@ _sB = "sortBy"
 _sO = "sortOrder"
 _PENDING = "PENDING"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _cRT = "clientRequestToken"
 _lUA = "lastUpdatedAt"
 _kKA = "kmsKeyArn"
@@ -304,6 +300,8 @@ _GPDRSO = "GetProjectDataRetentionStorageOutput"
 _cGPDRSRo = "com.amazonaws.bedrock#GetProjectDataRetentionStorageResponse"
 _pAr = "projectArn"
 _GPDRS = "GetProjectDataRetentionStorage"
+_IMN = "ImportedModelName"
+_MIJA = "ModelImportJobArn"
 _BNr = "BrandedName"
 
 CUSTOM_MODEL_ARN: StaticSchema = (3, n0, _CMA, 0)
@@ -1351,5 +1349,9 @@ GET_PROJECT_DATA_RETENTION_STORAGE: StaticOperationSchema = (
 )
 
 PROJECT_ARN: StaticSchema = (3, n0, _PA, 0)
+
+IMPORTED_MODEL_NAME: StaticSchema = (3, n0, _IMN, 0)
+
+MODEL_IMPORT_JOB_ARN: StaticSchema = (3, n0, _MIJA, 0)
 
 BRANDED_NAME: StaticSchema = (3, n0, _BNr, 0)

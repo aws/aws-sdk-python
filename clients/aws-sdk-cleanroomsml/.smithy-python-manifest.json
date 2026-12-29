@@ -1,0 +1,31 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "6c4f5b6bf15722f9fb3ff390dfde87a87d0001d398ad772330344d7f7fce9197",
+    "pyproject.toml": "115057d82ac286c42f651ef6876705381ad01cc896f0e6c9e0390cd71ad09735",
+    "src/aws_sdk_cleanroomsml/__init__.py": "af6c32a00b3123fbac999bfa1b26e3f35841b472edce33d1479be9a3bf70bf3e",
+    "src/aws_sdk_cleanroomsml/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_cleanroomsml/_private/endpoints.py": "3c382e7f22b50029e4c937430234f82a55ccd8a1fd21730dd293b8bbfa15c559",
+    "src/aws_sdk_cleanroomsml/_private/schemas.py": "482fe4dbdbe274eff73611bd4ca01b6a91125468b80fc7c4613e2f683a4808a3",
+    "src/aws_sdk_cleanroomsml/_private/schemas_0.py": "9311163049aba34d8e949e9a8ac8980f9b6a565f838c57c0d971ad49354fb48e",
+    "src/aws_sdk_cleanroomsml/_private/schemas_1.py": "a2b162f1c260aba51ede8f97ac169605e847554133eb3372e8ea39cc120ef415",
+    "src/aws_sdk_cleanroomsml/_private/schemas_2.py": "10771922a3fe4fb18db0d5b97bad8fd0149ffc06cd4cc5cc68f0dc4dbd10e3f4",
+    "src/aws_sdk_cleanroomsml/_private/schemas_3.py": "318cc0dc813ef143ec5a323565932b67b1f0e4222e95f77240deb3786be7faa4",
+    "src/aws_sdk_cleanroomsml/aio/__init__.py": "fceaa5ffa0041e569ab9e4a0f073fa3d46180ede2af1ed9175efffba66d71641",
+    "src/aws_sdk_cleanroomsml/aio/client.py": "1b0f1282ad9203faed6e95f963b7d3ef22d7d802a00c1dc05357c6118f7fe7bd",
+    "src/aws_sdk_cleanroomsml/aio/config.py": "144dc7b9ffc9ecb84251595a2b47227aba33c446a812bc17d7628a00a5ac8a1a",
+    "src/aws_sdk_cleanroomsml/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_cleanroomsml/client.py": "e3e25f48be33ffb914443781f5ce0b53b209b6081c2b95307927306f7accf24c",
+    "src/aws_sdk_cleanroomsml/config.py": "86a165a1953ee362070128ac8bd764f6c5327537756cce4a3d326cdac440b7ff",
+    "src/aws_sdk_cleanroomsml/models.py": "bfbb09f603a1ee305978ae5556ffbeee40cf529b53879124f36cb3d2e642a80d",
+    "src/aws_sdk_cleanroomsml/models.pyi": "f145faaf91e2274260f27854b882ca4be0926d02b2222485bda7968757ba421c",
+    "src/aws_sdk_cleanroomsml/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "7299ab6462a8eedab0b33cf83d65bcc2e195a67448a1b557c8b315670af36806",
+    "tests/test_endpoints.py": "2b48c452a7f5bc066cdeaa398550a0a34fd6aa77d7dcccf98e78bb54e030196a",
+    "tests/test_model_conformance.py": "b19540d6eb248fbff638e5d9141780fcfe7453080e937c9273229d77094c51d4",
+    "tests/test_restjson_protocol.py": "60c02788f7fa67df55dad75292ad4c5f94933c8f08af6342d9eae93cc3fe8e2a"
+  },
+  "version": 1
+}

@@ -149,17 +149,17 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         attributes. This enforces that each `SELECT` statement in a batch
         returns at most a single item. For more information, see [Running batch
         operations with PartiQL for
-        DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.batching.html)
-        .
+        DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.batching.html).
 
         Note:
             The entire batch must consist of either read statements or write
             statements, you cannot mix both in one batch.
+
         Warning:
             A HTTP 200 response does not mean that all statements in the
-            BatchExecuteStatement succeeded. Error details for individual statements
-            can be found under the
-            [Error](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchStatementResponse.html#DDB-Type-BatchStatementResponse-Error)
+            BatchExecuteStatement succeeded. Error details for individual
+            statements can be found under the
+        [Error](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchStatementResponse.html#DDB-Type-BatchStatementResponse-Error)
             field of the `BatchStatementResponse` for each statement.
 
         Args:
@@ -231,16 +231,16 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         `UnprocessedKeys`.
 
         Warning:
-            If DynamoDB returns any unprocessed items, you should retry the batch
-            operation on those items. However, *we strongly recommend that you use
-            an exponential backoff algorithm*. If you retry the batch operation
-            immediately, the underlying read or write requests can still fail due to
-            throttling on the individual tables. If you delay the batch operation
-            using exponential backoff, the individual requests in the batch are much
-            more likely to succeed.
+            If DynamoDB returns any unprocessed items, you should retry the
+            batch operation on those items. However, *we strongly recommend that
+            you use an exponential backoff algorithm*. If you retry the batch
+            operation immediately, the underlying read or write requests can
+            still fail due to throttling on the individual tables. If you delay
+            the batch operation using exponential backoff, the individual
+            requests in the batch are much more likely to succeed.
 
             For more information, see [Batch Operations and Error
-            Handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ErrorHandling.html#BatchOperations)
+        Handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ErrorHandling.html#BatchOperations)
             in the *Amazon DynamoDB Developer Guide*.
 
         By default, `BatchGetItem` performs eventually consistent reads on every
@@ -262,8 +262,8 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         in the *Amazon DynamoDB Developer Guide*.
 
         Note:
-            `BatchGetItem` will result in a `ValidationException` if the same key is
-            specified multiple times.
+            `BatchGetItem` will result in a `ValidationException` if the same
+            key is specified multiple times.
 
         Args:
             plugins:
@@ -307,17 +307,18 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         The `BatchWriteItem` operation puts or deletes multiple items in one or
         more tables. A single call to `BatchWriteItem` can transmit up to 16MB
         of data over the network, consisting of up to 25 item put or delete
-        operations. While individual items can be up to 400 KB once stored,
-        it's important to note that an item's representation might be greater
-        than 400KB while being sent in DynamoDB's JSON format for the API call.
-        For more details on this distinction, see [Naming Rules and Data
+        operations. While individual items can be up to 400 KB once stored, it's
+        important to note that an item's representation might be greater than
+        400KB while being sent in DynamoDB's JSON format for the API call. For
+        more details on this distinction, see [Naming Rules and Data
         Types](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html).
 
         Note:
-            `BatchWriteItem` cannot update items. If you perform a `BatchWriteItem`
-            operation on an existing item, that item's values will be overwritten
-            by the operation and it will appear like it was updated. To update
-            items, we recommend you use the `UpdateItem` action.
+            `BatchWriteItem` cannot update items. If you perform a
+            `BatchWriteItem` operation on an existing item, that item's values
+            will be overwritten by the operation and it will appear like it was
+            updated. To update items, we recommend you use the `UpdateItem`
+            action.
 
         The individual `PutItem` and `DeleteItem` operations specified in
         `BatchWriteItem` are atomic; however `BatchWriteItem` as a whole is not.
@@ -338,16 +339,16 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         `ThrottlingReason` field in the returned exception for details.
 
         Warning:
-            If DynamoDB returns any unprocessed items, you should retry the batch
-            operation on those items. However, *we strongly recommend that you use
-            an exponential backoff algorithm*. If you retry the batch operation
-            immediately, the underlying read or write requests can still fail due to
-            throttling on the individual tables. If you delay the batch operation
-            using exponential backoff, the individual requests in the batch are much
-            more likely to succeed.
+            If DynamoDB returns any unprocessed items, you should retry the
+            batch operation on those items. However, *we strongly recommend that
+            you use an exponential backoff algorithm*. If you retry the batch
+            operation immediately, the underlying read or write requests can
+            still fail due to throttling on the individual tables. If you delay
+            the batch operation using exponential backoff, the individual
+            requests in the batch are much more likely to succeed.
 
             For more information, see [Batch Operations and Error
-            Handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ErrorHandling.html#Programming.Errors.BatchOperations)
+        Handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ErrorHandling.html#Programming.Errors.BatchOperations)
             in the *Amazon DynamoDB Developer Guide*.
 
         With `BatchWriteItem`, you can efficiently write or delete large amounts
@@ -360,12 +361,11 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
 
         If you use a programming language that supports concurrency, you can use
         threads to write items in parallel. Your application must include the
-        necessary logic to manage the threads. With languages that don't
-        support threading, you must update or delete the specified items one at
-        a time. In both situations, `BatchWriteItem` performs the specified put
-        and delete operations in parallel, giving you the power of the thread
-        pool approach without having to introduce complexity into your
-        application.
+        necessary logic to manage the threads. With languages that don't support
+        threading, you must update or delete the specified items one at a time.
+        In both situations, `BatchWriteItem` performs the specified put and
+        delete operations in parallel, giving you the power of the thread pool
+        approach without having to introduce complexity into your application.
 
         Parallel processing reduces latency, but each specified put and delete
         request consumes the same number of write capacity units whether it is
@@ -377,23 +377,16 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
 
         - One or more tables specified in the `BatchWriteItem` request does not
           exist.
-
         - Primary key attributes specified on an item in the request do not
           match those in the corresponding table's primary key schema.
-
         - You try to perform multiple operations on the same item in the same
           `BatchWriteItem` request. For example, you cannot put and delete the
           same item in the same `BatchWriteItem` request.
-
         - Your request contains at least two items with identical hash and range
           keys (which essentially is two put operations).
-
         - There are more than 25 requests in the batch.
-
         - Any individual item in a batch exceeds 400 KB.
-
         - The total request size exceeds 16 MB.
-
         - Any individual items with keys exceeding the key length limits. For a
           partition key, the limit is 2048 bytes and for a sort key, the limit
           is 1024 bytes.
@@ -508,11 +501,8 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Along with data, the following are also included on the backups:
 
         - Global secondary indexes (GSIs)
-
         - Local secondary indexes (LSIs)
-
         - Streams
-
         - Provisioned read and write capacity
 
         Args:
@@ -559,37 +549,34 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         same table name in the provided Regions.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
 
         If you want to add a new replica table to a global table, each of the
         following conditions must be true:
 
         - The table must have the same primary key as all of the other replicas.
-
         - The table must have the same name as all of the other replicas.
-
         - The table must have DynamoDB Streams enabled, with the stream
           containing both the new and the old images of the item.
-
         - None of the replica tables in the global table can contain any data.
 
         If global secondary indexes are specified, then the following conditions
         must also be met:
 
         - The global secondary indexes must have the same name.
-
         - The global secondary indexes must have the same hash key and sort key
           (if present).
 
@@ -597,20 +584,19 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         must also be met:
 
         - The local secondary indexes must have the same name.
-
         - The local secondary indexes must have the same hash key and sort key
           (if present).
 
         Warning:
-            Write capacity settings should be set consistently across your replica
-            tables and secondary indexes. DynamoDB strongly recommends enabling auto
-            scaling to manage the write capacity settings for all of your global
-            tables replicas and indexes.
+            Write capacity settings should be set consistently across your
+            replica tables and secondary indexes. DynamoDB strongly recommends
+            enabling auto scaling to manage the write capacity settings for all
+            of your global tables replicas and indexes.
 
             If you prefer to manage write capacity settings manually, you should
-            provision equal replicated write capacity units to your replica tables.
-            You should also provision equal replicated write capacity units to
-            matching secondary indexes across your global table.
+            provision equal replicated write capacity units to your replica
+            tables. You should also provision equal replicated write capacity
+            units to matching secondary indexes across your global table.
 
         Args:
             plugins:
@@ -812,21 +798,22 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         a table or stream.
 
         `DeleteResourcePolicy` is an idempotent operation; running it multiple
-        times on the same resource *doesn't* result in an error response,
-        unless you specify an `ExpectedRevisionId`, which will then return a
+        times on the same resource *doesn't* result in an error response, unless
+        you specify an `ExpectedRevisionId`, which will then return a
         `PolicyNotFoundException`.
 
         Warning:
-            To make sure that you don't inadvertently lock yourself out of your own
-            resources, the root principal in your Amazon Web Services account can
-            perform `DeleteResourcePolicy` requests, even if your resource-based
-            policy explicitly denies the root principal's access.
+            To make sure that you don't inadvertently lock yourself out of your
+            own resources, the root principal in your Amazon Web Services
+            account can perform `DeleteResourcePolicy` requests, even if your
+            resource-based policy explicitly denies the root principal's access.
+
         Note:
             `DeleteResourcePolicy` is an asynchronous operation. If you issue a
             `GetResourcePolicy` request immediately after running the
-            `DeleteResourcePolicy` request, DynamoDB might still return the deleted
-            policy. This is because the policy for your resource might not have been
-            deleted yet. Wait for a few seconds, and then try the
+            `DeleteResourcePolicy` request, DynamoDB might still return the
+            deleted policy. This is because the policy for your resource might
+            not have been deleted yet. Wait for a few seconds, and then try the
             `GetResourcePolicy` request again.
 
         Args:
@@ -878,10 +865,11 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         state, no error is returned.
 
         Note:
-            DynamoDB might continue to accept data read and write operations, such
-            as `GetItem` and `PutItem`, on a table in the `DELETING` state until the
-            table deletion is complete. For the full list of table states, see
-            [TableStatus](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TableDescription.html#DDB-Type-TableDescription-TableStatus).
+            DynamoDB might continue to accept data read and write operations,
+            such as `GetItem` and `PutItem`, on a table in the `DELETING` state
+            until the table deletion is complete. For the full list of table
+            states, see
+        [TableStatus](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TableDescription.html#DDB-Type-TableDescription-TableStatus).
 
         When you delete a table, any indexes on that table are also deleted.
 
@@ -1423,19 +1411,20 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Returns information about the specified global table.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
 
         Args:
             plugins:
@@ -1480,19 +1469,20 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Describes Region-specific settings for a global table.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
 
         Args:
             plugins:
@@ -1788,30 +1778,28 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         For example, you could use one of the Amazon Web Services SDKs to do the
         following:
 
-        1.  Call `DescribeLimits` for a particular Region to obtain your current
-            account quotas on provisioned capacity there.
+        1. Call `DescribeLimits` for a particular Region to obtain your current
+           account quotas on provisioned capacity there.
 
-        2.  Create a variable to hold the aggregate read capacity units
-            provisioned for all your tables in that Region, and one to hold the
-            aggregate write capacity units. Zero them both.
+        2. Create a variable to hold the aggregate read capacity units
+           provisioned for all your tables in that Region, and one to hold the
+           aggregate write capacity units. Zero them both.
 
-        3.  Call `ListTables` to obtain a list of all your DynamoDB tables.
+        3. Call `ListTables` to obtain a list of all your DynamoDB tables.
 
-        4.  For each table name listed by `ListTables`, do the following:
+        4. For each table name listed by `ListTables`, do the following:
 
-            - Call `DescribeTable` with the table name.
+           - Call `DescribeTable` with the table name.
+           - Use the data returned by `DescribeTable` to add the read capacity
+             units and write capacity units provisioned for the table itself to
+             your variables.
+           - If the table has one or more global secondary indexes (GSIs), loop
+             over these GSIs and add their provisioned capacity values to your
+             variables as well.
 
-            - Use the data returned by `DescribeTable` to add the read capacity
-              units and write capacity units provisioned for the table itself to
-              your variables.
-
-            - If the table has one or more global secondary indexes (GSIs), loop
-              over these GSIs and add their provisioned capacity values to your
-              variables as well.
-
-        5.  Report the account quotas for that Region returned by
-            `DescribeLimits`, along with the total current provisioned capacity
-            levels you have calculated.
+        5. Report the account quotas for that Region returned by
+           `DescribeLimits`, along with the total current provisioned capacity
+           levels you have calculated.
 
         This will let you see whether you are getting close to your
         account-level quotas.
@@ -1875,11 +1863,12 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         the table.
 
         Note:
-            If you issue a `DescribeTable` request immediately after a `CreateTable`
-            request, DynamoDB might return a `ResourceNotFoundException`. This is
-            because `DescribeTable` uses an eventually consistent query, and the
-            metadata for your table might not be available at that moment. Wait for
-            a few seconds, and then try the `DescribeTable` request again.
+            If you issue a `DescribeTable` request immediately after a
+            `CreateTable` request, DynamoDB might return a
+            `ResourceNotFoundException`. This is because `DescribeTable` uses an
+            eventually consistent query, and the metadata for your table might
+            not be available at that moment. Wait for a few seconds, and then
+            try the `DescribeTable` request again.
 
         Args:
             plugins:
@@ -2303,11 +2292,12 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         data stored in DynamoDB, using PartiQL.
 
         Note:
-            The entire transaction must consist of either read statements or write
-            statements, you cannot mix both in one transaction. The EXISTS function
-            is an exception and can be used to check the condition of specific
-            attributes of the item in a similar manner to `ConditionCheck` in the
-            [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-apis-txwriteitems)
+            The entire transaction must consist of either read statements or
+            write statements, you cannot mix both in one transaction. The EXISTS
+            function is an exception and can be used to check the condition of
+            specific attributes of the item in a similar manner to
+            `ConditionCheck` in the
+        [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-apis-txwriteitems)
             API.
 
         Args:
@@ -2452,11 +2442,9 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         - If you issue a `GetResourcePolicy` request immediately after a
           `PutResourcePolicy` request, DynamoDB might return a
           `PolicyNotFoundException`.
-
         - If you issue a `GetResourcePolicy`request immediately after a
           `DeleteResourcePolicy` request, DynamoDB might return the policy that
           was present before the deletion request.
-
         - If you issue a `GetResourcePolicy` request immediately after a
           `CreateTable` request, which includes a resource-based policy,
           DynamoDB might return a `ResourceNotFoundException` or a
@@ -2926,19 +2914,20 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Lists all global tables that have a replica in the specified Region.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
 
         Args:
             plugins:
@@ -3235,8 +3224,8 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         specified table, the new item completely replaces the existing item. You
         can perform a conditional put operation (add a new item if one with the
         specified primary key doesn't exist), or replace an existing item if it
-        has certain attribute values. You can return the item's attribute
-        values in the same operation, using the `ReturnValues` parameter.
+        has certain attribute values. You can return the item's attribute values
+        in the same operation, using the `ReturnValues` parameter.
 
         When you add an item, the primary key attributes are the only required
         attributes.
@@ -3250,12 +3239,13 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         `ValidationException` exception.
 
         Note:
-            To prevent a new item from replacing an existing item, use a conditional
-            expression that contains the `attribute_not_exists` function with the
-            name of the attribute being used as the partition key for the table.
-            Since every record must contain that attribute, the
-            `attribute_not_exists` function will only succeed if no matching item
-            exists.
+            To prevent a new item from replacing an existing item, use a
+            conditional expression that contains the `attribute_not_exists`
+            function with the name of the attribute being used as the partition
+            key for the table. Since every record must contain that attribute,
+            the `attribute_not_exists` function will only succeed if no matching
+            item exists.
+
         Note:
             To determine whether `PutItem` overwrote an existing item, use
             `ReturnValues` set to `ALL_OLD`. If the response includes the
@@ -3307,8 +3297,7 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Attaches a resource-based policy document to the resource, which can be
         a table or stream. When you attach a resource-based policy using this
         API, the policy application is [*eventually
-        consistent*](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)
-        .
+        consistent*](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
 
         `PutResourcePolicy` is an idempotent operation; running it multiple
         times on the same resource using the same policy document will return
@@ -3319,12 +3308,12 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Note:
             `PutResourcePolicy` is an asynchronous operation. If you issue a
             `GetResourcePolicy` request immediately after a `PutResourcePolicy`
-            request, DynamoDB might return your previous policy, if there was one,
-            or return the `PolicyNotFoundException`. This is because
+            request, DynamoDB might return your previous policy, if there was
+            one, or return the `PolicyNotFoundException`. This is because
             `GetResourcePolicy` uses an eventually consistent query, and the
-            metadata for your policy or table might not be available at that moment.
-            Wait for a few seconds, and then try the `GetResourcePolicy` request
-            again.
+            metadata for your policy or table might not be available at that
+            moment. Wait for a few seconds, and then try the `GetResourcePolicy`
+            request again.
 
         Args:
             plugins:
@@ -3386,12 +3375,12 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         of read operation.
 
         Note:
-            DynamoDB calculates the number of read capacity units consumed based on
-            item size, not on the amount of data that is returned to an application.
-            The number of capacity units consumed will be the same whether you
-            request all of the attributes (the default behavior) or just some of
-            them (using a projection expression). The number will also be the same
-            whether or not you use a `FilterExpression`.
+            DynamoDB calculates the number of read capacity units consumed based
+            on item size, not on the amount of data that is returned to an
+            application. The number of capacity units consumed will be the same
+            whether you request all of the attributes (the default behavior) or
+            just some of them (using a projection expression). The number will
+            also be the same whether or not you use a `FilterExpression`.
 
         `Query` results are always sorted by the sort key value. If the data
         type of the sort key is Number, the results are returned in numeric
@@ -3531,15 +3520,10 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         You must manually set up the following on the restored table:
 
         - Auto scaling policies
-
         - IAM policies
-
         - Amazon CloudWatch metrics and alarms
-
         - Tags
-
         - Stream settings
-
         - Time to Live (TTL) settings
 
         Args:
@@ -3605,23 +3589,17 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         - Encryption settings
 
           Warning:
-            All these settings come from the current settings of the source table
-            at the time of restore.
+              All these settings come from the current settings of the source
+              table at the time of restore.
 
         You must manually set up the following on the restored table:
 
         - Auto scaling policies
-
         - IAM policies
-
         - Amazon CloudWatch metrics and alarms
-
         - Tags
-
         - Stream settings
-
         - Time to Live (TTL) settings
-
         - Point in time recovery settings
 
         Args:
@@ -3678,9 +3656,9 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         request, then `Count` is the same as `ScannedCount`.
 
         Note:
-            `Count` and `ScannedCount` only return the count of items specific to a
-            single scan request and, unless the table is less than 1MB, do not
-            represent the total number of items in the table.
+            `Count` and `ScannedCount` only return the count of items specific
+            to a single scan request and, unless the table is less than 1MB, do
+            not represent the total number of items in the table.
 
         A single `Scan` operation first reads up to the maximum number of items
         set (if using the `Limit` parameter) or a maximum of 1 MB of data and
@@ -3708,10 +3686,11 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         level.
 
         Note:
-            DynamoDB does not provide snapshot isolation for a scan operation when
-            the `ConsistentRead` parameter is set to true. Thus, a DynamoDB scan
-            operation does not guarantee that all reads in a scan see a consistent
-            snapshot of the table when the scan operation was requested.
+            DynamoDB does not provide snapshot isolation for a scan operation
+            when the `ConsistentRead` parameter is set to true. Thus, a DynamoDB
+            scan operation does not guarantee that all reads in a scan see a
+            consistent snapshot of the table when the scan operation was
+            requested.
 
         Args:
             plugins:
@@ -3819,11 +3798,9 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         - `COSINE` - Returns the items with the *k smallest* scores. Scores
           range from 0 (identical) to 2 (opposite). Lower scores indicate higher
           similarity.
-
         - `EUCLIDEAN` - Returns the items with the *k smallest* scores. Scores
           represent the Euclidean distance between vectors. Lower scores
           indicate higher similarity.
-
         - `DOT_PRODUCT` - Returns the items with the *k highest* scores. Higher
           scores indicate higher similarity.
 
@@ -3921,7 +3898,6 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
           consistent query, and the metadata for your tags or table might not be
           available at that moment. Wait for a few seconds, and then try the
           `ListTagsOfResource` request again.
-
         - The application or removal of tags using `TagResource` and
           `UntagResource` APIs is eventually consistent. `ListTagsOfResource`
           API will only reflect the changes after a few seconds.
@@ -3983,12 +3959,9 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
 
         - A conflicting operation is in the process of updating an item to be
           read.
-
         - There is insufficient provisioned capacity for the transaction to be
           completed.
-
         - There is a user error, such as an invalid data format.
-
         - The aggregate size of the items in the transaction exceeded 4 MB.
 
         Args:
@@ -4040,51 +4013,43 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         The actions are completed atomically so that either all of them succeed,
         or all of them fail. They are defined by the following objects:
 
-        - `Put`  ---   Initiates a `PutItem` operation to write a new item. This
+        - `Put` — Initiates a `PutItem` operation to write a new item. This
           structure specifies the primary key of the item to be written, the
           name of the table to write it in, an optional condition expression
           that must be satisfied for the write to succeed, a list of the item's
           attributes, and a field indicating whether to retrieve the item's
           attributes if the condition is not met.
-
-        - `Update`  ---   Initiates an `UpdateItem` operation to update an
-          existing item. This structure specifies the primary key of the item to
-          be updated, the name of the table where it resides, an optional
-          condition expression that must be satisfied for the update to succeed,
-          an expression that defines one or more attributes to be updated, and a
+        - `Update` — Initiates an `UpdateItem` operation to update an existing
+          item. This structure specifies the primary key of the item to be
+          updated, the name of the table where it resides, an optional condition
+          expression that must be satisfied for the update to succeed, an
+          expression that defines one or more attributes to be updated, and a
           field indicating whether to retrieve the item's attributes if the
           condition is not met.
-
-        - `Delete`  ---   Initiates a `DeleteItem` operation to delete an
-          existing item. This structure specifies the primary key of the item to
-          be deleted, the name of the table where it resides, an optional
-          condition expression that must be satisfied for the deletion to
+        - `Delete` — Initiates a `DeleteItem` operation to delete an existing
+          item. This structure specifies the primary key of the item to be
+          deleted, the name of the table where it resides, an optional condition
+          expression that must be satisfied for the deletion to succeed, and a
+          field indicating whether to retrieve the item's attributes if the
+          condition is not met.
+        - `ConditionCheck` — Applies a condition to an item that is not being
+          modified by the transaction. This structure specifies the primary key
+          of the item to be checked, the name of the table where it resides, a
+          condition expression that must be satisfied for the transaction to
           succeed, and a field indicating whether to retrieve the item's
           attributes if the condition is not met.
-
-        - `ConditionCheck`  ---   Applies a condition to an item that is not
-          being modified by the transaction. This structure specifies the
-          primary key of the item to be checked, the name of the table where it
-          resides, a condition expression that must be satisfied for the
-          transaction to succeed, and a field indicating whether to retrieve the
-          item's attributes if the condition is not met.
 
         DynamoDB rejects the entire `TransactWriteItems` request if any of the
         following is true:
 
         - A condition in one of the condition expressions is not met.
-
         - An ongoing operation is in the process of updating the same item.
-
         - There is insufficient provisioned capacity for the transaction to be
           completed.
-
         - An item size becomes too large (bigger than 400 KB), a local secondary
           index (LSI) becomes too large, or a similar validation error occurs
           because of changes made by the transaction.
-
         - The aggregate size of the items in the transaction exceeds 4 MB.
-
         - There is a user error, such as an invalid data format.
 
         Args:
@@ -4136,7 +4101,6 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
           eventually consistent query, and the metadata for your tags or table
           might not be available at that moment. Wait for a few seconds, and
           then try the `ListTagsOfResource` request again.
-
         - The application or removal of tags using `TagResource` and
           `UntagResource` APIs is eventually consistent. `ListTagsOfResource`
           API will only reflect the changes after a few seconds.
@@ -4244,7 +4208,7 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         index. CloudWatch Contributor Insights for DynamoDB graphs display the
         partition key and (if applicable) sort key of frequently accessed items
         and frequently throttled items in plaintext. If you require the use of
-        Amazon Web Services Key Management Service (KMS) to encrypt this table's
+        Amazon Web Services Key Management Service (KMS) to encrypt this table’s
         partition key and sort key data with an Amazon Web Services managed key
         or customer managed key, you should not enable CloudWatch Contributor
         Insights for DynamoDB for this table.
@@ -4295,38 +4259,38 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         provisioned and maximum write capacity units.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+
         Note:
             If you are using global tables [Version
-            2019.11.21](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+        2019.11.21](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             (Current) you can use
-            [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
+        [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
             instead.
 
             Although you can use `UpdateGlobalTable` to add replicas and remove
-            replicas in a single request, for simplicity we recommend that you issue
-            separate requests for adding or removing replicas.
+            replicas in a single request, for simplicity we recommend that you
+            issue separate requests for adding or removing replicas.
 
         If global secondary indexes are specified, then the following conditions
         must also be met:
 
         - The global secondary indexes must have the same name.
-
         - The global secondary indexes must have the same hash key and sort key
           (if present).
-
         - The global secondary indexes must have the same provisioned and
           maximum write capacity units.
 
@@ -4373,19 +4337,20 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         Updates settings for a global table.
 
         Warning:
-            This documentation is for version 2017.11.29 (Legacy) of global tables,
-            which should be avoided for new global tables. Customers should use
-            [Global Tables version 2019.11.21
-            (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+            This documentation is for version 2017.11.29 (Legacy) of global
+            tables, which should be avoided for new global tables. Customers
+            should use [Global Tables version 2019.11.21
+        (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
             when possible, because it provides greater flexibility, higher
-            efficiency, and consumes less write capacity than 2017.11.29 (Legacy).
+            efficiency, and consumes less write capacity than 2017.11.29
+            (Legacy).
 
             To determine which version you're using, see [Determining the global
             table version you are
-            using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
+        using](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html).
             To update existing global tables from version 2017.11.29 (Legacy) to
             version 2019.11.21 (Current), see [Upgrading global
-            tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
+        tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html).
 
         Args:
             plugins:
@@ -4432,8 +4397,8 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         new attribute name-value pair if it doesn't exist, or replace an
         existing name-value pair if it has certain expected attribute values).
 
-        You can also return the item's attribute values in the same
-        `UpdateItem` operation using the `ReturnValues` parameter.
+        You can also return the item's attribute values in the same `UpdateItem`
+        operation using the `ReturnValues` parameter.
 
         Args:
             plugins:
@@ -4525,16 +4490,12 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         You can only perform one of the following operations at once:
 
         - Modify the provisioned throughput settings of the table.
-
         - Remove a global secondary index from the table.
-
         - Create a new global secondary index on the table. After the index
           begins backfilling, you can use `UpdateTable` to perform other
           operations.
-
         - Enable or disable disassociation protection for the local global table
           replica.
-
         - Disassociate the local global table replica and keep it as a
           standalone regional table. The `Disassociate` action must be the only
           replica update in the request. If the request includes any other
@@ -4542,9 +4503,9 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
           disassociation does not start.
 
         `UpdateTable` is an asynchronous operation; while it's executing, the
-        table status changes from `ACTIVE` to `UPDATING`. While it's
-        `UPDATING`, you can't issue another `UpdateTable` request. Use
-        `DescribeTable` to monitor the table's status.
+        table status changes from `ACTIVE` to `UPDATING`. While it's `UPDATING`,
+        you can't issue another `UpdateTable` request. Use `DescribeTable` to
+        monitor the table's status.
 
         To use this operation to disassociate a local replica, you must have the
         `dynamodb:UpdateTable` and `dynamodb:DisassociateTableReplica` IAM
@@ -4656,17 +4617,18 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
         and subsequently deleted.
 
         Note:
-            The epoch time format is the number of seconds elapsed since 12:00:00 AM
-            January 1, 1970 UTC.
+            The epoch time format is the number of seconds elapsed since
+            12:00:00 AM January 1, 1970 UTC.
 
         DynamoDB deletes expired items on a best-effort basis to ensure
         availability of throughput for other data operations.
 
         Warning:
-            DynamoDB typically deletes expired items within two days of expiration.
-            The exact duration within which an item gets deleted after expiration is
-            specific to the nature of the workload. Items that have expired and not
-            been deleted will still show up in reads, queries, and scans.
+            DynamoDB typically deletes expired items within two days of
+            expiration. The exact duration within which an item gets deleted
+            after expiration is specific to the nature of the workload. Items
+            that have expired and not been deleted will still show up in reads,
+            queries, and scans.
 
         As items are deleted, they are removed from any local secondary index
         and global secondary index immediately in the same eventually consistent

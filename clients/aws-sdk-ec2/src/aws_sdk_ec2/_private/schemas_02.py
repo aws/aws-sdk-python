@@ -84,11 +84,6 @@ _VE = "VpcEndpoint"
 _AKER = "AdditionalKeyExchangeRound"
 _aKER = "additionalKeyExchangeRound"
 _KEM = "KeyExchangeMethod"
-_IHS = "InstanceHealthStatus"
-_HS = "HEALTHY_STATUS"
-_he = "healthy"
-_US = "UNHEALTHY_STATUS"
-_unh = "unhealthy"
 _AIc = "ActiveInstance"
 _IT = "InstanceType"
 _iT = "instanceType"
@@ -216,8 +211,6 @@ _pRU = "ptrRecordUpdate"
 _AANd = "AddressAttributeName"
 _dn = "domain_name"
 _dn_ = "domain-name"
-_ipv = "ipv4"
-_ipv_ = "ipv6"
 _AL = "AddressList"
 _AMRd = "AddressMaxResults"
 _ATL = "AddressTransferList"
@@ -310,7 +303,6 @@ _IPADC = "IpamPoolAllocationDisallowedCidrs"
 _AIPCI = "AllocateIpamPoolCidrInput"
 _cAIPCR = "com.amazonaws.ec2#AllocateIpamPoolCidrRequest"
 _NL = "NetmaskLength"
-_sT = "smithy.api#idempotencyToken"
 _PNC = "PreviewNextCidr"
 _ACl = "AllowedCidrs"
 _ACll = "AllowedCidr"
@@ -463,10 +455,10 @@ _AAss = "AssociateAddress"
 _IIL = "InstanceIdList"
 _CTKVRP = "CustomTagKeyValueRequestPair"
 _CKVPRS = "CustomKeyValuePairRequestSet"
+_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
 _gIr = "groupId"
-_smith = "smithy.api#sensitive"
 _UIGP = "UserIdGroupPair"
 _UIs = "UserId"
 _uI = "userId"
@@ -474,6 +466,7 @@ _GN = "GroupName"
 _gN = "groupName"
 _PSe = "PeeringStatus"
 _pSe = "peeringStatus"
+_SGN = "SecurityGroupName"
 _W = "Windows"
 _ded = "dedicated"
 _Ten = "Tenancy"
@@ -481,18 +474,6 @@ _SMC = "SensitiveMacCredentials"
 _PGN = "PlacementGroupName"
 _FIl = "FleetId"
 _PV = "PlatformValues"
-_IAT = "IpAddressType"
-_du = "dualstack"
-_ABV = "AttributeBooleanValue"
-
-INSTANCE_HEALTH_STATUS: StaticSchema = (
-    14,
-    n0,
-    _IHS,
-    0,
-    (_HS, _US),
-    ((-1, {_sV: _he}), (-1, {_sV: _unh})),
-)
 
 ACTIVE_INSTANCE: StaticSchema = (
     18,
@@ -504,7 +485,7 @@ ACTIVE_INSTANCE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
         (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.STRING, {_aQN: _SIRI, _sN: _sIRI}),
-        (INSTANCE_HEALTH_STATUS, {_aQN: _IHn, _sN: _iHn}),
+        (lambda: schemas.INSTANCE_HEALTH_STATUS, {_aQN: _IHn, _sN: _iHn}),
     ),
 )
 
@@ -1382,7 +1363,7 @@ APPLY_SECURITY_GROUPS_TO_CLIENT_VPN_TARGET_NETWORK_INPUT: StaticSchema = (
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (VPC_ID, {_sO: None, _smi: None}),
-        (CLIENT_VPN_SECURITY_GROUP_ID_SET, {_sN: _SGI, _sO: None, _smi: None}),
+        (CLIENT_VPN_SECURITY_GROUP_ID_SET, {_sO: None, _sN: _SGI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1435,7 +1416,7 @@ ASSIGN_IPV6_ADDRESSES_INPUT: StaticSchema = (
     (
         (lambda: schemas.INTEGER, 0),
         (IP_PREFIX_LIST, {_sN: _IPpv}),
-        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sN: _nII, _sO: None, _smi: None}),
+        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sO: None, _sN: _nII, _smi: None}),
         (IPV6_ADDRESS_LIST, {_aQN: _IAp, _sN: _iA}),
         (lambda: schemas.INTEGER, {_aQN: _IAC, _sN: _iAC}),
     ),
@@ -1482,7 +1463,7 @@ ASSIGN_PRIVATE_IP_ADDRESSES_INPUT: StaticSchema = (
     (
         (IP_PREFIX_LIST, {_sN: _IPpvre}),
         (lambda: schemas.INTEGER, 0),
-        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sN: _nII, _sO: None, _smi: None}),
+        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sO: None, _sN: _nII, _smi: None}),
         (PRIVATE_IP_ADDRESS_STRING_LIST, {_aQN: _PIAr, _sN: _pIAr}),
         (lambda: schemas.INTEGER, {_aQN: _SPIAC, _sN: _sPIAC}),
         (lambda: schemas.BOOLEAN, {_aQN: _ARl, _sN: _aRl}),
@@ -1691,6 +1672,8 @@ CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
     ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
 )
 
+ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
+
 GROUP_ID_STRING_LIST: StaticSchema = (
     16,
     n0,
@@ -1717,6 +1700,8 @@ USER_ID_GROUP_PAIR: StaticSchema = (
     ),
 )
 
+SECURITY_GROUP_NAME: StaticSchema = (3, n0, _SGN, 0)
+
 CARRIER_GATEWAY_ID: StaticSchema = (3, n0, _CGI, 0)
 
 TENANCY: StaticSchema = (
@@ -1737,21 +1722,3 @@ PLACEMENT_GROUP_NAME: StaticSchema = (3, n0, _PGN, 0)
 FLEET_ID: StaticSchema = (3, n0, _FIl, 0)
 
 PLATFORM_VALUES: StaticSchema = (14, n0, _PV, 0, (_W,), ((-1, {_sV: _W}),))
-
-IP_ADDRESS_TYPE: StaticSchema = (
-    14,
-    n0,
-    _IAT,
-    0,
-    (_ipv, _du, _ipv_),
-    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
-)
-
-ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
-    18,
-    n0,
-    _ABV,
-    0,
-    (_Va,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
-)

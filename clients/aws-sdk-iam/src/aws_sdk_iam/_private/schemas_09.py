@@ -11,12 +11,11 @@ n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _DRI = "DelegationRequestId"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _se = "server"
 _sV = "smithy.api#enumValue"
@@ -381,9 +380,9 @@ POLICY_EVALUATION_EXCEPTION: StaticSchema = (
     n0,
     _PEE,
     {
+        _aQE: MappingProxyType({"code": "PolicyEvaluation", "httpResponseCode": 500}),
         _smit: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "PolicyEvaluation", "httpResponseCode": 500}),
     },
     (_m,),
     ((POLICY_EVALUATION_ERROR_MESSAGE, 0),),

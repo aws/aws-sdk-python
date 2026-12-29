@@ -49,9 +49,8 @@ _xaai = "x-amz-account-id"
 _sP = "smithy.rules#contextParam"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _PABC = "PublicAccessBlockConfiguration"
 _Po = "Policy"
 _AO = "AsyncOperation"
@@ -259,15 +258,15 @@ DELETE_STORAGE_LENS_CONFIGURATION: StaticOperationSchema = (
     n0,
     _DSLC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/storagelens/{ConfigId}",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_STORAGE_LENS_CONFIGURATION_INPUT,
@@ -307,15 +306,15 @@ DELETE_STORAGE_LENS_CONFIGURATION_TAGGING: StaticOperationSchema = (
     n0,
     _DSLCT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/storagelens/{ConfigId}/tagging",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_STORAGE_LENS_CONFIGURATION_TAGGING_INPUT,
@@ -355,15 +354,15 @@ DELETE_STORAGE_LENS_GROUP: StaticOperationSchema = (
     n0,
     _DSLG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/v20180820/storagelensgroup/{Name}",
                 "code": 204,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DELETE_STORAGE_LENS_GROUP_INPUT,
@@ -405,11 +404,11 @@ DESCRIBE_JOB: StaticOperationSchema = (
     n0,
     _DJ,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/jobs/{JobId}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     DESCRIBE_JOB_INPUT,
@@ -598,9 +597,6 @@ DESCRIBE_MULTI_REGION_ACCESS_POINT_OPERATION: StaticOperationSchema = (
     n0,
     _DMRAPOe,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -608,7 +604,9 @@ DESCRIBE_MULTI_REGION_ACCESS_POINT_OPERATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DESCRIBE_MULTI_REGION_ACCESS_POINT_OPERATION_INPUT,
     DESCRIBE_MULTI_REGION_ACCESS_POINT_OPERATION_OUTPUT,
@@ -646,9 +644,6 @@ DISSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER: StaticOperationSchema = (
     n0,
     _DAGIC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "DELETE",
@@ -656,7 +651,9 @@ DISSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     DISSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER_INPUT,
     DISSOCIATE_ACCESS_GRANTS_IDENTITY_CENTER_OUTPUT,
@@ -707,9 +704,6 @@ GET_ACCESS_GRANT: StaticOperationSchema = (
     n0,
     _GAG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -717,7 +711,9 @@ GET_ACCESS_GRANT: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_ACCESS_GRANT_INPUT,
     GET_ACCESS_GRANT_OUTPUT,
@@ -764,13 +760,12 @@ GET_ACCESS_GRANTS_INSTANCE: StaticOperationSchema = (
     n0,
     _GAGIe,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/accessgrantsinstance", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_ACCESS_GRANTS_INSTANCE_INPUT,
     GET_ACCESS_GRANTS_INSTANCE_OUTPUT,
@@ -814,9 +809,6 @@ GET_ACCESS_GRANTS_INSTANCE_FOR_PREFIX: StaticOperationSchema = (
     n0,
     _GAGIFP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -824,7 +816,9 @@ GET_ACCESS_GRANTS_INSTANCE_FOR_PREFIX: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_ACCESS_GRANTS_INSTANCE_FOR_PREFIX_INPUT,
     GET_ACCESS_GRANTS_INSTANCE_FOR_PREFIX_OUTPUT,
@@ -868,9 +862,6 @@ GET_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
     n0,
     _GAGIRP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -878,7 +869,9 @@ GET_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_INPUT,
     GET_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_OUTPUT,
@@ -929,9 +922,6 @@ GET_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
     n0,
     _GAGL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -939,7 +929,9 @@ GET_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_ACCESS_GRANTS_LOCATION_INPUT,
     GET_ACCESS_GRANTS_LOCATION_OUTPUT,
@@ -964,7 +956,7 @@ GET_ACCESS_POINT_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -996,11 +988,11 @@ GET_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _GAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/accesspoint/{Name}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_INPUT,
@@ -1056,15 +1048,15 @@ GET_ACCESS_POINT_CONFIGURATION_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _GAPCFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/configuration",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_CONFIGURATION_FOR_OBJECT_LAMBDA_INPUT,
@@ -1111,15 +1103,15 @@ GET_ACCESS_POINT_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _GAPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_FOR_OBJECT_LAMBDA_INPUT,
@@ -1145,7 +1137,7 @@ GET_ACCESS_POINT_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1164,15 +1156,15 @@ GET_ACCESS_POINT_POLICY: StaticOperationSchema = (
     n0,
     _GAPP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspoint/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_POLICY_INPUT,
@@ -1214,15 +1206,15 @@ GET_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _GAPPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA_INPUT,
@@ -1248,7 +1240,7 @@ GET_ACCESS_POINT_POLICY_STATUS_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1267,15 +1259,15 @@ GET_ACCESS_POINT_POLICY_STATUS: StaticOperationSchema = (
     n0,
     _GAPPS,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspoint/{Name}/policyStatus",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_POLICY_STATUS_INPUT,
@@ -1328,15 +1320,15 @@ GET_ACCESS_POINT_POLICY_STATUS_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _GAPPSFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/policyStatus",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_ACCESS_POINT_POLICY_STATUS_FOR_OBJECT_LAMBDA_INPUT,
@@ -1362,7 +1354,7 @@ GET_ACCESS_POINT_SCOPE_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1381,14 +1373,14 @@ GET_ACCESS_POINT_SCOPE: StaticOperationSchema = (
     n0,
     _GAPS,
     {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/v20180820/accesspoint/{Name}/scope", "code": 200}
+        ),
         _sCP: MappingProxyType(
             {
                 "RequiresAccountId": MappingProxyType({"value": True}),
                 "UseS3ExpressControlEndpoint": MappingProxyType({"value": True}),
             }
-        ),
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/v20180820/accesspoint/{Name}/scope", "code": 200}
         ),
     },
     GET_ACCESS_POINT_SCOPE_INPUT,
@@ -1414,7 +1406,7 @@ GET_BUCKET_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -1437,11 +1429,11 @@ GET_BUCKET: StaticOperationSchema = (
     n0,
     _GB,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/bucket/{Bucket}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_INPUT,

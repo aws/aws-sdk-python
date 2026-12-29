@@ -31,9 +31,8 @@ _xaai = "x-amz-account-id"
 _sP = "smithy.rules#contextParam"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _M = "Message"
 _PMRAPP = "PutMultiRegionAccessPointPolicy"
 _PABC = "PublicAccessBlockConfiguration"
@@ -49,7 +48,6 @@ _c = "client"
 _sPm = "smithy.api#httpPayload"
 _TSa = "TagSet"
 _En = "Enabled"
-_sT = "smithy.api#idempotencyToken"
 _Pri = "Priority"
 _JI = "JobId"
 _CTl = "ClientToken"
@@ -205,9 +203,8 @@ _cUSLGR = "com.amazonaws.s3control#UpdateStorageLensGroupRequest"
 _USLGO = "UpdateStorageLensGroupOutput"
 _USLG = "UpdateStorageLensGroup"
 _AWSSCSV = "AWSS3ControlServiceV20180820"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _aX = "aws.protocols#restXml"
-_aw = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 LIST_STORAGE_LENS_CONFIGURATION_ENTRY: StaticSchema = (
@@ -261,7 +258,7 @@ LIST_STORAGE_LENS_GROUPS_OUTPUT: StaticSchema = (
     (_NT, _SLGLt),
     (
         (lambda: schemas.CONTINUATION_TOKEN, 0),
-        (lambda: STORAGE_LENS_GROUP_LIST, {_sN: _SLG, _sF: None}),
+        (lambda: STORAGE_LENS_GROUP_LIST, {_sF: None, _sN: _SLG}),
     ),
 )
 
@@ -270,11 +267,11 @@ LIST_STORAGE_LENS_GROUPS: StaticOperationSchema = (
     n0,
     _LSLG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/storagelensgroup", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     LIST_STORAGE_LENS_GROUPS_INPUT,
@@ -324,7 +321,7 @@ LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
         ),
         (
             S3_RESOURCE_ARN,
-            {_sP: MappingProxyType({"name": "ResourceArn"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "ResourceArn"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -343,11 +340,11 @@ LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
     n0,
     _LTFR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/tags/{ResourceArn+}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     LIST_TAGS_FOR_RESOURCE_INPUT,
@@ -394,9 +391,6 @@ PUT_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
     n0,
     _PAGIRP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
@@ -404,7 +398,9 @@ PUT_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_INPUT,
     PUT_ACCESS_GRANTS_INSTANCE_RESOURCE_POLICY_OUTPUT,
@@ -444,15 +440,15 @@ PUT_ACCESS_POINT_CONFIGURATION_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _PAPCFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/configuration",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_ACCESS_POINT_CONFIGURATION_FOR_OBJECT_LAMBDA_INPUT,
@@ -478,7 +474,7 @@ PUT_ACCESS_POINT_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
         (lambda: schemas.POLICY, 1),
     ),
@@ -496,15 +492,15 @@ PUT_ACCESS_POINT_POLICY: StaticOperationSchema = (
     n0,
     _PAPP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/accesspoint/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_ACCESS_POINT_POLICY_INPUT,
@@ -545,15 +541,15 @@ PUT_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _PAPPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}/policy",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_ACCESS_POINT_POLICY_FOR_OBJECT_LAMBDA_INPUT,
@@ -579,7 +575,7 @@ PUT_ACCESS_POINT_SCOPE_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.ACCESS_POINT_NAME,
-            {_sP: MappingProxyType({"name": "AccessPointName"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "AccessPointName"}), _sLm: None, _sm: None},
         ),
         (lambda: schemas.SCOPE, 1),
     ),
@@ -597,14 +593,14 @@ PUT_ACCESS_POINT_SCOPE: StaticOperationSchema = (
     n0,
     _PAPS,
     {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/v20180820/accesspoint/{Name}/scope", "code": 200}
+        ),
         _sCP: MappingProxyType(
             {
                 "RequiresAccountId": MappingProxyType({"value": True}),
                 "UseS3ExpressControlEndpoint": MappingProxyType({"value": True}),
             }
-        ),
-        _smithy: MappingProxyType(
-            {"method": "PUT", "uri": "/v20180820/accesspoint/{Name}/scope", "code": 200}
         ),
     },
     PUT_ACCESS_POINT_SCOPE_INPUT,
@@ -639,7 +635,7 @@ PUT_BUCKET_LIFECYCLE_CONFIGURATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
         (LIFECYCLE_CONFIGURATION, {_sN: _LCi, _sPm: None}),
     ),
@@ -657,9 +653,6 @@ PUT_BUCKET_LIFECYCLE_CONFIGURATION: StaticOperationSchema = (
     n0,
     _PBLC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
@@ -667,7 +660,9 @@ PUT_BUCKET_LIFECYCLE_CONFIGURATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_BUCKET_LIFECYCLE_CONFIGURATION_INPUT,
     PUT_BUCKET_LIFECYCLE_CONFIGURATION_OUTPUT,
@@ -694,7 +689,7 @@ PUT_BUCKET_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
         (CONFIRM_REMOVE_SELF_BUCKET_ACCESS, {_s: False, _sH: _xacrsba}),
         (lambda: schemas.POLICY, 1),
@@ -708,13 +703,12 @@ PUT_BUCKET_POLICY: StaticOperationSchema = (
     n0,
     _PBP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/bucket/{Bucket}/policy", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_BUCKET_POLICY_INPUT,
     PUT_BUCKET_POLICY_OUTPUT,
@@ -739,9 +733,9 @@ PUT_BUCKET_REPLICATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
-        (lambda: schemas.REPLICATION_CONFIGURATION, {_sN: _RCe, _sm: None, _sPm: None}),
+        (lambda: schemas.REPLICATION_CONFIGURATION, {_sN: _RCe, _sPm: None, _sm: None}),
     ),
 )
 
@@ -752,9 +746,6 @@ PUT_BUCKET_REPLICATION: StaticOperationSchema = (
     n0,
     _PBR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
@@ -762,7 +753,9 @@ PUT_BUCKET_REPLICATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_BUCKET_REPLICATION_INPUT,
     PUT_BUCKET_REPLICATION_OUTPUT,
@@ -789,9 +782,9 @@ PUT_BUCKET_TAGGING_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
-        (TAGGING, {_sN: _Tag, _sm: None, _sPm: None}),
+        (TAGGING, {_sN: _Tag, _sPm: None, _sm: None}),
     ),
 )
 
@@ -802,13 +795,12 @@ PUT_BUCKET_TAGGING: StaticOperationSchema = (
     n0,
     _PBT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/bucket/{Bucket}/tagging", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_BUCKET_TAGGING_INPUT,
     PUT_BUCKET_TAGGING_OUTPUT,
@@ -853,10 +845,10 @@ PUT_BUCKET_VERSIONING_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
         (MFA, {_sH: _xam}),
-        (VERSIONING_CONFIGURATION, {_sN: _VCe, _sm: None, _sPm: None}),
+        (VERSIONING_CONFIGURATION, {_sN: _VCe, _sPm: None, _sm: None}),
     ),
 )
 
@@ -867,9 +859,6 @@ PUT_BUCKET_VERSIONING: StaticOperationSchema = (
     n0,
     _PBV,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
@@ -877,7 +866,9 @@ PUT_BUCKET_VERSIONING: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_BUCKET_VERSIONING_INPUT,
     PUT_BUCKET_VERSIONING_OUTPUT,
@@ -912,11 +903,11 @@ PUT_JOB_TAGGING: StaticOperationSchema = (
     n0,
     _PJT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/jobs/{JobId}/tagging", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_JOB_TAGGING_INPUT,
@@ -973,9 +964,6 @@ PUT_MULTI_REGION_ACCESS_POINT_POLICY: StaticOperationSchema = (
     n0,
     _PMRAPP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
@@ -983,7 +971,9 @@ PUT_MULTI_REGION_ACCESS_POINT_POLICY: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     PUT_MULTI_REGION_ACCESS_POINT_POLICY_OPERATION_INPUT,
     PUT_MULTI_REGION_ACCESS_POINT_POLICY_OUTPUT,
@@ -999,7 +989,7 @@ PUT_PUBLIC_ACCESS_BLOCK_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.PUBLIC_ACCESS_BLOCK_CONFIGURATION,
-            {_sN: _PABC, _sm: None, _sPm: None},
+            {_sN: _PABC, _sPm: None, _sm: None},
         ),
         (
             lambda: schemas.ACCOUNT_ID,
@@ -1025,15 +1015,15 @@ PUT_PUBLIC_ACCESS_BLOCK: StaticOperationSchema = (
     n0,
     _PPAB,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/configuration/publicAccessBlock",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_PUBLIC_ACCESS_BLOCK_INPUT,
@@ -1075,11 +1065,11 @@ PUT_STORAGE_LENS_CONFIGURATION: StaticOperationSchema = (
     n0,
     _PSLC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/storagelens/{ConfigId}", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_STORAGE_LENS_CONFIGURATION_INPUT,
@@ -1120,15 +1110,15 @@ PUT_STORAGE_LENS_CONFIGURATION_TAGGING: StaticOperationSchema = (
     n0,
     _PSLCT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/storagelens/{ConfigId}/tagging",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     PUT_STORAGE_LENS_CONFIGURATION_TAGGING_INPUT,
@@ -1169,9 +1159,6 @@ SUBMIT_MULTI_REGION_ACCESS_POINT_ROUTES: StaticOperationSchema = (
     n0,
     _SMRAPR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PATCH",
@@ -1179,7 +1166,9 @@ SUBMIT_MULTI_REGION_ACCESS_POINT_ROUTES: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     SUBMIT_MULTI_REGION_ACCESS_POINT_ROUTES_INPUT,
     SUBMIT_MULTI_REGION_ACCESS_POINT_ROUTES_OUTPUT,
@@ -1204,7 +1193,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
         ),
         (
             S3_RESOURCE_ARN,
-            {_sP: MappingProxyType({"name": "ResourceArn"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "ResourceArn"}), _sLm: None, _sm: None},
         ),
         (lambda: schemas.TAG_LIST, 1),
     ),
@@ -1217,11 +1206,11 @@ TAG_RESOURCE: StaticOperationSchema = (
     n0,
     _TRa,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/tags/{ResourceArn+}", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     TAG_RESOURCE_INPUT,
@@ -1256,7 +1245,7 @@ UNTAG_RESOURCE_INPUT: StaticSchema = (
         ),
         (
             S3_RESOURCE_ARN,
-            {_sP: MappingProxyType({"name": "ResourceArn"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "ResourceArn"}), _sLm: None, _sm: None},
         ),
         (TAG_KEY_LIST, {_sQ: _tK, _sm: None}),
     ),
@@ -1269,11 +1258,11 @@ UNTAG_RESOURCE: StaticOperationSchema = (
     n0,
     _UR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "DELETE", "uri": "/v20180820/tags/{ResourceArn+}", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     UNTAG_RESOURCE_INPUT,
@@ -1322,9 +1311,6 @@ UPDATE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
     n0,
     _UAGL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
@@ -1332,7 +1318,9 @@ UPDATE_ACCESS_GRANTS_LOCATION: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     UPDATE_ACCESS_GRANTS_LOCATION_INPUT,
     UPDATE_ACCESS_GRANTS_LOCATION_OUTPUT,
@@ -1374,11 +1362,11 @@ UPDATE_JOB_PRIORITY: StaticOperationSchema = (
     n0,
     _UJP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/jobs/{JobId}/priority", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_JOB_PRIORITY_INPUT,
@@ -1449,11 +1437,11 @@ UPDATE_JOB_STATUS: StaticOperationSchema = (
     n0,
     _UJS,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v20180820/jobs/{JobId}/status", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_JOB_STATUS_INPUT,
@@ -1500,11 +1488,11 @@ UPDATE_STORAGE_LENS_GROUP: StaticOperationSchema = (
     n0,
     _USLG,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/storagelensgroup/{Name}", "code": 204}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     UPDATE_STORAGE_LENS_GROUP_INPUT,
@@ -1517,9 +1505,7 @@ AWSS3_CONTROL_SERVICE_V20180820: StaticSchema = (
     n0,
     _AWSSCSV,
     {
-        _a: MappingProxyType({"name": "s3"}),
-        _aX: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "S3 Control",
                 "arnNamespace": "s3",
@@ -1529,6 +1515,7 @@ AWSS3_CONTROL_SERVICE_V20180820: StaticSchema = (
                 "endpointPrefix": "s3-control",
             }
         ),
+        _aX: None,
         _sNm: MappingProxyType(
             {"uri": "http://awss3control.amazonaws.com/doc/2018-08-20/"}
         ),

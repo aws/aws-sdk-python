@@ -57,11 +57,11 @@ from ..models import (
     EMRServerlessStepMetadata,
     EMRStepMetadata,
     Ec2CapacityReservation,
-    Edge,
     EndpointConfigStepMetadata,
     EndpointInput,
     EndpointInputDict,
     EndpointStepMetadata,
+    EnvironmentParameter,
     ExperimentConfig,
     Explainability,
     ExplainabilityDict,
@@ -87,18 +87,18 @@ from ..models import (
     MetadataProperties,
     MetricsSource,
     MetricsSourceDict,
-    ModelCompilationConfig,
-    ModelCompilationConfigDict,
-    ModelDashboardIndicatorAction,
-    ModelDataQuality,
-    ModelDataQualityDict,
-    ModelDataSource,
-    ModelDataSourceDict,
+    Model,
+    ModelCardSecurityConfig,
+    QualityCheckStepMetadata,
+    RealTimeInferenceConfig,
+    RealTimeInferenceConfigDict,
     RegisterModelStepMetadata,
     RepositoryConfig,
     RepositoryConfigDict,
     RoleGroupAssignment,
     RoleGroupAssignmentDict,
+    S3ModelDataSource,
+    S3ModelDataSourceDict,
     S3StorageConfig,
     S3StorageConfigDict,
     SageMakerEndpointSource,
@@ -115,20 +115,391 @@ from ..models import (
     TargetPlatformDict,
     TemplateProviderDetail,
     TrainingJobStepMetadata,
+    TransformJob,
     TransformJobDefinition,
     TransformJobDefinitionDict,
     TransformJobStepMetadata,
     TtlDuration,
     TtlDurationDict,
     TuningJobStepMetaData,
-    USD,
-    USDDict,
     UserContext,
-    Vertex,
     VpcConfig,
     VpcConfigDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class ModelCardVersionSummary(_SerdeShape):
+    """A summary of a specific version of the model card."""
+
+    model_card_name: str | None = ...
+    """The name of the model card."""
+    model_card_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the model card."""
+    model_card_status: str | None = ...
+    """
+    The approval status of the model card version within your organization.
+    Different organizations might have different criteria for model card
+    review and approval.
+
+    - `Draft`: The model card is a work in progress.
+    - `PendingReview`: The model card is pending review.
+    - `Approved`: The model card is approved.
+    - `Archived`: The model card is archived. No more updates should be made
+      to the model card, but it can still be exported.
+    """
+    model_card_version: int | None = ...
+    """A version of the model card."""
+    creation_time: datetime | None = ...
+    """The date and time that the model card version was created."""
+    last_modified_time: datetime | None = ...
+    """The time date and time that the model card version was last modified."""
+
+@dataclass(kw_only=True)
+class ModelClientConfig(_SerdeShape):
+    """
+    Configures the timeout and maximum number of retries for processing a
+    transform job invocation.
+    """
+
+    invocations_timeout_in_seconds: int | None = ...
+    """
+    The timeout value in seconds for an invocation request. The default
+    value is 600.
+    """
+    invocations_max_retries: int | None = ...
+    """
+    The maximum number of retries when invocation requests are failing. The
+    default value is 3.
+    """
+
+class ModelClientConfigDict(TypedDict, total=False):
+    """Dictionary form of `ModelClientConfig`."""
+
+    invocations_timeout_in_seconds: int | None
+    """
+    The timeout value in seconds for an invocation request. The default
+    value is 600.
+    """
+    invocations_max_retries: int | None
+    """
+    The maximum number of retries when invocation requests are failing. The
+    default value is 3.
+    """
+
+@dataclass(kw_only=True)
+class ModelCompilationConfig(_SerdeShape):
+    """
+    Settings for the model compilation technique that's applied by a model
+    optimization job.
+    """
+
+    image: str | None = ...
+    """
+    The URI of an LMI DLC in Amazon ECR. SageMaker uses this image to run
+    the optimization.
+    """
+    override_environment: dict[str, str] | None = ...
+    """
+    Environment variables that override the default ones in the model
+    container.
+    """
+
+class ModelCompilationConfigDict(TypedDict, total=False):
+    """Dictionary form of `ModelCompilationConfig`."""
+
+    image: str | None
+    """
+    The URI of an LMI DLC in Amazon ECR. SageMaker uses this image to run
+    the optimization.
+    """
+    override_environment: Mapping[str, str] | None
+    """
+    Environment variables that override the default ones in the model
+    container.
+    """
+
+class ModelCompressionType(UnknownEnumMixin, StrEnum):
+    NONE = "None"
+    GZIP = "Gzip"
+
+@dataclass(kw_only=True)
+class ModelConfiguration(_SerdeShape):
+    """
+    Defines the model configuration. Includes the specification name and
+    environment parameters.
+    """
+
+    inference_specification_name: str | None = ...
+    """The inference specification name in the model package version."""
+    environment_parameters: list[EnvironmentParameter] | None = ...
+    """
+    Defines the environment parameters that includes key, value types, and
+    values.
+    """
+    compilation_job_name: str | None = ...
+    """
+    The name of the compilation job used to create the recommended model
+    artifacts.
+    """
+
+@dataclass(kw_only=True)
+class ModelDashboardEndpoint(_SerdeShape):
+    """
+    An endpoint that hosts a model displayed in the Amazon SageMaker Model
+    Dashboard.
+    """
+
+    endpoint_name: str | None = ...
+    """The endpoint name."""
+    endpoint_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the endpoint."""
+    creation_time: datetime | None = ...
+    """A timestamp that indicates when the endpoint was created."""
+    last_modified_time: datetime | None = ...
+    """The last time the endpoint was modified."""
+    endpoint_status: str | None = ...
+    """The endpoint status."""
+
+@dataclass(kw_only=True)
+class ModelDashboardIndicatorAction(_SerdeShape):
+    """
+    An alert action taken to light up an icon on the Amazon SageMaker Model
+    Dashboard when an alert goes into `InAlert` status.
+    """
+
+    enabled: bool | None = ...
+    """Indicates whether the alert action is turned on."""
+
+@dataclass(kw_only=True)
+class ModelDashboardModel(_SerdeShape):
+    """A model displayed in the Amazon SageMaker Model Dashboard."""
+
+    model: Model | None = ...
+    """A model displayed in the Model Dashboard."""
+    endpoints: list[ModelDashboardEndpoint] | None = ...
+    """The endpoints that host a model."""
+    last_batch_transform_job: TransformJob | None = ...
+    """
+    A batch transform job. For information about SageMaker batch transform,
+    see [Use Batch
+    Transform](https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html).
+    """
+    monitoring_schedules: list[ModelDashboardMonitoringSchedule] | None = ...
+    """The monitoring schedules for a model."""
+    model_card: ModelDashboardModelCard | None = ...
+    """The model card for a model."""
+
+@dataclass(kw_only=True)
+class ModelDashboardModelCard(_SerdeShape):
+    """
+    The model card for a model displayed in the Amazon SageMaker Model
+    Dashboard.
+    """
+
+    model_card_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for a model card."""
+    model_card_name: str | None = ...
+    """The name of a model card."""
+    model_card_version: int | None = ...
+    """The model card version."""
+    model_card_status: str | None = ...
+    """The model card status."""
+    security_config: ModelCardSecurityConfig | None = ...
+    """The KMS Key ID (`KMSKeyId`) for encryption of model card information."""
+    creation_time: datetime | None = ...
+    """A timestamp that indicates when the model card was created."""
+    created_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    last_modified_time: datetime | None = ...
+    """A timestamp that indicates when the model card was last updated."""
+    last_modified_by: UserContext | None = ...
+    """Information about the user who created or modified a SageMaker resource."""
+    tags: list[Tag] | None = ...
+    """The tags associated with a model card."""
+    model_id: str | None = ...
+    """
+    For models created in SageMaker, this is the model ARN. For models
+    created outside of SageMaker, this is a user-customized string.
+    """
+    risk_rating: str | None = ...
+    """A model card's risk rating. Can be low, medium, or high."""
+
+@dataclass(kw_only=True)
+class ModelDashboardMonitoringSchedule(_SerdeShape):
+    """
+    A monitoring schedule for a model displayed in the Amazon SageMaker
+    Model Dashboard.
+    """
+
+    monitoring_schedule_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of a monitoring schedule."""
+    monitoring_schedule_name: str | None = ...
+    """The name of a monitoring schedule."""
+    monitoring_schedule_status: str | None = ...
+    """The status of the monitoring schedule."""
+    monitoring_type: str | None = ...
+    """The monitor type of a model monitor."""
+    failure_reason: str | None = ...
+    """If a monitoring job failed, provides the reason."""
+    creation_time: datetime | None = ...
+    """A timestamp that indicates when the monitoring schedule was created."""
+    last_modified_time: datetime | None = ...
+    """
+    A timestamp that indicates when the monitoring schedule was last
+    updated.
+    """
+    monitoring_schedule_config: MonitoringScheduleConfig | None = ...
+    """Configures the monitoring schedule and defines the monitoring job."""
+    endpoint_name: str | None = ...
+    """The endpoint which is monitored."""
+    monitoring_alert_summaries: list[MonitoringAlertSummary] | None = ...
+    """A JSON array where each element is a summary for a monitoring alert."""
+    last_monitoring_execution_summary: MonitoringExecutionSummary | None = ...
+    """Summary of information about the last monitoring job to run."""
+    batch_transform_input: BatchTransformInput | None = ...
+    """Input object for the batch transform job."""
+
+@dataclass(kw_only=True)
+class ModelDataQuality(_SerdeShape):
+    """Data quality constraints and statistics for a model."""
+
+    statistics: MetricsSource | None = ...
+    """Data quality statistics for a model."""
+    constraints: MetricsSource | None = ...
+    """Data quality constraints for a model."""
+
+class ModelDataQualityDict(TypedDict, total=False):
+    """Dictionary form of `ModelDataQuality`."""
+
+    statistics: MetricsSource | MetricsSourceDict | None
+    """Data quality statistics for a model."""
+    constraints: MetricsSource | MetricsSourceDict | None
+    """Data quality constraints for a model."""
+
+@dataclass(kw_only=True)
+class ModelDataSource(_SerdeShape):
+    """
+    Specifies the location of ML model data to deploy. If specified, you
+    must specify one and only one of the available data sources.
+    """
+
+    s3_data_source: S3ModelDataSource | None = ...
+    """Specifies the S3 location of ML model data to deploy."""
+
+class ModelDataSourceDict(TypedDict, total=False):
+    """Dictionary form of `ModelDataSource`."""
+
+    s3_data_source: S3ModelDataSource | S3ModelDataSourceDict | None
+    """Specifies the S3 location of ML model data to deploy."""
+
+@dataclass(kw_only=True)
+class ModelDeployConfig(_SerdeShape):
+    """
+    Specifies how to generate the endpoint name for an automatic one-click
+    Autopilot model deployment.
+    """
+
+    auto_generate_endpoint_name: bool | None = ...
+    """
+    Set to `True` to automatically generate an endpoint name for a one-click
+    Autopilot model deployment; set to `False` otherwise. The default value
+    is `False`.
+
+    Note:
+        If you set `AutoGenerateEndpointName` to `True`, do not specify the
+        `EndpointName`; otherwise a 400 error is thrown.
+    """
+    endpoint_name: str | None = ...
+    """
+    Specifies the endpoint name to use for a one-click Autopilot model
+    deployment if the endpoint name is not generated automatically.
+
+    Note:
+        Specify the `EndpointName` if and only if you set
+        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is
+        thrown.
+    """
+
+class ModelDeployConfigDict(TypedDict, total=False):
+    """Dictionary form of `ModelDeployConfig`."""
+
+    auto_generate_endpoint_name: bool | None
+    """
+    Set to `True` to automatically generate an endpoint name for a one-click
+    Autopilot model deployment; set to `False` otherwise. The default value
+    is `False`.
+
+    Note:
+        If you set `AutoGenerateEndpointName` to `True`, do not specify the
+        `EndpointName`; otherwise a 400 error is thrown.
+    """
+    endpoint_name: str | None
+    """
+    Specifies the endpoint name to use for a one-click Autopilot model
+    deployment if the endpoint name is not generated automatically.
+
+    Note:
+        Specify the `EndpointName` if and only if you set
+        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is
+        thrown.
+    """
+
+@dataclass(kw_only=True)
+class ModelDeployResult(_SerdeShape):
+    """Provides information about the endpoint of the model deployment."""
+
+    endpoint_name: str | None = ...
+    """
+    The name of the endpoint to which the model has been deployed.
+
+    Note:
+        If model deployment fails, this field is omitted from the response.
+    """
+
+@dataclass(kw_only=True)
+class ModelDigests(_SerdeShape):
+    """Provides information to verify the integrity of stored model artifacts."""
+
+    artifact_digest: str | None = ...
+    """
+    Provides a hash value that uniquely identifies the stored model
+    artifacts.
+    """
+
+@dataclass(kw_only=True)
+class ModelExplainabilityAppSpecification(_SerdeShape):
+    """
+    Docker container image configuration object for the model explainability
+    job.
+    """
+
+    image_uri: str | None = ...
+    """The container image to be run by the model explainability job."""
+    config_uri: str | None = ...
+    """
+    JSON formatted Amazon S3 file that defines explainability parameters.
+    For more information on this JSON configuration file, see [Configure
+    model explainability
+    parameters](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-config-json-monitor-model-explainability-parameters.html).
+    """
+    environment: dict[str, str] | None = ...
+    """Sets the environment variables in the Docker container."""
+
+class ModelExplainabilityAppSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `ModelExplainabilityAppSpecification`."""
+
+    image_uri: str | None
+    """The container image to be run by the model explainability job."""
+    config_uri: str | None
+    """
+    JSON formatted Amazon S3 file that defines explainability parameters.
+    For more information on this JSON configuration file, see [Configure
+    model explainability
+    parameters](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-config-json-monitor-model-explainability-parameters.html).
+    """
+    environment: Mapping[str, str] | None
+    """Sets the environment variables in the Docker container."""
 
 @dataclass(kw_only=True)
 class ModelExplainabilityBaselineConfig(_SerdeShape):
@@ -547,13 +918,11 @@ class ModelPackage(_SerdeShape):
     model package type can be one of the following.
 
     - Versioned model: A part of a model package group in Model Registry.
-
     - Unversioned model: Not part of a model package group and used in
       Amazon Web Services Marketplace.
 
     For more information, see
-    [`CreateModelPackage`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelPackage.html)
-    .
+    [`CreateModelPackage`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelPackage.html).
     """
 
     model_package_name: str | None = ...
@@ -563,7 +932,6 @@ class ModelPackage(_SerdeShape):
     - For a versioned model, the name is automatically generated by
       SageMaker Model Registry and follows the format
       '`ModelPackageGroupName/ModelPackageVersion`'.
-
     - For an unversioned model, you must provide the name.
     """
     model_package_group_name: str | None = ...
@@ -593,13 +961,9 @@ class ModelPackage(_SerdeShape):
     values.
 
     - `PENDING` - The model package is pending being created.
-
     - `IN_PROGRESS` - The model package is in the process of being created.
-
     - `COMPLETED` - The model package was successfully created.
-
     - `FAILED` - The model package failed.
-
     - `DELETING` - The model package is in the process of being deleted.
     """
     model_package_status_details: ModelPackageStatusDetails | None = ...
@@ -618,9 +982,7 @@ class ModelPackage(_SerdeShape):
     values.
 
     - `APPROVED` - The model is approved
-
     - `REJECTED` - The model is rejected.
-
     - `PENDING_MANUAL_APPROVAL` - The model is waiting for manual approval.
     """
     created_by: UserContext | None = ...
@@ -763,8 +1125,8 @@ class ModelPackageContainerDefinition(_SerdeShape):
     tar archive (`.tar.gz` suffix).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same region
-        as the model package.
+        The model artifacts must be in an S3 bucket that is in the same
+        region as the model package.
     """
     model_data_source: ModelDataSource | None = ...
     """
@@ -841,8 +1203,8 @@ class ModelPackageContainerDefinitionDict(TypedDict, total=False):
     tar archive (`.tar.gz` suffix).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same region
-        as the model package.
+        The model artifacts must be in an S3 bucket that is in the same
+        region as the model package.
     """
     model_data_source: ModelDataSource | ModelDataSourceDict | None
     """
@@ -913,15 +1275,10 @@ class ModelPackageGroup(_SerdeShape):
     The status of the model group. This can be one of the following values.
 
     - `PENDING` - The model group is pending being created.
-
     - `IN_PROGRESS` - The model group is in the process of being created.
-
     - `COMPLETED` - The model group was successfully created.
-
     - `FAILED` - The model group failed.
-
     - `DELETING` - The model group is in the process of being deleted.
-
     - `DELETE_FAILED` - SageMaker failed to delete the model group.
     """
     tags: list[Tag] | None = ...
@@ -990,11 +1347,8 @@ class ModelPackageModelCard(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates can be made to
       the model card content. If you try to update the model card content,
       you will receive the message `Model Card is in Archived state`.
@@ -1016,11 +1370,8 @@ class ModelPackageModelCardDict(TypedDict, total=False):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates can be made to
       the model card content. If you try to update the model card content,
       you will receive the message `Model Card is in Archived state`.
@@ -1117,9 +1468,7 @@ class ModelPackageSummary(_SerdeShape):
     values.
 
     - `APPROVED` - The model is approved
-
     - `REJECTED` - The model is rejected.
-
     - `PENDING_MANUAL_APPROVAL` - The model is waiting for manual approval.
     """
     model_life_cycle: ModelLifeCycle | None = ...
@@ -1575,16 +1924,12 @@ class ModelVariantConfigSummary(_SerdeShape):
 
     - `Creating` - Amazon SageMaker is preparing the model variant on the
       hosted inference endpoint.
-
     - `InService` - The model variant is running on the hosted inference
       endpoint.
-
     - `Updating` - Amazon SageMaker is updating the model variant on the
       hosted inference endpoint.
-
     - `Deleting` - Amazon SageMaker is deleting the model variant on the
       hosted inference endpoint.
-
     - `Deleted` - The model variant has been deleted on the hosted inference
       endpoint. This can only happen after stopping the experiment.
     """
@@ -2217,11 +2562,8 @@ class MonitoringSchedule(_SerdeShape):
     values.
 
     - `PENDING` - The schedule is pending being created.
-
     - `FAILED` - The schedule failed.
-
     - `SCHEDULED` - The schedule was successfully created.
-
     - `STOPPED` - The schedule was stopped.
     """
     monitoring_type: str | None = ...
@@ -2372,10 +2714,10 @@ class MonitoringStoppingCondition(_SerdeShape):
     The maximum runtime allowed in seconds.
 
     Note:
-        The `MaxRuntimeInSeconds` cannot exceed the frequency of the job. For
-        data quality and model explainability, this can be up to 3600 seconds
-        for an hourly schedule. For model bias and model quality hourly
-        schedules, this can be up to 1800 seconds.
+        The `MaxRuntimeInSeconds` cannot exceed the frequency of the job.
+        For data quality and model explainability, this can be up to 3600
+        seconds for an hourly schedule. For model bias and model quality
+        hourly schedules, this can be up to 1800 seconds.
     """
 
 class MonitoringStoppingConditionDict(TypedDict, total=False):
@@ -2386,10 +2728,10 @@ class MonitoringStoppingConditionDict(TypedDict, total=False):
     The maximum runtime allowed in seconds.
 
     Note:
-        The `MaxRuntimeInSeconds` cannot exceed the frequency of the job. For
-        data quality and model explainability, this can be up to 3600 seconds
-        for an hourly schedule. For model bias and model quality hourly
-        schedules, this can be up to 1800 seconds.
+        The `MaxRuntimeInSeconds` cannot exceed the frequency of the job.
+        For data quality and model explainability, this can be up to 3600
+        seconds for an hourly schedule. For model bias and model quality
+        hourly schedules, this can be up to 1800 seconds.
     """
 
 class MonitoringType(UnknownEnumMixin, StrEnum):
@@ -2413,15 +2755,12 @@ class MoveClusterNodeLogicalIdsError(_SerdeShape):
 
     - `NodeIdNotFound`: The node does not exist in the source instance
       group.
-
     - `InvalidNodeStatus`: The node is not in a state that allows the move.
       For example, the node is not `Running`, is not in a subnet of the
       target instance group, or has an attached Amazon EBS volume that you
       must detach first.
-
     - `NodeIdInUse`: Another operation is already in progress for this node.
       Wait for the operation to complete before retrying.
-
     - `NodeInstanceTypeMismatch`: The target instance group does not support
       the node's instance type.
     """
@@ -2448,15 +2787,12 @@ class MoveClusterNodesError(_SerdeShape):
 
     - `NodeIdNotFound`: The node does not exist in the source instance
       group.
-
     - `InvalidNodeStatus`: The node is not in a state that allows the move.
       For example, the node is not `Running`, is not in a subnet of the
       target instance group, or has an attached Amazon EBS volume that you
       must detach first.
-
     - `NodeIdInUse`: Another operation is already in progress for this node.
       Wait for the operation to complete before retrying.
-
     - `NodeInstanceTypeMismatch`: The target instance group does not support
       the node's instance type.
     """
@@ -2682,13 +3018,9 @@ class NcclMetrics(_SerdeShape):
     active per process:
 
     - `NCCL_PROFILER_PLUGIN`
-
     - `NCCL_INSPECTOR_ENABLE`
-
     - `NCCL_INSPECTOR_PROM_DUMP`
-
     - `NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS`
-
     - `NCCL_INSPECTOR_DUMP_DIR`
     """
 
@@ -2697,7 +3029,6 @@ class NcclMetrics(_SerdeShape):
     Whether to collect NCCL metrics. Valid values:
 
     - `DISABLED`: Don't collect NCCL metrics.
-
     - `ENABLED`: Collect NCCL metrics.
     """
 
@@ -2709,7 +3040,6 @@ class NcclMetricsDict(TypedDict, total=False):
     Whether to collect NCCL metrics. Valid values:
 
     - `DISABLED`: Don't collect NCCL metrics.
-
     - `ENABLED`: Collect NCCL metrics.
     """
 
@@ -2766,9 +3096,10 @@ class NestedFilters(_SerdeShape):
     with a specific channel name and `S3Uri` prefix, define the following
     filters:
 
-    - `'{Name:"InputDataConfig.ChannelName", "Operator":"Equals", "Value":"train"}',`
-
-    - `'{Name:"InputDataConfig.DataSource.S3DataSource.S3Uri", "Operator":"Contains", "Value":"mybucket/catdata"}'`
+    - `'{Name:"InputDataConfig.ChannelName", "Operator":"Equals",
+    "Value":"train"}',`
+    - `'{Name:"InputDataConfig.DataSource.S3DataSource.S3Uri",
+    "Operator":"Contains", "Value":"mybucket/catdata"}'`
     """
 
     nested_property_name: str | None = ...
@@ -2869,7 +3200,6 @@ class NetworkMetrics(_SerdeShape):
     Whether to collect EFA network metrics. Valid values:
 
     - `DISABLED`: Don't collect EFA network metrics.
-
     - `ENABLED`: Collect EFA network metrics.
     """
 
@@ -2881,7 +3211,6 @@ class NetworkMetricsDict(TypedDict, total=False):
     Whether to collect EFA network metrics. Valid values:
 
     - `DISABLED`: Don't collect EFA network metrics.
-
     - `ENABLED`: Collect EFA network metrics.
     """
 
@@ -3407,14 +3736,12 @@ class OnlineStoreConfig(_SerdeShape):
     retrieval.
 
     - `Standard`: A managed low latency data store for feature groups.
-
     - `Standard_V2`: A managed low latency data store for feature groups
       that supports partial updates to individual features using the
-      [UpdateRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_feature_store_UpdateRecord.html)
+    [UpdateRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_feature_store_UpdateRecord.html)
       operation. Choose this storage type at feature group creation time if
       your use case requires updating specific feature values without
       rewriting the entire record.
-
     - `InMemory`: A managed data store for feature groups that supports very
       low latency retrieval.
     """
@@ -3449,14 +3776,12 @@ class OnlineStoreConfigDict(TypedDict, total=False):
     retrieval.
 
     - `Standard`: A managed low latency data store for feature groups.
-
     - `Standard_V2`: A managed low latency data store for feature groups
       that supports partial updates to individual features using the
-      [UpdateRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_feature_store_UpdateRecord.html)
+    [UpdateRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_feature_store_UpdateRecord.html)
       operation. Choose this storage type at feature group creation time if
       your use case requires updating specific feature values without
       rewriting the entire record.
-
     - `InMemory`: A managed data store for feature groups that supports very
       low latency retrieval.
     """
@@ -3516,25 +3841,15 @@ class OnlineStoreSecurityConfig(_SerdeShape):
     below permissions to the `OnlineStore` `KmsKeyId`:
 
     - `"kms:Encrypt"`
-
     - `"kms:Decrypt"`
-
     - `"kms:DescribeKey"`
-
     - `"kms:CreateGrant"`
-
     - `"kms:RetireGrant"`
-
     - `"kms:ReEncryptFrom"`
-
     - `"kms:ReEncryptTo"`
-
     - `"kms:GenerateDataKey"`
-
     - `"kms:ListAliases"`
-
     - `"kms:ListGrants"`
-
     - `"kms:RevokeGrant"`
 
     The caller (either user or IAM role) to all DataPlane operations
@@ -3557,25 +3872,15 @@ class OnlineStoreSecurityConfigDict(TypedDict, total=False):
     below permissions to the `OnlineStore` `KmsKeyId`:
 
     - `"kms:Encrypt"`
-
     - `"kms:Decrypt"`
-
     - `"kms:DescribeKey"`
-
     - `"kms:CreateGrant"`
-
     - `"kms:RetireGrant"`
-
     - `"kms:ReEncryptFrom"`
-
     - `"kms:ReEncryptTo"`
-
     - `"kms:GenerateDataKey"`
-
     - `"kms:ListAliases"`
-
     - `"kms:ListGrants"`
-
     - `"kms:RevokeGrant"`
 
     The caller (either user or IAM role) to all DataPlane operations
@@ -4025,8 +4330,8 @@ class OutputConfig(_SerdeShape):
     fields. It can be used instead of `TargetPlatform`.
 
     Note:
-        Currently `ml_trn1` is available only in US East (N. Virginia) Region,
-        and `ml_inf2` is available only in US East (Ohio) Region.
+        Currently `ml_trn1` is available only in US East (N. Virginia)
+        Region, and `ml_inf2` is available only in US East (Ohio) Region.
     """
     target_platform: TargetPlatform | None = ...
     """
@@ -4045,19 +4350,23 @@ class OutputConfig(_SerdeShape):
 
     - Jetson TX2
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator": "NVIDIA"},`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator":
+    "NVIDIA"},`
 
-      ` "CompilerOptions": {'gpu-code': 'sm_62', 'trt-ver': '6.0.1', 'cuda-ver': '10.0'}`
+      ` "CompilerOptions": {'gpu-code': 'sm_62', 'trt-ver': '6.0.1',
+    'cuda-ver': '10.0'}`
 
     - EC2 m5.2xlarge instance OS
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "X86_64", "Accelerator": "NVIDIA"},`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "X86_64", "Accelerator":
+    "NVIDIA"},`
 
       ` "CompilerOptions": {'mcpu': 'skylake-avx512'}`
 
     - RK3399
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator": "MALI"}`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator":
+    "MALI"}`
 
     - ARMv7 phone (CPU)
 
@@ -4084,7 +4393,6 @@ class OutputConfig(_SerdeShape):
       used if `"DTYPE"` is not specified. Options for data type are:
 
       - float32: Use either `"float"` or `"float32"`.
-
       - int64: Use either `"int64"` or `"long"`.
 
       For example, `{"dtype" : "float32"}`.
@@ -4093,7 +4401,6 @@ class OutputConfig(_SerdeShape):
 
       - `mcpu`: CPU micro-architecture. For example,
         `{'mcpu': 'skylake-avx512'}`
-
       - `mattr`: CPU flags. For example, `{'mattr': ['+neon', '+vfpv4']}`
 
     - `ARM`: Details of ARM CPU compilations.
@@ -4108,9 +4415,7 @@ class OutputConfig(_SerdeShape):
       options.
 
       - `gpu_code`: Specifies the targeted architecture.
-
       - `trt-ver`: Specifies the TensorRT versions in x.y.z. format.
-
       - `cuda-ver`: Specifies the CUDA version in x.y format.
 
       For example,
@@ -4121,7 +4426,6 @@ class OutputConfig(_SerdeShape):
 
       - `ANDROID_PLATFORM`: Specifies the Android API levels. Available
         levels range from 21 to 29. For example, `{'ANDROID_PLATFORM': 28}`.
-
       - `mattr`: Add `{'mattr': ['+neon']}` to compiler options if compiling
         for ARM 32-bit platform with NEON support.
 
@@ -4131,10 +4435,10 @@ class OutputConfig(_SerdeShape):
 
       For information about supported compiler options, see [Neuron Compiler
       CLI Reference
-      Guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/compiler/neuronx-cc/api-reference-guide/neuron-compiler-cli-reference-guide.html).
+    Guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/compiler/neuronx-cc/api-reference-guide/neuron-compiler-cli-reference-guide.html).
 
     - `CoreML`: Compilation for the CoreML
-      [OutputConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html)
+    [OutputConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html)
       `TargetDevice` supports the following compiler options:
 
       - `class_labels`: Specifies the classification labels file name inside
@@ -4156,12 +4460,9 @@ class OutputConfig(_SerdeShape):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -4183,8 +4484,8 @@ class OutputConfigDict(TypedDict, total=False):
     fields. It can be used instead of `TargetPlatform`.
 
     Note:
-        Currently `ml_trn1` is available only in US East (N. Virginia) Region,
-        and `ml_inf2` is available only in US East (Ohio) Region.
+        Currently `ml_trn1` is available only in US East (N. Virginia)
+        Region, and `ml_inf2` is available only in US East (Ohio) Region.
     """
     target_platform: TargetPlatform | TargetPlatformDict | None
     """
@@ -4203,19 +4504,23 @@ class OutputConfigDict(TypedDict, total=False):
 
     - Jetson TX2
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator": "NVIDIA"},`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator":
+    "NVIDIA"},`
 
-      ` "CompilerOptions": {'gpu-code': 'sm_62', 'trt-ver': '6.0.1', 'cuda-ver': '10.0'}`
+      ` "CompilerOptions": {'gpu-code': 'sm_62', 'trt-ver': '6.0.1',
+    'cuda-ver': '10.0'}`
 
     - EC2 m5.2xlarge instance OS
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "X86_64", "Accelerator": "NVIDIA"},`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "X86_64", "Accelerator":
+    "NVIDIA"},`
 
       ` "CompilerOptions": {'mcpu': 'skylake-avx512'}`
 
     - RK3399
 
-      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator": "MALI"}`
+      `"TargetPlatform": {"Os": "LINUX", "Arch": "ARM64", "Accelerator":
+    "MALI"}`
 
     - ARMv7 phone (CPU)
 
@@ -4242,7 +4547,6 @@ class OutputConfigDict(TypedDict, total=False):
       used if `"DTYPE"` is not specified. Options for data type are:
 
       - float32: Use either `"float"` or `"float32"`.
-
       - int64: Use either `"int64"` or `"long"`.
 
       For example, `{"dtype" : "float32"}`.
@@ -4251,7 +4555,6 @@ class OutputConfigDict(TypedDict, total=False):
 
       - `mcpu`: CPU micro-architecture. For example,
         `{'mcpu': 'skylake-avx512'}`
-
       - `mattr`: CPU flags. For example, `{'mattr': ['+neon', '+vfpv4']}`
 
     - `ARM`: Details of ARM CPU compilations.
@@ -4266,9 +4569,7 @@ class OutputConfigDict(TypedDict, total=False):
       options.
 
       - `gpu_code`: Specifies the targeted architecture.
-
       - `trt-ver`: Specifies the TensorRT versions in x.y.z. format.
-
       - `cuda-ver`: Specifies the CUDA version in x.y format.
 
       For example,
@@ -4279,7 +4580,6 @@ class OutputConfigDict(TypedDict, total=False):
 
       - `ANDROID_PLATFORM`: Specifies the Android API levels. Available
         levels range from 21 to 29. For example, `{'ANDROID_PLATFORM': 28}`.
-
       - `mattr`: Add `{'mattr': ['+neon']}` to compiler options if compiling
         for ARM 32-bit platform with NEON support.
 
@@ -4289,10 +4589,10 @@ class OutputConfigDict(TypedDict, total=False):
 
       For information about supported compiler options, see [Neuron Compiler
       CLI Reference
-      Guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/compiler/neuronx-cc/api-reference-guide/neuron-compiler-cli-reference-guide.html).
+    Guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/compiler/neuronx-cc/api-reference-guide/neuron-compiler-cli-reference-guide.html).
 
     - `CoreML`: Compilation for the CoreML
-      [OutputConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html)
+    [OutputConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html)
       `TargetDevice` supports the following compiler options:
 
       - `class_labels`: Specifies the classification labels file name inside
@@ -4314,12 +4614,9 @@ class OutputConfigDict(TypedDict, total=False):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -4344,7 +4641,7 @@ class OutputDataConfig(_SerdeShape):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - // KMS Key Alias
 
@@ -4400,7 +4697,7 @@ class OutputDataConfigDict(TypedDict, total=False):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - // KMS Key Alias
 
@@ -4588,11 +4885,11 @@ class ParameterRanges(_SerdeShape):
     hyperparameter tuning job.
 
     Note:
-        The maximum number of items specified for `Array Members` refers to the
-        maximum number of hyperparameters for each range and also the maximum
-        for the hyperparameter tuning job itself. That is, the sum of the number
-        of hyperparameters for all the ranges can't exceed the maximum number
-        specified.
+        The maximum number of items specified for `Array Members` refers to
+        the maximum number of hyperparameters for each range and also the
+        maximum for the hyperparameter tuning job itself. That is, the sum
+        of the number of hyperparameters for all the ranges can't exceed the
+        maximum number specified.
     """
 
     integer_parameter_ranges: list[IntegerParameterRange] | None = ...
@@ -5245,22 +5542,15 @@ class PipelineExecutionStepMetadata(_SerdeShape):
     includes:
 
     - The type of the check conducted.
-
     - The Amazon S3 URIs of baseline constraints and statistics files to be
       used for the drift check.
-
     - The Amazon S3 URIs of newly calculated baseline constraints and
       statistics.
-
     - The model package group name provided.
-
     - The Amazon S3 URI of the violation report if violations detected.
-
     - The Amazon Resource Name (ARN) of check processing job initiated by
       the step execution.
-
     - The Boolean flags indicating if the drift check is skipped.
-
     - If step property `BaselineUsedForDriftCheck` is set the same as
       `CalculatedBaseline`.
     """
@@ -5270,22 +5560,15 @@ class PipelineExecutionStepMetadata(_SerdeShape):
     and outcomes of the check step execution. This includes:
 
     - The type of the check conducted,
-
     - The Amazon S3 URIs of baseline constraints and statistics files to be
       used for the drift check.
-
     - The Amazon S3 URIs of newly calculated baseline constraints and
       statistics.
-
     - The model package group name provided.
-
     - The Amazon S3 URI of the violation report if violations detected.
-
     - The Amazon Resource Name (ARN) of check processing job initiated by
       the step execution.
-
     - The boolean flags indicating if the drift check is skipped.
-
     - If step property `BaselineUsedForDriftCheck` is set the same as
       `CalculatedBaseline`.
     """
@@ -5522,7 +5805,6 @@ class PrefixAwareRoutingConfig(_SerdeShape):
     - For the SageMaker Runtime `InvokeEndpoint` and
       `InvokeEndpointWithResponseStream` APIs, this value specifies the
       number of bytes from the beginning of the request body.
-
     - For OpenAI-compatible API, this value specifies the number of
       characters from the text content of the messages array.
 
@@ -5570,7 +5852,6 @@ class PrefixAwareRoutingConfigDict(TypedDict, total=False):
     - For the SageMaker Runtime `InvokeEndpoint` and
       `InvokeEndpointWithResponseStream` APIs, this value specifies the
       number of bytes from the beginning of the request body.
-
     - For OpenAI-compatible API, this value specifies the number of
       characters from the text content of the messages array.
 
@@ -5698,15 +5979,16 @@ class ProcessingClusterConfig(_SerdeShape):
     provision. You must specify sufficient ML storage for your scenario.
 
     Note:
-        Certain Nitro-based instances include local storage with a fixed total
-        size, dependent on the instance type. When using these instances for
-        processing, Amazon SageMaker mounts the local instance storage instead
-        of Amazon EBS gp2 storage. You can't request a `VolumeSizeInGB` greater
-        than the total size of the local instance storage.
+        Certain Nitro-based instances include local storage with a fixed
+        total size, dependent on the instance type. When using these
+        instances for processing, Amazon SageMaker mounts the local instance
+        storage instead of Amazon EBS gp2 storage. You can't request a
+        `VolumeSizeInGB` greater than the total size of the local instance
+        storage.
 
         For a list of instance types that support local instance storage,
         including the total size per instance type, see [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
     """
     volume_kms_key_id: str | None = ...
     """
@@ -5715,18 +5997,18 @@ class ProcessingClusterConfig(_SerdeShape):
     attached to the ML compute instance(s) that run the processing job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
     """
     instance_preferences: list[ProcessingInstancePreference] | None = ...
     """
@@ -5741,10 +6023,9 @@ class ProcessingClusterConfig(_SerdeShape):
     selected_instance_type: str | None = ...
     """
     The instance type that Amazon SageMaker selected for the job from
-    `InstancePreferences`. Returned by
-    ` `[`DescribeProcessingJob`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeProcessingJob.html)` `
-    after an instance type is selected. This field is read-only and isn't
-    accepted in `CreateProcessingJob` requests.
+    `InstancePreferences`. Returned by ` DescribeProcessingJob ` after an
+    instance type is selected. This field is read-only and isn't accepted in
+    `CreateProcessingJob` requests.
     """
     selected_instance_count: int | None = ...
     """
@@ -5771,15 +6052,16 @@ class ProcessingClusterConfigDict(TypedDict, total=False):
     provision. You must specify sufficient ML storage for your scenario.
 
     Note:
-        Certain Nitro-based instances include local storage with a fixed total
-        size, dependent on the instance type. When using these instances for
-        processing, Amazon SageMaker mounts the local instance storage instead
-        of Amazon EBS gp2 storage. You can't request a `VolumeSizeInGB` greater
-        than the total size of the local instance storage.
+        Certain Nitro-based instances include local storage with a fixed
+        total size, dependent on the instance type. When using these
+        instances for processing, Amazon SageMaker mounts the local instance
+        storage instead of Amazon EBS gp2 storage. You can't request a
+        `VolumeSizeInGB` greater than the total size of the local instance
+        storage.
 
         For a list of instance types that support local instance storage,
         including the total size per instance type, see [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
     """
     volume_kms_key_id: str | None
     """
@@ -5788,18 +6070,18 @@ class ProcessingClusterConfigDict(TypedDict, total=False):
     attached to the ML compute instance(s) that run the processing job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
     """
     instance_preferences: (
         Sequence[ProcessingInstancePreference | ProcessingInstancePreferenceDict] | None
@@ -5816,10 +6098,9 @@ class ProcessingClusterConfigDict(TypedDict, total=False):
     selected_instance_type: str | None
     """
     The instance type that Amazon SageMaker selected for the job from
-    `InstancePreferences`. Returned by
-    ` `[`DescribeProcessingJob`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeProcessingJob.html)` `
-    after an instance type is selected. This field is read-only and isn't
-    accepted in `CreateProcessingJob` requests.
+    `InstancePreferences`. Returned by ` DescribeProcessingJob ` after an
+    instance type is selected. This field is read-only and isn't accepted in
+    `CreateProcessingJob` requests.
     """
     selected_instance_count: int | None
     """
@@ -5913,16 +6194,15 @@ class ProcessingInstancePreference(_SerdeShape):
     Specify the instance count for the processing job in one of the
     following two ways:
 
-    1.  **Per preference** -- Set `InstanceCount` on every preference in the
-        `InstancePreferences` list and don't set
-        `ProcessingClusterConfig$InstanceCount`. Use this when each instance
-        type needs a different number of instances to deliver equivalent
-        compute.
-
-    2.  **One count for the job** -- Set
-        `ProcessingClusterConfig$InstanceCount` and omit it from every
-        preference. Amazon SageMaker applies this to all instance types in
-        the list.
+    1. **Per preference** – Set `InstanceCount` on every preference in the
+       `InstancePreferences` list and don't set
+       `ProcessingClusterConfig$InstanceCount`. Use this when each instance
+       type needs a different number of instances to deliver equivalent
+       compute.
+    2. **One count for the job** – Set
+       `ProcessingClusterConfig$InstanceCount` and omit it from every
+       preference. Amazon SageMaker applies this to all instance types in
+       the list.
 
     For example, in a list of five preferences, either all five specify
     `InstanceCount` or none of them do. Amazon SageMaker rejects requests
@@ -5945,16 +6225,15 @@ class ProcessingInstancePreferenceDict(TypedDict, total=False):
     Specify the instance count for the processing job in one of the
     following two ways:
 
-    1.  **Per preference** -- Set `InstanceCount` on every preference in the
-        `InstancePreferences` list and don't set
-        `ProcessingClusterConfig$InstanceCount`. Use this when each instance
-        type needs a different number of instances to deliver equivalent
-        compute.
-
-    2.  **One count for the job** -- Set
-        `ProcessingClusterConfig$InstanceCount` and omit it from every
-        preference. Amazon SageMaker applies this to all instance types in
-        the list.
+    1. **Per preference** – Set `InstanceCount` on every preference in the
+       `InstancePreferences` list and don't set
+       `ProcessingClusterConfig$InstanceCount`. Use this when each instance
+       type needs a different number of instances to deliver equivalent
+       compute.
+    2. **One count for the job** – Set
+       `ProcessingClusterConfig$InstanceCount` and omit it from every
+       preference. Amazon SageMaker applies this to all instance types in
+       the list.
 
     For example, in a list of five preferences, either all five specify
     `InstanceCount` or none of them do. Amazon SageMaker rejects requests
@@ -6216,11 +6495,12 @@ class ProcessingJob(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     processing_job_arn: str | None = ...
     """The ARN of the processing job."""
@@ -6721,45 +7001,33 @@ class ProductionVariant(_SerdeShape):
     al2-ami-sagemaker-inference-gpu-2
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
-
         - CUDA version: 12.2
 
     al2-ami-sagemaker-inference-gpu-2-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
-
         - CUDA version: 12.2
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2-ami-sagemaker-inference-gpu-3-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 550
-
         - CUDA version: 12.4
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2023-ami-sagemaker-inference-gpu-4-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 580
-
         - CUDA version: 13.0
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2-ami-sagemaker-inference-neuron-2
 
     :   - Accelerator: Inferentia2 and Trainium
-
         - Neuron driver version: 2.19
     """
     capacity_reservation_config: ProductionVariantCapacityReservationConfig | None = ...
@@ -6902,45 +7170,33 @@ class ProductionVariantDict(TypedDict, total=False):
     al2-ami-sagemaker-inference-gpu-2
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
-
         - CUDA version: 12.2
 
     al2-ami-sagemaker-inference-gpu-2-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
-
         - CUDA version: 12.2
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2-ami-sagemaker-inference-gpu-3-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 550
-
         - CUDA version: 12.4
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2023-ami-sagemaker-inference-gpu-4-1
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 580
-
         - CUDA version: 13.0
-
         - NVIDIA Container Toolkit with disabled CUDA-compat mounting
 
     al2-ami-sagemaker-inference-neuron-2
 
     :   - Accelerator: Inferentia2 and Trainium
-
         - Neuron driver version: 2.19
     """
     capacity_reservation_config: (
@@ -7080,7 +7336,7 @@ class ProductionVariantCoreDumpConfig(_SerdeShape):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - // KMS Key Alias
 
@@ -7093,10 +7349,10 @@ class ProductionVariantCoreDumpConfig(_SerdeShape):
     If you use a KMS key ID or an alias of your KMS key, the SageMaker
     execution role must include permissions to call `kms:Encrypt`. If you
     don't provide a KMS key ID, SageMaker uses the default KMS key for
-    Amazon S3 for your role's account. SageMaker uses server-side
-    encryption with KMS-managed keys for `OutputDataConfig`. If you use a
-    bucket policy with an `s3:PutObject` permission that only allows objects
-    with server-side encryption, set the condition key of
+    Amazon S3 for your role's account. SageMaker uses server-side encryption
+    with KMS-managed keys for `OutputDataConfig`. If you use a bucket policy
+    with an `s3:PutObject` permission that only allows objects with
+    server-side encryption, set the condition key of
     `s3:x-amz-server-side-encryption` to `"aws:kms"`. For more information,
     see [KMS-Managed Encryption
     Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption.html)
@@ -7127,7 +7383,7 @@ class ProductionVariantCoreDumpConfigDict(TypedDict, total=False):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
 
     - // KMS Key Alias
 
@@ -7140,10 +7396,10 @@ class ProductionVariantCoreDumpConfigDict(TypedDict, total=False):
     If you use a KMS key ID or an alias of your KMS key, the SageMaker
     execution role must include permissions to call `kms:Encrypt`. If you
     don't provide a KMS key ID, SageMaker uses the default KMS key for
-    Amazon S3 for your role's account. SageMaker uses server-side
-    encryption with KMS-managed keys for `OutputDataConfig`. If you use a
-    bucket policy with an `s3:PutObject` permission that only allows objects
-    with server-side encryption, set the condition key of
+    Amazon S3 for your role's account. SageMaker uses server-side encryption
+    with KMS-managed keys for `OutputDataConfig`. If you use a bucket policy
+    with an `s3:PutObject` permission that only allows objects with
+    server-side encryption, set the condition key of
     `s3:x-amz-server-side-encryption` to `"aws:kms"`. For more information,
     see [KMS-Managed Encryption
     Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption.html)
@@ -7168,6 +7424,10 @@ class ProductionVariantInstanceType(UnknownEnumMixin, StrEnum):
     ML_T2_LARGE = "ml.t2.large"
     ML_T2_XLARGE = "ml.t2.xlarge"
     ML_T2_2_XLARGE = "ml.t2.2xlarge"
+    ML_T3_MEDIUM = "ml.t3.medium"
+    ML_T3_LARGE = "ml.t3.large"
+    ML_T3_XLARGE = "ml.t3.xlarge"
+    ML_T3_2_XLARGE = "ml.t3.2xlarge"
     ML_M4_XLARGE = "ml.m4.xlarge"
     ML_M4_2_XLARGE = "ml.m4.2xlarge"
     ML_M4_4_XLARGE = "ml.m4.4xlarge"
@@ -7523,7 +7783,10 @@ class ProductionVariantManagedInstanceScalingScaleInPolicy(_SerdeShape):
     """
 
 class ProductionVariantManagedInstanceScalingScaleInPolicyDict(TypedDict, total=False):
-    """Dictionary form of `ProductionVariantManagedInstanceScalingScaleInPolicy`."""
+    """
+    Dictionary form of
+    `ProductionVariantManagedInstanceScalingScaleInPolicy`.
+    """
 
     strategy: str | None
     """
@@ -7570,10 +7833,8 @@ class ProductionVariantRoutingConfig(_SerdeShape):
 
     - `LEAST_OUTSTANDING_REQUESTS`: The endpoint routes requests to the
       specific instances that have more capacity to process them.
-
     - `RANDOM`: The endpoint routes each request to a randomly chosen
       instance.
-
     - `PREFIX_AWARE`: The endpoint routes requests that share the same
       prompt prefix to the same instance and, when that instance hosts more
       than one copy of the invoked inference component, to the same copy.
@@ -7582,7 +7843,6 @@ class ProductionVariantRoutingConfig(_SerdeShape):
       request to another copy on that instance or to another instance. The
       endpoint applies prefix-aware routing only when two or more instances
       can serve the request.
-
     - `KV_AWARE`: The endpoint routes each request to an instance that
       already holds the start of the request's prompt in its key-value (KV)
       cache, and weighs the length of that match against how busy each
@@ -7609,10 +7869,8 @@ class ProductionVariantRoutingConfigDict(TypedDict, total=False):
 
     - `LEAST_OUTSTANDING_REQUESTS`: The endpoint routes requests to the
       specific instances that have more capacity to process them.
-
     - `RANDOM`: The endpoint routes each request to a randomly chosen
       instance.
-
     - `PREFIX_AWARE`: The endpoint routes requests that share the same
       prompt prefix to the same instance and, when that instance hosts more
       than one copy of the invoked inference component, to the same copy.
@@ -7621,7 +7879,6 @@ class ProductionVariantRoutingConfigDict(TypedDict, total=False):
       request to another copy on that instance or to another instance. The
       endpoint applies prefix-aware routing only when two or more instances
       can serve the request.
-
     - `KV_AWARE`: The endpoint routes each request to an instance that
       already holds the start of the request's prompt in its key-value (KV)
       cache, and weighs the length of that match against how busy each
@@ -7661,10 +7918,10 @@ class ProductionVariantServerlessConfig(_SerdeShape):
     endpoint. Should be less than or equal to `MaxConcurrency`.
 
     Note:
-        This field is not supported for serverless endpoint recommendations for
-        Inference Recommender jobs. For more information about creating an
-        Inference Recommender job, see
-        [CreateInferenceRecommendationsJobs](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html).
+        This field is not supported for serverless endpoint recommendations
+        for Inference Recommender jobs. For more information about creating
+        an Inference Recommender job, see
+    [CreateInferenceRecommendationsJobs](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html).
     """
 
 class ProductionVariantServerlessConfigDict(TypedDict, total=False):
@@ -7686,10 +7943,10 @@ class ProductionVariantServerlessConfigDict(TypedDict, total=False):
     endpoint. Should be less than or equal to `MaxConcurrency`.
 
     Note:
-        This field is not supported for serverless endpoint recommendations for
-        Inference Recommender jobs. For more information about creating an
-        Inference Recommender job, see
-        [CreateInferenceRecommendationsJobs](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html).
+        This field is not supported for serverless endpoint recommendations
+        for Inference Recommender jobs. For more information about creating
+        an Inference Recommender job, see
+    [CreateInferenceRecommendationsJobs](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html).
     """
 
 @dataclass(kw_only=True)
@@ -7734,14 +7991,10 @@ class ProductionVariantStatus(_SerdeShape):
     status or operational status.
 
     - `Creating`: Creating inference resources for the production variant.
-
     - `Deleting`: Terminating inference resources for the production
       variant.
-
     - `Updating`: Updating capacity for the production variant.
-
     - `ActivatingTraffic`: Turning on traffic for the production variant.
-
     - `Baking`: Waiting period to monitor the CloudWatch alarms in the
       automatic rollback configuration.
     """
@@ -8169,705 +8422,3 @@ class ProjectSummary(_SerdeShape):
     """The status of the project."""
     project_type: str | None = ...
     """The type of the project."""
-
-class ProjectType(UnknownEnumMixin, StrEnum):
-    """The type of a project, `STANDARD` or `CLASSIC`."""
-
-    CLASSIC = "CLASSIC"
-    """
-    A project that provisions resources from an Amazon Web Services Service
-    Catalog product or from template providers.
-    """
-    STANDARD = "STANDARD"
-    """
-    A project that SageMaker sets up with an Amazon Web Services CodeCommit
-    repository and a leaderboard.
-    """
-
-@dataclass(kw_only=True)
-class PropertyNameQuery(_SerdeShape):
-    """
-    Part of the `SuggestionQuery` type. Specifies a hint for retrieving
-    property names that begin with the specified text.
-    """
-
-    property_name_hint: str | None = ...
-    """Text that begins a property's name."""
-
-class PropertyNameQueryDict(TypedDict, total=False):
-    """Dictionary form of `PropertyNameQuery`."""
-
-    property_name_hint: str | None
-    """Text that begins a property's name."""
-
-@dataclass(kw_only=True)
-class PropertyNameSuggestion(_SerdeShape):
-    """
-    A property name returned from a `GetSearchSuggestions` call that
-    specifies a value in the `PropertyNameQuery` field.
-    """
-
-    property_name: str | None = ...
-    """
-    A suggested property name based on what you entered in the search
-    textbox in the SageMaker console.
-    """
-
-@dataclass(kw_only=True)
-class ProvisioningParameter(_SerdeShape):
-    """
-    A key value pair used when you provision a project as a service catalog
-    product. For information, see [What is Amazon Web Services Service
-    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
-    """
-
-    key: str | None = ...
-    """The key that identifies a provisioning parameter."""
-    value: str | None = ...
-    """The value of the provisioning parameter."""
-
-class ProvisioningParameterDict(TypedDict, total=False):
-    """Dictionary form of `ProvisioningParameter`."""
-
-    key: str | None
-    """The key that identifies a provisioning parameter."""
-    value: str | None
-    """The value of the provisioning parameter."""
-
-@dataclass(kw_only=True)
-class PublicWorkforceTaskPrice(_SerdeShape):
-    """
-    Defines the amount of money paid to an Amazon Mechanical Turk worker for
-    each task performed.
-
-    Use one of the following prices for bounding box tasks. Prices are in US
-    dollars and should be based on the complexity of the task; the longer it
-    takes in your initial testing, the more you should offer.
-
-    - 0.036
-
-    - 0.048
-
-    - 0.060
-
-    - 0.072
-
-    - 0.120
-
-    - 0.240
-
-    - 0.360
-
-    - 0.480
-
-    - 0.600
-
-    - 0.720
-
-    - 0.840
-
-    - 0.960
-
-    - 1.080
-
-    - 1.200
-
-    Use one of the following prices for image classification, text
-    classification, and custom tasks. Prices are in US dollars.
-
-    - 0.012
-
-    - 0.024
-
-    - 0.036
-
-    - 0.048
-
-    - 0.060
-
-    - 0.072
-
-    - 0.120
-
-    - 0.240
-
-    - 0.360
-
-    - 0.480
-
-    - 0.600
-
-    - 0.720
-
-    - 0.840
-
-    - 0.960
-
-    - 1.080
-
-    - 1.200
-
-    Use one of the following prices for semantic segmentation tasks. Prices
-    are in US dollars.
-
-    - 0.840
-
-    - 0.960
-
-    - 1.080
-
-    - 1.200
-
-    Use one of the following prices for Textract AnalyzeDocument Important
-    Form Key Amazon Augmented AI review tasks. Prices are in US dollars.
-
-    - 2.400
-
-    - 2.280
-
-    - 2.160
-
-    - 2.040
-
-    - 1.920
-
-    - 1.800
-
-    - 1.680
-
-    - 1.560
-
-    - 1.440
-
-    - 1.320
-
-    - 1.200
-
-    - 1.080
-
-    - 0.960
-
-    - 0.840
-
-    - 0.720
-
-    - 0.600
-
-    - 0.480
-
-    - 0.360
-
-    - 0.240
-
-    - 0.120
-
-    - 0.072
-
-    - 0.060
-
-    - 0.048
-
-    - 0.036
-
-    - 0.024
-
-    - 0.012
-
-    Use one of the following prices for Rekognition DetectModerationLabels
-    Amazon Augmented AI review tasks. Prices are in US dollars.
-
-    - 1.200
-
-    - 1.080
-
-    - 0.960
-
-    - 0.840
-
-    - 0.720
-
-    - 0.600
-
-    - 0.480
-
-    - 0.360
-
-    - 0.240
-
-    - 0.120
-
-    - 0.072
-
-    - 0.060
-
-    - 0.048
-
-    - 0.036
-
-    - 0.024
-
-    - 0.012
-
-    Use one of the following prices for Amazon Augmented AI custom human
-    review tasks. Prices are in US dollars.
-
-    - 1.200
-
-    - 1.080
-
-    - 0.960
-
-    - 0.840
-
-    - 0.720
-
-    - 0.600
-
-    - 0.480
-
-    - 0.360
-
-    - 0.240
-
-    - 0.120
-
-    - 0.072
-
-    - 0.060
-
-    - 0.048
-
-    - 0.036
-
-    - 0.024
-
-    - 0.012
-    """
-
-    amount_in_usd: USD | None = ...
-    """
-    Defines the amount of money paid to an Amazon Mechanical Turk worker in
-    United States dollars.
-    """
-
-class PublicWorkforceTaskPriceDict(TypedDict, total=False):
-    """Dictionary form of `PublicWorkforceTaskPrice`."""
-
-    amount_in_usd: USD | USDDict | None
-    """
-    Defines the amount of money paid to an Amazon Mechanical Turk worker in
-    United States dollars.
-    """
-
-@dataclass(kw_only=True)
-class PutEndpointPolicyInput(_SerdeShape):
-    """Dataclass for PutEndpointPolicyInput structure."""
-
-    endpoint_name: str | None = ...
-    """
-    The name of the endpoint. The endpoint must be in your account and in
-    the current Amazon Web Services Region.
-    """
-    resource_policy: str | None = ...
-    """
-    The endpoint policy, as a JSON policy document. The policy can contain
-    only ASCII characters. For information about the policy rules, see [Use
-    destinations in other
-    accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
-    """
-
-class PutEndpointPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `PutEndpointPolicyInput`."""
-
-    endpoint_name: str | None
-    """
-    The name of the endpoint. The endpoint must be in your account and in
-    the current Amazon Web Services Region.
-    """
-    resource_policy: str | None
-    """
-    The endpoint policy, as a JSON policy document. The policy can contain
-    only ASCII characters. For information about the policy rules, see [Use
-    destinations in other
-    accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
-    """
-
-@dataclass(kw_only=True)
-class PutEndpointPolicyOutput(_SerdeShape):
-    """Dataclass for PutEndpointPolicyOutput structure."""
-
-    endpoint_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the endpoint."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class PutModelPackageGroupPolicyInput(_SerdeShape):
-    """Dataclass for PutModelPackageGroupPolicyInput structure."""
-
-    model_package_group_name: str | None = ...
-    """The name of the model group to add a resource policy to."""
-    resource_policy: str | None = ...
-    """The resource policy for the model group."""
-
-class PutModelPackageGroupPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `PutModelPackageGroupPolicyInput`."""
-
-    model_package_group_name: str | None
-    """The name of the model group to add a resource policy to."""
-    resource_policy: str | None
-    """The resource policy for the model group."""
-
-@dataclass(kw_only=True)
-class PutModelPackageGroupPolicyOutput(_SerdeShape):
-    """Dataclass for PutModelPackageGroupPolicyOutput structure."""
-
-    model_package_group_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the model package group."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class QualityCheckStepMetadata(_SerdeShape):
-    """
-    Container for the metadata for a Quality check step. For more
-    information, see the topic on [QualityCheck
-    step](https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-quality-check)
-    in the *Amazon SageMaker Developer Guide*.
-    """
-
-    check_type: str | None = ...
-    """The type of the Quality check step."""
-    baseline_used_for_drift_check_statistics: str | None = ...
-    """
-    The Amazon S3 URI of the baseline statistics file used for the drift
-    check.
-    """
-    baseline_used_for_drift_check_constraints: str | None = ...
-    """
-    The Amazon S3 URI of the baseline constraints file used for the drift
-    check.
-    """
-    calculated_baseline_statistics: str | None = ...
-    """The Amazon S3 URI of the newly calculated baseline statistics file."""
-    calculated_baseline_constraints: str | None = ...
-    """The Amazon S3 URI of the newly calculated baseline constraints file."""
-    model_package_group_name: str | None = ...
-    """The model package group name."""
-    violation_report: str | None = ...
-    """The Amazon S3 URI of violation report if violations are detected."""
-    check_job_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the Quality check processing job that
-    was run by this step execution.
-    """
-    skip_check: bool | None = ...
-    """
-    This flag indicates if the drift check against the previous baseline
-    will be skipped or not. If it is set to `False`, the previous baseline
-    of the configured check type must be available.
-    """
-    register_new_baseline: bool | None = ...
-    """
-    This flag indicates if a newly calculated baseline can be accessed
-    through step properties `BaselineUsedForDriftCheckConstraints` and
-    `BaselineUsedForDriftCheckStatistics`. If it is set to `False`, the
-    previous baseline of the configured check type must also be available.
-    These can be accessed through the `BaselineUsedForDriftCheckConstraints`
-    and ` BaselineUsedForDriftCheckStatistics` properties.
-    """
-
-@dataclass(kw_only=True)
-class QueryFilters(_SerdeShape):
-    """
-    A set of filters to narrow the set of lineage entities connected to the
-    `StartArn`(s) returned by the `QueryLineage` API action.
-    """
-
-    types: list[str] | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn` by type. For
-    example: `DataSet`, `Model`, `Endpoint`, or `ModelDeployment`.
-    """
-    lineage_types: list[str] | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by the type
-    of the lineage entity.
-    """
-    created_before: datetime | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by created
-    date.
-    """
-    created_after: datetime | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) after the
-    create date.
-    """
-    modified_before: datetime | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) before the
-    last modified date.
-    """
-    modified_after: datetime | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) after the
-    last modified date.
-    """
-    properties: dict[str, str] | None = ...
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by a set if
-    property key value pairs. If multiple pairs are provided, an entity is
-    included in the results if it matches any of the provided pairs.
-    """
-
-class QueryFiltersDict(TypedDict, total=False):
-    """Dictionary form of `QueryFilters`."""
-
-    types: Sequence[str] | None
-    """
-    Filter the lineage entities connected to the `StartArn` by type. For
-    example: `DataSet`, `Model`, `Endpoint`, or `ModelDeployment`.
-    """
-    lineage_types: Sequence[str] | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by the type
-    of the lineage entity.
-    """
-    created_before: datetime | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by created
-    date.
-    """
-    created_after: datetime | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) after the
-    create date.
-    """
-    modified_before: datetime | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) before the
-    last modified date.
-    """
-    modified_after: datetime | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) after the
-    last modified date.
-    """
-    properties: Mapping[str, str] | None
-    """
-    Filter the lineage entities connected to the `StartArn`(s) by a set if
-    property key value pairs. If multiple pairs are provided, an entity is
-    included in the results if it matches any of the provided pairs.
-    """
-
-@dataclass(kw_only=True)
-class QueryLineageInput(_SerdeShape):
-    """Dataclass for QueryLineageInput structure."""
-
-    start_arns: list[str] | None = ...
-    """
-    A list of resource Amazon Resource Name (ARN) that represent the
-    starting point for your lineage query.
-    """
-    direction: str | None = ...
-    """
-    Associations between lineage entities have a direction. This parameter
-    determines the direction from the StartArn(s) that the query traverses.
-    """
-    include_edges: bool | None = ...
-    """
-    Setting this value to `True` retrieves not only the entities of interest
-    but also the
-    [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html)
-    and lineage entities on the path. Set to `False` to only return lineage
-    entities that match your query.
-    """
-    include_source: bool | None = ...
-    """
-    Set to `True` to include the `Source` of each lineage entity in the
-    response. The default is `False`.
-    """
-    filters: QueryFilters | None = ...
-    """
-    A set of filtering parameters that allow you to specify which entities
-    should be returned.
-
-    - Properties - Key-value pairs to match on the lineage entities'
-      properties.
-
-    - LineageTypes - A set of lineage entity types to match on. For example:
-      `TrialComponent`, `Artifact`, or `Context`.
-
-    - CreatedBefore - Filter entities created before this date.
-
-    - ModifiedBefore - Filter entities modified before this date.
-
-    - ModifiedAfter - Filter entities modified after this date.
-    """
-    max_depth: int | None = ...
-    """
-    The maximum depth in lineage relationships from the `StartArns` that are
-    traversed. Depth is a measure of the number of `Associations` from the
-    `StartArn` entity to the matched results.
-    """
-    max_results: int | None = ...
-    """
-    Limits the number of vertices in the results. Use the `NextToken` in a
-    response to to retrieve the next page of results.
-    """
-    next_token: str | None = ...
-    """
-    Limits the number of vertices in the request. Use the `NextToken` in a
-    response to to retrieve the next page of results.
-    """
-
-class QueryLineageInputDict(TypedDict, total=False):
-    """Dictionary form of `QueryLineageInput`."""
-
-    start_arns: Sequence[str] | None
-    """
-    A list of resource Amazon Resource Name (ARN) that represent the
-    starting point for your lineage query.
-    """
-    direction: str | None
-    """
-    Associations between lineage entities have a direction. This parameter
-    determines the direction from the StartArn(s) that the query traverses.
-    """
-    include_edges: bool | None
-    """
-    Setting this value to `True` retrieves not only the entities of interest
-    but also the
-    [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html)
-    and lineage entities on the path. Set to `False` to only return lineage
-    entities that match your query.
-    """
-    include_source: bool | None
-    """
-    Set to `True` to include the `Source` of each lineage entity in the
-    response. The default is `False`.
-    """
-    filters: QueryFilters | QueryFiltersDict | None
-    """
-    A set of filtering parameters that allow you to specify which entities
-    should be returned.
-
-    - Properties - Key-value pairs to match on the lineage entities'
-      properties.
-
-    - LineageTypes - A set of lineage entity types to match on. For example:
-      `TrialComponent`, `Artifact`, or `Context`.
-
-    - CreatedBefore - Filter entities created before this date.
-
-    - ModifiedBefore - Filter entities modified before this date.
-
-    - ModifiedAfter - Filter entities modified after this date.
-    """
-    max_depth: int | None
-    """
-    The maximum depth in lineage relationships from the `StartArns` that are
-    traversed. Depth is a measure of the number of `Associations` from the
-    `StartArn` entity to the matched results.
-    """
-    max_results: int | None
-    """
-    Limits the number of vertices in the results. Use the `NextToken` in a
-    response to to retrieve the next page of results.
-    """
-    next_token: str | None
-    """
-    Limits the number of vertices in the request. Use the `NextToken` in a
-    response to to retrieve the next page of results.
-    """
-
-@dataclass(kw_only=True)
-class QueryLineageOutput(_SerdeShape):
-    """Dataclass for QueryLineageOutput structure."""
-
-    vertices: list[Vertex] | None = ...
-    """
-    A list of vertices connected to the start entity(ies) in the lineage
-    graph.
-    """
-    edges: list[Edge] | None = ...
-    """A list of edges that connect vertices in the response."""
-    next_token: str | None = ...
-    """
-    Limits the number of vertices in the response. Use the `NextToken` in a
-    response to to retrieve the next page of results.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RealTimeInferenceConfig(_SerdeShape):
-    """
-    The infrastructure configuration for deploying the model to a real-time
-    inference endpoint.
-    """
-
-    instance_type: str | None = ...
-    """The instance type the model is deployed to."""
-    instance_count: int | None = ...
-    """The number of instances of the type specified by `InstanceType`."""
-
-class RealTimeInferenceConfigDict(TypedDict, total=False):
-    """Dictionary form of `RealTimeInferenceConfig`."""
-
-    instance_type: str | None
-    """The instance type the model is deployed to."""
-    instance_count: int | None
-    """The number of instances of the type specified by `InstanceType`."""
-
-@dataclass(kw_only=True)
-class RealTimeInferenceRecommendation(_SerdeShape):
-    """The recommended configuration to use for Real-Time Inference."""
-
-    recommendation_id: str | None = ...
-    """The recommendation ID which uniquely identifies each recommendation."""
-    instance_type: str | None = ...
-    """The recommended instance type for Real-Time Inference."""
-    environment: dict[str, str] | None = ...
-    """
-    The recommended environment variables to set in the model container for
-    Real-Time Inference.
-    """
-
-@dataclass(kw_only=True)
-class RecommendationJobCompiledOutputConfig(_SerdeShape):
-    """
-    Provides information about the output configuration for the compiled
-    model.
-    """
-
-    s3_output_uri: str | None = ...
-    """
-    Identifies the Amazon S3 bucket where you want SageMaker to store the
-    compiled model artifacts.
-    """
-
-class RecommendationJobCompiledOutputConfigDict(TypedDict, total=False):
-    """Dictionary form of `RecommendationJobCompiledOutputConfig`."""
-
-    s3_output_uri: str | None
-    """
-    Identifies the Amazon S3 bucket where you want SageMaker to store the
-    compiled model artifacts.
-    """

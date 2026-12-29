@@ -230,10 +230,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
     ) -> AssociateAliasOutput:
         """
         Note:
-            The `AssociateAlias` API operation only supports standard distributions.
-            To move domains between distribution tenants and/or standard
-            distributions, we recommend that you use the
-            [UpdateDomainAssociation](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDomainAssociation.html)
+            The `AssociateAlias` API operation only supports standard
+            distributions. To move domains between distribution tenants and/or
+            standard distributions, we recommend that you use the
+        [UpdateDomainAssociation](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDomainAssociation.html)
             API operation instead.
 
         Associates an alias with a CloudFront standard distribution. An alias is
@@ -387,17 +387,18 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         continuous deployment workflow.
 
         After you create a staging distribution, you can use
-        `UpdateDistribution` to modify the staging distribution's
-        configuration. Then you can use `CreateContinuousDeploymentPolicy` to
-        incrementally move traffic to the staging distribution.
+        `UpdateDistribution` to modify the staging distribution's configuration.
+        Then you can use `CreateContinuousDeploymentPolicy` to incrementally
+        move traffic to the staging distribution.
 
         This API operation requires the following IAM permissions:
 
-        - [GetDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html)
-
-        - [CreateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html)
-
-        - [CopyDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CopyDistribution.html)
+        -
+        [GetDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html)
+        -
+        [CreateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html)
+        -
+        [CopyDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CopyDistribution.html)
 
         Args:
             plugins:
@@ -495,10 +496,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
           want objects to stay in the CloudFront cache.
 
           Warning:
-            If your minimum TTL is greater than 0, CloudFront will cache content
-            for at least the duration specified in the cache policy's minimum
-            TTL, even if the `Cache-Control: no-cache`, `no-store`, or `private`
-            directives are present in the origin headers.
+              If your minimum TTL is greater than 0, CloudFront will cache
+              content for at least the duration specified in the cache policy's
+              minimum TTL, even if the `Cache-Control: no-cache`, `no-store`, or
+              `private` directives are present in the origin headers.
 
         The headers, cookies, and query strings that are included in the cache
         key are also included in requests that CloudFront sends to the origin.
@@ -551,11 +552,11 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         **kwargs: _Unpack[_models.CreateCloudFrontOriginAccessIdentityInputDict],
     ) -> CreateCloudFrontOriginAccessIdentityOutput:
         """
-        Creates a new origin access identity. If you're using Amazon S3 for
-        your origin, you can use an origin access identity to require users to
-        access your content using a CloudFront URL instead of the Amazon S3 URL.
-        For more information about how to use origin access identities, see
-        [Serving Private Content through
+        Creates a new origin access identity. If you're using Amazon S3 for your
+        origin, you can use an origin access identity to require users to access
+        your content using a CloudFront URL instead of the Amazon S3 URL. For
+        more information about how to use origin access identities, see [Serving
+        Private Content through
         CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)
         in the *Amazon CloudFront Developer Guide*.
 
@@ -826,9 +827,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         Create a new distribution with tags. This API operation requires the
         following IAM permissions:
 
-        - [CreateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html)
-
-        - [TagResource](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_TagResource.html)
+        -
+        [CreateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html)
+        -
+        [TagResource](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_TagResource.html)
 
         Args:
             plugins:
@@ -1306,17 +1308,15 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         Creates an origin request policy.
 
         After you create an origin request policy, you can attach it to one or
-        more cache behaviors. When it's attached to a cache behavior, the
-        origin request policy determines the values that CloudFront includes in
+        more cache behaviors. When it's attached to a cache behavior, the origin
+        request policy determines the values that CloudFront includes in
         requests that it sends to the origin. Each request that CloudFront sends
         to the origin includes the following:
 
         - The request body and the URL path (without the domain name) from the
           viewer request.
-
         - The headers that CloudFront automatically includes in every origin
           request, including `Host`, `User-Agent`, and `X-Amz-Cf-Id`.
-
         - All HTTP headers, cookies, and URL query strings that are specified in
           the cache policy or the origin request policy. These can include items
           from the viewer request and, in the case of headers, additional ones
@@ -2331,9 +2331,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         """
         Deletes a CloudFront origin access control.
 
-        You cannot delete an origin access control if it's in use. First,
-        update all distributions to remove the origin access control from all
-        origins, then delete the origin access control.
+        You cannot delete an origin access control if it's in use. First, update
+        all distributions to remove the origin access control from all origins,
+        then delete the origin access control.
 
         Args:
             plugins:
@@ -2377,10 +2377,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         """
         Deletes an origin request policy.
 
-        You cannot delete an origin request policy if it's attached to any
-        cache behaviors. First update your distributions to remove the origin
-        request policy from all cache behaviors, then delete the origin request
-        policy.
+        You cannot delete an origin request policy if it's attached to any cache
+        behaviors. First update your distributions to remove the origin request
+        policy from all cache behaviors, then delete the origin request policy.
 
         To delete an origin request policy, you must provide the policy's
         identifier and version. To get the identifier, you can use
@@ -2475,9 +2474,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         log configuration.
 
         To delete a real-time log configuration, you can provide the
-        configuration's name or its Amazon Resource Name (ARN). You must
-        provide at least one. If you provide both, CloudFront uses the name to
-        identify the real-time log configuration to delete.
+        configuration's name or its Amazon Resource Name (ARN). You must provide
+        at least one. If you provide both, CloudFront uses the name to identify
+        the real-time log configuration to delete.
 
         Args:
             plugins:
@@ -2617,36 +2616,29 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         **To delete an RTMP distribution using the CloudFront API**:
 
-        1.  Disable the RTMP distribution.
-
-        2.  Submit a `GET Streaming Distribution Config` request to get the
-            current configuration and the `Etag` header for the distribution.
-
-        3.  Update the XML document that was returned in the response to your
-            `GET Streaming Distribution Config` request to change the value of
-            `Enabled` to `false`.
-
-        4.  Submit a `PUT Streaming Distribution Config` request to update the
-            configuration for your distribution. In the request body, include
-            the XML document that you updated in Step 3. Then set the value of
-            the HTTP `If-Match` header to the value of the `ETag` header that
-            CloudFront returned when you submitted the
-            `GET Streaming Distribution Config` request in Step 2.
-
-        5.  Review the response to the `PUT Streaming Distribution Config`
-            request to confirm that the distribution was successfully disabled.
-
-        6.  Submit a `GET Streaming Distribution Config` request to confirm that
-            your changes have propagated. When propagation is complete, the
-            value of `Status` is `Deployed`.
-
-        7.  Submit a `DELETE Streaming Distribution` request. Set the value of
-            the HTTP `If-Match` header to the value of the `ETag` header that
-            CloudFront returned when you submitted the
-            `GET Streaming Distribution Config` request in Step 2.
-
-        8.  Review the response to your `DELETE Streaming Distribution` request
-            to confirm that the distribution was successfully deleted.
+        1. Disable the RTMP distribution.
+        2. Submit a `GET Streaming Distribution Config` request to get the
+           current configuration and the `Etag` header for the distribution.
+        3. Update the XML document that was returned in the response to your
+           `GET Streaming Distribution Config` request to change the value of
+           `Enabled` to `false`.
+        4. Submit a `PUT Streaming Distribution Config` request to update the
+           configuration for your distribution. In the request body, include the
+           XML document that you updated in Step 3. Then set the value of the
+           HTTP `If-Match` header to the value of the `ETag` header that
+           CloudFront returned when you submitted the
+           `GET Streaming Distribution Config` request in Step 2.
+        5. Review the response to the `PUT Streaming Distribution Config`
+           request to confirm that the distribution was successfully disabled.
+        6. Submit a `GET Streaming Distribution Config` request to confirm that
+           your changes have propagated. When propagation is complete, the value
+           of `Status` is `Deployed`.
+        7. Submit a `DELETE Streaming Distribution` request. Set the value of
+           the HTTP `If-Match` header to the value of the `ETag` header that
+           CloudFront returned when you submitted the
+           `GET Streaming Distribution Config` request in Step 2.
+        8. Review the response to your `DELETE Streaming Distribution` request
+           to confirm that the distribution was successfully deleted.
 
         For information about deleting a distribution using the CloudFront
         console, see [Deleting a
@@ -3035,14 +3027,13 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         Gets a cache policy, including the following metadata:
 
         - The policy's identifier.
-
         - The date and time when the policy was last modified.
 
         To get a cache policy, you must provide the policy's identifier. If the
-        cache policy is attached to a distribution's cache behavior, you can
-        get the policy's identifier using `ListDistributions` or
-        `GetDistribution`. If the cache policy is not attached to a cache
-        behavior, you can get the identifier using `ListCachePolicies`.
+        cache policy is attached to a distribution's cache behavior, you can get
+        the policy's identifier using `ListDistributions` or `GetDistribution`.
+        If the cache policy is not attached to a cache behavior, you can get the
+        identifier using `ListCachePolicies`.
 
         Args:
             plugins:
@@ -4399,15 +4390,14 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         Gets an origin request policy, including the following metadata:
 
         - The policy's identifier.
-
         - The date and time when the policy was last modified.
 
         To get an origin request policy, you must provide the policy's
-        identifier. If the origin request policy is attached to a
-        distribution's cache behavior, you can get the policy's identifier
-        using `ListDistributions` or `GetDistribution`. If the origin request
-        policy is not attached to a cache behavior, you can get the identifier
-        using `ListOriginRequestPolicies`.
+        identifier. If the origin request policy is attached to a distribution's
+        cache behavior, you can get the policy's identifier using
+        `ListDistributions` or `GetDistribution`. If the origin request policy
+        is not attached to a cache behavior, you can get the identifier using
+        `ListOriginRequestPolicies`.
 
         Args:
             plugins:
@@ -4453,10 +4443,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         To get an origin request policy configuration, you must provide the
         policy's identifier. If the origin request policy is attached to a
-        distribution's cache behavior, you can get the policy's identifier
-        using `ListDistributions` or `GetDistribution`. If the origin request
-        policy is not attached to a cache behavior, you can get the identifier
-        using `ListOriginRequestPolicies`.
+        distribution's cache behavior, you can get the policy's identifier using
+        `ListDistributions` or `GetDistribution`. If the origin request policy
+        is not attached to a cache behavior, you can get the identifier using
+        `ListOriginRequestPolicies`.
 
         Args:
             plugins:
@@ -4583,9 +4573,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         Gets a real-time log configuration.
 
         To get a real-time log configuration, you can provide the
-        configuration's name or its Amazon Resource Name (ARN). You must
-        provide at least one. If you provide both, CloudFront uses the name to
-        identify the real-time log configuration to get.
+        configuration's name or its Amazon Resource Name (ARN). You must provide
+        at least one. If you provide both, CloudFront uses the name to identify
+        the real-time log configuration to get.
 
         Args:
             plugins:
@@ -4674,10 +4664,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         To get a response headers policy, you must provide the policy's
         identifier. If the response headers policy is attached to a
-        distribution's cache behavior, you can get the policy's identifier
-        using `ListDistributions` or `GetDistribution`. If the response headers
-        policy is not attached to a cache behavior, you can get the identifier
-        using `ListResponseHeadersPolicies`.
+        distribution's cache behavior, you can get the policy's identifier using
+        `ListDistributions` or `GetDistribution`. If the response headers policy
+        is not attached to a cache behavior, you can get the identifier using
+        `ListResponseHeadersPolicies`.
 
         Args:
             plugins:
@@ -4723,10 +4713,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         To get a response headers policy configuration, you must provide the
         policy's identifier. If the response headers policy is attached to a
-        distribution's cache behavior, you can get the policy's identifier
-        using `ListDistributions` or `GetDistribution`. If the response headers
-        policy is not attached to a cache behavior, you can get the identifier
-        using `ListResponseHeadersPolicies`.
+        distribution's cache behavior, you can get the policy's identifier using
+        `ListDistributions` or `GetDistribution`. If the response headers policy
+        is not attached to a cache behavior, you can get the identifier using
+        `ListResponseHeadersPolicies`.
 
         Args:
             plugins:
@@ -5224,9 +5214,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         """
         Note:
             The `ListConflictingAliases` API operation only supports standard
-            distributions. To list domain conflicts for both standard distributions
-            and distribution tenants, we recommend that you use the
-            [ListDomainConflicts](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDomainConflicts.html)
+            distributions. To list domain conflicts for both standard
+            distributions and distribution tenants, we recommend that you use
+            the
+        [ListDomainConflicts](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDomainConflicts.html)
             API operation instead.
 
         Gets a list of aliases that conflict or overlap with the provided alias,
@@ -6692,9 +6683,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         """
         Note:
             We recommend that you use the `ListDomainConflicts` API operation to
-            check for domain conflicts, as it supports both standard distributions
-            and distribution tenants.
-            [ListConflictingAliases](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListConflictingAliases.html)
+            check for domain conflicts, as it supports both standard
+            distributions and distribution tenants.
+        [ListConflictingAliases](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListConflictingAliases.html)
             performs similar checks but only supports standard distributions.
 
         Lists existing domain associations that conflict with the domain that
@@ -6716,7 +6707,6 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         To list conflicting domains, specify the following:
 
         - The domain to search for
-
         - The ID of a standard distribution or distribution tenant in your
           account that has an attached TLS certificate, which covers the
           specified domain
@@ -7360,9 +7350,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         the next request.
 
         Note:
-            If you're not using origin access controls for your Amazon Web Services
-            account, the `ListOriginAccessControls` operation doesn't return the
-            `Items` element in the response.
+            If you're not using origin access controls for your Amazon Web
+            Services account, the `ListOriginAccessControls` operation doesn't
+            return the `Items` element in the response.
 
         Args:
             plugins:
@@ -8075,8 +8065,8 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         in the `LIVE` stage.
 
         When a function is published to the `LIVE` stage, you can attach the
-        function to a distribution's cache behavior, using the function's
-        Amazon Resource Name (ARN).
+        function to a distribution's cache behavior, using the function's Amazon
+        Resource Name (ARN).
 
         To publish a function, you must provide the function's name and version
         (`ETag` value). To get these values, you can use `ListFunctions` and
@@ -8252,9 +8242,9 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         To test a function, you provide an *event object* that represents an
         HTTP request or response that your CloudFront distribution could receive
         in production. CloudFront runs the function, passing it the event object
-        that you provided, and returns the function's result (the modified
-        event object) in the response. The response also contains function logs
-        and error messages, if any exist. For more information about testing
+        that you provided, and returns the function's result (the modified event
+        object) in the response. The response also contains function logs and
+        error messages, if any exist. For more information about testing
         functions, see [Testing
         functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/managing-functions.html#test-function)
         in the *Amazon CloudFront Developer Guide*.
@@ -8394,20 +8384,18 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         with the values provided in the request. You cannot update some fields
         independent of others. To update a cache policy configuration:
 
-        1.  Use `GetCachePolicyConfig` to get the current configuration.
-
-        2.  Locally modify the fields in the cache policy configuration that you
-            want to update.
-
-        3.  Call `UpdateCachePolicy` by providing the entire cache policy
-            configuration, including the fields that you modified and those that
-            you didn't.
+        1. Use `GetCachePolicyConfig` to get the current configuration.
+        2. Locally modify the fields in the cache policy configuration that you
+           want to update.
+        3. Call `UpdateCachePolicy` by providing the entire cache policy
+           configuration, including the fields that you modified and those that
+           you didn't.
 
         Warning:
-            If your minimum TTL is greater than 0, CloudFront will cache content for
-            at least the duration specified in the cache policy's minimum TTL, even
-            if the `Cache-Control: no-cache`, `no-store`, or `private` directives
-            are present in the origin headers.
+            If your minimum TTL is greater than 0, CloudFront will cache content
+            for at least the duration specified in the cache policy's minimum
+            TTL, even if the `Cache-Control: no-cache`, `no-store`, or `private`
+            directives are present in the origin headers.
 
         Args:
             plugins:
@@ -8587,15 +8575,13 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         cannot update some fields independent of others. To update a continuous
         deployment policy configuration:
 
-        1.  Use `GetContinuousDeploymentPolicyConfig` to get the current
-            configuration.
-
-        2.  Locally modify the fields in the continuous deployment policy
-            configuration that you want to update.
-
-        3.  Use `UpdateContinuousDeploymentPolicy`, providing the entire
-            continuous deployment policy configuration, including the fields
-            that you modified and those that you didn't.
+        1. Use `GetContinuousDeploymentPolicyConfig` to get the current
+           configuration.
+        2. Locally modify the fields in the continuous deployment policy
+           configuration that you want to update.
+        3. Use `UpdateContinuousDeploymentPolicy`, providing the entire
+           continuous deployment policy configuration, including the fields that
+           you modified and those that you didn't.
 
         Args:
             plugins:
@@ -8646,25 +8632,23 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         **To update a web distribution using the CloudFront API**
 
-        1.  Use `GetDistributionConfig` to get the current configuration,
-            including the version identifier (`ETag`).
+        1. Use `GetDistributionConfig` to get the current configuration,
+           including the version identifier (`ETag`).
 
-        2.  Update the distribution configuration that was returned in the
-            response. Note the following important requirements and
-            restrictions:
+        2. Update the distribution configuration that was returned in the
+           response. Note the following important requirements and restrictions:
 
-            - You must copy the `ETag` field value from the response. (You'll
-              use it for the `IfMatch` parameter in your request.) Then, remove
-              the `ETag` field from the distribution configuration.
+           - You must copy the `ETag` field value from the response. (You'll use
+             it for the `IfMatch` parameter in your request.) Then, remove the
+             `ETag` field from the distribution configuration.
+           - You can't change the value of `CallerReference`.
 
-            - You can't change the value of `CallerReference`.
-
-        3.  Submit an `UpdateDistribution` request, providing the updated
-            distribution configuration. The new configuration replaces the
-            existing configuration. The values that you specify in an
-            `UpdateDistribution` request are not merged into your existing
-            configuration. Make sure to include all fields: the ones that you
-            modified and also the ones that you didn't.
+        3. Submit an `UpdateDistribution` request, providing the updated
+           distribution configuration. The new configuration replaces the
+           existing configuration. The values that you specify in an
+           `UpdateDistribution` request are not merged into your existing
+           configuration. Make sure to include all fields: the ones that you
+           modified and also the ones that you didn't.
 
         Args:
             plugins:
@@ -8765,9 +8749,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
 
         This API operation requires the following IAM permissions:
 
-        - [GetDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html)
-
-        - [UpdateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html)
+        -
+        [GetDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html)
+        -
+        [UpdateDistribution](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html)
 
         Args:
             plugins:
@@ -8812,10 +8797,10 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
     ) -> UpdateDomainAssociationOutput:
         """
         Note:
-            We recommend that you use the `UpdateDomainAssociation` API operation to
-            move a domain association, as it supports both standard distributions
-            and distribution tenants.
-            [AssociateAlias](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_AssociateAlias.html)
+            We recommend that you use the `UpdateDomainAssociation` API
+            operation to move a domain association, as it supports both standard
+            distributions and distribution tenants.
+        [AssociateAlias](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_AssociateAlias.html)
             performs similar checks but only supports standard distributions.
 
         Moves a domain from its current standard distribution or distribution
@@ -9015,13 +9000,11 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         provided in the request. You cannot update some fields independent of
         others. To update a key group:
 
-        1.  Get the current key group with `GetKeyGroup` or `GetKeyGroupConfig`.
-
-        2.  Locally modify the fields in the key group that you want to update.
-            For example, add or remove public key IDs.
-
-        3.  Call `UpdateKeyGroup` with the entire key group object, including
-            the fields that you modified and those that you didn't.
+        1. Get the current key group with `GetKeyGroup` or `GetKeyGroupConfig`.
+        2. Locally modify the fields in the key group that you want to update.
+           For example, add or remove public key IDs.
+        3. Call `UpdateKeyGroup` with the entire key group object, including the
+           fields that you modified and those that you didn't.
 
         Args:
             plugins:
@@ -9154,14 +9137,12 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         some fields independent of others. To update an origin request policy
         configuration:
 
-        1.  Use `GetOriginRequestPolicyConfig` to get the current configuration.
-
-        2.  Locally modify the fields in the origin request policy configuration
-            that you want to update.
-
-        3.  Call `UpdateOriginRequestPolicy` by providing the entire origin
-            request policy configuration, including the fields that you modified
-            and those that you didn't.
+        1. Use `GetOriginRequestPolicyConfig` to get the current configuration.
+        2. Locally modify the fields in the origin request policy configuration
+           that you want to update.
+        3. Call `UpdateOriginRequestPolicy` by providing the entire origin
+           request policy configuration, including the fields that you modified
+           and those that you didn't.
 
         Args:
             plugins:
@@ -9252,15 +9233,13 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         parameters independent of others. To update a real-time log
         configuration:
 
-        1.  Call `GetRealtimeLogConfig` to get the current real-time log
-            configuration.
-
-        2.  Locally modify the parameters in the real-time log configuration
-            that you want to update.
-
-        3.  Call this API (`UpdateRealtimeLogConfig`) by providing the entire
-            real-time log configuration, including the parameters that you
-            modified and those that you didn't.
+        1. Call `GetRealtimeLogConfig` to get the current real-time log
+           configuration.
+        2. Locally modify the parameters in the real-time log configuration that
+           you want to update.
+        3. Call this API (`UpdateRealtimeLogConfig`) by providing the entire
+           real-time log configuration, including the parameters that you
+           modified and those that you didn't.
 
         You cannot update a real-time log configuration's `Name` or `ARN`.
 
@@ -9310,15 +9289,13 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
         replaced. You cannot update some policy fields independent of others. To
         update a response headers policy configuration:
 
-        1.  Use `GetResponseHeadersPolicyConfig` to get the current policy's
-            configuration.
-
-        2.  Modify the fields in the response headers policy configuration that
-            you want to update.
-
-        3.  Call `UpdateResponseHeadersPolicy`, providing the entire response
-            headers policy configuration, including the fields that you modified
-            and those that you didn't.
+        1. Use `GetResponseHeadersPolicyConfig` to get the current policy's
+           configuration.
+        2. Modify the fields in the response headers policy configuration that
+           you want to update.
+        3. Call `UpdateResponseHeadersPolicy`, providing the entire response
+           headers policy configuration, including the fields that you modified
+           and those that you didn't.
 
         Args:
             plugins:

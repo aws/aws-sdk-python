@@ -149,10 +149,10 @@ _ALCO = "AddListenerCertificatesOutput"
 _smi = "smithy.api#output"
 _ED = "ErrorDescription"
 _CNFE = "CertificateNotFoundException"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _LNFE = "ListenerNotFoundException"
 _TMCE = "TooManyCertificatesException"
@@ -592,11 +592,11 @@ CERTIFICATE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CNFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CertificateNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -607,9 +607,9 @@ LISTENER_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _LNFE,
     {
+        _aQE: MappingProxyType({"code": "ListenerNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ListenerNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -620,11 +620,11 @@ TOO_MANY_CERTIFICATES_EXCEPTION: StaticSchema = (
     n0,
     _TMCE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyCertificates", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -683,9 +683,9 @@ DUPLICATE_TAG_KEYS_EXCEPTION: StaticSchema = (
     n0,
     _DTKE,
     {
+        _aQE: MappingProxyType({"code": "DuplicateTagKeys", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "DuplicateTagKeys", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -696,11 +696,11 @@ LOAD_BALANCER_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _LBNFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "LoadBalancerNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -711,9 +711,9 @@ RULE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
+        _aQE: MappingProxyType({"code": "RuleNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "RuleNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -724,11 +724,11 @@ TARGET_GROUP_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TGNFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TargetGroupNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -739,9 +739,9 @@ TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
     n0,
     _TMTE,
     {
+        _aQE: MappingProxyType({"code": "TooManyTags", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyTags", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -752,9 +752,9 @@ TRUST_STORE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TSNFE,
     {
+        _aQE: MappingProxyType({"code": "TrustStoreNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TrustStoreNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -853,11 +853,11 @@ INVALID_REVOCATION_CONTENT_EXCEPTION: StaticSchema = (
     n0,
     _IRCE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidRevocationContent", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -868,11 +868,11 @@ REVOCATION_CONTENT_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RCNFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RevocationContentNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -883,11 +883,11 @@ TOO_MANY_TRUST_STORE_REVOCATION_ENTRIES_EXCEPTION: StaticSchema = (
     n0,
     _TMTSREE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyTrustStoreRevocationEntries", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -900,11 +900,11 @@ CA_CERTIFICATES_BUNDLE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CCBNFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CaCertificatesBundleNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -915,11 +915,11 @@ UNSUPPORTED_PROTOCOL_EXCEPTION: StaticSchema = (
     n0,
     _UPE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedProtocol", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -930,11 +930,11 @@ OPERATION_NOT_PERMITTED_EXCEPTION: StaticSchema = (
     n0,
     _ONPE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "OperationNotPermitted", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),
@@ -945,9 +945,9 @@ RESOURCE_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _RIUE,
     {
+        _aQE: MappingProxyType({"code": "ResourceInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ResourceInUse", "httpResponseCode": 400}),
     },
     (_M,),
     ((ERROR_DESCRIPTION, 0),),

@@ -7,11 +7,12 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
+_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _me = "member"
-_ENABLED = "ENABLED"
 _S = "Status"
+_ST = "SourceType"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
@@ -24,35 +25,39 @@ _STOPPED = "STOPPED"
 _Stop = "Stopped"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
-_E = "Enabled"
 _k = "key"
 _v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
+_SAo = "SourceArn"
+_DA = "DestinationArn"
+_ATs = "AssociationType"
 _smi = "smithy.api#output"
 _FR = "FailureReason"
-_Me = "Message"
-_CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
-_IGN = "InstanceGroupName"
-_AZ = "AvailabilityZones"
-_ITn = "InstanceTypes"
-_Na = "Name"
+_V = "Value"
+_CIGN = "ClusterInstanceGroupName"
+_CA = "ClusterArn"
 _Ar = "Arn"
-_MAC = "ModelAccessConfig"
 _SP = "S3Prefix"
 _SUr = "S3Uri"
 _SDT = "S3DataType"
 _CTom = "CompressionType"
 _SDS = "S3DataSource"
+_GZIP = "GZIP"
+_Ur = "Url"
+_Im = "Image"
+_MDU = "ModelDataUrl"
+_En = "Environment"
 _CTon = "ContentType"
-_Ve = "Version"
 _ETn = "EndTime"
 _VCp = "VpcConfig"
+_SOL = "S3OutputLocation"
 _DS = "DataSource"
-_NAME = "NAME"
-_CT__ = "CREATION_TIME"
-_MN = "MetricName"
+_MNe = "MetricName"
+_PENDING = "PENDING"
+_Pe = "Pending"
+_DELETING = "DELETING"
+_Del = "Deleting"
 _MF = "MANIFEST_FILE"
 _MFa = "ManifestFile"
 _SP_ = "S3_PREFIX"
@@ -61,11 +66,239 @@ _AMFu = "AugmentedManifestFile"
 _KKI = "KmsKeyId"
 _SOP = "S3OutputPath"
 _VKKI = "VolumeKmsKeyId"
+_LFA = "LambdaFunctionArn"
+_DI = "DomainId"
+_Dele = "Deleted"
+_UPN = "UserProfileName"
+_II = "IamIdentity"
+_PIr = "PrincipalId"
+_SIo = "SourceIdentity"
+_UC = "UserContext"
+_UPA = "UserProfileArn"
+_ASs = "AssociationSummary"
+_DT = "DestinationType"
+_SNo = "SourceName"
+_DNe = "DestinationName"
+_CB = "CreatedBy"
+_ASss = "AssociationSummaries"
+_MCIPI = "MaxConcurrentInvocationsPerInstance"
+_AICC = "AsyncInferenceClientConfig"
+_STA = "SnsTopicArn"
+_ANTT = "AsyncNotificationTopicTypes"
+_SNT = "SUCCESS_NOTIFICATION_TOPIC"
+_ENT = "ERROR_NOTIFICATION_TOPIC"
+_ANTTL = "AsyncNotificationTopicTypeList"
+_AINC = "AsyncInferenceNotificationConfig"
+_STu = "SuccessTopic"
+_ETr = "ErrorTopic"
+_IIRI = "IncludeInferenceResponseIn"
+_AIOC = "AsyncInferenceOutputConfig"
+_NC = "NotificationConfig"
+_SFP = "S3FailurePath"
+_AIC = "AsyncInferenceConfig"
+_CCli = "ClientConfig"
+_OCu = "OutputConfig"
+_ACt = "AthenaCatalog"
+_ADt = "AthenaDatabase"
+_ARCT = "AthenaResultCompressionType"
+_SNAPPY = "SNAPPY"
+_ZLIB = "ZLIB"
+_ARF = "AthenaResultFormat"
+_PARQUET = "PARQUET"
+_ORC = "ORC"
+_AVRO = "AVRO"
+_JSON = "JSON"
+_TEXTFILE = "TEXTFILE"
+_AQSt = "AthenaQueryString"
+_AWG = "AthenaWorkGroup"
+_ADD = "AthenaDatasetDefinition"
+_Cat = "Catalog"
+_Da = "Database"
+_QS = "QueryString"
+_WG = "WorkGroup"
+_OSU = "OutputS3Uri"
+_OF = "OutputFormat"
+_OCut = "OutputCompression"
+_ASM = "AthenaStepMetadata"
+_QEI = "QueryExecutionId"
+_CNOA = "ClusterNameOrArn"
+_CNII = "ClusterNetworkInterfaceId"
+_CNI = "ClusterNodeId"
+_ACNNII = "AttachClusterNodeNetworkInterfaceInput"
+_cACNNIR = "com.amazonaws.sagemaker#AttachClusterNodeNetworkInterfaceRequest"
 _CNl = "ClusterName"
 _NI = "NodeId"
+_NII = "NetworkInterfaceId"
+_CNIAI = "ClusterNetworkInterfaceAttachmentId"
+_ACNNIO = "AttachClusterNodeNetworkInterfaceOutput"
+_cACNNIRo = "com.amazonaws.sagemaker#AttachClusterNodeNetworkInterfaceResponse"
+_AIt = "AttachmentId"
+_ACNNI = "AttachClusterNodeNetworkInterface"
+_VI = "VolumeId"
+_ACNVI = "AttachClusterNodeVolumeInput"
+_cACNVR = "com.amazonaws.sagemaker#AttachClusterNodeVolumeRequest"
+_VDN = "VolumeDeviceName"
+_VAS = "VolumeAttachmentStatus"
+_ATTACHING = "ATTACHING"
+_at = "attaching"
+_ATTACHED = "ATTACHED"
+_att = "attached"
+_DETACHING = "DETACHING"
+_d = "detaching"
+_DETACHED = "DETACHED"
+_de = "detached"
+_BUSY = "BUSY"
+_b = "busy"
+_ACNVO = "AttachClusterNodeVolumeOutput"
+_cACNVRo = "com.amazonaws.sagemaker#AttachClusterNodeVolumeResponse"
+_ATt = "AttachTime"
+_DNev = "DeviceName"
+_ACNV = "AttachClusterNodeVolume"
+_AREPK = "AuthenticationRequestExtraParamsKey"
+_AREPV = "AuthenticationRequestExtraParamsValue"
+_AREP = "AuthenticationRequestExtraParams"
+_LP = "LocalPath"
+_LSUo = "LongS3Uri"
+_AU = "AuthorizedUrl"
+_AUC = "AuthorizedUrlConfigs"
+_AGEN = "AutoGenerateEndpointName"
+_AMLA = "AutoMLAlgorithm"
+_XGBOOST = "XGBOOST"
+_x = "xgboost"
+_LL = "LINEAR_LEARNER"
+_ll = "linear-learner"
+_MLP = "MLP"
+_mlp_ = "mlp"
+_LIGHTGBM = "LIGHTGBM"
+_l = "lightgbm"
+_CATBOOST = "CATBOOST"
+_ca = "catboost"
+_RANDOMFOREST = "RANDOMFOREST"
+_ra = "randomforest"
+_ET_ = "EXTRA_TREES"
+_et = "extra-trees"
+_NT = "NN_TORCH"
+_nt = "nn-torch"
+_FASTAI = "FASTAI"
+_fa = "fastai"
+_CQ = "CNN_QR"
+_cq = "cnn-qr"
+_DEEPAR = "DEEPAR"
+_dee = "deepar"
+_PROPHET = "PROPHET"
+_pr = "prophet"
+_NPTS = "NPTS"
+_n = "npts"
+_ARIMA = "ARIMA"
+_ar = "arima"
+_ETS = "ETS"
+_e = "ets"
+_AMLAu = "AutoMLAlgorithms"
+_AMLAC = "AutoMLAlgorithmConfig"
+_AMLACu = "AutoMLAlgorithmsConfig"
+_CNa = "CandidateName"
+_BRL = "BacktestResultsLocation"
+_EL = "ExplainabilityLocation"
+_MILo = "ModelInsightsLocation"
+_CAL = "CandidateArtifactLocations"
+_Ex = "Explainability"
+_MIod = "ModelInsights"
+_BR = "BacktestResults"
+_AMLME = "AutoMLMetricEnum"
+_ACCURACY = "ACCURACY"
+_Acc = "Accuracy"
+_MSE = "MSE"
+_F_ = "F1"
+_FM = "F1_MACRO"
+_Fm = "F1macro"
+_AUC_ = "AUC"
+_RMSE = "RMSE"
+_BA = "BALANCED_ACCURACY"
+_BAa = "BalancedAccuracy"
+_R_ = "R2"
+_RECALL = "RECALL"
+_Rec = "Recall"
+_RM = "RECALL_MACRO"
+_RMe = "RecallMacro"
+_PRECISION = "PRECISION"
+_Pre = "Precision"
+_PM = "PRECISION_MACRO"
+_PMr = "PrecisionMacro"
+_MAE = "MAE"
+_MAPE = "MAPE"
+_MASE = "MASE"
+_WAPE = "WAPE"
+_AWQL = "AVERAGE_WEIGHTED_QUANTILE_LOSS"
+_AWQLv = "AverageWeightedQuantileLoss"
+_MSS = "MetricSetSource"
+_TRAIN = "TRAIN"
+_Tr = "Train"
+_VALIDATION = "VALIDATION"
+_Va = "Validation"
+_TEST = "TEST"
+_Te = "Test"
+_AMLMEE = "AutoMLMetricExtendedEnum"
+_LLo = "LogLoss"
+_IL = "INFERENCE_LATENCY"
+_ILn = "InferenceLatency"
+_ROUGE = "ROUGE1"
+_Ro = "Rouge1"
+_ROUGE_ = "ROUGE2"
+_Rou = "Rouge2"
+_ROUGEL = "ROUGEL"
+_RLo = "RougeL"
+_RS_ = "ROUGEL_SUM"
+_RLS = "RougeLSum"
+_PERPLEXITY = "PERPLEXITY"
+_Per = "Perplexity"
+_VL = "VALIDATION_LOSS"
+_VLa = "ValidationLoss"
+_TL_ = "TRAINING_LOSS"
+_TLr = "TrainingLoss"
+_MDetr = "MetricDatum"
+_SMN = "StandardMetricName"
+_Set = "Set"
+_MDLe = "MetricDataList"
+_CP = "CandidateProperties"
+_CM = "CandidateMetrics"
+_CS = "CandidateStatus"
+_CSA = "CandidateStepArn"
+_CSN = "CandidateStepName"
+_CST = "CandidateStepType"
+_TRAINING = "TRAINING"
+_AWSSMTJ = "AWS::SageMaker::TrainingJob"
+_TRANSFORM = "TRANSFORM"
+_AWSSMTJa = "AWS::SageMaker::TransformJob"
+_PROCESSING = "PROCESSING"
+_AWSSMPJ = "AWS::SageMaker::ProcessingJob"
+_AMLCS = "AutoMLCandidateStep"
+_CSa = "CandidateSteps"
 _AMLFR = "AutoMLFailureReason"
+_AMLJOT = "AutoMLJobObjectiveType"
+_MAXIMIZE = "MAXIMIZE"
+_Max = "Maximize"
+_MINIMIZE = "MINIMIZE"
+_Min = "Minimize"
+_MV = "MetricValue"
+_FAMLJOM = "FinalAutoMLJobObjectiveMetric"
+_AMLPU = "AutoMLProcessingUnit"
+_CPU = "CPU"
+_GPU = "GPU"
+_AMLCD = "AutoMLContainerDefinition"
+_AMLCDu = "AutoMLContainerDefinitions"
+_AMLICD = "AutoMLInferenceContainerDefinitions"
+_OS = "ObjectiveStatus"
+_Suc = "Succeeded"
+_AMLC = "AutoMLCandidate"
+_ICnf = "InferenceContainers"
+_ICD = "InferenceContainerDefinitions"
+_AMLCGC = "AutoMLCandidateGenerationConfig"
 _FSSU = "FeatureSpecificationS3Uri"
 _ACl = "AlgorithmsConfig"
+_AMLCu = "AutoMLCandidates"
+_AMLCT = "AutoMLChannelType"
+_tr = "training"
+_va = "validation"
 _AMLSDT = "AutoMLS3DataType"
 _AMLSDS = "AutoMLS3DataSource"
 _AMLDS = "AutoMLDataSource"
@@ -154,145 +387,789 @@ _BCi = "BinaryClassification"
 _MC__________________________________________________________________________________________ = "MULTICLASS_CLASSIFICATION"
 _MCu = "MulticlassClassification"
 _REGRESSION = "REGRESSION"
-_Reg = "Regression"
-_TJC = "TabularJobConfig"
-_CCon = "ContentColumn"
-_TLC = "TargetLabelColumn"
-_TCJC = "TextClassificationJobConfig"
-_BMN = "BaseModelName"
-_TGHPK = "TextGenerationHyperParameterKey"
-_TGHPV = "TextGenerationHyperParameterValue"
-_TGHP = "TextGenerationHyperParameters"
-_TGJC = "TextGenerationJobConfig"
-_FFo = "ForecastFrequency"
-_FH = "ForecastHorizon"
-_FQ = "ForecastQuantile"
-_FQo = "ForecastQuantiles"
-_CCou = "CountryCode"
-_HCAo = "HolidayConfigAttributes"
-_HC = "HolidayConfig"
-_GAN = "GroupingAttributeName"
-_GANr = "GroupingAttributeNames"
-_IIAN = "ItemIdentifierAttributeName"
-_TANi = "TimestampAttributeName"
-_TSC = "TimeSeriesConfig"
-_FT = "FillingType"
-_Fro = "Frontfill"
-_fr = "frontfill"
-_Mid = "Middlefill"
-_mid = "middlefill"
-_Ba = "Backfill"
-_ba = "backfill"
-_Fu = "Futurefill"
-_fu = "futurefill"
-_FVr = "FrontfillValue"
-_fv = "frontfill_value"
-_MVi = "MiddlefillValue"
-_mv = "middlefill_value"
-_BV = "BackfillValue"
-_bv = "backfill_value"
-_FVu = "FuturefillValue"
-_fv_ = "futurefill_value"
-_FTV = "FillingTransformationValue"
-_FTM = "FillingTransformationMap"
-_FTi = "FillingTransformations"
-_TST = "TimeSeriesTransformations"
-_Fill = "Filling"
-_Ag = "Aggregation"
-_TSFJC = "TimeSeriesForecastingJobConfig"
-_Tra = "Transformations"
-_AMLPTC = "AutoMLProblemTypeConfig"
-_AMLPTCN = "AutoMLProblemTypeConfigName"
-_IC_ = "IMAGE_CLASSIFICATION"
-_ICm = "ImageClassification"
-_TC = "TEXT_CLASSIFICATION"
-_TCe = "TextClassification"
-_TF = "TIMESERIES_FORECASTING"
-_TSF = "TimeSeriesForecasting"
-_TABULAR = "TABULAR"
-_Tab = "Tabular"
-_TG = "TEXT_GENERATION"
-_TGe = "TextGeneration"
-_TRA = "TabularResolvedAttributes"
-_TGRA = "TextGenerationResolvedAttributes"
-_AMLPTRA = "AutoMLProblemTypeResolvedAttributes"
-_AMLRA = "AutoMLResolvedAttributes"
-_AMLSB = "AutoMLSortBy"
-_STATUS = "STATUS"
+_Regr = "Regression"
 _AMLSO = "AutoMLSortOrder"
 _ASCENDING = "ASCENDING"
 _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
-_PK = "ParameterKey"
-_APu = "AutoParameter"
-_VH = "ValueHint"
-_APut = "AutoParameters"
-_AMut = "AutotuneMode"
-_Au = "Autotune"
-_AZBEM = "AvailabilityZoneBalanceEnforcementMode"
-_PERMISSIVE = "PERMISSIVE"
-_AZBMI = "AvailabilityZoneBalanceMaxImbalance"
-_RNL = "ReleaseNotesList"
-_AUv = "AvailableUpgrade"
-_RNe = "ReleaseNotes"
-_BACNI = "BatchAddClusterNodesInput"
-_cBACNR = "com.amazonaws.sagemaker#BatchAddClusterNodesRequest"
-_NTA = "NodesToAdd"
-_BACNEC = "BatchAddClusterNodesErrorCode"
-_IGNF = "INSTANCE_GROUP_NOT_FOUND"
-_IGNFn = "InstanceGroupNotFound"
-_IIGS = "INVALID_INSTANCE_GROUP_STATUS"
-_IIGSn = "InvalidInstanceGroupStatus"
-_IAZ = "INCOMPATIBLE_AVAILABILITY_ZONES"
-_IAZn = "IncompatibleAvailabilityZones"
-_IIT = "INCOMPATIBLE_INSTANCE_TYPES"
-_IITn = "IncompatibleInstanceTypes"
-_BAFC = "BatchAddFailureCount"
-_BACNE = "BatchAddClusterNodesError"
-_EC = "ErrorCode"
-_FC = "FailedCount"
-_BACNEL = "BatchAddClusterNodesErrorList"
-_NAR = "NodeAdditionResult"
-_NLI = "NodeLogicalId"
-_NARL = "NodeAdditionResultList"
-_BACNO = "BatchAddClusterNodesOutput"
-_cBACNRo = "com.amazonaws.sagemaker#BatchAddClusterNodesResponse"
-_Succ = "Successful"
-_BACN = "BatchAddClusterNodes"
-_BDCNEC = "BatchDeleteClusterNodesErrorCode"
-_NINF = "NODE_ID_NOT_FOUND"
-_NINFo = "NodeIdNotFound"
-_INS = "INVALID_NODE_STATUS"
-_INSn = "InvalidNodeStatus"
-_NIIU = "NODE_ID_IN_USE"
-_NIIUo = "NodeIdInUse"
-_BDCNLIE = "BatchDeleteClusterNodeLogicalIdsError"
-_Cod = "Code"
-_BDCNLIEL = "BatchDeleteClusterNodeLogicalIdsErrorList"
-_CNIl = "ClusterNodeIds"
-_CNLIL = "ClusterNodeLogicalIdList"
-_BDCNI = "BatchDeleteClusterNodesInput"
-_cBDCNR = "com.amazonaws.sagemaker#BatchDeleteClusterNodesRequest"
-_NIo = "NodeIds"
-_NLIo = "NodeLogicalIds"
-_BDCNE = "BatchDeleteClusterNodesError"
-_BDCNEL = "BatchDeleteClusterNodesErrorList"
-_BDCNO = "BatchDeleteClusterNodesOutput"
-_cBDCNRo = "com.amazonaws.sagemaker#BatchDeleteClusterNodesResponse"
-_FNLI = "FailedNodeLogicalIds"
-_SNLI = "SuccessfulNodeLogicalIds"
-_BDCN = "BatchDeleteClusterNodes"
-_MPAL = "ModelPackageArnList"
-_BDMPI = "BatchDescribeModelPackageInput"
-_BDMPE = "BatchDescribeModelPackageError"
-_ERr = "ErrorResponse"
-_BDMPEM = "BatchDescribeModelPackageErrorMap"
-_MPSo = "ModelPackageSummaries"
-_BDMPO = "BatchDescribeModelPackageOutput"
-_BDMP = "BatchDescribeModelPackage"
+_CNLI = "ClusterNodeLogicalId"
+_CIS = "ClusterInstanceStatus"
+_RUNNING = "RUNNING"
+_Ru = "Running"
+_FAILURE = "FAILURE"
+_Fa = "Failure"
+_SD_ = "SHUTTING_DOWN"
+_SDh = "ShuttingDown"
+_SU_ = "SYSTEM_UPDATING"
+_SUy = "SystemUpdating"
+_DHCIP = "DEEP_HEALTH_CHECK_IN_PROGRESS"
+_DHCIPe = "DeepHealthCheckInProgress"
+_NF = "NOT_FOUND"
+_NFo = "NotFound"
+_DIP = "DETACH_IN_PROGRESS"
+_DIPe = "DetachInProgress"
+_AIP = "ATTACH_IN_PROGRESS"
+_AIPt = "AttachInProgress"
+_CREATING = "CREATING"
+_Cr = "Creating"
+_COI = "ClusterOperationId"
+_DHCT = "DeepHealthCheckType"
+_IS_ = "INSTANCE_STRESS"
+_ISns = "InstanceStress"
+_IC___ = "INSTANCE_CONNECTIVITY"
+_ICns = "InstanceConnectivity"
+_MNTV = "MULTI_NODE_TRAINING_VALIDATION"
+_MNTVu = "MultiNodeTrainingValidation"
+_UPDATING = "UPDATING"
+_Up = "Updating"
+_SRS = "SchedulerResourceStatus"
+_CF_ = "CREATE_FAILED"
+_CFr = "CreateFailed"
+_CRF_ = "CREATE_ROLLBACK_FAILED"
+_CRFr = "CreateRollbackFailed"
+_CREATED = "CREATED"
+_Cre = "Created"
+_UF = "UPDATE_FAILED"
+_UFp = "UpdateFailed"
+_URF = "UPDATE_ROLLBACK_FAILED"
+_URFp = "UpdateRollbackFailed"
+_UPDATED = "UPDATED"
+_Upd = "Updated"
+_DF__ = "DELETE_FAILED"
+_DFel = "DeleteFailed"
+_DRF = "DELETE_ROLLBACK_FAILED"
+_DRFe = "DeleteRollbackFailed"
+_DELETED = "DELETED"
+_LGAi = "LineageGroupArn"
+
+CLUSTER_INSTANCE_GROUP_NAME: StaticSchema = (3, n0, _CIGN, 0)
+
+LAMBDA_FUNCTION_ARN: StaticSchema = (3, n0, _LFA, 0)
+
+IAM_IDENTITY: StaticSchema = (
+    18,
+    n0,
+    _II,
+    0,
+    (_Ar, _PIr, _SIo),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+USER_CONTEXT: StaticSchema = (
+    18,
+    n0,
+    _UC,
+    0,
+    (_UPA, _UPN, _DI, _II),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (IAM_IDENTITY, 0),
+    ),
+)
+
+ASSOCIATION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _ASs,
+    0,
+    (_SAo, _DA, _ST, _DT, _ATs, _SNo, _DNe, _CT, _CB),
+    (
+        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
+        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.ASSOCIATION_EDGE_TYPE, 0),
+        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
+        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (USER_CONTEXT, 0),
+    ),
+)
+
+ASSOCIATION_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _ASss,
+    0,
+    (_me,),
+    ((ASSOCIATION_SUMMARY, 0),),
+)
+
+MAX_CONCURRENT_INVOCATIONS_PER_INSTANCE: StaticSchema = (7, n0, _MCIPI, 0)
+
+ASYNC_INFERENCE_CLIENT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AICC,
+    0,
+    (_MCIPI,),
+    ((MAX_CONCURRENT_INVOCATIONS_PER_INSTANCE, 0),),
+)
+
+SNS_TOPIC_ARN: StaticSchema = (3, n0, _STA, 0)
+
+ASYNC_NOTIFICATION_TOPIC_TYPES: StaticSchema = (
+    14,
+    n0,
+    _ANTT,
+    0,
+    (_SNT, _ENT),
+    ((-1, {_sV: _SNT}), (-1, {_sV: _ENT})),
+)
+
+ASYNC_NOTIFICATION_TOPIC_TYPE_LIST: StaticSchema = (
+    16,
+    n0,
+    _ANTTL,
+    0,
+    (_me,),
+    ((ASYNC_NOTIFICATION_TOPIC_TYPES, 0),),
+)
+
+ASYNC_INFERENCE_NOTIFICATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AINC,
+    0,
+    (_STu, _ETr, _IIRI),
+    ((SNS_TOPIC_ARN, 0), (SNS_TOPIC_ARN, 0), (ASYNC_NOTIFICATION_TOPIC_TYPE_LIST, 0)),
+)
+
+ASYNC_INFERENCE_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AIOC,
+    0,
+    (_KKI, _SOP, _NC, _SFP),
+    (
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.DESTINATION_S3_URI, 0),
+        (ASYNC_INFERENCE_NOTIFICATION_CONFIG, 0),
+        (lambda: schemas.DESTINATION_S3_URI, 0),
+    ),
+)
+
+ASYNC_INFERENCE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AIC,
+    0,
+    (_CCli, _OCu),
+    (
+        (ASYNC_INFERENCE_CLIENT_CONFIG, 0),
+        (ASYNC_INFERENCE_OUTPUT_CONFIG, {_sO: None, _s: None}),
+    ),
+)
+
+ATHENA_CATALOG: StaticSchema = (3, n0, _ACt, 0)
+
+ATHENA_DATABASE: StaticSchema = (3, n0, _ADt, 0)
+
+ATHENA_RESULT_COMPRESSION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ARCT,
+    0,
+    (_GZIP, _SNAPPY, _ZLIB),
+    ((-1, {_sV: _GZIP}), (-1, {_sV: _SNAPPY}), (-1, {_sV: _ZLIB})),
+)
+
+ATHENA_RESULT_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _ARF,
+    0,
+    (_PARQUET, _ORC, _AVRO, _JSON, _TEXTFILE),
+    (
+        (-1, {_sV: _PARQUET}),
+        (-1, {_sV: _ORC}),
+        (-1, {_sV: _AVRO}),
+        (-1, {_sV: _JSON}),
+        (-1, {_sV: _TEXTFILE}),
+    ),
+)
+
+ATHENA_QUERY_STRING: StaticSchema = (3, n0, _AQSt, 0)
+
+ATHENA_WORK_GROUP: StaticSchema = (3, n0, _AWG, 0)
+
+ATHENA_DATASET_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _ADD,
+    0,
+    (_Cat, _Da, _QS, _WG, _OSU, _KKI, _OF, _OCut),
+    (
+        (ATHENA_CATALOG, {_sO: None, _s: None}),
+        (ATHENA_DATABASE, {_sO: None, _s: None}),
+        (ATHENA_QUERY_STRING, {_sO: None, _s: None}),
+        (ATHENA_WORK_GROUP, 0),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (ATHENA_RESULT_FORMAT, {_sO: None, _s: None}),
+        (ATHENA_RESULT_COMPRESSION_TYPE, 0),
+    ),
+)
+
+ATHENA_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _ASM,
+    0,
+    (_QEI, _SOL),
+    ((lambda: schemas.STRING256, 0), (lambda: schemas.STRING1024, 0)),
+)
+
+CLUSTER_NAME_OR_ARN: StaticSchema = (3, n0, _CNOA, 0)
+
+CLUSTER_NETWORK_INTERFACE_ID: StaticSchema = (3, n0, _CNII, 0)
+
+CLUSTER_NODE_ID: StaticSchema = (3, n0, _CNI, 0)
+
+ATTACH_CLUSTER_NODE_NETWORK_INTERFACE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ACNNII,
+    {_sSI: _cACNNIR, _sm: None},
+    (_CNl, _NI, _NII),
+    (
+        (CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NODE_ID, {_sO: None, _s: None}),
+        (CLUSTER_NETWORK_INTERFACE_ID, {_sO: None, _s: None}),
+    ),
+)
+
+ATTACH_CLUSTER_NODE_NETWORK_INTERFACE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ACNNIO,
+    {_sSI: _cACNNIRo, _smi: None},
+    (_CA, _NI, _NII, _AIt),
+    (
+        (lambda: CLUSTER_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NODE_ID, {_sO: None, _s: None}),
+        (CLUSTER_NETWORK_INTERFACE_ID, {_sO: None, _s: None}),
+        (lambda: CLUSTER_NETWORK_INTERFACE_ATTACHMENT_ID, {_sO: None, _s: None}),
+    ),
+)
+
+ATTACH_CLUSTER_NODE_NETWORK_INTERFACE: StaticOperationSchema = (
+    23,
+    n0,
+    _ACNNI,
+    0,
+    ATTACH_CLUSTER_NODE_NETWORK_INTERFACE_INPUT,
+    ATTACH_CLUSTER_NODE_NETWORK_INTERFACE_OUTPUT,
+    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED, lambda: schemas.RESOURCE_NOT_FOUND),
+)
+
+CLUSTER_NETWORK_INTERFACE_ATTACHMENT_ID: StaticSchema = (3, n0, _CNIAI, 0)
+
+CLUSTER_ARN: StaticSchema = (3, n0, _CA, 0)
+
+VOLUME_ID: StaticSchema = (3, n0, _VI, 0)
+
+ATTACH_CLUSTER_NODE_VOLUME_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ACNVI,
+    {_sSI: _cACNVR, _sm: None},
+    (_CA, _NI, _VI),
+    (
+        (CLUSTER_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NODE_ID, {_sO: None, _s: None}),
+        (VOLUME_ID, {_sO: None, _s: None}),
+    ),
+)
+
+ATTACH_CLUSTER_NODE_VOLUME_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ACNVO,
+    {_sSI: _cACNVRo, _smi: None},
+    (_CA, _NI, _VI, _ATt, _S, _DNev),
+    (
+        (CLUSTER_ARN, {_sO: None, _s: None}),
+        (CLUSTER_NODE_ID, {_sO: None, _s: None}),
+        (VOLUME_ID, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: VOLUME_ATTACHMENT_STATUS, {_sO: None, _s: None}),
+        (lambda: VOLUME_DEVICE_NAME, {_sO: None, _s: None}),
+    ),
+)
+
+ATTACH_CLUSTER_NODE_VOLUME: StaticOperationSchema = (
+    23,
+    n0,
+    _ACNV,
+    0,
+    ATTACH_CLUSTER_NODE_VOLUME_INPUT,
+    ATTACH_CLUSTER_NODE_VOLUME_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+VOLUME_DEVICE_NAME: StaticSchema = (3, n0, _VDN, 0)
+
+VOLUME_ATTACHMENT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _VAS,
+    0,
+    (_ATTACHING, _ATTACHED, _DETACHING, _DETACHED, _BUSY),
+    (
+        (-1, {_sV: _at}),
+        (-1, {_sV: _att}),
+        (-1, {_sV: _d}),
+        (-1, {_sV: _de}),
+        (-1, {_sV: _b}),
+    ),
+)
+
+AUTHENTICATION_REQUEST_EXTRA_PARAMS_KEY: StaticSchema = (3, n0, _AREPK, 0)
+
+AUTHENTICATION_REQUEST_EXTRA_PARAMS_VALUE: StaticSchema = (3, n0, _AREPV, 0)
+
+AUTHENTICATION_REQUEST_EXTRA_PARAMS: StaticSchema = (
+    17,
+    n0,
+    _AREP,
+    0,
+    (_k, _v),
+    (
+        (AUTHENTICATION_REQUEST_EXTRA_PARAMS_KEY, 0),
+        (AUTHENTICATION_REQUEST_EXTRA_PARAMS_VALUE, 0),
+    ),
+)
+
+LOCAL_PATH: StaticSchema = (3, n0, _LP, 0)
+
+LONG_S3_URI: StaticSchema = (3, n0, _LSUo, 0)
+
+AUTHORIZED_URL: StaticSchema = (
+    18,
+    n0,
+    _AU,
+    0,
+    (_Ur, _LP),
+    ((LONG_S3_URI, 0), (LOCAL_PATH, 0)),
+)
+
+AUTHORIZED_URL_CONFIGS: StaticSchema = (16, n0, _AUC, 0, (_me,), ((AUTHORIZED_URL, 0),))
+
+AUTO_GENERATE_ENDPOINT_NAME: StaticSchema = (2, n0, _AGEN, 0)
+
+AUTO_ML_ALGORITHM: StaticSchema = (
+    14,
+    n0,
+    _AMLA,
+    0,
+    (
+        _XGBOOST,
+        _LL,
+        _MLP,
+        _LIGHTGBM,
+        _CATBOOST,
+        _RANDOMFOREST,
+        _ET_,
+        _NT,
+        _FASTAI,
+        _CQ,
+        _DEEPAR,
+        _PROPHET,
+        _NPTS,
+        _ARIMA,
+        _ETS,
+    ),
+    (
+        (-1, {_sV: _x}),
+        (-1, {_sV: _ll}),
+        (-1, {_sV: _mlp_}),
+        (-1, {_sV: _l}),
+        (-1, {_sV: _ca}),
+        (-1, {_sV: _ra}),
+        (-1, {_sV: _et}),
+        (-1, {_sV: _nt}),
+        (-1, {_sV: _fa}),
+        (-1, {_sV: _cq}),
+        (-1, {_sV: _dee}),
+        (-1, {_sV: _pr}),
+        (-1, {_sV: _n}),
+        (-1, {_sV: _ar}),
+        (-1, {_sV: _e}),
+    ),
+)
+
+AUTO_ML_ALGORITHMS: StaticSchema = (
+    16,
+    n0,
+    _AMLAu,
+    0,
+    (_me,),
+    ((AUTO_ML_ALGORITHM, 0),),
+)
+
+AUTO_ML_ALGORITHM_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AMLAC,
+    0,
+    (_AMLAu,),
+    ((AUTO_ML_ALGORITHMS, {_sO: None, _s: None}),),
+)
+
+AUTO_ML_ALGORITHMS_CONFIG: StaticSchema = (
+    16,
+    n0,
+    _AMLACu,
+    0,
+    (_me,),
+    ((AUTO_ML_ALGORITHM_CONFIG, 0),),
+)
+
+CANDIDATE_NAME: StaticSchema = (3, n0, _CNa, 0)
+
+BACKTEST_RESULTS_LOCATION: StaticSchema = (3, n0, _BRL, 0)
+
+EXPLAINABILITY_LOCATION: StaticSchema = (3, n0, _EL, 0)
+
+MODEL_INSIGHTS_LOCATION: StaticSchema = (3, n0, _MILo, 0)
+
+CANDIDATE_ARTIFACT_LOCATIONS: StaticSchema = (
+    18,
+    n0,
+    _CAL,
+    0,
+    (_Ex, _MIod, _BR),
+    (
+        (EXPLAINABILITY_LOCATION, {_sO: None, _s: None}),
+        (MODEL_INSIGHTS_LOCATION, 0),
+        (BACKTEST_RESULTS_LOCATION, 0),
+    ),
+)
+
+AUTO_ML_METRIC_ENUM: StaticSchema = (
+    14,
+    n0,
+    _AMLME,
+    0,
+    (
+        _ACCURACY,
+        _MSE,
+        _F_,
+        _FM,
+        _AUC_,
+        _RMSE,
+        _BA,
+        _R_,
+        _RECALL,
+        _RM,
+        _PRECISION,
+        _PM,
+        _MAE,
+        _MAPE,
+        _MASE,
+        _WAPE,
+        _AWQL,
+    ),
+    (
+        (-1, {_sV: _Acc}),
+        (-1, {_sV: _MSE}),
+        (-1, {_sV: _F_}),
+        (-1, {_sV: _Fm}),
+        (-1, {_sV: _AUC_}),
+        (-1, {_sV: _RMSE}),
+        (-1, {_sV: _BAa}),
+        (-1, {_sV: _R_}),
+        (-1, {_sV: _Rec}),
+        (-1, {_sV: _RMe}),
+        (-1, {_sV: _Pre}),
+        (-1, {_sV: _PMr}),
+        (-1, {_sV: _MAE}),
+        (-1, {_sV: _MAPE}),
+        (-1, {_sV: _MASE}),
+        (-1, {_sV: _WAPE}),
+        (-1, {_sV: _AWQLv}),
+    ),
+)
+
+METRIC_SET_SOURCE: StaticSchema = (
+    14,
+    n0,
+    _MSS,
+    0,
+    (_TRAIN, _VALIDATION, _TEST),
+    ((-1, {_sV: _Tr}), (-1, {_sV: _Va}), (-1, {_sV: _Te})),
+)
+
+AUTO_ML_METRIC_EXTENDED_ENUM: StaticSchema = (
+    14,
+    n0,
+    _AMLMEE,
+    0,
+    (
+        _ACCURACY,
+        _MSE,
+        _F_,
+        _FM,
+        _AUC_,
+        _RMSE,
+        _MAE,
+        _R_,
+        _BA,
+        _PRECISION,
+        _PM,
+        _RECALL,
+        _RM,
+        _LLo,
+        _IL,
+        _MAPE,
+        _MASE,
+        _WAPE,
+        _AWQL,
+        _ROUGE,
+        _ROUGE_,
+        _ROUGEL,
+        _RS_,
+        _PERPLEXITY,
+        _VL,
+        _TL_,
+    ),
+    (
+        (-1, {_sV: _Acc}),
+        (-1, {_sV: _MSE}),
+        (-1, {_sV: _F_}),
+        (-1, {_sV: _Fm}),
+        (-1, {_sV: _AUC_}),
+        (-1, {_sV: _RMSE}),
+        (-1, {_sV: _MAE}),
+        (-1, {_sV: _R_}),
+        (-1, {_sV: _BAa}),
+        (-1, {_sV: _Pre}),
+        (-1, {_sV: _PMr}),
+        (-1, {_sV: _Rec}),
+        (-1, {_sV: _RMe}),
+        (-1, {_sV: _LLo}),
+        (-1, {_sV: _ILn}),
+        (-1, {_sV: _MAPE}),
+        (-1, {_sV: _MASE}),
+        (-1, {_sV: _WAPE}),
+        (-1, {_sV: _AWQLv}),
+        (-1, {_sV: _Ro}),
+        (-1, {_sV: _Rou}),
+        (-1, {_sV: _RLo}),
+        (-1, {_sV: _RLS}),
+        (-1, {_sV: _Per}),
+        (-1, {_sV: _VLa}),
+        (-1, {_sV: _TLr}),
+    ),
+)
+
+METRIC_DATUM: StaticSchema = (
+    18,
+    n0,
+    _MDetr,
+    0,
+    (_MNe, _SMN, _V, _Set),
+    (
+        (AUTO_ML_METRIC_ENUM, 0),
+        (AUTO_ML_METRIC_EXTENDED_ENUM, 0),
+        (lambda: schemas.FLOAT, 0),
+        (METRIC_SET_SOURCE, 0),
+    ),
+)
+
+METRIC_DATA_LIST: StaticSchema = (16, n0, _MDLe, 0, (_me,), ((METRIC_DATUM, 0),))
+
+CANDIDATE_PROPERTIES: StaticSchema = (
+    18,
+    n0,
+    _CP,
+    0,
+    (_CAL, _CM),
+    ((CANDIDATE_ARTIFACT_LOCATIONS, 0), (METRIC_DATA_LIST, 0)),
+)
+
+CANDIDATE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _CS,
+    0,
+    (_COMPLETED, _IP, _FAILED, _STOPPED, _STOPPING),
+    (
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _IPn}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _Sto}),
+    ),
+)
+
+CANDIDATE_STEP_ARN: StaticSchema = (3, n0, _CSA, 0)
+
+CANDIDATE_STEP_NAME: StaticSchema = (3, n0, _CSN, 0)
+
+CANDIDATE_STEP_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CST,
+    0,
+    (_TRAINING, _TRANSFORM, _PROCESSING),
+    ((-1, {_sV: _AWSSMTJ}), (-1, {_sV: _AWSSMTJa}), (-1, {_sV: _AWSSMPJ})),
+)
+
+AUTO_ML_CANDIDATE_STEP: StaticSchema = (
+    18,
+    n0,
+    _AMLCS,
+    0,
+    (_CST, _CSA, _CSN),
+    (
+        (CANDIDATE_STEP_TYPE, {_sO: None, _s: None}),
+        (CANDIDATE_STEP_ARN, {_sO: None, _s: None}),
+        (CANDIDATE_STEP_NAME, {_sO: None, _s: None}),
+    ),
+)
+
+CANDIDATE_STEPS: StaticSchema = (
+    16,
+    n0,
+    _CSa,
+    0,
+    (_me,),
+    ((AUTO_ML_CANDIDATE_STEP, 0),),
+)
 
 AUTO_ML_FAILURE_REASON: StaticSchema = (3, n0, _AMLFR, 0)
+
+AUTO_ML_JOB_OBJECTIVE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _AMLJOT,
+    0,
+    (_MAXIMIZE, _MINIMIZE),
+    ((-1, {_sV: _Max}), (-1, {_sV: _Min})),
+)
+
+METRIC_VALUE: StaticSchema = (9, n0, _MV, 0)
+
+FINAL_AUTO_ML_JOB_OBJECTIVE_METRIC: StaticSchema = (
+    18,
+    n0,
+    _FAMLJOM,
+    0,
+    (_T, _MNe, _V, _SMN),
+    (
+        (AUTO_ML_JOB_OBJECTIVE_TYPE, 0),
+        (AUTO_ML_METRIC_ENUM, {_sO: None, _s: None}),
+        (METRIC_VALUE, {_sO: None, _s: None}),
+        (AUTO_ML_METRIC_ENUM, 0),
+    ),
+)
+
+AUTO_ML_PROCESSING_UNIT: StaticSchema = (
+    14,
+    n0,
+    _AMLPU,
+    0,
+    (_CPU, _GPU),
+    ((-1, {_sV: _CPU}), (-1, {_sV: _GPU})),
+)
+
+AUTO_ML_CONTAINER_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _AMLCD,
+    0,
+    (_Im, _MDU, _En),
+    (
+        (lambda: schemas.CONTAINER_IMAGE, {_sO: None, _s: None}),
+        (lambda: schemas.URL, {_sO: None, _s: None}),
+        (lambda: schemas.ENVIRONMENT_MAP, 0),
+    ),
+)
+
+AUTO_ML_CONTAINER_DEFINITIONS: StaticSchema = (
+    16,
+    n0,
+    _AMLCDu,
+    0,
+    (_me,),
+    ((AUTO_ML_CONTAINER_DEFINITION, 0),),
+)
+
+AUTO_ML_INFERENCE_CONTAINER_DEFINITIONS: StaticSchema = (
+    17,
+    n0,
+    _AMLICD,
+    0,
+    (_k, _v),
+    ((AUTO_ML_PROCESSING_UNIT, 0), (AUTO_ML_CONTAINER_DEFINITIONS, 0)),
+)
+
+OBJECTIVE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _OS,
+    0,
+    (_Suc, _Pe, _F),
+    ((-1, {_sV: _Suc}), (-1, {_sV: _Pe}), (-1, {_sV: _F})),
+)
+
+AUTO_ML_CANDIDATE: StaticSchema = (
+    18,
+    n0,
+    _AMLC,
+    0,
+    (_CNa, _FAMLJOM, _OS, _CSa, _CS, _ICnf, _CT, _ETn, _LMT, _FR, _CP, _ICD),
+    (
+        (CANDIDATE_NAME, {_sO: None, _s: None}),
+        (FINAL_AUTO_ML_JOB_OBJECTIVE_METRIC, 0),
+        (OBJECTIVE_STATUS, {_sO: None, _s: None}),
+        (CANDIDATE_STEPS, {_sO: None, _s: None}),
+        (CANDIDATE_STATUS, {_sO: None, _s: None}),
+        (AUTO_ML_CONTAINER_DEFINITIONS, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (AUTO_ML_FAILURE_REASON, 0),
+        (CANDIDATE_PROPERTIES, 0),
+        (AUTO_ML_INFERENCE_CONTAINER_DEFINITIONS, 0),
+    ),
+)
+
+AUTO_ML_CANDIDATE_GENERATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AMLCGC,
+    0,
+    (_FSSU, _ACl),
+    ((lambda: schemas.S3_URI, 0), (AUTO_ML_ALGORITHMS_CONFIG, 0)),
+)
+
+AUTO_ML_CANDIDATES: StaticSchema = (
+    16,
+    n0,
+    _AMLCu,
+    0,
+    (_me,),
+    ((AUTO_ML_CANDIDATE, 0),),
+)
+
+AUTO_ML_CHANNEL_TYPE: StaticSchema = (
+    14,
+    n0,
+    _AMLCT,
+    0,
+    (_TRAINING, _VALIDATION),
+    ((-1, {_sV: _tr}), (-1, {_sV: _va})),
+)
 
 AUTO_MLS3_DATA_TYPE: StaticSchema = (
     14,
@@ -339,7 +1216,7 @@ AUTO_ML_CHANNEL: StaticSchema = (
         (lambda: schemas.COMPRESSION_TYPE, 0),
         (TARGET_ATTRIBUTE_NAME, {_sO: None, _s: None}),
         (lambda: schemas.CONTENT_TYPE, 0),
-        (lambda: schemas.AUTO_ML_CHANNEL_TYPE, 0),
+        (AUTO_ML_CHANNEL_TYPE, 0),
         (SAMPLE_WEIGHT_ATTRIBUTE_NAME, 0),
     ),
 )
@@ -405,7 +1282,7 @@ AUTO_ML_JOB_CHANNEL: StaticSchema = (
     0,
     (_CTh, _CTon, _CTom, _DS),
     (
-        (lambda: schemas.AUTO_ML_CHANNEL_TYPE, 0),
+        (AUTO_ML_CHANNEL_TYPE, 0),
         (lambda: schemas.CONTENT_TYPE, 0),
         (lambda: schemas.COMPRESSION_TYPE, 0),
         (AUTO_ML_DATA_SOURCE, 0),
@@ -462,7 +1339,7 @@ AUTO_ML_JOB_CONFIG: StaticSchema = (
     (
         (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
         (AUTO_ML_SECURITY_CONFIG, 0),
-        (lambda: schemas.AUTO_ML_CANDIDATE_GENERATION_CONFIG, 0),
+        (AUTO_ML_CANDIDATE_GENERATION_CONFIG, 0),
         (AUTO_ML_DATA_SPLIT_CONFIG, 0),
         (AUTO_ML_MODE, 0),
     ),
@@ -482,8 +1359,8 @@ AUTO_ML_JOB_OBJECTIVE: StaticSchema = (
     n0,
     _AMLJO,
     0,
-    (_MN,),
-    ((lambda: schemas.AUTO_ML_METRIC_ENUM, {_sO: None, _s: None}),),
+    (_MNe,),
+    ((AUTO_ML_METRIC_ENUM, {_sO: None, _s: None}),),
 )
 
 AUTO_ML_JOB_SECONDARY_STATUS: StaticSchema = (
@@ -635,7 +1512,7 @@ CANDIDATE_GENERATION_CONFIG: StaticSchema = (
     _CGC,
     0,
     (_ACl,),
-    ((lambda: schemas.AUTO_ML_ALGORITHMS_CONFIG, 0),),
+    ((AUTO_ML_ALGORITHMS_CONFIG, 0),),
 )
 
 GENERATE_CANDIDATE_DEFINITIONS_ONLY: StaticSchema = (2, n0, _GCDO, 0)
@@ -650,279 +1527,7 @@ PROBLEM_TYPE: StaticSchema = (
         _MC__________________________________________________________________________________________,
         _REGRESSION,
     ),
-    ((-1, {_sV: _BCi}), (-1, {_sV: _MCu}), (-1, {_sV: _Reg})),
-)
-
-TABULAR_JOB_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TJC,
-    0,
-    (_CGC, _CCom, _FSSU, _Mo, _GCDO, _PTro, _TANa, _SWAN),
-    (
-        (CANDIDATE_GENERATION_CONFIG, 0),
-        (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
-        (lambda: schemas.S3_URI, 0),
-        (AUTO_ML_MODE, 0),
-        (GENERATE_CANDIDATE_DEFINITIONS_ONLY, 0),
-        (PROBLEM_TYPE, 0),
-        (TARGET_ATTRIBUTE_NAME, {_sO: None, _s: None}),
-        (SAMPLE_WEIGHT_ATTRIBUTE_NAME, 0),
-    ),
-)
-
-CONTENT_COLUMN: StaticSchema = (3, n0, _CCon, 0)
-
-TARGET_LABEL_COLUMN: StaticSchema = (3, n0, _TLC, 0)
-
-TEXT_CLASSIFICATION_JOB_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TCJC,
-    0,
-    (_CCom, _CCon, _TLC),
-    (
-        (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
-        (CONTENT_COLUMN, {_sO: None, _s: None}),
-        (TARGET_LABEL_COLUMN, {_sO: None, _s: None}),
-    ),
-)
-
-BASE_MODEL_NAME: StaticSchema = (3, n0, _BMN, 0)
-
-TEXT_GENERATION_HYPER_PARAMETER_KEY: StaticSchema = (3, n0, _TGHPK, 0)
-
-TEXT_GENERATION_HYPER_PARAMETER_VALUE: StaticSchema = (3, n0, _TGHPV, 0)
-
-TEXT_GENERATION_HYPER_PARAMETERS: StaticSchema = (
-    17,
-    n0,
-    _TGHP,
-    0,
-    (_k, _v),
-    (
-        (TEXT_GENERATION_HYPER_PARAMETER_KEY, 0),
-        (TEXT_GENERATION_HYPER_PARAMETER_VALUE, 0),
-    ),
-)
-
-TEXT_GENERATION_JOB_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TGJC,
-    0,
-    (_CCom, _BMN, _TGHP, _MAC),
-    (
-        (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
-        (BASE_MODEL_NAME, 0),
-        (TEXT_GENERATION_HYPER_PARAMETERS, 0),
-        (lambda: schemas.MODEL_ACCESS_CONFIG, 0),
-    ),
-)
-
-FORECAST_FREQUENCY: StaticSchema = (3, n0, _FFo, 0)
-
-FORECAST_HORIZON: StaticSchema = (7, n0, _FH, 0)
-
-FORECAST_QUANTILE: StaticSchema = (3, n0, _FQ, 0)
-
-FORECAST_QUANTILES: StaticSchema = (16, n0, _FQo, 0, (_me,), ((FORECAST_QUANTILE, 0),))
-
-COUNTRY_CODE: StaticSchema = (3, n0, _CCou, 0)
-
-HOLIDAY_CONFIG_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _HCAo,
-    0,
-    (_CCou,),
-    ((COUNTRY_CODE, 0),),
-)
-
-HOLIDAY_CONFIG: StaticSchema = (
-    16,
-    n0,
-    _HC,
-    0,
-    (_me,),
-    ((HOLIDAY_CONFIG_ATTRIBUTES, 0),),
-)
-
-GROUPING_ATTRIBUTE_NAME: StaticSchema = (3, n0, _GAN, 0)
-
-GROUPING_ATTRIBUTE_NAMES: StaticSchema = (
-    16,
-    n0,
-    _GANr,
-    0,
-    (_me,),
-    ((GROUPING_ATTRIBUTE_NAME, 0),),
-)
-
-ITEM_IDENTIFIER_ATTRIBUTE_NAME: StaticSchema = (3, n0, _IIAN, 0)
-
-TIMESTAMP_ATTRIBUTE_NAME: StaticSchema = (3, n0, _TANi, 0)
-
-TIME_SERIES_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TSC,
-    0,
-    (_TANa, _TANi, _IIAN, _GANr),
-    (
-        (TARGET_ATTRIBUTE_NAME, {_sO: None, _s: None}),
-        (TIMESTAMP_ATTRIBUTE_NAME, {_sO: None, _s: None}),
-        (ITEM_IDENTIFIER_ATTRIBUTE_NAME, {_sO: None, _s: None}),
-        (GROUPING_ATTRIBUTE_NAMES, 0),
-    ),
-)
-
-FILLING_TYPE: StaticSchema = (
-    14,
-    n0,
-    _FT,
-    0,
-    (_Fro, _Mid, _Ba, _Fu, _FVr, _MVi, _BV, _FVu),
-    (
-        (-1, {_sV: _fr}),
-        (-1, {_sV: _mid}),
-        (-1, {_sV: _ba}),
-        (-1, {_sV: _fu}),
-        (-1, {_sV: _fv}),
-        (-1, {_sV: _mv}),
-        (-1, {_sV: _bv}),
-        (-1, {_sV: _fv_}),
-    ),
-)
-
-FILLING_TRANSFORMATION_VALUE: StaticSchema = (3, n0, _FTV, 0)
-
-FILLING_TRANSFORMATION_MAP: StaticSchema = (
-    17,
-    n0,
-    _FTM,
-    0,
-    (_k, _v),
-    ((FILLING_TYPE, 0), (FILLING_TRANSFORMATION_VALUE, 0)),
-)
-
-FILLING_TRANSFORMATIONS: StaticSchema = (
-    17,
-    n0,
-    _FTi,
-    0,
-    (_k, _v),
-    (
-        (lambda: schemas.TRANSFORMATION_ATTRIBUTE_NAME, 0),
-        (FILLING_TRANSFORMATION_MAP, 0),
-    ),
-)
-
-TIME_SERIES_TRANSFORMATIONS: StaticSchema = (
-    18,
-    n0,
-    _TST,
-    0,
-    (_Fill, _Ag),
-    ((FILLING_TRANSFORMATIONS, 0), (lambda: schemas.AGGREGATION_TRANSFORMATIONS, 0)),
-)
-
-TIME_SERIES_FORECASTING_JOB_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TSFJC,
-    0,
-    (_FSSU, _CCom, _FFo, _FH, _FQo, _Tra, _TSC, _HC, _CGC),
-    (
-        (lambda: schemas.S3_URI, 0),
-        (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
-        (FORECAST_FREQUENCY, {_sO: None, _s: None}),
-        (FORECAST_HORIZON, {_sO: None, _s: None}),
-        (FORECAST_QUANTILES, 0),
-        (TIME_SERIES_TRANSFORMATIONS, 0),
-        (TIME_SERIES_CONFIG, {_sO: None, _s: None}),
-        (HOLIDAY_CONFIG, 0),
-        (CANDIDATE_GENERATION_CONFIG, 0),
-    ),
-)
-
-AUTO_ML_PROBLEM_TYPE_CONFIG: StaticSchema = (
-    19,
-    n0,
-    _AMLPTC,
-    0,
-    (_ICJC, _TCJC, _TSFJC, _TJC, _TGJC),
-    (
-        (IMAGE_CLASSIFICATION_JOB_CONFIG, 0),
-        (TEXT_CLASSIFICATION_JOB_CONFIG, 0),
-        (TIME_SERIES_FORECASTING_JOB_CONFIG, 0),
-        (TABULAR_JOB_CONFIG, 0),
-        (TEXT_GENERATION_JOB_CONFIG, 0),
-    ),
-)
-
-AUTO_ML_PROBLEM_TYPE_CONFIG_NAME: StaticSchema = (
-    14,
-    n0,
-    _AMLPTCN,
-    0,
-    (_IC_, _TC, _TF, _TABULAR, _TG),
-    (
-        (-1, {_sV: _ICm}),
-        (-1, {_sV: _TCe}),
-        (-1, {_sV: _TSF}),
-        (-1, {_sV: _Tab}),
-        (-1, {_sV: _TGe}),
-    ),
-)
-
-TABULAR_RESOLVED_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _TRA,
-    0,
-    (_PTro,),
-    ((PROBLEM_TYPE, 0),),
-)
-
-TEXT_GENERATION_RESOLVED_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _TGRA,
-    0,
-    (_BMN,),
-    ((BASE_MODEL_NAME, 0),),
-)
-
-AUTO_ML_PROBLEM_TYPE_RESOLVED_ATTRIBUTES: StaticSchema = (
-    19,
-    n0,
-    _AMLPTRA,
-    0,
-    (_TRA, _TGRA),
-    ((TABULAR_RESOLVED_ATTRIBUTES, 0), (TEXT_GENERATION_RESOLVED_ATTRIBUTES, 0)),
-)
-
-AUTO_ML_RESOLVED_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _AMLRA,
-    0,
-    (_AMLJO, _CCom, _AMLPTRA),
-    (
-        (AUTO_ML_JOB_OBJECTIVE, 0),
-        (AUTO_ML_JOB_COMPLETION_CRITERIA, 0),
-        (AUTO_ML_PROBLEM_TYPE_RESOLVED_ATTRIBUTES, 0),
-    ),
-)
-
-AUTO_ML_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _AMLSB,
-    0,
-    (_NAME, _CT__, _STATUS),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S})),
+    ((-1, {_sV: _BCi}), (-1, {_sV: _MCu}), (-1, {_sV: _Regr})),
 )
 
 AUTO_ML_SORT_ORDER: StaticSchema = (
@@ -934,322 +1539,71 @@ AUTO_ML_SORT_ORDER: StaticSchema = (
     ((-1, {_sV: _As}), (-1, {_sV: _Des})),
 )
 
-PARAMETER_KEY: StaticSchema = (3, n0, _PK, 0)
+CLUSTER_NODE_LOGICAL_ID: StaticSchema = (3, n0, _CNLI, 0)
 
-AUTO_PARAMETER: StaticSchema = (
-    18,
-    n0,
-    _APu,
-    0,
-    (_Na, _VH),
-    (
-        (PARAMETER_KEY, {_sO: None, _s: None}),
-        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
-    ),
-)
-
-AUTO_PARAMETERS: StaticSchema = (16, n0, _APut, 0, (_me,), ((AUTO_PARAMETER, 0),))
-
-AUTOTUNE_MODE: StaticSchema = (14, n0, _AMut, 0, (_ENABLED,), ((-1, {_sV: _E}),))
-
-AUTOTUNE: StaticSchema = (
-    18,
-    n0,
-    _Au,
-    0,
-    (_Mo,),
-    ((AUTOTUNE_MODE, {_sO: None, _s: None}),),
-)
-
-AVAILABILITY_ZONE_BALANCE_ENFORCEMENT_MODE: StaticSchema = (
+CLUSTER_INSTANCE_STATUS: StaticSchema = (
     14,
     n0,
-    _AZBEM,
+    _CIS,
     0,
-    (_PERMISSIVE,),
-    ((-1, {_sV: _PERMISSIVE}),),
-)
-
-AVAILABILITY_ZONE_BALANCE_MAX_IMBALANCE: StaticSchema = (7, n0, _AZBMI, 0)
-
-RELEASE_NOTES_LIST: StaticSchema = (
-    16,
-    n0,
-    _RNL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING1024, 0),),
-)
-
-AVAILABLE_UPGRADE: StaticSchema = (
-    18,
-    n0,
-    _AUv,
-    0,
-    (_Ve, _RNe),
-    ((lambda: schemas.MAJOR_MINOR_VERSION, 0), (RELEASE_NOTES_LIST, 0)),
-)
-
-BATCH_ADD_CLUSTER_NODES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _BACNI,
-    {_sSI: _cBACNR, _sm: None},
-    (_CNl, _CTl, _NTA),
+    (_RUNNING, _FAILURE, _PENDING, _SD_, _SU_, _DHCIP, _NF, _DIP, _AIP),
     (
-        (lambda: schemas.CLUSTER_NAME_OR_ARN, 1),
-        (lambda: schemas.STRING, {_sO: None, _sT: None}),
-        (lambda: schemas.ADD_CLUSTER_NODE_SPECIFICATION_LIST, {_sO: None, _s: None}),
+        (-1, {_sV: _Ru}),
+        (-1, {_sV: _Fa}),
+        (-1, {_sV: _Pe}),
+        (-1, {_sV: _SDh}),
+        (-1, {_sV: _SUy}),
+        (-1, {_sV: _DHCIPe}),
+        (-1, {_sV: _NFo}),
+        (-1, {_sV: _DIPe}),
+        (-1, {_sV: _AIPt}),
     ),
 )
 
-BATCH_ADD_CLUSTER_NODES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _BACNO,
-    {_sSI: _cBACNRo, _smi: None},
-    (_Succ, _F),
-    (
-        (lambda: NODE_ADDITION_RESULT_LIST, 1),
-        (lambda: BATCH_ADD_CLUSTER_NODES_ERROR_LIST, 1),
-    ),
-)
+CLUSTER_OPERATION_ID: StaticSchema = (3, n0, _COI, 0)
 
-BATCH_ADD_CLUSTER_NODES: StaticOperationSchema = (
-    23,
-    n0,
-    _BACN,
-    0,
-    BATCH_ADD_CLUSTER_NODES_INPUT,
-    BATCH_ADD_CLUSTER_NODES_OUTPUT,
-    (lambda: schemas.RESOURCE_LIMIT_EXCEEDED, lambda: schemas.RESOURCE_NOT_FOUND),
-)
-
-BATCH_ADD_CLUSTER_NODES_ERROR_CODE: StaticSchema = (
+DEEP_HEALTH_CHECK_TYPE: StaticSchema = (
     14,
     n0,
-    _BACNEC,
+    _DHCT,
     0,
-    (_IGNF, _IIGS, _IAZ, _IIT),
-    ((-1, {_sV: _IGNFn}), (-1, {_sV: _IIGSn}), (-1, {_sV: _IAZn}), (-1, {_sV: _IITn})),
+    (_IS_, _IC___, _MNTV),
+    ((-1, {_sV: _ISns}), (-1, {_sV: _ICns}), (-1, {_sV: _MNTVu})),
 )
 
-BATCH_ADD_FAILURE_COUNT: StaticSchema = (7, n0, _BAFC, 0)
-
-BATCH_ADD_CLUSTER_NODES_ERROR: StaticSchema = (
-    18,
-    n0,
-    _BACNE,
-    0,
-    (_IGN, _EC, _FC, _AZ, _ITn, _Me),
-    (
-        (lambda: schemas.INSTANCE_GROUP_NAME, 1),
-        (BATCH_ADD_CLUSTER_NODES_ERROR_CODE, 1),
-        (BATCH_ADD_FAILURE_COUNT, 1),
-        (lambda: schemas.CLUSTER_AVAILABILITY_ZONES, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPES, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-BATCH_ADD_CLUSTER_NODES_ERROR_LIST: StaticSchema = (
-    16,
-    n0,
-    _BACNEL,
-    0,
-    (_me,),
-    ((BATCH_ADD_CLUSTER_NODES_ERROR, 0),),
-)
-
-NODE_ADDITION_RESULT: StaticSchema = (
-    18,
-    n0,
-    _NAR,
-    0,
-    (_NLI, _IGN, _S, _AZ, _ITn),
-    (
-        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, 1),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 1),
-        (lambda: schemas.CLUSTER_INSTANCE_STATUS, 1),
-        (lambda: schemas.CLUSTER_AVAILABILITY_ZONES, 0),
-        (lambda: schemas.CLUSTER_INSTANCE_TYPES, 0),
-    ),
-)
-
-NODE_ADDITION_RESULT_LIST: StaticSchema = (
-    16,
-    n0,
-    _NARL,
-    0,
-    (_me,),
-    ((NODE_ADDITION_RESULT, 0),),
-)
-
-BATCH_DELETE_CLUSTER_NODES_ERROR_CODE: StaticSchema = (
+SCHEDULER_RESOURCE_STATUS: StaticSchema = (
     14,
     n0,
-    _BDCNEC,
+    _SRS,
     0,
-    (_NINF, _INS, _NIIU),
-    ((-1, {_sV: _NINFo}), (-1, {_sV: _INSn}), (-1, {_sV: _NIIUo})),
-)
-
-BATCH_DELETE_CLUSTER_NODE_LOGICAL_IDS_ERROR: StaticSchema = (
-    18,
-    n0,
-    _BDCNLIE,
-    0,
-    (_Cod, _Me, _NLI),
     (
-        (BATCH_DELETE_CLUSTER_NODES_ERROR_CODE, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, {_sO: None, _s: None}),
+        _CREATING,
+        _CF_,
+        _CRF_,
+        _CREATED,
+        _UPDATING,
+        _UF,
+        _URF,
+        _UPDATED,
+        _DELETING,
+        _DF__,
+        _DRF,
+        _DELETED,
+    ),
+    (
+        (-1, {_sV: _Cr}),
+        (-1, {_sV: _CFr}),
+        (-1, {_sV: _CRFr}),
+        (-1, {_sV: _Cre}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _UFp}),
+        (-1, {_sV: _URFp}),
+        (-1, {_sV: _Upd}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _DFel}),
+        (-1, {_sV: _DRFe}),
+        (-1, {_sV: _Dele}),
     ),
 )
 
-BATCH_DELETE_CLUSTER_NODE_LOGICAL_IDS_ERROR_LIST: StaticSchema = (
-    16,
-    n0,
-    _BDCNLIEL,
-    0,
-    (_me,),
-    ((BATCH_DELETE_CLUSTER_NODE_LOGICAL_IDS_ERROR, 0),),
-)
-
-CLUSTER_NODE_IDS: StaticSchema = (
-    16,
-    n0,
-    _CNIl,
-    0,
-    (_me,),
-    ((lambda: schemas.CLUSTER_NODE_ID, 0),),
-)
-
-CLUSTER_NODE_LOGICAL_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _CNLIL,
-    0,
-    (_me,),
-    ((lambda: schemas.CLUSTER_NODE_LOGICAL_ID, 0),),
-)
-
-BATCH_DELETE_CLUSTER_NODES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _BDCNI,
-    {_sSI: _cBDCNR, _sm: None},
-    (_CNl, _NIo, _NLIo),
-    (
-        (lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
-        (CLUSTER_NODE_IDS, {_sO: None}),
-        (CLUSTER_NODE_LOGICAL_ID_LIST, {_sO: None}),
-    ),
-)
-
-BATCH_DELETE_CLUSTER_NODES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _BDCNO,
-    {_sSI: _cBDCNRo, _smi: None},
-    (_F, _Succ, _FNLI, _SNLI),
-    (
-        (lambda: BATCH_DELETE_CLUSTER_NODES_ERROR_LIST, 0),
-        (CLUSTER_NODE_IDS, 0),
-        (BATCH_DELETE_CLUSTER_NODE_LOGICAL_IDS_ERROR_LIST, 0),
-        (CLUSTER_NODE_LOGICAL_ID_LIST, 0),
-    ),
-)
-
-BATCH_DELETE_CLUSTER_NODES: StaticOperationSchema = (
-    23,
-    n0,
-    _BDCN,
-    0,
-    BATCH_DELETE_CLUSTER_NODES_INPUT,
-    BATCH_DELETE_CLUSTER_NODES_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-BATCH_DELETE_CLUSTER_NODES_ERROR: StaticSchema = (
-    18,
-    n0,
-    _BDCNE,
-    0,
-    (_Cod, _Me, _NI),
-    (
-        (BATCH_DELETE_CLUSTER_NODES_ERROR_CODE, {_sO: None, _s: None}),
-        (3, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_NODE_ID, {_sO: None, _s: None}),
-    ),
-)
-
-BATCH_DELETE_CLUSTER_NODES_ERROR_LIST: StaticSchema = (
-    16,
-    n0,
-    _BDCNEL,
-    0,
-    (_me,),
-    ((BATCH_DELETE_CLUSTER_NODES_ERROR, 0),),
-)
-
-MODEL_PACKAGE_ARN_LIST: StaticSchema = (
-    16,
-    n0,
-    _MPAL,
-    0,
-    (_me,),
-    ((lambda: schemas.MODEL_PACKAGE_ARN, 0),),
-)
-
-BATCH_DESCRIBE_MODEL_PACKAGE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _BDMPI,
-    {_sm: None},
-    (_MPAL,),
-    ((MODEL_PACKAGE_ARN_LIST, {_sO: None, _s: None}),),
-)
-
-BATCH_DESCRIBE_MODEL_PACKAGE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _BDMPO,
-    {_smi: None},
-    (_MPSo, _BDMPEM),
-    (
-        (lambda: schemas.MODEL_PACKAGE_SUMMARIES, 0),
-        (lambda: BATCH_DESCRIBE_MODEL_PACKAGE_ERROR_MAP, 0),
-    ),
-)
-
-BATCH_DESCRIBE_MODEL_PACKAGE: StaticOperationSchema = (
-    23,
-    n0,
-    _BDMP,
-    0,
-    BATCH_DESCRIBE_MODEL_PACKAGE_INPUT,
-    BATCH_DESCRIBE_MODEL_PACKAGE_OUTPUT,
-    (),
-)
-
-BATCH_DESCRIBE_MODEL_PACKAGE_ERROR: StaticSchema = (
-    18,
-    n0,
-    _BDMPE,
-    0,
-    (_EC, _ERr),
-    (
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-    ),
-)
-
-BATCH_DESCRIBE_MODEL_PACKAGE_ERROR_MAP: StaticSchema = (
-    17,
-    n0,
-    _BDMPEM,
-    0,
-    (_k, _v),
-    ((lambda: schemas.MODEL_PACKAGE_ARN, 0), (BATCH_DESCRIBE_MODEL_PACKAGE_ERROR, 0)),
-)
+LINEAGE_GROUP_ARN: StaticSchema = (3, n0, _LGAi, 0)

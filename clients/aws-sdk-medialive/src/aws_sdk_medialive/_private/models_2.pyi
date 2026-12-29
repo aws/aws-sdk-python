@@ -14,10 +14,6 @@ from ..models import (
     AbWatermarkingCustomProfileDict,
     AbWatermarkingVmaskProfile,
     AbWatermarkingVmaskProfileDict,
-    ArchiveGroupSettings,
-    ArchiveGroupSettingsDict,
-    ArchiveOutputSettings,
-    ArchiveOutputSettingsDict,
     AudioSelector,
     AudioSelectorDict,
     CaptionLanguageMapping,
@@ -30,64 +26,42 @@ from ..models import (
     CloudWatchAlarmTemplateGroupSummary,
     CloudWatchAlarmTemplateSummary,
     ClusterAlert,
-    CmafIngestGroupSettings,
-    CmafIngestGroupSettingsDict,
-    CmafIngestOutputSettings,
-    CmafIngestOutputSettingsDict,
     DescribeChannelPlacementGroupSummary,
     DescribeClusterSummary,
     DescribeNetworkSummary,
     DescribeNodeSummary,
-    DisabledLockingSettings,
-    DisabledLockingSettingsDict,
     DvbNitSettings,
     DvbNitSettingsDict,
     DvbSdtSettings,
     DvbSdtSettingsDict,
     DvbTdtSettings,
     DvbTdtSettingsDict,
-    EpochLockingSettings,
-    EpochLockingSettingsDict,
     EventBridgeRuleTemplateGroupSummary,
     EventBridgeRuleTemplateSummary,
     FollowerChannelSettings,
     FollowerChannelSettingsDict,
-    FrameCaptureGroupSettings,
-    FrameCaptureGroupSettingsDict,
-    FrameCaptureOutputSettings,
-    FrameCaptureOutputSettingsDict,
-    HlsGroupSettings,
-    HlsGroupSettingsDict,
     HlsInputSettings,
     HlsInputSettingsDict,
-    HlsOutputSettings,
-    HlsOutputSettingsDict,
     HtmlMotionGraphicsSettings,
     HtmlMotionGraphicsSettingsDict,
     Input,
     InputClippingSettings,
     InputClippingSettingsDict,
-    PipelineLockingSettings,
-    PipelineLockingSettingsDict,
-    PipelinePauseStateSettings,
-    PipelinePauseStateSettingsDict,
+    OutputGroupSettings,
+    OutputGroupSettingsDict,
+    OutputLocationRef,
+    OutputLocationRefDict,
+    OutputSettings,
+    OutputSettingsDict,
     PrimaryChannelSettings,
     PrimaryChannelSettingsDict,
     Reservation,
     ReservationResourceSpecification,
-    RtmpGroupSettings,
-    RtmpGroupSettingsDict,
-    RtmpOutputSettings,
-    RtmpOutputSettingsDict,
     SdiSourceSummary,
     ServiceError,
     SignalMapSummary,
-    SrtGroupSettings,
-    SrtGroupSettingsDict,
     SrtOutputDestinationSettings,
     SrtOutputDestinationSettingsDict,
-    SrtOutputSettings,
-    SrtOutputSettingsDict,
     StaticKeySettings,
     StaticKeySettingsDict,
     TemporalFilterSettings,
@@ -95,14 +69,280 @@ from ..models import (
     TimecodeBurninSettings,
     TimecodeBurninSettingsDict,
     TransferringInputDeviceSummary,
-    UdpGroupSettings,
-    UdpGroupSettingsDict,
-    UdpOutputSettings,
-    UdpOutputSettingsDict,
     VideoSelector,
     VideoSelectorDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class InputDestination(_SerdeShape):
+    """The settings for a PUSH type input."""
+
+    ip: str | None = ...
+    """
+    The system-generated static IP address of endpoint. It remains fixed for
+    the lifetime of the input.
+    """
+    port: str | None = ...
+    """The port number for the input."""
+    url: str | None = ...
+    """This represents the endpoint that the customer stream will be pushed to."""
+    vpc: InputDestinationVpc | None = ...
+    """The properties for a VPC type input destination."""
+    network: str | None = ...
+    """The ID of the attached network."""
+    network_routes: list[InputDestinationRoute] | None = ...
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+
+@dataclass(kw_only=True)
+class InputDestinationRequest(_SerdeShape):
+    """Endpoint settings for a PUSH type input."""
+
+    stream_name: str | None = ...
+    """A unique name for the location the RTMP stream is being pushed to."""
+    network: str | None = ...
+    """
+    If the push input has an input location of ON-PREM, ID the ID of the
+    attached network.
+    """
+    network_routes: list[InputRequestDestinationRoute] | None = ...
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+    static_ip_address: str | None = ...
+    """
+    If the push input has an input location of ON-PREM it's optional to
+    specify what the ip address of the input is going to be on the customer
+    local network.
+    """
+
+class InputDestinationRequestDict(TypedDict, total=False):
+    """Dictionary form of `InputDestinationRequest`."""
+
+    stream_name: str | None
+    """A unique name for the location the RTMP stream is being pushed to."""
+    network: str | None
+    """
+    If the push input has an input location of ON-PREM, ID the ID of the
+    attached network.
+    """
+    network_routes: (
+        Sequence[InputRequestDestinationRoute | InputRequestDestinationRouteDict] | None
+    )
+    """
+    If the push input has an input location of ON-PREM it's a requirement
+    to specify what the route of the input is going to be on the customer
+    local network.
+    """
+    static_ip_address: str | None
+    """
+    If the push input has an input location of ON-PREM it's optional to
+    specify what the ip address of the input is going to be on the customer
+    local network.
+    """
+
+@dataclass(kw_only=True)
+class InputDestinationRoute(_SerdeShape):
+    """A network route configuration."""
+
+    cidr: str | None = ...
+    """The CIDR of the route."""
+    gateway: str | None = ...
+    """An optional gateway for the route."""
+
+@dataclass(kw_only=True)
+class InputDestinationVpc(_SerdeShape):
+    """The properties for a VPC type input destination."""
+
+    availability_zone: str | None = ...
+    """The availability zone of the Input destination."""
+    network_interface_id: str | None = ...
+    """The network interface ID of the Input destination in the VPC."""
+
+class InputDeviceActiveInput(UnknownEnumMixin, StrEnum):
+    """The source at the input device that is currently active."""
+
+    HDMI = "HDMI"
+    SDI = "SDI"
+
+class InputDeviceCodec(UnknownEnumMixin, StrEnum):
+    """The codec to use on the video that the device produces."""
+
+    HEVC = "HEVC"
+    AVC = "AVC"
+
+@dataclass(kw_only=True)
+class InputDeviceConfigurableAudioChannelPairConfig(_SerdeShape):
+    """
+    One audio configuration that specifies the format for one audio pair
+    that the device produces as output.
+    """
+
+    id: int | None = ...
+    """The ID for one audio pair configuration, a value from 1 to 8."""
+    profile: str | None = ...
+    """
+    The profile to set for one audio pair configuration. Choose an
+    enumeration value. Each value describes one audio configuration using
+    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
+    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
+    case the device won't produce audio for this pair.
+    """
+
+class InputDeviceConfigurableAudioChannelPairConfigDict(TypedDict, total=False):
+    """Dictionary form of `InputDeviceConfigurableAudioChannelPairConfig`."""
+
+    id: int | None
+    """The ID for one audio pair configuration, a value from 1 to 8."""
+    profile: str | None
+    """
+    The profile to set for one audio pair configuration. Choose an
+    enumeration value. Each value describes one audio configuration using
+    the format (rate control algorithm)-(codec)_(quality)-(bitrate in
+    bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
+    case the device won't produce audio for this pair.
+    """
+
+class InputDeviceConfigurableAudioChannelPairProfile(UnknownEnumMixin, StrEnum):
+    """
+    Property of InputDeviceConfigurableAudioChannelPairConfig, which
+    configures one audio channel that the device produces.
+    """
+
+    DISABLED = "DISABLED"
+    VBR_AAC_HHE_16000 = "VBR-AAC_HHE-16000"
+    VBR_AAC_HE_64000 = "VBR-AAC_HE-64000"
+    VBR_AAC_LC_128000 = "VBR-AAC_LC-128000"
+    CBR_AAC_HQ_192000 = "CBR-AAC_HQ-192000"
+    CBR_AAC_HQ_256000 = "CBR-AAC_HQ-256000"
+    CBR_AAC_HQ_384000 = "CBR-AAC_HQ-384000"
+    CBR_AAC_HQ_512000 = "CBR-AAC_HQ-512000"
+
+@dataclass(kw_only=True)
+class InputDeviceConfigurableSettings(_SerdeShape):
+    """Configurable settings for the input device."""
+
+    configured_input: str | None = ...
+    """
+    The input source that you want to use. If the device has a source
+    connected to only one of its input ports, or if you don't care which
+    source the device sends, specify Auto. If the device has sources
+    connected to both its input ports, and you want to use a specific
+    source, specify the source.
+    """
+    max_bitrate: int | None = ...
+    """
+    The maximum bitrate in bits per second. Set a value here to throttle the
+    bitrate of the source video.
+    """
+    latency_ms: int | None = ...
+    """The Link device's buffer size (latency) in milliseconds (ms)."""
+    codec: str | None = ...
+    """
+    Choose the codec for the video that the device produces. Only UHD
+    devices can specify this parameter.
+    """
+    mediaconnect_settings: InputDeviceMediaConnectConfigurableSettings | None = ...
+    """
+    To attach this device to a MediaConnect flow, specify these parameters.
+    To detach an existing flow, enter {} for the value of
+    mediaconnectSettings. Only UHD devices can specify this parameter.
+    """
+    audio_channel_pairs: (
+        list[InputDeviceConfigurableAudioChannelPairConfig] | None
+    ) = ...
+    """
+    An array of eight audio configurations, one for each audio pair in the
+    source. Set up each audio configuration either to exclude the pair, or
+    to format it and include it in the output from the device. This
+    parameter applies only to UHD devices, and only when the device is
+    configured as the source for a MediaConnect flow. For an HD device, you
+    configure the audio by setting up audio selectors in the channel
+    configuration.
+    """
+    input_resolution: str | None = ...
+    """
+    Choose the resolution of the Link device's source (HD or UHD). Make
+    sure the resolution matches the current source from the device. This
+    value determines MediaLive resource allocation and billing for this
+    input. Only UHD devices can specify this parameter.
+    """
+
+class InputDeviceConfigurableSettingsDict(TypedDict, total=False):
+    """Dictionary form of `InputDeviceConfigurableSettings`."""
+
+    configured_input: str | None
+    """
+    The input source that you want to use. If the device has a source
+    connected to only one of its input ports, or if you don't care which
+    source the device sends, specify Auto. If the device has sources
+    connected to both its input ports, and you want to use a specific
+    source, specify the source.
+    """
+    max_bitrate: int | None
+    """
+    The maximum bitrate in bits per second. Set a value here to throttle the
+    bitrate of the source video.
+    """
+    latency_ms: int | None
+    """The Link device's buffer size (latency) in milliseconds (ms)."""
+    codec: str | None
+    """
+    Choose the codec for the video that the device produces. Only UHD
+    devices can specify this parameter.
+    """
+    mediaconnect_settings: (
+        InputDeviceMediaConnectConfigurableSettings
+        | InputDeviceMediaConnectConfigurableSettingsDict
+        | None
+    )
+    """
+    To attach this device to a MediaConnect flow, specify these parameters.
+    To detach an existing flow, enter {} for the value of
+    mediaconnectSettings. Only UHD devices can specify this parameter.
+    """
+    audio_channel_pairs: (
+        Sequence[
+            InputDeviceConfigurableAudioChannelPairConfig
+            | InputDeviceConfigurableAudioChannelPairConfigDict
+        ]
+        | None
+    )
+    """
+    An array of eight audio configurations, one for each audio pair in the
+    source. Set up each audio configuration either to exclude the pair, or
+    to format it and include it in the output from the device. This
+    parameter applies only to UHD devices, and only when the device is
+    configured as the source for a MediaConnect flow. For an HD device, you
+    configure the audio by setting up audio selectors in the channel
+    configuration.
+    """
+    input_resolution: str | None
+    """
+    Choose the resolution of the Link device's source (HD or UHD). Make
+    sure the resolution matches the current source from the device. This
+    value determines MediaLive resource allocation and billing for this
+    input. Only UHD devices can specify this parameter.
+    """
+
+class InputDeviceConfiguredInput(UnknownEnumMixin, StrEnum):
+    """The source to activate (use) from the input device."""
+
+    AUTO = "AUTO"
+    HDMI = "HDMI"
+    SDI = "SDI"
+
+class InputDeviceConnectionState(UnknownEnumMixin, StrEnum):
+    """The state of the connection between the input device and AWS."""
+
+    DISCONNECTED = "DISCONNECTED"
+    CONNECTED = "CONNECTED"
 
 @dataclass(kw_only=True)
 class InputDeviceHdSettings(_SerdeShape):
@@ -335,7 +575,7 @@ class InputDeviceTransferType(UnknownEnumMixin, StrEnum):
 class InputDeviceType(UnknownEnumMixin, StrEnum):
     """
     The type of the input device. For an AWS Elemental Link device that
-    outputs resolutions up to 1080, choose \"HD\".
+    outputs resolutions up to 1080, choose "HD".
     """
 
     HD = "HD"
@@ -450,7 +690,7 @@ class InputLocation(_SerdeShape):
     Uniform Resource Identifier - This should be a path to a file accessible
     to the Live system (eg. a http:// URI) depending on the output type. For
     example, a RTMP destination should have a uri simliar to:
-    \"rtmp://fmsserver/live\".
+    "rtmp://fmsserver/live".
     """
     username: str | None = ...
     """Documentation update needed"""
@@ -465,7 +705,7 @@ class InputLocationDict(TypedDict, total=False):
     Uniform Resource Identifier - This should be a path to a file accessible
     to the Live system (eg. a http:// URI) depending on the output type. For
     example, a RTMP destination should have a uri simliar to:
-    \"rtmp://fmsserver/live\".
+    "rtmp://fmsserver/live".
     """
     username: str | None
     """Documentation update needed"""
@@ -503,12 +743,12 @@ class InputLossBehavior(_SerdeShape):
     """Documentation update needed"""
     input_loss_image_color: str | None = ...
     """
-    When input loss image type is \"color\" this field specifies the color
+    When input loss image type is "color" this field specifies the color
     to use. Value: 6 hex characters representing the values of RGB.
     """
     input_loss_image_slate: InputLocation | None = ...
     """
-    When input loss image type is \"slate\" these fields specify the
+    When input loss image type is "slate" these fields specify the
     parameters for accessing the slate.
     """
     input_loss_image_type: str | None = ...
@@ -526,12 +766,12 @@ class InputLossBehaviorDict(TypedDict, total=False):
     """Documentation update needed"""
     input_loss_image_color: str | None
     """
-    When input loss image type is \"color\" this field specifies the color
+    When input loss image type is "color" this field specifies the color
     to use. Value: 6 hex characters representing the values of RGB.
     """
     input_loss_image_slate: InputLocation | InputLocationDict | None
     """
-    When input loss image type is \"slate\" these fields specify the
+    When input loss image type is "slate" these fields specify the
     parameters for accessing the slate.
     """
     input_loss_image_type: str | None
@@ -594,8 +834,8 @@ class InputPreference(UnknownEnumMixin, StrEnum):
     """
     Input preference when deciding which input to make active when a
     previously failed input has recovered. If
-    \\\"EQUAL_INPUT_PREFERENCE\\\", then the active input will stay active
-    as long as it is healthy. If \\\"PRIMARY_INPUT_PREFERRED\\\", then
+    \\"EQUAL_INPUT_PREFERENCE\\", then the active input will stay active
+    as long as it is healthy. If \\"PRIMARY_INPUT_PREFERRED\\", then
     always switch back to the primary input when it is healthy.
     """
 
@@ -916,7 +1156,7 @@ class InputState(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class InputSwitchScheduleActionSettings(_SerdeShape):
     """
-    Settings for the \"switch input\" action: to switch from ingesting one
+    Settings for the "switch input" action: to switch from ingesting one
     input to ingesting another input.
     """
 
@@ -2580,7 +2820,7 @@ class M2tsSettings(_SerdeShape):
     When set, enforces that Encoder Boundary Points do not come within the
     specified time interval of each other by looking ahead at input video.
     If another EBP is going to come in within the specified time interval,
-    the current EBP is not emitted, and the segment is \"stretched\" to the
+    the current EBP is not emitted, and the segment is "stretched" to the
     next marker. The lookahead value does not add latency to the system. The
     Live Event must be configured elsewhere to create sufficient latency to
     make the lookahead accurate.
@@ -2685,14 +2925,14 @@ class M2tsSettings(_SerdeShape):
     """
     scte35_control: str | None = ...
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -2719,11 +2959,11 @@ class M2tsSettings(_SerdeShape):
     The segmentation style parameter controls how segmentation markers are
     inserted into the transport stream. With avails, it is possible that
     segments may be truncated, which can influence where future segmentation
-    markers are inserted. When a segmentation style of \"resetCadence\" is
+    markers are inserted. When a segmentation style of "resetCadence" is
     selected and a segment is truncated due to an avail, we will reset the
     segmentation cadence. This means the subsequent segment will have a
     duration of $segmentationTime seconds. When a segmentation style of
-    \"maintainCadence\" is selected and a segment is truncated due to an
+    "maintainCadence" is selected and a segment is truncated due to an
     avail, we will not reset the segmentation cadence. This means the
     subsequent segment will likely be truncated as well. However, all
     segments after that will have a duration of $segmentationTime seconds.
@@ -2876,7 +3116,7 @@ class M2tsSettingsDict(TypedDict, total=False):
     When set, enforces that Encoder Boundary Points do not come within the
     specified time interval of each other by looking ahead at input video.
     If another EBP is going to come in within the specified time interval,
-    the current EBP is not emitted, and the segment is \"stretched\" to the
+    the current EBP is not emitted, and the segment is "stretched" to the
     next marker. The lookahead value does not add latency to the system. The
     Live Event must be configured elsewhere to create sufficient latency to
     make the lookahead accurate.
@@ -2981,14 +3221,14 @@ class M2tsSettingsDict(TypedDict, total=False):
     """
     scte35_control: str | None
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -3015,11 +3255,11 @@ class M2tsSettingsDict(TypedDict, total=False):
     The segmentation style parameter controls how segmentation markers are
     inserted into the transport stream. With avails, it is possible that
     segments may be truncated, which can influence where future segmentation
-    markers are inserted. When a segmentation style of \"resetCadence\" is
+    markers are inserted. When a segmentation style of "resetCadence" is
     selected and a segment is truncated due to an avail, we will reset the
     segmentation cadence. This means the subsequent segment will have a
     duration of $segmentationTime seconds. When a segmentation style of
-    \"maintainCadence\" is selected and a segment is truncated due to an
+    "maintainCadence" is selected and a segment is truncated due to an
     avail, we will not reset the segmentation cadence. This means the
     subsequent segment will likely be truncated as well. However, all
     segments after that will have a duration of $segmentationTime seconds.
@@ -3114,7 +3354,7 @@ class M3u8Settings(_SerdeShape):
     pat_interval: int | None = ...
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pcr_control: str | None = ...
@@ -3139,7 +3379,7 @@ class M3u8Settings(_SerdeShape):
     pmt_interval: int | None = ...
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pmt_pid: str | None = ...
@@ -3214,7 +3454,7 @@ class M3u8SettingsDict(TypedDict, total=False):
     pat_interval: int | None
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pcr_control: str | None
@@ -3239,7 +3479,7 @@ class M3u8SettingsDict(TypedDict, total=False):
     pmt_interval: int | None
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pmt_pid: str | None
@@ -3693,9 +3933,9 @@ class MediaPackageV2AbWatermarkerIrdetoSettings(_SerdeShape):
     """A/B Watermarker settings for MediaPackage V2 output groups."""
 
     additional_destinations_alternate_destinations: list[OutputLocationRef] | None = ...
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | None = ...
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | None = ...
     """The vendor-provided custom profile values."""
     license: str | None = ...
@@ -3718,7 +3958,7 @@ class MediaPackageV2AbWatermarkerIrdetoSettings(_SerdeShape):
     vmask_profile: AbWatermarkingVmaskProfile | None = ...
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -3728,9 +3968,9 @@ class MediaPackageV2AbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     additional_destinations_alternate_destinations: (
         Sequence[OutputLocationRef | OutputLocationRefDict] | None
     )
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | OutputLocationRefDict | None
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | AbWatermarkingCustomProfileDict | None
     """The vendor-provided custom profile values."""
     license: str | None
@@ -3753,7 +3993,7 @@ class MediaPackageV2AbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     vmask_profile: AbWatermarkingVmaskProfile | AbWatermarkingVmaskProfileDict | None
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -3903,14 +4143,14 @@ class MediaPackageV2GroupSettings(_SerdeShape):
     """
     scte35_type: str | None = ...
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -3984,14 +4224,14 @@ class MediaPackageV2GroupSettingsDict(TypedDict, total=False):
     """
     scte35_type: str | None
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -4402,7 +4642,7 @@ class Mpeg2Settings(_SerdeShape):
     Choose the type of color space conversion to apply to the output. For
     detailed information on setting up both the input and the output to
     obtain the desired color space in the output, see the section on
-    \\\"MediaLive Features - Video - color space\\\" in the MediaLive User
+    \\"MediaLive Features - Video - color space\\" in the MediaLive User
     Guide. PASSTHROUGH: Keep the color space of the input content - do not
     convert it. AUTO:Convert all content that is SD to rec 601, and convert
     all content that is HD to rec 709.
@@ -4429,7 +4669,7 @@ class Mpeg2Settings(_SerdeShape):
     """
     framerate_denominator: int | None = ...
     """
-    description\": \"The framerate denominator. For example, 1001. The
+    description": "The framerate denominator. For example, 1001. The
     framerate is the numerator divided by the denominator. For example,
     24000 / 1001 = 23.976 FPS.
     """
@@ -4477,8 +4717,8 @@ class Mpeg2Settings(_SerdeShape):
     """
     Determines how MediaLive inserts timecodes in the output video. For
     detailed information about setting up the input and the output for a
-    timecode, see the section on \\\"MediaLive Features - Timecode
-    configuration\\\" in the MediaLive User Guide. DISABLED: do not include
+    timecode, see the section on \\"MediaLive Features - Timecode
+    configuration\\" in the MediaLive User Guide. DISABLED: do not include
     timecodes. GOP_TIMECODE: Include timecode metadata in the GOP header.
     """
     timecode_burnin_settings: TimecodeBurninSettings | None = ...
@@ -4513,7 +4753,7 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     Choose the type of color space conversion to apply to the output. For
     detailed information on setting up both the input and the output to
     obtain the desired color space in the output, see the section on
-    \\\"MediaLive Features - Video - color space\\\" in the MediaLive User
+    \\"MediaLive Features - Video - color space\\" in the MediaLive User
     Guide. PASSTHROUGH: Keep the color space of the input content - do not
     convert it. AUTO:Convert all content that is SD to rec 601, and convert
     all content that is HD to rec 709.
@@ -4540,7 +4780,7 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     """
     framerate_denominator: int | None
     """
-    description\": \"The framerate denominator. For example, 1001. The
+    description": "The framerate denominator. For example, 1001. The
     framerate is the numerator divided by the denominator. For example,
     24000 / 1001 = 23.976 FPS.
     """
@@ -4588,8 +4828,8 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     """
     Determines how MediaLive inserts timecodes in the output video. For
     detailed information about setting up the input and the output for a
-    timecode, see the section on \\\"MediaLive Features - Timecode
-    configuration\\\" in the MediaLive User Guide. DISABLED: do not include
+    timecode, see the section on \\"MediaLive Features - Timecode
+    configuration\\" in the MediaLive User Guide. DISABLED: do not include
     timecodes. GOP_TIMECODE: Include timecode metadata in the GOP header.
     """
     timecode_burnin_settings: TimecodeBurninSettings | TimecodeBurninSettingsDict | None
@@ -4638,7 +4878,7 @@ class MsSmoothGroupSettings(_SerdeShape):
     destination: OutputLocationRef | None = ...
     """
     Smooth Streaming publish point on an IIS server. Elemental Live acts as
-    a \"Push\" encoder to IIS.
+    a "Push" encoder to IIS.
     """
     event_id: str | None = ...
     """
@@ -4650,9 +4890,9 @@ class MsSmoothGroupSettings(_SerdeShape):
     Specifies whether or not to send an event ID to the IIS server. If no
     event ID is sent and the same Live Event is used without changing the
     publishing point, clients might see cached video from the previous run.
-    Options: - \"useConfigured\" - use the value provided in eventId -
-    \"useTimestamp\" - generate and send an event ID based on the current
-    timestamp - \"noEventId\" - do not send an event ID to the IIS server.
+    Options: - "useConfigured" - use the value provided in eventId -
+    "useTimestamp" - generate and send an event ID based on the current
+    timestamp - "noEventId" - do not send an event ID to the IIS server.
     """
     event_stop_behavior: str | None = ...
     """
@@ -4740,7 +4980,7 @@ class MsSmoothGroupSettingsDict(TypedDict, total=False):
     destination: OutputLocationRef | OutputLocationRefDict | None
     """
     Smooth Streaming publish point on an IIS server. Elemental Live acts as
-    a \"Push\" encoder to IIS.
+    a "Push" encoder to IIS.
     """
     event_id: str | None
     """
@@ -4752,9 +4992,9 @@ class MsSmoothGroupSettingsDict(TypedDict, total=False):
     Specifies whether or not to send an event ID to the IIS server. If no
     event ID is sent and the same Live Event is used without changing the
     publishing point, clients might see cached video from the previous run.
-    Options: - \"useConfigured\" - use the value provided in eventId -
-    \"useTimestamp\" - generate and send an event ID based on the current
-    timestamp - \"noEventId\" - do not send an event ID to the IIS server.
+    Options: - "useConfigured" - use the value provided in eventId -
+    "useTimestamp" - generate and send an event ID based on the current
+    timestamp - "noEventId" - do not send an event ID to the IIS server.
     """
     event_stop_behavior: str | None
     """
@@ -5183,14 +5423,14 @@ class MultiplexM2tsSettings(_SerdeShape):
     """
     scte35_control: str | None = ...
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -5269,14 +5509,14 @@ class MultiplexM2tsSettingsDict(TypedDict, total=False):
     """
     scte35_control: str | None
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -5874,8 +6114,8 @@ class NielsenWatermarksSettings(_SerdeShape):
     """
     nielsen_distribution_type: str | None = ...
     """
-    Choose the distribution types that you want to assign to the
-    watermarks: - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
+    Choose the distribution types that you want to assign to the watermarks:
+    - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
     """
     nielsen_naes_ii_nw_settings: NielsenNaesIiNw | None = ...
     """
@@ -5898,8 +6138,8 @@ class NielsenWatermarksSettingsDict(TypedDict, total=False):
     """
     nielsen_distribution_type: str | None
     """
-    Choose the distribution types that you want to assign to the
-    watermarks: - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
+    Choose the distribution types that you want to assign to the watermarks:
+    - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
     """
     nielsen_naes_ii_nw_settings: NielsenNaesIiNw | NielsenNaesIiNwDict | None
     """
@@ -5988,7 +6228,7 @@ class NodeInterfaceMappingCreateRequest(_SerdeShape):
     that this node belongs to. For example, my-Inputs-Interface.
     """
     network_interface_mode: str | None = ...
-    """The style of the network \\-- NAT or BRIDGE."""
+    """The style of the network -- NAT or BRIDGE."""
     physical_interface_name: str | None = ...
     """
     Specify the physical name that corresponds to the logicalInterfaceName
@@ -6005,7 +6245,7 @@ class NodeInterfaceMappingCreateRequestDict(TypedDict, total=False):
     that this node belongs to. For example, my-Inputs-Interface.
     """
     network_interface_mode: str | None
-    """The style of the network \\-- NAT or BRIDGE."""
+    """The style of the network -- NAT or BRIDGE."""
     physical_interface_name: str | None
     """
     Specify the physical name that corresponds to the logicalInterfaceName
@@ -6042,8 +6282,8 @@ class NodeState(UnknownEnumMixin, StrEnum):
 class NoneFilterSettings(_SerdeShape):
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -6298,268 +6538,3 @@ class OutputGroupDict(TypedDict, total=False):
     """Settings associated with the output group."""
     outputs: Sequence[Output | OutputDict] | None
     """Placeholder documentation for __listOfOutput"""
-
-@dataclass(kw_only=True)
-class OutputGroupSettings(_SerdeShape):
-    """Output Group Settings"""
-
-    archive_group_settings: ArchiveGroupSettings | None = ...
-    """Archive Group Settings"""
-    frame_capture_group_settings: FrameCaptureGroupSettings | None = ...
-    """Frame Capture Group Settings"""
-    hls_group_settings: HlsGroupSettings | None = ...
-    """Hls Group Settings"""
-    media_package_group_settings: MediaPackageGroupSettings | None = ...
-    """Media Package Group Settings"""
-    ms_smooth_group_settings: MsSmoothGroupSettings | None = ...
-    """Ms Smooth Group Settings"""
-    multiplex_group_settings: MultiplexGroupSettings | None = ...
-    """Multiplex Group Settings"""
-    rtmp_group_settings: RtmpGroupSettings | None = ...
-    """Rtmp Group Settings"""
-    udp_group_settings: UdpGroupSettings | None = ...
-    """Udp Group Settings"""
-    cmaf_ingest_group_settings: CmafIngestGroupSettings | None = ...
-    """Cmaf Ingest Group Settings"""
-    srt_group_settings: SrtGroupSettings | None = ...
-    """Srt Group Settings"""
-    media_connect_router_group_settings: MediaConnectRouterGroupSettings | None = ...
-    """Media Connect Router Group Settings"""
-
-class OutputGroupSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputGroupSettings`."""
-
-    archive_group_settings: ArchiveGroupSettings | ArchiveGroupSettingsDict | None
-    """Archive Group Settings"""
-    frame_capture_group_settings: (
-        FrameCaptureGroupSettings | FrameCaptureGroupSettingsDict | None
-    )
-    """Frame Capture Group Settings"""
-    hls_group_settings: HlsGroupSettings | HlsGroupSettingsDict | None
-    """Hls Group Settings"""
-    media_package_group_settings: (
-        MediaPackageGroupSettings | MediaPackageGroupSettingsDict | None
-    )
-    """Media Package Group Settings"""
-    ms_smooth_group_settings: MsSmoothGroupSettings | MsSmoothGroupSettingsDict | None
-    """Ms Smooth Group Settings"""
-    multiplex_group_settings: MultiplexGroupSettings | MultiplexGroupSettingsDict | None
-    """Multiplex Group Settings"""
-    rtmp_group_settings: RtmpGroupSettings | RtmpGroupSettingsDict | None
-    """Rtmp Group Settings"""
-    udp_group_settings: UdpGroupSettings | UdpGroupSettingsDict | None
-    """Udp Group Settings"""
-    cmaf_ingest_group_settings: (
-        CmafIngestGroupSettings | CmafIngestGroupSettingsDict | None
-    )
-    """Cmaf Ingest Group Settings"""
-    srt_group_settings: SrtGroupSettings | SrtGroupSettingsDict | None
-    """Srt Group Settings"""
-    media_connect_router_group_settings: (
-        MediaConnectRouterGroupSettings | MediaConnectRouterGroupSettingsDict | None
-    )
-    """Media Connect Router Group Settings"""
-
-@dataclass(kw_only=True)
-class OutputLocationRef(_SerdeShape):
-    """Reference to an OutputDestination ID defined in the channel"""
-
-    destination_ref_id: str | None = ...
-    """Placeholder documentation for __string"""
-
-class OutputLocationRefDict(TypedDict, total=False):
-    """Dictionary form of `OutputLocationRef`."""
-
-    destination_ref_id: str | None
-    """Placeholder documentation for __string"""
-
-@dataclass(kw_only=True)
-class OutputLockingSettings(_SerdeShape):
-    """Output Locking Settings"""
-
-    epoch_locking_settings: EpochLockingSettings | None = ...
-    """Epoch Locking Settings"""
-    pipeline_locking_settings: PipelineLockingSettings | None = ...
-    """Pipeline Locking Settings"""
-    disabled_locking_settings: DisabledLockingSettings | None = ...
-    """Disabled Locking Settings"""
-
-class OutputLockingSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputLockingSettings`."""
-
-    epoch_locking_settings: EpochLockingSettings | EpochLockingSettingsDict | None
-    """Epoch Locking Settings"""
-    pipeline_locking_settings: (
-        PipelineLockingSettings | PipelineLockingSettingsDict | None
-    )
-    """Pipeline Locking Settings"""
-    disabled_locking_settings: (
-        DisabledLockingSettings | DisabledLockingSettingsDict | None
-    )
-    """Disabled Locking Settings"""
-
-@dataclass(kw_only=True)
-class OutputSettings(_SerdeShape):
-    """Output Settings"""
-
-    archive_output_settings: ArchiveOutputSettings | None = ...
-    """Archive Output Settings"""
-    frame_capture_output_settings: FrameCaptureOutputSettings | None = ...
-    """Frame Capture Output Settings"""
-    hls_output_settings: HlsOutputSettings | None = ...
-    """Hls Output Settings"""
-    media_package_output_settings: MediaPackageOutputSettings | None = ...
-    """Media Package Output Settings"""
-    ms_smooth_output_settings: MsSmoothOutputSettings | None = ...
-    """Ms Smooth Output Settings"""
-    multiplex_output_settings: MultiplexOutputSettings | None = ...
-    """Multiplex Output Settings"""
-    rtmp_output_settings: RtmpOutputSettings | None = ...
-    """Rtmp Output Settings"""
-    udp_output_settings: UdpOutputSettings | None = ...
-    """Udp Output Settings"""
-    cmaf_ingest_output_settings: CmafIngestOutputSettings | None = ...
-    """Cmaf Ingest Output Settings"""
-    srt_output_settings: SrtOutputSettings | None = ...
-    """Srt Output Settings"""
-    media_connect_router_output_settings: MediaConnectRouterOutputSettings | None = ...
-    """Media Connect Router Output Settings"""
-
-class OutputSettingsDict(TypedDict, total=False):
-    """Dictionary form of `OutputSettings`."""
-
-    archive_output_settings: ArchiveOutputSettings | ArchiveOutputSettingsDict | None
-    """Archive Output Settings"""
-    frame_capture_output_settings: (
-        FrameCaptureOutputSettings | FrameCaptureOutputSettingsDict | None
-    )
-    """Frame Capture Output Settings"""
-    hls_output_settings: HlsOutputSettings | HlsOutputSettingsDict | None
-    """Hls Output Settings"""
-    media_package_output_settings: (
-        MediaPackageOutputSettings | MediaPackageOutputSettingsDict | None
-    )
-    """Media Package Output Settings"""
-    ms_smooth_output_settings: (
-        MsSmoothOutputSettings | MsSmoothOutputSettingsDict | None
-    )
-    """Ms Smooth Output Settings"""
-    multiplex_output_settings: (
-        MultiplexOutputSettings | MultiplexOutputSettingsDict | None
-    )
-    """Multiplex Output Settings"""
-    rtmp_output_settings: RtmpOutputSettings | RtmpOutputSettingsDict | None
-    """Rtmp Output Settings"""
-    udp_output_settings: UdpOutputSettings | UdpOutputSettingsDict | None
-    """Udp Output Settings"""
-    cmaf_ingest_output_settings: (
-        CmafIngestOutputSettings | CmafIngestOutputSettingsDict | None
-    )
-    """Cmaf Ingest Output Settings"""
-    srt_output_settings: SrtOutputSettings | SrtOutputSettingsDict | None
-    """Srt Output Settings"""
-    media_connect_router_output_settings: (
-        MediaConnectRouterOutputSettings | MediaConnectRouterOutputSettingsDict | None
-    )
-    """Media Connect Router Output Settings"""
-
-class OutputUsage(UnknownEnumMixin, StrEnum):
-    """Output Usage"""
-
-    MULTIVIEW_EQUAL_SIZE_VIEW = "MULTIVIEW_EQUAL_SIZE_VIEW"
-    MULTIVIEW_PRIMARY_VIEW = "MULTIVIEW_PRIMARY_VIEW"
-    MULTIVIEW_SECONDARY_VIEW = "MULTIVIEW_SECONDARY_VIEW"
-
-@dataclass(kw_only=True)
-class PassThroughSettings(_SerdeShape):
-    """Pass Through Settings"""
-
-class PassThroughSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PassThroughSettings`."""
-
-@dataclass(kw_only=True)
-class PauseStateScheduleActionSettings(_SerdeShape):
-    """Settings for the action to set pause state of a channel."""
-
-    pipelines: list[PipelinePauseStateSettings] | None = ...
-    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
-
-class PauseStateScheduleActionSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PauseStateScheduleActionSettings`."""
-
-    pipelines: (
-        Sequence[PipelinePauseStateSettings | PipelinePauseStateSettingsDict] | None
-    )
-    """Placeholder documentation for __listOfPipelinePauseStateSettings"""
-
-@dataclass(kw_only=True)
-class PerceptualFilterSettings(_SerdeShape):
-    """Perceptual Filter Settings"""
-
-    strength: str | None = ...
-    """
-    Selects the perceptual noise filter strength. Strength 1 (perceptual
-    lite) is the recommended default and adds approximately 30% of an AVC
-    encode of compute on the highest rendition. Strength 2 adds
-    approximately 60% of an AVC encode of compute and can introduce slight
-    softening on noisy content.
-    """
-
-class PerceptualFilterSettingsDict(TypedDict, total=False):
-    """Dictionary form of `PerceptualFilterSettings`."""
-
-    strength: str | None
-    """
-    Selects the perceptual noise filter strength. Strength 1 (perceptual
-    lite) is the recommended default and adds approximately 30% of an AVC
-    encode of compute on the highest rendition. Strength 2 adds
-    approximately 60% of an AVC encode of compute and can introduce slight
-    softening on noisy content.
-    """
-
-class PerceptualFilterStrength(UnknownEnumMixin, StrEnum):
-    """Perceptual Filter Strength"""
-
-    STRENGTH_1 = "STRENGTH_1"
-    STRENGTH_2 = "STRENGTH_2"
-
-@dataclass(kw_only=True)
-class PipelineDetail(_SerdeShape):
-    """Runtime details of a pipeline when a channel is running."""
-
-    active_input_attachment_name: str | None = ...
-    """
-    The name of the active input attachment currently being ingested by this
-    pipeline.
-    """
-    active_input_switch_action_name: str | None = ...
-    """
-    The name of the input switch schedule action that occurred most recently
-    and that resulted in the switch to the current input attachment for this
-    pipeline.
-    """
-    active_motion_graphics_action_name: str | None = ...
-    """
-    The name of the motion graphics activate action that occurred most
-    recently and that resulted in the current graphics URI for this
-    pipeline.
-    """
-    active_motion_graphics_uri: str | None = ...
-    """The current URI being used for HTML5 motion graphics for this pipeline."""
-    pipeline_id: str | None = ...
-    """Pipeline ID"""
-    channel_engine_version: ChannelEngineVersionResponse | None = ...
-    """Current engine version of the encoder for this pipeline."""
-    media_connect_router_output_connection_map: (
-        dict[str, MediaConnectRouterOutputConnection] | None
-    ) = ...
-    """
-    A map of output names to the MediaConnect Router connection for this
-    pipeline. Only present for channels with MediaConnect Router outputs.
-    """
-
-class PipelineId(UnknownEnumMixin, StrEnum):
-    """Pipeline ID"""
-
-    PIPELINE_0 = "PIPELINE_0"
-    PIPELINE_1 = "PIPELINE_1"

@@ -580,6 +580,11 @@ _MB = "ManagedBy"
 _acc = "account"
 _dp = "declarative_policy"
 _dp_ = "declarative-policy"
+_IHS = "InstanceHealthStatus"
+_HS = "HEALTHY_STATUS"
+_he = "healthy"
+_US = "UNHEALTHY_STATUS"
+_unh = "unhealthy"
 _IPI = "IpamPoolId"
 _IPEI = "Ipv4PoolEc2Id"
 _RHIL = "ResponseHostIdList"
@@ -616,7 +621,6 @@ _deta = "detached"
 _VGI = "VpnGatewayId"
 _ASt = "AttachmentStatus"
 _VA = "VpcAttachment"
-_SGN = "SecurityGroupName"
 
 INTEGER: StaticSchema = (7, n0, _I, 0)
 
@@ -1168,7 +1172,7 @@ ACCEPT_RESERVED_INSTANCES_EXCHANGE_QUOTE_INPUT: StaticSchema = (
     (_DR, _RIIe, _TC),
     (
         (BOOLEAN, 0),
-        (RESERVED_INSTANCE_ID_SET, {_sN: _RII, _sO: None, _smi: None}),
+        (RESERVED_INSTANCE_ID_SET, {_sO: None, _sN: _RII, _smi: None}),
         (TARGET_CONFIGURATION_REQUEST_SET, {_sN: _TCa}),
     ),
 )
@@ -1748,6 +1752,15 @@ MANAGED_BY: StaticSchema = (
     ((-1, {_sV: _acc}), (-1, {_sV: _dp_})),
 )
 
+INSTANCE_HEALTH_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IHS,
+    0,
+    (_HS, _US),
+    ((-1, {_sV: _he}), (-1, {_sV: _unh})),
+)
+
 ALLOCATION_ID: StaticSchema = (3, n0, _AI, 0)
 
 IPAM_POOL_ID: StaticSchema = (3, n0, _IPI, 0)
@@ -1872,5 +1885,3 @@ VPC_ATTACHMENT: StaticSchema = (
     (_VI, _St),
     ((STRING, {_aQN: _VI, _sN: _vI}), (ATTACHMENT_STATUS, {_aQN: _St, _sN: _st})),
 )
-
-SECURITY_GROUP_NAME: StaticSchema = (3, n0, _SGN, 0)

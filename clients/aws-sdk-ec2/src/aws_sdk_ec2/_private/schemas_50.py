@@ -52,7 +52,6 @@ _def = "default"
 _ho = "host"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _IPAI = "IpamPoolAllocationId"
 _IPA = "IpamPoolAllocation"
 _RR = "ResourceRegion"
@@ -64,6 +63,7 @@ _FPI = "FcaPolicyId"
 _fPI = "fcaPolicyId"
 _RSI = "RouteServerId"
 _GIr = "GroupId"
+_gIr = "groupId"
 _G = "Groups"
 _ESS = "EnaSrdSpecification"
 _EQC = "EnaQueueCount"
@@ -171,6 +171,7 @@ _PRD = "PersistRoutesDuration"
 _SNE = "SnsNotificationsEnabled"
 _RSo = "RouteServer"
 _rSo = "routeServer"
+_MR = "MaxRules"
 _UA = "UpdatedAt"
 _uA = "updatedAt"
 _Suc = "Successful"
@@ -181,6 +182,8 @@ _VEEA = "VersionExpectedEffectiveAt"
 _vEEA = "versionExpectedEffectiveAt"
 _RIMI = "ReservedInstancesModificationId"
 _rIMI = "reservedInstancesModificationId"
+_MRUa = "MaxRulesUpdate"
+_mRU = "maxRulesUpdate"
 _HTE = "HttpTokensEnforced"
 _RCes = "ResourceCidr"
 _IPD = "IpamPolicyDocument"
@@ -189,8 +192,6 @@ _IRC = "IpamResourceCidr"
 _DVefa = "DefaultVisibility"
 _Vi = "Visibility"
 _vis = "visibility"
-_Add_ = "Add"
-_Remo = "Remove"
 _MIMOI = "ModifyInstanceMaintenanceOptionsInput"
 _cMIMOR = "com.amazonaws.ec2#ModifyInstanceMaintenanceOptionsRequest"
 _MIMOO = "ModifyInstanceMaintenanceOptionsOutput"
@@ -378,6 +379,11 @@ _cMRSR = "com.amazonaws.ec2#ModifyRouteServerRequest"
 _MRSO = "ModifyRouteServerOutput"
 _cMRSRo = "com.amazonaws.ec2#ModifyRouteServerResult"
 _MRSod = "ModifyRouteServer"
+_MSGAI = "ModifySecurityGroupAttributeInput"
+_cMSGAR = "com.amazonaws.ec2#ModifySecurityGroupAttributeRequest"
+_MSGAO = "ModifySecurityGroupAttributeOutput"
+_cMSGARo = "com.amazonaws.ec2#ModifySecurityGroupAttributeResult"
+_MSGA = "ModifySecurityGroupAttribute"
 _SGRR = "SecurityGroupRuleRequest"
 _RGIef = "ReferencedGroupId"
 _SGRU = "SecurityGroupRuleUpdate"
@@ -387,7 +393,6 @@ _cMSGRR = "com.amazonaws.ec2#ModifySecurityGroupRulesRequest"
 _MSGRO = "ModifySecurityGroupRulesOutput"
 _cMSGRRo = "com.amazonaws.ec2#ModifySecurityGroupRulesResult"
 _MSGR = "ModifySecurityGroupRules"
-_CVPM = "CreateVolumePermissionModifications"
 
 MODIFY_INSTANCE_MAINTENANCE_OPTIONS_INPUT: StaticSchema = (
     18,
@@ -594,7 +599,7 @@ MODIFY_INSTANCE_PLACEMENT_INPUT: StaticSchema = (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.PLACEMENT_GROUP_ID, 0),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (HOST_TENANCY, {_aQN: _Ten, _sN: _ten}),
         (lambda: schemas.AFFINITY, {_aQN: _Af, _sN: _aff}),
         (lambda: schemas.DEDICATED_HOST_ID, {_aQN: _HIo, _sN: _hI}),
@@ -968,7 +973,7 @@ MODIFY_IPAM_ROUTING_POLICY_REGISTRATION_INPUT: StaticSchema = (
             {_sO: None, _smi: None},
         ),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.ASN_LIST, {_sN: _Asn, _sO: None, _smi: None}),
+        (lambda: schemas.ASN_LIST, {_sO: None, _sN: _Asn, _smi: None}),
         (lambda: schemas.BOXED_BOOLEAN, 0),
         (lambda: schemas.IPAM_ROUTING_POLICY_REGISTRATION_MAX_LENGTH, 0),
         (lambda: schemas.STRING, 0),
@@ -1200,7 +1205,7 @@ MODIFY_METRIC_CATEGORY_INPUT: StaticSchema = (
         (lambda: schemas.METRIC_CATEGORY_ID, {_sO: None, _smi: None}),
         (
             lambda: schemas.METRIC_CATEGORY_METRIC_NAME_LIST,
-            {_sN: _Metr, _sO: None, _smi: None},
+            {_sO: None, _sN: _Metr, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1308,7 +1313,7 @@ MODIFY_NETWORK_INTERFACE_ATTRIBUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _SDC, _sN: _sDC}),
@@ -1427,10 +1432,10 @@ MODIFY_RESERVED_INSTANCES_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.RESERVED_INSTANCES_ID_STRING_LIST,
-            {_sN: _RIIes, _sO: None, _smi: None},
+            {_sO: None, _sN: _RIIes, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-        (RESERVED_INSTANCES_CONFIGURATION_LIST, {_sN: _RICSIT, _sO: None, _smi: None}),
+        (RESERVED_INSTANCES_CONFIGURATION_LIST, {_sO: None, _sN: _RICSIT, _smi: None}),
     ),
 )
 
@@ -1487,6 +1492,41 @@ MODIFY_ROUTE_SERVER: StaticOperationSchema = (
     (),
 )
 
+MODIFY_SECURITY_GROUP_ATTRIBUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _MSGAI,
+    {_sSI: _cMSGAR, _sm: None},
+    (_GIr, _MR, _DR),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+MODIFY_SECURITY_GROUP_ATTRIBUTE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _MSGAO,
+    {_sSI: _cMSGARo, _smit: None},
+    (_GIr, _MRUa),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.MAX_RULES_UPDATE, {_aQN: _MRUa, _sN: _mRU}),
+    ),
+)
+
+MODIFY_SECURITY_GROUP_ATTRIBUTE: StaticOperationSchema = (
+    23,
+    n0,
+    _MSGA,
+    0,
+    MODIFY_SECURITY_GROUP_ATTRIBUTE_INPUT,
+    MODIFY_SECURITY_GROUP_ATTRIBUTE_OUTPUT,
+    (),
+)
+
 SECURITY_GROUP_RULE_REQUEST: StaticSchema = (
     18,
     n0,
@@ -1534,7 +1574,7 @@ MODIFY_SECURITY_GROUP_RULES_INPUT: StaticSchema = (
     (_GIr, _SGRe, _DR),
     (
         (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
-        (SECURITY_GROUP_RULE_UPDATE_LIST, {_sN: _SGR, _sO: None, _smi: None}),
+        (SECURITY_GROUP_RULE_UPDATE_LIST, {_sO: None, _sN: _SGR, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1556,16 +1596,4 @@ MODIFY_SECURITY_GROUP_RULES: StaticOperationSchema = (
     MODIFY_SECURITY_GROUP_RULES_INPUT,
     MODIFY_SECURITY_GROUP_RULES_OUTPUT,
     (),
-)
-
-CREATE_VOLUME_PERMISSION_MODIFICATIONS: StaticSchema = (
-    18,
-    n0,
-    _CVPM,
-    0,
-    (_Add_, _Remo),
-    (
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
-        (lambda: schemas.CREATE_VOLUME_PERMISSION_LIST, 0),
-    ),
 )

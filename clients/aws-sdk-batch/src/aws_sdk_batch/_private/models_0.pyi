@@ -188,7 +188,7 @@ class AttemptTaskContainerDetails(_SerdeShape):
 
     exit_code: int | None = ...
     """
-    The exit code for the container's attempt. A non-zero exit code is
+    The exit code for the container’s attempt. A non-zero exit code is
     considered failed.
     """
     name: str | None = ...
@@ -200,9 +200,9 @@ class AttemptTaskContainerDetails(_SerdeShape):
     """
     log_stream_name: str | None = ...
     """
-    The name of the Amazon CloudWatch Logs log stream that's associated
-    with the container. The log group for Batch jobs is `/aws/batch/job`.
-    Each container attempt receives a log stream name when they reach the
+    The name of the Amazon CloudWatch Logs log stream that's associated with
+    the container. The log group for Batch jobs is `/aws/batch/job`. Each
+    container attempt receives a log stream name when they reach the
     `RUNNING` status.
     """
     network_interfaces: list[NetworkInterface] | None = ...
@@ -263,17 +263,13 @@ class CancelJobsErrorDetail(_SerdeShape):
     An error code that identifies the reason the job couldn't be cancelled.
     Valid values are:
 
-    - `ValidationException` -- A job identifier in the request is malformed
+    - `ValidationException` – A job identifier in the request is malformed
       or isn't valid.
-
-    - `ClientException` -- The request failed because of a client error.
-
-    - `ThrottlingException` -- The request was throttled. Retry the request.
-
-    - `ServerException` -- An internal error occurred. Retry the request.
-
-    - `AccessDenied` -- The caller isn't authorized to perform the action
-      on the specified job.
+    - `ClientException` – The request failed because of a client error.
+    - `ThrottlingException` – The request was throttled. Retry the request.
+    - `ServerException` – An internal error occurred. Retry the request.
+    - `AccessDenied` – The caller isn't authorized to perform the action on
+      the specified job.
     """
     message: str | None = ...
     """A message that describes the reason the job couldn't be cancelled."""
@@ -410,12 +406,10 @@ class CapacityReservationRequest(_SerdeShape):
     """
     The capacity reservation preference. Valid values:
 
-    - `RESERVATIONS_ONLY` --- Use only capacity reservations.
-
-    - `RESERVATIONS_FIRST` --- Prefer capacity reservations but fall back to
+    - `RESERVATIONS_ONLY` — Use only capacity reservations.
+    - `RESERVATIONS_FIRST` — Prefer capacity reservations but fall back to
       On-Demand if unavailable.
-
-    - `RESERVATIONS_EXCLUDED` --- Do not use capacity reservations.
+    - `RESERVATIONS_EXCLUDED` — Do not use capacity reservations.
     """
 
 class CapacityReservationRequestDict(TypedDict, total=False):
@@ -430,12 +424,10 @@ class CapacityReservationRequestDict(TypedDict, total=False):
     """
     The capacity reservation preference. Valid values:
 
-    - `RESERVATIONS_ONLY` --- Use only capacity reservations.
-
-    - `RESERVATIONS_FIRST` --- Prefer capacity reservations but fall back to
+    - `RESERVATIONS_ONLY` — Use only capacity reservations.
+    - `RESERVATIONS_FIRST` — Prefer capacity reservations but fall back to
       On-Demand if unavailable.
-
-    - `RESERVATIONS_EXCLUDED` --- Do not use capacity reservations.
+    - `RESERVATIONS_EXCLUDED` — Do not use capacity reservations.
     """
 
 class CEState(UnknownEnumMixin, StrEnum):
@@ -518,10 +510,11 @@ class ComputeEnvironmentDetail(_SerdeShape):
     `DISABLED` state don't scale out.
 
     Note:
-        Compute environments in a `DISABLED` state may continue to incur billing
-        charges, for example, if they have running instances due to jobs that
-        are still executing or a non-zero `minvCpus` setting. To prevent
-        additional charges, disable and delete the compute environment.
+        Compute environments in a `DISABLED` state may continue to incur
+        billing charges, for example, if they have running instances due to
+        jobs that are still executing or a non-zero `minvCpus` setting. To
+        prevent additional charges, disable and delete the compute
+        environment.
 
     When an instance is idle, the instance scales down to the `minvCpus`
     value. However, the instance size doesn't change. For example, consider
@@ -592,13 +585,13 @@ class ComputeEnvironmentOrder(_SerdeShape):
     job placement first. Compute environments must be in the `VALID` state
     before you can associate them with a job queue. All of the compute
     environments must be either EC2 (`EC2` or `SPOT`) or Fargate (`FARGATE`
-    or `FARGATE_SPOT`); Amazon EC2 and Fargate compute environments can't
-    be mixed.
+    or `FARGATE_SPOT`); Amazon EC2 and Fargate compute environments can't be
+    mixed.
 
     Note:
-        All compute environments that are associated with a job queue must share
-        the same architecture. Batch doesn't support mixing compute environment
-        architecture types in a single job queue.
+        All compute environments that are associated with a job queue must
+        share the same architecture. Batch doesn't support mixing compute
+        environment architecture types in a single job queue.
     """
 
     order: int | None = ...
@@ -656,8 +649,8 @@ class ComputeResource(_SerdeShape):
     in the *Batch User Guide*.
 
     Note:
-        Multi-node parallel jobs aren't supported on Spot Instances or Amazon
-        ECS Managed Instances.
+        Multi-node parallel jobs aren't supported on Spot Instances or
+        Amazon ECS Managed Instances.
     """
     allocation_strategy: str | None = ...
     """
@@ -673,10 +666,11 @@ class ComputeResource(_SerdeShape):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         This parameter is required for Amazon EKS compute environments. For
-        Amazon ECS compute environments, if this parameter isn't specified, the
-        `BEST_FIT` allocation strategy is used by default.
+        Amazon ECS compute environments, if this parameter isn't specified,
+        the `BEST_FIT` allocation strategy is used by default.
 
     BEST_FIT (default)
 
@@ -686,15 +680,14 @@ class ComputeResource(_SerdeShape):
         waits for the additional instances to be available. If there aren't
         enough instances available or the user is reaching [Amazon EC2
         service
-        limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html),
+    limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html),
         additional jobs aren't run until the currently running jobs are
         completed. This allocation strategy keeps costs lower but can limit
-        scaling. If you're using Spot Fleets with `BEST_FIT`, the Spot
-        Fleet IAM Role must be specified. Compute resources that use a
-        `BEST_FIT` allocation strategy don't support infrastructure updates
-        and can't update some parameters. For more information, see
-        [Updating compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        scaling. If you're using Spot Fleets with `BEST_FIT`, the Spot Fleet
+        IAM Role must be specified. Compute resources that use a `BEST_FIT`
+        allocation strategy don't support infrastructure updates and can't
+        update some parameters. For more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     BEST_FIT_PROGRESSIVE
@@ -708,20 +701,22 @@ class ComputeResource(_SerdeShape):
     BEST_FIT_PROGRESSIVE_ORDERED
 
     :   Warning:
-        This is an advanced allocation strategy only for customers who want
-        to control which instance types are preferred during scaling.
+            This is an advanced allocation strategy only for customers who
+            want to control which instance types are preferred during
+            scaling.
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list. When an instance family is specified, sizes
         within that family are expanded using `BEST_FIT_PROGRESSIVE`
-        logic---preferring sizes that best fit the jobs, with larger sizes
-        as fallback. Instance types that cannot meet the resource
-        requirements of the jobs are skipped. This strategy is only
-        available for On-Demand Instance (`EC2`) compute resources.
+        logic—preferring sizes that best fit the jobs, with larger sizes as
+        fallback. Instance types that cannot meet the resource requirements
+        of the jobs are skipped. This strategy is only available for
+        On-Demand Instance (`EC2`) compute resources.
 
         If an instance family and an explicit instance type from that family
         both appear in `instanceTypes`, the explicit type takes its listed
@@ -748,16 +743,17 @@ class ComputeResource(_SerdeShape):
     SPOT_CAPACITY_OPTIMIZED_PRIORITIZED
 
     :   Warning:
-        This is an advanced allocation strategy for customers who want to
-        influence instance type selection during scaling. This strategy
-        optimizes for **capacity first**, and honors instance type
-        priorities on a best-effort basis (priorities are honored when they
-        do not significantly reduce available Spot capacity).
+            This is an advanced allocation strategy for customers who want
+            to influence instance type selection during scaling. This
+            strategy optimizes for **capacity first**, and honors instance
+            type priorities on a best-effort basis (priorities are honored
+            when they do not significantly reduce available Spot capacity).
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list, but **optimizes for capacity first**. The
         customer-defined priority is honored on a best-effort basis. When
@@ -786,10 +782,10 @@ class ComputeResource(_SerdeShape):
     The maximum number of vCPUs that a compute environment can support.
 
     Note:
-        With any allocation strategy except `BEST_FIT` using On-Demand (`EC2`)
-        compute resources, Batch might need to exceed `maxvCpus` to meet your
-        capacity requirements. In this event, Batch never exceeds `maxvCpus` by
-        more than a single instance.
+        With any allocation strategy except `BEST_FIT` using On-Demand
+        (`EC2`) compute resources, Batch might need to exceed `maxvCpus` to
+        meet your capacity requirements. In this event, Batch never exceeds
+        `maxvCpus` by more than a single instance.
     """
     desiredv_cpus: int | None = ...
     """
@@ -814,46 +810,47 @@ class ComputeResource(_SerdeShape):
     - `default_x86_64` to choose x86 based instance types (from the `m6i`,
       `c6i`, `r6i`, and `c7i` instance families) that matches the resource
       demands of the job queue.
-
     - `default_arm64` to choose ARM based instance types (from the `m6g`,
       `c6g`, `r6g`, and `c7g` instance families) that matches the resource
       demands of the job queue.
-
     - `optimal` Semantically equivalent to `default_x86_64`, see [Optimal
       instance type configuration to receive automatic instance family
-      updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html)
+    updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html)
       for details.
 
     Note:
-        Instance family availability varies by Amazon Web Services Region. For
-        example, some Amazon Web Services Regions may not have any fourth
-        generation instance families but have fifth and sixth generation
-        instance families.
+        Instance family availability varies by Amazon Web Services Region.
+        For example, some Amazon Web Services Regions may not have any
+        fourth generation instance families but have fifth and sixth
+        generation instance families.
 
-        When using `default_x86_64` or `default_arm64` instance bundles, Batch
-        selects instance families based on a balance of cost-effectiveness and
-        performance. While newer generation instances often provide better
-        price-performance, Batch may choose an earlier generation instance
-        family if it provides the optimal combination of availability, cost, and
-        performance for your workload. For example, in an Amazon Web Services
-        Region where both c6i and c7i instances are available, Batch might
-        select c6i instances if they offer better cost-effectiveness for your
-        specific job requirements. For more information on Batch instance types
-        and Amazon Web Services Region availability, see [Instance type compute
-        table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
+        When using `default_x86_64` or `default_arm64` instance bundles,
+        Batch selects instance families based on a balance of
+        cost-effectiveness and performance. While newer generation instances
+        often provide better price-performance, Batch may choose an earlier
+        generation instance family if it provides the optimal combination of
+        availability, cost, and performance for your workload. For example,
+        in an Amazon Web Services Region where both c6i and c7i instances
+        are available, Batch might select c6i instances if they offer better
+        cost-effectiveness for your specific job requirements. For more
+        information on Batch instance types and Amazon Web Services Region
+        availability, see [Instance type compute
+    table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
         in the *Batch User Guide*.
 
-        Batch periodically updates your instances in default bundles to newer,
-        more cost-effective options. Updates happen automatically without
-        requiring any action from you. Your workloads continue running during
-        updates with no interruption
+        Batch periodically updates your instances in default bundles to
+        newer, more cost-effective options. Updates happen automatically
+        without requiring any action from you. Your workloads continue
+        running during updates with no interruption
+
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         When you create a compute environment, the instance types that you
-        select for the compute environment must share the same architecture. For
-        example, you can't mix x86 and ARM instances in the same compute
+        select for the compute environment must share the same architecture.
+        For example, you can't mix x86 and ARM instances in the same compute
         environment.
     """
     image_id: str | None = ...
@@ -865,15 +862,16 @@ class ComputeResource(_SerdeShape):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     subnets: list[str] | None = ...
@@ -889,13 +887,13 @@ class ComputeResource(_SerdeShape):
     Note:
         Batch on Amazon EC2 and Batch on Amazon EKS support Local Zones. For
         more information, see [Local
-        Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
         in the *Amazon EC2 User Guide for Linux Instances*, [Amazon EKS and
         Amazon Web Services Local
-        Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
-        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local Zones,
-        Wavelength Zones, and Amazon Web Services
-        Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
+    Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
+        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local
+        Zones, Wavelength Zones, and Amazon Web Services
+    Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
         in the *Amazon ECS Developer Guide*.
 
         Batch on Fargate doesn't currently support Local Zones.
@@ -926,9 +924,9 @@ class ComputeResource(_SerdeShape):
     The Amazon ECS instance profile applied to Amazon EC2 instances in a
     compute environment. This parameter is required for Amazon EC2 instances
     types. You can specify the short name or full Amazon Resource Name (ARN)
-    of an instance profile. For example, ` `*`ecsInstanceRole`*` ` or
-    `arn:aws:iam::`*`<aws_account_id>`{=html}*`:instance-profile/`*`ecsInstanceRole`*` `.
-    For more information, see [Amazon ECS instance
+    of an instance profile. For example, ` ecsInstanceRole ` or
+    `arn:aws:iam::<aws_account_id>:instance-profile/ecsInstanceRole `. For
+    more information, see [Amazon ECS instance
     role](https://docs.aws.amazon.com/batch/latest/userguide/instance_IAM_role.html)
     in the *Batch User Guide*.
 
@@ -997,13 +995,15 @@ class ComputeResource(_SerdeShape):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Warning:
         To tag your Spot Instances on creation, the Spot Fleet IAM role
         specified here must use the newer **AmazonEC2SpotFleetTaggingRole**
-        managed policy. The previously recommended **AmazonEC2SpotFleetRole**
-        managed policy doesn't have the required permissions to tag Spot
-        Instances. For more information, see [Spot instances not tagged on
-        creation](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#spot-instance-no-tag)
+        managed policy. The previously recommended
+        **AmazonEC2SpotFleetRole** managed policy doesn't have the required
+        permissions to tag Spot Instances. For more information, see [Spot
+        instances not tagged on
+    creation](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#spot-instance-no-tag)
         in the *Batch User Guide*.
     """
     launch_template: LaunchTemplateSpecification | None = ...
@@ -1093,8 +1093,8 @@ class ComputeResourceDict(TypedDict, total=False):
     in the *Batch User Guide*.
 
     Note:
-        Multi-node parallel jobs aren't supported on Spot Instances or Amazon
-        ECS Managed Instances.
+        Multi-node parallel jobs aren't supported on Spot Instances or
+        Amazon ECS Managed Instances.
     """
     allocation_strategy: str | None
     """
@@ -1110,10 +1110,11 @@ class ComputeResourceDict(TypedDict, total=False):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         This parameter is required for Amazon EKS compute environments. For
-        Amazon ECS compute environments, if this parameter isn't specified, the
-        `BEST_FIT` allocation strategy is used by default.
+        Amazon ECS compute environments, if this parameter isn't specified,
+        the `BEST_FIT` allocation strategy is used by default.
 
     BEST_FIT (default)
 
@@ -1123,15 +1124,14 @@ class ComputeResourceDict(TypedDict, total=False):
         waits for the additional instances to be available. If there aren't
         enough instances available or the user is reaching [Amazon EC2
         service
-        limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html),
+    limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html),
         additional jobs aren't run until the currently running jobs are
         completed. This allocation strategy keeps costs lower but can limit
-        scaling. If you're using Spot Fleets with `BEST_FIT`, the Spot
-        Fleet IAM Role must be specified. Compute resources that use a
-        `BEST_FIT` allocation strategy don't support infrastructure updates
-        and can't update some parameters. For more information, see
-        [Updating compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        scaling. If you're using Spot Fleets with `BEST_FIT`, the Spot Fleet
+        IAM Role must be specified. Compute resources that use a `BEST_FIT`
+        allocation strategy don't support infrastructure updates and can't
+        update some parameters. For more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     BEST_FIT_PROGRESSIVE
@@ -1145,20 +1145,22 @@ class ComputeResourceDict(TypedDict, total=False):
     BEST_FIT_PROGRESSIVE_ORDERED
 
     :   Warning:
-        This is an advanced allocation strategy only for customers who want
-        to control which instance types are preferred during scaling.
+            This is an advanced allocation strategy only for customers who
+            want to control which instance types are preferred during
+            scaling.
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list. When an instance family is specified, sizes
         within that family are expanded using `BEST_FIT_PROGRESSIVE`
-        logic---preferring sizes that best fit the jobs, with larger sizes
-        as fallback. Instance types that cannot meet the resource
-        requirements of the jobs are skipped. This strategy is only
-        available for On-Demand Instance (`EC2`) compute resources.
+        logic—preferring sizes that best fit the jobs, with larger sizes as
+        fallback. Instance types that cannot meet the resource requirements
+        of the jobs are skipped. This strategy is only available for
+        On-Demand Instance (`EC2`) compute resources.
 
         If an instance family and an explicit instance type from that family
         both appear in `instanceTypes`, the explicit type takes its listed
@@ -1185,16 +1187,17 @@ class ComputeResourceDict(TypedDict, total=False):
     SPOT_CAPACITY_OPTIMIZED_PRIORITIZED
 
     :   Warning:
-        This is an advanced allocation strategy for customers who want to
-        influence instance type selection during scaling. This strategy
-        optimizes for **capacity first**, and honors instance type
-        priorities on a best-effort basis (priorities are honored when they
-        do not significantly reduce available Spot capacity).
+            This is an advanced allocation strategy for customers who want
+            to influence instance type selection during scaling. This
+            strategy optimizes for **capacity first**, and honors instance
+            type priorities on a best-effort basis (priorities are honored
+            when they do not significantly reduce available Spot capacity).
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list, but **optimizes for capacity first**. The
         customer-defined priority is honored on a best-effort basis. When
@@ -1223,10 +1226,10 @@ class ComputeResourceDict(TypedDict, total=False):
     The maximum number of vCPUs that a compute environment can support.
 
     Note:
-        With any allocation strategy except `BEST_FIT` using On-Demand (`EC2`)
-        compute resources, Batch might need to exceed `maxvCpus` to meet your
-        capacity requirements. In this event, Batch never exceeds `maxvCpus` by
-        more than a single instance.
+        With any allocation strategy except `BEST_FIT` using On-Demand
+        (`EC2`) compute resources, Batch might need to exceed `maxvCpus` to
+        meet your capacity requirements. In this event, Batch never exceeds
+        `maxvCpus` by more than a single instance.
     """
     desiredv_cpus: int | None
     """
@@ -1251,46 +1254,47 @@ class ComputeResourceDict(TypedDict, total=False):
     - `default_x86_64` to choose x86 based instance types (from the `m6i`,
       `c6i`, `r6i`, and `c7i` instance families) that matches the resource
       demands of the job queue.
-
     - `default_arm64` to choose ARM based instance types (from the `m6g`,
       `c6g`, `r6g`, and `c7g` instance families) that matches the resource
       demands of the job queue.
-
     - `optimal` Semantically equivalent to `default_x86_64`, see [Optimal
       instance type configuration to receive automatic instance family
-      updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html)
+    updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html)
       for details.
 
     Note:
-        Instance family availability varies by Amazon Web Services Region. For
-        example, some Amazon Web Services Regions may not have any fourth
-        generation instance families but have fifth and sixth generation
-        instance families.
+        Instance family availability varies by Amazon Web Services Region.
+        For example, some Amazon Web Services Regions may not have any
+        fourth generation instance families but have fifth and sixth
+        generation instance families.
 
-        When using `default_x86_64` or `default_arm64` instance bundles, Batch
-        selects instance families based on a balance of cost-effectiveness and
-        performance. While newer generation instances often provide better
-        price-performance, Batch may choose an earlier generation instance
-        family if it provides the optimal combination of availability, cost, and
-        performance for your workload. For example, in an Amazon Web Services
-        Region where both c6i and c7i instances are available, Batch might
-        select c6i instances if they offer better cost-effectiveness for your
-        specific job requirements. For more information on Batch instance types
-        and Amazon Web Services Region availability, see [Instance type compute
-        table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
+        When using `default_x86_64` or `default_arm64` instance bundles,
+        Batch selects instance families based on a balance of
+        cost-effectiveness and performance. While newer generation instances
+        often provide better price-performance, Batch may choose an earlier
+        generation instance family if it provides the optimal combination of
+        availability, cost, and performance for your workload. For example,
+        in an Amazon Web Services Region where both c6i and c7i instances
+        are available, Batch might select c6i instances if they offer better
+        cost-effectiveness for your specific job requirements. For more
+        information on Batch instance types and Amazon Web Services Region
+        availability, see [Instance type compute
+    table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
         in the *Batch User Guide*.
 
-        Batch periodically updates your instances in default bundles to newer,
-        more cost-effective options. Updates happen automatically without
-        requiring any action from you. Your workloads continue running during
-        updates with no interruption
+        Batch periodically updates your instances in default bundles to
+        newer, more cost-effective options. Updates happen automatically
+        without requiring any action from you. Your workloads continue
+        running during updates with no interruption
+
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         When you create a compute environment, the instance types that you
-        select for the compute environment must share the same architecture. For
-        example, you can't mix x86 and ARM instances in the same compute
+        select for the compute environment must share the same architecture.
+        For example, you can't mix x86 and ARM instances in the same compute
         environment.
     """
     image_id: str | None
@@ -1302,15 +1306,16 @@ class ComputeResourceDict(TypedDict, total=False):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     subnets: Sequence[str] | None
@@ -1326,13 +1331,13 @@ class ComputeResourceDict(TypedDict, total=False):
     Note:
         Batch on Amazon EC2 and Batch on Amazon EKS support Local Zones. For
         more information, see [Local
-        Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
         in the *Amazon EC2 User Guide for Linux Instances*, [Amazon EKS and
         Amazon Web Services Local
-        Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
-        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local Zones,
-        Wavelength Zones, and Amazon Web Services
-        Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
+    Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
+        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local
+        Zones, Wavelength Zones, and Amazon Web Services
+    Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
         in the *Amazon ECS Developer Guide*.
 
         Batch on Fargate doesn't currently support Local Zones.
@@ -1363,9 +1368,9 @@ class ComputeResourceDict(TypedDict, total=False):
     The Amazon ECS instance profile applied to Amazon EC2 instances in a
     compute environment. This parameter is required for Amazon EC2 instances
     types. You can specify the short name or full Amazon Resource Name (ARN)
-    of an instance profile. For example, ` `*`ecsInstanceRole`*` ` or
-    `arn:aws:iam::`*`<aws_account_id>`{=html}*`:instance-profile/`*`ecsInstanceRole`*` `.
-    For more information, see [Amazon ECS instance
+    of an instance profile. For example, ` ecsInstanceRole ` or
+    `arn:aws:iam::<aws_account_id>:instance-profile/ecsInstanceRole `. For
+    more information, see [Amazon ECS instance
     role](https://docs.aws.amazon.com/batch/latest/userguide/instance_IAM_role.html)
     in the *Batch User Guide*.
 
@@ -1434,13 +1439,15 @@ class ComputeResourceDict(TypedDict, total=False):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Warning:
         To tag your Spot Instances on creation, the Spot Fleet IAM role
         specified here must use the newer **AmazonEC2SpotFleetTaggingRole**
-        managed policy. The previously recommended **AmazonEC2SpotFleetRole**
-        managed policy doesn't have the required permissions to tag Spot
-        Instances. For more information, see [Spot instances not tagged on
-        creation](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#spot-instance-no-tag)
+        managed policy. The previously recommended
+        **AmazonEC2SpotFleetRole** managed policy doesn't have the required
+        permissions to tag Spot Instances. For more information, see [Spot
+        instances not tagged on
+    creation](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#spot-instance-no-tag)
         in the *Batch User Guide*.
     """
     launch_template: (
@@ -1531,10 +1538,10 @@ class ComputeResourceUpdate(_SerdeShape):
     The maximum number of Amazon EC2 vCPUs that an environment can reach.
 
     Note:
-        With any allocation strategy except `BEST_FIT` using On-Demand (`EC2`)
-        compute resources, Batch might need to exceed `maxvCpus` to meet your
-        capacity requirements. In this event, Batch never exceeds `maxvCpus` by
-        more than a single instance.
+        With any allocation strategy except `BEST_FIT` using On-Demand
+        (`EC2`) compute resources, Batch might need to exceed `maxvCpus` to
+        meet your capacity requirements. In this event, Batch never exceeds
+        `maxvCpus` by more than a single instance.
     """
     desiredv_cpus: int | None = ...
     """
@@ -1545,18 +1552,20 @@ class ComputeResourceUpdate(_SerdeShape):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         Batch doesn't support changing the desired number of vCPUs of an
-        existing compute environment. Don't specify this parameter for compute
-        environments using Amazon EKS clusters.
-    Note:
-        When you update the `desiredvCpus` setting, the value must be between
-        the `minvCpus` and `maxvCpus` values.
+        existing compute environment. Don't specify this parameter for
+        compute environments using Amazon EKS clusters.
 
-        Additionally, the updated `desiredvCpus` value must be greater than or
-        equal to the current `desiredvCpus` value. For more information, see
-        [Troubleshooting
-        Batch](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#error-desired-vcpus-update)
+    Note:
+        When you update the `desiredvCpus` setting, the value must be
+        between the `minvCpus` and `maxvCpus` values.
+
+        Additionally, the updated `desiredvCpus` value must be greater than
+        or equal to the current `desiredvCpus` value. For more information,
+        see [Troubleshooting
+    Batch](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#error-desired-vcpus-update)
         in the *Batch User Guide*.
     """
     subnets: list[str] | None = ...
@@ -1579,13 +1588,13 @@ class ComputeResourceUpdate(_SerdeShape):
     Note:
         Batch on Amazon EC2 and Batch on Amazon EKS support Local Zones. For
         more information, see [Local
-        Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
         in the *Amazon EC2 User Guide for Linux Instances*, [Amazon EKS and
         Amazon Web Services Local
-        Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
-        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local Zones,
-        Wavelength Zones, and Amazon Web Services
-        Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
+    Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
+        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local
+        Zones, Wavelength Zones, and Amazon Web Services
+    Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
         in the *Amazon ECS Developer Guide*.
 
         Batch on Fargate doesn't currently support Local Zones.
@@ -1639,20 +1648,22 @@ class ComputeResourceUpdate(_SerdeShape):
     BEST_FIT_PROGRESSIVE_ORDERED
 
     :   Warning:
-        This is an advanced allocation strategy only for customers who want
-        to control which instance types are preferred during scaling.
+            This is an advanced allocation strategy only for customers who
+            want to control which instance types are preferred during
+            scaling.
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list. When an instance family is specified, sizes
         within that family are expanded using `BEST_FIT_PROGRESSIVE`
-        logic---preferring sizes that best fit the jobs, with larger sizes
-        as fallback. Instance types that cannot meet the resource
-        requirements of the jobs are skipped. This strategy is only
-        available for On-Demand Instance (`EC2`) compute resources.
+        logic—preferring sizes that best fit the jobs, with larger sizes as
+        fallback. Instance types that cannot meet the resource requirements
+        of the jobs are skipped. This strategy is only available for
+        On-Demand Instance (`EC2`) compute resources.
 
         If an instance family and an explicit instance type from that family
         both appear in `instanceTypes`, the explicit type takes its listed
@@ -1679,16 +1690,17 @@ class ComputeResourceUpdate(_SerdeShape):
     SPOT_CAPACITY_OPTIMIZED_PRIORITIZED
 
     :   Warning:
-        This is an advanced allocation strategy for customers who want to
-        influence instance type selection during scaling. This strategy
-        optimizes for **capacity first**, and honors instance type
-        priorities on a best-effort basis (priorities are honored when they
-        do not significantly reduce available Spot capacity).
+            This is an advanced allocation strategy for customers who want
+            to influence instance type selection during scaling. This
+            strategy optimizes for **capacity first**, and honors instance
+            type priorities on a best-effort basis (priorities are honored
+            when they do not significantly reduce available Spot capacity).
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list, but **optimizes for capacity first**. The
         customer-defined priority is honored on a best-effort basis. When
@@ -1716,53 +1728,55 @@ class ComputeResourceUpdate(_SerdeShape):
     - `optimal` to select instance types (from the `c4`, `m4`, `r4`, `c5`,
       `m5`, and `r5` instance families) that match the demand of your job
       queues.
-
     - `default_x86_64` to choose x86 based instance types (from the `m6i`,
       `c6i`, `r6i`, and `c7i` instance families) that matches the resource
       demands of the job queue.
-
     - `default_arm64` to choose x86 based instance types (from the `m6g`,
       `c6g`, `r6g`, and `c7g` instance families) that matches the resource
       demands of the job queue.
 
     Note:
-        Starting on 11/01/2025 the behavior of `optimal` is going to be changed
-        to match `default_x86_64`. During the change your instance families
-        could be updated to a newer generation. You do not need to perform any
-        actions for the upgrade to happen. For more information about change,
-        see [Optimal instance type configuration to receive automatic instance
-        family
-        updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html).
-    Note:
-        Instance family availability varies by Amazon Web Services Region. For
-        example, some Amazon Web Services Regions may not have any fourth
-        generation instance families but have fifth and sixth generation
-        instance families.
+        Starting on 11/01/2025 the behavior of `optimal` is going to be
+        changed to match `default_x86_64`. During the change your instance
+        families could be updated to a newer generation. You do not need to
+        perform any actions for the upgrade to happen. For more information
+        about change, see [Optimal instance type configuration to receive
+        automatic instance family
+    updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html).
 
-        When using `default_x86_64` or `default_arm64` instance bundles, Batch
-        selects instance families based on a balance of cost-effectiveness and
-        performance. While newer generation instances often provide better
-        price-performance, Batch may choose an earlier generation instance
-        family if it provides the optimal combination of availability, cost, and
-        performance for your workload. For example, in an Amazon Web Services
-        Region where both c6i and c7i instances are available, Batch might
-        select c6i instances if they offer better cost-effectiveness for your
-        specific job requirements. For more information on Batch instance types
-        and Amazon Web Services Region availability, see [Instance type compute
-        table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
+    Note:
+        Instance family availability varies by Amazon Web Services Region.
+        For example, some Amazon Web Services Regions may not have any
+        fourth generation instance families but have fifth and sixth
+        generation instance families.
+
+        When using `default_x86_64` or `default_arm64` instance bundles,
+        Batch selects instance families based on a balance of
+        cost-effectiveness and performance. While newer generation instances
+        often provide better price-performance, Batch may choose an earlier
+        generation instance family if it provides the optimal combination of
+        availability, cost, and performance for your workload. For example,
+        in an Amazon Web Services Region where both c6i and c7i instances
+        are available, Batch might select c6i instances if they offer better
+        cost-effectiveness for your specific job requirements. For more
+        information on Batch instance types and Amazon Web Services Region
+        availability, see [Instance type compute
+    table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
         in the *Batch User Guide*.
 
-        Batch periodically updates your instances in default bundles to newer,
-        more cost-effective options. Updates happen automatically without
-        requiring any action from you. Your workloads continue running during
-        updates with no interruption
+        Batch periodically updates your instances in default bundles to
+        newer, more cost-effective options. Updates happen automatically
+        without requiring any action from you. Your workloads continue
+        running during updates with no interruption
+
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         When you create a compute environment, the instance types that you
-        select for the compute environment must share the same architecture. For
-        example, you can't mix x86 and ARM instances in the same compute
+        select for the compute environment must share the same architecture.
+        For example, you can't mix x86 and ARM instances in the same compute
         environment.
     """
     ec2_key_pair: str | None = ...
@@ -1787,9 +1801,9 @@ class ComputeResourceUpdate(_SerdeShape):
     The Amazon ECS instance profile applied to Amazon EC2 instances in a
     compute environment. Required for Amazon EC2 instances. You can specify
     the short name or full Amazon Resource Name (ARN) of an instance
-    profile. For example, ` `*`ecsInstanceRole`*` ` or
-    `arn:aws:iam::`*`<aws_account_id>`{=html}*`:instance-profile/`*`ecsInstanceRole`*` `.
-    For more information, see [Amazon ECS instance
+    profile. For example, ` ecsInstanceRole ` or
+    `arn:aws:iam::<aws_account_id>:instance-profile/ecsInstanceRole `. For
+    more information, see [Amazon ECS instance
     role](https://docs.aws.amazon.com/batch/latest/userguide/instance_IAM_role.html)
     in the *Batch User Guide*.
 
@@ -1917,12 +1931,13 @@ class ComputeResourceUpdate(_SerdeShape):
     update. The default value is `false`.
 
     Note:
-        An AMI ID can either be specified in the `imageId` or `imageIdOverride`
-        parameters or be determined by the launch template that's specified in
-        the `launchTemplate` parameter. If an AMI ID is specified any of these
-        ways, this parameter is ignored. For more information about to update
-        AMI IDs during an infrastructure update, see [Updating the AMI
-        ID](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html#updating-compute-environments-ami)
+        An AMI ID can either be specified in the `imageId` or
+        `imageIdOverride` parameters or be determined by the launch template
+        that's specified in the `launchTemplate` parameter. If an AMI ID is
+        specified any of these ways, this parameter is ignored. For more
+        information about to update AMI IDs during an infrastructure update,
+        see [Updating the AMI
+    ID](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html#updating-compute-environments-ami)
         in the *Batch User Guide*.
 
     When updating a compute environment, changing this setting requires an
@@ -1970,15 +1985,16 @@ class ComputeResourceUpdate(_SerdeShape):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     scaling_policy: ComputeScalingPolicy | None = ...
@@ -2021,10 +2037,10 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     The maximum number of Amazon EC2 vCPUs that an environment can reach.
 
     Note:
-        With any allocation strategy except `BEST_FIT` using On-Demand (`EC2`)
-        compute resources, Batch might need to exceed `maxvCpus` to meet your
-        capacity requirements. In this event, Batch never exceeds `maxvCpus` by
-        more than a single instance.
+        With any allocation strategy except `BEST_FIT` using On-Demand
+        (`EC2`) compute resources, Batch might need to exceed `maxvCpus` to
+        meet your capacity requirements. In this event, Batch never exceeds
+        `maxvCpus` by more than a single instance.
     """
     desiredv_cpus: int | None
     """
@@ -2035,18 +2051,20 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         Batch doesn't support changing the desired number of vCPUs of an
-        existing compute environment. Don't specify this parameter for compute
-        environments using Amazon EKS clusters.
-    Note:
-        When you update the `desiredvCpus` setting, the value must be between
-        the `minvCpus` and `maxvCpus` values.
+        existing compute environment. Don't specify this parameter for
+        compute environments using Amazon EKS clusters.
 
-        Additionally, the updated `desiredvCpus` value must be greater than or
-        equal to the current `desiredvCpus` value. For more information, see
-        [Troubleshooting
-        Batch](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#error-desired-vcpus-update)
+    Note:
+        When you update the `desiredvCpus` setting, the value must be
+        between the `minvCpus` and `maxvCpus` values.
+
+        Additionally, the updated `desiredvCpus` value must be greater than
+        or equal to the current `desiredvCpus` value. For more information,
+        see [Troubleshooting
+    Batch](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#error-desired-vcpus-update)
         in the *Batch User Guide*.
     """
     subnets: Sequence[str] | None
@@ -2069,13 +2087,13 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     Note:
         Batch on Amazon EC2 and Batch on Amazon EKS support Local Zones. For
         more information, see [Local
-        Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones)
         in the *Amazon EC2 User Guide for Linux Instances*, [Amazon EKS and
         Amazon Web Services Local
-        Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
-        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local Zones,
-        Wavelength Zones, and Amazon Web Services
-        Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
+    Zones](https://docs.aws.amazon.com/eks/latest/userguide/local-zones.html)
+        in the *Amazon EKS User Guide* and [Amazon ECS clusters in Local
+        Zones, Wavelength Zones, and Amazon Web Services
+    Outposts](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-regions-zones.html#clusters-local-zones)
         in the *Amazon ECS Developer Guide*.
 
         Batch on Fargate doesn't currently support Local Zones.
@@ -2129,20 +2147,22 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     BEST_FIT_PROGRESSIVE_ORDERED
 
     :   Warning:
-        This is an advanced allocation strategy only for customers who want
-        to control which instance types are preferred during scaling.
+            This is an advanced allocation strategy only for customers who
+            want to control which instance types are preferred during
+            scaling.
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list. When an instance family is specified, sizes
         within that family are expanded using `BEST_FIT_PROGRESSIVE`
-        logic---preferring sizes that best fit the jobs, with larger sizes
-        as fallback. Instance types that cannot meet the resource
-        requirements of the jobs are skipped. This strategy is only
-        available for On-Demand Instance (`EC2`) compute resources.
+        logic—preferring sizes that best fit the jobs, with larger sizes as
+        fallback. Instance types that cannot meet the resource requirements
+        of the jobs are skipped. This strategy is only available for
+        On-Demand Instance (`EC2`) compute resources.
 
         If an instance family and an explicit instance type from that family
         both appear in `instanceTypes`, the explicit type takes its listed
@@ -2169,16 +2189,17 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     SPOT_CAPACITY_OPTIMIZED_PRIORITIZED
 
     :   Warning:
-        This is an advanced allocation strategy for customers who want to
-        influence instance type selection during scaling. This strategy
-        optimizes for **capacity first**, and honors instance type
-        priorities on a best-effort basis (priorities are honored when they
-        do not significantly reduce available Spot capacity).
+            This is an advanced allocation strategy for customers who want
+            to influence instance type selection during scaling. This
+            strategy optimizes for **capacity first**, and honors instance
+            type priorities on a best-effort basis (priorities are honored
+            when they do not significantly reduce available Spot capacity).
 
-        Placing large instance types at the top of the list may result in
-        **over-provisioning** for small jobs. Placing small instance types
-        at the top may cause the compute environment to reach Amazon EC2
-        instance count limits before reaching `maxvCpus`.
+            Placing large instance types at the top of the list may result
+            in **over-provisioning** for small jobs. Placing small instance
+            types at the top may cause the compute environment to reach
+            Amazon EC2 instance count limits before reaching `maxvCpus`.
+
         Batch selects instance types in the order they appear in the
         `instanceTypes` list, but **optimizes for capacity first**. The
         customer-defined priority is honored on a best-effort basis. When
@@ -2206,53 +2227,55 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     - `optimal` to select instance types (from the `c4`, `m4`, `r4`, `c5`,
       `m5`, and `r5` instance families) that match the demand of your job
       queues.
-
     - `default_x86_64` to choose x86 based instance types (from the `m6i`,
       `c6i`, `r6i`, and `c7i` instance families) that matches the resource
       demands of the job queue.
-
     - `default_arm64` to choose x86 based instance types (from the `m6g`,
       `c6g`, `r6g`, and `c7g` instance families) that matches the resource
       demands of the job queue.
 
     Note:
-        Starting on 11/01/2025 the behavior of `optimal` is going to be changed
-        to match `default_x86_64`. During the change your instance families
-        could be updated to a newer generation. You do not need to perform any
-        actions for the upgrade to happen. For more information about change,
-        see [Optimal instance type configuration to receive automatic instance
-        family
-        updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html).
-    Note:
-        Instance family availability varies by Amazon Web Services Region. For
-        example, some Amazon Web Services Regions may not have any fourth
-        generation instance families but have fifth and sixth generation
-        instance families.
+        Starting on 11/01/2025 the behavior of `optimal` is going to be
+        changed to match `default_x86_64`. During the change your instance
+        families could be updated to a newer generation. You do not need to
+        perform any actions for the upgrade to happen. For more information
+        about change, see [Optimal instance type configuration to receive
+        automatic instance family
+    updates](https://docs.aws.amazon.com/batch/latest/userguide/optimal-default-instance-troubleshooting.html).
 
-        When using `default_x86_64` or `default_arm64` instance bundles, Batch
-        selects instance families based on a balance of cost-effectiveness and
-        performance. While newer generation instances often provide better
-        price-performance, Batch may choose an earlier generation instance
-        family if it provides the optimal combination of availability, cost, and
-        performance for your workload. For example, in an Amazon Web Services
-        Region where both c6i and c7i instances are available, Batch might
-        select c6i instances if they offer better cost-effectiveness for your
-        specific job requirements. For more information on Batch instance types
-        and Amazon Web Services Region availability, see [Instance type compute
-        table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
+    Note:
+        Instance family availability varies by Amazon Web Services Region.
+        For example, some Amazon Web Services Regions may not have any
+        fourth generation instance families but have fifth and sixth
+        generation instance families.
+
+        When using `default_x86_64` or `default_arm64` instance bundles,
+        Batch selects instance families based on a balance of
+        cost-effectiveness and performance. While newer generation instances
+        often provide better price-performance, Batch may choose an earlier
+        generation instance family if it provides the optimal combination of
+        availability, cost, and performance for your workload. For example,
+        in an Amazon Web Services Region where both c6i and c7i instances
+        are available, Batch might select c6i instances if they offer better
+        cost-effectiveness for your specific job requirements. For more
+        information on Batch instance types and Amazon Web Services Region
+        availability, see [Instance type compute
+    table](https://docs.aws.amazon.com/batch/latest/userguide/instance-type-compute-table.html)
         in the *Batch User Guide*.
 
-        Batch periodically updates your instances in default bundles to newer,
-        more cost-effective options. Updates happen automatically without
-        requiring any action from you. Your workloads continue running during
-        updates with no interruption
+        Batch periodically updates your instances in default bundles to
+        newer, more cost-effective options. Updates happen automatically
+        without requiring any action from you. Your workloads continue
+        running during updates with no interruption
+
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         When you create a compute environment, the instance types that you
-        select for the compute environment must share the same architecture. For
-        example, you can't mix x86 and ARM instances in the same compute
+        select for the compute environment must share the same architecture.
+        For example, you can't mix x86 and ARM instances in the same compute
         environment.
     """
     ec2_key_pair: str | None
@@ -2277,9 +2300,9 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     The Amazon ECS instance profile applied to Amazon EC2 instances in a
     compute environment. Required for Amazon EC2 instances. You can specify
     the short name or full Amazon Resource Name (ARN) of an instance
-    profile. For example, ` `*`ecsInstanceRole`*` ` or
-    `arn:aws:iam::`*`<aws_account_id>`{=html}*`:instance-profile/`*`ecsInstanceRole`*` `.
-    For more information, see [Amazon ECS instance
+    profile. For example, ` ecsInstanceRole ` or
+    `arn:aws:iam::<aws_account_id>:instance-profile/ecsInstanceRole `. For
+    more information, see [Amazon ECS instance
     role](https://docs.aws.amazon.com/batch/latest/userguide/instance_IAM_role.html)
     in the *Batch User Guide*.
 
@@ -2409,12 +2432,13 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     update. The default value is `false`.
 
     Note:
-        An AMI ID can either be specified in the `imageId` or `imageIdOverride`
-        parameters or be determined by the launch template that's specified in
-        the `launchTemplate` parameter. If an AMI ID is specified any of these
-        ways, this parameter is ignored. For more information about to update
-        AMI IDs during an infrastructure update, see [Updating the AMI
-        ID](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html#updating-compute-environments-ami)
+        An AMI ID can either be specified in the `imageId` or
+        `imageIdOverride` parameters or be determined by the launch template
+        that's specified in the `launchTemplate` parameter. If an AMI ID is
+        specified any of these ways, this parameter is ignored. For more
+        information about to update AMI IDs during an infrastructure update,
+        see [Updating the AMI
+    ID](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html#updating-compute-environments-ami)
         in the *Batch User Guide*.
 
     When updating a compute environment, changing this setting requires an
@@ -2462,15 +2486,16 @@ class ComputeResourceUpdateDict(TypedDict, total=False):
     Note:
         This parameter isn't applicable to jobs that are running on Fargate
         resources. Don't specify it.
+
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     scaling_policy: ComputeScalingPolicy | ComputeScalingPolicyDict | None
@@ -2516,15 +2541,14 @@ class ComputeScalingPolicy(_SerdeShape):
     and disable the scale down delay.
 
     Note:
-        Idle instances retained during the scale-down delay period are billable
-        at standard EC2 pricing.
+        Idle instances retained during the scale-down delay period are
+        billable at standard EC2 pricing.
+
     Note:
         The scale down delay does not apply to:
 
         - Instances being replaced during infrastructure updates
-
         - Newly launched instances that have not yet run any jobs
-
         - Spot instances reclaimed due to interruption
     """
 
@@ -2543,15 +2567,14 @@ class ComputeScalingPolicyDict(TypedDict, total=False):
     and disable the scale down delay.
 
     Note:
-        Idle instances retained during the scale-down delay period are billable
-        at standard EC2 pricing.
+        Idle instances retained during the scale-down delay period are
+        billable at standard EC2 pricing.
+
     Note:
         The scale down delay does not apply to:
 
         - Instances being replaced during infrastructure updates
-
         - Newly launched instances that have not yet run any jobs
-
         - Spot instances reclaimed due to interruption
     """
 
@@ -2606,7 +2629,6 @@ class ConsumableResourceSummary(_SerdeShape):
     completes. Can be one of:
 
     - `REPLENISHABLE`
-
     - `NON_REPLENISHABLE`
     """
 
@@ -2635,9 +2657,9 @@ class ContainerDetail(_SerdeShape):
     must be specified for each node at least once.
 
     Note:
-        This parameter isn't applicable to jobs that run on Fargate resources.
-        For jobs that run on Fargate resources, you must specify the vCPU
-        requirement for the job using `resourceRequirements`.
+        This parameter isn't applicable to jobs that run on Fargate
+        resources. For jobs that run on Fargate resources, you must specify
+        the vCPU requirement for the job using `resourceRequirements`.
     """
     memory: int | None = ...
     """
@@ -2664,7 +2686,7 @@ class ContainerDetail(_SerdeShape):
     The environment variables to pass to a container.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     mount_points: list[MountPoint] | None = ...
@@ -2678,8 +2700,8 @@ class ContainerDetail(_SerdeShape):
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `--read-only`
     option to
-    [`docker run`](https://docs.docker.com/engine/reference/commandline/run/)
-    .
+    [`docker
+    run`](https://docs.docker.com/engine/reference/commandline/run/).
     """
     ulimits: list[Ulimit] | None = ...
     """
@@ -2733,9 +2755,9 @@ class ContainerDetail(_SerdeShape):
     """
     log_stream_name: str | None = ...
     """
-    The name of the Amazon CloudWatch Logs log stream that's associated
-    with the container. The log group for Batch jobs is `/aws/batch/job`.
-    Each container attempt receives a log stream name when they reach the
+    The name of the Amazon CloudWatch Logs log stream that's associated with
+    the container. The log group for Batch jobs is `/aws/batch/job`. Each
+    container attempt receives a log stream name when they reach the
     `RUNNING` status.
     """
     instance_type: str | None = ...
@@ -2780,11 +2802,11 @@ class ContainerDetail(_SerdeShape):
     Docker documentation.
 
     Note:
-        Batch currently supports a subset of the logging drivers available to
-        the Docker daemon (shown in the
-        [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
-        data type). Additional log drivers might be available in future releases
-        of the Amazon ECS container agent.
+        Batch currently supports a subset of the logging drivers available
+        to the Docker daemon (shown in the
+    [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
+        data type). Additional log drivers might be available in future
+        releases of the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -2794,10 +2816,10 @@ class ContainerDetail(_SerdeShape):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     secrets: list[Secret] | None = ...
@@ -2881,9 +2903,9 @@ class ContainerOverrides(_SerdeShape):
     memory requirements specified in the job definition. It's not supported
     for jobs running on Fargate resources. For jobs that run on Amazon EC2
     resources, it overrides the `memory` parameter set in the job
-    definition, but doesn't override any memory requirement that's
-    specified in the `resourceRequirements` structure in the job definition.
-    To override memory requirements that are specified in the
+    definition, but doesn't override any memory requirement that's specified
+    in the `resourceRequirements` structure in the job definition. To
+    override memory requirements that are specified in the
     `resourceRequirements` structure in the job definition,
     `resourceRequirements` must be specified in the `SubmitJob` request,
     with `type` set to `MEMORY` and `value` set to the new value. For more
@@ -2904,8 +2926,8 @@ class ContainerOverrides(_SerdeShape):
     The instance type to use for a multi-node parallel job.
 
     Note:
-        This parameter isn't applicable to single-node container jobs or jobs
-        that run on Fargate resources, and shouldn't be provided.
+        This parameter isn't applicable to single-node container jobs or
+        jobs that run on Fargate resources, and shouldn't be provided.
     """
     environment: list[KeyValuePair] | None = ...
     """
@@ -2915,7 +2937,7 @@ class ContainerOverrides(_SerdeShape):
     image or the job definition.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resource_requirements: list[ResourceRequirement] | None = ...
@@ -2950,9 +2972,9 @@ class ContainerOverridesDict(TypedDict, total=False):
     memory requirements specified in the job definition. It's not supported
     for jobs running on Fargate resources. For jobs that run on Amazon EC2
     resources, it overrides the `memory` parameter set in the job
-    definition, but doesn't override any memory requirement that's
-    specified in the `resourceRequirements` structure in the job definition.
-    To override memory requirements that are specified in the
+    definition, but doesn't override any memory requirement that's specified
+    in the `resourceRequirements` structure in the job definition. To
+    override memory requirements that are specified in the
     `resourceRequirements` structure in the job definition,
     `resourceRequirements` must be specified in the `SubmitJob` request,
     with `type` set to `MEMORY` and `value` set to the new value. For more
@@ -2973,8 +2995,8 @@ class ContainerOverridesDict(TypedDict, total=False):
     The instance type to use for a multi-node parallel job.
 
     Note:
-        This parameter isn't applicable to single-node container jobs or jobs
-        that run on Fargate resources, and shouldn't be provided.
+        This parameter isn't applicable to single-node container jobs or
+        jobs that run on Fargate resources, and shouldn't be provided.
     """
     environment: Sequence[KeyValuePair | KeyValuePairDict] | None
     """
@@ -2984,7 +3006,7 @@ class ContainerOverridesDict(TypedDict, total=False):
     image or the job definition.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resource_requirements: (
@@ -3009,9 +3031,9 @@ class ContainerProperties(_SerdeShape):
     Required. The image used to start a container. This string is passed
     directly to the Docker daemon. Images in the Docker Hub registry are
     available by default. Other repositories are specified with
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` `. It can be 255 characters
-    long. It can contain uppercase and lowercase letters, numbers, hyphens
-    (-), underscores (_), colons (:), periods (.), forward slashes (/), and
+    ` repository-url/image:tag `. It can be 255 characters long. It can
+    contain uppercase and lowercase letters, numbers, hyphens (-),
+    underscores (_), colons (:), periods (.), forward slashes (/), and
     number signs (#). This parameter maps to `Image` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
@@ -3020,25 +3042,21 @@ class ContainerProperties(_SerdeShape):
     run](https://docs.docker.com/engine/reference/run/).
 
     Note:
-        Docker image architecture must match the processor architecture of the
-        compute resources that they're scheduled on. For example, ARM-based
-        Docker images can only run on ARM-based compute resources.
+        Docker image architecture must match the processor architecture of
+        the compute resources that they're scheduled on. For example,
+        ARM-based Docker images can only run on ARM-based compute resources.
 
     - Images in Amazon ECR Public repositories use the full
       `registry/repository[:tag]` or `registry/repository[@digest]` naming
       conventions. For example,
-      `public.ecr.aws/`*`registry_alias`*`/`*`my-web-app`*`:`*`latest`*` `.
-
+      `public.ecr.aws/registry_alias/my-web-app:latest `.
     - Images in Amazon ECR repositories use the full registry and repository
       URI (for example,
-      `123456789012.dkr.ecr.``<region-name>`{=html}`.amazonaws.com/``<repository-name>`{=html}).
-
+      `123456789012.dkr.ecr.<region-name>.amazonaws.com/<repository-name>`).
     - Images in official repositories on Docker Hub use a single name (for
       example, `ubuntu` or `mongo`).
-
     - Images in other repositories on Docker Hub are qualified with an
       organization name (for example, `amazon/amazon-ecs-agent`).
-
     - Images in other online repositories are qualified further by a domain
       name (for example, `quay.io/assemblyline/ubuntu`).
     """
@@ -3071,15 +3089,15 @@ class ContainerProperties(_SerdeShape):
     """
     command: list[str] | None = ...
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the [Create a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `COMMAND`
     parameter to [docker
     run](https://docs.docker.com/engine/reference/run/). For more
     information, see
-    <https://docs.docker.com/engine/reference/builder/#cmd>.
+    [https://docs.docker.com/engine/reference/builder/#cmd](https://docs.docker.com/engine/reference/builder/#cmd).
     """
     job_role_arn: str | None = ...
     """
@@ -3109,10 +3127,11 @@ class ContainerProperties(_SerdeShape):
     to [docker run](https://docs.docker.com/engine/reference/run/).
 
     Warning:
-        We don't recommend using plaintext environment variables for sensitive
-        information, such as credential data.
+        We don't recommend using plaintext environment variables for
+        sensitive information, such as credential data.
+
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     mount_points: list[MountPoint] | None = ...
@@ -3177,8 +3196,8 @@ class ContainerProperties(_SerdeShape):
     in a multi-node parallel job must use the same instance type.
 
     Note:
-        This parameter isn't applicable to single-node container jobs or jobs
-        that run on Fargate resources, and shouldn't be provided.
+        This parameter isn't applicable to single-node container jobs or
+        jobs that run on Fargate resources, and shouldn't be provided.
     """
     resource_requirements: list[ResourceRequirement] | None = ...
     """
@@ -3211,9 +3230,9 @@ class ContainerProperties(_SerdeShape):
     Docker documentation.
 
     Note:
-        Batch currently supports a subset of the logging drivers available to
-        the Docker daemon (shown in the
-        [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
+        Batch currently supports a subset of the logging drivers available
+        to the Docker daemon (shown in the
+    [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
         data type).
 
     This parameter requires version 1.18 of the Docker Remote API or greater
@@ -3224,10 +3243,10 @@ class ContainerProperties(_SerdeShape):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     secrets: list[Secret] | None = ...
@@ -3277,9 +3296,9 @@ class ContainerPropertiesDict(TypedDict, total=False):
     Required. The image used to start a container. This string is passed
     directly to the Docker daemon. Images in the Docker Hub registry are
     available by default. Other repositories are specified with
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` `. It can be 255 characters
-    long. It can contain uppercase and lowercase letters, numbers, hyphens
-    (-), underscores (_), colons (:), periods (.), forward slashes (/), and
+    ` repository-url/image:tag `. It can be 255 characters long. It can
+    contain uppercase and lowercase letters, numbers, hyphens (-),
+    underscores (_), colons (:), periods (.), forward slashes (/), and
     number signs (#). This parameter maps to `Image` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
@@ -3288,25 +3307,21 @@ class ContainerPropertiesDict(TypedDict, total=False):
     run](https://docs.docker.com/engine/reference/run/).
 
     Note:
-        Docker image architecture must match the processor architecture of the
-        compute resources that they're scheduled on. For example, ARM-based
-        Docker images can only run on ARM-based compute resources.
+        Docker image architecture must match the processor architecture of
+        the compute resources that they're scheduled on. For example,
+        ARM-based Docker images can only run on ARM-based compute resources.
 
     - Images in Amazon ECR Public repositories use the full
       `registry/repository[:tag]` or `registry/repository[@digest]` naming
       conventions. For example,
-      `public.ecr.aws/`*`registry_alias`*`/`*`my-web-app`*`:`*`latest`*` `.
-
+      `public.ecr.aws/registry_alias/my-web-app:latest `.
     - Images in Amazon ECR repositories use the full registry and repository
       URI (for example,
-      `123456789012.dkr.ecr.``<region-name>`{=html}`.amazonaws.com/``<repository-name>`{=html}).
-
+      `123456789012.dkr.ecr.<region-name>.amazonaws.com/<repository-name>`).
     - Images in official repositories on Docker Hub use a single name (for
       example, `ubuntu` or `mongo`).
-
     - Images in other repositories on Docker Hub are qualified with an
       organization name (for example, `amazon/amazon-ecs-agent`).
-
     - Images in other online repositories are qualified further by a domain
       name (for example, `quay.io/assemblyline/ubuntu`).
     """
@@ -3339,15 +3354,15 @@ class ContainerPropertiesDict(TypedDict, total=False):
     """
     command: Sequence[str] | None
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the [Create a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `COMMAND`
     parameter to [docker
     run](https://docs.docker.com/engine/reference/run/). For more
     information, see
-    <https://docs.docker.com/engine/reference/builder/#cmd>.
+    [https://docs.docker.com/engine/reference/builder/#cmd](https://docs.docker.com/engine/reference/builder/#cmd).
     """
     job_role_arn: str | None
     """
@@ -3377,10 +3392,11 @@ class ContainerPropertiesDict(TypedDict, total=False):
     to [docker run](https://docs.docker.com/engine/reference/run/).
 
     Warning:
-        We don't recommend using plaintext environment variables for sensitive
-        information, such as credential data.
+        We don't recommend using plaintext environment variables for
+        sensitive information, such as credential data.
+
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     mount_points: Sequence[MountPoint | MountPointDict] | None
@@ -3445,8 +3461,8 @@ class ContainerPropertiesDict(TypedDict, total=False):
     in a multi-node parallel job must use the same instance type.
 
     Note:
-        This parameter isn't applicable to single-node container jobs or jobs
-        that run on Fargate resources, and shouldn't be provided.
+        This parameter isn't applicable to single-node container jobs or
+        jobs that run on Fargate resources, and shouldn't be provided.
     """
     resource_requirements: (
         Sequence[ResourceRequirement | ResourceRequirementDict] | None
@@ -3481,9 +3497,9 @@ class ContainerPropertiesDict(TypedDict, total=False):
     Docker documentation.
 
     Note:
-        Batch currently supports a subset of the logging drivers available to
-        the Docker daemon (shown in the
-        [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
+        Batch currently supports a subset of the logging drivers available
+        to the Docker daemon (shown in the
+    [LogConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-containerproperties-logconfiguration.html)
         data type).
 
     This parameter requires version 1.18 of the Docker Remote API or greater
@@ -3494,10 +3510,10 @@ class ContainerPropertiesDict(TypedDict, total=False):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     secrets: Sequence[Secret | SecretDict] | None
@@ -3597,10 +3613,11 @@ class CreateComputeEnvironmentInput(_SerdeShape):
     `DISABLED` state don't scale out.
 
     Note:
-        Compute environments in a `DISABLED` state may continue to incur billing
-        charges, for example, if they have running instances due to jobs that
-        are still executing or a non-zero `minvCpus` setting. To prevent
-        additional charges, disable and delete the compute environment.
+        Compute environments in a `DISABLED` state may continue to incur
+        billing charges, for example, if they have running instances due to
+        jobs that are still executing or a non-zero `minvCpus` setting. To
+        prevent additional charges, disable and delete the compute
+        environment.
 
     When an instance is idle, the instance scales down to the `minvCpus`
     value. However, the instance size doesn't change. For example, consider
@@ -3612,8 +3629,8 @@ class CreateComputeEnvironmentInput(_SerdeShape):
     """
     The maximum number of vCPUs for an unmanaged compute environment. This
     parameter is only used for fair-share scheduling to reserve vCPU
-    capacity for new share identifiers. If this parameter isn't provided
-    for a fair-share job queue, no vCPU capacity is reserved.
+    capacity for new share identifiers. If this parameter isn't provided for
+    a fair-share job queue, no vCPU capacity is reserved.
 
     Note:
         This parameter is only supported when the `type` parameter is set to
@@ -3636,15 +3653,16 @@ class CreateComputeEnvironmentInput(_SerdeShape):
     in the *Batch User Guide*.
 
     Warning:
-        If your account already created the Batch service-linked role, that role
-        is used by default for your compute environment unless you specify a
-        different role here. If the Batch service-linked role doesn't exist in
-        your account, and no role is specified here, the service attempts to
-        create the Batch service-linked role in your account.
+        If your account already created the Batch service-linked role, that
+        role is used by default for your compute environment unless you
+        specify a different role here. If the Batch service-linked role
+        doesn't exist in your account, and no role is specified here, the
+        service attempts to create the Batch service-linked role in your
+        account.
 
-        This automatic service-linked role creation only applies to `MANAGED`
-        compute environments. For `UNMANAGED` compute environments, you must
-        explicitly specify a `serviceRole`.
+        This automatic service-linked role creation only applies to
+        `MANAGED` compute environments. For `UNMANAGED` compute
+        environments, you must explicitly specify a `serviceRole`.
 
     If your specified role has a path other than `/`, then you must specify
     either the full role ARN (recommended) or prefix the role name with the
@@ -3656,11 +3674,11 @@ class CreateComputeEnvironmentInput(_SerdeShape):
 
     Note:
         Depending on how you created your Batch service role, its ARN might
-        contain the `service-role` path prefix. When you only specify the name
-        of the service role, Batch assumes that your ARN doesn't use the
-        `service-role` path prefix. Because of this, we recommend that you
-        specify the full ARN of your service role when you create compute
-        environments.
+        contain the `service-role` path prefix. When you only specify the
+        name of the service role, Batch assumes that your ARN doesn't use
+        the `service-role` path prefix. Because of this, we recommend that
+        you specify the full ARN of your service role when you create
+        compute environments.
     """
     tags: dict[str, str] | None = ...
     """
@@ -3684,11 +3702,11 @@ class CreateComputeEnvironmentInput(_SerdeShape):
     environment.
 
     Note:
-        To create a compute environment that uses EKS resources, the caller must
-        have permissions to call `eks:DescribeCluster`. Additional Amazon EKS
-        permissions are required for Batch to manage an access entry on the
-        cluster; see [Amazon EKS access entry
-        authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
+        To create a compute environment that uses EKS resources, the caller
+        must have permissions to call `eks:DescribeCluster`. Additional
+        Amazon EKS permissions are required for Batch to manage an access
+        entry on the cluster; see [Amazon EKS access entry
+    authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
         in the *Batch User Guide*.
     """
     context: str | None = ...
@@ -3735,10 +3753,11 @@ class CreateComputeEnvironmentInputDict(TypedDict, total=False):
     `DISABLED` state don't scale out.
 
     Note:
-        Compute environments in a `DISABLED` state may continue to incur billing
-        charges, for example, if they have running instances due to jobs that
-        are still executing or a non-zero `minvCpus` setting. To prevent
-        additional charges, disable and delete the compute environment.
+        Compute environments in a `DISABLED` state may continue to incur
+        billing charges, for example, if they have running instances due to
+        jobs that are still executing or a non-zero `minvCpus` setting. To
+        prevent additional charges, disable and delete the compute
+        environment.
 
     When an instance is idle, the instance scales down to the `minvCpus`
     value. However, the instance size doesn't change. For example, consider
@@ -3750,8 +3769,8 @@ class CreateComputeEnvironmentInputDict(TypedDict, total=False):
     """
     The maximum number of vCPUs for an unmanaged compute environment. This
     parameter is only used for fair-share scheduling to reserve vCPU
-    capacity for new share identifiers. If this parameter isn't provided
-    for a fair-share job queue, no vCPU capacity is reserved.
+    capacity for new share identifiers. If this parameter isn't provided for
+    a fair-share job queue, no vCPU capacity is reserved.
 
     Note:
         This parameter is only supported when the `type` parameter is set to
@@ -3774,15 +3793,16 @@ class CreateComputeEnvironmentInputDict(TypedDict, total=False):
     in the *Batch User Guide*.
 
     Warning:
-        If your account already created the Batch service-linked role, that role
-        is used by default for your compute environment unless you specify a
-        different role here. If the Batch service-linked role doesn't exist in
-        your account, and no role is specified here, the service attempts to
-        create the Batch service-linked role in your account.
+        If your account already created the Batch service-linked role, that
+        role is used by default for your compute environment unless you
+        specify a different role here. If the Batch service-linked role
+        doesn't exist in your account, and no role is specified here, the
+        service attempts to create the Batch service-linked role in your
+        account.
 
-        This automatic service-linked role creation only applies to `MANAGED`
-        compute environments. For `UNMANAGED` compute environments, you must
-        explicitly specify a `serviceRole`.
+        This automatic service-linked role creation only applies to
+        `MANAGED` compute environments. For `UNMANAGED` compute
+        environments, you must explicitly specify a `serviceRole`.
 
     If your specified role has a path other than `/`, then you must specify
     either the full role ARN (recommended) or prefix the role name with the
@@ -3794,11 +3814,11 @@ class CreateComputeEnvironmentInputDict(TypedDict, total=False):
 
     Note:
         Depending on how you created your Batch service role, its ARN might
-        contain the `service-role` path prefix. When you only specify the name
-        of the service role, Batch assumes that your ARN doesn't use the
-        `service-role` path prefix. Because of this, we recommend that you
-        specify the full ARN of your service role when you create compute
-        environments.
+        contain the `service-role` path prefix. When you only specify the
+        name of the service role, Batch assumes that your ARN doesn't use
+        the `service-role` path prefix. Because of this, we recommend that
+        you specify the full ARN of your service role when you create
+        compute environments.
     """
     tags: Mapping[str, str] | None
     """
@@ -3822,11 +3842,11 @@ class CreateComputeEnvironmentInputDict(TypedDict, total=False):
     environment.
 
     Note:
-        To create a compute environment that uses EKS resources, the caller must
-        have permissions to call `eks:DescribeCluster`. Additional Amazon EKS
-        permissions are required for Batch to manage an access entry on the
-        cluster; see [Amazon EKS access entry
-        authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
+        To create a compute environment that uses EKS resources, the caller
+        must have permissions to call `eks:DescribeCluster`. Additional
+        Amazon EKS permissions are required for Batch to manage an access
+        entry on the cluster; see [Amazon EKS access entry
+    authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
         in the *Batch User Guide*.
     """
     context: str | None
@@ -3875,7 +3895,6 @@ class CreateConsumableResourceInput(_SerdeShape):
     completes. Can be one of:
 
     - `REPLENISHABLE` (default)
-
     - `NON_REPLENISHABLE`
     """
     tags: dict[str, str] | None = ...
@@ -3902,7 +3921,6 @@ class CreateConsumableResourceInputDict(TypedDict, total=False):
     completes. Can be one of:
 
     - `REPLENISHABLE` (default)
-
     - `NON_REPLENISHABLE`
     """
     tags: Mapping[str, str] | None
@@ -3948,21 +3966,21 @@ class CreateJobQueueInput(_SerdeShape):
     scheduling_policy_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the fair-share scheduling policy. Job
-    queues that don't have a fair-share scheduling policy are scheduled in
-    a first-in, first-out (FIFO) model. After a job queue has a fair-share
+    queues that don't have a fair-share scheduling policy are scheduled in a
+    first-in, first-out (FIFO) model. After a job queue has a fair-share
     scheduling policy, it can be replaced but can't be removed.
 
     The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `.
 
     An example is
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
 
     A job queue without a fair-share scheduling policy is scheduled as a
-    FIFO job queue and can't have a fair-share scheduling policy added.
-    Jobs queues with a fair-share scheduling policy can have a maximum of
-    500 active share identifiers. When the limit has been reached,
-    submissions of any jobs that add a new share identifier fail.
+    FIFO job queue and can't have a fair-share scheduling policy added. Jobs
+    queues with a fair-share scheduling policy can have a maximum of 500
+    active share identifiers. When the limit has been reached, submissions
+    of any jobs that add a new share identifier fail.
     """
     priority: int | None = ...
     """
@@ -3987,16 +4005,15 @@ class CreateJobQueueInput(_SerdeShape):
     Fargate compute environments can't be mixed.
 
     Note:
-        All compute environments that are associated with a job queue must share
-        the same architecture. Batch doesn't support mixing compute environment
-        architecture types in a single job queue.
+        All compute environments that are associated with a job queue must
+        share the same architecture. Batch doesn't support mixing compute
+        environment architecture types in a single job queue.
     """
     service_environment_order: list[ServiceEnvironmentOrder] | None = ...
     """
     A list of service environments that this job queue can use to allocate
-    jobs. All serviceEnvironments must have the same type. A job queue
-    can't have both a serviceEnvironmentOrder and a computeEnvironmentOrder
-    field.
+    jobs. All serviceEnvironments must have the same type. A job queue can't
+    have both a serviceEnvironmentOrder and a computeEnvironmentOrder field.
     """
     job_queue_type: str | None = ...
     """
@@ -4040,21 +4057,21 @@ class CreateJobQueueInputDict(TypedDict, total=False):
     scheduling_policy_arn: str | None
     """
     The Amazon Resource Name (ARN) of the fair-share scheduling policy. Job
-    queues that don't have a fair-share scheduling policy are scheduled in
-    a first-in, first-out (FIFO) model. After a job queue has a fair-share
+    queues that don't have a fair-share scheduling policy are scheduled in a
+    first-in, first-out (FIFO) model. After a job queue has a fair-share
     scheduling policy, it can be replaced but can't be removed.
 
     The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `.
 
     An example is
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
 
     A job queue without a fair-share scheduling policy is scheduled as a
-    FIFO job queue and can't have a fair-share scheduling policy added.
-    Jobs queues with a fair-share scheduling policy can have a maximum of
-    500 active share identifiers. When the limit has been reached,
-    submissions of any jobs that add a new share identifier fail.
+    FIFO job queue and can't have a fair-share scheduling policy added. Jobs
+    queues with a fair-share scheduling policy can have a maximum of 500
+    active share identifiers. When the limit has been reached, submissions
+    of any jobs that add a new share identifier fail.
     """
     priority: int | None
     """
@@ -4081,18 +4098,17 @@ class CreateJobQueueInputDict(TypedDict, total=False):
     Fargate compute environments can't be mixed.
 
     Note:
-        All compute environments that are associated with a job queue must share
-        the same architecture. Batch doesn't support mixing compute environment
-        architecture types in a single job queue.
+        All compute environments that are associated with a job queue must
+        share the same architecture. Batch doesn't support mixing compute
+        environment architecture types in a single job queue.
     """
     service_environment_order: (
         Sequence[ServiceEnvironmentOrder | ServiceEnvironmentOrderDict] | None
     )
     """
     A list of service environments that this job queue can use to allocate
-    jobs. All serviceEnvironments must have the same type. A job queue
-    can't have both a serviceEnvironmentOrder and a computeEnvironmentOrder
-    field.
+    jobs. All serviceEnvironments must have the same type. A job queue can't
+    have both a serviceEnvironmentOrder and a computeEnvironmentOrder field.
     """
     job_queue_type: str | None
     """
@@ -4167,8 +4183,8 @@ class CreateQuotaShareInput(_SerdeShape):
     state: str | None = ...
     """
     The state of the quota share. If the quota share is `ENABLED`, it is
-    able to accept jobs. If the quota share is `DISABLED`, new jobs won't
-    be accepted but jobs already submitted can finish. The default state is
+    able to accept jobs. If the quota share is `DISABLED`, new jobs won't be
+    accepted but jobs already submitted can finish. The default state is
     `ENABLED`.
     """
     tags: dict[str, str] | None = ...
@@ -4218,8 +4234,8 @@ class CreateQuotaShareInputDict(TypedDict, total=False):
     state: str | None
     """
     The state of the quota share. If the quota share is `ENABLED`, it is
-    able to accept jobs. If the quota share is `DISABLED`, new jobs won't
-    be accepted but jobs already submitted can finish. The default state is
+    able to accept jobs. If the quota share is `DISABLED`, new jobs won't be
+    accepted but jobs already submitted can finish. The default state is
     `ENABLED`.
     """
     tags: Mapping[str, str] | None
@@ -4329,8 +4345,8 @@ class CreateSchedulingPolicyOutput(_SerdeShape):
     arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the scheduling policy. The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
-    For example,
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `. For
+    example,
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
     """
     response_metadata: ResponseMetadata = ...
@@ -4348,8 +4364,7 @@ class CreateServiceEnvironmentInput(_SerdeShape):
     service_environment_name: str | None = ...
     """
     The name for the service environment. It can be up to 128 characters
-    long and can contain letters, numbers, hyphens (-), and underscores
-    (_).
+    long and can contain letters, numbers, hyphens (-), and underscores (_).
     """
     service_environment_type: str | None = ...
     """
@@ -4381,8 +4396,7 @@ class CreateServiceEnvironmentInputDict(TypedDict, total=False):
     service_environment_name: str | None
     """
     The name for the service environment. It can be up to 128 characters
-    long and can contain letters, numbers, hyphens (-), and underscores
-    (_).
+    long and can contain letters, numbers, hyphens (-), and underscores (_).
     """
     service_environment_type: str | None
     """
@@ -4661,8 +4675,9 @@ class DescribeComputeEnvironmentsInput(_SerdeShape):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class DescribeComputeEnvironmentsInputDict(TypedDict, total=False):
@@ -4694,8 +4709,9 @@ class DescribeComputeEnvironmentsInputDict(TypedDict, total=False):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -4762,7 +4778,6 @@ class DescribeConsumableResourceOutput(_SerdeShape):
     completes. Can be one of:
 
     - `REPLENISHABLE`
-
     - `NON_REPLENISHABLE`
     """
     created_at: int | None = ...
@@ -4821,8 +4836,9 @@ class DescribeJobDefinitionsInput(_SerdeShape):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class DescribeJobDefinitionsInputDict(TypedDict, total=False):
@@ -4860,8 +4876,9 @@ class DescribeJobDefinitionsInputDict(TypedDict, total=False):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -4902,8 +4919,8 @@ class DescribeJobQueuesInput(_SerdeShape):
     element. The remaining results of the initial request can be seen by
     sending another `DescribeJobQueues` request with the returned
     `nextToken` value. This value can be between 1 and 100. If this
-    parameter isn't used, then `DescribeJobQueues` returns up to 100
-    results and a `nextToken` value if applicable.
+    parameter isn't used, then `DescribeJobQueues` returns up to 100 results
+    and a `nextToken` value if applicable.
     """
     next_token: str | None = ...
     """
@@ -4914,8 +4931,9 @@ class DescribeJobQueuesInput(_SerdeShape):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class DescribeJobQueuesInputDict(TypedDict, total=False):
@@ -4934,8 +4952,8 @@ class DescribeJobQueuesInputDict(TypedDict, total=False):
     element. The remaining results of the initial request can be seen by
     sending another `DescribeJobQueues` request with the returned
     `nextToken` value. This value can be between 1 and 100. If this
-    parameter isn't used, then `DescribeJobQueues` returns up to 100
-    results and a `nextToken` value if applicable.
+    parameter isn't used, then `DescribeJobQueues` returns up to 100 results
+    and a `nextToken` value if applicable.
     """
     next_token: str | None
     """
@@ -4946,8 +4964,9 @@ class DescribeJobQueuesInputDict(TypedDict, total=False):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -5107,8 +5126,9 @@ class DescribeServiceEnvironmentsInput(_SerdeShape):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class DescribeServiceEnvironmentsInputDict(TypedDict, total=False):
@@ -5137,8 +5157,9 @@ class DescribeServiceEnvironmentsInputDict(TypedDict, total=False):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -5349,91 +5370,92 @@ class Ec2Configuration(_SerdeShape):
 
     :   If the `imageIdOverride` parameter isn't specified, then a recent
         [Amazon ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)
         (`ECS_AL2023`) is used. If a new image type is specified in an
         update, but neither an `imageId` nor a `imageIdOverride` parameter
         is specified, then the latest Amazon ECS optimized AMI for that
         image type that's supported by Batch is used.
 
         Warning:
-        Amazon Web Services is ending support for Amazon ECS Amazon Linux
-        2-optimized and accelerated AMIs on June 30, 2026. On January 12,
-        2026, Batch changed the default AMI for new Amazon ECS compute
-        environments from Amazon Linux 2 to Amazon Linux 2023. Effective
-        June 30, 2026, Batch will block creation of new Amazon ECS compute
-        environments using Batch-provided Amazon Linux 2 AMIs. We strongly
-        recommend migrating your existing Batch Amazon ECS compute
-        environments to Amazon Linux 2023 prior to June 30, 2026. For more
-        information on upgrading from AL2 to AL2023, see [How to migrate
-        from ECS AL2 to ECS
-        AL2023](https://docs.aws.amazon.com/batch/latest/userguide/ecs-migration-2023.html)
-        in the *Batch User Guide*.
+            Amazon Web Services is ending support for Amazon ECS Amazon
+            Linux 2-optimized and accelerated AMIs on June 30, 2026. On
+            January 12, 2026, Batch changed the default AMI for new Amazon
+            ECS compute environments from Amazon Linux 2 to Amazon Linux
+    2023. Effective June 30, 2026, Batch will block creation of new
+            Amazon ECS compute environments using Batch-provided Amazon
+            Linux 2 AMIs. We strongly recommend migrating your existing
+            Batch Amazon ECS compute environments to Amazon Linux 2023 prior
+            to June 30, 2026. For more information on upgrading from AL2 to
+            AL2023, see [How to migrate from ECS AL2 to ECS
+    AL2023](https://docs.aws.amazon.com/batch/latest/userguide/ecs-migration-2023.html)
+            in the *Batch User Guide*.
 
         ECS_AL2
 
         :   [Amazon Linux
-            2](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
+    2](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
             Used for non-GPU instance families.
 
         ECS_AL2_NVIDIA
 
         :   [Amazon Linux 2
-            (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
+    (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
             Used for GPU instance families (for example `P4` and `G4`) and
             non Amazon Web Services Graviton-based instance types.
 
         ECS_AL2023
 
         :   [Amazon Linux
-            2023](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
+    2023](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
             Default for all non-GPU instance families.
 
             Note:
-        Amazon Linux 2023 does not support `A1` instances.
+                Amazon Linux 2023 does not support `A1` instances.
 
         ECS_AL2023_NVIDIA
 
         :   [Amazon Linux 2023
-            (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
+    (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
             Default for all GPU instance families and can be used for all
             non Amazon Web Services Graviton-based instance types.
 
             Note:
-        ECS_AL2023_NVIDIA doesn't support `p3` and `g3` instance types.
+                ECS_AL2023_NVIDIA doesn't support `p3` and `g3` instance
+                types.
 
     EKS
 
     :   If the `imageIdOverride` parameter isn't specified, then a recent
         [Amazon EKS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
+    AMI](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
         (`EKS_AL2023`) is used. If a new image type is specified in an
         update, but neither an `imageId` nor a `imageIdOverride` parameter
         is specified, then the latest Amazon EKS optimized AMI for that
         image type that Batch supports is used.
 
         Warning:
-        Amazon Linux 2023 AMIs are the default on Batch for Amazon EKS.
+            Amazon Linux 2023 AMIs are the default on Batch for Amazon EKS.
 
-        Amazon Web Services ended support for Amazon EKS AL2-optimized and
-        AL2-accelerated AMIs on November 26, 2025. Batch Amazon EKS compute
-        environments using Amazon Linux 2 will no longer receive software
-        updates, security patches, or bug fixes from Amazon Web Services. We
-        recommend migrating to Amazon Linux 2023. For more information on
-        upgrading from AL2 to AL2023, see [How to upgrade from EKS AL2 to
-        EKS
-        AL2023](https://docs.aws.amazon.com/batch/latest/userguide/eks-migration-2023.html)
-        in the *Batch User Guide*.
+            Amazon Web Services ended support for Amazon EKS AL2-optimized
+            and AL2-accelerated AMIs on November 26, 2025. Batch Amazon EKS
+            compute environments using Amazon Linux 2 will no longer receive
+            software updates, security patches, or bug fixes from Amazon Web
+            Services. We recommend migrating to Amazon Linux 2023. For more
+            information on upgrading from AL2 to AL2023, see [How to upgrade
+            from EKS AL2 to EKS
+    AL2023](https://docs.aws.amazon.com/batch/latest/userguide/eks-migration-2023.html)
+            in the *Batch User Guide*.
 
         EKS_AL2
 
         :   [Amazon Linux
-            2](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    2](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Used for non-GPU instance families.
 
         EKS_AL2_NVIDIA
 
         :   [Amazon Linux 2
-            (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Used for GPU instance families (for example, `P4` and `G4`) and
             can be used for all non Amazon Web Services Graviton-based
             instance types.
@@ -5441,16 +5463,16 @@ class Ec2Configuration(_SerdeShape):
         EKS_AL2023
 
         :   [Amazon Linux
-            2023](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    2023](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Default for non-GPU instance families.
 
             Note:
-        Amazon Linux 2023 does not support `A1` instances.
+                Amazon Linux 2023 does not support `A1` instances.
 
         EKS_AL2023_NVIDIA
 
         :   [Amazon Linux 2023
-            (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Default for GPU instance families and can be used for all non
             Amazon Web Services Graviton-based instance types.
     """
@@ -5463,12 +5485,12 @@ class Ec2Configuration(_SerdeShape):
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     batch_image_status: str | None = ...
@@ -5481,12 +5503,14 @@ class Ec2Configuration(_SerdeShape):
     is specified in `ComputeResources.imageId` (deprecated), the default
     launch template, or `Ec2Configuration.imageIdOverride`. The field is
     also not present when the compute environment has a launch template
-    override. For more information on image selection, see [AMI selection
+    override.
+
+    For more information on image selection, see [AMI selection
     order](https://docs.aws.amazon.com/batch/latest/userguide/ami-selection-order.html).
 
     Note:
         This field is read-only and only appears in the
-        [DescribeComputeEnvironments](https://docs.aws.amazon.com/batch/latest/APIReference/API_DescribeComputeEnvironments.html)
+    [DescribeComputeEnvironments](https://docs.aws.amazon.com/batch/latest/APIReference/API_DescribeComputeEnvironments.html)
         response.
 
     - `LATEST` − Using the most recent AMI supported
@@ -5496,20 +5520,18 @@ class Ec2Configuration(_SerdeShape):
       - If a compute environment has multiple AMIs for the `imageType` and
         any one AMI has `UPDATE_AVAILABLE`, the status shows
         `UPDATE_AVAILABLE`.
-
       - For compute environments that use `BEST_FIT` as their allocation
         strategy, you can perform a [blue/green
-        update](https://docs.aws.amazon.com/batch/latest/userguide/blue-green-updates.html)
+    update](https://docs.aws.amazon.com/batch/latest/userguide/blue-green-updates.html)
         to update the AMI.
-
       - For all other compute environments, you can perform an [AMI version
-        update](https://docs.aws.amazon.com/batch/latest/userguide/managing-ami-versions.html#updating-ami-versions)
+    update](https://docs.aws.amazon.com/batch/latest/userguide/managing-ami-versions.html#updating-ami-versions)
         to update the AMI to the latest version.
     """
     image_kubernetes_version: str | None = ...
     """
-    The Kubernetes version for the compute environment. If you don't
-    specify a value, the latest version that Batch supports is used.
+    The Kubernetes version for the compute environment. If you don't specify
+    a value, the latest version that Batch supports is used.
     """
 
 class Ec2ConfigurationDict(TypedDict, total=False):
@@ -5524,91 +5546,92 @@ class Ec2ConfigurationDict(TypedDict, total=False):
 
     :   If the `imageIdOverride` parameter isn't specified, then a recent
         [Amazon ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)
         (`ECS_AL2023`) is used. If a new image type is specified in an
         update, but neither an `imageId` nor a `imageIdOverride` parameter
         is specified, then the latest Amazon ECS optimized AMI for that
         image type that's supported by Batch is used.
 
         Warning:
-        Amazon Web Services is ending support for Amazon ECS Amazon Linux
-        2-optimized and accelerated AMIs on June 30, 2026. On January 12,
-        2026, Batch changed the default AMI for new Amazon ECS compute
-        environments from Amazon Linux 2 to Amazon Linux 2023. Effective
-        June 30, 2026, Batch will block creation of new Amazon ECS compute
-        environments using Batch-provided Amazon Linux 2 AMIs. We strongly
-        recommend migrating your existing Batch Amazon ECS compute
-        environments to Amazon Linux 2023 prior to June 30, 2026. For more
-        information on upgrading from AL2 to AL2023, see [How to migrate
-        from ECS AL2 to ECS
-        AL2023](https://docs.aws.amazon.com/batch/latest/userguide/ecs-migration-2023.html)
-        in the *Batch User Guide*.
+            Amazon Web Services is ending support for Amazon ECS Amazon
+            Linux 2-optimized and accelerated AMIs on June 30, 2026. On
+            January 12, 2026, Batch changed the default AMI for new Amazon
+            ECS compute environments from Amazon Linux 2 to Amazon Linux
+    2023. Effective June 30, 2026, Batch will block creation of new
+            Amazon ECS compute environments using Batch-provided Amazon
+            Linux 2 AMIs. We strongly recommend migrating your existing
+            Batch Amazon ECS compute environments to Amazon Linux 2023 prior
+            to June 30, 2026. For more information on upgrading from AL2 to
+            AL2023, see [How to migrate from ECS AL2 to ECS
+    AL2023](https://docs.aws.amazon.com/batch/latest/userguide/ecs-migration-2023.html)
+            in the *Batch User Guide*.
 
         ECS_AL2
 
         :   [Amazon Linux
-            2](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
+    2](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
             Used for non-GPU instance families.
 
         ECS_AL2_NVIDIA
 
         :   [Amazon Linux 2
-            (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
+    (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
             Used for GPU instance families (for example `P4` and `G4`) and
             non Amazon Web Services Graviton-based instance types.
 
         ECS_AL2023
 
         :   [Amazon Linux
-            2023](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
+    2023](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html):
             Default for all non-GPU instance families.
 
             Note:
-        Amazon Linux 2023 does not support `A1` instances.
+                Amazon Linux 2023 does not support `A1` instances.
 
         ECS_AL2023_NVIDIA
 
         :   [Amazon Linux 2023
-            (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
+    (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami):
             Default for all GPU instance families and can be used for all
             non Amazon Web Services Graviton-based instance types.
 
             Note:
-        ECS_AL2023_NVIDIA doesn't support `p3` and `g3` instance types.
+                ECS_AL2023_NVIDIA doesn't support `p3` and `g3` instance
+                types.
 
     EKS
 
     :   If the `imageIdOverride` parameter isn't specified, then a recent
         [Amazon EKS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
+    AMI](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
         (`EKS_AL2023`) is used. If a new image type is specified in an
         update, but neither an `imageId` nor a `imageIdOverride` parameter
         is specified, then the latest Amazon EKS optimized AMI for that
         image type that Batch supports is used.
 
         Warning:
-        Amazon Linux 2023 AMIs are the default on Batch for Amazon EKS.
+            Amazon Linux 2023 AMIs are the default on Batch for Amazon EKS.
 
-        Amazon Web Services ended support for Amazon EKS AL2-optimized and
-        AL2-accelerated AMIs on November 26, 2025. Batch Amazon EKS compute
-        environments using Amazon Linux 2 will no longer receive software
-        updates, security patches, or bug fixes from Amazon Web Services. We
-        recommend migrating to Amazon Linux 2023. For more information on
-        upgrading from AL2 to AL2023, see [How to upgrade from EKS AL2 to
-        EKS
-        AL2023](https://docs.aws.amazon.com/batch/latest/userguide/eks-migration-2023.html)
-        in the *Batch User Guide*.
+            Amazon Web Services ended support for Amazon EKS AL2-optimized
+            and AL2-accelerated AMIs on November 26, 2025. Batch Amazon EKS
+            compute environments using Amazon Linux 2 will no longer receive
+            software updates, security patches, or bug fixes from Amazon Web
+            Services. We recommend migrating to Amazon Linux 2023. For more
+            information on upgrading from AL2 to AL2023, see [How to upgrade
+            from EKS AL2 to EKS
+    AL2023](https://docs.aws.amazon.com/batch/latest/userguide/eks-migration-2023.html)
+            in the *Batch User Guide*.
 
         EKS_AL2
 
         :   [Amazon Linux
-            2](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    2](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Used for non-GPU instance families.
 
         EKS_AL2_NVIDIA
 
         :   [Amazon Linux 2
-            (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Used for GPU instance families (for example, `P4` and `G4`) and
             can be used for all non Amazon Web Services Graviton-based
             instance types.
@@ -5616,16 +5639,16 @@ class Ec2ConfigurationDict(TypedDict, total=False):
         EKS_AL2023
 
         :   [Amazon Linux
-            2023](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    2023](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Default for non-GPU instance families.
 
             Note:
-        Amazon Linux 2023 does not support `A1` instances.
+                Amazon Linux 2023 does not support `A1` instances.
 
         EKS_AL2023_NVIDIA
 
         :   [Amazon Linux 2023
-            (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
+    (accelerated)](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html):
             Default for GPU instance families and can be used for all non
             Amazon Web Services Graviton-based instance types.
     """
@@ -5638,12 +5661,12 @@ class Ec2ConfigurationDict(TypedDict, total=False):
     Note:
         The AMI that you choose for a compute environment must match the
         architecture of the instance types that you intend to use for that
-        compute environment. For example, if your compute environment uses A1
-        instance types, the compute resource AMI that you choose must support
-        ARM instances. Amazon ECS vends both x86 and ARM versions of the Amazon
-        ECS-optimized Amazon Linux 2023 AMI. For more information, see [Amazon
-        ECS-optimized Amazon Linux 2023
-        AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
+        compute environment. For example, if your compute environment uses
+        A1 instance types, the compute resource AMI that you choose must
+        support ARM instances. Amazon ECS vends both x86 and ARM versions of
+        the Amazon ECS-optimized Amazon Linux 2023 AMI. For more
+        information, see [Amazon ECS-optimized Amazon Linux 2023
+    AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#ecs-optimized-ami-linux-variants.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     batch_image_status: str | None
@@ -5656,12 +5679,14 @@ class Ec2ConfigurationDict(TypedDict, total=False):
     is specified in `ComputeResources.imageId` (deprecated), the default
     launch template, or `Ec2Configuration.imageIdOverride`. The field is
     also not present when the compute environment has a launch template
-    override. For more information on image selection, see [AMI selection
+    override.
+
+    For more information on image selection, see [AMI selection
     order](https://docs.aws.amazon.com/batch/latest/userguide/ami-selection-order.html).
 
     Note:
         This field is read-only and only appears in the
-        [DescribeComputeEnvironments](https://docs.aws.amazon.com/batch/latest/APIReference/API_DescribeComputeEnvironments.html)
+    [DescribeComputeEnvironments](https://docs.aws.amazon.com/batch/latest/APIReference/API_DescribeComputeEnvironments.html)
         response.
 
     - `LATEST` − Using the most recent AMI supported
@@ -5671,20 +5696,18 @@ class Ec2ConfigurationDict(TypedDict, total=False):
       - If a compute environment has multiple AMIs for the `imageType` and
         any one AMI has `UPDATE_AVAILABLE`, the status shows
         `UPDATE_AVAILABLE`.
-
       - For compute environments that use `BEST_FIT` as their allocation
         strategy, you can perform a [blue/green
-        update](https://docs.aws.amazon.com/batch/latest/userguide/blue-green-updates.html)
+    update](https://docs.aws.amazon.com/batch/latest/userguide/blue-green-updates.html)
         to update the AMI.
-
       - For all other compute environments, you can perform an [AMI version
-        update](https://docs.aws.amazon.com/batch/latest/userguide/managing-ami-versions.html#updating-ami-versions)
+    update](https://docs.aws.amazon.com/batch/latest/userguide/managing-ami-versions.html#updating-ami-versions)
         to update the AMI to the latest version.
     """
     image_kubernetes_version: str | None
     """
-    The Kubernetes version for the compute environment. If you don't
-    specify a value, the latest version that Batch supports is used.
+    The Kubernetes version for the compute environment. If you don't specify
+    a value, the latest version that Batch supports is used.
     """
 
 @dataclass(kw_only=True)
@@ -5700,8 +5723,8 @@ class EcsProperties(_SerdeShape):
     definition of a job.
 
     Note:
-        This object is currently limited to one task element. However, the task
-        element can run up to 10 containers.
+        This object is currently limited to one task element. However, the
+        task element can run up to 10 containers.
     """
 
 class EcsPropertiesDict(TypedDict, total=False):
@@ -5713,8 +5736,8 @@ class EcsPropertiesDict(TypedDict, total=False):
     definition of a job.
 
     Note:
-        This object is currently limited to one task element. However, the task
-        element can run up to 10 containers.
+        This object is currently limited to one task element. However, the
+        task element can run up to 10 containers.
     """
 
 @dataclass(kw_only=True)
@@ -5860,7 +5883,7 @@ class EcsTaskDetails(_SerdeShape):
 
     Note:
         This is object is comparable to
-        [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
+    [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
     """
     pid_mode: str | None = ...
     """
@@ -5924,10 +5947,9 @@ class EcsTaskProperties(_SerdeShape):
     """
     The Fargate platform version where the jobs are running. A platform
     version is specified only for jobs that are running on Fargate
-    resources. If one isn't specified, the `LATEST` platform version is
-    used by default. This uses a recent, approved version of the Fargate
-    platform for compute resources. For more information, see [Fargate
-    platform
+    resources. If one isn't specified, the `LATEST` platform version is used
+    by default. This uses a recent, approved version of the Fargate platform
+    for compute resources. For more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -5954,7 +5976,8 @@ class EcsTaskProperties(_SerdeShape):
     in the Docker run reference.
 
     Note:
-        This parameter is not supported for jobs that run on Fargate resources.
+        This parameter is not supported for jobs that run on Fargate
+        resources.
     """
     task_role_arn: str | None = ...
     """
@@ -5963,7 +5986,7 @@ class EcsTaskProperties(_SerdeShape):
 
     Note:
         This is object is comparable to
-        [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
+    [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
     """
     pid_mode: str | None = ...
     """
@@ -6014,9 +6037,9 @@ class EcsTaskProperties(_SerdeShape):
     The network mode to use for the task. Valid values: `host`. When not
     specified, the default is `host`.
 
-    With `host` mode, the container shares the host instance's network
-    stack directly. When running tasks that use the `host` network mode, do
-    not run containers using the root user (UID 0). Running as root grants
+    With `host` mode, the container shares the host instance's network stack
+    directly. When running tasks that use the `host` network mode, do not
+    run containers using the root user (UID 0). Running as root grants
     unrestricted access to host resources and increases the attack surface.
 
     This parameter only applies to jobs running on Amazon ECS Managed
@@ -6047,10 +6070,9 @@ class EcsTaskPropertiesDict(TypedDict, total=False):
     """
     The Fargate platform version where the jobs are running. A platform
     version is specified only for jobs that are running on Fargate
-    resources. If one isn't specified, the `LATEST` platform version is
-    used by default. This uses a recent, approved version of the Fargate
-    platform for compute resources. For more information, see [Fargate
-    platform
+    resources. If one isn't specified, the `LATEST` platform version is used
+    by default. This uses a recent, approved version of the Fargate platform
+    for compute resources. For more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -6077,7 +6099,8 @@ class EcsTaskPropertiesDict(TypedDict, total=False):
     in the Docker run reference.
 
     Note:
-        This parameter is not supported for jobs that run on Fargate resources.
+        This parameter is not supported for jobs that run on Fargate
+        resources.
     """
     task_role_arn: str | None
     """
@@ -6086,7 +6109,7 @@ class EcsTaskPropertiesDict(TypedDict, total=False):
 
     Note:
         This is object is comparable to
-        [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
+    [ContainerProperties:jobRoleArn](https://docs.aws.amazon.com/batch/latest/APIReference/API_ContainerProperties.html).
     """
     pid_mode: str | None
     """
@@ -6137,9 +6160,9 @@ class EcsTaskPropertiesDict(TypedDict, total=False):
     The network mode to use for the task. Valid values: `host`. When not
     specified, the default is `host`.
 
-    With `host` mode, the container shares the host instance's network
-    stack directly. When running tasks that use the `host` network mode, do
-    not run containers using the root user (UID 0). Running as root grants
+    With `host` mode, the container shares the host instance's network stack
+    directly. When running tasks that use the `host` network mode, do not
+    run containers using the root user (UID 0). Running as root grants
     unrestricted access to host resources and increases the attack surface.
 
     This parameter only applies to jobs running on Amazon ECS Managed
@@ -6211,8 +6234,8 @@ class EFSTransitEncryption(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class EFSVolumeConfiguration(_SerdeShape):
     """
-    This is used when you're using an Amazon Elastic File System file
-    system for job storage. For more information, see [Amazon EFS
+    This is used when you're using an Amazon Elastic File System file system
+    for job storage. For more information, see [Amazon EFS
     Volumes](https://docs.aws.amazon.com/batch/latest/userguide/efs-volumes.html)
     in the *Batch User Guide*.
     """
@@ -6227,9 +6250,9 @@ class EFSVolumeConfiguration(_SerdeShape):
     omitting this parameter. The maximum length is 4,096 characters.
 
     Warning:
-        If an EFS access point is specified in the `authorizationConfig`, the
-        root directory parameter must either be omitted or set to `/`, which
-        enforces the path set on the Amazon EFS access point.
+        If an EFS access point is specified in the `authorizationConfig`,
+        the root directory parameter must either be omitted or set to `/`,
+        which enforces the path set on the Amazon EFS access point.
     """
     transit_encryption: str | None = ...
     """
@@ -6267,9 +6290,9 @@ class EFSVolumeConfigurationDict(TypedDict, total=False):
     omitting this parameter. The maximum length is 4,096 characters.
 
     Warning:
-        If an EFS access point is specified in the `authorizationConfig`, the
-        root directory parameter must either be omitted or set to `/`, which
-        enforces the path set on the Amazon EFS access point.
+        If an EFS access point is specified in the `authorizationConfig`,
+        the root directory parameter must either be omitted or set to `/`,
+        which enforces the path set on the Amazon EFS access point.
     """
     transit_encryption: str | None
     """
@@ -6305,18 +6328,18 @@ class EksAccessEntry(_SerdeShape):
     in the *Batch User Guide*.
 
     Note:
-        Setting `desiredState=ENABLED` on a single compute environment does not
-        guarantee that Batch creates an access entry, and setting
+        Setting `desiredState=ENABLED` on a single compute environment does
+        not guarantee that Batch creates an access entry, and setting
         `desiredState=DISABLED` on a single compute environment does not
         guarantee that Batch deletes one. Batch compares the `desiredState`
         across all compute environments that target the same cluster. The
-        Batch-managed access entry is created only when all compute environments
-        have `desiredState=ENABLED`, and deleted only when all have
-        `desiredState=DISABLED`. If you have multiple compute environments on
-        the same cluster, set `desiredState` consistently across all of them to
-        avoid uncertainty. For more information, see [Reconciling desiredState
-        across compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html#eks-access-entries-reconciliation)
+        Batch-managed access entry is created only when all compute
+        environments have `desiredState=ENABLED`, and deleted only when all
+        have `desiredState=DISABLED`. If you have multiple compute
+        environments on the same cluster, set `desiredState` consistently
+        across all of them to avoid uncertainty. For more information, see
+        [Reconciling desiredState across compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html#eks-access-entries-reconciliation)
         in the *Batch User Guide*.
     """
 
@@ -6478,14 +6501,14 @@ class EksConfiguration(_SerdeShape):
     eks_cluster_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the Amazon EKS cluster. An example is
-    `arn:`*`aws`*`:eks:`*`us-east-1`*`:`*`123456789012`*`:cluster/`*`ClusterForBatch`*` `.
+    `arn:aws:eks:us-east-1:123456789012:cluster/ClusterForBatch `.
     """
     kubernetes_namespace: str | None = ...
     """
     The namespace of the Amazon EKS cluster. Batch manages pods in this
     namespace. The value can't left empty or null. It must be fewer than 64
-    characters long, can't be set to `default`, can't start with
-    \"`kube-`,\" and must match this regular expression:
+    characters long, can't be set to `default`, can't start with "`kube-`,"
+    and must match this regular expression:
     `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`. For more information, see
     [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
     in the Kubernetes documentation.
@@ -6498,13 +6521,12 @@ class EksConfiguration(_SerdeShape):
     is the value that Batch recorded for the compute environment and
     `status` is the observed state of the access entry on the cluster. To
     change the access entry on an existing compute environment, use
-    [`EksConfigurationUpdate.accessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksConfigurationUpdate.html#Batch-Type-EksConfigurationUpdate-accessEntry)
-    .
+    [`EksConfigurationUpdate.accessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksConfigurationUpdate.html#Batch-Type-EksConfigurationUpdate-accessEntry).
 
-    Whether the entry is provisioned on the cluster depends on the
-    cluster's `authenticationMode` and the `desiredState` recorded for each
-    Batch compute environment targeting the cluster. For more information,
-    see [Amazon EKS access entry
+    Whether the entry is provisioned on the cluster depends on the cluster's
+    `authenticationMode` and the `desiredState` recorded for each Batch
+    compute environment targeting the cluster. For more information, see
+    [Amazon EKS access entry
     authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
     in the *Batch User Guide*.
 
@@ -6520,14 +6542,14 @@ class EksConfigurationDict(TypedDict, total=False):
     eks_cluster_arn: str | None
     """
     The Amazon Resource Name (ARN) of the Amazon EKS cluster. An example is
-    `arn:`*`aws`*`:eks:`*`us-east-1`*`:`*`123456789012`*`:cluster/`*`ClusterForBatch`*` `.
+    `arn:aws:eks:us-east-1:123456789012:cluster/ClusterForBatch `.
     """
     kubernetes_namespace: str | None
     """
     The namespace of the Amazon EKS cluster. Batch manages pods in this
     namespace. The value can't left empty or null. It must be fewer than 64
-    characters long, can't be set to `default`, can't start with
-    \"`kube-`,\" and must match this regular expression:
+    characters long, can't be set to `default`, can't start with "`kube-`,"
+    and must match this regular expression:
     `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`. For more information, see
     [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
     in the Kubernetes documentation.
@@ -6540,13 +6562,12 @@ class EksConfigurationDict(TypedDict, total=False):
     is the value that Batch recorded for the compute environment and
     `status` is the observed state of the access entry on the cluster. To
     change the access entry on an existing compute environment, use
-    [`EksConfigurationUpdate.accessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksConfigurationUpdate.html#Batch-Type-EksConfigurationUpdate-accessEntry)
-    .
+    [`EksConfigurationUpdate.accessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksConfigurationUpdate.html#Batch-Type-EksConfigurationUpdate-accessEntry).
 
-    Whether the entry is provisioned on the cluster depends on the
-    cluster's `authenticationMode` and the `desiredState` recorded for each
-    Batch compute environment targeting the cluster. For more information,
-    see [Amazon EKS access entry
+    Whether the entry is provisioned on the cluster depends on the cluster's
+    `authenticationMode` and the `desiredState` recorded for each Batch
+    compute environment targeting the cluster. For more information, see
+    [Amazon EKS access entry
     authentication](https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html)
     in the *Batch User Guide*.
 
@@ -6573,8 +6594,7 @@ class EksConfigurationUpdate(_SerdeShape):
     The updated access entry configuration for the compute environment. Set
     `desiredState` to declare whether Batch will manage an access entry on
     the cluster. For the accepted values, see
-    [`EksAccessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksAccessEntry.html)
-    .
+    [`EksAccessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksAccessEntry.html).
     """
 
 class EksConfigurationUpdateDict(TypedDict, total=False):
@@ -6585,8 +6605,7 @@ class EksConfigurationUpdateDict(TypedDict, total=False):
     The updated access entry configuration for the compute environment. Set
     `desiredState` to declare whether Batch will manage an access entry on
     the cluster. For the accepted values, see
-    [`EksAccessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksAccessEntry.html)
-    .
+    [`EksAccessEntry`](https://docs.aws.amazon.com/batch/latest/APIReference/API_EksAccessEntry.html).
     """
 
 @dataclass(kw_only=True)
@@ -6600,9 +6619,8 @@ class EksContainer(_SerdeShape):
 
     name: str | None = ...
     """
-    The name of the container. If the name isn't specified, the default
-    name \"`Default`\" is used. Each container in a pod must have a unique
-    name.
+    The name of the container. If the name isn't specified, the default name
+    "`Default`" is used. Each container in a pod must have a unique name.
     """
     image: str | None = ...
     """The Docker image used to start the container."""
@@ -6617,17 +6635,17 @@ class EksContainer(_SerdeShape):
     """
     command: list[str] | None = ...
     """
-    The entrypoint for the container. This isn't run within a shell. If
-    this isn't specified, the `ENTRYPOINT` of the container image is used.
+    The entrypoint for the container. This isn't run within a shell. If this
+    isn't specified, the `ENTRYPOINT` of the container image is used.
     Environment variable references are expanded using the container's
     environment.
 
     If the referenced environment variable doesn't exist, the reference in
     the command isn't changed. For example, if the reference is to
-    \"`$(NAME1)`\" and the `NAME1` environment variable doesn't exist, the
-    command string will remain \"`$(NAME1)`.\" `$$` is replaced with `$` and
-    the resulting string isn't expanded. For example, `$$(VAR_NAME)` will
-    be passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
+    "`$(NAME1)`" and the `NAME1` environment variable doesn't exist, the
+    command string will remain "`$(NAME1)`." `$$` is replaced with `$` and
+    the resulting string isn't expanded. For example, `$$(VAR_NAME)` will be
+    passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
     variable exists. The entrypoint can't be updated. For more information,
     see
     [ENTRYPOINT](https://docs.docker.com/engine/reference/builder/#entrypoint)
@@ -6650,9 +6668,9 @@ class EksContainer(_SerdeShape):
 
     If the referenced environment variable doesn't exist, the reference in
     the command isn't changed. For example, if the reference is to
-    \"`$(NAME1)`\" and the `NAME1` environment variable doesn't exist, the
-    command string will remain \"`$(NAME1)`.\" `$$` is replaced with `$`,
-    and the resulting string isn't expanded. For example, `$$(VAR_NAME)` is
+    "`$(NAME1)`" and the `NAME1` environment variable doesn't exist, the
+    command string will remain "`$(NAME1)`." `$$` is replaced with `$`, and
+    the resulting string isn't expanded. For example, `$$(VAR_NAME)` is
     passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
     variable exists. For more information, see [Dockerfile reference:
     CMD](https://docs.docker.com/engine/reference/builder/#cmd) and [Define
@@ -6665,7 +6683,7 @@ class EksContainer(_SerdeShape):
     The environment variables to pass to a container.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resources: EksContainerResourceRequirements | None = ...
@@ -6697,9 +6715,8 @@ class EksContainerDict(TypedDict, total=False):
 
     name: str | None
     """
-    The name of the container. If the name isn't specified, the default
-    name \"`Default`\" is used. Each container in a pod must have a unique
-    name.
+    The name of the container. If the name isn't specified, the default name
+    "`Default`" is used. Each container in a pod must have a unique name.
     """
     image: str | None
     """The Docker image used to start the container."""
@@ -6714,17 +6731,17 @@ class EksContainerDict(TypedDict, total=False):
     """
     command: Sequence[str] | None
     """
-    The entrypoint for the container. This isn't run within a shell. If
-    this isn't specified, the `ENTRYPOINT` of the container image is used.
+    The entrypoint for the container. This isn't run within a shell. If this
+    isn't specified, the `ENTRYPOINT` of the container image is used.
     Environment variable references are expanded using the container's
     environment.
 
     If the referenced environment variable doesn't exist, the reference in
     the command isn't changed. For example, if the reference is to
-    \"`$(NAME1)`\" and the `NAME1` environment variable doesn't exist, the
-    command string will remain \"`$(NAME1)`.\" `$$` is replaced with `$` and
-    the resulting string isn't expanded. For example, `$$(VAR_NAME)` will
-    be passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
+    "`$(NAME1)`" and the `NAME1` environment variable doesn't exist, the
+    command string will remain "`$(NAME1)`." `$$` is replaced with `$` and
+    the resulting string isn't expanded. For example, `$$(VAR_NAME)` will be
+    passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
     variable exists. The entrypoint can't be updated. For more information,
     see
     [ENTRYPOINT](https://docs.docker.com/engine/reference/builder/#entrypoint)
@@ -6747,9 +6764,9 @@ class EksContainerDict(TypedDict, total=False):
 
     If the referenced environment variable doesn't exist, the reference in
     the command isn't changed. For example, if the reference is to
-    \"`$(NAME1)`\" and the `NAME1` environment variable doesn't exist, the
-    command string will remain \"`$(NAME1)`.\" `$$` is replaced with `$`,
-    and the resulting string isn't expanded. For example, `$$(VAR_NAME)` is
+    "`$(NAME1)`" and the `NAME1` environment variable doesn't exist, the
+    command string will remain "`$(NAME1)`." `$$` is replaced with `$`, and
+    the resulting string isn't expanded. For example, `$$(VAR_NAME)` is
     passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
     variable exists. For more information, see [Dockerfile reference:
     CMD](https://docs.docker.com/engine/reference/builder/#cmd) and [Define
@@ -6765,7 +6782,7 @@ class EksContainerDict(TypedDict, total=False):
     The environment variables to pass to a container.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resources: (
@@ -6807,9 +6824,8 @@ class EksContainerDetail(_SerdeShape):
 
     name: str | None = ...
     """
-    The name of the container. If the name isn't specified, the default
-    name \"`Default`\" is used. Each container in a pod must have a unique
-    name.
+    The name of the container. If the name isn't specified, the default name
+    "`Default`" is used. Each container in a pod must have a unique name.
     """
     image: str | None = ...
     """The Docker image used to start the container."""
@@ -6841,8 +6857,8 @@ class EksContainerDetail(_SerdeShape):
 
     If the referenced environment variable doesn't exist, the reference in
     the command isn't changed. For example, if the reference is to
-    \"`$(NAME1)`\" and the `NAME1` environment variable doesn't exist, the
-    command string will remain \"`$(NAME1)`\". `$$` is replaced with `$` and
+    "`$(NAME1)`" and the `NAME1` environment variable doesn't exist, the
+    command string will remain "`$(NAME1)`". `$$` is replaced with `$` and
     the resulting string isn't expanded. For example, `$$(VAR_NAME)` is
     passed as `$(VAR_NAME)` whether or not the `VAR_NAME` environment
     variable exists. For more information, see [Dockerfile reference:
@@ -6856,7 +6872,7 @@ class EksContainerDetail(_SerdeShape):
     The environment variables to pass to a container.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resources: EksContainerResourceRequirements | None = ...
@@ -6987,7 +7003,7 @@ class EksContainerOverride(_SerdeShape):
     image or the job definition.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resources: EksContainerResourceRequirements | None = ...
@@ -7036,7 +7052,7 @@ class EksContainerOverrideDict(TypedDict, total=False):
     image or the job definition.
 
     Note:
-        Environment variables cannot start with \"`AWS_BATCH`\". This naming
+        Environment variables cannot start with "`AWS_BATCH`". This naming
         convention is reserved for variables that Batch sets.
     """
     resources: (
@@ -7070,35 +7086,35 @@ class EksContainerResourceRequirements(_SerdeShape):
     memory
 
     :   The memory hard limit (in MiB) for the container, using whole
-        integers, with a \"Mi\" suffix. If your container attempts to exceed
+        integers, with a "Mi" suffix. If your container attempts to exceed
         the memory specified, the container is terminated. You must specify
         at least 4 MiB of memory for a job. `memory` can be specified in
         `limits`, `requests`, or both. If `memory` is specified in both
-        places, then the value that's specified in `limits` must be equal
-        to the value that's specified in `requests`.
+        places, then the value that's specified in `limits` must be equal to
+        the value that's specified in `requests`.
 
         Note:
-        To maximize your resource utilization, provide your jobs with as
-        much memory as possible for the specific instance type that you are
-        using. To learn how, see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            To maximize your resource utilization, provide your jobs with as
+            much memory as possible for the specific instance type that you
+            are using. To learn how, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
 
     cpu
 
-    :   The number of CPUs that's reserved for the container. Values must
-        be an even multiple of `0.25`. `cpu` can be specified in `limits`,
+    :   The number of CPUs that's reserved for the container. Values must be
+        an even multiple of `0.25`. `cpu` can be specified in `limits`,
         `requests`, or both. If `cpu` is specified in both places, then the
         value that's specified in `limits` must be at least as large as the
         value that's specified in `requests`.
 
     nvidia.com/gpu
 
-    :   The number of GPUs that's reserved for the container. Values must
-        be a whole integer. `memory` can be specified in `limits`,
-        `requests`, or both. If `memory` is specified in both places, then
-        the value that's specified in `limits` must be equal to the value
-        that's specified in `requests`.
+    :   The number of GPUs that's reserved for the container. Values must be
+        a whole integer. `memory` can be specified in `limits`, `requests`,
+        or both. If `memory` is specified in both places, then the value
+        that's specified in `limits` must be equal to the value that's
+        specified in `requests`.
     """
     requests: dict[str, str] | None = ...
     """
@@ -7109,7 +7125,7 @@ class EksContainerResourceRequirements(_SerdeShape):
     memory
 
     :   The memory hard limit (in MiB) for the container, using whole
-        integers, with a \"Mi\" suffix. If your container attempts to exceed
+        integers, with a "Mi" suffix. If your container attempts to exceed
         the memory specified, the container is terminated. You must specify
         at least 4 MiB of memory for a job. `memory` can be specified in
         `limits`, `requests`, or both. If `memory` is specified in both,
@@ -7117,11 +7133,11 @@ class EksContainerResourceRequirements(_SerdeShape):
         value that's specified in `requests`.
 
         Note:
-        If you're trying to maximize your resource utilization by providing
-        your jobs as much memory as possible for a particular instance type,
-        see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            If you're trying to maximize your resource utilization by
+            providing your jobs as much memory as possible for a particular
+            instance type, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
 
     cpu
 
@@ -7152,35 +7168,35 @@ class EksContainerResourceRequirementsDict(TypedDict, total=False):
     memory
 
     :   The memory hard limit (in MiB) for the container, using whole
-        integers, with a \"Mi\" suffix. If your container attempts to exceed
+        integers, with a "Mi" suffix. If your container attempts to exceed
         the memory specified, the container is terminated. You must specify
         at least 4 MiB of memory for a job. `memory` can be specified in
         `limits`, `requests`, or both. If `memory` is specified in both
-        places, then the value that's specified in `limits` must be equal
-        to the value that's specified in `requests`.
+        places, then the value that's specified in `limits` must be equal to
+        the value that's specified in `requests`.
 
         Note:
-        To maximize your resource utilization, provide your jobs with as
-        much memory as possible for the specific instance type that you are
-        using. To learn how, see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            To maximize your resource utilization, provide your jobs with as
+            much memory as possible for the specific instance type that you
+            are using. To learn how, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
 
     cpu
 
-    :   The number of CPUs that's reserved for the container. Values must
-        be an even multiple of `0.25`. `cpu` can be specified in `limits`,
+    :   The number of CPUs that's reserved for the container. Values must be
+        an even multiple of `0.25`. `cpu` can be specified in `limits`,
         `requests`, or both. If `cpu` is specified in both places, then the
         value that's specified in `limits` must be at least as large as the
         value that's specified in `requests`.
 
     nvidia.com/gpu
 
-    :   The number of GPUs that's reserved for the container. Values must
-        be a whole integer. `memory` can be specified in `limits`,
-        `requests`, or both. If `memory` is specified in both places, then
-        the value that's specified in `limits` must be equal to the value
-        that's specified in `requests`.
+    :   The number of GPUs that's reserved for the container. Values must be
+        a whole integer. `memory` can be specified in `limits`, `requests`,
+        or both. If `memory` is specified in both places, then the value
+        that's specified in `limits` must be equal to the value that's
+        specified in `requests`.
     """
     requests: Mapping[str, str] | None
     """
@@ -7191,7 +7207,7 @@ class EksContainerResourceRequirementsDict(TypedDict, total=False):
     memory
 
     :   The memory hard limit (in MiB) for the container, using whole
-        integers, with a \"Mi\" suffix. If your container attempts to exceed
+        integers, with a "Mi" suffix. If your container attempts to exceed
         the memory specified, the container is terminated. You must specify
         at least 4 MiB of memory for a job. `memory` can be specified in
         `limits`, `requests`, or both. If `memory` is specified in both,
@@ -7199,11 +7215,11 @@ class EksContainerResourceRequirementsDict(TypedDict, total=False):
         value that's specified in `requests`.
 
         Note:
-        If you're trying to maximize your resource utilization by providing
-        your jobs as much memory as possible for a particular instance type,
-        see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            If you're trying to maximize your resource utilization by
+            providing your jobs as much memory as possible for a particular
+            instance type, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
 
     cpu
 
@@ -7438,11 +7454,11 @@ class EksEmptyDir(_SerdeShape):
     The medium to store the volume. The default value is an empty string,
     which uses the storage of the node.
 
-    \"\"
+    ""
 
     :   **(Default)** Use the disk storage of the node.
 
-    \"Memory\"
+    "Memory"
 
     :   Use the `tmpfs` volume that's backed by the RAM of the node.
         Contents of the volume are lost when the node reboots, and any
@@ -7462,11 +7478,11 @@ class EksEmptyDirDict(TypedDict, total=False):
     The medium to store the volume. The default value is an empty string,
     which uses the storage of the node.
 
-    \"\"
+    ""
 
     :   **(Default)** Use the disk storage of the node.
 
-    \"Memory\"
+    "Memory"
 
     :   Use the `tmpfs` volume that's backed by the RAM of the node.
         Contents of the volume are lost when the node reboots, and any
@@ -7530,11 +7546,10 @@ class EksMetadata(_SerdeShape):
     - The prefix is optional and must be 253 characters or less. If
       specified, the prefix must be a DNS subdomain− a series of DNS labels
       separated by dots (.), and it must end with a slash (/).
-
     - The name segment is required and must be 63 characters or less. It can
-      include alphanumeric characters ([a-z0-9A-Z]), dashes (-),
-      underscores (_), and dots (.), but must begin and end with an
-      alphanumeric character.
+      include alphanumeric characters ([a-z0-9A-Z]), dashes (-), underscores
+      (_), and dots (.), but must begin and end with an alphanumeric
+      character.
 
     Note:
         Annotation values must be 255 characters or less.
@@ -7552,11 +7567,8 @@ class EksMetadata(_SerdeShape):
     the following requirements:
 
     - 1-63 characters long
-
     - Can't be set to default
-
     - Can't start with `kube`
-
     - Must match the following regular expression:
       `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
 
@@ -7590,11 +7602,10 @@ class EksMetadataDict(TypedDict, total=False):
     - The prefix is optional and must be 253 characters or less. If
       specified, the prefix must be a DNS subdomain− a series of DNS labels
       separated by dots (.), and it must end with a slash (/).
-
     - The name segment is required and must be 63 characters or less. It can
-      include alphanumeric characters ([a-z0-9A-Z]), dashes (-),
-      underscores (_), and dots (.), but must begin and end with an
-      alphanumeric character.
+      include alphanumeric characters ([a-z0-9A-Z]), dashes (-), underscores
+      (_), and dots (.), but must begin and end with an alphanumeric
+      character.
 
     Note:
         Annotation values must be 255 characters or less.
@@ -7612,11 +7623,8 @@ class EksMetadataDict(TypedDict, total=False):
     the following requirements:
 
     - 1-63 characters long
-
     - Can't be set to default
-
     - Can't start with `kube`
-
     - Must match the following regular expression:
       `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
 
@@ -7635,7 +7643,7 @@ class EksPersistentVolumeClaim(_SerdeShape):
     """
     A `persistentVolumeClaim` volume is used to mount a
     [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-    into a Pod. PersistentVolumeClaims are a way for users to \"claim\"
+    into a Pod. PersistentVolumeClaims are a way for users to "claim"
     durable storage without knowing the details of the particular cloud
     environment. See the information about
     [PersistentVolumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
@@ -7694,9 +7702,9 @@ class EksPodProperties(_SerdeShape):
     """
     Indicates if the pod uses the hosts' network IP address. The default
     value is `true`. Setting this to `false` enables the Kubernetes pod
-    networking model. Most Batch workloads are egress-only and don't
-    require the overhead of IP allocation for each pod for incoming
-    connections. For more information, see [Host
+    networking model. Most Batch workloads are egress-only and don't require
+    the overhead of IP allocation for each pod for incoming connections. For
+    more information, see [Host
     namespaces](https://kubernetes.io/docs/concepts/security/pod-security-policy/#host-namespaces)
     and [Pod
     networking](https://kubernetes.io/docs/concepts/workloads/pods/#pod-networking)
@@ -7787,9 +7795,9 @@ class EksPodPropertiesDict(TypedDict, total=False):
     """
     Indicates if the pod uses the hosts' network IP address. The default
     value is `true`. Setting this to `false` enables the Kubernetes pod
-    networking model. Most Batch workloads are egress-only and don't
-    require the overhead of IP allocation for each pod for incoming
-    connections. For more information, see [Host
+    networking model. Most Batch workloads are egress-only and don't require
+    the overhead of IP allocation for each pod for incoming connections. For
+    more information, see [Host
     namespaces](https://kubernetes.io/docs/concepts/security/pod-security-policy/#host-namespaces)
     and [Pod
     networking](https://kubernetes.io/docs/concepts/workloads/pods/#pod-networking)
@@ -7881,9 +7889,9 @@ class EksPodPropertiesDetail(_SerdeShape):
     """
     Indicates if the pod uses the hosts' network IP address. The default
     value is `true`. Setting this to `false` enables the Kubernetes pod
-    networking model. Most Batch workloads are egress-only and don't
-    require the overhead of IP allocation for each pod for incoming
-    connections. For more information, see [Host
+    networking model. Most Batch workloads are egress-only and don't require
+    the overhead of IP allocation for each pod for incoming connections. For
+    more information, see [Host
     namespaces](https://kubernetes.io/docs/concepts/security/pod-security-policy/#host-namespaces)
     and [Pod
     networking](https://kubernetes.io/docs/concepts/workloads/pods/#pod-networking)
@@ -7974,8 +7982,8 @@ class EksPodPropertiesOverride(_SerdeShape):
     """
     metadata: EksMetadata | None = ...
     """
-    Metadata about the overrides for the container that's used on the
-    Amazon EKS pod.
+    Metadata about the overrides for the container that's used on the Amazon
+    EKS pod.
     """
 
 class EksPodPropertiesOverrideDict(TypedDict, total=False):
@@ -7996,8 +8004,8 @@ class EksPodPropertiesOverrideDict(TypedDict, total=False):
     """
     metadata: EksMetadata | EksMetadataDict | None
     """
-    Metadata about the overrides for the container that's used on the
-    Amazon EKS pod.
+    Metadata about the overrides for the container that's used on the Amazon
+    EKS pod.
     """
 
 @dataclass(kw_only=True)
@@ -8343,8 +8351,8 @@ class EvaluateOnExit(_SerdeShape):
     Contains a glob pattern to match against the `StatusReason` returned for
     a job. The pattern can contain up to 512 characters. It can contain
     letters, numbers, periods (.), colons (:), and white spaces (including
-    spaces or tabs). It can optionally end with an asterisk (*) so that
-    only the start of the string needs to be an exact match.
+    spaces or tabs). It can optionally end with an asterisk (*) so that only
+    the start of the string needs to be an exact match.
     """
     on_reason: str | None = ...
     """
@@ -8379,8 +8387,8 @@ class EvaluateOnExitDict(TypedDict, total=False):
     Contains a glob pattern to match against the `StatusReason` returned for
     a job. The pattern can contain up to 512 characters. It can contain
     letters, numbers, periods (.), colons (:), and white spaces (including
-    spaces or tabs). It can optionally end with an asterisk (*) so that
-    only the start of the string needs to be an exact match.
+    spaces or tabs). It can optionally end with an asterisk (*) so that only
+    the start of the string needs to be an exact match.
     """
     on_reason: str | None
     """
@@ -8461,9 +8469,8 @@ class FairsharePolicy(_SerdeShape):
     A value used to reserve some of the available maximum vCPU for share
     identifiers that aren't already used.
 
-    The reserved ratio is
-    `(`*`computeReservation`*`/100)^`*`ActiveFairShares`*` ` where
-    ` `*`ActiveFairShares`*` ` is the number of active share identifiers.
+    The reserved ratio is `(computeReservation/100)^ActiveFairShares ` where
+    ` ActiveFairShares ` is the number of active share identifiers.
 
     For example, a `computeReservation` value of 50 indicates that Batch
     reserves 50% of the maximum available vCPU if there's only one share
@@ -8504,9 +8511,8 @@ class FairsharePolicyDict(TypedDict, total=False):
     A value used to reserve some of the available maximum vCPU for share
     identifiers that aren't already used.
 
-    The reserved ratio is
-    `(`*`computeReservation`*`/100)^`*`ActiveFairShares`*` ` where
-    ` `*`ActiveFairShares`*` ` is the number of active share identifiers.
+    The reserved ratio is `(computeReservation/100)^ActiveFairShares ` where
+    ` ActiveFairShares ` is the number of active share identifiers.
 
     For example, a `computeReservation` value of 50 indicates that Batch
     reserves 50% of the maximum available vCPU if there's only one share
@@ -8556,10 +8562,9 @@ class FargatePlatformConfiguration(_SerdeShape):
     """
     The Fargate platform version where the jobs are running. A platform
     version is specified only for jobs that are running on Fargate
-    resources. If one isn't specified, the `LATEST` platform version is
-    used by default. This uses a recent, approved version of the Fargate
-    platform for compute resources. For more information, see [Fargate
-    platform
+    resources. If one isn't specified, the `LATEST` platform version is used
+    by default. This uses a recent, approved version of the Fargate platform
+    for compute resources. For more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -8571,10 +8576,9 @@ class FargatePlatformConfigurationDict(TypedDict, total=False):
     """
     The Fargate platform version where the jobs are running. A platform
     version is specified only for jobs that are running on Fargate
-    resources. If one isn't specified, the `LATEST` platform version is
-    used by default. This uses a recent, approved version of the Fargate
-    platform for compute resources. For more information, see [Fargate
-    platform
+    resources. If one isn't specified, the `LATEST` platform version is used
+    by default. This uses a recent, approved version of the Fargate platform
+    for compute resources. For more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -8699,13 +8703,13 @@ class GetJobQueueSnapshotInput(_SerdeShape):
     """Dataclass for GetJobQueueSnapshotInput structure."""
 
     job_queue: str | None = ...
-    """The job queue's name or full queue Amazon Resource Name (ARN)."""
+    """The job queue’s name or full queue Amazon Resource Name (ARN)."""
 
 class GetJobQueueSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `GetJobQueueSnapshotInput`."""
 
     job_queue: str | None
-    """The job queue's name or full queue Amazon Resource Name (ARN)."""
+    """The job queue’s name or full queue Amazon Resource Name (ARN)."""
 
 @dataclass(kw_only=True)
 class GetJobQueueSnapshotOutput(_SerdeShape):
@@ -8754,13 +8758,13 @@ class Host(_SerdeShape):
     assigned a host path for you. If this parameter contains a file
     location, then the data volume persists at the specified location on the
     host container instance until you delete it manually. If the source path
-    location doesn't exist on the host container instance, the Docker
-    daemon creates it. If the location does exist, the contents of the
-    source path folder are exported.
+    location doesn't exist on the host container instance, the Docker daemon
+    creates it. If the location does exist, the contents of the source path
+    folder are exported.
 
     Note:
-        This parameter isn't applicable to jobs that run on Fargate resources.
-        Don't provide this for these jobs.
+        This parameter isn't applicable to jobs that run on Fargate
+        resources. Don't provide this for these jobs.
     """
 
 class HostDict(TypedDict, total=False):
@@ -8773,13 +8777,13 @@ class HostDict(TypedDict, total=False):
     assigned a host path for you. If this parameter contains a file
     location, then the data volume persists at the specified location on the
     host container instance until you delete it manually. If the source path
-    location doesn't exist on the host container instance, the Docker
-    daemon creates it. If the location does exist, the contents of the
-    source path folder are exported.
+    location doesn't exist on the host container instance, the Docker daemon
+    creates it. If the location does exist, the contents of the source path
+    folder are exported.
 
     Note:
-        This parameter isn't applicable to jobs that run on Fargate resources.
-        Don't provide this for these jobs.
+        This parameter isn't applicable to jobs that run on Fargate
+        resources. Don't provide this for these jobs.
     """
 
 @dataclass(kw_only=True)
@@ -8864,9 +8868,8 @@ class InstanceLaunchTemplate(_SerdeShape):
     """
     The capacity pricing model for the managed instances. Valid values:
 
-    - `ON_DEMAND` (default) --- On-Demand pricing.
-
-    - `SPOT` --- Spot Instances, which can provide significant cost savings
+    - `ON_DEMAND` (default) — On-Demand pricing.
+    - `SPOT` — Spot Instances, which can provide significant cost savings
       for fault-tolerant workloads.
     """
     storage_configuration: ManagedInstancesStorageConfiguration | None = ...
@@ -8934,9 +8937,8 @@ class InstanceLaunchTemplateDict(TypedDict, total=False):
     """
     The capacity pricing model for the managed instances. Valid values:
 
-    - `ON_DEMAND` (default) --- On-Demand pricing.
-
-    - `SPOT` --- Spot Instances, which can provide significant cost savings
+    - `ON_DEMAND` (default) — On-Demand pricing.
+    - `SPOT` — Spot Instances, which can provide significant cost savings
       for fault-tolerant workloads.
     """
     storage_configuration: (
@@ -9144,8 +9146,8 @@ class JobDefinition(_SerdeShape):
     container_properties: ContainerProperties | None = ...
     """
     An object with properties specific to Amazon ECS-based jobs. When
-    `containerProperties` is used in the job definition, it can't be used
-    in addition to `eksProperties`, `ecsProperties`, or `nodeProperties`.
+    `containerProperties` is used in the job definition, it can't be used in
+    addition to `eksProperties`, `ecsProperties`, or `nodeProperties`.
     """
     timeout: JobTimeout | None = ...
     """
@@ -9156,15 +9158,14 @@ class JobDefinition(_SerdeShape):
     node_properties: NodeProperties | None = ...
     """
     An object with properties that are specific to multi-node parallel jobs.
-    When `nodeProperties` is used in the job definition, it can't be used
-    in addition to `containerProperties`, `ecsProperties`, or
-    `eksProperties`.
+    When `nodeProperties` is used in the job definition, it can't be used in
+    addition to `containerProperties`, `ecsProperties`, or `eksProperties`.
 
     Note:
-        If the job runs on Fargate resources, don't specify `nodeProperties`.
-        We recommend `ecsProperties`, which supports both single-container and
-        multi-container jobs. `containerProperties` is also supported for
-        single-container jobs.
+        If the job runs on Fargate resources, don't specify
+        `nodeProperties`. We recommend `ecsProperties`, which supports both
+        single-container and multi-container jobs. `containerProperties` is
+        also supported for single-container jobs.
     """
     tags: dict[str, str] | None = ...
     """The tags that are applied to the job definition."""
@@ -9188,8 +9189,8 @@ class JobDefinition(_SerdeShape):
     ecs_properties: EcsProperties | None = ...
     """
     An object that contains the properties for the Amazon ECS resources of a
-    job.When `ecsProperties` is used in the job definition, it can't be
-    used in addition to `containerProperties`, `eksProperties`, or
+    job.When `ecsProperties` is used in the job definition, it can't be used
+    in addition to `containerProperties`, `eksProperties`, or
     `nodeProperties`.
     """
     eks_properties: EksProperties | None = ...
@@ -9247,8 +9248,9 @@ class JobDetail(_SerdeShape):
     The current status for the job.
 
     Note:
-        If your jobs don't progress to `STARTING`, see [Jobs stuck in RUNNABLE
-        status](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#job_stuck_in_runnable)
+        If your jobs don't progress to `STARTING`, see [Jobs stuck in
+        RUNNABLE
+    status](https://docs.aws.amazon.com/batch/latest/userguide/troubleshooting.html#job_stuck_in_runnable)
         in the troubleshooting section of the *Batch User Guide*.
     """
     share_identifier: str | None = ...
@@ -9268,14 +9270,11 @@ class JobDetail(_SerdeShape):
 
     - `CAPACITY:INSUFFICIENT_INSTANCE_CAPACITY` - All compute environments
       have insufficient capacity to service the job.
-
     - `MISCONFIGURATION:COMPUTE_ENVIRONMENT_MAX_RESOURCE` - All compute
       environments have a `maxVcpu` setting that is smaller than the job
       requirements.
-
     - `MISCONFIGURATION:JOB_RESOURCE_REQUIREMENT` - All compute environments
       have no connected instances that meet the job requirements.
-
     - `MISCONFIGURATION:SERVICE_ROLE_PERMISSIONS` - All compute environments
       have problems with the service role permissions.
     """
@@ -9299,8 +9298,8 @@ class JobDetail(_SerdeShape):
     stopped_at: int | None = ...
     """
     The Unix timestamp (in milliseconds) for when the job was stopped. More
-    specifically, it's when the job transitioned from the `RUNNING` state
-    to a terminal state, such as `SUCCEEDED` or `FAILED`.
+    specifically, it's when the job transitioned from the `RUNNING` state to
+    a terminal state, such as `SUCCEEDED` or `FAILED`.
     """
     depends_on: list[JobDependency] | None = ...
     """A list of job IDs that this job depends on."""
@@ -9320,8 +9319,8 @@ class JobDetail(_SerdeShape):
     """
     node_details: NodeDetails | None = ...
     """
-    An object that represents the details of a node that's associated with
-    a multi-node parallel job.
+    An object that represents the details of a node that's associated with a
+    multi-node parallel job.
     """
     node_properties: NodeProperties | None = ...
     """
@@ -9388,8 +9387,8 @@ class JobQueueDetail(_SerdeShape):
     scheduling_policy_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the scheduling policy. The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
-    For example,
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `. For
+    example,
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
     """
     status: str | None = ...
@@ -9413,16 +9412,17 @@ class JobQueueDetail(_SerdeShape):
 
     Note:
         Job queue priority doesn't guarantee that a particular job executes
-        before a job in a lower priority queue. Jobs added to higher priority
-        queues during the queue evaluation cycle might not be evaluated until
-        the next cycle. A job is dispatched from a queue only if resources are
-        available when the queue is evaluated. If there are insufficient
-        resources available at that time, the cycle proceeds to the next queue.
-        This means that jobs added to higher priority queues might have to wait
-        for jobs in multiple lower priority queues to complete before they are
-        dispatched. You can use job dependencies to control the order for jobs
-        from queues with different priorities. For more information, see [Job
-        Dependencies](https://docs.aws.amazon.com/batch/latest/userguide/job_dependencies.html)
+        before a job in a lower priority queue. Jobs added to higher
+        priority queues during the queue evaluation cycle might not be
+        evaluated until the next cycle. A job is dispatched from a queue
+        only if resources are available when the queue is evaluated. If
+        there are insufficient resources available at that time, the cycle
+        proceeds to the next queue. This means that jobs added to higher
+        priority queues might have to wait for jobs in multiple lower
+        priority queues to complete before they are dispatched. You can use
+        job dependencies to control the order for jobs from queues with
+        different priorities. For more information, see [Job
+    Dependencies](https://docs.aws.amazon.com/batch/latest/userguide/job_dependencies.html)
         in the *Batch User Guide*.
     """
     compute_environment_order: list[ComputeEnvironmentOrder] | None = ...
@@ -9583,20 +9583,20 @@ class JobSummary(_SerdeShape):
     """
     started_at: int | None = ...
     """
-    The Unix timestamp for when the job was started. More specifically,
-    it's when the job transitioned from the `STARTING` state to the
-    `RUNNING` state.
+    The Unix timestamp for when the job was started. More specifically, it's
+    when the job transitioned from the `STARTING` state to the `RUNNING`
+    state.
     """
     stopped_at: int | None = ...
     """
-    The Unix timestamp for when the job was stopped. More specifically,
-    it's when the job transitioned from the `RUNNING` state to a terminal
-    state, such as `SUCCEEDED` or `FAILED`.
+    The Unix timestamp for when the job was stopped. More specifically, it's
+    when the job transitioned from the `RUNNING` state to a terminal state,
+    such as `SUCCEEDED` or `FAILED`.
     """
     container: ContainerSummary | None = ...
     """
-    An object that represents the details of the container that's
-    associated with the job.
+    An object that represents the details of the container that's associated
+    with the job.
     """
     array_properties: ArrayPropertiesSummary | None = ...
     """The array properties of the job, if it's an array job."""
@@ -9626,10 +9626,10 @@ class JobTimeout(_SerdeShape):
 
     attempt_duration_seconds: int | None = ...
     """
-    The job timeout time (in seconds) that's measured from the job
-    attempt's `startedAt` timestamp. After this time passes, Batch
-    terminates your jobs if they aren't finished. The minimum value for the
-    timeout is 60 seconds.
+    The job timeout time (in seconds) that's measured from the job attempt's
+    `startedAt` timestamp. After this time passes, Batch terminates your
+    jobs if they aren't finished. The minimum value for the timeout is 60
+    seconds.
 
     For array jobs, the timeout applies to the child jobs, not to the parent
     array job.
@@ -9643,10 +9643,10 @@ class JobTimeoutDict(TypedDict, total=False):
 
     attempt_duration_seconds: int | None
     """
-    The job timeout time (in seconds) that's measured from the job
-    attempt's `startedAt` timestamp. After this time passes, Batch
-    terminates your jobs if they aren't finished. The minimum value for the
-    timeout is 60 seconds.
+    The job timeout time (in seconds) that's measured from the job attempt's
+    `startedAt` timestamp. After this time passes, Batch terminates your
+    jobs if they aren't finished. The minimum value for the timeout is 60
+    seconds.
 
     For array jobs, the timeout applies to the child jobs, not to the parent
     array job.
@@ -9758,18 +9758,18 @@ class LaunchTemplateSpecification(_SerdeShape):
     template is used.
 
     Warning:
-        If the AMI ID that's used in a compute environment is from the launch
-        template, the AMI isn't changed when the compute environment is
-        updated. It's only changed if the `updateToLatestImageVersion`
+        If the AMI ID that's used in a compute environment is from the
+        launch template, the AMI isn't changed when the compute environment
+        is updated. It's only changed if the `updateToLatestImageVersion`
         parameter for the compute environment is set to `true`. During an
-        infrastructure update, if either `$Default` or `$Latest` is specified,
-        Batch re-evaluates the launch template version, and it might use a
-        different version of the launch template. This is the case even if the
-        launch template isn't specified in the update. When updating a compute
-        environment, changing the launch template requires an infrastructure
-        update of the compute environment. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        infrastructure update, if either `$Default` or `$Latest` is
+        specified, Batch re-evaluates the launch template version, and it
+        might use a different version of the launch template. This is the
+        case even if the launch template isn't specified in the update. When
+        updating a compute environment, changing the launch template
+        requires an infrastructure update of the compute environment. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     Default: `$Default`
@@ -9787,11 +9787,11 @@ class LaunchTemplateSpecification(_SerdeShape):
     environment.
 
     Note:
-        To unset all override templates for a compute environment, you can pass
-        an empty array to the
-        [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
-        parameter, or not include the `overrides` parameter when submitting the
-        `UpdateComputeEnvironment` API operation.
+        To unset all override templates for a compute environment, you can
+        pass an empty array to the
+    [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
+        parameter, or not include the `overrides` parameter when submitting
+        the `UpdateComputeEnvironment` API operation.
     """
     userdata_type: str | None = ...
     """
@@ -9817,18 +9817,18 @@ class LaunchTemplateSpecificationDict(TypedDict, total=False):
     template is used.
 
     Warning:
-        If the AMI ID that's used in a compute environment is from the launch
-        template, the AMI isn't changed when the compute environment is
-        updated. It's only changed if the `updateToLatestImageVersion`
+        If the AMI ID that's used in a compute environment is from the
+        launch template, the AMI isn't changed when the compute environment
+        is updated. It's only changed if the `updateToLatestImageVersion`
         parameter for the compute environment is set to `true`. During an
-        infrastructure update, if either `$Default` or `$Latest` is specified,
-        Batch re-evaluates the launch template version, and it might use a
-        different version of the launch template. This is the case even if the
-        launch template isn't specified in the update. When updating a compute
-        environment, changing the launch template requires an infrastructure
-        update of the compute environment. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        infrastructure update, if either `$Default` or `$Latest` is
+        specified, Batch re-evaluates the launch template version, and it
+        might use a different version of the launch template. This is the
+        case even if the launch template isn't specified in the update. When
+        updating a compute environment, changing the launch template
+        requires an infrastructure update of the compute environment. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     Default: `$Default`
@@ -9852,11 +9852,11 @@ class LaunchTemplateSpecificationDict(TypedDict, total=False):
     environment.
 
     Note:
-        To unset all override templates for a compute environment, you can pass
-        an empty array to the
-        [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
-        parameter, or not include the `overrides` parameter when submitting the
-        `UpdateComputeEnvironment` API operation.
+        To unset all override templates for a compute environment, you can
+        pass an empty array to the
+    [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
+        parameter, or not include the `overrides` parameter when submitting
+        the `UpdateComputeEnvironment` API operation.
     """
     userdata_type: str | None
     """
@@ -9883,12 +9883,13 @@ class LaunchTemplateSpecificationOverride(_SerdeShape):
     Note:
         This object isn't applicable to jobs that are running on Fargate
         resources.
+
     Note:
-        To unset all override templates for a compute environment, you can pass
-        an empty array to the
-        [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
-        parameter, or not include the `overrides` parameter when submitting the
-        `UpdateComputeEnvironment` API operation.
+        To unset all override templates for a compute environment, you can
+        pass an empty array to the
+    [UpdateComputeEnvironment.overrides](https://docs.aws.amazon.com/batch/latest/APIReference/API_UpdateComputeEnvironment.html)
+        parameter, or not include the `overrides` parameter when submitting
+        the `UpdateComputeEnvironment` API operation.
     """
 
     launch_template_id: str | None = ...
@@ -9914,18 +9915,18 @@ class LaunchTemplateSpecificationOverride(_SerdeShape):
     template is used.
 
     Warning:
-        If the AMI ID that's used in a compute environment is from the launch
-        template, the AMI isn't changed when the compute environment is
-        updated. It's only changed if the `updateToLatestImageVersion`
+        If the AMI ID that's used in a compute environment is from the
+        launch template, the AMI isn't changed when the compute environment
+        is updated. It's only changed if the `updateToLatestImageVersion`
         parameter for the compute environment is set to `true`. During an
-        infrastructure update, if either `$Default` or `$Latest` is specified,
-        Batch re-evaluates the launch template version, and it might use a
-        different version of the launch template. This is the case even if the
-        launch template isn't specified in the update. When updating a compute
-        environment, changing the launch template requires an infrastructure
-        update of the compute environment. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        infrastructure update, if either `$Default` or `$Latest` is
+        specified, Batch re-evaluates the launch template version, and it
+        might use a different version of the launch template. This is the
+        case even if the launch template isn't specified in the update. When
+        updating a compute environment, changing the launch template
+        requires an infrastructure update of the compute environment. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     Default: `$Default`
@@ -9943,19 +9944,16 @@ class LaunchTemplateSpecificationOverride(_SerdeShape):
     requirements:
 
     - Must be a valid Amazon EC2 instance type or family.
-
     - The following Batch `InstanceTypes` are not allowed: `optimal`,
       `default_x86_64`, and `default_arm64`.
-
     - `targetInstanceTypes` can target only instance types and families that
       are included within the
-      [`ComputeResource.instanceTypes`](https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeResource.html#Batch-Type-ComputeResource-instanceTypes)
+    [`ComputeResource.instanceTypes`](https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeResource.html#Batch-Type-ComputeResource-instanceTypes)
       set. `targetInstanceTypes` doesn't need to include all of the
       instances from the `instanceType` set, but at least a subset. For
       example, if `ComputeResource.instanceTypes` includes `[m5, g5]`,
       `targetInstanceTypes` can include `[m5.2xlarge]` and `[m5.large]` but
       not `[c5.large]`.
-
     - `targetInstanceTypes` included within the same launch template
       override or across launch template overrides can't overlap for the
       same compute environment. For example, you can't define one launch
@@ -9996,18 +9994,18 @@ class LaunchTemplateSpecificationOverrideDict(TypedDict, total=False):
     template is used.
 
     Warning:
-        If the AMI ID that's used in a compute environment is from the launch
-        template, the AMI isn't changed when the compute environment is
-        updated. It's only changed if the `updateToLatestImageVersion`
+        If the AMI ID that's used in a compute environment is from the
+        launch template, the AMI isn't changed when the compute environment
+        is updated. It's only changed if the `updateToLatestImageVersion`
         parameter for the compute environment is set to `true`. During an
-        infrastructure update, if either `$Default` or `$Latest` is specified,
-        Batch re-evaluates the launch template version, and it might use a
-        different version of the launch template. This is the case even if the
-        launch template isn't specified in the update. When updating a compute
-        environment, changing the launch template requires an infrastructure
-        update of the compute environment. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        infrastructure update, if either `$Default` or `$Latest` is
+        specified, Batch re-evaluates the launch template version, and it
+        might use a different version of the launch template. This is the
+        case even if the launch template isn't specified in the update. When
+        updating a compute environment, changing the launch template
+        requires an infrastructure update of the compute environment. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     Default: `$Default`
@@ -10025,19 +10023,16 @@ class LaunchTemplateSpecificationOverrideDict(TypedDict, total=False):
     requirements:
 
     - Must be a valid Amazon EC2 instance type or family.
-
     - The following Batch `InstanceTypes` are not allowed: `optimal`,
       `default_x86_64`, and `default_arm64`.
-
     - `targetInstanceTypes` can target only instance types and families that
       are included within the
-      [`ComputeResource.instanceTypes`](https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeResource.html#Batch-Type-ComputeResource-instanceTypes)
+    [`ComputeResource.instanceTypes`](https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeResource.html#Batch-Type-ComputeResource-instanceTypes)
       set. `targetInstanceTypes` doesn't need to include all of the
       instances from the `instanceType` set, but at least a subset. For
       example, if `ComputeResource.instanceTypes` includes `[m5, g5]`,
       `targetInstanceTypes` can include `[m5.2xlarge]` and `[m5.large]` but
       not `[c5.large]`.
-
     - `targetInstanceTypes` included within the same launch template
       override or across launch template overrides can't overlap for the
       same compute environment. For example, you can't define one launch
@@ -10140,14 +10135,14 @@ class LinuxParameters(_SerdeShape):
       the containers to use.
 
       Note:
-        By default, the Amazon ECS optimized AMIs don't have swap enabled.
-        You must enable swap on the instance to use this feature. For more
-        information, see [Instance store swap
-        volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-swap-volumes.html)
-        in the *Amazon EC2 User Guide for Linux Instances* or [How do I
-        allocate memory to work as swap space in an Amazon EC2 instance by
-        using a swap
-        file?](http://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/)
+          By default, the Amazon ECS optimized AMIs don't have swap enabled.
+          You must enable swap on the instance to use this feature. For more
+          information, see [Instance store swap
+    volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-swap-volumes.html)
+          in the *Amazon EC2 User Guide for Linux Instances* or [How do I
+          allocate memory to work as swap space in an Amazon EC2 instance by
+          using a swap
+    file?](http://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/)
 
     - The swap space parameters are only supported for job definitions using
       EC2 resources.
@@ -10246,14 +10241,14 @@ class LinuxParametersDict(TypedDict, total=False):
       the containers to use.
 
       Note:
-        By default, the Amazon ECS optimized AMIs don't have swap enabled.
-        You must enable swap on the instance to use this feature. For more
-        information, see [Instance store swap
-        volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-swap-volumes.html)
-        in the *Amazon EC2 User Guide for Linux Instances* or [How do I
-        allocate memory to work as swap space in an Amazon EC2 instance by
-        using a swap
-        file?](http://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/)
+          By default, the Amazon ECS optimized AMIs don't have swap enabled.
+          You must enable swap on the instance to use this feature. For more
+          information, see [Instance store swap
+    volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-swap-volumes.html)
+          in the *Amazon EC2 User Guide for Linux Instances* or [How do I
+          allocate memory to work as swap space in an Amazon EC2 instance by
+          using a swap
+    file?](http://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/)
 
     - The swap space parameters are only supported for job definitions using
       EC2 resources.
@@ -10304,8 +10299,9 @@ class ListConsumableResourcesInput(_SerdeShape):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class ListConsumableResourcesInputDict(TypedDict, total=False):
@@ -10343,8 +10339,9 @@ class ListConsumableResourcesInputDict(TypedDict, total=False):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -10384,7 +10381,8 @@ class ListJobsByConsumableResourceInput(_SerdeShape):
     - name: `JOB_STATUS`
 
       values:
-      `SUBMITTED | PENDING | RUNNABLE | STARTING | RUNNING | SUCCEEDED | FAILED`
+      `SUBMITTED | PENDING | RUNNABLE | STARTING | RUNNING | SUCCEEDED |
+    FAILED`
 
     - name: `JOB_NAME `
 
@@ -10413,8 +10411,9 @@ class ListJobsByConsumableResourceInput(_SerdeShape):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class ListJobsByConsumableResourceInputDict(TypedDict, total=False):
@@ -10432,7 +10431,8 @@ class ListJobsByConsumableResourceInputDict(TypedDict, total=False):
     - name: `JOB_STATUS`
 
       values:
-      `SUBMITTED | PENDING | RUNNABLE | STARTING | RUNNING | SUCCEEDED | FAILED`
+      `SUBMITTED | PENDING | RUNNABLE | STARTING | RUNNING | SUCCEEDED |
+    FAILED`
 
     - name: `JOB_NAME `
 
@@ -10461,8 +10461,9 @@ class ListJobsByConsumableResourceInputDict(TypedDict, total=False):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -10506,17 +10507,11 @@ class ListJobsByConsumableResourceSummary(_SerdeShape):
     The status of the job. Can be one of:
 
     - `SUBMITTED`
-
     - `PENDING`
-
     - `RUNNABLE`
-
     - `STARTING`
-
     - `RUNNING`
-
     - `SUCCEEDED`
-
     - `FAILED`
     """
     quantity: int | None = ...
@@ -10528,9 +10523,9 @@ class ListJobsByConsumableResourceSummary(_SerdeShape):
     """
     started_at: int | None = ...
     """
-    The Unix timestamp for when the job was started. More specifically,
-    it's when the job transitioned from the `STARTING` state to the
-    `RUNNING` state.
+    The Unix timestamp for when the job was started. More specifically, it's
+    when the job transitioned from the `STARTING` state to the `RUNNING`
+    state.
     """
     created_at: int | None = ...
     """
@@ -10569,10 +10564,10 @@ class ListJobsInput(_SerdeShape):
     don't specify a status, only `RUNNING` jobs are returned.
 
     Note:
-        Array job parents are updated to `PENDING` when any child job is updated
-        to `RUNNABLE` and remain in `PENDING` status while child jobs are
-        running. To view these jobs, filter by `PENDING` status until all child
-        jobs reach a terminal state.
+        Array job parents are updated to `PENDING` when any child job is
+        updated to `RUNNABLE` and remain in `PENDING` status while child
+        jobs are running. To view these jobs, filter by `PENDING` status
+        until all child jobs reach a terminal state.
     """
     max_results: int | None = ...
     """
@@ -10586,11 +10581,8 @@ class ListJobsInput(_SerdeShape):
     The following outlines key parameters and limitations:
 
     - The minimum value is 1.
-
     - When `--job-status` is used, Batch returns up to 1000 values.
-
     - When `--filters` is used, Batch returns up to 100 values.
-
     - If neither parameter is used, then `ListJobs` returns up to 1000
       results (jobs that are in the `RUNNING` status) and a `nextToken`
       value, if applicable.
@@ -10604,8 +10596,9 @@ class ListJobsInput(_SerdeShape):
     there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
     filters: list[KeyValuesPair] | None = ...
     """
@@ -10623,8 +10616,8 @@ class ListJobsInput(_SerdeShape):
     JOB_NAME
 
     :   The value of the filter is a case-insensitive match for the job
-        name. If the value ends with an asterisk (*), the filter matches
-        any job name that begins with the string before the '*'. This
+        name. If the value ends with an asterisk (*), the filter matches any
+        job name that begins with the string before the '*'. This
         corresponds to the `jobName` value. For example, `test1` matches
         both `Test1` and `test1`, and `test1*` matches both `test1` and
         `Test10`. When the `JOB_NAME` filter is used, the results are
@@ -10637,13 +10630,13 @@ class ListJobsInput(_SerdeShape):
         value. The value is case sensitive. When the value for the filter is
         the job definition name, the results include all the jobs that used
         any revision of that job definition name. If the value ends with an
-        asterisk (*), the filter matches any job definition name that
-        begins with the string before the '*'. For example, `jd1` matches
-        only `jd1`, and `jd1*` matches both `jd1` and `jd1A`. The version of
-        the job definition that's used doesn't affect the sort order. When
-        the `JOB_DEFINITION` filter is used and the ARN is used (which is in
-        the form
-        `arn:${Partition}:batch:${Region}:${Account}:job-definition/${JobDefinitionName}:${Revision}`),
+        asterisk (*), the filter matches any job definition name that begins
+        with the string before the '*'. For example, `jd1` matches only
+        `jd1`, and `jd1*` matches both `jd1` and `jd1A`. The version of the
+        job definition that's used doesn't affect the sort order. When the
+        `JOB_DEFINITION` filter is used and the ARN is used (which is in the
+        form
+    `arn:${Partition}:batch:${Region}:${Account}:job-definition/${JobDefinitionName}:${Revision}`),
         the results include jobs that used the specified revision of the job
         definition. Asterisk (*) isn't supported when the ARN is used.
 
@@ -10695,10 +10688,10 @@ class ListJobsInputDict(TypedDict, total=False):
     don't specify a status, only `RUNNING` jobs are returned.
 
     Note:
-        Array job parents are updated to `PENDING` when any child job is updated
-        to `RUNNABLE` and remain in `PENDING` status while child jobs are
-        running. To view these jobs, filter by `PENDING` status until all child
-        jobs reach a terminal state.
+        Array job parents are updated to `PENDING` when any child job is
+        updated to `RUNNABLE` and remain in `PENDING` status while child
+        jobs are running. To view these jobs, filter by `PENDING` status
+        until all child jobs reach a terminal state.
     """
     max_results: int | None
     """
@@ -10712,11 +10705,8 @@ class ListJobsInputDict(TypedDict, total=False):
     The following outlines key parameters and limitations:
 
     - The minimum value is 1.
-
     - When `--job-status` is used, Batch returns up to 1000 values.
-
     - When `--filters` is used, Batch returns up to 100 values.
-
     - If neither parameter is used, then `ListJobs` returns up to 1000
       results (jobs that are in the `RUNNING` status) and a `nextToken`
       value, if applicable.
@@ -10730,8 +10720,9 @@ class ListJobsInputDict(TypedDict, total=False):
     there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
     filters: Sequence[KeyValuesPair | KeyValuesPairDict] | None
     """
@@ -10749,8 +10740,8 @@ class ListJobsInputDict(TypedDict, total=False):
     JOB_NAME
 
     :   The value of the filter is a case-insensitive match for the job
-        name. If the value ends with an asterisk (*), the filter matches
-        any job name that begins with the string before the '*'. This
+        name. If the value ends with an asterisk (*), the filter matches any
+        job name that begins with the string before the '*'. This
         corresponds to the `jobName` value. For example, `test1` matches
         both `Test1` and `test1`, and `test1*` matches both `test1` and
         `Test10`. When the `JOB_NAME` filter is used, the results are
@@ -10763,13 +10754,13 @@ class ListJobsInputDict(TypedDict, total=False):
         value. The value is case sensitive. When the value for the filter is
         the job definition name, the results include all the jobs that used
         any revision of that job definition name. If the value ends with an
-        asterisk (*), the filter matches any job definition name that
-        begins with the string before the '*'. For example, `jd1` matches
-        only `jd1`, and `jd1*` matches both `jd1` and `jd1A`. The version of
-        the job definition that's used doesn't affect the sort order. When
-        the `JOB_DEFINITION` filter is used and the ARN is used (which is in
-        the form
-        `arn:${Partition}:batch:${Region}:${Account}:job-definition/${JobDefinitionName}:${Revision}`),
+        asterisk (*), the filter matches any job definition name that begins
+        with the string before the '*'. For example, `jd1` matches only
+        `jd1`, and `jd1*` matches both `jd1` and `jd1A`. The version of the
+        job definition that's used doesn't affect the sort order. When the
+        `JOB_DEFINITION` filter is used and the ARN is used (which is in the
+        form
+    `arn:${Partition}:batch:${Region}:${Account}:job-definition/${JobDefinitionName}:${Revision}`),
         the results include jobs that used the specified revision of the job
         definition. Asterisk (*) isn't supported when the ARN is used.
 
@@ -10843,8 +10834,9 @@ class ListQuotaSharesInput(_SerdeShape):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class ListQuotaSharesInputDict(TypedDict, total=False):
@@ -10875,8 +10867,9 @@ class ListQuotaSharesInputDict(TypedDict, total=False):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -10925,8 +10918,9 @@ class ListSchedulingPoliciesInput(_SerdeShape):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 class ListSchedulingPoliciesInputDict(TypedDict, total=False):
@@ -10953,8 +10947,9 @@ class ListSchedulingPoliciesInputDict(TypedDict, total=False):
     This value is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
 
 @dataclass(kw_only=True)
@@ -10994,8 +10989,8 @@ class ListServiceJobsInput(_SerdeShape):
     jobs are returned.
 
     Note:
-        The `SHARE_IDENTIFIER` filter or `QUOTA_SHARE_NAME` filter can be used
-        with the `jobStatus` field to filter results.
+        The `SHARE_IDENTIFIER` filter or `QUOTA_SHARE_NAME` filter can be
+        used with the `jobStatus` field to filter results.
     """
     max_results: int | None = ...
     """
@@ -11017,8 +11012,9 @@ class ListServiceJobsInput(_SerdeShape):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
     filters: list[KeyValuesPair] | None = ...
     """
@@ -11029,14 +11025,14 @@ class ListServiceJobsInput(_SerdeShape):
     recent jobs being first.
 
     Note:
-        The `SHARE_IDENTIFIER` or `QUOTA_SHARE_NAME` filter and the `jobStatus`
-        field can be used together to filter results.
+        The `SHARE_IDENTIFIER` or `QUOTA_SHARE_NAME` filter and the
+        `jobStatus` field can be used together to filter results.
 
     JOB_NAME
 
     :   The value of the filter is a case-insensitive match for the job
-        name. If the value ends with an asterisk (*), the filter matches
-        any job name that begins with the string before the '*'. This
+        name. If the value ends with an asterisk (*), the filter matches any
+        job name that begins with the string before the '*'. This
         corresponds to the `jobName` value. For example, `test1` matches
         both `Test1` and `test1`, and `test1*` matches both `test1` and
         `Test10`. When the `JOB_NAME` filter is used, the results are
@@ -11081,8 +11077,8 @@ class ListServiceJobsInputDict(TypedDict, total=False):
     jobs are returned.
 
     Note:
-        The `SHARE_IDENTIFIER` filter or `QUOTA_SHARE_NAME` filter can be used
-        with the `jobStatus` field to filter results.
+        The `SHARE_IDENTIFIER` filter or `QUOTA_SHARE_NAME` filter can be
+        used with the `jobStatus` field to filter results.
     """
     max_results: int | None
     """
@@ -11104,8 +11100,9 @@ class ListServiceJobsInputDict(TypedDict, total=False):
     is `null` when there are no more results to return.
 
     Note:
-        Treat this token as an opaque identifier that's only used to retrieve
-        the next items in a list and not for other programmatic purposes.
+        Treat this token as an opaque identifier that's only used to
+        retrieve the next items in a list and not for other programmatic
+        purposes.
     """
     filters: Sequence[KeyValuesPair | KeyValuesPairDict] | None
     """
@@ -11116,14 +11113,14 @@ class ListServiceJobsInputDict(TypedDict, total=False):
     recent jobs being first.
 
     Note:
-        The `SHARE_IDENTIFIER` or `QUOTA_SHARE_NAME` filter and the `jobStatus`
-        field can be used together to filter results.
+        The `SHARE_IDENTIFIER` or `QUOTA_SHARE_NAME` filter and the
+        `jobStatus` field can be used together to filter results.
 
     JOB_NAME
 
     :   The value of the filter is a case-insensitive match for the job
-        name. If the value ends with an asterisk (*), the filter matches
-        any job name that begins with the string before the '*'. This
+        name. If the value ends with an asterisk (*), the filter matches any
+        job name that begins with the string before the '*'. This
         corresponds to the `jobName` value. For example, `test1` matches
         both `Test1` and `test1`, and `test1*` matches both `test1` and
         `Test10`. When the `JOB_NAME` filter is used, the results are
@@ -11238,14 +11235,14 @@ class LogConfiguration(_SerdeShape):
     :   Specifies the firelens logging driver. For more information on
         configuring Firelens, see [Send Amazon ECS logs to an Amazon Web
         Services service or Amazon Web Services
-        Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html)
+    Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
     awslogs
 
     :   Specifies the Amazon CloudWatch Logs logging driver. For more
         information, see [Using the awslogs log
-        driver](https://docs.aws.amazon.com/batch/latest/userguide/using_awslogs.html)
+    driver](https://docs.aws.amazon.com/batch/latest/userguide/using_awslogs.html)
         in the *Batch User Guide* and [Amazon CloudWatch Logs logging
         driver](https://docs.docker.com/config/containers/logging/awslogs/)
         in the Docker documentation.
@@ -11276,7 +11273,7 @@ class LogConfiguration(_SerdeShape):
 
     :   Specifies the JSON file logging driver. For more information
         including usage and options, see [JSON File logging
-        driver](https://docs.docker.com/config/containers/logging/json-file/)
+    driver](https://docs.docker.com/config/containers/logging/json-file/)
         in the *Docker documentation*.
 
     splunk
@@ -11294,9 +11291,9 @@ class LogConfiguration(_SerdeShape):
         in the *Docker documentation*.
 
     Note:
-        If you have a custom driver that's not listed earlier that you want to
-        work with the Amazon ECS container agent, you can fork the Amazon ECS
-        container agent project that's [available on
+        If you have a custom driver that's not listed earlier that you want
+        to work with the Amazon ECS container agent, you can fork the Amazon
+        ECS container agent project that's [available on
         GitHub](https://github.com/aws/amazon-ecs-agent) and customize it to
         work with that driver. We encourage you to submit pull requests for
         changes that you want to have included. However, Amazon Web Services
@@ -11344,14 +11341,14 @@ class LogConfigurationDict(TypedDict, total=False):
     :   Specifies the firelens logging driver. For more information on
         configuring Firelens, see [Send Amazon ECS logs to an Amazon Web
         Services service or Amazon Web Services
-        Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html)
+    Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
     awslogs
 
     :   Specifies the Amazon CloudWatch Logs logging driver. For more
         information, see [Using the awslogs log
-        driver](https://docs.aws.amazon.com/batch/latest/userguide/using_awslogs.html)
+    driver](https://docs.aws.amazon.com/batch/latest/userguide/using_awslogs.html)
         in the *Batch User Guide* and [Amazon CloudWatch Logs logging
         driver](https://docs.docker.com/config/containers/logging/awslogs/)
         in the Docker documentation.
@@ -11382,7 +11379,7 @@ class LogConfigurationDict(TypedDict, total=False):
 
     :   Specifies the JSON file logging driver. For more information
         including usage and options, see [JSON File logging
-        driver](https://docs.docker.com/config/containers/logging/json-file/)
+    driver](https://docs.docker.com/config/containers/logging/json-file/)
         in the *Docker documentation*.
 
     splunk
@@ -11400,9 +11397,9 @@ class LogConfigurationDict(TypedDict, total=False):
         in the *Docker documentation*.
 
     Note:
-        If you have a custom driver that's not listed earlier that you want to
-        work with the Amazon ECS container agent, you can fork the Amazon ECS
-        container agent project that's [available on
+        If you have a custom driver that's not listed earlier that you want
+        to work with the Amazon ECS container agent, you can fork the Amazon
+        ECS container agent project that's [available on
         GitHub](https://github.com/aws/amazon-ecs-agent) and customize it to
         work with that driver. We encourage you to submit pull requests for
         changes that you want to have included. However, Amazon Web Services
@@ -11501,9 +11498,8 @@ class ManagedInstancesProvider(_SerdeShape):
     Specifies whether tags on the capacity provider are propagated to the
     Amazon EC2 instances it launches. Valid values:
 
-    - `CAPACITY_PROVIDER` --- Propagates tags to instances.
-
-    - `NONE` (default) --- Does not propagate tags to instances.
+    - `CAPACITY_PROVIDER` — Propagates tags to instances.
+    - `NONE` (default) — Does not propagate tags to instances.
     """
     infrastructure_role_arn: str | None = ...
     """
@@ -11533,9 +11529,8 @@ class ManagedInstancesProviderDict(TypedDict, total=False):
     Specifies whether tags on the capacity provider are propagated to the
     Amazon EC2 instances it launches. Valid values:
 
-    - `CAPACITY_PROVIDER` --- Propagates tags to instances.
-
-    - `NONE` (default) --- Does not propagate tags to instances.
+    - `CAPACITY_PROVIDER` — Propagates tags to instances.
+    - `NONE` (default) — Does not propagate tags to instances.
     """
     infrastructure_role_arn: str | None
     """
@@ -11575,8 +11570,8 @@ class ManagedInstancesStorageConfigurationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class MountPoint(_SerdeShape):
     """
-    Details for a Docker volume mount point that's used in a job's
-    container properties. This parameter maps to `Volumes` in the [Create a
+    Details for a Docker volume mount point that's used in a job's container
+    properties. This parameter maps to `Volumes` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the *Docker Remote API* and the `--volume` option to docker
     run.
@@ -11624,7 +11619,7 @@ class NetworkConfiguration(_SerdeShape):
     the internet. For more information, see [Amazon ECS task
     networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html)
     in the *Amazon Elastic Container Service Developer Guide*. The default
-    value is \"`DISABLED`\".
+    value is "`DISABLED`".
     """
 
 class NetworkConfigurationDict(TypedDict, total=False):
@@ -11639,7 +11634,7 @@ class NetworkConfigurationDict(TypedDict, total=False):
     the internet. For more information, see [Amazon ECS task
     networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html)
     in the *Amazon Elastic Container Service Developer Guide*. The default
-    value is \"`DISABLED`\".
+    value is "`DISABLED`".
     """
 
 @dataclass(kw_only=True)
@@ -11694,11 +11689,9 @@ class NodeOverrides(_SerdeShape):
 
     - There must be at least one node range in your job definition that has
       an open upper boundary, such as `:` or `n:`.
-
     - The lower boundary of the node range that's specified in the job
       definition must be fewer than the number of nodes specified in the
       override.
-
     - The main node index that's specified in the job definition must be
       fewer than the number of nodes specified in the override.
     """
@@ -11716,11 +11709,9 @@ class NodeOverridesDict(TypedDict, total=False):
 
     - There must be at least one node range in your job definition that has
       an open upper boundary, such as `:` or `n:`.
-
     - The lower boundary of the node range that's specified in the job
       definition must be fewer than the number of nodes specified in the
       override.
-
     - The main node index that's specified in the job definition must be
       fewer than the number of nodes specified in the override.
     """
@@ -11793,8 +11784,8 @@ class NodePropertiesSummary(_SerdeShape):
 @dataclass(kw_only=True)
 class NodePropertyOverride(_SerdeShape):
     """
-    The object that represents any node overrides to a job definition
-    that's used in a
+    The object that represents any node overrides to a job definition that's
+    used in a
     [SubmitJob](https://docs.aws.amazon.com/batch/latest/APIReference/API_SubmitJob.html)
     API operation.
     """
@@ -12244,7 +12235,6 @@ class RegisterJobDefinitionInput(_SerdeShape):
 
     - If the value is `container`, then one of the following is required:
       `containerProperties`, `ecsProperties`, or `eksProperties`.
-
     - If the value is `multinode`, then `nodeProperties` is required.
 
     Note:
@@ -12279,10 +12269,10 @@ class RegisterJobDefinitionInput(_SerdeShape):
     Note:
         If the job runs on Fargate resources, then you must not specify
         `nodeProperties`. We recommend `ecsProperties`, which supports both
-        single-container and multi-container jobs. `containerProperties` is also
-        supported for single-container jobs. For more information, see
+        single-container and multi-container jobs. `containerProperties` is
+        also supported for single-container jobs. For more information, see
         [Multi-container
-        jobs](https://docs.aws.amazon.com/batch/latest/userguide/multi-container-jobs.html)
+    jobs](https://docs.aws.amazon.com/batch/latest/userguide/multi-container-jobs.html)
         in the *Batch User Guide*.
     """
     node_properties: NodeProperties | None = ...
@@ -12296,8 +12286,9 @@ class RegisterJobDefinitionInput(_SerdeShape):
     Note:
         If the job runs on Fargate resources, then you must not specify
         `nodeProperties`. We recommend `ecsProperties`, which supports both
-        single-container and multi-container jobs. `containerProperties` is also
-        supported for single-container jobs.
+        single-container and multi-container jobs. `containerProperties` is
+        also supported for single-container jobs.
+
     Note:
         If the job runs on Amazon EKS resources, then you must not specify
         `nodeProperties`.
@@ -12326,10 +12317,10 @@ class RegisterJobDefinitionInput(_SerdeShape):
     """
     The timeout configuration for jobs that are submitted with this job
     definition, after which Batch terminates your jobs if they have not
-    finished. If a job is terminated due to a timeout, it isn't retried.
-    The minimum value for the timeout is 60 seconds. Any timeout
-    configuration that's specified during a SubmitJob operation overrides
-    the timeout configuration defined here. For more information, see [Job
+    finished. If a job is terminated due to a timeout, it isn't retried. The
+    minimum value for the timeout is 60 seconds. Any timeout configuration
+    that's specified during a SubmitJob operation overrides the timeout
+    configuration defined here. For more information, see [Job
     Timeouts](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html)
     in the *Batch User Guide*.
     """
@@ -12387,7 +12378,6 @@ class RegisterJobDefinitionInputDict(TypedDict, total=False):
 
     - If the value is `container`, then one of the following is required:
       `containerProperties`, `ecsProperties`, or `eksProperties`.
-
     - If the value is `multinode`, then `nodeProperties` is required.
 
     Note:
@@ -12422,10 +12412,10 @@ class RegisterJobDefinitionInputDict(TypedDict, total=False):
     Note:
         If the job runs on Fargate resources, then you must not specify
         `nodeProperties`. We recommend `ecsProperties`, which supports both
-        single-container and multi-container jobs. `containerProperties` is also
-        supported for single-container jobs. For more information, see
+        single-container and multi-container jobs. `containerProperties` is
+        also supported for single-container jobs. For more information, see
         [Multi-container
-        jobs](https://docs.aws.amazon.com/batch/latest/userguide/multi-container-jobs.html)
+    jobs](https://docs.aws.amazon.com/batch/latest/userguide/multi-container-jobs.html)
         in the *Batch User Guide*.
     """
     node_properties: NodeProperties | NodePropertiesDict | None
@@ -12439,8 +12429,9 @@ class RegisterJobDefinitionInputDict(TypedDict, total=False):
     Note:
         If the job runs on Fargate resources, then you must not specify
         `nodeProperties`. We recommend `ecsProperties`, which supports both
-        single-container and multi-container jobs. `containerProperties` is also
-        supported for single-container jobs.
+        single-container and multi-container jobs. `containerProperties` is
+        also supported for single-container jobs.
+
     Note:
         If the job runs on Amazon EKS resources, then you must not specify
         `nodeProperties`.
@@ -12469,10 +12460,10 @@ class RegisterJobDefinitionInputDict(TypedDict, total=False):
     """
     The timeout configuration for jobs that are submitted with this job
     definition, after which Batch terminates your jobs if they have not
-    finished. If a job is terminated due to a timeout, it isn't retried.
-    The minimum value for the timeout is 60 seconds. Any timeout
-    configuration that's specified during a SubmitJob operation overrides
-    the timeout configuration defined here. For more information, see [Job
+    finished. If a job is terminated due to a timeout, it isn't retried. The
+    minimum value for the timeout is 60 seconds. Any timeout configuration
+    that's specified during a SubmitJob operation overrides the timeout
+    configuration defined here. For more information, see [Job
     Timeouts](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html)
     in the *Batch User Guide*.
     """
@@ -12563,25 +12554,25 @@ class ResourceRequirement(_SerdeShape):
     The quantity of the specified resource to reserve for the container. The
     values vary based on the `type` specified.
 
-    type=\"GPU\"
+    type="GPU"
 
     :   The number of physical GPUs to reserve for the container. Make sure
-        that the number of GPUs reserved for all containers in a job
-        doesn't exceed the number of available GPUs on the compute resource
-        that the job is launched on.
+        that the number of GPUs reserved for all containers in a job doesn't
+        exceed the number of available GPUs on the compute resource that the
+        job is launched on.
 
         Note:
-        GPUs aren't available for jobs that are running on Fargate
-        resources.
+            GPUs aren't available for jobs that are running on Fargate
+            resources.
 
-    type=\"MEMORY\"
+    type="MEMORY"
 
     :   The memory hard limit (in MiB) present to the container. This
         parameter is supported for jobs that are running on Amazon EC2
         resources. If your container attempts to exceed the memory
         specified, the container is terminated. This parameter maps to
         `Memory` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the `--memory`
         option to [docker
@@ -12590,18 +12581,19 @@ class ResourceRequirement(_SerdeShape):
         be specified in several places for multi-node parallel (MNP) jobs.
         It must be specified for each node at least once. This parameter
         maps to `Memory` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the `--memory`
         option to [docker
         run](https://docs.docker.com/engine/reference/run/).
 
         Note:
-        If you're trying to maximize your resource utilization by providing
-        your jobs as much memory as possible for a particular instance type,
-        see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            If you're trying to maximize your resource utilization by
+            providing your jobs as much memory as possible for a particular
+            instance type, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
+
         For jobs that are running on Fargate resources, then `value` is the
         hard limit (in MiB), and must match one of the supported values and
         the `VCPU` values must be one of the values supported for that
@@ -12643,7 +12635,8 @@ class ResourceRequirement(_SerdeShape):
 
         :   `VCPU` = 2, 4, or 8
 
-        value = 17408, 18432, 19456, 21504, 22528, 23552, 25600, 26624, 27648, 29696, or 30720
+        value = 17408, 18432, 19456, 21504, 22528, 23552, 25600, 26624,
+        27648, 29696, or 30720
 
         :   `VCPU` = 4
 
@@ -12675,11 +12668,11 @@ class ResourceRequirement(_SerdeShape):
 
         :   `VCPU` = 32
 
-    type=\"VCPU\"
+    type="VCPU"
 
     :   The number of vCPUs reserved for the container. This parameter maps
         to `CpuShares` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the
         `--cpu-shares` option to [docker
@@ -12690,7 +12683,7 @@ class ResourceRequirement(_SerdeShape):
 
         The default for the Fargate On-Demand vCPU resource count quota is 6
         vCPUs. For more information about Fargate quotas, see [Fargate
-        quotas](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html#service-quotas-fargate)
+    quotas](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html#service-quotas-fargate)
         in the *Amazon Web Services General Reference*.
 
         For jobs that are running on Fargate resources, then `value` must
@@ -12749,25 +12742,25 @@ class ResourceRequirementDict(TypedDict, total=False):
     The quantity of the specified resource to reserve for the container. The
     values vary based on the `type` specified.
 
-    type=\"GPU\"
+    type="GPU"
 
     :   The number of physical GPUs to reserve for the container. Make sure
-        that the number of GPUs reserved for all containers in a job
-        doesn't exceed the number of available GPUs on the compute resource
-        that the job is launched on.
+        that the number of GPUs reserved for all containers in a job doesn't
+        exceed the number of available GPUs on the compute resource that the
+        job is launched on.
 
         Note:
-        GPUs aren't available for jobs that are running on Fargate
-        resources.
+            GPUs aren't available for jobs that are running on Fargate
+            resources.
 
-    type=\"MEMORY\"
+    type="MEMORY"
 
     :   The memory hard limit (in MiB) present to the container. This
         parameter is supported for jobs that are running on Amazon EC2
         resources. If your container attempts to exceed the memory
         specified, the container is terminated. This parameter maps to
         `Memory` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the `--memory`
         option to [docker
@@ -12776,18 +12769,19 @@ class ResourceRequirementDict(TypedDict, total=False):
         be specified in several places for multi-node parallel (MNP) jobs.
         It must be specified for each node at least once. This parameter
         maps to `Memory` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the `--memory`
         option to [docker
         run](https://docs.docker.com/engine/reference/run/).
 
         Note:
-        If you're trying to maximize your resource utilization by providing
-        your jobs as much memory as possible for a particular instance type,
-        see [Memory
-        management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
-        in the *Batch User Guide*.
+            If you're trying to maximize your resource utilization by
+            providing your jobs as much memory as possible for a particular
+            instance type, see [Memory
+    management](https://docs.aws.amazon.com/batch/latest/userguide/memory-management.html)
+            in the *Batch User Guide*.
+
         For jobs that are running on Fargate resources, then `value` is the
         hard limit (in MiB), and must match one of the supported values and
         the `VCPU` values must be one of the values supported for that
@@ -12829,7 +12823,8 @@ class ResourceRequirementDict(TypedDict, total=False):
 
         :   `VCPU` = 2, 4, or 8
 
-        value = 17408, 18432, 19456, 21504, 22528, 23552, 25600, 26624, 27648, 29696, or 30720
+        value = 17408, 18432, 19456, 21504, 22528, 23552, 25600, 26624,
+        27648, 29696, or 30720
 
         :   `VCPU` = 4
 
@@ -12861,11 +12856,11 @@ class ResourceRequirementDict(TypedDict, total=False):
 
         :   `VCPU` = 32
 
-    type=\"VCPU\"
+    type="VCPU"
 
     :   The number of vCPUs reserved for the container. This parameter maps
         to `CpuShares` in the [Create a
-        container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
+    container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
         section of the [Docker Remote
         API](https://docs.docker.com/engine/api/latest/) and the
         `--cpu-shares` option to [docker
@@ -12876,7 +12871,7 @@ class ResourceRequirementDict(TypedDict, total=False):
 
         The default for the Fargate On-Demand vCPU resource count quota is 6
         vCPUs. For more information about Fargate quotas, see [Fargate
-        quotas](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html#service-quotas-fargate)
+    quotas](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html#service-quotas-fargate)
         in the *Amazon Web Services General Reference*.
 
         For jobs that are running on Fargate resources, then `value` must
@@ -12993,23 +12988,25 @@ class RuntimePlatform(_SerdeShape):
     `WINDOWS_SERVER_2022_FULL`.
 
     Note:
-        The following parameters can't be set for Windows containers:
+        The following parameters can’t be set for Windows containers:
         `linuxParameters`, `privileged`, `user`, `ulimits`,
         `readonlyRootFilesystem`, and `efsVolumeConfiguration`.
+
     Note:
-        The Batch Scheduler checks the compute environments that are attached to
-        the job queue before registering a task definition with Fargate. In this
-        scenario, the job queue is where the job is submitted. If the job
-        requires a Windows container and the first compute environment is
-        `LINUX`, the compute environment is skipped and the next compute
-        environment is checked until a Windows-based compute environment is
-        found.
+        The Batch Scheduler checks the compute environments that are
+        attached to the job queue before registering a task definition with
+        Fargate. In this scenario, the job queue is where the job is
+        submitted. If the job requires a Windows container and the first
+        compute environment is `LINUX`, the compute environment is skipped
+        and the next compute environment is checked until a Windows-based
+        compute environment is found.
+
     Note:
-        Fargate Spot is not supported on Windows-based containers on Fargate. A
-        job queue will be blocked if a Windows job is submitted to a job queue
-        with only Fargate Spot compute environments. However, you can attach
-        both `FARGATE` and `FARGATE_SPOT` compute environments to the same job
-        queue.
+        Fargate Spot is not supported on Windows-based containers on
+        Fargate. A job queue will be blocked if a Windows job is submitted
+        to a job queue with only Fargate Spot compute environments. However,
+        you can attach both `FARGATE` and `FARGATE_SPOT` compute
+        environments to the same job queue.
     """
     cpu_architecture: str | None = ...
     """
@@ -13018,12 +13015,13 @@ class RuntimePlatform(_SerdeShape):
 
     Note:
         This parameter must be set to `X86_64` for Windows containers.
+
     Note:
-        Fargate Spot is not supported on Windows-based containers on Fargate. A
-        job queue will be blocked if a Windows job is submitted to a job queue
-        with only Fargate Spot compute environments. However, you can attach
-        both `FARGATE` and `FARGATE_SPOT` compute environments to the same job
-        queue.
+        Fargate Spot is not supported on Windows-based containers on
+        Fargate. A job queue will be blocked if a Windows job is submitted
+        to a job queue with only Fargate Spot compute environments. However,
+        you can attach both `FARGATE` and `FARGATE_SPOT` compute
+        environments to the same job queue.
     """
 
 class RuntimePlatformDict(TypedDict, total=False):
@@ -13037,23 +13035,25 @@ class RuntimePlatformDict(TypedDict, total=False):
     `WINDOWS_SERVER_2022_FULL`.
 
     Note:
-        The following parameters can't be set for Windows containers:
+        The following parameters can’t be set for Windows containers:
         `linuxParameters`, `privileged`, `user`, `ulimits`,
         `readonlyRootFilesystem`, and `efsVolumeConfiguration`.
+
     Note:
-        The Batch Scheduler checks the compute environments that are attached to
-        the job queue before registering a task definition with Fargate. In this
-        scenario, the job queue is where the job is submitted. If the job
-        requires a Windows container and the first compute environment is
-        `LINUX`, the compute environment is skipped and the next compute
-        environment is checked until a Windows-based compute environment is
-        found.
+        The Batch Scheduler checks the compute environments that are
+        attached to the job queue before registering a task definition with
+        Fargate. In this scenario, the job queue is where the job is
+        submitted. If the job requires a Windows container and the first
+        compute environment is `LINUX`, the compute environment is skipped
+        and the next compute environment is checked until a Windows-based
+        compute environment is found.
+
     Note:
-        Fargate Spot is not supported on Windows-based containers on Fargate. A
-        job queue will be blocked if a Windows job is submitted to a job queue
-        with only Fargate Spot compute environments. However, you can attach
-        both `FARGATE` and `FARGATE_SPOT` compute environments to the same job
-        queue.
+        Fargate Spot is not supported on Windows-based containers on
+        Fargate. A job queue will be blocked if a Windows job is submitted
+        to a job queue with only Fargate Spot compute environments. However,
+        you can attach both `FARGATE` and `FARGATE_SPOT` compute
+        environments to the same job queue.
     """
     cpu_architecture: str | None
     """
@@ -13062,12 +13062,13 @@ class RuntimePlatformDict(TypedDict, total=False):
 
     Note:
         This parameter must be set to `X86_64` for Windows containers.
+
     Note:
-        Fargate Spot is not supported on Windows-based containers on Fargate. A
-        job queue will be blocked if a Windows job is submitted to a job queue
-        with only Fargate Spot compute environments. However, you can attach
-        both `FARGATE` and `FARGATE_SPOT` compute environments to the same job
-        queue.
+        Fargate Spot is not supported on Windows-based containers on
+        Fargate. A job queue will be blocked if a Windows job is submitted
+        to a job queue with only Fargate Spot compute environments. However,
+        you can attach both `FARGATE` and `FARGATE_SPOT` compute
+        environments to the same job queue.
     """
 
 @dataclass(kw_only=True)
@@ -13116,7 +13117,7 @@ class SchedulingPolicyDetail(_SerdeShape):
     arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the scheduling policy. An example is
-    `arn:`*`aws`*`:batch:`*`us-east-1`*`:`*`123456789012`*`:scheduling-policy/`*`HighPriority`*` `.
+    `arn:aws:batch:us-east-1:123456789012:scheduling-policy/HighPriority `.
     """
     quota_share_policy: QuotaSharePolicy | None = ...
     """The quota share scheduling policy details."""
@@ -13150,7 +13151,6 @@ class Secret(_SerdeShape):
 
     - To inject sensitive data into your containers as environment
       variables, use the `secrets` container definition parameter.
-
     - To reference sensitive information in the log configuration of a
       container, use the `secretOptions` container definition parameter.
 
@@ -13170,10 +13170,10 @@ class Secret(_SerdeShape):
 
     Note:
         If the Amazon Web Services Systems Manager Parameter Store parameter
-        exists in the same Region as the job you're launching, then you can use
-        either the full Amazon Resource Name (ARN) or name of the parameter. If
-        the parameter exists in a different Region, then the full ARN must be
-        specified.
+        exists in the same Region as the job you're launching, then you can
+        use either the full Amazon Resource Name (ARN) or name of the
+        parameter. If the parameter exists in a different Region, then the
+        full ARN must be specified.
     """
 
 class SecretDict(TypedDict, total=False):
@@ -13190,10 +13190,10 @@ class SecretDict(TypedDict, total=False):
 
     Note:
         If the Amazon Web Services Systems Manager Parameter Store parameter
-        exists in the same Region as the job you're launching, then you can use
-        either the full Amazon Resource Name (ARN) or name of the parameter. If
-        the parameter exists in a different Region, then the full ARN must be
-        specified.
+        exists in the same Region as the job you're launching, then you can
+        use either the full Amazon Resource Name (ARN) or name of the
+        parameter. If the parameter exists in a different Region, then the
+        full ARN must be specified.
     """
 
 @dataclass(kw_only=True)
@@ -13359,8 +13359,8 @@ class ServiceJobEvaluateOnExit(_SerdeShape):
     """
     Contains a glob pattern to match against the StatusReason returned for a
     job. The pattern can contain up to 512 characters and can contain all
-    printable characters. It can optionally end with an asterisk (*) so
-    that only the start of the string needs to be an exact match.
+    printable characters. It can optionally end with an asterisk (*) so that
+    only the start of the string needs to be an exact match.
     """
 
 class ServiceJobEvaluateOnExitDict(TypedDict, total=False):
@@ -13375,8 +13375,8 @@ class ServiceJobEvaluateOnExitDict(TypedDict, total=False):
     """
     Contains a glob pattern to match against the StatusReason returned for a
     job. The pattern can contain up to 512 characters and can contain all
-    printable characters. It can optionally end with an asterisk (*) so
-    that only the start of the string needs to be an exact match.
+    printable characters. It can optionally end with an asterisk (*) so that
+    only the start of the string needs to be an exact match.
     """
 
 @dataclass(kw_only=True)
@@ -13591,11 +13591,11 @@ class ShareAttributes(_SerdeShape):
     share_identifier: str | None = ...
     """
     A share identifier or share identifier prefix. If the string ends with
-    an asterisk (*), this entry specifies the weight factor to use for
-    share identifiers that start with that prefix. The list of share
-    identifiers in a fair-share policy can't overlap. For example, you
-    can't have one that specifies a `shareIdentifier` of `UserA*` and
-    another that specifies a `shareIdentifier` of `UserA1`.
+    an asterisk (*), this entry specifies the weight factor to use for share
+    identifiers that start with that prefix. The list of share identifiers
+    in a fair-share policy can't overlap. For example, you can't have one
+    that specifies a `shareIdentifier` of `UserA*` and another that
+    specifies a `shareIdentifier` of `UserA1`.
 
     There can be no more than 500 share identifiers active in a job queue.
 
@@ -13620,11 +13620,11 @@ class ShareAttributesDict(TypedDict, total=False):
     share_identifier: str | None
     """
     A share identifier or share identifier prefix. If the string ends with
-    an asterisk (*), this entry specifies the weight factor to use for
-    share identifiers that start with that prefix. The list of share
-    identifiers in a fair-share policy can't overlap. For example, you
-    can't have one that specifies a `shareIdentifier` of `UserA*` and
-    another that specifies a `shareIdentifier` of `UserA1`.
+    an asterisk (*), this entry specifies the weight factor to use for share
+    identifiers that start with that prefix. The list of share identifiers
+    in a fair-share policy can't overlap. For example, you can't have one
+    that specifies a `shareIdentifier` of `UserA*` and another that
+    specifies a `shareIdentifier` of `UserA1`.
 
     There can be no more than 500 share identifiers active in a job queue.
 
@@ -13703,9 +13703,9 @@ class SubmitJobInput(_SerdeShape):
     The job definition used by this job. This value can be one of
     `definition-name`, `definition-name:revision`, or the Amazon Resource
     Name (ARN) for the job definition, with or without the revision
-    (`arn:aws:batch:`*`region`*`:`*`account`*`:job-definition/`*`definition-name`*`:`*`revision`*` `,
-    or
-    `arn:aws:batch:`*`region`*`:`*`account`*`:job-definition/`*`definition-name`*` `).
+    (`arn:aws:batch:region:account:job-definition/definition-name:revision
+    `,
+    or `arn:aws:batch:region:account:job-definition/definition-name `).
 
     If the revision is not specified, then the latest active revision is
     used.
@@ -13848,9 +13848,9 @@ class SubmitJobInputDict(TypedDict, total=False):
     The job definition used by this job. This value can be one of
     `definition-name`, `definition-name:revision`, or the Amazon Resource
     Name (ARN) for the job definition, with or without the revision
-    (`arn:aws:batch:`*`region`*`:`*`account`*`:job-definition/`*`definition-name`*`:`*`revision`*` `,
-    or
-    `arn:aws:batch:`*`region`*`:`*`account`*`:job-definition/`*`definition-name`*` `).
+    (`arn:aws:batch:region:account:job-definition/definition-name:revision
+    `,
+    or `arn:aws:batch:region:account:job-definition/definition-name `).
 
     If the revision is not specified, then the latest active revision is
     used.
@@ -13993,15 +13993,15 @@ class SubmitServiceJobInput(_SerdeShape):
     share_identifier: str | None = ...
     """
     The share identifier for the service job. Don't specify this parameter
-    if the job queue doesn't have a fair-share scheduling policy. If the
-    job queue has a fair-share scheduling policy, then this parameter must
-    be specified.
+    if the job queue doesn't have a fair-share scheduling policy. If the job
+    queue has a fair-share scheduling policy, then this parameter must be
+    specified.
     """
     quota_share_name: str | None = ...
     """
-    The quota share for the service job. Don't specify this parameter if
-    the job queue doesn't have a quota share scheduling policy. If the job
-    queue has a quota share scheduling policy, then this parameter must be
+    The quota share for the service job. Don't specify this parameter if the
+    job queue doesn't have a quota share scheduling policy. If the job queue
+    has a quota share scheduling policy, then this parameter must be
     specified.
     """
     preemption_configuration: ServiceJobPreemptionConfiguration | None = ...
@@ -14068,15 +14068,15 @@ class SubmitServiceJobInputDict(TypedDict, total=False):
     share_identifier: str | None
     """
     The share identifier for the service job. Don't specify this parameter
-    if the job queue doesn't have a fair-share scheduling policy. If the
-    job queue has a fair-share scheduling policy, then this parameter must
-    be specified.
+    if the job queue doesn't have a fair-share scheduling policy. If the job
+    queue has a fair-share scheduling policy, then this parameter must be
+    specified.
     """
     quota_share_name: str | None
     """
-    The quota share for the service job. Don't specify this parameter if
-    the job queue doesn't have a quota share scheduling policy. If the job
-    queue has a quota share scheduling policy, then this parameter must be
+    The quota share for the service job. Don't specify this parameter if the
+    job queue doesn't have a quota share scheduling policy. If the job queue
+    has a quota share scheduling policy, then this parameter must be
     specified.
     """
     preemption_configuration: (

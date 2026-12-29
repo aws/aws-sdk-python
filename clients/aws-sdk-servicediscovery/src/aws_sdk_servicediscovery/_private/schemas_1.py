@@ -12,7 +12,6 @@ _A = "Arn"
 _At = "Attributes"
 _k = "key"
 _v = "value"
-_s = "smithy.api#required"
 _m = "member"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -164,9 +163,6 @@ _TYPE = "TYPE"
 _NAME = "NAME"
 _HN_ = "HTTP_NAME"
 _RO_ = "RESOURCE_OWNER"
-_NF = "NamespaceFilter"
-_Va = "Values"
-_Co = "Condition"
 
 HEALTH_STATUS_FILTER: StaticSchema = (
     14,
@@ -766,13 +762,4 @@ NAMESPACE_FILTER_NAME: StaticSchema = (
     0,
     (_TYPE, _NAME, _HN_, _RO_),
     ((-1, {_sV: _TYPE}), (-1, {_sV: _NAME}), (-1, {_sV: _HN_}), (-1, {_sV: _RO_})),
-)
-
-NAMESPACE_FILTER: StaticSchema = (
-    18,
-    n0,
-    _NF,
-    0,
-    (_N, _Va, _Co),
-    ((NAMESPACE_FILTER_NAME, 1), (FILTER_VALUES, 1), (FILTER_CONDITION, 0)),
 )

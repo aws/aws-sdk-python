@@ -21,10 +21,10 @@ _LA = "ListenerArn"
 _sm = "smithy.api#input"
 _Ce = "Certificates"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _RA = "ResourceArn"
 _RAe = "ResourceArns"
@@ -173,9 +173,8 @@ _SSI = "SetSubnetsInput"
 _SSO = "SetSubnetsOutput"
 _SSet = "SetSubnets"
 _Ev = "ElasticLoadBalancing_v10"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aws = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 DESCRIBE_TRUST_STORE_ASSOCIATIONS_INPUT: StaticSchema = (
@@ -303,11 +302,11 @@ REVOCATION_ID_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RINFE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RevocationIdNotFound", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -399,9 +398,9 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFEe,
     {
+        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -476,11 +475,11 @@ INSUFFICIENT_CAPACITY_EXCEPTION: StaticSchema = (
     n0,
     _ICE,
     {
-        _smit: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "InsufficientCapacity", "httpResponseCode": 500}
         ),
+        _smit: _se,
+        _sE: 500,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -539,11 +538,11 @@ PRIOR_REQUEST_NOT_COMPLETE_EXCEPTION: StaticSchema = (
     n0,
     _PRNCE,
     {
-        _smit: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "PriorRequestNotComplete", "httpResponseCode": 429}
         ),
+        _smit: _c,
+        _sE: 429,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -1171,9 +1170,7 @@ ELASTIC_LOAD_BALANCING_V10: StaticSchema = (
     n0,
     _Ev,
     {
-        _aw: MappingProxyType({"name": "elasticloadbalancing"}),
-        _aQ: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Elastic Load Balancing v2",
                 "arnNamespace": "elasticloadbalancing",
@@ -1183,6 +1180,7 @@ ELASTIC_LOAD_BALANCING_V10: StaticSchema = (
                 "endpointPrefix": "elasticloadbalancing",
             }
         ),
+        _aQ: None,
         _sN: MappingProxyType(
             {"uri": "http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/"}
         ),

@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -1400,6 +1398,7 @@ _registry = ModelRegistry(
             "TraceSourceConfig",
             "TurnCountRange",
             "UnauthorizedException",
+            "Unit",
             "UpdateABTestInput",
             "UpdateABTestOutput",
             "UpdateAgentInsightInput",
@@ -1424,8 +1423,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "AUTHORIZE_PAYMENT_INTENT",
     "BATCH_CREATE_MEMORY_RECORDS",
@@ -1510,94 +1510,851 @@ _operation_names = (
     "UPDATE_AGENT_INSIGHT",
     "UPDATE_BROWSER_STREAM",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "A2aDescriptor",
+    "ABTestEvaluationConfig",
+    "ABTestEvaluationConfigOnlineEvaluationConfigArn",
+    "ABTestEvaluationConfigPerVariantOnlineEvaluationConfig",
+    "ABTestEvaluationConfigUnknown",
+    "ABTestExecutionStatus",
+    "ABTestResults",
+    "ABTestStatus",
+    "ABTestSummary",
+    "AccessDeniedException",
+    "ActorSummary",
+    "AffectedSession",
+    "AgentCardDefinition",
+    "AgentCoreRuntimeInvocation",
+    "AgentCoreRuntimeInvocationDetails",
+    "AgentInsightArchiveStatus",
+    "AgentInsightCustomerMetadataStatus",
+    "AgentInsightSummary",
+    "AgentInvocationConfig",
+    "AgentInvocationConfigAgentCoreRuntime",
+    "AgentInvocationConfigUnknown",
+    "AgentInvocationDetails",
+    "AgentInvocationDetailsAgentCoreRuntime",
+    "AgentInvocationDetailsUnknown",
+    "AgentSkillsDescriptor",
+    "AgentTracesConfig",
+    "AgentTracesConfigSessionSpans",
+    "AgentTracesConfigCloudwatchLogs",
+    "AgentTracesConfigBatchEvaluation",
+    "AgentTracesConfigOnlineEvaluation",
+    "AgentTracesConfigUnknown",
+    "Amount",
+    "AmountMode",
+    "AuthorizePaymentIntentInput",
+    "AuthorizePaymentIntentOutput",
+    "AutomationStream",
+    "AutomationStreamStatus",
+    "AutomationStreamUpdate",
+    "AvailableLimits",
+    "AwsBillingPaymentOptions",
+    "AwsBillingX402PaymentInput",
+    "AwsBillingX402PaymentOutput",
+    "BasicAuth",
+    "BatchCreateMemoryRecordsInput",
+    "BatchCreateMemoryRecordsOutput",
+    "BatchDeleteMemoryRecordsInput",
+    "BatchDeleteMemoryRecordsOutput",
+    "BatchEvaluationSourceConfig",
+    "BatchEvaluationStatus",
+    "BatchEvaluationSummary",
+    "BatchEvaluationTraceConfig",
+    "BatchUpdateMemoryRecordsInput",
+    "BatchUpdateMemoryRecordsOutput",
+    "BlockchainChainId",
+    "Branch",
+    "BranchFilter",
+    "BrowserAction",
+    "BrowserActionMouseClick",
+    "BrowserActionMouseMove",
+    "BrowserActionMouseDrag",
+    "BrowserActionMouseScroll",
+    "BrowserActionKeyType",
+    "BrowserActionKeyPress",
+    "BrowserActionKeyShortcut",
+    "BrowserActionScreenshot",
+    "BrowserActionUnknown",
+    "BrowserActionResult",
+    "BrowserActionResultMouseClick",
+    "BrowserActionResultMouseMove",
+    "BrowserActionResultMouseDrag",
+    "BrowserActionResultMouseScroll",
+    "BrowserActionResultKeyType",
+    "BrowserActionResultKeyPress",
+    "BrowserActionResultKeyShortcut",
+    "BrowserActionResultScreenshot",
+    "BrowserActionResultUnknown",
+    "BrowserActionStatus",
+    "BrowserEnterprisePolicy",
+    "BrowserEnterprisePolicyType",
+    "BrowserExtension",
+    "BrowserProfileConfiguration",
+    "BrowserSessionStatus",
+    "BrowserSessionStream",
+    "BrowserSessionSummary",
+    "BuyerApprovalStatus",
+    "CancelPaymentIntentInput",
+    "CancelPaymentIntentOutput",
+    "CapacityProviderSessionStatus",
+    "Capture",
+    "CapturePaymentIntentInput",
+    "CapturePaymentIntentOutput",
+    "CaptureStatus",
+    "CaptureStrategy",
+    "Certificate",
+    "CertificateLocation",
+    "CertificateLocationSecretsManager",
+    "CertificateLocationUnknown",
+    "CloudWatchFilterConfig",
+    "CloudWatchLogsFilter",
+    "CloudWatchLogsFilterOperator",
+    "CloudWatchLogsRule",
+    "CloudWatchLogsSource",
+    "CloudWatchLogsSourceConfig",
+    "CloudWatchLogsTraceConfig",
+    "CloudWatchOutputConfig",
+    "CodeInterpreterResult",
+    "CodeInterpreterSessionStatus",
+    "CodeInterpreterSessionSummary",
+    "CodeInterpreterStreamOutput",
+    "CodeInterpreterStreamOutputResult",
+    "CodeInterpreterStreamOutputAccessDeniedException",
+    "CodeInterpreterStreamOutputConflictException",
+    "CodeInterpreterStreamOutputInternalServerException",
+    "CodeInterpreterStreamOutputResourceNotFoundException",
+    "CodeInterpreterStreamOutputServiceQuotaExceededException",
+    "CodeInterpreterStreamOutputThrottlingException",
+    "CodeInterpreterStreamOutputValidationException",
+    "CodeInterpreterStreamOutputUnknown",
+    "CoinbaseCdpTokenRequestInput",
+    "CoinbaseCdpTokenResponseOutput",
+    "CommandExecutionStatus",
+    "CompleteResourceTokenAuthInput",
+    "CompleteResourceTokenAuthOutput",
+    "ConfidenceInterval",
+    "ConfigurationBundleRef",
+    "ConfigurationBundleToolEntry",
+    "ConflictException",
+    "Content",
+    "ContentText",
+    "ContentUnknown",
+    "ContentBlock",
+    "ContentBlockType",
+    "ContentDeltaEvent",
+    "ContentSource",
+    "ContentSourceInline",
+    "ContentSourceUnknown",
+    "ContentStartEvent",
+    "ContentStopEvent",
+    "Context",
+    "ContextSpanContext",
+    "ContextUnknown",
+    "ControlStats",
+    "Conversational",
+    "CreateABTestInput",
+    "CreateABTestOutput",
+    "CreateBuyerApprovalUrlInput",
+    "CreateBuyerApprovalUrlOutput",
+    "CreateEventInput",
+    "CreateEventOutput",
+    "CreatePaymentInstrumentInput",
+    "CreatePaymentInstrumentOutput",
+    "CreatePaymentIntentInput",
+    "CreatePaymentIntentOutput",
+    "CreatePaymentSessionInput",
+    "CreatePaymentSessionOutput",
+    "CryptoWalletNetwork",
+    "CryptoX402PaymentInput",
+    "CryptoX402PaymentOutput",
+    "Currency",
+    "CustomDataIdentifier",
+    "CustomDescriptor",
+    "DatasetDetails",
+    "DatasetExecutionConfig",
+    "DatasetExecutionDetails",
+    "DatasetGenerationStatus",
+    "DatasetGenerationSummary",
+    "DatasetSource",
+    "DataSourceConfig",
+    "DataSourceConfigCloudWatchLogs",
+    "DataSourceConfigOnlineEvaluationConfigSource",
+    "DataSourceConfigUnknown",
+    "DeleteABTestInput",
+    "DeleteABTestOutput",
+    "DeleteBatchEvaluationInput",
+    "DeleteBatchEvaluationOutput",
+    "DeleteCapacityProviderSessionInput",
+    "DeleteCapacityProviderSessionOutput",
+    "DeleteDatasetGenerationInput",
+    "DeleteDatasetGenerationOutput",
+    "DeleteEventInput",
+    "DeleteEventOutput",
+    "DeleteMemoryRecordInput",
+    "DeleteMemoryRecordOutput",
+    "DeletePaymentInstrumentInput",
+    "DeletePaymentInstrumentOutput",
+    "DeletePaymentSessionInput",
+    "DeletePaymentSessionOutput",
+    "DeleteRecommendationInput",
+    "DeleteRecommendationOutput",
+    "Descriptors",
+    "DescriptorType",
+    "DomainFilter",
+    "DpopJwk",
+    "DuplicateIdException",
+    "EfsConfiguration",
+    "EmbeddedCryptoWallet",
+    "EvaluateInput",
+    "EvaluateOutput",
+    "EvaluationContent",
+    "EvaluationContentText",
+    "EvaluationContentUnknown",
+    "EvaluationExpectedTrajectory",
+    "EvaluationInput",
+    "EvaluationInputSessionSpans",
+    "EvaluationInputUnknown",
+    "EvaluationJobResults",
+    "EvaluationMetadata",
+    "EvaluationMetadataSessionMetadata",
+    "EvaluationMetadataUnknown",
+    "EvaluationReferenceInput",
+    "EvaluationResultContent",
+    "EvaluationTarget",
+    "EvaluationTargetSpanIds",
+    "EvaluationTargetTraceIds",
+    "EvaluationTargetUnknown",
+    "Evaluator",
+    "EvaluatorFilter",
+    "EvaluatorMetric",
+    "EvaluatorStatistics",
+    "EvaluatorSummary",
+    "Event",
+    "EventFilterCondition",
+    "EventMetadataFilterExpression",
+    "ExecutionSummaryAffectedSession",
+    "ExecutionSummaryCluster",
+    "ExecutionSummaryClusteringResultContent",
+    "ExternalProxy",
+    "ExtractionConfig",
+    "ExtractionJob",
+    "ExtractionJobFilterInput",
+    "ExtractionJobMessages",
+    "ExtractionJobMessagesMessagesList",
+    "ExtractionJobMessagesUnknown",
+    "ExtractionJobMetadata",
+    "ExtractionJobStatus",
+    "ExtractionMode",
+    "FailureAnalysisResultContent",
+    "FailureCategoryCluster",
+    "FailureSpanDetail",
+    "FailureSubCategoryCluster",
+    "FilterInput",
+    "FilterValue",
+    "FilterValueStringValue",
+    "FilterValueDoubleValue",
+    "FilterValueBooleanValue",
+    "FilterValueUnknown",
+    "FindingTargetType",
+    "GatewayFilter",
+    "GenerationAttributeFilter",
+    "GenerationErrorDetail",
+    "GenerationFilterOperator",
+    "GenerationFilters",
+    "GenerationFilterValue",
+    "GenerationFilterValueStringValue",
+    "GenerationFilterValueDoubleValue",
+    "GenerationFilterValueBooleanValue",
+    "GenerationFilterValueUnknown",
+    "GenerationIdentifierCounts",
+    "GenerationIdentifiers",
+    "GenerationResults",
+    "GenerationSamplingConfig",
+    "GenerationSelection",
+    "GenerationSelectionFilters",
+    "GenerationSelectionIdentifiers",
+    "GenerationSelectionUnknown",
+    "GenerationSelectionRecord",
+    "GenerationSelectionRecordFilters",
+    "GenerationSelectionRecordIdentifiers",
+    "GenerationSelectionRecordUnknown",
+    "GenerationSource",
+    "GenerationSourceTraceGeneration",
+    "GenerationSourceUnknown",
+    "GenerationSourceRecord",
+    "GenerationSourceRecordTraceGeneration",
+    "GenerationSourceRecordUnknown",
+    "GetABTestInput",
+    "GetABTestOutput",
+    "GetAgentCardInput",
+    "GetAgentCardOutput",
+    "GetAgentInsightInput",
+    "GetAgentInsightOutput",
+    "GetBatchEvaluationInput",
+    "GetBatchEvaluationOutput",
+    "GetBrowserSessionInput",
+    "GetBrowserSessionOutput",
+    "GetCodeInterpreterSessionInput",
+    "GetCodeInterpreterSessionOutput",
+    "GetDatasetGenerationInput",
+    "GetDatasetGenerationOutput",
+    "GetEventInput",
+    "GetEventOutput",
+    "GetMemoryRecordInput",
+    "GetMemoryRecordOutput",
+    "GetPaymentInstrumentBalanceInput",
+    "GetPaymentInstrumentBalanceOutput",
+    "GetPaymentInstrumentInput",
+    "GetPaymentInstrumentOutput",
+    "GetPaymentIntentInput",
+    "GetPaymentIntentOutput",
+    "GetPaymentSessionInput",
+    "GetPaymentSessionOutput",
+    "GetRecommendationInput",
+    "GetRecommendationOutput",
+    "GetResourceApiKeyInput",
+    "GetResourceApiKeyOutput",
+    "GetResourceOauth2TokenInput",
+    "GetResourceOauth2TokenOutput",
+    "GetResourcePaymentTokenInput",
+    "GetResourcePaymentTokenOutput",
+    "GetWorkloadAccessTokenForJWTInput",
+    "GetWorkloadAccessTokenForJWTOutput",
+    "GetWorkloadAccessTokenForUserIdInput",
+    "GetWorkloadAccessTokenForUserIdOutput",
+    "GetWorkloadAccessTokenInput",
+    "GetWorkloadAccessTokenOutput",
+    "GroundTruthConfig",
+    "GroundTruthField",
+    "GroundTruthSource",
+    "GroundTruthSourceInline",
+    "GroundTruthSourceUnknown",
+    "GroundTruthTurn",
+    "GroundTruthTurnInput",
+    "GroundTruthTurnInputPrompt",
+    "GroundTruthTurnInputUnknown",
+    "HarnessAgentCoreBrowserConfig",
+    "HarnessAgentCoreCodeInterpreterConfig",
+    "HarnessAgentCoreGatewayConfig",
+    "HarnessBedrockApiFormat",
+    "HarnessBedrockModelConfig",
+    "HarnessContentBlock",
+    "HarnessContentBlockText",
+    "HarnessContentBlockToolUse",
+    "HarnessContentBlockToolResult",
+    "HarnessContentBlockReasoningContent",
+    "HarnessContentBlockUnknown",
+    "HarnessContentBlockDelta",
+    "HarnessContentBlockDeltaText",
+    "HarnessContentBlockDeltaToolUse",
+    "HarnessContentBlockDeltaToolResult",
+    "HarnessContentBlockDeltaReasoningContent",
+    "HarnessContentBlockDeltaToolResultMetadata",
+    "HarnessContentBlockDeltaUnknown",
+    "HarnessContentBlockDeltaEvent",
+    "HarnessContentBlockStart",
+    "HarnessContentBlockStartToolUse",
+    "HarnessContentBlockStartToolResult",
+    "HarnessContentBlockStartUnknown",
+    "HarnessContentBlockStartEvent",
+    "HarnessContentBlockStopEvent",
+    "HarnessConversationRole",
+    "HarnessGatewayOutboundAuth",
+    "HarnessGatewayOutboundAuthAwsIam",
+    "HarnessGatewayOutboundAuthNone",
+    "HarnessGatewayOutboundAuthOauth",
+    "HarnessGatewayOutboundAuthUnknown",
+    "HarnessGeminiModelConfig",
+    "HarnessHookDecision",
+    "HarnessHookEvent",
+    "HarnessHookEventType",
+    "HarnessInlineFunctionConfig",
+    "HarnessLiteLlmModelConfig",
+    "HarnessMessage",
+    "HarnessMessageStartEvent",
+    "HarnessMessageStopEvent",
+    "HarnessMetadataEvent",
+    "HarnessModelConfiguration",
+    "HarnessModelConfigurationBedrockModelConfig",
+    "HarnessModelConfigurationOpenAiModelConfig",
+    "HarnessModelConfigurationGeminiModelConfig",
+    "HarnessModelConfigurationLiteLlmModelConfig",
+    "HarnessModelConfigurationUnknown",
+    "HarnessOpenAiApiFormat",
+    "HarnessOpenAiModelConfig",
+    "HarnessReasoningContentBlock",
+    "HarnessReasoningContentBlockReasoningText",
+    "HarnessReasoningContentBlockRedactedContent",
+    "HarnessReasoningContentBlockUnknown",
+    "HarnessReasoningContentBlockDelta",
+    "HarnessReasoningContentBlockDeltaText",
+    "HarnessReasoningContentBlockDeltaRedactedContent",
+    "HarnessReasoningContentBlockDeltaSignature",
+    "HarnessReasoningContentBlockDeltaUnknown",
+    "HarnessReasoningTextBlock",
+    "HarnessRemoteMcpConfig",
+    "HarnessRemoteMcpOutboundAuth",
+    "HarnessRemoteMcpOutboundAuthAwsIam",
+    "HarnessRemoteMcpOutboundAuthNone",
+    "HarnessRemoteMcpOutboundAuthUnknown",
+    "HarnessSkill",
+    "HarnessSkillPath",
+    "HarnessSkillS3",
+    "HarnessSkillGit",
+    "HarnessSkillAwsSkills",
+    "HarnessSkillUnknown",
+    "HarnessSkillAwsSkillsSource",
+    "HarnessSkillGitAuth",
+    "HarnessSkillGitSource",
+    "HarnessSkillS3Source",
+    "HarnessStopReason",
+    "HarnessStreamMetrics",
+    "HarnessSystemContentBlock",
+    "HarnessSystemContentBlockText",
+    "HarnessSystemContentBlockUnknown",
+    "HarnessTokenUsage",
+    "HarnessTool",
+    "HarnessToolConfiguration",
+    "HarnessToolConfigurationRemoteMcp",
+    "HarnessToolConfigurationAgentCoreBrowser",
+    "HarnessToolConfigurationAgentCoreGateway",
+    "HarnessToolConfigurationInlineFunction",
+    "HarnessToolConfigurationAgentCoreCodeInterpreter",
+    "HarnessToolConfigurationUnknown",
+    "HarnessToolResultBlock",
+    "HarnessToolResultBlockDelta",
+    "HarnessToolResultBlockDeltaText",
+    "HarnessToolResultBlockDeltaJson",
+    "HarnessToolResultBlockDeltaUnknown",
+    "HarnessToolResultBlockStart",
+    "HarnessToolResultContentBlock",
+    "HarnessToolResultContentBlockText",
+    "HarnessToolResultContentBlockJson",
+    "HarnessToolResultContentBlockUnknown",
+    "HarnessToolResultMetadataBlockDelta",
+    "HarnessToolType",
+    "HarnessToolUseBlock",
+    "HarnessToolUseBlockDelta",
+    "HarnessToolUseBlockStart",
+    "HarnessToolUseStatus",
+    "HarnessToolUseType",
+    "IamCredentialProvider",
+    "IngestDataInput",
+    "IngestDataOutput",
+    "IngestPayloadType",
+    "IngestPayloadTypeConversational",
+    "IngestPayloadTypeJson",
+    "IngestPayloadTypeUnknown",
+    "InitiatePaymentIntentInput",
+    "InitiatePaymentIntentOutput",
+    "InlineGroundTruth",
+    "InlineMemoryContent",
+    "InputContentBlock",
+    "Insight",
+    "InsightResult",
+    "InsightRootCause",
+    "InsightsFailureCategory",
+    "InsightsFailureSignal",
+    "InsightType",
+    "InstrumentBalanceToken",
+    "InternalServerException",
+    "InvalidInputException",
+    "InvokeAgentRuntimeCommandInput",
+    "InvokeAgentRuntimeCommandOutput",
+    "InvokeAgentRuntimeCommandRequestBody",
+    "InvokeAgentRuntimeCommandStreamOutput",
+    "InvokeAgentRuntimeCommandStreamOutputChunk",
+    "InvokeAgentRuntimeCommandStreamOutputAccessDeniedException",
+    "InvokeAgentRuntimeCommandStreamOutputInternalServerException",
+    "InvokeAgentRuntimeCommandStreamOutputResourceNotFoundException",
+    "InvokeAgentRuntimeCommandStreamOutputServiceQuotaExceededException",
+    "InvokeAgentRuntimeCommandStreamOutputThrottlingException",
+    "InvokeAgentRuntimeCommandStreamOutputValidationException",
+    "InvokeAgentRuntimeCommandStreamOutputRuntimeClientError",
+    "InvokeAgentRuntimeCommandStreamOutputUnknown",
+    "InvokeAgentRuntimeInput",
+    "InvokeAgentRuntimeOutput",
+    "InvokeBrowserInput",
+    "InvokeBrowserOutput",
+    "InvokeCodeInterpreterInput",
+    "InvokeCodeInterpreterOutput",
+    "InvokeHarnessInput",
+    "InvokeHarnessOutput",
+    "InvokeHarnessStreamOutput",
+    "InvokeHarnessStreamOutputMessageStart",
+    "InvokeHarnessStreamOutputContentBlockStart",
+    "InvokeHarnessStreamOutputContentBlockDelta",
+    "InvokeHarnessStreamOutputContentBlockStop",
+    "InvokeHarnessStreamOutputMessageStop",
+    "InvokeHarnessStreamOutputMetadata",
+    "InvokeHarnessStreamOutputInternalServerException",
+    "InvokeHarnessStreamOutputValidationException",
+    "InvokeHarnessStreamOutputRuntimeClientError",
+    "InvokeHarnessStreamOutputHookEvent",
+    "InvokeHarnessStreamOutputUnknown",
+    "InvokeWebSearchInput",
+    "InvokeWebSearchOutput",
+    "JwkEllipticCurve",
+    "JwkKeyType",
+    "KeyPressArguments",
+    "KeyPressResult",
+    "KeyShortcutArguments",
+    "KeyShortcutResult",
+    "KeyTypeArguments",
+    "KeyTypeResult",
+    "LanguageRuntime",
+    "LeftExpression",
+    "LeftExpressionMetadataKey",
+    "LeftExpressionUnknown",
+    "LinkedAccount",
+    "LinkedAccount_Email",
+    "LinkedAccount_Sms",
+    "LinkedAccount_DeveloperJwt",
+    "LinkedAccount_OAuth2",
+    "LinkedAccountUnknown",
+    "LinkedAccountDeveloperJwt",
+    "LinkedAccountEmail",
+    "LinkedAccountOAuth2",
+    "LinkedAccountOAuth2Google",
+    "LinkedAccountOAuth2Apple",
+    "LinkedAccountOAuth2X",
+    "LinkedAccountOAuth2Telegram",
+    "LinkedAccountOAuth2Github",
+    "LinkedAccountOAuth2Unknown",
+    "LinkedAccountSms",
+    "ListABTestsInput",
+    "ListABTestsOutput",
+    "ListActorsInput",
+    "ListActorsOutput",
+    "ListAgentInsightsInput",
+    "ListAgentInsightsOutput",
+    "ListBatchEvaluationsInput",
+    "ListBatchEvaluationsOutput",
+    "ListBrowserSessionsInput",
+    "ListBrowserSessionsOutput",
+    "ListCodeInterpreterSessionsInput",
+    "ListCodeInterpreterSessionsOutput",
+    "ListDatasetGenerationsInput",
+    "ListDatasetGenerationsOutput",
+    "ListEventsInput",
+    "ListEventsOutput",
+    "ListMemoryExtractionJobsInput",
+    "ListMemoryExtractionJobsOutput",
+    "ListMemoryRecordsInput",
+    "ListMemoryRecordsOutput",
+    "ListPaymentInstrumentsInput",
+    "ListPaymentInstrumentsOutput",
+    "ListPaymentSessionsInput",
+    "ListPaymentSessionsOutput",
+    "ListRecommendationsInput",
+    "ListRecommendationsOutput",
+    "ListSessionsInput",
+    "ListSessionsOutput",
+    "LiveViewStream",
+    "McpDescriptor",
+    "MemoryContent",
+    "MemoryContentText",
+    "MemoryContentUnknown",
+    "MemoryJsonData",
+    "MemoryMetadataFilterExpression",
+    "MemoryRecord",
+    "MemoryRecordCreateInput",
+    "MemoryRecordDeleteInput",
+    "MemoryRecordLeftExpression",
+    "MemoryRecordLeftExpressionMetadataKey",
+    "MemoryRecordLeftExpressionUnknown",
+    "MemoryRecordMetadataValue",
+    "MemoryRecordMetadataValueStringValue",
+    "MemoryRecordMetadataValueStringListValue",
+    "MemoryRecordMetadataValueNumberValue",
+    "MemoryRecordMetadataValueDateTimeValue",
+    "MemoryRecordMetadataValueUnknown",
+    "MemoryRecordOperatorType",
+    "MemoryRecordOutput",
+    "MemoryRecordRightExpression",
+    "MemoryRecordRightExpressionMetadataValue",
+    "MemoryRecordRightExpressionUnknown",
+    "MemoryRecordStatus",
+    "MemoryRecordSummary",
+    "MemoryRecordUpdateInput",
+    "Merchant",
+    "MessageMetadata",
+    "MetadataValue",
+    "MetadataValueStringValue",
+    "MetadataValueUnknown",
+    "MouseButton",
+    "MouseClickArguments",
+    "MouseClickResult",
+    "MouseDragArguments",
+    "MouseDragResult",
+    "MouseMoveArguments",
+    "MouseMoveResult",
+    "MouseScrollArguments",
+    "MouseScrollResult",
+    "MppPaymentInput",
+    "MppPaymentOutput",
+    "OAuth2Authentication",
+    "Oauth2FlowType",
+    "OAuthCredentialProvider",
+    "OAuthGrantType",
+    "OnlineEvaluationConfigSource",
+    "OnlineEvaluationSourceConfig",
+    "OnlineEvaluationTraceConfig",
+    "OperatorType",
+    "OutputConfig",
+    "OutputConfigCloudWatchConfig",
+    "OutputConfigUnknown",
+    "PayloadType",
+    "PayloadTypeConversational",
+    "PayloadTypeBlob",
+    "PayloadTypeJson",
+    "PayloadTypeUnknown",
+    "PaymentHttpMethodType",
+    "PaymentInput",
+    "PaymentInputCryptoX402",
+    "PaymentInputMpp",
+    "PaymentInputAwsBillingX402",
+    "PaymentInputUnknown",
+    "PaymentInstrument",
+    "PaymentInstrumentDetails",
+    "PaymentInstrumentDetailsEmbeddedCryptoWallet",
+    "PaymentInstrumentDetailsUnknown",
+    "PaymentInstrumentStatus",
+    "PaymentInstrumentSummary",
+    "PaymentInstrumentType",
+    "PaymentIntent",
+    "PaymentIntentAmount",
+    "PaymentIntentAmountBreakdown",
+    "PaymentIntentCheckoutDetails",
+    "PaymentIntentCurrency",
+    "PaymentIntentStatus",
+    "PaymentLineItem",
+    "PaymentOutput",
+    "PaymentOutputCryptoX402",
+    "PaymentOutputMpp",
+    "PaymentOutputAwsBillingX402",
+    "PaymentOutputUnknown",
+    "PaymentSession",
+    "PaymentSessionStatus",
+    "PaymentSessionSummary",
+    "PaymentStatus",
+    "PaymentTokenRequestInput",
+    "PaymentTokenRequestInputCoinbaseCdpTokenRequest",
+    "PaymentTokenRequestInputStripePrivyTokenRequest",
+    "PaymentTokenRequestInputStripeTokenRequest",
+    "PaymentTokenRequestInputPayPalTokenRequest",
+    "PaymentTokenRequestInputUnknown",
+    "PaymentTokenResponseOutput",
+    "PaymentTokenResponseOutputCoinbaseCdpTokenResponse",
+    "PaymentTokenResponseOutputStripePrivyTokenResponse",
+    "PaymentTokenResponseOutputStripeTokenResponse",
+    "PaymentTokenResponseOutputPayPalTokenResponse",
+    "PaymentTokenResponseOutputUnknown",
+    "PaymentType",
+    "PayPalEnvironmentType",
+    "PayPalTokenRequestInput",
+    "PayPalTokenResponseOutput",
+    "PerVariantOnlineEvaluationConfig",
+    "ProcessPaymentInput",
+    "ProcessPaymentOutput",
+    "ProgrammingLanguage",
+    "Proxy",
+    "ProxyExternalProxy",
+    "ProxyUnknown",
+    "ProxyBypass",
+    "ProxyConfiguration",
+    "ProxyCredentials",
+    "ProxyCredentialsBasicAuth",
+    "ProxyCredentialsUnknown",
+    "PublishedDateFilter",
+    "RecommendationConfig",
+    "RecommendationConfigSystemPromptRecommendationConfig",
+    "RecommendationConfigToolDescriptionRecommendationConfig",
+    "RecommendationConfigUnknown",
+    "RecommendationEvaluationConfig",
+    "RecommendationEvaluatorReference",
+    "RecommendationResult",
+    "RecommendationResultSystemPromptRecommendationResult",
+    "RecommendationResultToolDescriptionRecommendationResult",
+    "RecommendationResultUnknown",
+    "RecommendationResultConfigurationBundle",
+    "RecommendationStatus",
+    "RecommendationSummary",
+    "RecommendationType",
+    "RecordExpiryAction",
+    "RecordExpirySpecification",
+    "RecordExpirySpecificationRecordExpiryDurationDays",
+    "RecordExpirySpecificationAction",
+    "RecordExpirySpecificationUnknown",
+    "RedactionConfiguration",
+    "RedactionIdentifier",
+    "RedactionSummary",
+    "RegistryRecordStatus",
+    "RegistryRecordSummary",
+    "ResourceContent",
+    "ResourceContentType",
+    "ResourceLocation",
+    "ResourceLocationS3",
+    "ResourceLocationUnknown",
+    "ResourceNotFoundException",
+    "ResponseChunk",
+    "ResultAggregation",
+    "ResultDestination",
+    "RetrieveMemoryRecordsInput",
+    "RetrieveMemoryRecordsOutput",
+    "RetryableConflictException",
+    "RightExpression",
+    "RightExpressionMetadataValue",
+    "RightExpressionUnknown",
+    "Role",
+    "RootCauseCluster",
+    "RuntimeClientError",
+    "S3FilesConfiguration",
+    "S3Location",
+    "SampleSession",
+    "SaveBrowserSessionProfileInput",
+    "SaveBrowserSessionProfileOutput",
+    "ScenarioType",
+    "ScreenshotArguments",
+    "ScreenshotFormat",
+    "ScreenshotResult",
+    "SearchCriteria",
+    "SearchRegistryRecordsInput",
+    "SearchRegistryRecordsOutput",
+    "SecretsManagerLocation",
+    "ServerDefinition",
+    "ServiceException",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "SessionFilter",
+    "SessionFilterConfig",
+    "SessionFinding",
+    "SessionLimits",
+    "SessionMetadataShape",
+    "SessionStatus",
+    "SessionSummary",
+    "SessionTraceIds",
+    "SkillDefinition",
+    "SkillMdDefinition",
+    "SpanContext",
+    "StartBatchEvaluationInput",
+    "StartBatchEvaluationOutput",
+    "StartBrowserSessionInput",
+    "StartBrowserSessionOutput",
+    "StartCodeInterpreterSessionInput",
+    "StartCodeInterpreterSessionOutput",
+    "StartDatasetGenerationInput",
+    "StartDatasetGenerationOutput",
+    "StartMemoryExtractionJobInput",
+    "StartMemoryExtractionJobOutput",
+    "StartRecommendationInput",
+    "StartRecommendationOutput",
+    "StopBatchEvaluationInput",
+    "StopBatchEvaluationOutput",
+    "StopBrowserSessionInput",
+    "StopBrowserSessionOutput",
+    "StopCodeInterpreterSessionInput",
+    "StopCodeInterpreterSessionOutput",
+    "StopRuntimeSessionInput",
+    "StopRuntimeSessionOutput",
+    "StreamUpdate",
+    "StreamUpdateAutomationStreamUpdate",
+    "StreamUpdateUnknown",
+    "StripePrivyTokenRequestInput",
+    "StripePrivyTokenResponseOutput",
+    "StripeTokenRequestInput",
+    "StripeTokenResponseOutput",
+    "SubscriptionRequiredException",
+    "SystemPromptConfig",
+    "SystemPromptConfigText",
+    "SystemPromptConfigConfigurationBundle",
+    "SystemPromptConfigUnknown",
+    "SystemPromptConfigurationBundle",
+    "SystemPromptRecommendationConfig",
+    "SystemPromptRecommendationResult",
+    "TargetRef",
+    "TaskStatus",
+    "ThrottledException",
+    "ThrottlingException",
+    "TokenBalance",
+    "TokenUsage",
+    "ToolArguments",
+    "ToolDescriptionConfig",
+    "ToolDescriptionConfigText",
+    "ToolDescriptionConfigUnknown",
+    "ToolDescriptionConfigurationBundle",
+    "ToolDescriptionInput",
+    "ToolDescriptionOutput",
+    "ToolDescriptionRecommendationConfig",
+    "ToolDescriptionRecommendationResult",
+    "ToolDescriptionSource",
+    "ToolDescriptionSourceToolDescriptionText",
+    "ToolDescriptionSourceConfigurationBundle",
+    "ToolDescriptionSourceUnknown",
+    "ToolDescriptionTextInput",
+    "ToolName",
+    "ToolResultStructuredContent",
+    "ToolsDefinition",
+    "ToolsFileSystemConfiguration",
+    "ToolsFileSystemConfigurationS3FilesConfiguration",
+    "ToolsFileSystemConfigurationEfsConfiguration",
+    "ToolsFileSystemConfigurationUnknown",
+    "TraceGenerationRecord",
+    "TraceGenerationSource",
+    "TraceSourceConfig",
+    "TraceSourceConfigCloudWatchLogs",
+    "TraceSourceConfigOnlineEvaluation",
+    "TraceSourceConfigBatchEvaluation",
+    "TraceSourceConfigUnknown",
+    "TurnCountRange",
+    "UnauthorizedException",
+    "UpdateABTestInput",
+    "UpdateABTestOutput",
+    "UpdateAgentInsightInput",
+    "UpdateAgentInsightOutput",
+    "UpdateBrowserStreamInput",
+    "UpdateBrowserStreamOutput",
+    "UserIdentifier",
+    "UserIdentifierUserToken",
+    "UserIdentifierUserId",
+    "UserIdentifierUnknown",
+    "UserIntentAffectedSession",
+    "UserIntentCluster",
+    "UserIntentClusteringResultContent",
+    "ValidationException",
+    "ValidationExceptionField",
+    "ValidationExceptionReason",
+    "Variant",
+    "VariantConfiguration",
+    "VariantResult",
+    "ViewPort",
+    "WebSearchFilters",
+    "WebSearchResult",
+    "WebSearchUserLocation",
+    "Unit",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
-_operation_data["GET_AGENT_CARD"] = (
-    "GET_AGENT_CARD",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#RetryableConflictException",
-        "com.amazonaws.bedrockagentcore#RuntimeClientError",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INVOKE_AGENT_RUNTIME"] = (
-    "INVOKE_AGENT_RUNTIME",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#RetryableConflictException",
-        "com.amazonaws.bedrockagentcore#RuntimeClientError",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INVOKE_AGENT_RUNTIME_COMMAND"] = (
-    "INVOKE_AGENT_RUNTIME_COMMAND",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#RetryableConflictException",
-        "com.amazonaws.bedrockagentcore#RuntimeClientError",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["STOP_RUNTIME_SESSION"] = (
-    "STOP_RUNTIME_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#RetryableConflictException",
-        "com.amazonaws.bedrockagentcore#RuntimeClientError",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["SAVE_BROWSER_SESSION_PROFILE"] = (
-    "SAVE_BROWSER_SESSION_PROFILE",
+_operation_data["AUTHORIZE_PAYMENT_INTENT"] = (
+    "AUTHORIZE_PAYMENT_INTENT",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
         "com.amazonaws.bedrockagentcore#ConflictException",
@@ -1609,143 +2366,65 @@ _operation_data["SAVE_BROWSER_SESSION_PROFILE"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["GET_BROWSER_SESSION"] = (
-    "GET_BROWSER_SESSION",
+_operation_data["BATCH_CREATE_MEMORY_RECORDS"] = (
+    "BATCH_CREATE_MEMORY_RECORDS",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INVOKE_BROWSER"] = (
-    "INVOKE_BROWSER",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
         "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_BROWSER_SESSIONS"] = (
-    "LIST_BROWSER_SESSIONS",
+_operation_data["BATCH_DELETE_MEMORY_RECORDS"] = (
+    "BATCH_DELETE_MEMORY_RECORDS",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["START_BROWSER_SESSION"] = (
-    "START_BROWSER_SESSION",
+_operation_data["BATCH_UPDATE_MEMORY_RECORDS"] = (
+    "BATCH_UPDATE_MEMORY_RECORDS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CANCEL_PAYMENT_INTENT"] = (
+    "CANCEL_PAYMENT_INTENT",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
         "com.amazonaws.bedrockagentcore#ConflictException",
         "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
 
-_operation_data["STOP_BROWSER_SESSION"] = (
-    "STOP_BROWSER_SESSION",
+_operation_data["CAPTURE_PAYMENT_INTENT"] = (
+    "CAPTURE_PAYMENT_INTENT",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
         "com.amazonaws.bedrockagentcore#ConflictException",
         "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_BROWSER_STREAM"] = (
-    "UPDATE_BROWSER_STREAM",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_CAPACITY_PROVIDER_SESSION"] = (
-    "DELETE_CAPACITY_PROVIDER_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_CODE_INTERPRETER_SESSION"] = (
-    "GET_CODE_INTERPRETER_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_CODE_INTERPRETER_SESSIONS"] = (
-    "LIST_CODE_INTERPRETER_SESSIONS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_CODE_INTERPRETER_SESSION"] = (
-    "START_CODE_INTERPRETER_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["STOP_CODE_INTERPRETER_SESSION"] = (
-    "STOP_CODE_INTERPRETER_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
@@ -1779,6 +2458,77 @@ _operation_data["CREATE_AB_TEST"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_BUYER_APPROVAL_URL"] = (
+    "CREATE_BUYER_APPROVAL_URL",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_EVENT"] = (
+    "CREATE_EVENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#RetryableConflictException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_PAYMENT_INSTRUMENT"] = (
+    "CREATE_PAYMENT_INSTRUMENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#SubscriptionRequiredException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_PAYMENT_INTENT"] = (
+    "CREATE_PAYMENT_INTENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_PAYMENT_SESSION"] = (
+    "CREATE_PAYMENT_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#SubscriptionRequiredException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_AB_TEST"] = (
     "DELETE_AB_TEST",
     (
@@ -1807,6 +2557,18 @@ _operation_data["DELETE_BATCH_EVALUATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_CAPACITY_PROVIDER_SESSION"] = (
+    "DELETE_CAPACITY_PROVIDER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_DATASET_GENERATION"] = (
     "DELETE_DATASET_GENERATION",
     (
@@ -1816,6 +2578,58 @@ _operation_data["DELETE_DATASET_GENERATION"] = (
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_EVENT"] = (
+    "DELETE_EVENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_MEMORY_RECORD"] = (
+    "DELETE_MEMORY_RECORD",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_PAYMENT_INSTRUMENT"] = (
+    "DELETE_PAYMENT_INSTRUMENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_PAYMENT_SESSION"] = (
+    "DELETE_PAYMENT_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
@@ -1863,6 +2677,21 @@ _operation_data["GET_AB_TEST"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_AGENT_CARD"] = (
+    "GET_AGENT_CARD",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#RetryableConflictException",
+        "com.amazonaws.bedrockagentcore#RuntimeClientError",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_AGENT_INSIGHT"] = (
     "GET_AGENT_INSIGHT",
     (
@@ -1888,6 +2717,30 @@ _operation_data["GET_BATCH_EVALUATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_BROWSER_SESSION"] = (
+    "GET_BROWSER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_CODE_INTERPRETER_SESSION"] = (
+    "GET_CODE_INTERPRETER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_DATASET_GENERATION"] = (
     "GET_DATASET_GENERATION",
     (
@@ -1901,153 +2754,86 @@ _operation_data["GET_DATASET_GENERATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_EVENT"] = (
+    "GET_EVENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_MEMORY_RECORD"] = (
+    "GET_MEMORY_RECORD",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PAYMENT_INSTRUMENT"] = (
+    "GET_PAYMENT_INSTRUMENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PAYMENT_INSTRUMENT_BALANCE"] = (
+    "GET_PAYMENT_INSTRUMENT_BALANCE",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PAYMENT_INTENT"] = (
+    "GET_PAYMENT_INTENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PAYMENT_SESSION"] = (
+    "GET_PAYMENT_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_RECOMMENDATION"] = (
     "GET_RECOMMENDATION",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_AB_TESTS"] = (
-    "LIST_AB_TESTS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_AGENT_INSIGHTS"] = (
-    "LIST_AGENT_INSIGHTS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_BATCH_EVALUATIONS"] = (
-    "LIST_BATCH_EVALUATIONS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_DATASET_GENERATIONS"] = (
-    "LIST_DATASET_GENERATIONS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_RECOMMENDATIONS"] = (
-    "LIST_RECOMMENDATIONS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_BATCH_EVALUATION"] = (
-    "START_BATCH_EVALUATION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_DATASET_GENERATION"] = (
-    "START_DATASET_GENERATION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_RECOMMENDATION"] = (
-    "START_RECOMMENDATION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["STOP_BATCH_EVALUATION"] = (
-    "STOP_BATCH_EVALUATION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_AB_TEST"] = (
-    "UPDATE_AB_TEST",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#UnauthorizedException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_AGENT_INSIGHT"] = (
-    "UPDATE_AGENT_INSIGHT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
         "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
@@ -2134,6 +2920,75 @@ _operation_data["GET_WORKLOAD_ACCESS_TOKEN_FOR_USER_ID"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["INGEST_DATA"] = (
+    "INGEST_DATA",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["INITIATE_PAYMENT_INTENT"] = (
+    "INITIATE_PAYMENT_INTENT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["INVOKE_AGENT_RUNTIME"] = (
+    "INVOKE_AGENT_RUNTIME",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#RetryableConflictException",
+        "com.amazonaws.bedrockagentcore#RuntimeClientError",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["INVOKE_AGENT_RUNTIME_COMMAND"] = (
+    "INVOKE_AGENT_RUNTIME_COMMAND",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#RetryableConflictException",
+        "com.amazonaws.bedrockagentcore#RuntimeClientError",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["INVOKE_BROWSER"] = (
+    "INVOKE_BROWSER",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["INVOKE_CODE_INTERPRETER"] = (
     "INVOKE_CODE_INTERPRETER",
     (
@@ -2175,124 +3030,13 @@ _operation_data["INVOKE_WEB_SEARCH"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["BATCH_CREATE_MEMORY_RECORDS"] = (
-    "BATCH_CREATE_MEMORY_RECORDS",
+_operation_data["LIST_AB_TESTS"] = (
+    "LIST_AB_TESTS",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["BATCH_DELETE_MEMORY_RECORDS"] = (
-    "BATCH_DELETE_MEMORY_RECORDS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["BATCH_UPDATE_MEMORY_RECORDS"] = (
-    "BATCH_UPDATE_MEMORY_RECORDS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_EVENT"] = (
-    "CREATE_EVENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#RetryableConflictException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_EVENT"] = (
-    "DELETE_EVENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_MEMORY_RECORD"] = (
-    "DELETE_MEMORY_RECORD",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_EVENT"] = (
-    "GET_EVENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_MEMORY_RECORD"] = (
-    "GET_MEMORY_RECORD",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INGEST_DATA"] = (
-    "INGEST_DATA",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
@@ -2307,6 +3051,66 @@ _operation_data["LIST_ACTORS"] = (
         "com.amazonaws.bedrockagentcore#ServiceException",
         "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
         "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_AGENT_INSIGHTS"] = (
+    "LIST_AGENT_INSIGHTS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_BATCH_EVALUATIONS"] = (
+    "LIST_BATCH_EVALUATIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_BROWSER_SESSIONS"] = (
+    "LIST_BROWSER_SESSIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_CODE_INTERPRETER_SESSIONS"] = (
+    "LIST_CODE_INTERPRETER_SESSIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DATASET_GENERATIONS"] = (
+    "LIST_DATASET_GENERATIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
@@ -2353,232 +3157,11 @@ _operation_data["LIST_MEMORY_RECORDS"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["LIST_SESSIONS"] = (
-    "LIST_SESSIONS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["RETRIEVE_MEMORY_RECORDS"] = (
-    "RETRIEVE_MEMORY_RECORDS",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InvalidInputException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["START_MEMORY_EXTRACTION_JOB"] = (
-    "START_MEMORY_EXTRACTION_JOB",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottledException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_PAYMENT_INSTRUMENT"] = (
-    "CREATE_PAYMENT_INSTRUMENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#SubscriptionRequiredException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_PAYMENT_INSTRUMENT"] = (
-    "DELETE_PAYMENT_INSTRUMENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PAYMENT_INSTRUMENT"] = (
-    "GET_PAYMENT_INSTRUMENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PAYMENT_INSTRUMENT_BALANCE"] = (
-    "GET_PAYMENT_INSTRUMENT_BALANCE",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_PAYMENT_INSTRUMENTS"] = (
     "LIST_PAYMENT_INSTRUMENTS",
     (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
         "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["AUTHORIZE_PAYMENT_INTENT"] = (
-    "AUTHORIZE_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CANCEL_PAYMENT_INTENT"] = (
-    "CANCEL_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CAPTURE_PAYMENT_INTENT"] = (
-    "CAPTURE_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_BUYER_APPROVAL_URL"] = (
-    "CREATE_BUYER_APPROVAL_URL",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_PAYMENT_INTENT"] = (
-    "CREATE_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PAYMENT_INTENT"] = (
-    "GET_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["INITIATE_PAYMENT_INTENT"] = (
-    "INITIATE_PAYMENT_INTENT",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_PAYMENT_SESSION"] = (
-    "CREATE_PAYMENT_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#ConflictException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
-        "com.amazonaws.bedrockagentcore#SubscriptionRequiredException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_PAYMENT_SESSION"] = (
-    "DELETE_PAYMENT_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
-        "com.amazonaws.bedrockagentcore#ThrottlingException",
-        "com.amazonaws.bedrockagentcore#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PAYMENT_SESSION"] = (
-    "GET_PAYMENT_SESSION",
-    (
-        "com.amazonaws.bedrockagentcore#AccessDeniedException",
-        "com.amazonaws.bedrockagentcore#InternalServerException",
-        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
@@ -2591,6 +3174,31 @@ _operation_data["LIST_PAYMENT_SESSIONS"] = (
         "com.amazonaws.bedrockagentcore#AccessDeniedException",
         "com.amazonaws.bedrockagentcore#InternalServerException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_RECOMMENDATIONS"] = (
+    "LIST_RECOMMENDATIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_SESSIONS"] = (
+    "LIST_SESSIONS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),
@@ -2611,6 +3219,33 @@ _operation_data["PROCESS_PAYMENT"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["RETRIEVE_MEMORY_RECORDS"] = (
+    "RETRIEVE_MEMORY_RECORDS",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#InvalidInputException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SAVE_BROWSER_SESSION_PROFILE"] = (
+    "SAVE_BROWSER_SESSION_PROFILE",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["SEARCH_REGISTRY_RECORDS"] = (
     "SEARCH_REGISTRY_RECORDS",
     (
@@ -2619,6 +3254,190 @@ _operation_data["SEARCH_REGISTRY_RECORDS"] = (
         "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
         "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_BATCH_EVALUATION"] = (
+    "START_BATCH_EVALUATION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_BROWSER_SESSION"] = (
+    "START_BROWSER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_CODE_INTERPRETER_SESSION"] = (
+    "START_CODE_INTERPRETER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_DATASET_GENERATION"] = (
+    "START_DATASET_GENERATION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_MEMORY_EXTRACTION_JOB"] = (
+    "START_MEMORY_EXTRACTION_JOB",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottledException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["START_RECOMMENDATION"] = (
+    "START_RECOMMENDATION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["STOP_BATCH_EVALUATION"] = (
+    "STOP_BATCH_EVALUATION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["STOP_BROWSER_SESSION"] = (
+    "STOP_BROWSER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["STOP_CODE_INTERPRETER_SESSION"] = (
+    "STOP_CODE_INTERPRETER_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["STOP_RUNTIME_SESSION"] = (
+    "STOP_RUNTIME_SESSION",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#RetryableConflictException",
+        "com.amazonaws.bedrockagentcore#RuntimeClientError",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_AB_TEST"] = (
+    "UPDATE_AB_TEST",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#UnauthorizedException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_AGENT_INSIGHT"] = (
+    "UPDATE_AGENT_INSIGHT",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
+        "com.amazonaws.bedrockagentcore#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_BROWSER_STREAM"] = (
+    "UPDATE_BROWSER_STREAM",
+    (
+        "com.amazonaws.bedrockagentcore#AccessDeniedException",
+        "com.amazonaws.bedrockagentcore#ConflictException",
+        "com.amazonaws.bedrockagentcore#InternalServerException",
+        "com.amazonaws.bedrockagentcore#ResourceNotFoundException",
+        "com.amazonaws.bedrockagentcore#ServiceQuotaExceededException",
+        "com.amazonaws.bedrockagentcore#ThrottlingException",
         "com.amazonaws.bedrockagentcore#ValidationException",
     ),
     ("aws.auth#sigv4",),

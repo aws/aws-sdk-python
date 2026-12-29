@@ -9,8 +9,8 @@ from . import schemas
 
 n0 = "com.amazonaws.apigateway"
 _sV = "smithy.api#enumValue"
-_m = "member"
 _s = "smithy.api#default"
+_m = "member"
 _v = "value"
 _i = "id"
 _n = "name"
@@ -22,7 +22,6 @@ _lUD = "lastUpdatedDate"
 _sK = "stageKeys"
 _t = "tags"
 _st = "stage"
-_sm = "smithy.api#required"
 _ty = "type"
 _pARN = "providerARNs"
 _aT = "authType"
@@ -39,7 +38,6 @@ _smit = "smithy.api#input"
 _cAK = "com.amazonaws.apigateway#ApiKey"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _cA = "com.amazonaws.apigateway#Authorizer"
 _dN = "domainName"
 _dNI = "domainNameId"
@@ -244,6 +242,7 @@ _GDNAAI = "GetDomainNameAccessAssociationsInput"
 _cGDNAAR = "com.amazonaws.apigateway#GetDomainNameAccessAssociationsRequest"
 _rO = "resourceOwner"
 _DNAA = "DomainNameAccessAssociation"
+_LODNAA = "ListOfDomainNameAccessAssociation"
 _GDNAAO = "GetDomainNameAccessAssociationsOutput"
 _cDNAAo = "com.amazonaws.apigateway#DomainNameAccessAssociations"
 _GDNAA = "GetDomainNameAccessAssociations"
@@ -1570,7 +1569,7 @@ GET_DOMAIN_NAME_ACCESS_ASSOCIATIONS_OUTPUT: StaticSchema = (
     {_sSI: _cDNAAo, _smith: None},
     (_it, _pos),
     (
-        (lambda: schemas.LIST_OF_DOMAIN_NAME_ACCESS_ASSOCIATION, {_sNm: _ite}),
+        (lambda: LIST_OF_DOMAIN_NAME_ACCESS_ASSOCIATION, {_sNm: _ite}),
         (lambda: schemas.STRING, {_sQ: _pos}),
     ),
 )
@@ -1607,4 +1606,13 @@ DOMAIN_NAME_ACCESS_ASSOCIATION: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.MAP_OF_STRING_TO_STRING, 0),
     ),
+)
+
+LIST_OF_DOMAIN_NAME_ACCESS_ASSOCIATION: StaticSchema = (
+    16,
+    n0,
+    _LODNAA,
+    0,
+    (_m,),
+    ((DOMAIN_NAME_ACCESS_ASSOCIATION, 0),),
 )

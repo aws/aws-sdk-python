@@ -11,7 +11,6 @@ from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_core.pagination import ItemPaginator
-from smithy_core.types import JsonString
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
@@ -43,11 +42,8 @@ class PricingClient(AwsClient[PricingConfig]):
     following:
 
     - Build cost control and scenario planning tools
-
     - Reconcile billing data
-
     - Forecast future spend for budgeting purposes
-
     - Provide cost benefit analysis that compare your internal workloads
       with Amazon Web Services
 
@@ -388,7 +384,7 @@ class PricingClient(AwsClient[PricingConfig]):
         *,
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
-    ) -> ItemPaginator[_models.GetProductsOutput, str | JsonString]: ...
+    ) -> ItemPaginator[_models.GetProductsOutput, str]: ...
 
     @_overload
     def paginate_get_products(
@@ -398,7 +394,7 @@ class PricingClient(AwsClient[PricingConfig]):
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
         **kwargs: _Unpack[_models.GetProductsInputDict],
-    ) -> ItemPaginator[_models.GetProductsOutput, str | JsonString]:
+    ) -> ItemPaginator[_models.GetProductsOutput, str]:
         """
         Iterates the pages of the GetProducts operation.
 
@@ -427,7 +423,7 @@ class PricingClient(AwsClient[PricingConfig]):
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
         **kwargs: object,
-    ) -> ItemPaginator[_models.GetProductsOutput, str | JsonString]:
+    ) -> ItemPaginator[_models.GetProductsOutput, str]:
         return ItemPaginator(
             self._build_input(
                 self._select_input(_models.GET_PRODUCTS, args, kwargs),
@@ -468,9 +464,9 @@ class PricingClient(AwsClient[PricingConfig]):
         authorized to view, given a `ServiceCode`, `CurrencyCode`, and an
         `EffectiveDate`. Use without a `RegionCode` filter to list Price List
         references from all available Amazon Web Services Regions. Use with a
-        `RegionCode` filter to get the Price List reference that's specific to
-        a specific Amazon Web Services Region. You can use the `PriceListArn`
-        from the response to get your preferred Price List files through the
+        `RegionCode` filter to get the Price List reference that's specific to a
+        specific Amazon Web Services Region. You can use the `PriceListArn` from
+        the response to get your preferred Price List files through the
         [GetPriceListFileUrl](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetPriceListFileUrl.html)
         API.
 

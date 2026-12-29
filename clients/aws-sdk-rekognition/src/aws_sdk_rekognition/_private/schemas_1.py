@@ -24,7 +24,6 @@ _UIs = "UserId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
-_sT = "smithy.api#idempotencyToken"
 _sV = "smithy.api#enumValue"
 _Co = "Confidence"
 _smit = "smithy.api#output"
@@ -218,7 +217,6 @@ _CUO = "CreateUserOutput"
 _cCURo = "com.amazonaws.rekognition#CreateUserResponse"
 _CU = "CreateUser"
 _CFus = "CustomizationFeatures"
-_Ge = "Geometry"
 _DELETING = "DELETING"
 _PVS = "ProjectVersionStatus"
 _TIP = "TRAINING_IN_PROGRESS"
@@ -238,6 +236,15 @@ _IU = "InferenceUnits"
 _DFete = "DetectionFilter"
 _MBBH = "MinBoundingBoxHeight"
 _MBBW = "MinBoundingBoxWidth"
+
+CHALLENGE_PREFERENCES: StaticSchema = (
+    16,
+    n0,
+    _CPh,
+    0,
+    (_m,),
+    ((lambda: schemas.CHALLENGE_PREFERENCE, 0),),
+)
 
 COLLECTION_ID_LIST: StaticSchema = (
     16,
@@ -750,7 +757,7 @@ CREATE_FACE_LIVENESS_SESSION_REQUEST_SETTINGS: StaticSchema = (
     (
         (LIVENESS_OUTPUT_CONFIG, 0),
         (lambda: schemas.AUDIT_IMAGES_LIMIT, 0),
-        (lambda: schemas.CHALLENGE_PREFERENCES, 0),
+        (CHALLENGE_PREFERENCES, 0),
     ),
 )
 
@@ -1135,15 +1142,6 @@ CUSTOMIZATION_FEATURES: StaticSchema = (
     0,
     (_m,),
     ((CUSTOMIZATION_FEATURE, 0),),
-)
-
-GEOMETRY: StaticSchema = (
-    18,
-    n0,
-    _Ge,
-    0,
-    (_BB, _Pol),
-    ((lambda: schemas.BOUNDING_BOX, 0), (POLYGON, 0)),
 )
 
 PROJECT_VERSION_STATUS: StaticSchema = (

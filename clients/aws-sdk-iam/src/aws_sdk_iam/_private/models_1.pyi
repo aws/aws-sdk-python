@@ -83,8 +83,8 @@ class GetWorkloadIdentityProviderOutput(_SerdeShape):
     """
     outbound_signers: WorkloadIdentityOutboundSigners | None = ...
     """
-    The provider's outbound signing material. Present only when the
-    provider holds signing material.
+    The provider's outbound signing material. Present only when the provider
+    holds signing material.
 
     This element reports at most ten signers per credential format and omits
     retired entries. To see every entry, including retired ones, call
@@ -222,10 +222,10 @@ class GetWorkloadIdentityTemplateOutput(_SerdeShape):
     """The name of the template."""
     template_id: str
     """
-    The template's immutable identifier, which is distinct from its ARN.
-    IAM prefixes it with `AWTA` for an account-scoped template and `AWTO`
-    for an organization-scoped template. A template that is deleted and
-    recreated under the same name keeps the ARN but gets a new identifier.
+    The template's immutable identifier, which is distinct from its ARN. IAM
+    prefixes it with `AWTA` for an account-scoped template and `AWTO` for an
+    organization-scoped template. A template that is deleted and recreated
+    under the same name keeps the ARN but gets a new identifier.
     """
     description: str | None = ...
     """The description of the template. Omitted when the template carries none."""
@@ -286,11 +286,12 @@ class Group(_SerdeShape):
     This data type is used as a response element in the following
     operations:
 
-    - [CreateGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html)
-
-    - [GetGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)
-
-    - [ListGroups](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroups.html)
+    -
+    [CreateGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html)
+    -
+    [GetGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)
+    -
+    [ListGroups](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroups.html)
     """
 
     path: str
@@ -425,13 +426,14 @@ class InstanceProfile(_SerdeShape):
     This data type is used as a response element in the following
     operations:
 
-    - [CreateInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateInstanceProfile.html)
-
-    - [GetInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html)
-
-    - [ListInstanceProfiles](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfiles.html)
-
-    - [ListInstanceProfilesForRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfilesForRole.html)
+    -
+    [CreateInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateInstanceProfile.html)
+    -
+    [GetInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html)
+    -
+    [ListInstanceProfiles](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfiles.html)
+    -
+    [ListInstanceProfilesForRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfilesForRole.html)
     """
 
     path: str
@@ -2396,11 +2398,11 @@ class ListPoliciesGrantingServiceAccessEntry(_SerdeShape):
     service prefix. For example, `(service prefix: a4b)`. For more
     information about service namespaces, see [Amazon Web Services service
     namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#genref-aws-service-namespaces)
-    in the *Amazon Web Services General Reference*.
+    in the *Amazon Web Services General Reference*.
     """
     policies: list[PolicyGrantingServiceAccess] | None = ...
     """
-    The `PoliciesGrantingServiceAccess` object that contains details about
+    The `PoliciesGrantingServiceAccess` object that contains details about
     the policy.
     """
 
@@ -4821,8 +4823,8 @@ class ManagedByTypeType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class ManagedPolicyDetail(_SerdeShape):
     """
-    Contains information about a managed policy, including the policy's
-    ARN, versions, and the number of principal entities (users, groups, and
+    Contains information about a managed policy, including the policy's ARN,
+    versions, and the number of principal entities (users, groups, and
     roles) that the policy is attached to.
 
     This data type is used as a response element in the
@@ -5003,8 +5005,8 @@ class OpenIdIdpCommunicationErrorException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class OrderedOrganizationPolicyType(_SerdeShape):
     """
-    Represents one level of an Organizations hierarchy---the organization
-    root, an organizational unit (OU), or an account---together with the
+    Represents one level of an Organizations hierarchy—the organization
+    root, an organizational unit (OU), or an account—together with the
     service control policies (SCPs) that apply at that level. Each element
     in the list represents one level of the hierarchy, ordered from the
     organization root down to the account.
@@ -5771,9 +5773,7 @@ class Position(_SerdeShape):
     Contains the row and column of a location of a `Statement` element in a
     policy document.
 
-    This data type is used as a member of the
-    ` `[`Statement`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_Statement.html)` `
-    type.
+    This data type is used as a member of the ` Statement ` type.
     """
 
     line: int | None = ...
@@ -5865,10 +5865,8 @@ class PutGroupPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -5908,10 +5906,8 @@ class PutGroupPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6029,10 +6025,8 @@ class PutRolePolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6072,10 +6066,8 @@ class PutRolePolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6193,10 +6185,8 @@ class PutUserPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6236,10 +6226,8 @@ class PutUserPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6308,8 +6296,8 @@ class PutWorkloadIdentityTemplateAttestationPolicyInput(_SerdeShape):
     """
     The attestation policy to set on the template.
 
-    The policy's conditions must fit the template's stored `PathPattern`.
-    A policy that does not returns `InvalidInputException`.
+    The policy's conditions must fit the template's stored `PathPattern`. A
+    policy that does not returns `InvalidInputException`.
     """
 
 class PutWorkloadIdentityTemplateAttestationPolicyInputDict(TypedDict, total=False):
@@ -6321,8 +6309,8 @@ class PutWorkloadIdentityTemplateAttestationPolicyInputDict(TypedDict, total=Fal
     """
     The attestation policy to set on the template.
 
-    The policy's conditions must fit the template's stored `PathPattern`.
-    A policy that does not returns `InvalidInputException`.
+    The policy's conditions must fit the template's stored `PathPattern`. A
+    policy that does not returns `InvalidInputException`.
     """
 
 @dataclass(kw_only=True)
@@ -6642,8 +6630,8 @@ class ResetServiceSpecificCredentialOutput(_SerdeShape):
     including the new password.
 
     Warning:
-        This is the **only** time that you can access the password. You cannot
-        recover the password later, but you can reset it again.
+        This is the **only** time that you can access the password. You
+        cannot recover the password later, but you can reset it again.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6687,11 +6675,11 @@ class ResourceSpecificResult(_SerdeShape):
     A list of context keys that are required by the included input policies
     but that were not provided by one of the input parameters. This list is
     used when a list of ARNs is included in the `ResourceArns` parameter
-    instead of \"*\". If you do not specify individual resources, by
-    setting `ResourceArns` to \"*\" or by not including the `ResourceArns`
-    parameter, then any missing context values are instead included under
-    the `EvaluationResults` section. To discover the context keys used by a
-    set of policies, you can call
+    instead of "*". If you do not specify individual resources, by setting
+    `ResourceArns` to "*" or by not including the `ResourceArns` parameter,
+    then any missing context values are instead included under the
+    `EvaluationResults` section. To discover the context keys used by a set
+    of policies, you can call
     [GetContextKeysForCustomPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForCustomPolicy.html)
     or
     [GetContextKeysForPrincipalPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForPrincipalPolicy.html).
@@ -6982,7 +6970,7 @@ class RoleLastUsed(_SerdeShape):
 
     last_used_date: datetime | None = ...
     """
-    The date and time, in [ISO 8601 date-time
+    The date and time, in [ISO 8601 date-time
     format](http://www.iso.org/iso/iso8601) that the role was last used.
 
     This field is null if the role has not been used within the IAM tracking
@@ -7371,7 +7359,7 @@ class ServiceLastAccessed(_SerdeShape):
     """The name of the service in which access was attempted."""
     last_authenticated: datetime | None = ...
     """
-    The date and time, in [ISO 8601 date-time
+    The date and time, in [ISO 8601 date-time
     format](http://www.iso.org/iso/iso8601), when an authenticated entity
     most recently attempted to access the service. Amazon Web Services does
     not report unauthenticated requests.
@@ -7392,7 +7380,7 @@ class ServiceLastAccessed(_SerdeShape):
     service prefix. For example, `(service prefix: a4b)`. For more
     information about service namespaces, see [Amazon Web Services Service
     Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#genref-aws-service-namespaces)
-    in the *Amazon Web Services General Reference*.
+    in the *Amazon Web Services General Reference*.
     """
     last_authenticated_entity: str | None = ...
     """
@@ -7682,7 +7670,7 @@ class SimulateCustomPolicyInput(_SerdeShape):
     is specified as a string containing the complete, valid JSON text of an
     IAM policy. Do not include any resource-based policies in this
     parameter. Any resource-based policy must be submitted with the
-    `ResourcePolicy` parameter. The policies cannot be \"scope-down\"
+    `ResourcePolicy` parameter. The policies cannot be "scope-down"
     policies, such as you could include in a call to
     [GetFederationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetFederationToken.html)
     or one of the
@@ -7701,10 +7689,8 @@ class SimulateCustomPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -7730,10 +7716,8 @@ class SimulateCustomPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -7806,10 +7790,8 @@ class SimulateCustomPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -7831,7 +7813,7 @@ class SimulateCustomPolicyInput(_SerdeShape):
     `CallerArn`.
 
     The ARN for an account uses the following syntax:
-    `arn:aws:iam::`*`AWS-account-ID`*`:root`. For example, to represent the
+    `arn:aws:iam::AWS-account-ID:root`. For example, to represent the
     account with the 112233445566 ID, use the following ARN:
     `arn:aws:iam::112233445566-ID:root`.
     """
@@ -7917,7 +7899,7 @@ class SimulateCustomPolicyInputDict(TypedDict, total=False):
     is specified as a string containing the complete, valid JSON text of an
     IAM policy. Do not include any resource-based policies in this
     parameter. Any resource-based policy must be submitted with the
-    `ResourcePolicy` parameter. The policies cannot be \"scope-down\"
+    `ResourcePolicy` parameter. The policies cannot be "scope-down"
     policies, such as you could include in a call to
     [GetFederationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetFederationToken.html)
     or one of the
@@ -7936,10 +7918,8 @@ class SimulateCustomPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -7965,10 +7945,8 @@ class SimulateCustomPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -8042,10 +8020,8 @@ class SimulateCustomPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -8067,7 +8043,7 @@ class SimulateCustomPolicyInputDict(TypedDict, total=False):
     `CallerArn`.
 
     The ARN for an account uses the following syntax:
-    `arn:aws:iam::`*`AWS-account-ID`*`:root`. For example, to represent the
+    `arn:aws:iam::AWS-account-ID:root`. For example, to represent the
     account with the 112233445566 ID, use the following ARN:
     `arn:aws:iam::112233445566-ID:root`.
     """
@@ -8213,10 +8189,8 @@ class SimulatePrincipalPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -8247,10 +8221,8 @@ class SimulatePrincipalPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -8320,10 +8292,8 @@ class SimulatePrincipalPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -8462,10 +8432,8 @@ class SimulatePrincipalPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -8496,10 +8464,8 @@ class SimulatePrincipalPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -8569,10 +8535,8 @@ class SimulatePrincipalPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -8804,8 +8768,7 @@ class Statement(_SerdeShape):
     determines the result of the simulation.
 
     This data type is used by the `MatchedStatements` member of the
-    ` `[`EvaluationResult`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EvaluationResult.html)` `
-    type.
+    ` EvaluationResult ` type.
     """
 
     source_policy_id: str | None = ...
@@ -9347,9 +9310,9 @@ class TagWorkloadIdentityProviderInput(_SerdeShape):
     rejects a tag key in the reserved `aws:` namespace.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the provider's tags
-        are not changed.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        provider's tags are not changed.
     """
 
 class TagWorkloadIdentityProviderInputDict(TypedDict, total=False):
@@ -9367,9 +9330,9 @@ class TagWorkloadIdentityProviderInputDict(TypedDict, total=False):
     rejects a tag key in the reserved `aws:` namespace.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the provider's tags
-        are not changed.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        provider's tags are not changed.
     """
 
 @dataclass(kw_only=True)
@@ -9400,9 +9363,9 @@ class TagWorkloadIdentityTemplateInput(_SerdeShape):
     rejects a tag key in the reserved `aws:` namespace.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the template's tags
-        are not changed.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        template's tags are not changed.
     """
 
 class TagWorkloadIdentityTemplateInputDict(TypedDict, total=False):
@@ -9420,9 +9383,9 @@ class TagWorkloadIdentityTemplateInputDict(TypedDict, total=False):
     rejects a tag key in the reserved `aws:` namespace.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the template's tags
-        are not changed.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        template's tags are not changed.
     """
 
 @dataclass(kw_only=True)
@@ -9464,7 +9427,7 @@ class TrackedActionLastAccessed(_SerdeShape):
     """
     last_accessed_time: datetime | None = ...
     """
-    The date and time, in [ISO 8601 date-time
+    The date and time, in [ISO 8601 date-time
     format](http://www.iso.org/iso/iso8601), when an authenticated entity
     most recently attempted to access the tracked service. Amazon Web
     Services does not report unauthenticated requests.

@@ -32,9 +32,7 @@ _IC = "InstanceCount"
 _OI = "OfferingId"
 _av = "available"
 _St = "State"
-_TGMDI = "TransitGatewayMulticastDomainId"
 _fa = "failed"
-_tGMDI = "transitGatewayMulticastDomainId"
 _As = "Associations"
 _C = "Code"
 _co = "code"
@@ -67,8 +65,6 @@ _des = "destination"
 _Sou = "Source"
 _so = "source"
 _Reso = "Resource"
-_ANt = "AttributeName"
-_aN = "attributeName"
 _AVECc = "AccountVpcEncryptionControl"
 _IT = "InstanceType"
 _iT = "instanceType"
@@ -123,25 +119,10 @@ _rNe = "regionName"
 _Metr = "Metric"
 _ASsso = "AssociationSet"
 _aSss = "associationSet"
-_NIPIe = "NetworkInterfacePermissionId"
 _VISL = "VolumeIdStringList"
 _TGAISL = "TransitGatewayAttachmentIdStringList"
 _Ow = "Owner"
 _tag = "tag"
-_GIA = "GroupIpAddress"
-_DNIIe = "DeregisteredNetworkInterfaceIds"
-_dNII = "deregisteredNetworkInterfaceIds"
-_gIA = "groupIpAddress"
-_TGMDGS = "TransitGatewayMulticastDeregisteredGroupSources"
-_DAAI = "DescribeAccountAttributesInput"
-_cDAAR = "com.amazonaws.ec2#DescribeAccountAttributesRequest"
-_ANtt = "AttributeNames"
-_DAAO = "DescribeAccountAttributesOutput"
-_cDAARo = "com.amazonaws.ec2#DescribeAccountAttributesResult"
-_AAc = "AccountAttributes"
-_AASc = "AccountAttributeSet"
-_aASc = "accountAttributeSet"
-_DAA = "DescribeAccountAttributes"
 _DAVECI = "DescribeAccountVpcEncryptionControlInput"
 _cDAVECR = "com.amazonaws.ec2#DescribeAccountVpcEncryptionControlRequest"
 _DAVECO = "DescribeAccountVpcEncryptionControlOutput"
@@ -164,7 +145,7 @@ _NTex = "NextToken"
 _DAAIe = "DescribeAddressesAttributeInput"
 _cDAARom = "com.amazonaws.ec2#DescribeAddressesAttributeRequest"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _DAAOe = "DescribeAddressesAttributeOutput"
 _cDAARoma = "com.amazonaws.ec2#DescribeAddressesAttributeResult"
 _nT = "nextToken"
@@ -431,6 +412,14 @@ _CBDH = "CapacityBlockDurationHours"
 _cBDH = "capacityBlockDurationHours"
 _CBDM = "CapacityBlockDurationMinutes"
 _cBDM = "capacityBlockDurationMinutes"
+_CBOSS = "CapacityBlockOfferingSegmentSet"
+_CBO = "CapacityBlockOffering"
+_CBOI = "CapacityBlockOfferingId"
+_cBOI = "capacityBlockOfferingId"
+_uTl = "ultraserverType"
+_uC = "ultraserverCount"
+_CBOSa = "CapacityBlockOfferingSegments"
+_cBOSS = "capacityBlockOfferingSegmentSet"
 _CBOSap = "CapacityBlockOfferingSet"
 _DCBOO = "DescribeCapacityBlockOfferingsOutput"
 _cDCBORo = "com.amazonaws.ec2#DescribeCapacityBlockOfferingsResult"
@@ -444,9 +433,11 @@ _DELAYED = "DELAYED"
 _UNSUPPORTED = "UNSUPPORTED"
 _RETIRED = "RETIRED"
 _reti = "retired"
+_RHILe = "RequestHostIdList"
 _IMRp = "IpamMaxResults"
 _IPASp = "IpamPoolAllocationSet"
 _IPMR = "Ipv6PoolMaxResults"
+_PLMR = "PrefixListMaxResults"
 _Flo = "Float"
 _RIPD = "RIProductDescription"
 _LU___ = "Linux_UNIX"
@@ -455,8 +446,10 @@ _LV_ = "Linux/UNIX (Amazon VPC)"
 _WAV = "Windows_Amazon_VPC_"
 _WV = "Windows (Amazon VPC)"
 _RSMR = "RouteServerMaxResults"
+_TMMR = "TrafficMirroringMaxResults"
 _TGMR = "TransitGatewayMaxResults"
 _GVCDMR = "GVCDMaxResults"
+_UILn = "UnsuccessfulItemList"
 
 CURRENCY_CODE_VALUES: StaticSchema = (14, n0, _CCV, 0, (_USD,), ((-1, {_sV: _USD}),))
 
@@ -485,52 +478,6 @@ TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),),
-)
-
-NETWORK_INTERFACE_PERMISSION_ID: StaticSchema = (3, n0, _NIPIe, 0)
-
-TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES: StaticSchema = (
-    18,
-    n0,
-    _TGMDGS,
-    0,
-    (_TGMDI, _DNIIe, _GIA),
-    (
-        (lambda: schemas.STRING, {_aQN: _TGMDI, _sN: _tGMDI}),
-        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _DNIIe, _sN: _dNII}),
-        (lambda: schemas.STRING, {_aQN: _GIA, _sN: _gIA}),
-    ),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAAI,
-    {_sSI: _cDAAR, _sm: None},
-    (_DR, _ANtt),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.ACCOUNT_ATTRIBUTE_NAME_STRING_LIST, {_aQN: _ANt, _sN: _aN}),
-    ),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAAO,
-    {_sSI: _cDAARo, _smit: None},
-    (_AAc,),
-    ((lambda: schemas.ACCOUNT_ATTRIBUTE_LIST, {_aQN: _AASc, _sN: _aASc}),),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _DAA,
-    0,
-    DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT,
-    DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT,
-    (),
 )
 
 DESCRIBE_ACCOUNT_VPC_ENCRYPTION_CONTROL_INPUT: StaticSchema = (
@@ -621,7 +568,7 @@ DESCRIBE_ADDRESSES_ATTRIBUTE_INPUT: StaticSchema = (
     n0,
     _DAAIe,
     {_sSI: _cDAARom, _sm: None},
-    (_AIl, _Attr, _NTex, _MR, _DR),
+    (_AIl, _Attr, _NTex, _MRa, _DR),
     (
         (lambda: schemas.ALLOCATION_IDS, {_sN: _AI}),
         (lambda: schemas.ADDRESS_ATTRIBUTE_NAME, 0),
@@ -660,7 +607,7 @@ DESCRIBE_ADDRESS_TRANSFERS_INPUT: StaticSchema = (
     n0,
     _DATI,
     {_sSI: _cDATR, _sm: None},
-    (_AIl, _NTex, _MR, _DR),
+    (_AIl, _NTex, _MRa, _DR),
     (
         (lambda: schemas.ALLOCATION_ID_LIST, {_sN: _AI}),
         (lambda: schemas.STRING, 0),
@@ -744,7 +691,7 @@ DESCRIBE_APPLICATION_STATUS_INPUT: StaticSchema = (
     n0,
     _DASI,
     {_sSI: _cDASR, _sm: None},
-    (_IIn, _Fil, _MR, _NTex, _DR),
+    (_IIn, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.INSTANCE_ID_LIST, {_sN: _II}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -915,7 +862,7 @@ DESCRIBE_APPLICATION_STATUS_CHECK_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DASCAI,
     {_sSI: _cDASCAR, _sm: None},
-    (_ASCIp, _Fil, _MR, _NTex, _DR),
+    (_ASCIp, _Fil, _MRa, _NTex, _DR),
     (
         (APPLICATION_STATUS_CHECK_ID_LIST, {_sN: _ASCI}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -987,7 +934,7 @@ DESCRIBE_APPLICATION_STATUS_CHECKS_INPUT: StaticSchema = (
     n0,
     _DASCIe,
     {_sSI: _cDASCRom, _sm: None},
-    (_ASCIp, _Fil, _MR, _NTex, _IAnc, _DR),
+    (_ASCIp, _Fil, _MRa, _NTex, _IAnc, _DR),
     (
         (APPLICATION_STATUS_CHECK_ID_LIST, {_sN: _ASCI}),
         (FILTER_LIST, {_sN: _Fi}),
@@ -1199,7 +1146,7 @@ DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_INPUT: StaticSchema = (
     n0,
     _DANPMSI,
     {_sSI: _cDANPMSR, _sm: None},
-    (_MR, _NTex, _Fil, _DR),
+    (_MRa, _NTex, _Fil, _DR),
     (
         (MAX_RESULTS_PARAM, 0),
         (lambda: schemas.STRING, 0),
@@ -1382,7 +1329,7 @@ DESCRIBE_BYOIP_CIDRS_INPUT: StaticSchema = (
     n0,
     _DBCIe,
     {_sSI: _cDBCRom, _sm: None},
-    (_DR, _MR, _NTex),
+    (_DR, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (DESCRIBE_BYOIP_CIDRS_MAX_RESULTS, {_sO: None, _smi: None}),
@@ -1428,7 +1375,7 @@ DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_INPUT: StaticSchema = (
     n0,
     _DCBEHI,
     {_sSI: _cDCBEHR, _sm: None},
-    (_CRIa, _NTex, _MR, _Fil, _DR),
+    (_CRIa, _NTex, _MRa, _Fil, _DR),
     (
         (CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
         (lambda: schemas.STRING, 0),
@@ -1531,7 +1478,7 @@ DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DCBEOI,
     {_sSI: _cDCBEOR, _sm: None},
-    (_DR, _CBEDH, _CRI, _NTex, _MR),
+    (_DR, _CBEDH, _CRI, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
@@ -1620,7 +1567,7 @@ DESCRIBE_CAPACITY_BLOCK_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DCBOI,
     {_sSI: _cDCBOR, _sm: None},
-    (_DR, _IT, _IC, _SDR, _EDR, _CDH, _NTex, _MR, _UTl, _UC, _AAZ, _ITP),
+    (_DR, _IT, _IC, _SDR, _EDR, _CDH, _NTex, _MRa, _UTl, _UC, _AAZ, _ITP),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -1680,6 +1627,56 @@ CAPACITY_BLOCK_OFFERING_SEGMENT: StaticSchema = (
     ),
 )
 
+CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
+    16,
+    n0,
+    _CBOSS,
+    0,
+    (_me,),
+    ((CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
+)
+
+CAPACITY_BLOCK_OFFERING: StaticSchema = (
+    18,
+    n0,
+    _CBO,
+    0,
+    (
+        _CBOI,
+        _IT,
+        _AZ,
+        _IC,
+        _SDt,
+        _ED,
+        _CBDH,
+        _UF,
+        _CC,
+        _Ten,
+        _UTl,
+        _UC,
+        _CBDM,
+        _ZT,
+        _CBOSa,
+    ),
+    (
+        (OFFERING_ID, {_aQN: _CBOI, _sN: _cBOI}),
+        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
+        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
+        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
+        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
+        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
+        (lambda: schemas.STRING, {_aQN: _UTl, _sN: _uTl}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _UC, _sN: _uC}),
+        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
+        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
+        (CAPACITY_BLOCK_OFFERING_SEGMENT_SET, {_aQN: _CBOSS, _sN: _cBOSS}),
+    ),
+)
+
 COIP_POOL_MAX_RESULTS: StaticSchema = (7, n0, _CPMR, 0)
 
 OWNER_STRING_LIST: StaticSchema = (
@@ -1724,6 +1721,15 @@ RESERVATION_STATE: StaticSchema = (
     ),
 )
 
+REQUEST_HOST_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _RHILe,
+    0,
+    (_me,),
+    ((lambda: schemas.DEDICATED_HOST_ID, {_sN: _i}),),
+)
+
 IPAM_MAX_RESULTS: StaticSchema = (7, n0, _IMRp, 0)
 
 IPAM_POOL_ALLOCATION_SET: StaticSchema = (
@@ -1736,6 +1742,8 @@ IPAM_POOL_ALLOCATION_SET: StaticSchema = (
 )
 
 IPV6_POOL_MAX_RESULTS: StaticSchema = (7, n0, _IPMR, 0)
+
+PREFIX_LIST_MAX_RESULTS: StaticSchema = (7, n0, _PLMR, 0)
 
 FLOAT: StaticSchema = (9, n0, _Flo, 0)
 
@@ -1750,8 +1758,19 @@ RI_PRODUCT_DESCRIPTION: StaticSchema = (
 
 ROUTE_SERVER_MAX_RESULTS: StaticSchema = (7, n0, _RSMR, 0)
 
+TRAFFIC_MIRRORING_MAX_RESULTS: StaticSchema = (7, n0, _TMMR, 0)
+
 TRANSIT_GATEWAY_MAX_RESULTS: StaticSchema = (7, n0, _TGMR, 0)
 
 GVCD_MAX_RESULTS: StaticSchema = (7, n0, _GVCDMR, 0)
 
-MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
+MAX_RESULTS: StaticSchema = (7, n0, _MRa, 0)
+
+UNSUCCESSFUL_ITEM_LIST: StaticSchema = (
+    16,
+    n0,
+    _UILn,
+    0,
+    (_me,),
+    ((lambda: schemas.UNSUCCESSFUL_ITEM, {_sN: _i}),),
+)

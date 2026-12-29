@@ -138,8 +138,8 @@ class WorkGroupConfiguration(_SerdeShape):
     encryption option, if any, used for query and calculation results. To
     run the query, you must specify the query results location using one of
     the ways: either in the workgroup using this setting, or for individual
-    queries (client-side), using ResultConfiguration$OutputLocation. If
-    none of them is set, Athena issues an error that no output location is
+    queries (client-side), using ResultConfiguration$OutputLocation. If none
+    of them is set, Athena issues an error that no output location is
     provided.
     """
     managed_query_results_configuration: ManagedQueryResultsConfiguration | None = ...
@@ -150,8 +150,8 @@ class WorkGroupConfiguration(_SerdeShape):
     """
     enforce_work_group_configuration: bool | None = ...
     """
-    If set to \"true\", the settings for the workgroup override client-side
-    settings. If set to \"false\", client-side settings are used. This
+    If set to "true", the settings for the workgroup override client-side
+    settings. If set to "false", client-side settings are used. This
     property is not required for Apache Spark enabled workgroups. For more
     information, see [Workgroup Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
@@ -252,8 +252,8 @@ class WorkGroupConfigurationDict(TypedDict, total=False):
     encryption option, if any, used for query and calculation results. To
     run the query, you must specify the query results location using one of
     the ways: either in the workgroup using this setting, or for individual
-    queries (client-side), using ResultConfiguration$OutputLocation. If
-    none of them is set, Athena issues an error that no output location is
+    queries (client-side), using ResultConfiguration$OutputLocation. If none
+    of them is set, Athena issues an error that no output location is
     provided.
     """
     managed_query_results_configuration: (
@@ -266,8 +266,8 @@ class WorkGroupConfigurationDict(TypedDict, total=False):
     """
     enforce_work_group_configuration: bool | None
     """
-    If set to \"true\", the settings for the workgroup override client-side
-    settings. If set to \"false\", client-side settings are used. This
+    If set to "true", the settings for the workgroup override client-side
+    settings. If set to "false", client-side settings are used. This
     property is not required for Apache Spark enabled workgroups. For more
     information, see [Workgroup Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
@@ -380,8 +380,8 @@ class WorkGroupConfigurationUpdates(_SerdeShape):
 
     enforce_work_group_configuration: bool | None = ...
     """
-    If set to \"true\", the settings for the workgroup override client-side
-    settings. If set to \"false\" client-side settings are used. For more
+    If set to "true", the settings for the workgroup override client-side
+    settings. If set to "false" client-side settings are used. For more
     information, see [Workgroup Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
     """
@@ -451,8 +451,8 @@ class WorkGroupConfigurationUpdates(_SerdeShape):
     ) = ...
     """
     Specifies the customer managed KMS key that is used to encrypt the
-    user's data stores in Athena. When an Amazon Web Services managed key
-    is used, this value is null. This setting does not apply to Athena SQL
+    user's data stores in Athena. When an Amazon Web Services managed key is
+    used, this value is null. This setting does not apply to Athena SQL
     workgroups.
     """
     enable_minimum_encryption_configuration: bool | None = ...
@@ -497,8 +497,8 @@ class WorkGroupConfigurationUpdatesDict(TypedDict, total=False):
 
     enforce_work_group_configuration: bool | None
     """
-    If set to \"true\", the settings for the workgroup override client-side
-    settings. If set to \"false\" client-side settings are used. For more
+    If set to "true", the settings for the workgroup override client-side
+    settings. If set to "false" client-side settings are used. For more
     information, see [Workgroup Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
     """
@@ -574,8 +574,8 @@ class WorkGroupConfigurationUpdatesDict(TypedDict, total=False):
     )
     """
     Specifies the customer managed KMS key that is used to encrypt the
-    user's data stores in Athena. When an Amazon Web Services managed key
-    is used, this value is null. This setting does not apply to Athena SQL
+    user's data stores in Athena. When an Amazon Web Services managed key is
+    used, this value is null. This setting does not apply to Athena SQL
     workgroups.
     """
     enable_minimum_encryption_configuration: bool | None

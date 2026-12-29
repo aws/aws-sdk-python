@@ -68,7 +68,6 @@ _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
 _GIr = "GroupId"
 _IIm = "ImageId"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _vIo = "volumeId"
 _VGI = "VpnGatewayId"
@@ -144,7 +143,7 @@ _vGI = "vpnGatewayId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _IMU = "ImportManifestUrl"
 _For = "Format"
@@ -384,7 +383,7 @@ GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_INPUT: StaticSchema = (
     n0,
     _GTGPTEI,
     {_sSI: _cGTGPTER, _sm: None},
-    (_TGPTI, _Fil, _MR, _NTex, _DR),
+    (_TGPTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -433,7 +432,7 @@ GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_INPUT: StaticSchema = (
     n0,
     _GTGPLRI,
     {_sSI: _cGTGPLRR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
+    (_TGRTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -482,7 +481,7 @@ GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _GTGRTAI,
     {_sSI: _cGTGRTAR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
+    (_TGRTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -545,7 +544,7 @@ GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS_INPUT: StaticSchema = (
     n0,
     _GTGRTPI,
     {_sSI: _cGTGRTPR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
+    (_TGRTI, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -651,11 +650,11 @@ GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_INPUT: StaticSchema = (
     n0,
     _GVAETI,
     {_sSI: _cGVAETR, _sm: None},
-    (_VAEI, _MR, _NTex, _DR),
+    (_VAEI, _MRa, _NTex, _DR),
     (
         (
             lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ID,
-            {_sN: _VAEI, _sO: None, _smi: None},
+            {_sO: None, _sN: _VAEI, _smi: None},
         ),
         (GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -753,7 +752,7 @@ GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_INPUT: StaticSchema = (
     n0,
     _GVRBEEI,
     {_sSI: _cGVRBEER, _sm: None},
-    (_VI, _MR, _NTex, _DR),
+    (_VI, _MRa, _NTex, _DR),
     (
         (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
         (GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_MAX_RESULTS, 0),
@@ -855,7 +854,7 @@ GET_VPN_CONNECTION_DEVICE_TYPES_INPUT: StaticSchema = (
     n0,
     _GVCDTI,
     {_sSI: _cGVCDTR, _sm: None},
-    (_MR, _NTex, _DR),
+    (_MRa, _NTex, _DR),
     (
         (lambda: schemas.GVCD_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -1166,12 +1165,12 @@ DISK_IMAGE_DETAIL: StaticSchema = (
     (
         (
             lambda: schemas.DISK_IMAGE_FORMAT,
-            {_aQN: _For, _sN: _fo, _sO: None, _smi: None},
+            {_aQN: _For, _sO: None, _sN: _fo, _smi: None},
         ),
-        (lambda: schemas.LONG, {_aQN: _Byt, _sN: _byt, _sO: None, _smi: None}),
+        (lambda: schemas.LONG, {_aQN: _Byt, _sO: None, _sN: _byt, _smi: None}),
         (
             lambda: schemas.IMPORT_MANIFEST_URL,
-            {_aQN: _IMU, _sN: _iMU, _sO: None, _smi: None},
+            {_aQN: _IMU, _sO: None, _sN: _iMU, _smi: None},
         ),
     ),
 )
@@ -1182,7 +1181,7 @@ VOLUME_DETAIL: StaticSchema = (
     _VDo,
     0,
     (_Si,),
-    ((lambda: schemas.LONG, {_aQN: _Si, _sN: _siz, _sO: None, _smi: None}),),
+    ((lambda: schemas.LONG, {_aQN: _Si, _sO: None, _sN: _siz, _smi: None}),),
 )
 
 DISK_IMAGE: StaticSchema = (
@@ -1239,7 +1238,7 @@ IMPORT_INSTANCE_INPUT: StaticSchema = (
         (DISK_IMAGE_LIST, {_aQN: _DIisk, _sN: _dIis}),
         (
             lambda: schemas.PLATFORM_VALUES,
-            {_aQN: _Pla, _sN: _plat, _sO: None, _smi: None},
+            {_aQN: _Pla, _sO: None, _sN: _plat, _smi: None},
         ),
     ),
 )
@@ -1274,8 +1273,8 @@ IMPORT_KEY_PAIR_INPUT: StaticSchema = (
     (
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN, _sO: None, _smi: None}),
-        (BLOB, {_aQN: _PKM, _sN: _pKM, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _KN, _sO: None, _sN: _kN, _smi: None}),
+        (BLOB, {_aQN: _PKM, _sO: None, _sN: _pKM, _smi: None}),
     ),
 )
 
@@ -1370,9 +1369,9 @@ IMPORT_VOLUME_INPUT: StaticSchema = (
         (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (DISK_IMAGE_DETAIL, {_aQN: _Im, _sN: _im, _sO: None, _smi: None}),
+        (DISK_IMAGE_DETAIL, {_aQN: _Im, _sO: None, _sN: _im, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (VOLUME_DETAIL, {_aQN: _Vo, _sN: _vo, _sO: None, _smi: None}),
+        (VOLUME_DETAIL, {_aQN: _Vo, _sO: None, _sN: _vo, _smi: None}),
     ),
 )
 
@@ -1402,7 +1401,7 @@ LIST_IMAGES_IN_RECYCLE_BIN_INPUT: StaticSchema = (
     n0,
     _LIIRBI,
     {_sSI: _cLIIRBR, _sm: None},
-    (_IIma, _NTex, _MR, _DR),
+    (_IIma, _NTex, _MRa, _DR),
     (
         (lambda: schemas.IMAGE_ID_STRING_LIST, {_sN: _IIm}),
         (lambda: schemas.STRING, 0),
@@ -1464,7 +1463,7 @@ LIST_SNAPSHOTS_IN_RECYCLE_BIN_INPUT: StaticSchema = (
     n0,
     _LSIRBI,
     {_sSI: _cLSIRBR, _sm: None},
-    (_MR, _NTex, _SInap, _DR),
+    (_MRa, _NTex, _SInap, _DR),
     (
         (LIST_SNAPSHOTS_IN_RECYCLE_BIN_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
@@ -1524,7 +1523,7 @@ LIST_VOLUMES_IN_RECYCLE_BIN_INPUT: StaticSchema = (
     n0,
     _LVIRBI,
     {_sSI: _cLVIRBR, _sm: None},
-    (_VIol, _DR, _MR, _NTex),
+    (_VIol, _DR, _MRa, _NTex),
     (
         (lambda: schemas.VOLUME_ID_STRING_LIST, {_sN: _VIo}),
         (lambda: schemas.BOOLEAN, 0),

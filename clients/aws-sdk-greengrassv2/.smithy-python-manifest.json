@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "84a9c961d6a118c51417b83e39d23d5a5761790b2afa5a6367efdf237839122a",
+    "pyproject.toml": "927c09f55bb4bcb5280d62119dc1d8f6ccacbfed4f1f75ff72406a66449f45c2",
+    "src/aws_sdk_greengrassv2/__init__.py": "c0aa9c2120e7569424a8fa788116c4f307439126ca3e5c689f30a2d716237083",
+    "src/aws_sdk_greengrassv2/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_greengrassv2/_private/endpoints.py": "56a3d6d635fe5a4a3ffb66e12650755e2e77f52f94b8c0ac27fbfd0bc4cf3fc0",
+    "src/aws_sdk_greengrassv2/_private/schemas.py": "ff4c3638c91b455fb8548e3fab2f5386b0dfd219c299174901b1ede68502a278",
+    "src/aws_sdk_greengrassv2/_private/schemas_0.py": "13f730c3dea933085a2d149a0c3f67ff3fc28e479221b57ff66d09d874278003",
+    "src/aws_sdk_greengrassv2/_private/schemas_1.py": "919027221c1ec53d2e0e4e8c4649bdd7827184f9130937e4a35e320a3e0bd1ce",
+    "src/aws_sdk_greengrassv2/_private/schemas_2.py": "68be2a7bd857ed685e4a2450175cdcabf8aa67e61f7da8128c0e2bb268f5f7aa",
+    "src/aws_sdk_greengrassv2/aio/__init__.py": "ac5e9a1a3d420590825094c97b21ebd8c70a1f549dd3da86ab2390c739b6fbb1",
+    "src/aws_sdk_greengrassv2/aio/client.py": "6c18108e1dd47244d034ee2a3400c155adedc9484c599215053faf135835be63",
+    "src/aws_sdk_greengrassv2/aio/config.py": "bc651c47eb57648d874cfe63102c364842be346236e73f2f38a7647189533907",
+    "src/aws_sdk_greengrassv2/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_greengrassv2/client.py": "331e11a0a41f5e8c3f3352434b52583c5ac3cfdf3851957861ebf90cc5ab6a24",
+    "src/aws_sdk_greengrassv2/config.py": "74b64ad96a0176577d52e520979a932dde58e38a2696722c8b0e0e61172fcf4e",
+    "src/aws_sdk_greengrassv2/models.py": "8d5dc46d3cf30d27e98130ce13a66aca12290e27bdb15cd414ce68ecd2d2fe2d",
+    "src/aws_sdk_greengrassv2/models.pyi": "2fcb9e405f9fa4f1b00502715207ca1915e1085eda6efd88d3fa8d26934337ac",
+    "src/aws_sdk_greengrassv2/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "e719b806b39bfe7d706763d14acf781cab02952f37b3160111ea67706ccc6a79",
+    "tests/test_endpoints.py": "5e3d8b6a76f263eb6aad4464ee00c6d2f3853dd3ec58410b5e56064ebcb1e4ed",
+    "tests/test_model_conformance.py": "bae87531fdbfe8f57115a1082b9779fc778a0b8ad510e3a7760e2f6594b91cf8",
+    "tests/test_restjson_protocol.py": "3b5d57a4818df69a3b5299fff62570ab40a9fd6558b2411884e61341a4501606"
+  },
+  "version": 1
+}

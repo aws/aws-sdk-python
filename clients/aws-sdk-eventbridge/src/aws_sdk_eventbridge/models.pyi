@@ -13,6 +13,283 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ACTIVATE_EVENT_SOURCE",
+    "AccessDeniedException",
+    "ActivateEventSourceInput",
+    "ActivateEventSourceOutput",
+    "ApiDestination",
+    "ApiDestinationHttpMethod",
+    "ApiDestinationState",
+    "AppSyncParameters",
+    "Archive",
+    "ArchiveState",
+    "AssignPublicIp",
+    "AwsVpcConfiguration",
+    "BatchArrayProperties",
+    "BatchParameters",
+    "BatchRetryStrategy",
+    "CANCEL_REPLAY",
+    "CREATE_API_DESTINATION",
+    "CREATE_ARCHIVE",
+    "CREATE_CONNECTION",
+    "CREATE_ENDPOINT",
+    "CREATE_EVENT_BUS",
+    "CREATE_PARTNER_EVENT_SOURCE",
+    "CancelReplayInput",
+    "CancelReplayOutput",
+    "CapacityProviderStrategyItem",
+    "ConcurrentModificationException",
+    "Condition",
+    "Connection",
+    "ConnectionApiKeyAuthResponseParameters",
+    "ConnectionAuthResponseParameters",
+    "ConnectionAuthorizationType",
+    "ConnectionBasicAuthResponseParameters",
+    "ConnectionBodyParameter",
+    "ConnectionHeaderParameter",
+    "ConnectionHttpParameters",
+    "ConnectionOAuthClientResponseParameters",
+    "ConnectionOAuthHttpMethod",
+    "ConnectionOAuthResponseParameters",
+    "ConnectionQueryStringParameter",
+    "ConnectionState",
+    "ConnectivityResourceConfigurationArn",
+    "ConnectivityResourceParameters",
+    "CreateApiDestinationInput",
+    "CreateApiDestinationOutput",
+    "CreateArchiveInput",
+    "CreateArchiveOutput",
+    "CreateConnectionApiKeyAuthRequestParameters",
+    "CreateConnectionAuthRequestParameters",
+    "CreateConnectionBasicAuthRequestParameters",
+    "CreateConnectionInput",
+    "CreateConnectionOAuthClientRequestParameters",
+    "CreateConnectionOAuthRequestParameters",
+    "CreateConnectionOutput",
+    "CreateEndpointInput",
+    "CreateEndpointOutput",
+    "CreateEventBusInput",
+    "CreateEventBusOutput",
+    "CreatePartnerEventSourceInput",
+    "CreatePartnerEventSourceOutput",
+    "DEACTIVATE_EVENT_SOURCE",
+    "DEAUTHORIZE_CONNECTION",
+    "DELETE_API_DESTINATION",
+    "DELETE_ARCHIVE",
+    "DELETE_CONNECTION",
+    "DELETE_ENDPOINT",
+    "DELETE_EVENT_BUS",
+    "DELETE_PARTNER_EVENT_SOURCE",
+    "DELETE_RULE",
+    "DESCRIBE_API_DESTINATION",
+    "DESCRIBE_ARCHIVE",
+    "DESCRIBE_CONNECTION",
+    "DESCRIBE_ENDPOINT",
+    "DESCRIBE_EVENT_BUS",
+    "DESCRIBE_EVENT_SOURCE",
+    "DESCRIBE_PARTNER_EVENT_SOURCE",
+    "DESCRIBE_REPLAY",
+    "DESCRIBE_RULE",
+    "DISABLE_RULE",
+    "DeactivateEventSourceInput",
+    "DeactivateEventSourceOutput",
+    "DeadLetterConfig",
+    "DeauthorizeConnectionInput",
+    "DeauthorizeConnectionOutput",
+    "DeleteApiDestinationInput",
+    "DeleteApiDestinationOutput",
+    "DeleteArchiveInput",
+    "DeleteArchiveOutput",
+    "DeleteConnectionInput",
+    "DeleteConnectionOutput",
+    "DeleteEndpointInput",
+    "DeleteEndpointOutput",
+    "DeleteEventBusInput",
+    "DeleteEventBusOutput",
+    "DeletePartnerEventSourceInput",
+    "DeletePartnerEventSourceOutput",
+    "DeleteRuleInput",
+    "DeleteRuleOutput",
+    "DescribeApiDestinationInput",
+    "DescribeApiDestinationOutput",
+    "DescribeArchiveInput",
+    "DescribeArchiveOutput",
+    "DescribeConnectionConnectivityParameters",
+    "DescribeConnectionInput",
+    "DescribeConnectionOutput",
+    "DescribeConnectionResourceParameters",
+    "DescribeEndpointInput",
+    "DescribeEndpointOutput",
+    "DescribeEventBusInput",
+    "DescribeEventBusOutput",
+    "DescribeEventSourceInput",
+    "DescribeEventSourceOutput",
+    "DescribePartnerEventSourceInput",
+    "DescribePartnerEventSourceOutput",
+    "DescribeReplayInput",
+    "DescribeReplayOutput",
+    "DescribeRuleInput",
+    "DescribeRuleOutput",
+    "DisableRuleInput",
+    "DisableRuleOutput",
+    "ENABLE_RULE",
+    "EcsParameters",
+    "EnableRuleInput",
+    "EnableRuleOutput",
+    "Endpoint",
+    "EndpointEventBus",
+    "EndpointState",
+    "EventBus",
+    "EventSource",
+    "EventSourceState",
+    "FailoverConfig",
+    "HttpParameters",
+    "IllegalStatusException",
+    "IncludeDetail",
+    "InputTransformer",
+    "InternalException",
+    "InvalidEventPatternException",
+    "InvalidStateException",
+    "KinesisParameters",
+    "LIST_API_DESTINATIONS",
+    "LIST_ARCHIVES",
+    "LIST_CONNECTIONS",
+    "LIST_ENDPOINTS",
+    "LIST_EVENT_BUSES",
+    "LIST_EVENT_SOURCES",
+    "LIST_PARTNER_EVENT_SOURCES",
+    "LIST_PARTNER_EVENT_SOURCE_ACCOUNTS",
+    "LIST_REPLAYS",
+    "LIST_RULES",
+    "LIST_RULE_NAMES_BY_TARGET",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_TARGETS_BY_RULE",
+    "LaunchType",
+    "Level",
+    "LimitExceededException",
+    "ListApiDestinationsInput",
+    "ListApiDestinationsOutput",
+    "ListArchivesInput",
+    "ListArchivesOutput",
+    "ListConnectionsInput",
+    "ListConnectionsOutput",
+    "ListEndpointsInput",
+    "ListEndpointsOutput",
+    "ListEventBusesInput",
+    "ListEventBusesOutput",
+    "ListEventSourcesInput",
+    "ListEventSourcesOutput",
+    "ListPartnerEventSourceAccountsInput",
+    "ListPartnerEventSourceAccountsOutput",
+    "ListPartnerEventSourcesInput",
+    "ListPartnerEventSourcesOutput",
+    "ListReplaysInput",
+    "ListReplaysOutput",
+    "ListRuleNamesByTargetInput",
+    "ListRuleNamesByTargetOutput",
+    "ListRulesInput",
+    "ListRulesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTargetsByRuleInput",
+    "ListTargetsByRuleOutput",
+    "LogConfig",
+    "ManagedRuleException",
+    "NetworkConfiguration",
+    "OperationDisabledException",
+    "PUT_EVENTS",
+    "PUT_PARTNER_EVENTS",
+    "PUT_PERMISSION",
+    "PUT_RULE",
+    "PUT_TARGETS",
+    "PartnerEventSource",
+    "PartnerEventSourceAccount",
+    "PlacementConstraint",
+    "PlacementConstraintType",
+    "PlacementStrategy",
+    "PlacementStrategyType",
+    "PolicyLengthExceededException",
+    "Primary",
+    "PropagateTags",
+    "PutEventsInput",
+    "PutEventsOutput",
+    "PutEventsRequestEntry",
+    "PutEventsResultEntry",
+    "PutPartnerEventsInput",
+    "PutPartnerEventsOutput",
+    "PutPartnerEventsRequestEntry",
+    "PutPartnerEventsResultEntry",
+    "PutPermissionInput",
+    "PutPermissionOutput",
+    "PutRuleInput",
+    "PutRuleOutput",
+    "PutTargetsInput",
+    "PutTargetsOutput",
+    "PutTargetsResultEntry",
+    "REMOVE_PERMISSION",
+    "REMOVE_TARGETS",
+    "RedshiftDataParameters",
+    "RemovePermissionInput",
+    "RemovePermissionOutput",
+    "RemoveTargetsInput",
+    "RemoveTargetsOutput",
+    "RemoveTargetsResultEntry",
+    "Replay",
+    "ReplayDestination",
+    "ReplayState",
+    "ReplicationConfig",
+    "ReplicationState",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "RetryPolicy",
+    "RoutingConfig",
+    "Rule",
+    "RuleState",
+    "RunCommandParameters",
+    "RunCommandTarget",
+    "START_REPLAY",
+    "SageMakerPipelineParameter",
+    "SageMakerPipelineParameters",
+    "Secondary",
+    "ServiceError",
+    "SqsParameters",
+    "StartReplayInput",
+    "StartReplayOutput",
+    "TAG_RESOURCE",
+    "TEST_EVENT_PATTERN",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "Target",
+    "TestEventPatternInput",
+    "TestEventPatternOutput",
+    "ThrottlingException",
+    "UNTAG_RESOURCE",
+    "UPDATE_API_DESTINATION",
+    "UPDATE_ARCHIVE",
+    "UPDATE_CONNECTION",
+    "UPDATE_ENDPOINT",
+    "UPDATE_EVENT_BUS",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateApiDestinationInput",
+    "UpdateApiDestinationOutput",
+    "UpdateArchiveInput",
+    "UpdateArchiveOutput",
+    "UpdateConnectionApiKeyAuthRequestParameters",
+    "UpdateConnectionAuthRequestParameters",
+    "UpdateConnectionBasicAuthRequestParameters",
+    "UpdateConnectionInput",
+    "UpdateConnectionOAuthClientRequestParameters",
+    "UpdateConnectionOAuthRequestParameters",
+    "UpdateConnectionOutput",
+    "UpdateEndpointInput",
+    "UpdateEndpointOutput",
+    "UpdateEventBusInput",
+    "UpdateEventBusOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -194,8 +471,8 @@ class AwsVpcConfiguration(_SerdeShape):
     """
     assign_public_ip: str | None = ...
     """
-    Specifies whether the task's elastic network interface receives a
-    public IP address. You can specify `ENABLED` only when `LaunchType` in
+    Specifies whether the task's elastic network interface receives a public
+    IP address. You can specify `ENABLED` only when `LaunchType` in
     `EcsParameters` is set to `FARGATE`.
     """
 
@@ -216,8 +493,8 @@ class AwsVpcConfigurationDict(TypedDict, total=False):
     """
     assign_public_ip: str | None
     """
-    Specifies whether the task's elastic network interface receives a
-    public IP address. You can specify `ENABLED` only when `LaunchType` in
+    Specifies whether the task's elastic network interface receives a public
+    IP address. You can specify `ENABLED` only when `LaunchType` in
     `EcsParameters` is set to `FARGATE`.
     """
 
@@ -270,7 +547,7 @@ class BatchParameters(_SerdeShape):
     """
     The retry strategy to use for failed jobs, if the target is an Batch
     job. The retry strategy is the number of times to retry the failed job
-    execution. Valid values are 1--10. When you specify a retry strategy
+    execution. Valid values are 1–10. When you specify a retry strategy
     here, it overrides the retry strategy defined in the job definition.
     """
 
@@ -298,7 +575,7 @@ class BatchParametersDict(TypedDict, total=False):
     """
     The retry strategy to use for failed jobs, if the target is an Batch
     job. The retry strategy is the number of times to retry the failed job
-    execution. Valid values are 1--10. When you specify a retry strategy
+    execution. Valid values are 1–10. When you specify a retry strategy
     here, it overrides the retry strategy defined in the job definition.
     """
 
@@ -313,7 +590,7 @@ class BatchRetryStrategy(_SerdeShape):
     attempts: int | None = ...
     """
     The number of times to attempt to retry, if the job fails. Valid values
-    are 1--10.
+    are 1–10.
     """
 
 class BatchRetryStrategyDict(TypedDict, total=False):
@@ -322,7 +599,7 @@ class BatchRetryStrategyDict(TypedDict, total=False):
     attempts: int | None
     """
     The number of times to attempt to retry, if the job fails. Valid values
-    are 1--10.
+    are 1–10.
     """
 
 @dataclass(kw_only=True)
@@ -423,7 +700,8 @@ class Condition(_SerdeShape):
     The `Value` field specifies the ID of the Amazon Web Services
     organization. Following is an example value for `Condition`:
 
-    `'{"Type" : "StringEquals", "Key": "aws:PrincipalOrgID", "Value": "o-1234567890"}'`
+    `'{"Type" : "StringEquals", "Key": "aws:PrincipalOrgID", "Value":
+    "o-1234567890"}'`
     """
 
     type: str
@@ -527,7 +805,7 @@ class ConnectionAuthResponseParameters(_SerdeShape):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 @dataclass(kw_only=True)
@@ -837,12 +1115,13 @@ class CreateArchiveInput(_SerdeShape):
     in the *Key Management Service Developer Guide*.
 
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
 
@@ -877,12 +1156,13 @@ class CreateArchiveInputDict(TypedDict, total=False):
     in the *Key Management Service Developer Guide*.
 
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
 
@@ -952,7 +1232,7 @@ class CreateConnectionAuthRequestParameters(_SerdeShape):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 class CreateConnectionAuthRequestParametersDict(TypedDict, total=False):
@@ -994,7 +1274,7 @@ class CreateConnectionAuthRequestParametersDict(TypedDict, total=False):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 @dataclass(kw_only=True)
@@ -1049,7 +1329,7 @@ class CreateConnectionInput(_SerdeShape):
 
     For more information, see [Connecting to private
     APIs](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     kms_key_identifier: str | None = ...
     """
@@ -1099,7 +1379,7 @@ class CreateConnectionInputDict(TypedDict, total=False):
 
     For more information, see [Connecting to private
     APIs](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     kms_key_identifier: str | None
     """
@@ -1299,8 +1579,8 @@ class CreateEventBusInput(_SerdeShape):
     event buses, the name must exactly match the name of the partner event
     source that this event bus is matched to.
 
-    You can't use the name `default` for a custom event bus, as this name
-    is already used for your account's default event bus.
+    You can't use the name `default` for a custom event bus, as this name is
+    already used for your account's default event bus.
     """
     event_source_name: str | None = ...
     """
@@ -1328,26 +1608,24 @@ class CreateEventBusInput(_SerdeShape):
         Schema discovery is not supported for event buses encrypted using a
         customer managed key. EventBridge returns an error if:
 
-        - You call
-        ` `[`CreateDiscoverer`](https://docs.aws.amazon.com/eventbridge/latest/schema-reference/v1-discoverers.html#CreateDiscoverer)` `
-        on an event bus set to use a customer managed key for encryption.
+        - You call ` CreateDiscoverer ` on an event bus set to use a
+          customer managed key for encryption.
+        - You call ` UpdatedEventBus ` to set a customer managed key on an
+          event bus with schema discovery enabled.
 
-        - You call
-        ` `[`UpdatedEventBus`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UpdatedEventBus.html)` `
-        to set a customer managed key on an event bus with schema discovery
-        enabled.
-
-        To enable schema discovery on an event bus, choose to use an Amazon Web
-        Services owned key. For more information, see [Encrypting
-        events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
+        To enable schema discovery on an event bus, choose to use an Amazon
+        Web Services owned key. For more information, see [Encrypting
+    events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
         in the *Amazon EventBridge User Guide*.
+
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
     dead_letter_config: DeadLetterConfig | None = ...
@@ -1383,8 +1661,8 @@ class CreateEventBusInputDict(TypedDict, total=False):
     event buses, the name must exactly match the name of the partner event
     source that this event bus is matched to.
 
-    You can't use the name `default` for a custom event bus, as this name
-    is already used for your account's default event bus.
+    You can't use the name `default` for a custom event bus, as this name is
+    already used for your account's default event bus.
     """
     event_source_name: str | None
     """
@@ -1412,26 +1690,24 @@ class CreateEventBusInputDict(TypedDict, total=False):
         Schema discovery is not supported for event buses encrypted using a
         customer managed key. EventBridge returns an error if:
 
-        - You call
-        ` `[`CreateDiscoverer`](https://docs.aws.amazon.com/eventbridge/latest/schema-reference/v1-discoverers.html#CreateDiscoverer)` `
-        on an event bus set to use a customer managed key for encryption.
+        - You call ` CreateDiscoverer ` on an event bus set to use a
+          customer managed key for encryption.
+        - You call ` UpdatedEventBus ` to set a customer managed key on an
+          event bus with schema discovery enabled.
 
-        - You call
-        ` `[`UpdatedEventBus`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UpdatedEventBus.html)` `
-        to set a customer managed key on an event bus with schema discovery
-        enabled.
-
-        To enable schema discovery on an event bus, choose to use an Amazon Web
-        Services owned key. For more information, see [Encrypting
-        events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
+        To enable schema discovery on an event bus, choose to use an Amazon
+        Web Services owned key. For more information, see [Encrypting
+    events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
         in the *Amazon EventBridge User Guide*.
+
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
     dead_letter_config: DeadLetterConfig | DeadLetterConfigDict | None
@@ -1505,10 +1781,9 @@ class CreatePartnerEventSourceInput(_SerdeShape):
     name: str | None = ...
     """
     The name of the partner event source. This name must be unique and must
-    be in the format
-    ` `*`partner_name`*`/`*`event_namespace`*`/`*`event_name`*` `. The
-    Amazon Web Services account that wants to use this partner event source
-    must create a partner event bus with a name that matches the name of the
+    be in the format ` partner_name/event_namespace/event_name `. The Amazon
+    Web Services account that wants to use this partner event source must
+    create a partner event bus with a name that matches the name of the
     partner event source.
     """
     account: str | None = ...
@@ -1523,10 +1798,9 @@ class CreatePartnerEventSourceInputDict(TypedDict, total=False):
     name: Required[str]
     """
     The name of the partner event source. This name must be unique and must
-    be in the format
-    ` `*`partner_name`*`/`*`event_namespace`*`/`*`event_name`*` `. The
-    Amazon Web Services account that wants to use this partner event source
-    must create a partner event bus with a name that matches the name of the
+    be in the format ` partner_name/event_namespace/event_name `. The Amazon
+    Web Services account that wants to use this partner event source must
+    create a partner event bus with a name that matches the name of the
     partner event source.
     """
     account: Required[str]
@@ -1986,7 +2260,7 @@ class DescribeConnectionConnectivityParameters(_SerdeShape):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
     resource_parameters: DescribeConnectionResourceParameters
@@ -2027,7 +2301,7 @@ class DescribeConnectionOutput(_SerdeShape):
 
     For more information, see [Connecting to private
     APIs](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     connection_state: str | None = ...
     """The state of the connection retrieved."""
@@ -2086,7 +2360,7 @@ class DescribeConnectionResourceParameters(_SerdeShape):
     For more information, see [Managing service network resource
     associations for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html#connection-private-snra)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 @dataclass(kw_only=True)
@@ -2416,12 +2690,12 @@ class DescribeRuleOutput(_SerdeShape):
     """
     The event pattern. For more information, see [Events and Event
     Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-and-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     schedule_expression: str | None = ...
     """
-    The scheduling expression. For example, \"cron(0 20 * * ? *)\",
-    \"rate(5 minutes)\".
+    The scheduling expression. For example, "cron(0 20 * * ? *)", "rate(5
+    minutes)".
     """
     state: str | None = ...
     """Specifies whether the rule is enabled or disabled."""
@@ -2736,7 +3010,7 @@ class Endpoint(_SerdeShape):
     endpoints, see [Making applications Regional-fault tolerant with global
     endpoints and event
     replication](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
     name: str | None = ...
@@ -2751,8 +3025,8 @@ class Endpoint(_SerdeShape):
     """
     Whether event replication was enabled or disabled for this endpoint. The
     default state is `ENABLED` which means you must supply a `RoleArn`. If
-    you don't have a `RoleArn` or you don't want event replication
-    enabled, set the state to `DISABLED`.
+    you don't have a `RoleArn` or you don't want event replication enabled,
+    set the state to `DISABLED`.
     """
     event_buses: list[EndpointEventBus] | None = ...
     """The event buses being used by the endpoint."""
@@ -2906,7 +3180,7 @@ class HttpParameters(_SerdeShape):
     path_parameter_values: list[str] | None = ...
     """
     The path parameter values to be used to populate API Gateway API or
-    EventBridge ApiDestination path wildcards (\"*\").
+    EventBridge ApiDestination path wildcards ("*").
     """
     header_parameters: dict[str, str] | None = ...
     """
@@ -2925,7 +3199,7 @@ class HttpParametersDict(TypedDict, total=False):
     path_parameter_values: Sequence[str] | None
     """
     The path parameter values to be used to populate API Gateway API or
-    EventBridge ApiDestination path wildcards (\"*\").
+    EventBridge ApiDestination path wildcards ("*").
     """
     header_parameters: Mapping[str, str] | None
     """
@@ -2974,7 +3248,7 @@ class InputTransformer(_SerdeShape):
     JSON path. You can have as many as 100 key-value pairs. You must use
     JSON dot notation, not bracket notation.
 
-    The keys cannot start with \"Amazon Web Services.\"
+    The keys cannot start with "Amazon Web Services."
     """
     input_template: str
     """
@@ -2995,9 +3269,10 @@ class InputTransformer(_SerdeShape):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": "``<instance>`{=html}` is in state ``<status>`{=html}`"`
+    `"InputTemplate": "<instance> is in state <status>"`
 
     `}`
 
@@ -3008,9 +3283,10 @@ class InputTransformer(_SerdeShape):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": "``<instance>`{=html}` is in state \\"``<status>`{=html}`\\""`
+    `"InputTemplate": "<instance> is in state \\"<status>\\""`
 
     `}`
 
@@ -3021,9 +3297,11 @@ class InputTransformer(_SerdeShape):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": '{"myInstance": ``<instance>`{=html}`,"myStatus": "``<instance>`{=html}` is in state \\"``<status>`{=html}`\\""}'`
+    `"InputTemplate": '{"myInstance": <instance>,"myStatus": "<instance> is
+    in state \\"<status>\\""}'`
 
     `}`
     """
@@ -3041,7 +3319,7 @@ class InputTransformerDict(TypedDict, total=False):
     JSON path. You can have as many as 100 key-value pairs. You must use
     JSON dot notation, not bracket notation.
 
-    The keys cannot start with \"Amazon Web Services.\"
+    The keys cannot start with "Amazon Web Services."
     """
     input_template: Required[str]
     """
@@ -3062,9 +3340,10 @@ class InputTransformerDict(TypedDict, total=False):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": "``<instance>`{=html}` is in state ``<status>`{=html}`"`
+    `"InputTemplate": "<instance> is in state <status>"`
 
     `}`
 
@@ -3075,9 +3354,10 @@ class InputTransformerDict(TypedDict, total=False):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": "``<instance>`{=html}` is in state \\"``<status>`{=html}`\\""`
+    `"InputTemplate": "<instance> is in state \\"<status>\\""`
 
     `}`
 
@@ -3088,9 +3368,11 @@ class InputTransformerDict(TypedDict, total=False):
 
     `{`
 
-    `"InputPathsMap": {"instance": "$.detail.instance","status": "$.detail.status"},`
+    `"InputPathsMap": {"instance": "$.detail.instance","status":
+    "$.detail.status"},`
 
-    `"InputTemplate": '{"myInstance": ``<instance>`{=html}`,"myStatus": "``<instance>`{=html}` is in state \\"``<status>`{=html}`\\""}'`
+    `"InputTemplate": '{"myInstance": <instance>,"myStatus": "<instance> is
+    in state \\"<status>\\""}'`
 
     `}`
     """
@@ -3432,7 +3714,7 @@ class ListEndpointsInput(_SerdeShape):
     """
     A value that will return a subset of the endpoints associated with this
     account. For example, `"NamePrefix": "ABC"` will return all endpoints
-    with \"ABC\" in the name.
+    with "ABC" in the name.
     """
     home_region: str | None = ...
     """
@@ -3461,7 +3743,7 @@ class ListEndpointsInputDict(TypedDict, total=False):
     """
     A value that will return a subset of the endpoints associated with this
     account. For example, `"NamePrefix": "ABC"` will return all endpoints
-    with \"ABC\" in the name.
+    with "ABC" in the name.
     """
     home_region: str | None
     """
@@ -4546,10 +4828,11 @@ class PutEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     resources: list[str] | None = ...
     """
@@ -4564,10 +4847,11 @@ class PutEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     detail: str | None = ...
     """
@@ -4576,10 +4860,11 @@ class PutEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     event_bus_name: str | None = ...
     """
@@ -4589,11 +4874,11 @@ class PutEventsRequestEntry(_SerdeShape):
 
     Note:
         If you're using a global endpoint with a custom bus, you can enter
-        either the name or Amazon Resource Name (ARN) of the event bus in either
-        the primary or secondary Region here. EventBridge then determines the
-        corresponding event bus in the other Region based on the endpoint
-        referenced by the `EndpointId`. Specifying the event bus ARN is
-        preferred.
+        either the name or Amazon Resource Name (ARN) of the event bus in
+        either the primary or secondary Region here. EventBridge then
+        determines the corresponding event bus in the other Region based on
+        the endpoint referenced by the `EndpointId`. Specifying the event
+        bus ARN is preferred.
     """
     trace_header: str | None = ...
     """
@@ -4622,10 +4907,11 @@ class PutEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     resources: Sequence[str] | None
     """
@@ -4640,10 +4926,11 @@ class PutEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     detail: str | None
     """
@@ -4652,10 +4939,11 @@ class PutEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     event_bus_name: str | None
     """
@@ -4665,11 +4953,11 @@ class PutEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         If you're using a global endpoint with a custom bus, you can enter
-        either the name or Amazon Resource Name (ARN) of the event bus in either
-        the primary or secondary Region here. EventBridge then determines the
-        corresponding event bus in the other Region based on the endpoint
-        referenced by the `EndpointId`. Specifying the event bus ARN is
-        preferred.
+        either the name or Amazon Resource Name (ARN) of the event bus in
+        either the primary or secondary Region here. EventBridge then
+        determines the corresponding event bus in the other Region based on
+        the endpoint referenced by the `EndpointId`. Specifying the event
+        bus ARN is preferred.
     """
     trace_header: str | None
     """
@@ -4703,18 +4991,18 @@ class PutEventsResultEntry(_SerdeShape):
 
     Retryable errors include:
 
-    - ` `[`InternalFailure`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/CommonErrors.html)` `
+    - ` InternalFailure `
 
       The request processing has failed because of an unknown error,
       exception or failure.
 
-    - ` `[`ThrottlingException`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/CommonErrors.html)` `
+    - ` ThrottlingException `
 
       The request was denied due to request throttling.
 
     Non-retryable errors include:
 
-    - ` `[`AccessDeniedException`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/CommonErrors.html)` `
+    - ` AccessDeniedException `
 
       You do not have sufficient access to perform this action.
 
@@ -4801,10 +5089,11 @@ class PutPartnerEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     resources: list[str] | None = ...
     """
@@ -4819,10 +5108,11 @@ class PutPartnerEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     detail: str | None = ...
     """
@@ -4831,10 +5121,11 @@ class PutPartnerEventsRequestEntry(_SerdeShape):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
 
 class PutPartnerEventsRequestEntryDict(TypedDict, total=False):
@@ -4848,10 +5139,11 @@ class PutPartnerEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     resources: Sequence[str] | None
     """
@@ -4866,10 +5158,11 @@ class PutPartnerEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
     detail: str | None
     """
@@ -4878,10 +5171,11 @@ class PutPartnerEventsRequestEntryDict(TypedDict, total=False):
 
     Note:
         `Detail`, `DetailType`, and `Source` are required for EventBridge to
-        successfully send an event to an event bus. If you include event entries
-        in a request that do not include each of those properties, EventBridge
-        fails that entry. If you submit a request in which *none* of the entries
-        have each of these properties, EventBridge fails the entire request.
+        successfully send an event to an event bus. If you include event
+        entries in a request that do not include each of those properties,
+        EventBridge fails that entry. If you submit a request in which
+        *none* of the entries have each of these properties, EventBridge
+        fails the entire request.
     """
 
 @dataclass(kw_only=True)
@@ -4914,14 +5208,14 @@ class PutPermissionInput(_SerdeShape):
     principal: str | None = ...
     """
     The 12-digit Amazon Web Services account ID that you are permitting to
-    put events to your default event bus. Specify \"*\" to permit any
-    account to put events to your default event bus.
+    put events to your default event bus. Specify "*" to permit any account
+    to put events to your default event bus.
 
-    If you specify \"*\" without specifying `Condition`, avoid creating
-    rules that may match undesirable events. To create more secure rules,
-    make sure that the event pattern for each rule contains an `account`
-    field with a specific account ID from which to receive events. Rules
-    with an account field do not match any events sent from other accounts.
+    If you specify "*" without specifying `Condition`, avoid creating rules
+    that may match undesirable events. To create more secure rules, make
+    sure that the event pattern for each rule contains an `account` field
+    with a specific account ID from which to receive events. Rules with an
+    account field do not match any events sent from other accounts.
     """
     statement_id: str | None = ...
     """
@@ -4943,7 +5237,7 @@ class PutPermissionInput(_SerdeShape):
     in the *Amazon Web Services Organizations User Guide*.
 
     If you specify `Condition` with an Amazon Web Services organization ID,
-    and specify \"*\" as the value for `Principal`, you grant permission to
+    and specify "*" as the value for `Principal`, you grant permission to
     all the accounts in the named organization.
 
     The `Condition` is a JSON string which must contain `Type`, `Key`, and
@@ -4969,14 +5263,14 @@ class PutPermissionInputDict(TypedDict, total=False):
     principal: str | None
     """
     The 12-digit Amazon Web Services account ID that you are permitting to
-    put events to your default event bus. Specify \"*\" to permit any
-    account to put events to your default event bus.
+    put events to your default event bus. Specify "*" to permit any account
+    to put events to your default event bus.
 
-    If you specify \"*\" without specifying `Condition`, avoid creating
-    rules that may match undesirable events. To create more secure rules,
-    make sure that the event pattern for each rule contains an `account`
-    field with a specific account ID from which to receive events. Rules
-    with an account field do not match any events sent from other accounts.
+    If you specify "*" without specifying `Condition`, avoid creating rules
+    that may match undesirable events. To create more secure rules, make
+    sure that the event pattern for each rule contains an `account` field
+    with a specific account ID from which to receive events. Rules with an
+    account field do not match any events sent from other accounts.
     """
     statement_id: str | None
     """
@@ -4998,7 +5292,7 @@ class PutPermissionInputDict(TypedDict, total=False):
     in the *Amazon Web Services Organizations User Guide*.
 
     If you specify `Condition` with an Amazon Web Services organization ID,
-    and specify \"*\" as the value for `Principal`, you grant permission to
+    and specify "*" as the value for `Principal`, you grant permission to
     all the accounts in the named organization.
 
     The `Condition` is a JSON string which must contain `Type`, `Key`, and
@@ -5031,14 +5325,14 @@ class PutRuleInput(_SerdeShape):
     """The name of the rule that you are creating or updating."""
     schedule_expression: str | None = ...
     """
-    The scheduling expression. For example, \"cron(0 20 * * ? *)\" or
-    \"rate(5 minutes)\".
+    The scheduling expression. For example, "cron(0 20 * * ? *)" or "rate(5
+    minutes)".
     """
     event_pattern: str | None = ...
     """
     The event pattern. For more information, see [Amazon EventBridge event
     patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     state: str | None = ...
     """
@@ -5061,18 +5355,20 @@ class PutRuleInput(_SerdeShape):
       are performed on resources in your Amazon Web Services account. These
       are also known as control plane operations. For more information, see
       [Logging management
-      events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
+    events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
       in the *CloudTrail User Guide*, and [Filtering management events from
       Amazon Web Services
-      services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
-      in the Amazon EventBridge User Guide .
+    services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
+      in the
+
+      **Amazon EventBridge User Guide** .
 
       This value is only valid for rules on the
-      [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
+    [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
       event bus or [custom event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
       It does not apply to [partner event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
     """
     description: str | None = ...
     """A description of the rule."""
@@ -5080,8 +5376,8 @@ class PutRuleInput(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the IAM role associated with the rule.
 
-    If you're setting an event bus in another account as the target and
-    that account granted permission to your account through an organization
+    If you're setting an event bus in another account as the target and that
+    account granted permission to your account through an organization
     instead of directly by the account ID, you must specify a `RoleArn` with
     proper permissions in the `Target` structure, instead of here in this
     parameter.
@@ -5101,14 +5397,14 @@ class PutRuleInputDict(TypedDict, total=False):
     """The name of the rule that you are creating or updating."""
     schedule_expression: str | None
     """
-    The scheduling expression. For example, \"cron(0 20 * * ? *)\" or
-    \"rate(5 minutes)\".
+    The scheduling expression. For example, "cron(0 20 * * ? *)" or "rate(5
+    minutes)".
     """
     event_pattern: str | None
     """
     The event pattern. For more information, see [Amazon EventBridge event
     patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     state: str | None
     """
@@ -5131,18 +5427,20 @@ class PutRuleInputDict(TypedDict, total=False):
       are performed on resources in your Amazon Web Services account. These
       are also known as control plane operations. For more information, see
       [Logging management
-      events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
+    events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
       in the *CloudTrail User Guide*, and [Filtering management events from
       Amazon Web Services
-      services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
-      in the Amazon EventBridge User Guide .
+    services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
+      in the
+
+      **Amazon EventBridge User Guide** .
 
       This value is only valid for rules on the
-      [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
+    [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
       event bus or [custom event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
       It does not apply to [partner event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
     """
     description: str | None
     """A description of the rule."""
@@ -5150,8 +5448,8 @@ class PutRuleInputDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the IAM role associated with the rule.
 
-    If you're setting an event bus in another account as the target and
-    that account granted permission to your account through an organization
+    If you're setting an event bus in another account as the target and that
+    account granted permission to your account through an organization
     instead of directly by the account ID, you must specify a `RoleArn` with
     proper permissions in the `Target` structure, instead of here in this
     parameter.
@@ -5606,7 +5904,7 @@ class Rule(_SerdeShape):
     The event pattern of the rule. For more information, see [Events and
     Event
     Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-and-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     state: str | None = ...
     """
@@ -5629,26 +5927,28 @@ class Rule(_SerdeShape):
       are performed on resources in your Amazon Web Services account. These
       are also known as control plane operations. For more information, see
       [Logging management
-      events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
+    events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events)
       in the *CloudTrail User Guide*, and [Filtering management events from
       Amazon Web Services
-      services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
-      in the Amazon EventBridge User Guide .
+    services](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-cloudtrail)
+      in the
+
+      **Amazon EventBridge User Guide** .
 
       This value is only valid for rules on the
-      [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
+    [default](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is-how-it-works-concepts.html#eb-bus-concepts-buses)
       event bus or [custom event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html).
       It does not apply to [partner event
-      buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
+    buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).
     """
     description: str | None = ...
     """The description of the rule."""
     schedule_expression: str | None = ...
     """
-    The scheduling expression. For example, \"cron(0 20 * * ? *)\",
-    \"rate(5 minutes)\". For more information, see [Creating an Amazon
-    EventBridge rule that runs on a
+    The scheduling expression. For example, "cron(0 20 * * ? *)", "rate(5
+    minutes)". For more information, see [Creating an Amazon EventBridge
+    rule that runs on a
     schedule](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html).
     """
     role_arn: str | None = ...
@@ -5656,8 +5956,8 @@ class Rule(_SerdeShape):
     The Amazon Resource Name (ARN) of the role that is used for target
     invocation.
 
-    If you're setting an event bus in another account as the target and
-    that account granted permission to your account through an organization
+    If you're setting an event bus in another account as the target and that
+    account granted permission to your account through an organization
     instead of directly by the account ID, you must specify a `RoleArn` with
     proper permissions in the `Target` structure, instead of here in this
     parameter.
@@ -6036,9 +6336,9 @@ class Target(_SerdeShape):
     If you specify an API Gateway API or EventBridge ApiDestination as a
     target, you can use this parameter to specify headers, path parameters,
     and query string keys/values as part of your target invoking request. If
-    you're using ApiDestinations, the corresponding Connection can also
-    have these values configured. In case of any conflicting keys, values
-    from the Connection take precedence.
+    you're using ApiDestinations, the corresponding Connection can also have
+    these values configured. In case of any conflicting keys, values from
+    the Connection take precedence.
     """
     redshift_data_parameters: RedshiftDataParameters | None = ...
     """
@@ -6150,9 +6450,9 @@ class TargetDict(TypedDict, total=False):
     If you specify an API Gateway API or EventBridge ApiDestination as a
     target, you can use this parameter to specify headers, path parameters,
     and query string keys/values as part of your target invoking request. If
-    you're using ApiDestinations, the corresponding Connection can also
-    have these values configured. In case of any conflicting keys, values
-    from the Connection take precedence.
+    you're using ApiDestinations, the corresponding Connection can also have
+    these values configured. In case of any conflicting keys, values from
+    the Connection take precedence.
     """
     redshift_data_parameters: RedshiftDataParameters | RedshiftDataParametersDict | None
     """
@@ -6195,7 +6495,7 @@ class TestEventPatternInput(_SerdeShape):
     """
     The event pattern. For more information, see [Events and Event
     Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-and-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     event: str | None = ...
     """
@@ -6205,17 +6505,11 @@ class TestEventPatternInput(_SerdeShape):
     and the following fields are mandatory:
 
     - `id`
-
     - `account`
-
     - `source`
-
     - `time`
-
     - `region`
-
     - `resources`
-
     - `detail-type`
     """
 
@@ -6226,7 +6520,7 @@ class TestEventPatternInputDict(TypedDict, total=False):
     """
     The event pattern. For more information, see [Events and Event
     Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-and-event-patterns.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     event: Required[str]
     """
@@ -6236,17 +6530,11 @@ class TestEventPatternInputDict(TypedDict, total=False):
     and the following fields are mandatory:
 
     - `id`
-
     - `account`
-
     - `source`
-
     - `time`
-
     - `region`
-
     - `resources`
-
     - `detail-type`
     """
 
@@ -6391,12 +6679,13 @@ class UpdateArchiveInput(_SerdeShape):
     in the *Key Management Service Developer Guide*.
 
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
 
@@ -6426,12 +6715,13 @@ class UpdateArchiveInputDict(TypedDict, total=False):
     in the *Key Management Service Developer Guide*.
 
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
 
@@ -6494,7 +6784,7 @@ class UpdateConnectionAuthRequestParameters(_SerdeShape):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 class UpdateConnectionAuthRequestParametersDict(TypedDict, total=False):
@@ -6531,7 +6821,7 @@ class UpdateConnectionAuthRequestParametersDict(TypedDict, total=False):
 
     For more information, see [Authorization methods for
     connections](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
 
 @dataclass(kw_only=True)
@@ -6576,7 +6866,7 @@ class UpdateConnectionInput(_SerdeShape):
 
     For more information, see [Connecting to private
     APIs](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     kms_key_identifier: str | None = ...
     """
@@ -6617,7 +6907,7 @@ class UpdateConnectionInputDict(TypedDict, total=False):
 
     For more information, see [Connecting to private
     APIs](https://docs.aws.amazon.com/eventbridge/latest/userguide/connection-private.html)
-    in the Amazon EventBridge User Guide .
+    in the **Amazon EventBridge User Guide** .
     """
     kms_key_identifier: str | None
     """
@@ -6825,26 +7115,24 @@ class UpdateEventBusInput(_SerdeShape):
         Schema discovery is not supported for event buses encrypted using a
         customer managed key. EventBridge returns an error if:
 
-        - You call
-        ` `[`CreateDiscoverer`](https://docs.aws.amazon.com/eventbridge/latest/schema-reference/v1-discoverers.html#CreateDiscoverer)` `
-        on an event bus set to use a customer managed key for encryption.
+        - You call ` CreateDiscoverer ` on an event bus set to use a
+          customer managed key for encryption.
+        - You call ` UpdatedEventBus ` to set a customer managed key on an
+          event bus with schema discovery enabled.
 
-        - You call
-        ` `[`UpdatedEventBus`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UpdatedEventBus.html)` `
-        to set a customer managed key on an event bus with schema discovery
-        enabled.
-
-        To enable schema discovery on an event bus, choose to use an Amazon Web
-        Services owned key. For more information, see [Encrypting
-        events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
+        To enable schema discovery on an event bus, choose to use an Amazon
+        Web Services owned key. For more information, see [Encrypting
+    events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
         in the *Amazon EventBridge User Guide*.
+
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
     description: str | None = ...
@@ -6892,26 +7180,24 @@ class UpdateEventBusInputDict(TypedDict, total=False):
         Schema discovery is not supported for event buses encrypted using a
         customer managed key. EventBridge returns an error if:
 
-        - You call
-        ` `[`CreateDiscoverer`](https://docs.aws.amazon.com/eventbridge/latest/schema-reference/v1-discoverers.html#CreateDiscoverer)` `
-        on an event bus set to use a customer managed key for encryption.
+        - You call ` CreateDiscoverer ` on an event bus set to use a
+          customer managed key for encryption.
+        - You call ` UpdatedEventBus ` to set a customer managed key on an
+          event bus with schema discovery enabled.
 
-        - You call
-        ` `[`UpdatedEventBus`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UpdatedEventBus.html)` `
-        to set a customer managed key on an event bus with schema discovery
-        enabled.
-
-        To enable schema discovery on an event bus, choose to use an Amazon Web
-        Services owned key. For more information, see [Encrypting
-        events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
+        To enable schema discovery on an event bus, choose to use an Amazon
+        Web Services owned key. For more information, see [Encrypting
+    events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html)
         in the *Amazon EventBridge User Guide*.
+
     Warning:
-        If you have specified that EventBridge use a customer managed key for
-        encrypting the source event bus, we strongly recommend you also specify
-        a customer managed key for any archives for the event bus as well.
+        If you have specified that EventBridge use a customer managed key
+        for encrypting the source event bus, we strongly recommend you also
+        specify a customer managed key for any archives for the event bus as
+        well.
 
         For more information, see [Encrypting
-        archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
+    archives](https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html)
         in the *Amazon EventBridge User Guide*.
     """
     description: str | None

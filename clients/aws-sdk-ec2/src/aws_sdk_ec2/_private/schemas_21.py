@@ -81,14 +81,12 @@ _ipv_ = "ipv6"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _FAILED = "FAILED"
 _ASCI = "ApplicationStatusCheckId"
 _DOI = "DhcpOptionsId"
 _sU = "smithy.api#Unit"
 _CAe = "CertificateArn"
 _ACTIVE = "ACTIVE"
-_smith = "smithy.api#sensitive"
 _VGI = "VpnGatewayId"
 _SUBMITTED = "SUBMITTED"
 _subm = "submitted"
@@ -116,7 +114,7 @@ _cCo = "coipCidr"
 _CP = "CoipPool"
 _cP = "coipPool"
 _GT = "GatewayType"
-_i_________________________________________________________________________ = "ipsec_1"
+_i_________________________________________________________________________________________ = "ipsec_1"
 _ips = "ipsec.1"
 _BA = "BgpAsn"
 _DNe = "DeviceName"
@@ -396,6 +394,7 @@ _FNIDS = "FLEET_NOT_IN_DELETABLE_STATE"
 _fNIDS = "fleetNotInDeletableState"
 _DFE = "DeleteFleetError"
 _DFEI = "DeleteFleetErrorItem"
+_DFES = "DeleteFleetErrorSet"
 _DFO = "DeleteFleetsOutput"
 _cDFRo = "com.amazonaws.ec2#DeleteFleetsResult"
 _SFD = "SuccessfulFleetDeletions"
@@ -405,13 +404,17 @@ _UFD = "UnsuccessfulFleetDeletions"
 _UFDS = "UnsuccessfulFleetDeletionSet"
 _uFDS = "unsuccessfulFleetDeletionSet"
 _DFe = "DeleteFleets"
+_VFLI = "VpcFlowLogId"
+_FLIL = "FlowLogIdList"
 
 GATEWAY_TYPE: StaticSchema = (
     14,
     n0,
     _GT,
     0,
-    (_i_________________________________________________________________________,),
+    (
+        _i_________________________________________________________________________________________,
+    ),
     ((-1, {_sV: _ips}),),
 )
 
@@ -1564,7 +1567,7 @@ DELETE_FLEETS_INPUT: StaticSchema = (
     (_DR, _FIle, _TIe),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (FLEET_ID_SET, {_sN: _FIl, _sO: None, _smi: None}),
+        (FLEET_ID_SET, {_sO: None, _sN: _FIl, _smi: None}),
         (lambda: schemas.BOOLEAN, {_sO: None, _smi: None}),
     ),
 )
@@ -1577,7 +1580,7 @@ DELETE_FLEETS_OUTPUT: StaticSchema = (
     (_SFD, _UFD),
     (
         (lambda: DELETE_FLEET_SUCCESS_SET, {_aQN: _SFDS, _sN: _sFDS}),
-        (lambda: schemas.DELETE_FLEET_ERROR_SET, {_aQN: _UFDS, _sN: _uFDS}),
+        (lambda: DELETE_FLEET_ERROR_SET, {_aQN: _UFDS, _sN: _uFDS}),
     ),
 )
 
@@ -1661,4 +1664,24 @@ DELETE_FLEET_ERROR_ITEM: StaticSchema = (
         (DELETE_FLEET_ERROR, {_aQN: _E, _sN: _er}),
         (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
     ),
+)
+
+DELETE_FLEET_ERROR_SET: StaticSchema = (
+    16,
+    n0,
+    _DFES,
+    0,
+    (_me,),
+    ((DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
+)
+
+VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
+
+FLOW_LOG_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _FLIL,
+    0,
+    (_me,),
+    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
 )

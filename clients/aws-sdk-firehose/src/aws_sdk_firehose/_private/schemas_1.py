@@ -13,7 +13,6 @@ _CWLO = "CloudWatchLoggingOptions"
 _E = "Enabled"
 _sV = "smithy.api#enumValue"
 _CFo = "CompressionFormat"
-_s = "smithy.api#required"
 _m = "member"
 _T = "Type"
 _PC = "ProcessingConfiguration"
@@ -157,7 +156,6 @@ _HEBIIS = "HttpEndpointBufferingIntervalInSeconds"
 _HEBSIMB = "HttpEndpointBufferingSizeInMBs"
 _HEBH = "HttpEndpointBufferingHints"
 _HEAK = "HttpEndpointAccessKey"
-_smi = "smithy.api#sensitive"
 _HEN = "HttpEndpointName"
 _HEU = "HttpEndpointUrl"
 _HEC = "HttpEndpointConfiguration"
@@ -210,6 +208,7 @@ _RSBM = "RedshiftS3BackupMode"
 _Us = "Username"
 _RDC = "RedshiftDestinationConfiguration"
 _SAU = "SnowflakeAccountUrl"
+_SBIIS = "SnowflakeBufferingIntervalInSeconds"
 
 BOOLEAN_OBJECT: StaticSchema = (2, n0, _BO, 0)
 
@@ -939,3 +938,5 @@ REDSHIFT_DESTINATION_CONFIGURATION: StaticSchema = (
 )
 
 SNOWFLAKE_ACCOUNT_URL: StaticSchema = (3, n0, _SAU, 4)
+
+SNOWFLAKE_BUFFERING_INTERVAL_IN_SECONDS: StaticSchema = (7, n0, _SBIIS, 0)

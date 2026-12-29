@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "64e6216912a971bde099018f6239ac6ff6957d87e15f577b17f4e8ecba140a20",
+    "pyproject.toml": "02c9f224ed41909eb4d4981eb5bbb591c31fc6961f8d5775fb999d0f9e0aa35d",
+    "src/aws_sdk_credentialbroker_control/__init__.py": "a392e7603213833290f0492d3ef60707a8beb44f73c2e9fb84613d6ab5201748",
+    "src/aws_sdk_credentialbroker_control/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_credentialbroker_control/_private/endpoints.py": "e8df4dad50d9ee3c8ed8c5a5c9f83bf782f0b23b4b00dca61bfde8aaed8f20fe",
+    "src/aws_sdk_credentialbroker_control/_private/schemas.py": "ac8ede38318276df9d25e106187fc8b7d9ecea1634bdcdefa9b73240427fbbd2",
+    "src/aws_sdk_credentialbroker_control/_private/schemas_0.py": "a3076dc106b33278776a3d3531a9371f4484b4838f6e7bb31d81868f929de847",
+    "src/aws_sdk_credentialbroker_control/_private/schemas_1.py": "91327399a45e1d3284fbba5c21bf5b5cb21fa8a8191af5b6a63f21d46b10311e",
+    "src/aws_sdk_credentialbroker_control/aio/__init__.py": "32c85d30e41560279b1d48ae11c34a60bbd9d4b6427c520e08cb7f354a640bb6",
+    "src/aws_sdk_credentialbroker_control/aio/client.py": "3a8f00f6835c13dd02f11504f605657a8764f758092be5994c34a488af10345d",
+    "src/aws_sdk_credentialbroker_control/aio/config.py": "ba953adca0aa41a781108d6f8a86b449e6e149113b560b95cc39507d8637e8c4",
+    "src/aws_sdk_credentialbroker_control/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_credentialbroker_control/client.py": "cbd503ca5754e1cfaa27d9934e85fd71564a45668a7326b98a9b8a3d47de7a4b",
+    "src/aws_sdk_credentialbroker_control/config.py": "aca1651c20b0fb4ea0846e547a72c953bbe937e35c23a746124953af535b02e9",
+    "src/aws_sdk_credentialbroker_control/models.py": "e9cc162fbf6640c8fb6a29ea3694347f483d84df52568a061f21e555c9ee0ab1",
+    "src/aws_sdk_credentialbroker_control/models.pyi": "bbb60e75cc98f638c0da8c8878f65a7ccb359c890249f4b53ef7e17d988ba212",
+    "src/aws_sdk_credentialbroker_control/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "b421d23930e67108cd7c1ca23e440dfa4617dd981d3425461603d330aad8250c",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "859428a2a1c24a1e364bc8f1fa18267fe43e2c7303095eeb6bc8c591347fbb16",
+    "tests/smoke/test_smoke.py": "04830d871c6478b189aff68705a868542ccbe04f35976876ecad279eeab8a9a7",
+    "tests/test_endpoints.py": "0f08dad93fe2f930fc26f01a204a1195f45705261136858b690325d51bcf9e78",
+    "tests/test_model_conformance.py": "191f2f29a8428264a7d467e774b31fa54be2ed18d0ff6d09da85f330bd35080b",
+    "tests/test_restjson_protocol.py": "941e2b1f46fd3940dc64f846d61a2fee20dfea7a61399c6139fe6b162ae10410"
+  },
+  "version": 1
+}

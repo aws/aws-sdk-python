@@ -131,22 +131,17 @@ class DescribeBulkImportJobOutput(_SerdeShape):
     """
     The status of the bulk import job can be one of following values:
 
-    - `PENDING` -- IoT SiteWise is waiting for the current bulk import job
-      to finish.
-
-    - `CANCELLED` -- The bulk import job has been canceled.
-
-    - `RUNNING` -- IoT SiteWise is processing your request to import your
+    - `PENDING` – IoT SiteWise is waiting for the current bulk import job to
+      finish.
+    - `CANCELLED` – The bulk import job has been canceled.
+    - `RUNNING` – IoT SiteWise is processing your request to import your
       data from Amazon S3.
-
-    - `COMPLETED` -- IoT SiteWise successfully completed your request to
+    - `COMPLETED` – IoT SiteWise successfully completed your request to
       import data from Amazon S3.
-
-    - `FAILED` -- IoT SiteWise couldn't process your request to import data
+    - `FAILED` – IoT SiteWise couldn't process your request to import data
       from Amazon S3. You can use logs saved in the specified error report
       location in Amazon S3 to troubleshoot issues.
-
-    - `COMPLETED_WITH_FAILURES` -- IoT SiteWise completed your request to
+    - `COMPLETED_WITH_FAILURES` – IoT SiteWise completed your request to
       import data from Amazon S3 with errors. You can use logs saved in the
       specified error report location in Amazon S3 to troubleshoot issues.
     """
@@ -162,9 +157,8 @@ class DescribeBulkImportJobOutput(_SerdeShape):
     can specify up to 100 files for each bulk import job. Each file supports
     the following size limits:
 
-    - Parquet files -- Up to 256 MiB.
-
-    - Other file formats -- Up to 5 GiB.
+    - Parquet files – Up to 256 MiB.
+    - Other file formats – Up to 5 GiB.
     """
     error_report_location: ErrorReportLocation
     """
@@ -650,7 +644,6 @@ class DescribeExecutionOutput(_SerdeShape):
       includes performance metrics that help you compare different versions
       of your anomaly detection models. These metrics provide insights into
       the model's performance during the training process.
-
     - The inference action (Amazon Web
       Services/ANOMALY_DETECTION_INFERENCE), includes information about the
       results of executing your anomaly detection models. This helps you
@@ -714,13 +707,9 @@ class DescribeGatewayCapabilityConfigurationOutput(_SerdeShape):
     sync status can be one of the following:
 
     - `IN_SYNC` - The gateway is running with the latest configuration.
-
     - `OUT_OF_SYNC` - The gateway hasn't received the latest configuration.
-
     - `SYNC_FAILED` - The gateway rejected the latest configuration.
-
     - `UNKNOWN` - The gateway hasn't reported its sync status.
-
     - `NOT_APPLICABLE` - The gateway doesn't support this capability. This
       is most common when integrating partner data sources, because the data
       integration is handled externally by the partner.
@@ -1237,10 +1226,9 @@ class DescribeStorageConfigurationOutput(_SerdeShape):
     The storage tier that you specified for your data. The `storageType`
     parameter can be one of the following values:
 
-    - `SITEWISE_DEFAULT_STORAGE` -- IoT SiteWise saves your data into the
-      hot tier. The hot tier is a service-managed database.
-
-    - `MULTI_LAYER_STORAGE` -- IoT SiteWise saves your data in both the cold
+    - `SITEWISE_DEFAULT_STORAGE` – IoT SiteWise saves your data into the hot
+      tier. The hot tier is a service-managed database.
+    - `MULTI_LAYER_STORAGE` – IoT SiteWise saves your data in both the cold
       tier and the hot tier. The cold tier is a customer-managed Amazon S3
       bucket.
     """
@@ -1252,14 +1240,14 @@ class DescribeStorageConfigurationOutput(_SerdeShape):
     aren't associated with asset properties. The `disassociatedDataStorage`
     can be one of the following values:
 
-    - `ENABLED` -- IoT SiteWise accepts time series that aren't associated
+    - `ENABLED` – IoT SiteWise accepts time series that aren't associated
       with asset properties.
 
       Warning:
-        After the `disassociatedDataStorage` is enabled, you can't disable
-        it.
+          After the `disassociatedDataStorage` is enabled, you can't disable
+          it.
 
-    - `DISABLED` -- IoT SiteWise doesn't accept time series (data streams)
+    - `DISABLED` – IoT SiteWise doesn't accept time series (data streams)
       that aren't associated with asset properties.
 
     For more information, see [Data
@@ -2159,9 +2147,7 @@ class ExecuteQueryInput(_SerdeShape):
     The maximum number of results to return at one time.
 
     - Minimum is 1
-
     - Maximum is 20000
-
     - Default is 20000
     """
     client_token: str | None = ...
@@ -2185,9 +2171,7 @@ class ExecuteQueryInputDict(TypedDict, total=False):
     The maximum number of results to return at one time.
 
     - Minimum is 1
-
     - Maximum is 20000
-
     - Default is 20000
     """
     client_token: str | None
@@ -2518,13 +2502,9 @@ class GatewayCapabilitySummary(_SerdeShape):
     sync status can be one of the following:
 
     - `IN_SYNC` - The gateway is running with the latest configuration.
-
     - `OUT_OF_SYNC` - The gateway hasn't received the latest configuration.
-
     - `SYNC_FAILED` - The gateway rejected the latest configuration.
-
     - `UNKNOWN` - The gateway hasn't reported its sync status.
-
     - `NOT_APPLICABLE` - The gateway doesn't support this capability. This
       is most common when integrating partner data sources, because the data
       integration is handled externally by the partner.
@@ -2652,7 +2632,6 @@ class GetAssetPropertyAggregatesInput(_SerdeShape):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 1 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 2500.
     """
@@ -2702,7 +2681,6 @@ class GetAssetPropertyAggregatesInputDict(TypedDict, total=False):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 1 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 2500.
     """
@@ -2768,7 +2746,6 @@ class GetAssetPropertyValueHistoryInput(_SerdeShape):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 4 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 20000.
     """
@@ -2814,7 +2791,6 @@ class GetAssetPropertyValueHistoryInputDict(TypedDict, total=False):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 4 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 20000.
     """
@@ -3016,7 +2992,7 @@ class GetInterpolatedAssetPropertyValuesInput(_SerdeShape):
 
     Valid values: `LINEAR_INTERPOLATION | LOCF_INTERPOLATION`
 
-    - `LINEAR_INTERPOLATION` -- Estimates missing data using [linear
+    - `LINEAR_INTERPOLATION` – Estimates missing data using [linear
       interpolation](https://en.wikipedia.org/wiki/Linear_interpolation).
 
       For example, you can use this operation to return the interpolated
@@ -3025,7 +3001,7 @@ class GetInterpolatedAssetPropertyValuesInput(_SerdeShape):
       SiteWise returns the first interpolated value on July 2, 2021, at 9
       AM, the second interpolated value on July 3, 2021, at 9 AM, and so on.
 
-    - `LOCF_INTERPOLATION` -- Estimates missing data using last observation
+    - `LOCF_INTERPOLATION` – Estimates missing data using last observation
       carried forward interpolation
 
       If no data point is found for an interval, IoT SiteWise returns the
@@ -3049,12 +3025,12 @@ class GetInterpolatedAssetPropertyValuesInput(_SerdeShape):
     the interval and the end time plus the interval.
 
     Note:
-        - If you specify a value for the `intervalWindowInSeconds` parameter,
-        the value for the `type` parameter must be `LINEAR_INTERPOLATION`.
-
+        - If you specify a value for the `intervalWindowInSeconds`
+          parameter, the value for the `type` parameter must be
+          `LINEAR_INTERPOLATION`.
         - If a data point isn't found during the specified query window, IoT
-        SiteWise won't return an interpolated value for the interval. This
-        indicates that there's a gap in the ingested data points.
+          SiteWise won't return an interpolated value for the interval. This
+          indicates that there's a gap in the ingested data points.
 
     For example, you can get the interpolated temperature values for a wind
     turbine every 24 hours over a duration of 7 days. If the interpolation
@@ -3119,7 +3095,7 @@ class GetInterpolatedAssetPropertyValuesInputDict(TypedDict, total=False):
 
     Valid values: `LINEAR_INTERPOLATION | LOCF_INTERPOLATION`
 
-    - `LINEAR_INTERPOLATION` -- Estimates missing data using [linear
+    - `LINEAR_INTERPOLATION` – Estimates missing data using [linear
       interpolation](https://en.wikipedia.org/wiki/Linear_interpolation).
 
       For example, you can use this operation to return the interpolated
@@ -3128,7 +3104,7 @@ class GetInterpolatedAssetPropertyValuesInputDict(TypedDict, total=False):
       SiteWise returns the first interpolated value on July 2, 2021, at 9
       AM, the second interpolated value on July 3, 2021, at 9 AM, and so on.
 
-    - `LOCF_INTERPOLATION` -- Estimates missing data using last observation
+    - `LOCF_INTERPOLATION` – Estimates missing data using last observation
       carried forward interpolation
 
       If no data point is found for an interval, IoT SiteWise returns the
@@ -3152,12 +3128,12 @@ class GetInterpolatedAssetPropertyValuesInputDict(TypedDict, total=False):
     the interval and the end time plus the interval.
 
     Note:
-        - If you specify a value for the `intervalWindowInSeconds` parameter,
-        the value for the `type` parameter must be `LINEAR_INTERPOLATION`.
-
+        - If you specify a value for the `intervalWindowInSeconds`
+          parameter, the value for the `type` parameter must be
+          `LINEAR_INTERPOLATION`.
         - If a data point isn't found during the specified query window, IoT
-        SiteWise won't return an interpolated value for the interval. This
-        indicates that there's a gap in the ingested data points.
+          SiteWise won't return an interpolated value for the interval. This
+          indicates that there's a gap in the ingested data points.
 
     For example, you can get the interpolated temperature values for a wind
     turbine every 24 hours over a duration of 7 days. If the interpolation
@@ -3439,9 +3415,9 @@ class IAMUserIdentity(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If you delete the IAM user, access policies that contain this identity
-        include an empty `arn`. You can delete the access policy for the IAM
-        user that no longer exists.
+        If you delete the IAM user, access policies that contain this
+        identity include an empty `arn`. You can delete the access policy
+        for the IAM user that no longer exists.
     """
 
 class IAMUserIdentityDict(TypedDict, total=False):
@@ -3454,9 +3430,9 @@ class IAMUserIdentityDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If you delete the IAM user, access policies that contain this identity
-        include an empty `arn`. You can delete the access policy for the IAM
-        user that no longer exists.
+        If you delete the IAM user, access policies that contain this
+        identity include an empty `arn`. You can delete the access policy
+        for the IAM user that no longer exists.
     """
 
 @dataclass(kw_only=True)
@@ -3465,10 +3441,11 @@ class Identity(_SerdeShape):
     Contains an identity that can access an IoT SiteWise Monitor resource.
 
     Note:
-        Currently, you can't use Amazon Web Services API operations to retrieve
-        IAM Identity Center identity IDs. You can find the IAM Identity Center
-        identity IDs in the URL of user and group pages in the [IAM Identity
-        Center console](https://console.aws.amazon.com/singlesignon).
+        Currently, you can't use Amazon Web Services API operations to
+        retrieve IAM Identity Center identity IDs. You can find the IAM
+        Identity Center identity IDs in the URL of user and group pages in
+        the [IAM Identity Center
+        console](https://console.aws.amazon.com/singlesignon).
     """
 
     user: UserIdentity | None = ...
@@ -3503,7 +3480,6 @@ class Image(_SerdeShape):
     Contains an image that is one of the following:
 
     - An image file. Choose this option to upload a new image.
-
     - The ID of an existing image. Choose this option to keep an existing
       image.
     """
@@ -3747,22 +3723,17 @@ class JobSummary(_SerdeShape):
     """
     The status of the bulk import job can be one of following values:
 
-    - `PENDING` -- IoT SiteWise is waiting for the current bulk import job
-      to finish.
-
-    - `CANCELLED` -- The bulk import job has been canceled.
-
-    - `RUNNING` -- IoT SiteWise is processing your request to import your
+    - `PENDING` – IoT SiteWise is waiting for the current bulk import job to
+      finish.
+    - `CANCELLED` – The bulk import job has been canceled.
+    - `RUNNING` – IoT SiteWise is processing your request to import your
       data from Amazon S3.
-
-    - `COMPLETED` -- IoT SiteWise successfully completed your request to
+    - `COMPLETED` – IoT SiteWise successfully completed your request to
       import data from Amazon S3.
-
-    - `FAILED` -- IoT SiteWise couldn't process your request to import data
+    - `FAILED` – IoT SiteWise couldn't process your request to import data
       from Amazon S3. You can use logs saved in the specified error report
       location in Amazon S3 to troubleshoot issues.
-
-    - `COMPLETED_WITH_FAILURES` -- IoT SiteWise completed your request to
+    - `COMPLETED_WITH_FAILURES` – IoT SiteWise completed your request to
       import data from Amazon S3 with errors. You can use logs saved in the
       specified error report location in Amazon S3 to troubleshoot issues.
     """
@@ -4102,10 +4073,9 @@ class ListAssetModelPropertiesInput(_SerdeShape):
     Filters the requested list of asset model properties. You can choose one
     of the following options:
 
-    - `ALL` -- The list includes all asset model properties for a given
-      asset model ID.
-
-    - `BASE` -- The list includes only base asset model properties for a
+    - `ALL` – The list includes all asset model properties for a given asset
+      model ID.
+    - `BASE` – The list includes only base asset model properties for a
       given asset model ID.
 
     Default: `BASE`
@@ -4142,10 +4112,9 @@ class ListAssetModelPropertiesInputDict(TypedDict, total=False):
     Filters the requested list of asset model properties. You can choose one
     of the following options:
 
-    - `ALL` -- The list includes all asset model properties for a given
-      asset model ID.
-
-    - `BASE` -- The list includes only base asset model properties for a
+    - `ALL` – The list includes all asset model properties for a given asset
+      model ID.
+    - `BASE` – The list includes only base asset model properties for a
       given asset model ID.
 
     Default: `BASE`
@@ -4190,14 +4159,12 @@ class ListAssetModelsInput(_SerdeShape):
     The type of asset model. If you don't provide an `assetModelTypes`, all
     types of asset models are returned.
 
-    - **ASSET_MODEL** -- An asset model that you can use to create assets.
+    - **ASSET_MODEL** – An asset model that you can use to create assets.
       Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
-
-    - **INTERFACE** -- An interface is a type of model that defines a
+    - **INTERFACE** – An interface is a type of model that defines a
       standard structure that can be applied to different asset models.
     """
     next_token: str | None = ...
@@ -4225,14 +4192,12 @@ class ListAssetModelsInputDict(TypedDict, total=False):
     The type of asset model. If you don't provide an `assetModelTypes`, all
     types of asset models are returned.
 
-    - **ASSET_MODEL** -- An asset model that you can use to create assets.
+    - **ASSET_MODEL** – An asset model that you can use to create assets.
       Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
-
-    - **INTERFACE** -- An interface is a type of model that defines a
+    - **INTERFACE** – An interface is a type of model that defines a
       standard structure that can be applied to different asset models.
     """
     next_token: str | None
@@ -4299,10 +4264,9 @@ class ListAssetPropertiesInput(_SerdeShape):
     Filters the requested list of asset properties. You can choose one of
     the following options:
 
-    - `ALL` -- The list includes all asset properties for a given asset
-      model ID.
-
-    - `BASE` -- The list includes only base asset properties for a given
+    - `ALL` – The list includes all asset properties for a given asset model
+      ID.
+    - `BASE` – The list includes only base asset properties for a given
       asset model ID.
 
     Default: `BASE`
@@ -4331,10 +4295,9 @@ class ListAssetPropertiesInputDict(TypedDict, total=False):
     Filters the requested list of asset properties. You can choose one of
     the following options:
 
-    - `ALL` -- The list includes all asset properties for a given asset
-      model ID.
-
-    - `BASE` -- The list includes only base asset properties for a given
+    - `ALL` – The list includes all asset properties for a given asset model
+      ID.
+    - `BASE` – The list includes only base asset properties for a given
       asset model ID.
 
     Default: `BASE`
@@ -4379,7 +4342,7 @@ class ListAssetRelationshipsInput(_SerdeShape):
     The type of traversal to use to identify asset relationships. Choose the
     following option:
 
-    - `PATH_TO_ROOT` -- Identify the asset's parent assets up to the root
+    - `PATH_TO_ROOT` – Identify the asset's parent assets up to the root
       asset. The asset that you specify in `assetId` is the first result in
       the list of `assetRelationshipSummaries`, and the root asset is the
       last result.
@@ -4405,7 +4368,7 @@ class ListAssetRelationshipsInputDict(TypedDict, total=False):
     The type of traversal to use to identify asset relationships. Choose the
     following option:
 
-    - `PATH_TO_ROOT` -- Identify the asset's parent assets up to the root
+    - `PATH_TO_ROOT` – Identify the asset's parent assets up to the root
       asset. The asset that you specify in `assetId` is the first result in
       the list of `assetRelationshipSummaries`, and the root asset is the
       last result.
@@ -4465,10 +4428,9 @@ class ListAssetsInput(_SerdeShape):
     The filter for the requested list of assets. Choose one of the following
     options:
 
-    - `ALL` -- The list includes all assets for a given asset model ID. The
+    - `ALL` – The list includes all assets for a given asset model ID. The
       `assetModelId` parameter is required if you filter by `ALL`.
-
-    - `TOP_LEVEL` -- The list includes only top-level assets in the asset
+    - `TOP_LEVEL` – The list includes only top-level assets in the asset
       hierarchy tree.
 
     Default: `ALL`
@@ -4500,10 +4462,9 @@ class ListAssetsInputDict(TypedDict, total=False):
     The filter for the requested list of assets. Choose one of the following
     options:
 
-    - `ALL` -- The list includes all assets for a given asset model ID. The
+    - `ALL` – The list includes all assets for a given asset model ID. The
       `assetModelId` parameter is required if you filter by `ALL`.
-
-    - `TOP_LEVEL` -- The list includes only top-level assets in the asset
+    - `TOP_LEVEL` – The list includes only top-level assets in the asset
       hierarchy tree.
 
     Default: `ALL`
@@ -4561,9 +4522,8 @@ class ListAssociatedAssetsInput(_SerdeShape):
     The direction to list associated assets. Choose one of the following
     options:
 
-    - `CHILD` -- The list includes all child assets associated to the asset.
-
-    - `PARENT` -- The list includes the asset's parent asset.
+    - `CHILD` – The list includes all child assets associated to the asset.
+    - `PARENT` – The list includes the asset's parent asset.
 
     Default: `CHILD`
     """
@@ -4608,9 +4568,8 @@ class ListAssociatedAssetsInputDict(TypedDict, total=False):
     The direction to list associated assets. Choose one of the following
     options:
 
-    - `CHILD` -- The list includes all child assets associated to the asset.
-
-    - `PARENT` -- The list includes the asset's parent asset.
+    - `CHILD` – The list includes all child assets associated to the asset.
+    - `PARENT` – The list includes the asset's parent asset.
 
     Default: `CHILD`
     """
@@ -6009,9 +5968,8 @@ class ListTimeSeriesInput(_SerdeShape):
     The type of the time series. The time series type can be one of the
     following values:
 
-    - `ASSOCIATED` -- The time series is associated with an asset property.
-
-    - `DISASSOCIATED` -- The time series isn't associated with any asset
+    - `ASSOCIATED` – The time series is associated with an asset property.
+    - `DISASSOCIATED` – The time series isn't associated with any asset
       property.
     """
     workspace_name: str | None = ...
@@ -6040,9 +5998,8 @@ class ListTimeSeriesInputDict(TypedDict, total=False):
     The type of the time series. The time series type can be one of the
     following values:
 
-    - `ASSOCIATED` -- The time series is associated with an asset property.
-
-    - `DISASSOCIATED` -- The time series isn't associated with any asset
+    - `ASSOCIATED` – The time series is associated with an asset property.
+    - `DISASSOCIATED` – The time series isn't associated with any asset
       property.
     """
     workspace_name: str | None
@@ -6227,9 +6184,9 @@ class Metric(_SerdeShape):
     """The list of variables used in the expression."""
     window: MetricWindow
     """
-    The window (time interval) over which IoT SiteWise computes the
-    metric's aggregation expression. IoT SiteWise computes one data point
-    per `window`.
+    The window (time interval) over which IoT SiteWise computes the metric's
+    aggregation expression. IoT SiteWise computes one data point per
+    `window`.
     """
     processing_config: MetricProcessingConfig | None = ...
     """
@@ -6255,9 +6212,9 @@ class MetricDict(TypedDict, total=False):
     """The list of variables used in the expression."""
     window: Required[MetricWindow | MetricWindowDict]
     """
-    The window (time interval) over which IoT SiteWise computes the
-    metric's aggregation expression. IoT SiteWise computes one data point
-    per `window`.
+    The window (time interval) over which IoT SiteWise computes the metric's
+    aggregation expression. IoT SiteWise computes one data point per
+    `window`.
     """
     processing_config: MetricProcessingConfig | MetricProcessingConfigDict | None
     """
@@ -6351,7 +6308,7 @@ class MountDict(TypedDict, total=False):
 class MountOverrides(_SerdeShape):
     """
     Runtime mount overrides applied to a single pipeline execution.
-    Overrides are transient --- they do not modify the stored task
+    Overrides are transient — they do not modify the stored task
     configuration.
     """
 
@@ -6768,8 +6725,8 @@ class Property(_SerdeShape):
     """
     notification: PropertyNotification | None = ...
     """
-    The asset property's notification topic and state. For more
-    information, see
+    The asset property's notification topic and state. For more information,
+    see
     [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
     """
     data_type: str
@@ -6905,8 +6862,8 @@ class PropertyType(_SerdeShape):
     transform: Transform | None = ...
     """
     Specifies an asset transform property. A transform contains a
-    mathematical expression that maps a property's data points from one
-    form to another, such as a unit conversion from Celsius to Fahrenheit.
+    mathematical expression that maps a property's data points from one form
+    to another, such as a unit conversion from Celsius to Fahrenheit.
     """
     metric: Metric | None = ...
     """
@@ -6935,8 +6892,8 @@ class PropertyTypeDict(TypedDict, total=False):
     transform: Transform | TransformDict | None
     """
     Specifies an asset transform property. A transform contains a
-    mathematical expression that maps a property's data points from one
-    form to another, such as a unit conversion from Celsius to Fahrenheit.
+    mathematical expression that maps a property's data points from one form
+    to another, such as a unit conversion from Celsius to Fahrenheit.
     """
     metric: Metric | MetricDict | None
     """

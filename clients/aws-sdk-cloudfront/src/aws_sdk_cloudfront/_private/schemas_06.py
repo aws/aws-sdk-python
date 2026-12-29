@@ -20,7 +20,6 @@ _N = "Name"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -32,7 +31,6 @@ _CPC = "CachePolicyConfig"
 _CPa = "CachePolicy"
 _DC = "DistributionConfig"
 _Dis = "Distribution"
-_sP = "smithy.api#httpPayload"
 _CFOAIC = "CloudFrontOriginAccessIdentityConfig"
 _CFOAI = "CloudFrontOriginAccessIdentity"
 _CFCo = "ConnectionFunctionCode"
@@ -56,6 +54,11 @@ _Inv = "Invalidation"
 _KGC = "KeyGroupConfig"
 _KVS = "KeyValueStore"
 _VO = "VpcOrigin"
+_DSDI = "DeleteStreamingDistributionInput"
+_cDSDR = "com.amazonaws.cloudfront#DeleteStreamingDistributionRequest"
+_DSDO = "DeleteStreamingDistributionOutput"
+_SDND = "StreamingDistributionNotDisabled"
+_DSD = "DeleteStreamingDistribution"
 _DTSI = "DeleteTrustStoreInput"
 _cDTSR = "com.amazonaws.cloudfront#DeleteTrustStoreRequest"
 _DTSO = "DeleteTrustStoreOutput"
@@ -217,6 +220,55 @@ _MCD = "ManagedCertificateDetails"
 _GMCDO = "GetManagedCertificateDetailsOutput"
 _cGMCDRo = "com.amazonaws.cloudfront#GetManagedCertificateDetailsResult"
 _GMCD = "GetManagedCertificateDetails"
+
+DELETE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSDI,
+    {_sSI: _cDSDR, _smit: None},
+    (_Id, _IM),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, {_sH: _IM_})),
+)
+
+DELETE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSDO,
+    {_sSI: _sU, _smith: None},
+)
+
+DELETE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DSD,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/2020-05-31/streaming-distribution/{Id}",
+                "code": 204,
+            }
+        )
+    },
+    DELETE_STREAMING_DISTRIBUTION_INPUT,
+    DELETE_STREAMING_DISTRIBUTION_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.INVALID_IF_MATCH_VERSION,
+        lambda: schemas.NO_SUCH_STREAMING_DISTRIBUTION,
+        lambda: schemas.PRECONDITION_FAILED,
+        lambda: STREAMING_DISTRIBUTION_NOT_DISABLED,
+    ),
+)
+
+STREAMING_DISTRIBUTION_NOT_DISABLED: StaticSchema = (
+    18,
+    n0,
+    _SDND,
+    {_sm: _c, _sE: 409},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
 
 DELETE_TRUST_STORE_INPUT: StaticSchema = (
     18,
@@ -906,6 +958,9 @@ GET_DISTRIBUTION: StaticOperationSchema = (
     n0,
     _GD,
     {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/2020-05-31/distribution/{Id}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "DistributionDeployed": MappingProxyType(
@@ -934,9 +989,6 @@ GET_DISTRIBUTION: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/2020-05-31/distribution/{Id}", "code": 200}
         ),
     },
     GET_DISTRIBUTION_INPUT,
@@ -1278,6 +1330,13 @@ GET_INVALIDATION: StaticOperationSchema = (
     n0,
     _GI,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2020-05-31/distribution/{DistributionId}/invalidation/{Id}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "InvalidationCompleted": MappingProxyType(
@@ -1305,13 +1364,6 @@ GET_INVALIDATION: StaticOperationSchema = (
                         "maxDelay": 600,
                     }
                 )
-            }
-        ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2020-05-31/distribution/{DistributionId}/invalidation/{Id}",
-                "code": 200,
             }
         ),
     },
@@ -1356,6 +1408,13 @@ GET_INVALIDATION_FOR_DISTRIBUTION_TENANT: StaticOperationSchema = (
     n0,
     _GIFDT,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2020-05-31/distribution-tenant/{DistributionTenantId}/invalidation/{Id}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "InvalidationForDistributionTenantCompleted": MappingProxyType(
@@ -1383,13 +1442,6 @@ GET_INVALIDATION_FOR_DISTRIBUTION_TENANT: StaticOperationSchema = (
                         "maxDelay": 600,
                     }
                 )
-            }
-        ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2020-05-31/distribution-tenant/{DistributionTenantId}/invalidation/{Id}",
-                "code": 200,
             }
         ),
     },

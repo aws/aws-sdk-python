@@ -8,8 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockruntime"
 _m = "message"
 _me = "member"
-_smi = "smithy.api#required"
-_smit = "smithy.api#sensitive"
 _bO = "bucketOwner"
 _sV = "smithy.api#enumValue"
 _st = "status"
@@ -47,6 +45,9 @@ _ass = "assistant"
 _SYSTEM = "SYSTEM"
 _sy = "system"
 _ro = "role"
+_res = "results"
+_GCSIR = "GuardrailChecksSensitiveInformationResult"
+_tru = "truncated"
 _GCRu = "GuardrailChecksResults"
 _GCCFU = "GuardrailChecksContentFilterUsage"
 _tU = "textUnits"
@@ -298,6 +299,15 @@ _TCo = "ToolConfiguration"
 _tool = "tools"
 _tCo = "toolChoice"
 
+GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT: StaticSchema = (
+    18,
+    n0,
+    _GCSIR,
+    0,
+    (_res, _tru),
+    ((lambda: schemas.GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT_LIST, 1), (2, 0)),
+)
+
 GUARDRAIL_CHECKS_RESULTS: StaticSchema = (
     18,
     n0,
@@ -307,7 +317,7 @@ GUARDRAIL_CHECKS_RESULTS: StaticSchema = (
     (
         (lambda: schemas.GUARDRAIL_CHECKS_CONTENT_FILTER_RESULT, 0),
         (lambda: schemas.GUARDRAIL_CHECKS_PROMPT_ATTACK_RESULT, 0),
-        (lambda: schemas.GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT, 0),
+        (GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT, 0),
     ),
 )
 

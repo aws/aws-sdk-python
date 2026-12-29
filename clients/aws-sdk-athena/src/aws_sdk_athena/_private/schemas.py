@@ -113,7 +113,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "TIMESTAMP",
         "WORK_GROUP_DESCRIPTION_STRING",
         "METADATA_EXCEPTION",
-        "SESSION_STATUS",
+        "SESSION_IDLE_TIMEOUT_IN_MINUTES",
         "IDENTITY_CENTER_APPLICATION_ARN",
         "WORK_GROUP_STATE",
     ),
@@ -209,8 +209,8 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CALCULATION_EXECUTION_STATE",
         "CALCULATION_STATUS",
         "CODE_BLOCK",
-        "SESSION_IDLE_TIMEOUT_IN_MINUTES",
         "SESSION_STATE",
+        "SESSION_STATUS",
     ),
     (
         "GET_CALCULATION_EXECUTION_CODE_INPUT",

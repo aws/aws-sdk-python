@@ -12,6 +12,139 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "Alternative",
+    "AudioEvent",
+    "AudioStream",
+    "AudioStreamAudioEvent",
+    "AudioStreamConfigurationEvent",
+    "AudioStreamUnknown",
+    "BadRequestException",
+    "CallAnalyticsEntity",
+    "CallAnalyticsItem",
+    "CallAnalyticsLanguageCode",
+    "CallAnalyticsLanguageWithScore",
+    "CallAnalyticsTranscriptResultStream",
+    "CallAnalyticsTranscriptResultStreamBadRequestException",
+    "CallAnalyticsTranscriptResultStreamCategoryEvent",
+    "CallAnalyticsTranscriptResultStreamConflictException",
+    "CallAnalyticsTranscriptResultStreamInternalFailureException",
+    "CallAnalyticsTranscriptResultStreamLimitExceededException",
+    "CallAnalyticsTranscriptResultStreamServiceUnavailableException",
+    "CallAnalyticsTranscriptResultStreamUnknown",
+    "CallAnalyticsTranscriptResultStreamUtteranceEvent",
+    "CategoryEvent",
+    "ChannelDefinition",
+    "CharacterOffsets",
+    "ClinicalNoteGenerationResult",
+    "ClinicalNoteGenerationSettings",
+    "ClinicalNoteGenerationStatus",
+    "ConfigurationEvent",
+    "ConflictException",
+    "ContentIdentificationType",
+    "ContentRedactionOutput",
+    "ContentRedactionType",
+    "Entity",
+    "GET_MEDICAL_SCRIBE_STREAM",
+    "GetMedicalScribeStreamInput",
+    "GetMedicalScribeStreamOutput",
+    "InternalFailureException",
+    "IssueDetected",
+    "Item",
+    "ItemType",
+    "LanguageCode",
+    "LanguageWithScore",
+    "LimitExceededException",
+    "MediaEncoding",
+    "MedicalAlternative",
+    "MedicalContentIdentificationType",
+    "MedicalEntity",
+    "MedicalItem",
+    "MedicalResult",
+    "MedicalScribeAudioEvent",
+    "MedicalScribeChannelDefinition",
+    "MedicalScribeConfigurationEvent",
+    "MedicalScribeContext",
+    "MedicalScribeEncryptionSettings",
+    "MedicalScribeInputStream",
+    "MedicalScribeInputStreamAudioEvent",
+    "MedicalScribeInputStreamConfigurationEvent",
+    "MedicalScribeInputStreamSessionControlEvent",
+    "MedicalScribeInputStreamUnknown",
+    "MedicalScribeLanguageCode",
+    "MedicalScribeMediaEncoding",
+    "MedicalScribeNoteTemplate",
+    "MedicalScribeParticipantRole",
+    "MedicalScribePatientContext",
+    "MedicalScribePostStreamAnalyticsResult",
+    "MedicalScribePostStreamAnalyticsSettings",
+    "MedicalScribeResultStream",
+    "MedicalScribeResultStreamBadRequestException",
+    "MedicalScribeResultStreamConflictException",
+    "MedicalScribeResultStreamInternalFailureException",
+    "MedicalScribeResultStreamLimitExceededException",
+    "MedicalScribeResultStreamServiceUnavailableException",
+    "MedicalScribeResultStreamTranscriptEvent",
+    "MedicalScribeResultStreamUnknown",
+    "MedicalScribeSessionControlEvent",
+    "MedicalScribeSessionControlEventType",
+    "MedicalScribeStreamDetails",
+    "MedicalScribeStreamStatus",
+    "MedicalScribeTranscriptEvent",
+    "MedicalScribeTranscriptItem",
+    "MedicalScribeTranscriptItemType",
+    "MedicalScribeTranscriptSegment",
+    "MedicalScribeVocabularyFilterMethod",
+    "MedicalTranscript",
+    "MedicalTranscriptEvent",
+    "MedicalTranscriptResultStream",
+    "MedicalTranscriptResultStreamBadRequestException",
+    "MedicalTranscriptResultStreamConflictException",
+    "MedicalTranscriptResultStreamInternalFailureException",
+    "MedicalTranscriptResultStreamLimitExceededException",
+    "MedicalTranscriptResultStreamServiceUnavailableException",
+    "MedicalTranscriptResultStreamTranscriptEvent",
+    "MedicalTranscriptResultStreamUnknown",
+    "PartialResultsStability",
+    "ParticipantRole",
+    "PointsOfInterest",
+    "PostCallAnalyticsSettings",
+    "Pronouns",
+    "ResourceNotFoundException",
+    "Result",
+    "START_CALL_ANALYTICS_STREAM_TRANSCRIPTION",
+    "START_MEDICAL_SCRIBE_STREAM",
+    "START_MEDICAL_STREAM_TRANSCRIPTION",
+    "START_STREAM_TRANSCRIPTION",
+    "Sentiment",
+    "ServiceError",
+    "ServiceUnavailableException",
+    "Specialty",
+    "StartCallAnalyticsStreamTranscriptionInput",
+    "StartCallAnalyticsStreamTranscriptionOutput",
+    "StartMedicalScribeStreamInput",
+    "StartMedicalScribeStreamOutput",
+    "StartMedicalStreamTranscriptionInput",
+    "StartMedicalStreamTranscriptionOutput",
+    "StartStreamTranscriptionInput",
+    "StartStreamTranscriptionOutput",
+    "TimestampRange",
+    "Transcript",
+    "TranscriptEvent",
+    "TranscriptFormat",
+    "TranscriptResultStream",
+    "TranscriptResultStreamBadRequestException",
+    "TranscriptResultStreamConflictException",
+    "TranscriptResultStreamInternalFailureException",
+    "TranscriptResultStreamLimitExceededException",
+    "TranscriptResultStreamServiceUnavailableException",
+    "TranscriptResultStreamTranscriptEvent",
+    "TranscriptResultStreamUnknown",
+    "Type",
+    "UtteranceEvent",
+    "VocabularyFilterMethod",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -67,7 +200,8 @@ class AudioEvent(_SerdeShape):
     practices](https://docs.aws.amazon.com/transcribe/latest/dg/streaming.html#best-practices).
 
     Size calculation:
-    `Duration (s) * Sample Rate (Hz) * Number of Channels * 2 (Bytes per Sample)`
+    `Duration (s) * Sample Rate (Hz) * Number of Channels * 2 (Bytes per
+    Sample)`
 
     For example, a 1-second chunk of 16 kHz, 2-channel, 16-bit audio would
     be `1 * 16000 * 2 * 2 = 64000 bytes`.
@@ -371,8 +505,7 @@ class ChannelDefinition(_SerdeShape):
     Makes it possible to specify which speaker is on which audio channel.
     For example, if your agent is the first participant to speak, you would
     set `ChannelId` to `0` (to indicate the first channel) and
-    `ParticipantRole` to `AGENT` (to indicate that it's the agent
-    speaking).
+    `ParticipantRole` to `AGENT` (to indicate that it's the agent speaking).
     """
 
     channel_id: int | None = ...
@@ -423,9 +556,7 @@ class ClinicalNoteGenerationResult(_SerdeShape):
     Possible Values:
 
     - `IN_PROGRESS`
-
     - `FAILED`
-
     - `COMPLETED`
 
     After audio streaming finishes, and you send a
@@ -463,7 +594,7 @@ class ClinicalNoteGenerationSettings(_SerdeShape):
     `MedicalScribeConfigurationEvent` must have permission to use the
     specified location. You can change Amazon S3 permissions using the
     [Amazon Web Services Management
-    Console](https://console.aws.amazon.com/s3) . See also [Permissions
+    Console](https://console.aws.amazon.com/s3). See also [Permissions
     Required for IAM User
     Roles](https://docs.aws.amazon.com/transcribe/latest/dg/security_iam_id-based-policy-examples.html#auth-role-iam-user)
     .
@@ -477,25 +608,19 @@ class ClinicalNoteGenerationSettings(_SerdeShape):
       clinical documentation. Examples of sections include Chief Complaint,
       History of Present Illness, Review of Systems, Past Medical History,
       Assessment, and Plan.
-
     - GIRPP: Provides summaries based on the patients progress toward goals.
       Examples of sections include Goal, Intervention, Response, Progress,
       and Plan.
-
     - BIRP: Focuses on the patient's behavioral patterns and responses.
       Examples of sections include Behavior, Intervention, Response, and
       Plan.
-
     - SIRP: Emphasizes the situational context of therapy. Examples of
       sections include Situation, Intervention, Response, and Plan.
-
     - DAP: Provides a simplified format for clinical documentation. Examples
       of sections include Data, Assessment, and Plan.
-
     - BEHAVIORAL_SOAP: Behavioral health focused documentation format.
       Examples of sections include Subjective, Objective, Assessment, and
       Plan.
-
     - PHYSICAL_SOAP: Physical health focused documentation format. Examples
       of sections include Subjective, Objective, Assessment, and Plan.
     """
@@ -987,7 +1112,8 @@ class MedicalScribeAudioEvent(_SerdeShape):
     practices](https://docs.aws.amazon.com/transcribe/latest/dg/streaming.html#best-practices).
 
     Size calculation:
-    `Duration (s) * Sample Rate (Hz) * Number of Channels * 2 (Bytes per Sample)`
+    `Duration (s) * Sample Rate (Hz) * Number of Channels * 2 (Bytes per
+    Sample)`
 
     For example, a 1-second chunk of 16 kHz, 2-channel, 16-bit audio would
     be `1 * 16000 * 2 * 2 = 64000 bytes`.
@@ -1008,8 +1134,8 @@ class MedicalScribeChannelDefinition(_SerdeShape):
     indicate the second channel) and `ParticipantRole` to `PATIENT` (to
     indicate that it's the patient speaking).
 
-    If you don't specify a channel definition, HealthScribe will diarize
-    the transcription and identify speaker roles for each speaker.
+    If you don't specify a channel definition, HealthScribe will diarize the
+    transcription and identify speaker roles for each speaker.
     """
 
     channel_id: int | None = ...
@@ -1063,7 +1189,7 @@ class MedicalScribeConfigurationEvent(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of an IAM role that has permissions to
     access the Amazon S3 output bucket you specified, and use your KMS key
-    if supplied. If the role that you specify doesn't have the appropriate
+    if supplied. If the role that you specify doesn’t have the appropriate
     permissions, your request fails.
 
     IAM role ARNs have the format
@@ -1124,8 +1250,7 @@ class MedicalScribeEncryptionSettings(_SerdeShape):
     For more information, see [KMSencryption
     context](https://docs.aws.amazon.com/transcribe/latest/dg/key-management.html#kms-context)
     and [Asymmetric keys in
-    KMS](https://docs.aws.amazon.com/transcribe/latest/dg/symmetric-asymmetric.html)
-    .
+    KMS](https://docs.aws.amazon.com/transcribe/latest/dg/symmetric-asymmetric.html).
     """
     kms_key_id: str
     """
@@ -1138,12 +1263,9 @@ class MedicalScribeEncryptionSettings(_SerdeShape):
     For example:
 
     - Key ID: 1234abcd-12ab-34cd-56ef-1234567890ab
-
     - Key ARN:
-      arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab
-
+    arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab
     - Alias name: alias/ExampleAlias
-
     - Alias ARN: arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias
 
     To get the key ID and key ARN for a KMS key, use the
@@ -1214,9 +1336,7 @@ element of the input stream must be the
 `MedicalScribeConfigurationEvent` event type.
 
 - `MedicalScribeConfigurationEvent`
-
 - `MedicalScribeAudioEvent`
-
 - `MedicalScribeSessionControlEvent`
 """
 
@@ -1370,10 +1490,10 @@ class MedicalScribeSessionControlEvent(_SerdeShape):
       this event is sent. After Amazon Web Services HealthScribe processes
       the event, the real-time `StreamStatus` is `COMPLETED`. You get the
       `StreamStatus` and other stream details with the
-      [GetMedicalScribeStream](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_GetMedicalScribeStream.html)
+    [GetMedicalScribeStream](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_GetMedicalScribeStream.html)
       API operation. For more information about different streaming
       statuses, see the `StreamStatus` description in the
-      [MedicalScribeStreamDetails](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_MedicalScribeStreamDetails.html).
+    [MedicalScribeStreamDetails](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_MedicalScribeStreamDetails.html).
     """
 
 class MedicalScribeSessionControlEventType(UnknownEnumMixin, StrEnum):
@@ -1426,19 +1546,17 @@ class MedicalScribeStreamDetails(_SerdeShape):
     Possible Values:
 
     - `IN_PROGRESS`
-
     - `PAUSED`
-
     - `FAILED`
-
     - `COMPLETED`
 
     Note:
         This status is specific to real-time streaming. A `COMPLETED` status
-        doesn't mean that the post-stream analytics is complete. To get status
-        of an analytics result, check the `Status` field for the analytics
-        result within the `MedicalScribePostStreamAnalyticsResult`. For example,
-        you can view the status of the `ClinicalNoteGenerationResult`.
+        doesn't mean that the post-stream analytics is complete. To get
+        status of an analytics result, check the `Status` field for the
+        analytics result within the
+        `MedicalScribePostStreamAnalyticsResult`. For example, you can view
+        the status of the `ClinicalNoteGenerationResult`.
     """
     post_stream_analytics_settings: (
         MedicalScribePostStreamAnalyticsSettings | None
@@ -1724,17 +1842,15 @@ class PostCallAnalyticsSettings(_SerdeShape):
     transcription output stored. You can use any of the following formats to
     specify the output location:
 
-    1.  s3://DOC-EXAMPLE-BUCKET
-
-    2.  s3://DOC-EXAMPLE-BUCKET/my-output-folder/
-
-    3.  s3://DOC-EXAMPLE-BUCKET/my-output-folder/my-call-analytics-job.json
+    1. s3://DOC-EXAMPLE-BUCKET
+    2. s3://DOC-EXAMPLE-BUCKET/my-output-folder/
+    3. s3://DOC-EXAMPLE-BUCKET/my-output-folder/my-call-analytics-job.json
     """
     data_access_role_arn: str
     """
     The Amazon Resource Name (ARN) of an IAM role that has permissions to
     access the Amazon S3 bucket that contains your input files. If the role
-    that you specify doesn't have the appropriate permissions to access the
+    that you specify doesn’t have the appropriate permissions to access the
     specified Amazon S3 location, your request fails.
 
     IAM role ARNs have the format
@@ -1760,26 +1876,22 @@ class PostCallAnalyticsSettings(_SerdeShape):
     If using a key located in the **current** Amazon Web Services account,
     you can specify your KMS key in one of four ways:
 
-    1.  Use the KMS key ID itself. For example,
-        `1234abcd-12ab-34cd-56ef-1234567890ab`.
-
-    2.  Use an alias for the KMS key ID. For example, `alias/ExampleAlias`.
-
-    3.  Use the Amazon Resource Name (ARN) for the KMS key ID. For example,
-        `arn:aws:kms:region:account-ID:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
-    4.  Use the ARN for the KMS key alias. For example,
-        `arn:aws:kms:region:account-ID:alias/ExampleAlias`.
+    1. Use the KMS key ID itself. For example,
+       `1234abcd-12ab-34cd-56ef-1234567890ab`.
+    2. Use an alias for the KMS key ID. For example, `alias/ExampleAlias`.
+    3. Use the Amazon Resource Name (ARN) for the KMS key ID. For example,
+    `arn:aws:kms:region:account-ID:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
+    4. Use the ARN for the KMS key alias. For example,
+       `arn:aws:kms:region:account-ID:alias/ExampleAlias`.
 
     If using a key located in a **different** Amazon Web Services account
     than the current Amazon Web Services account, you can specify your KMS
     key in one of two ways:
 
-    1.  Use the ARN for the KMS key ID. For example,
-        `arn:aws:kms:region:account-ID:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
-    2.  Use the ARN for the KMS key alias. For example,
-        `arn:aws:kms:region:account-ID:alias/ExampleAlias`.
+    1. Use the ARN for the KMS key ID. For example,
+    `arn:aws:kms:region:account-ID:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
+    2. Use the ARN for the KMS key alias. For example,
+       `arn:aws:kms:region:account-ID:alias/ExampleAlias`.
 
     Note that the role making the request must have permission to use the
     specified KMS key.
@@ -1906,9 +2018,7 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     Specify the encoding of your input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2005,8 +2115,9 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     table.
 
     Warning:
-        You can only include one language dialect per language per stream. For
-        example, you cannot include `en-US` and `en-AU` in the same request.
+        You can only include one language dialect per language per stream.
+        For example, you cannot include `en-US` and `en-AU` in the same
+        request.
     """
     preferred_language: str | None = ...
     """
@@ -2026,10 +2137,11 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     language, it won't be applied to the transcription.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary with your transcription, use
-        the `VocabularyName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary with your transcription, use the `VocabularyName`
+        parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
@@ -2043,10 +2155,11 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     These filters serve to customize the transcript output.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary filter with your
-        transcription, use the `VocabularyFilterName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary filter with your transcription, use the
+        `VocabularyFilterName` parameter instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -2079,7 +2192,7 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is identified.
 
-    You can't set `ContentIdentificationType` and `ContentRedactionType` in
+    You can’t set `ContentIdentificationType` and `ContentRedactionType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -2097,7 +2210,7 @@ class StartCallAnalyticsStreamTranscriptionInput(_SerdeShape):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is redacted.
 
-    You can't set `ContentRedactionType` and `ContentIdentificationType` in
+    You can’t set `ContentRedactionType` and `ContentIdentificationType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -2149,9 +2262,7 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     Specify the encoding of your input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2248,8 +2359,9 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     table.
 
     Warning:
-        You can only include one language dialect per language per stream. For
-        example, you cannot include `en-US` and `en-AU` in the same request.
+        You can only include one language dialect per language per stream.
+        For example, you cannot include `en-US` and `en-AU` in the same
+        request.
     """
     preferred_language: str | None
     """
@@ -2269,10 +2381,11 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     language, it won't be applied to the transcription.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary with your transcription, use
-        the `VocabularyName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary with your transcription, use the `VocabularyName`
+        parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
@@ -2286,10 +2399,11 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     These filters serve to customize the transcript output.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary filter with your
-        transcription, use the `VocabularyFilterName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary filter with your transcription, use the
+        `VocabularyFilterName` parameter instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -2322,7 +2436,7 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is identified.
 
-    You can't set `ContentIdentificationType` and `ContentRedactionType` in
+    You can’t set `ContentIdentificationType` and `ContentRedactionType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -2340,7 +2454,7 @@ class StartCallAnalyticsStreamTranscriptionInputDict(TypedDict, total=False):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is redacted.
 
-    You can't set `ContentRedactionType` and `ContentIdentificationType` in
+    You can’t set `ContentRedactionType` and `ContentIdentificationType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -2487,9 +2601,7 @@ class StartMedicalScribeStreamInput(_SerdeShape):
     Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2521,9 +2633,7 @@ class StartMedicalScribeStreamInputDict(TypedDict, total=False):
     Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2590,9 +2700,7 @@ class StartMedicalStreamTranscriptionInput(_SerdeShape):
     Specify the encoding used for the input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2624,9 +2732,9 @@ class StartMedicalStreamTranscriptionInput(_SerdeShape):
     """
     session_id: str | None = ...
     """
-    Specify a name for your transcription session. If you don't include
-    this parameter in your request, Amazon Transcribe Medical generates an
-    ID and returns it in the response.
+    Specify a name for your transcription session. If you don't include this
+    parameter in your request, Amazon Transcribe Medical generates an ID and
+    returns it in the response.
     """
     enable_channel_identification: bool | None = ...
     """
@@ -2690,9 +2798,7 @@ class StartMedicalStreamTranscriptionInputDict(TypedDict, total=False):
     Specify the encoding used for the input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2724,9 +2830,9 @@ class StartMedicalStreamTranscriptionInputDict(TypedDict, total=False):
     """
     session_id: str | None
     """
-    Specify a name for your transcription session. If you don't include
-    this parameter in your request, Amazon Transcribe Medical generates an
-    ID and returns it in the response.
+    Specify a name for your transcription session. If you don't include this
+    parameter in your request, Amazon Transcribe Medical generates an ID and
+    returns it in the response.
     """
     enable_channel_identification: bool | None
     """
@@ -2839,9 +2945,7 @@ class StartStreamTranscriptionInput(_SerdeShape):
     Specify the encoding of your input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -2859,19 +2963,19 @@ class StartStreamTranscriptionInput(_SerdeShape):
     to your transcription.
 
     Warning:
-        This parameter is **not** intended for use with the `IdentifyLanguage`
-        parameter. If you're including `IdentifyLanguage` in your request and
-        want to use one or more custom vocabularies with your transcription, use
-        the `VocabularyNames` parameter instead.
+        This parameter is **not** intended for use with the
+        `IdentifyLanguage` parameter. If you're including `IdentifyLanguage`
+        in your request and want to use one or more custom vocabularies with
+        your transcription, use the `VocabularyNames` parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
     """
     session_id: str | None = ...
     """
-    Specify a name for your transcription session. If you don't include
-    this parameter in your request, Amazon Transcribe generates an ID and
-    returns it in the response.
+    Specify a name for your transcription session. If you don't include this
+    parameter in your request, Amazon Transcribe generates an ID and returns
+    it in the response.
     """
     vocabulary_filter_name: str | None = ...
     """
@@ -2884,10 +2988,11 @@ class StartStreamTranscriptionInput(_SerdeShape):
     applied to your transcription.
 
     Warning:
-        This parameter is **not** intended for use with the `IdentifyLanguage`
-        parameter. If you're including `IdentifyLanguage` in your request and
-        want to use one or more vocabulary filters with your transcription, use
-        the `VocabularyFilterNames` parameter instead.
+        This parameter is **not** intended for use with the
+        `IdentifyLanguage` parameter. If you're including `IdentifyLanguage`
+        in your request and want to use one or more vocabulary filters with
+        your transcription, use the `VocabularyFilterNames` parameter
+        instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -2966,7 +3071,7 @@ class StartStreamTranscriptionInput(_SerdeShape):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is identified.
 
-    You can't set `ContentIdentificationType` and `ContentRedactionType` in
+    You can’t set `ContentIdentificationType` and `ContentRedactionType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -2984,7 +3089,7 @@ class StartStreamTranscriptionInput(_SerdeShape):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is redacted.
 
-    You can't set `ContentRedactionType` and `ContentIdentificationType` in
+    You can’t set `ContentRedactionType` and `ContentIdentificationType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -3046,8 +3151,8 @@ class StartStreamTranscriptionInput(_SerdeShape):
     or `IdentifyMultipleLanguages` in your request. If you include more than
     one of these parameters, your transcription job fails.
 
-    Streaming language identification can't be combined with custom
-    language models or redaction.
+    Streaming language identification can't be combined with custom language
+    models or redaction.
     """
     language_options: str | None = ...
     """
@@ -3067,8 +3172,9 @@ class StartStreamTranscriptionInput(_SerdeShape):
     table.
 
     Warning:
-        You can only include one language dialect per language per stream. For
-        example, you cannot include `en-US` and `en-AU` in the same request.
+        You can only include one language dialect per language per stream.
+        For example, you cannot include `en-US` and `en-AU` in the same
+        request.
     """
     preferred_language: str | None = ...
     """
@@ -3107,10 +3213,11 @@ class StartStreamTranscriptionInput(_SerdeShape):
     language identified in your media, your job fails.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary with your transcription, use
-        the `VocabularyName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary with your transcription, use the `VocabularyName`
+        parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
@@ -3125,10 +3232,11 @@ class StartStreamTranscriptionInput(_SerdeShape):
     match the language identified in your media, your job fails.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary filter with your
-        transcription, use the `VocabularyFilterName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary filter with your transcription, use the
+        `VocabularyFilterName` parameter instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -3150,7 +3258,6 @@ class StartStreamTranscriptionInput(_SerdeShape):
 
     - `WRITTEN` renders these entities in their standard written form (for
       example, `$50`, `10:30 AM`, and `101`).
-
     - `SPOKEN` renders these entities as words, exactly as they were spoken
       (for example, `fifty dollars`, `ten thirty a m`, and `one oh one`).
 
@@ -3186,9 +3293,7 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     Specify the encoding of your input audio. Supported formats are:
 
     - FLAC
-
     - OPUS-encoded audio in an Ogg container
-
     - PCM (only signed 16-bit little-endian audio formats, which does not
       include WAV)
 
@@ -3206,19 +3311,19 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     to your transcription.
 
     Warning:
-        This parameter is **not** intended for use with the `IdentifyLanguage`
-        parameter. If you're including `IdentifyLanguage` in your request and
-        want to use one or more custom vocabularies with your transcription, use
-        the `VocabularyNames` parameter instead.
+        This parameter is **not** intended for use with the
+        `IdentifyLanguage` parameter. If you're including `IdentifyLanguage`
+        in your request and want to use one or more custom vocabularies with
+        your transcription, use the `VocabularyNames` parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
     """
     session_id: str | None
     """
-    Specify a name for your transcription session. If you don't include
-    this parameter in your request, Amazon Transcribe generates an ID and
-    returns it in the response.
+    Specify a name for your transcription session. If you don't include this
+    parameter in your request, Amazon Transcribe generates an ID and returns
+    it in the response.
     """
     vocabulary_filter_name: str | None
     """
@@ -3231,10 +3336,11 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     applied to your transcription.
 
     Warning:
-        This parameter is **not** intended for use with the `IdentifyLanguage`
-        parameter. If you're including `IdentifyLanguage` in your request and
-        want to use one or more vocabulary filters with your transcription, use
-        the `VocabularyFilterNames` parameter instead.
+        This parameter is **not** intended for use with the
+        `IdentifyLanguage` parameter. If you're including `IdentifyLanguage`
+        in your request and want to use one or more vocabulary filters with
+        your transcription, use the `VocabularyFilterNames` parameter
+        instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -3313,7 +3419,7 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is identified.
 
-    You can't set `ContentIdentificationType` and `ContentRedactionType` in
+    You can’t set `ContentIdentificationType` and `ContentRedactionType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -3331,7 +3437,7 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     segment. If you don't include `PiiEntityTypes` in your request, all PII
     is redacted.
 
-    You can't set `ContentRedactionType` and `ContentIdentificationType` in
+    You can’t set `ContentRedactionType` and `ContentIdentificationType` in
     the same request. If you set both, your request returns a
     `BadRequestException`.
 
@@ -3393,8 +3499,8 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     or `IdentifyMultipleLanguages` in your request. If you include more than
     one of these parameters, your transcription job fails.
 
-    Streaming language identification can't be combined with custom
-    language models or redaction.
+    Streaming language identification can't be combined with custom language
+    models or redaction.
     """
     language_options: str | None
     """
@@ -3414,8 +3520,9 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     table.
 
     Warning:
-        You can only include one language dialect per language per stream. For
-        example, you cannot include `en-US` and `en-AU` in the same request.
+        You can only include one language dialect per language per stream.
+        For example, you cannot include `en-US` and `en-AU` in the same
+        request.
     """
     preferred_language: str | None
     """
@@ -3454,10 +3561,11 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     language identified in your media, your job fails.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary with your transcription, use
-        the `VocabularyName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary with your transcription, use the `VocabularyName`
+        parameter instead.
 
     For more information, see [Custom
     vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html).
@@ -3472,10 +3580,11 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
     match the language identified in your media, your job fails.
 
     Warning:
-        This parameter is only intended for use **with** the `IdentifyLanguage`
-        parameter. If you're **not** including `IdentifyLanguage` in your
-        request and want to use a custom vocabulary filter with your
-        transcription, use the `VocabularyFilterName` parameter instead.
+        This parameter is only intended for use **with** the
+        `IdentifyLanguage` parameter. If you're **not** including
+        `IdentifyLanguage` in your request and want to use a custom
+        vocabulary filter with your transcription, use the
+        `VocabularyFilterName` parameter instead.
 
     For more information, see [Using vocabulary filtering with unwanted
     words](https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html).
@@ -3497,7 +3606,6 @@ class StartStreamTranscriptionInputDict(TypedDict, total=False):
 
     - `WRITTEN` renders these entities in their standard written form (for
       example, `$50`, `10:30 AM`, and `101`).
-
     - `SPOKEN` renders these entities as words, exactly as they were spoken
       (for example, `fifty dollars`, `ten thirty a m`, and `one oh one`).
 

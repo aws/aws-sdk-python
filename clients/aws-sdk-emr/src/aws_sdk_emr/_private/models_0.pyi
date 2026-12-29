@@ -434,9 +434,9 @@ class BlockPublicAccessConfiguration(_SerdeShape):
     """
     A configuration for Amazon EMR block public access. When
     `BlockPublicSecurityGroupRules` is set to `true`, Amazon EMR prevents
-    cluster creation if one of the cluster's security groups has a rule
-    that allows inbound traffic from 0.0.0.0/0 or ::/0 on a port, unless the
-    port is specified as an exception using
+    cluster creation if one of the cluster's security groups has a rule that
+    allows inbound traffic from 0.0.0.0/0 or ::/0 on a port, unless the port
+    is specified as an exception using
     `PermittedPublicSecurityGroupRuleRanges`.
     """
 
@@ -775,8 +775,8 @@ class Cluster(_SerdeShape):
     """The unique identifier for the cluster."""
     name: str | None = ...
     """
-    The name of the cluster. This parameter can't contain the characters
-    <, >, $, |, or ` (backtick).
+    The name of the cluster. This parameter can't contain the characters <,
+    >, $, |, or ` (backtick).
     """
     status: ClusterStatus | None = ...
     """The current status details about the cluster."""
@@ -817,9 +817,9 @@ class Cluster(_SerdeShape):
     labels are in the form `emr-x.x.x`, where x.x.x is an Amazon EMR release
     version such as `emr-5.14.0`. For more information about Amazon EMR
     release versions and included application versions and features, see
-    <https://docs.aws.amazon.com/emr/latest/ReleaseGuide/>. The release
-    label applies only to Amazon EMR releases version 4.0 and later. Earlier
-    versions use `AmiVersion`.
+    [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/).
+    The release label applies only to Amazon EMR releases version 4.0 and
+    later. Earlier versions use `AmiVersion`.
     """
     auto_terminate: bool | None = ...
     """
@@ -1922,8 +1922,8 @@ class DescribeReleaseLabelOutput(_SerdeShape):
     The list of available Amazon Linux release versions for an Amazon EMR
     release. Contains a Label field that is formatted as shown in [*Amazon
     Linux 2 Release
-    Notes*](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html)
-    . For example,
+    Notes*](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html).
+    For example,
     [2.0.20220218.1](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20220218.html).
     """
     response_metadata: ResponseMetadata = ...
@@ -2126,7 +2126,7 @@ class Ec2InstanceAttributes(_SerdeShape):
     ec2_key_name: str | None = ...
     """
     The name of the Amazon EC2 key pair to use when connecting with SSH into
-    the master node as a user named \"hadoop\".
+    the master node as a user named "hadoop".
     """
     ec2_subnet_id: str | None = ...
     """
@@ -2286,7 +2286,7 @@ class FailureDetails(_SerdeShape):
     """
     The reason for the step failure. In the case where the service cannot
     successfully determine the root cause of the failure, it returns
-    \"Unknown Error\" as a reason.
+    "Unknown Error" as a reason.
     """
     message: str | None = ...
     """
@@ -2362,11 +2362,12 @@ class GetBlockPublicAccessConfigurationOutput(_SerdeShape):
     exception.
 
     Note:
-        For accounts that created clusters in a Region before November 25, 2019,
-        block public access is disabled by default in that Region. To use this
-        feature, you must manually enable and configure it. For accounts that
-        did not create an Amazon EMR cluster in a Region before this date, block
-        public access is enabled by default in that Region.
+        For accounts that created clusters in a Region before November 25,
+        2019, block public access is disabled by default in that Region. To
+        use this feature, you must manually enable and configure it. For
+        accounts that did not create an Amazon EMR cluster in a Region
+        before this date, block public access is enabled by default in that
+        Region.
     """
     block_public_access_configuration_metadata: (
         BlockPublicAccessConfigurationMetadata | None
@@ -2940,15 +2941,16 @@ class InstanceFleet(_SerdeShape):
     remaining to fulfill capacity, and Amazon EMR can only provision an
     instance with a `WeightedCapacity` of 5 units, the instance is
     provisioned, and the target capacity is exceeded by 3 units. You can use
-    InstanceFleet$ProvisionedOnDemandCapacity to determine the Spot
-    capacity units that have been provisioned for the instance fleet.
+    InstanceFleet$ProvisionedOnDemandCapacity to determine the Spot capacity
+    units that have been provisioned for the instance fleet.
 
     Note:
-        If not specified or set to 0, only Spot Instances are provisioned for
-        the instance fleet using `TargetSpotCapacity`. At least one of
-        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater than
-        0. For a master instance fleet, only one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` can be specified, and its value must be 1.
+        If not specified or set to 0, only Spot Instances are provisioned
+        for the instance fleet using `TargetSpotCapacity`. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     target_spot_capacity: int | None = ...
     """
@@ -2967,11 +2969,12 @@ class InstanceFleet(_SerdeShape):
     units that have been provisioned for the instance fleet.
 
     Note:
-        If not specified or set to 0, only On-Demand Instances are provisioned
-        for the instance fleet. At least one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` should be greater than 0. For a master instance
-        fleet, only one of `TargetSpotCapacity` and `TargetOnDemandCapacity` can
-        be specified, and its value must be 1.
+        If not specified or set to 0, only On-Demand Instances are
+        provisioned for the instance fleet. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     provisioned_on_demand_capacity: int | None = ...
     """
@@ -3029,11 +3032,12 @@ class InstanceFleetConfig(_SerdeShape):
     provisioned, and the target capacity is exceeded by 3 units.
 
     Note:
-        If not specified or set to 0, only Spot Instances are provisioned for
-        the instance fleet using `TargetSpotCapacity`. At least one of
-        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater than
-        0. For a master instance fleet, only one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` can be specified, and its value must be 1.
+        If not specified or set to 0, only Spot Instances are provisioned
+        for the instance fleet using `TargetSpotCapacity`. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     target_spot_capacity: int | None = ...
     """
@@ -3050,11 +3054,12 @@ class InstanceFleetConfig(_SerdeShape):
     provisioned, and the target capacity is exceeded by 3 units.
 
     Note:
-        If not specified or set to 0, only On-Demand Instances are provisioned
-        for the instance fleet. At least one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` should be greater than 0. For a master instance
-        fleet, only one of `TargetSpotCapacity` and `TargetOnDemandCapacity` can
-        be specified, and its value must be 1.
+        If not specified or set to 0, only On-Demand Instances are
+        provisioned for the instance fleet. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     instance_type_configs: list[InstanceTypeConfig] | None = ...
     """
@@ -3093,11 +3098,12 @@ class InstanceFleetConfigDict(TypedDict, total=False):
     provisioned, and the target capacity is exceeded by 3 units.
 
     Note:
-        If not specified or set to 0, only Spot Instances are provisioned for
-        the instance fleet using `TargetSpotCapacity`. At least one of
-        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater than
-        0. For a master instance fleet, only one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` can be specified, and its value must be 1.
+        If not specified or set to 0, only Spot Instances are provisioned
+        for the instance fleet using `TargetSpotCapacity`. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     target_spot_capacity: int | None
     """
@@ -3114,11 +3120,12 @@ class InstanceFleetConfigDict(TypedDict, total=False):
     provisioned, and the target capacity is exceeded by 3 units.
 
     Note:
-        If not specified or set to 0, only On-Demand Instances are provisioned
-        for the instance fleet. At least one of `TargetSpotCapacity` and
-        `TargetOnDemandCapacity` should be greater than 0. For a master instance
-        fleet, only one of `TargetSpotCapacity` and `TargetOnDemandCapacity` can
-        be specified, and its value must be 1.
+        If not specified or set to 0, only On-Demand Instances are
+        provisioned for the instance fleet. At least one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` should be greater
+        than 0. For a master instance fleet, only one of
+        `TargetSpotCapacity` and `TargetOnDemandCapacity` can be specified,
+        and its value must be 1.
     """
     instance_type_configs: Sequence[InstanceTypeConfig | InstanceTypeConfigDict] | None
     """
@@ -3212,9 +3219,9 @@ class InstanceFleetProvisioningSpecifications(_SerdeShape):
 
     Note:
         The instance fleet configuration is available only in Amazon EMR
-        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand and Spot
-        instance allocation strategies are available in Amazon EMR releases
-        5.12.1 and later.
+        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand and
+        Spot instance allocation strategies are available in Amazon EMR
+        releases 5.12.1 and later.
     """
 
     spot_specification: SpotProvisioningSpecification | None = ...
@@ -3231,9 +3238,9 @@ class InstanceFleetProvisioningSpecifications(_SerdeShape):
 
     Note:
         The instance fleet configuration is available only in Amazon EMR
-        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand Instances
-        allocation strategy is available in Amazon EMR releases 5.12.1 and
-        later.
+        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand
+        Instances allocation strategy is available in Amazon EMR releases
+        5.12.1 and later.
     """
 
 class InstanceFleetProvisioningSpecificationsDict(TypedDict, total=False):
@@ -3257,9 +3264,9 @@ class InstanceFleetProvisioningSpecificationsDict(TypedDict, total=False):
 
     Note:
         The instance fleet configuration is available only in Amazon EMR
-        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand Instances
-        allocation strategy is available in Amazon EMR releases 5.12.1 and
-        later.
+        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand
+        Instances allocation strategy is available in Amazon EMR releases
+        5.12.1 and later.
     """
 
 @dataclass(kw_only=True)
@@ -3342,26 +3349,19 @@ class InstanceFleetStatus(_SerdeShape):
     """
     A code representing the instance fleet status.
 
-    - `PROVISIONING`---The instance fleet is provisioning Amazon EC2
-      resources and is not yet ready to run jobs.
-
-    - `BOOTSTRAPPING`---Amazon EC2 instances and other resources have been
+    - `PROVISIONING`—The instance fleet is provisioning Amazon EC2 resources
+      and is not yet ready to run jobs.
+    - `BOOTSTRAPPING`—Amazon EC2 instances and other resources have been
       provisioned and the bootstrap actions specified for the instances are
       underway.
-
-    - `RUNNING`---Amazon EC2 instances and other resources are running. They
+    - `RUNNING`—Amazon EC2 instances and other resources are running. They
       are either executing jobs or waiting to execute jobs.
-
-    - `RESIZING`---A resize operation is underway. Amazon EC2 instances are
+    - `RESIZING`—A resize operation is underway. Amazon EC2 instances are
       either being added or removed.
-
-    - `SUSPENDED`---A resize operation could not complete. Existing Amazon
-      EC2 instances are running, but instances can't be added or removed.
-
-    - `TERMINATING`---The instance fleet is terminating Amazon EC2
-      instances.
-
-    - `TERMINATED`---The instance fleet is no longer active, and all Amazon
+    - `SUSPENDED`—A resize operation could not complete. Existing Amazon EC2
+      instances are running, but instances can't be added or removed.
+    - `TERMINATING`—The instance fleet is terminating Amazon EC2 instances.
+    - `TERMINATED`—The instance fleet is no longer active, and all Amazon
       EC2 instances have been terminated.
     """
     state_change_reason: InstanceFleetStateChangeReason | None = ...
@@ -4153,7 +4153,7 @@ class JobFlowInstancesConfig(_SerdeShape):
     ec2_key_name: str | None = ...
     """
     The name of the Amazon EC2 key pair that can be used to connect to the
-    master node using SSH as the user called \"hadoop.\"
+    master node using SSH as the user called "hadoop."
     """
     placement: PlacementType | None = ...
     """The Availability Zone in which the cluster runs."""
@@ -4179,12 +4179,12 @@ class JobFlowInstancesConfig(_SerdeShape):
     hadoop_version: str | None = ...
     """
     Applies only to Amazon EMR release versions earlier than 4.0. The Hadoop
-    version for the cluster. Valid inputs are \"0.18\" (no longer
-    maintained), \"0.20\" (no longer maintained), \"0.20.205\" (no longer
-    maintained), \"1.0.3\", \"2.2.0\", or \"2.4.0\". If you do not set this
-    value, the default of 0.18 is used, unless the `AmiVersion` parameter is
-    set in the RunJobFlow call, in which case the default version of Hadoop
-    for that AMI version is used.
+    version for the cluster. Valid inputs are "0.18" (no longer maintained),
+    "0.20" (no longer maintained), "0.20.205" (no longer maintained),
+    "1.0.3", "2.2.0", or "2.4.0". If you do not set this value, the default
+    of 0.18 is used, unless the `AmiVersion` parameter is set in the
+    RunJobFlow call, in which case the default version of Hadoop for that
+    AMI version is used.
     """
     ec2_subnet_id: str | None = ...
     """
@@ -4252,7 +4252,7 @@ class JobFlowInstancesConfigDict(TypedDict, total=False):
     ec2_key_name: str | None
     """
     The name of the Amazon EC2 key pair that can be used to connect to the
-    master node using SSH as the user called \"hadoop.\"
+    master node using SSH as the user called "hadoop."
     """
     placement: PlacementType | PlacementTypeDict | None
     """The Availability Zone in which the cluster runs."""
@@ -4278,12 +4278,12 @@ class JobFlowInstancesConfigDict(TypedDict, total=False):
     hadoop_version: str | None
     """
     Applies only to Amazon EMR release versions earlier than 4.0. The Hadoop
-    version for the cluster. Valid inputs are \"0.18\" (no longer
-    maintained), \"0.20\" (no longer maintained), \"0.20.205\" (no longer
-    maintained), \"1.0.3\", \"2.2.0\", or \"2.4.0\". If you do not set this
-    value, the default of 0.18 is used, unless the `AmiVersion` parameter is
-    set in the RunJobFlow call, in which case the default version of Hadoop
-    for that AMI version is used.
+    version for the cluster. Valid inputs are "0.18" (no longer maintained),
+    "0.20" (no longer maintained), "0.20.205" (no longer maintained),
+    "1.0.3", "2.2.0", or "2.4.0". If you do not set this value, the default
+    of 0.18 is used, unless the `AmiVersion` parameter is set in the
+    RunJobFlow call, in which case the default version of Hadoop for that
+    AMI version is used.
     """
     ec2_subnet_id: str | None
     """
@@ -4704,28 +4704,19 @@ class ListNotebookExecutionsInput(_SerdeShape):
 
     - `START_PENDING` indicates that the cluster has received the execution
       request but execution has not begun.
-
     - `STARTING` indicates that the execution is starting on the cluster.
-
     - `RUNNING` indicates that the execution is being processed by the
       cluster.
-
     - `FINISHING` indicates that execution processing is in the final
       stages.
-
     - `FINISHED` indicates that the execution has completed without error.
-
     - `FAILING` indicates that the execution is failing and will not finish
       successfully.
-
     - `FAILED` indicates that the execution failed.
-
     - `STOP_PENDING` indicates that the cluster has received a
       `StopNotebookExecution` request and the stop is pending.
-
     - `STOPPING` indicates that the cluster is in the process of stopping
       the execution as a result of a `StopNotebookExecution` request.
-
     - `STOPPED` indicates that the execution stopped because of a
       `StopNotebookExecution` request.
     """
@@ -4759,28 +4750,19 @@ class ListNotebookExecutionsInputDict(TypedDict, total=False):
 
     - `START_PENDING` indicates that the cluster has received the execution
       request but execution has not begun.
-
     - `STARTING` indicates that the execution is starting on the cluster.
-
     - `RUNNING` indicates that the execution is being processed by the
       cluster.
-
     - `FINISHING` indicates that execution processing is in the final
       stages.
-
     - `FINISHED` indicates that the execution has completed without error.
-
     - `FAILING` indicates that the execution is failing and will not finish
       successfully.
-
     - `FAILED` indicates that the execution failed.
-
     - `STOP_PENDING` indicates that the cluster has received a
       `StopNotebookExecution` request and the stop is pending.
-
     - `STOPPING` indicates that the cluster is in the process of stopping
       the execution as a result of a `StopNotebookExecution` request.
-
     - `STOPPED` indicates that the execution stopped because of a
       `StopNotebookExecution` request.
     """
@@ -5139,7 +5121,9 @@ class ListSupportedInstanceTypesInput(_SerdeShape):
     that Amazon EMR has installed on the cluster. Release labels are in the
     format `emr-x.x.x`, where x.x.x is an Amazon EMR release number such as
     `emr-6.10.0`. For more information about Amazon EMR releases and their
-    included application versions and features, see the *[Amazon EMR Release
+    included application versions and features, see the
+
+    *[Amazon EMR Release
     Guide](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html)*
     .
     """
@@ -5157,7 +5141,9 @@ class ListSupportedInstanceTypesInputDict(TypedDict, total=False):
     that Amazon EMR has installed on the cluster. Release labels are in the
     format `emr-x.x.x`, where x.x.x is an Amazon EMR release number such as
     `emr-6.10.0`. For more information about Amazon EMR releases and their
-    included application versions and features, see the *[Amazon EMR Release
+    included application versions and features, see the
+
+    *[Amazon EMR Release
     Guide](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html)*
     .
     """
@@ -5450,28 +5436,19 @@ class NotebookExecution(_SerdeShape):
 
     - `START_PENDING` indicates that the cluster has received the execution
       request but execution has not begun.
-
     - `STARTING` indicates that the execution is starting on the cluster.
-
     - `RUNNING` indicates that the execution is being processed by the
       cluster.
-
     - `FINISHING` indicates that execution processing is in the final
       stages.
-
     - `FINISHED` indicates that the execution has completed without error.
-
     - `FAILING` indicates that the execution is failing and will not finish
       successfully.
-
     - `FAILED` indicates that the execution failed.
-
     - `STOP_PENDING` indicates that the cluster has received a
       `StopNotebookExecution` request and the stop is pending.
-
     - `STOPPING` indicates that the cluster is in the process of stopping
       the execution as a result of a `StopNotebookExecution` request.
-
     - `STOPPED` indicates that the execution stopped because of a
       `StopNotebookExecution` request.
     """
@@ -5543,28 +5520,19 @@ class NotebookExecutionSummary(_SerdeShape):
 
     - `START_PENDING` indicates that the cluster has received the execution
       request but execution has not begun.
-
     - `STARTING` indicates that the execution is starting on the cluster.
-
     - `RUNNING` indicates that the execution is being processed by the
       cluster.
-
     - `FINISHING` indicates that execution processing is in the final
       stages.
-
     - `FINISHED` indicates that the execution has completed without error.
-
     - `FAILING` indicates that the execution is failing and will not finish
       successfully.
-
     - `FAILED` indicates that the execution failed.
-
     - `STOP_PENDING` indicates that the cluster has received a
       `StopNotebookExecution` request and the stop is pending.
-
     - `STOPPING` indicates that the cluster is in the process of stopping
       the execution as a result of a `StopNotebookExecution` request.
-
     - `STOPPED` indicates that the execution stopped because of a
       `StopNotebookExecution` request.
     """
@@ -5651,7 +5619,6 @@ class OnDemandCapacityReservationOptions(_SerdeShape):
 
     - `open` - The instance can run in any open Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs as an On-Demand Instance.
     """
@@ -5688,7 +5655,6 @@ class OnDemandCapacityReservationOptionsDict(TypedDict, total=False):
 
     - `open` - The instance can run in any open Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs as an On-Demand Instance.
     """
@@ -5717,9 +5683,9 @@ class OnDemandProvisioningSpecification(_SerdeShape):
 
     Note:
         The instance fleet configuration is available only in Amazon EMR
-        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand Instances
-        allocation strategy is available in Amazon EMR releases 5.12.1 and
-        later.
+        releases 4.8.0 and later, excluding 5.0.x versions. On-Demand
+        Instances allocation strategy is available in Amazon EMR releases
+        5.12.1 and later.
     """
 
     allocation_strategy: str | None = ...
@@ -5826,8 +5792,8 @@ class OSRelease(_SerdeShape):
     """
     The Amazon Linux release specified for a cluster in the RunJobFlow
     request. The format is as shown in [*Amazon Linux 2 Release
-    Notes*](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20220218.html)
-    . For example, 2.0.20220218.1.
+    Notes*](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20220218.html).
+    For example, 2.0.20220218.1.
     """
 
 class OutputNotebookFormat(UnknownEnumMixin, StrEnum):
@@ -6148,11 +6114,12 @@ class PutBlockPublicAccessConfigurationInput(_SerdeShape):
     exception.
 
     Note:
-        For accounts that created clusters in a Region before November 25, 2019,
-        block public access is disabled by default in that Region. To use this
-        feature, you must manually enable and configure it. For accounts that
-        did not create an Amazon EMR cluster in a Region before this date, block
-        public access is enabled by default in that Region.
+        For accounts that created clusters in a Region before November 25,
+        2019, block public access is disabled by default in that Region. To
+        use this feature, you must manually enable and configure it. For
+        accounts that did not create an Amazon EMR cluster in a Region
+        before this date, block public access is enabled by default in that
+        Region.
     """
 
 class PutBlockPublicAccessConfigurationInputDict(TypedDict, total=False):
@@ -6175,11 +6142,12 @@ class PutBlockPublicAccessConfigurationInputDict(TypedDict, total=False):
     exception.
 
     Note:
-        For accounts that created clusters in a Region before November 25, 2019,
-        block public access is disabled by default in that Region. To use this
-        feature, you must manually enable and configure it. For accounts that
-        did not create an Amazon EMR cluster in a Region before this date, block
-        public access is enabled by default in that Region.
+        For accounts that created clusters in a Region before November 25,
+        2019, block public access is disabled by default in that Region. To
+        use this feature, you must manually enable and configure it. For
+        accounts that did not create an Amazon EMR cluster in a Region
+        before this date, block public access is enabled by default in that
+        Region.
     """
 
 @dataclass(kw_only=True)
@@ -6475,9 +6443,9 @@ class RunJobFlowInput(_SerdeShape):
     labels are in the form `emr-x.x.x`, where x.x.x is an Amazon EMR release
     version such as `emr-5.14.0`. For more information about Amazon EMR
     release versions and included application versions and features, see
-    <https://docs.aws.amazon.com/emr/latest/ReleaseGuide/>. The release
-    label applies only to Amazon EMR releases version 4.0 and later. Earlier
-    versions use `AmiVersion`.
+    [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/).
+    The release label applies only to Amazon EMR releases version 4.0 and
+    later. Earlier versions use `AmiVersion`.
     """
     instances: JobFlowInstancesConfig | None = ...
     """A specification of the number and type of Amazon EC2 instances."""
@@ -6514,9 +6482,8 @@ class RunJobFlowInput(_SerdeShape):
     Guide](https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf).
     Currently supported values are:
 
-    - \"mapr-m3\" - launch the job flow using MapR M3 Edition.
-
-    - \"mapr-m5\" - launch the job flow using MapR M5 Edition.
+    - "mapr-m3" - launch the job flow using MapR M3 Edition.
+    - "mapr-m5" - launch the job flow using MapR M5 Edition.
     """
     new_supported_products: list[SupportedProductConfig] | None = ...
     """
@@ -6527,29 +6494,21 @@ class RunJobFlowInput(_SerdeShape):
     A list of strings that indicates third-party software to use with the
     job flow that accepts a user argument list. Amazon EMR accepts and
     forwards the argument list to the corresponding installation script as
-    bootstrap action arguments. For more information, see \"Launch a Job
-    Flow on the MapR Distribution for Hadoop\" in the [Amazon EMR Developer
+    bootstrap action arguments. For more information, see "Launch a Job Flow
+    on the MapR Distribution for Hadoop" in the [Amazon EMR Developer
     Guide](https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf).
     Supported values are:
 
-    - \"mapr-m3\" - launch the cluster using MapR M3 Edition.
-
-    - \"mapr-m5\" - launch the cluster using MapR M5 Edition.
-
-    - \"mapr\" with the user arguments specifying \"\\--edition,m3\" or
-      \"\\--edition,m5\" - launch the job flow using MapR M3 or M5 Edition
+    - "mapr-m3" - launch the cluster using MapR M3 Edition.
+    - "mapr-m5" - launch the cluster using MapR M5 Edition.
+    - "mapr" with the user arguments specifying "--edition,m3" or
+      "--edition,m5" - launch the job flow using MapR M3 or M5 Edition
       respectively.
-
-    - \"mapr-m7\" - launch the cluster using MapR M7 Edition.
-
-    - \"hunk\" - launch the cluster with the Hunk Big Data Analytics
-      Platform.
-
-    - \"hue\"- launch the cluster with Hue installed.
-
-    - \"spark\" - launch the cluster with Apache Spark installed.
-
-    - \"ganglia\" - launch the cluster with the Ganglia Monitoring System
+    - "mapr-m7" - launch the cluster using MapR M7 Edition.
+    - "hunk" - launch the cluster with the Hunk Big Data Analytics Platform.
+    - "hue"- launch the cluster with Hue installed.
+    - "spark" - launch the cluster with Apache Spark installed.
+    - "ganglia" - launch the cluster with the Ganglia Monitoring System
       installed.
     """
     applications: list[Application] | None = ...
@@ -6568,8 +6527,8 @@ class RunJobFlowInput(_SerdeShape):
     visible_to_all_users: bool | None = ...
     """
     Warning:
-        The VisibleToAllUsers parameter is no longer supported. By default, the
-        value is set to `true`. Setting it to `false` now has no effect.
+        The VisibleToAllUsers parameter is no longer supported. By default,
+        the value is set to `true`. Setting it to `false` now has no effect.
 
     Set this value to `true` so that IAM principals in the Amazon Web
     Services account associated with the cluster can perform Amazon EMR
@@ -6750,9 +6709,9 @@ class RunJobFlowInputDict(TypedDict, total=False):
     labels are in the form `emr-x.x.x`, where x.x.x is an Amazon EMR release
     version such as `emr-5.14.0`. For more information about Amazon EMR
     release versions and included application versions and features, see
-    <https://docs.aws.amazon.com/emr/latest/ReleaseGuide/>. The release
-    label applies only to Amazon EMR releases version 4.0 and later. Earlier
-    versions use `AmiVersion`.
+    [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/).
+    The release label applies only to Amazon EMR releases version 4.0 and
+    later. Earlier versions use `AmiVersion`.
     """
     instances: JobFlowInstancesConfig | JobFlowInstancesConfigDict | None
     """A specification of the number and type of Amazon EC2 instances."""
@@ -6791,9 +6750,8 @@ class RunJobFlowInputDict(TypedDict, total=False):
     Guide](https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf).
     Currently supported values are:
 
-    - \"mapr-m3\" - launch the job flow using MapR M3 Edition.
-
-    - \"mapr-m5\" - launch the job flow using MapR M5 Edition.
+    - "mapr-m3" - launch the job flow using MapR M3 Edition.
+    - "mapr-m5" - launch the job flow using MapR M5 Edition.
     """
     new_supported_products: (
         Sequence[SupportedProductConfig | SupportedProductConfigDict] | None
@@ -6806,29 +6764,21 @@ class RunJobFlowInputDict(TypedDict, total=False):
     A list of strings that indicates third-party software to use with the
     job flow that accepts a user argument list. Amazon EMR accepts and
     forwards the argument list to the corresponding installation script as
-    bootstrap action arguments. For more information, see \"Launch a Job
-    Flow on the MapR Distribution for Hadoop\" in the [Amazon EMR Developer
+    bootstrap action arguments. For more information, see "Launch a Job Flow
+    on the MapR Distribution for Hadoop" in the [Amazon EMR Developer
     Guide](https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf).
     Supported values are:
 
-    - \"mapr-m3\" - launch the cluster using MapR M3 Edition.
-
-    - \"mapr-m5\" - launch the cluster using MapR M5 Edition.
-
-    - \"mapr\" with the user arguments specifying \"\\--edition,m3\" or
-      \"\\--edition,m5\" - launch the job flow using MapR M3 or M5 Edition
+    - "mapr-m3" - launch the cluster using MapR M3 Edition.
+    - "mapr-m5" - launch the cluster using MapR M5 Edition.
+    - "mapr" with the user arguments specifying "--edition,m3" or
+      "--edition,m5" - launch the job flow using MapR M3 or M5 Edition
       respectively.
-
-    - \"mapr-m7\" - launch the cluster using MapR M7 Edition.
-
-    - \"hunk\" - launch the cluster with the Hunk Big Data Analytics
-      Platform.
-
-    - \"hue\"- launch the cluster with Hue installed.
-
-    - \"spark\" - launch the cluster with Apache Spark installed.
-
-    - \"ganglia\" - launch the cluster with the Ganglia Monitoring System
+    - "mapr-m7" - launch the cluster using MapR M7 Edition.
+    - "hunk" - launch the cluster with the Hunk Big Data Analytics Platform.
+    - "hue"- launch the cluster with Hue installed.
+    - "spark" - launch the cluster with Apache Spark installed.
+    - "ganglia" - launch the cluster with the Ganglia Monitoring System
       installed.
     """
     applications: Sequence[Application | ApplicationDict] | None
@@ -6847,8 +6797,8 @@ class RunJobFlowInputDict(TypedDict, total=False):
     visible_to_all_users: bool | None
     """
     Warning:
-        The VisibleToAllUsers parameter is no longer supported. By default, the
-        value is set to `true`. Setting it to `false` now has no effect.
+        The VisibleToAllUsers parameter is no longer supported. By default,
+        the value is set to `true`. Setting it to `false` now has no effect.
 
     Set this value to `true` so that IAM principals in the Amazon Web
     Services account associated with the cluster can perform Amazon EMR
@@ -7034,10 +6984,8 @@ class S3LoggingConfiguration(_SerdeShape):
     Valid log types:
 
     - `system-logs`: EMR Daemon logs.
-
     - `application-logs`: Framework logs from Hadoop, Spark, Hive and other
       applications running on the cluster.
-
     - `persistent-ui-logs`: Logs required for persistent application UIs
       such as Spark History Server and Tez UI.
 
@@ -7046,12 +6994,10 @@ class S3LoggingConfiguration(_SerdeShape):
     - `emr-managed`: Standard behavior. Logs are uploaded to S3 bucket as
       configured in your LogUri, with certain logs retained by the service
       for operational support and troubleshooting purposes.
-
     - `on-customer-s3only`: Logs are uploaded only to the customer-specified
       S3 bucket. This requires you to specify a LogUri when creating the
       cluster. Persistent-ui-logs cannot have on-customer-s3only policy.
       Allowed policies for persistent-ui-logs are emr-managed and disabled.
-
     - `disabled`: No S3 upload for this log type.
     """
 
@@ -7066,10 +7012,8 @@ class S3LoggingConfigurationDict(TypedDict, total=False):
     Valid log types:
 
     - `system-logs`: EMR Daemon logs.
-
     - `application-logs`: Framework logs from Hadoop, Spark, Hive and other
       applications running on the cluster.
-
     - `persistent-ui-logs`: Logs required for persistent application UIs
       such as Spark History Server and Tez UI.
 
@@ -7078,12 +7022,10 @@ class S3LoggingConfigurationDict(TypedDict, total=False):
     - `emr-managed`: Standard behavior. Logs are uploaded to S3 bucket as
       configured in your LogUri, with certain logs retained by the service
       for operational support and troubleshooting purposes.
-
     - `on-customer-s3only`: Logs are uploaded only to the customer-specified
       S3 bucket. This requires you to specify a LogUri when creating the
       cluster. Persistent-ui-logs cannot have on-customer-s3only policy.
       Allowed policies for persistent-ui-logs are emr-managed and disabled.
-
     - `disabled`: No S3 upload for this log type.
     """
 
@@ -7092,10 +7034,9 @@ class S3MonitoringConfiguration(_SerdeShape):
     """
     The Amazon S3 configuration for monitoring log publishing. You can
     configure your step to send log information to Amazon S3. When it's
-    specified, it takes precedence over the cluster's logging
-    configuration. If you don't specify this configuration entirely, or
-    omit individual fields, EMR falls back to cluster-level logging
-    behavior.
+    specified, it takes precedence over the cluster's logging configuration.
+    If you don't specify this configuration entirely, or omit individual
+    fields, EMR falls back to cluster-level logging behavior.
     """
 
     log_uri: str | None = ...

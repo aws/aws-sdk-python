@@ -11,7 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _AI = "AccountId"
 _m = "member"
@@ -29,7 +28,6 @@ _ATg = "AgentType"
 _AV = "AgentVersion"
 _N = "Name"
 _OII = "OpsItemId"
-_ATs = "AssociationType"
 _RU = "ResourceUri"
 _AIs = "AssociationId"
 _II = "InstanceId"
@@ -89,9 +87,7 @@ _Insta = "Instance"
 _INSTANCE = "INSTANCE"
 _CBr = "CreatedBy"
 _OI_ = "OPSITEM_ID"
-_LMTa = "LastModifiedTime"
 _AI_____ = "ACCOUNT_ID"
-_LMB = "LastModifiedBy"
 _Comm = "Comment"
 _FVi = "FilterValue"
 _CTap = "CaptureTime"
@@ -100,6 +96,12 @@ _All = "All"
 _CTom = "ComplianceType"
 _Ite = "Item"
 _SSev = "SeveritySummary"
+_CCr = "CriticalCount"
+_HC = "HighCount"
+_MCe = "MediumCount"
+_LCo = "LowCount"
+_ICnf = "InformationalCount"
+_UC = "UnspecifiedCount"
 _CSompl = "CompliantSummary"
 _CCom = "CompliantCount"
 _NCS = "NonCompliantSummary"
@@ -244,7 +246,6 @@ _OIRIFp = "OpsItemRelatedItemsFilters"
 _OIRIMR = "OpsItemRelatedItemsMaxResults"
 _LOIRII = "ListOpsItemRelatedItemsInput"
 _cLOIRIR = "com.amazonaws.ssm#ListOpsItemRelatedItemsRequest"
-_OIRIS = "OpsItemRelatedItemSummary"
 _LOIRIO = "ListOpsItemRelatedItemsOutput"
 _cLOIRIRo = "com.amazonaws.ssm#ListOpsItemRelatedItemsResponse"
 _LOIRI = "ListOpsItemRelatedItems"
@@ -253,16 +254,29 @@ _LNSI = "ListNodesSummaryInput"
 _cLNSRo = "com.amazonaws.ssm#ListNodesSummaryRequest"
 _LNS = "ListNodesSummary"
 
+SEVERITY_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _SSev,
+    0,
+    (_CCr, _HC, _MCe, _LCo, _ICnf, _UC),
+    (
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
+    ),
+)
+
 COMPLIANT_SUMMARY: StaticSchema = (
     18,
     n0,
     _CSompl,
     0,
     (_CCom, _SSev),
-    (
-        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (lambda: schemas.SEVERITY_SUMMARY, 0),
-    ),
+    ((lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}), (SEVERITY_SUMMARY, 0)),
 )
 
 NON_COMPLIANT_SUMMARY: StaticSchema = (
@@ -271,10 +285,7 @@ NON_COMPLIANT_SUMMARY: StaticSchema = (
     _NCS,
     0,
     (_NCC, _SSev),
-    (
-        (lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}),
-        (lambda: schemas.SEVERITY_SUMMARY, 0),
-    ),
+    ((lambda: schemas.COMPLIANCE_SUMMARY_COUNT, {_smit: 0}), (SEVERITY_SUMMARY, 0)),
 )
 
 COMPLIANCE_SUMMARY_ITEM: StaticSchema = (
@@ -898,10 +909,10 @@ UNSUPPORTED_OPERATION_EXCEPTION: StaticSchema = (
     n0,
     _UOE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOperation", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1192,24 +1203,5 @@ LIST_OPS_ITEM_RELATED_ITEMS: StaticOperationSchema = (
     (
         lambda: schemas.INTERNAL_SERVER_ERROR,
         lambda: schemas.OPS_ITEM_INVALID_PARAMETER_EXCEPTION,
-    ),
-)
-
-OPS_ITEM_RELATED_ITEM_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _OIRIS,
-    0,
-    (_OII, _AIs, _RT, _ATs, _RU, _CBr, _CTr, _LMB, _LMTa),
-    (
-        (lambda: schemas.OPS_ITEM_ID, 0),
-        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_ID, 0),
-        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_RESOURCE_TYPE, 0),
-        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_TYPE, 0),
-        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_RESOURCE_URI, 0),
-        (OPS_ITEM_IDENTITY, 0),
-        (lambda: schemas.DATE_TIME, 0),
-        (OPS_ITEM_IDENTITY, 0),
-        (lambda: schemas.DATE_TIME, 0),
     ),
 )

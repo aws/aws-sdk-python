@@ -20,10 +20,10 @@ _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _DBCGUW = "DBClusterGroupUpgradeWave"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _AS = "AllocatedStorage"
@@ -417,11 +417,11 @@ DATA_GROUP_ENDPOINT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DGEAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DataGroupEndpointAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -432,11 +432,11 @@ DATA_GROUP_ENDPOINT_NAME_REQUIRED_FAULT: StaticSchema = (
     n0,
     _DGENRF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DataGroupEndpointNameRequiredFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -447,11 +447,11 @@ DATA_GROUP_ENDPOINT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DGEQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DataGroupEndpointQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -462,11 +462,11 @@ DATA_GROUP_NAME_IN_USE_FAULT: StaticSchema = (
     n0,
     _DGNIUF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DataGroupNameInUseFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -477,11 +477,11 @@ DATA_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DGQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DataGroupQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -536,11 +536,11 @@ DB_CAPACITY_RESERVATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCRAEFa,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBCapacityReservationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -551,11 +551,11 @@ DB_CAPACITY_RESERVATION_UNSUPPORTED_FAULT: StaticSchema = (
     n0,
     _DBCRUF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBCapacityReservationUnsupported", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1330,11 +1330,11 @@ DB_CLUSTER_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1345,11 +1345,11 @@ DB_SUBNET_GROUP_DOES_NOT_COVER_ENOUGH_A_ZS: StaticSchema = (
     n0,
     _DBSGDNCEAZ,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSubnetGroupDoesNotCoverEnoughAZs", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1360,11 +1360,11 @@ DB_SUBNET_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBSGNFFu,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBSubnetGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1375,11 +1375,11 @@ DOMAIN_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DomainNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1390,11 +1390,11 @@ GLOBAL_CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _GCNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "GlobalClusterNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1405,11 +1405,11 @@ INSUFFICIENT_STORAGE_CLUSTER_CAPACITY_FAULT: StaticSchema = (
     n0,
     _ISCCF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientStorageClusterCapacity", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1420,11 +1420,11 @@ INVALID_DB_SUBNET_GROUP_FAULT: StaticSchema = (
     n0,
     _IDBSGF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSubnetGroupFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1435,11 +1435,11 @@ INVALID_DB_SUBNET_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSGSFn,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSubnetGroupStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1450,11 +1450,11 @@ INVALID_GLOBAL_CLUSTER_STATE_FAULT: StaticSchema = (
     n0,
     _IGCSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidGlobalClusterStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1465,9 +1465,9 @@ INVALID_SUBNET: StaticSchema = (
     n0,
     _IS,
     {
+        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1478,11 +1478,11 @@ VPC_ENCRYPTION_CONTROL_VIOLATION_EXCEPTION: StaticSchema = (
     n0,
     _VECVE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "VpcEncryptionControlViolationException", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1546,11 +1546,11 @@ DB_CLUSTER_ENDPOINT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCEAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterEndpointAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1561,11 +1561,11 @@ DB_CLUSTER_ENDPOINT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCEQEF,
     {
-        _smith: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "DBClusterEndpointQuotaExceededFault", "httpResponseCode": 403}
         ),
+        _smith: _c,
+        _sE: 403,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1673,11 +1673,11 @@ DB_INSTANCE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBIAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBInstanceAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1688,11 +1688,11 @@ TENANT_DATABASE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _TDQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TenantDatabaseQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1703,11 +1703,11 @@ INVALID_DATA_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDGSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDataGroupStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1718,11 +1718,11 @@ INVALID_DB_PROXY_ENDPOINT_STATE_FAULT: StaticSchema = (
     n0,
     _IDBPESF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBProxyEndpointStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1733,11 +1733,11 @@ INVALID_RESTORE_FAULT: StaticSchema = (
     n0,
     _IRF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidRestoreFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

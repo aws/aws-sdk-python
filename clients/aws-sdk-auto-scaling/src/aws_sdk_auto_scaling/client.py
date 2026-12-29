@@ -199,11 +199,11 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html),
+        [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html),
             which can attach multiple traffic sources types. We recommend using
             `AttachTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `AttachLoadBalancers`. You can use both
-            the original `AttachLoadBalancers` API operation and
+            However, we continue to support `AttachLoadBalancers`. You can use
+            both the original `AttachLoadBalancers` API operation and
             `AttachTrafficSources` on the same Auto Scaling group.
 
         Attaches one or more Classic Load Balancers to the specified Auto
@@ -266,23 +266,21 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html),
+        [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html),
             which can attach multiple traffic sources types. We recommend using
             `AttachTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `AttachLoadBalancerTargetGroups`. You
-            can use both the original `AttachLoadBalancerTargetGroups` API operation
-            and `AttachTrafficSources` on the same Auto Scaling group.
+            However, we continue to support `AttachLoadBalancerTargetGroups`.
+            You can use both the original `AttachLoadBalancerTargetGroups` API
+            operation and `AttachTrafficSources` on the same Auto Scaling group.
 
         Attaches one or more target groups to the specified Auto Scaling group.
 
         This operation is used with the following load balancer types:
 
-        - Application Load Balancer - Operates at the application layer
-          (layer 7) and supports HTTP and HTTPS.
-
+        - Application Load Balancer - Operates at the application layer (layer
+        7) and supports HTTP and HTTPS.
         - Network Load Balancer - Operates at the transport layer (layer 4) and
           supports TCP, TLS, and UDP.
-
         - Gateway Load Balancer - Operates at the network layer (layer 3).
 
         To describe the target groups for an Auto Scaling group, call the
@@ -348,13 +346,9 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         group:
 
         - Application Load Balancer
-
         - Classic Load Balancer
-
         - Gateway Load Balancer
-
         - Network Load Balancer
-
         - VPC Lattice
 
         This operation is additive and does not detach existing traffic sources
@@ -556,29 +550,24 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         This step is a part of the procedure for adding a lifecycle hook to an
         Auto Scaling group:
 
-        1.  (Optional) Create a launch template or launch configuration with a
-            user data script that runs while an instance is in a wait state due
-            to a lifecycle hook.
-
-        2.  (Optional) Create a Lambda function and a rule that allows Amazon
-            EventBridge to invoke your Lambda function when an instance is put
-            into a wait state due to a lifecycle hook.
-
-        3.  (Optional) Create a notification target and an IAM role. The target
-            can be either an Amazon SQS queue or an Amazon SNS topic. The role
-            allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
-            the target.
-
-        4.  Create the lifecycle hook. Specify whether the hook is used when the
-            instances launch or terminate.
-
-        5.  If you need more time, record the lifecycle action heartbeat to keep
-            the instance in a wait state.
-
-        6.  **If you finish before the timeout period ends, send a callback by
-            using the
-            [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
-            API call.**
+        1. (Optional) Create a launch template or launch configuration with a
+           user data script that runs while an instance is in a wait state due
+           to a lifecycle hook.
+        2. (Optional) Create a Lambda function and a rule that allows Amazon
+           EventBridge to invoke your Lambda function when an instance is put
+           into a wait state due to a lifecycle hook.
+        3. (Optional) Create a notification target and an IAM role. The target
+           can be either an Amazon SQS queue or an Amazon SNS topic. The role
+           allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
+           the target.
+        4. Create the lifecycle hook. Specify whether the hook is used when the
+           instances launch or terminate.
+        5. If you need more time, record the lifecycle action heartbeat to keep
+           the instance in a wait state.
+        6. **If you finish before the timeout period ends, send a callback by
+           using the
+        [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
+           API call.**
 
         For more information, see [Complete a lifecycle
         action](https://docs.aws.amazon.com/autoscaling/ec2/userguide/completing-lifecycle-hooks.html)
@@ -638,8 +627,8 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
 
-        If you're new to Amazon EC2 Auto Scaling, see the introductory
-        tutorials in [Get started with Amazon EC2 Auto
+        If you're new to Amazon EC2 Auto Scaling, see the introductory tutorials
+        in [Get started with Amazon EC2 Auto
         Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/get-started-with-ec2-auto-scaling.html)
         in the *Amazon EC2 Auto Scaling User Guide*.
 
@@ -705,12 +694,13 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         in the *Amazon EC2 Auto Scaling User Guide*.
 
         Note:
-            Amazon EC2 Auto Scaling configures instances launched as part of an Auto
-            Scaling group using either a launch template or a launch configuration.
-            We strongly recommend that you do not use launch configurations. They do
-            not provide full functionality for Amazon EC2 Auto Scaling or Amazon
-            EC2. For information about using launch templates, see [Launch
-            templates](https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html)
+            Amazon EC2 Auto Scaling configures instances launched as part of an
+            Auto Scaling group using either a launch template or a launch
+            configuration. We strongly recommend that you do not use launch
+            configurations. They do not provide full functionality for Amazon
+            EC2 Auto Scaling or Amazon EC2. For information about using launch
+            templates, see [Launch
+        templates](https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html)
             in the *Amazon EC2 Auto Scaling User Guide*.
 
         Args:
@@ -1284,9 +1274,7 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         The following adjustment types are supported:
 
         - `ChangeInCapacity`
-
         - `ExactCapacity`
-
         - `PercentChangeInCapacity`
 
         Args:
@@ -2108,7 +2096,6 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         The following hook types are supported:
 
         - `autoscaling:EC2_INSTANCE_LAUNCHING`
-
         - `autoscaling:EC2_INSTANCE_TERMINATING`
 
         Args:
@@ -2153,12 +2140,12 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [DescribeTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html),
-            which can describe multiple traffic sources types. We recommend using
-            `DescribeTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `DescribeLoadBalancers`. You can use
-            both the original `DescribeLoadBalancers` API operation and
-            `DescribeTrafficSources` on the same Auto Scaling group.
+        [DescribeTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html),
+            which can describe multiple traffic sources types. We recommend
+            using `DescribeTrafficSources` to simplify how you manage traffic
+            sources. However, we continue to support `DescribeLoadBalancers`.
+            You can use both the original `DescribeLoadBalancers` API operation
+            and `DescribeTrafficSources` on the same Auto Scaling group.
 
         Gets information about the load balancers for the specified Auto Scaling
         group.
@@ -2300,12 +2287,13 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [DescribeTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html),
-            which can describe multiple traffic sources types. We recommend using
-            `DetachTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `DescribeLoadBalancerTargetGroups`. You
-            can use both the original `DescribeLoadBalancerTargetGroups` API
-            operation and `DescribeTrafficSources` on the same Auto Scaling group.
+        [DescribeTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html),
+            which can describe multiple traffic sources types. We recommend
+            using `DetachTrafficSources` to simplify how you manage traffic
+            sources. However, we continue to support
+            `DescribeLoadBalancerTargetGroups`. You can use both the original
+            `DescribeLoadBalancerTargetGroups` API operation and
+            `DescribeTrafficSources` on the same Auto Scaling group.
 
         Gets information about the Elastic Load Balancing target groups for the
         specified Auto Scaling group.
@@ -2339,11 +2327,11 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         in the *Amazon EC2 Auto Scaling User Guide*.
 
         Note:
-            You can use this operation to describe target groups that were attached
-            by using
-            [AttachLoadBalancerTargetGroups](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html),
+            You can use this operation to describe target groups that were
+            attached by using
+        [AttachLoadBalancerTargetGroups](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html),
             but not for target groups that were attached by using
-            [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html).
+        [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html).
 
         Args:
             plugins:
@@ -3431,11 +3419,11 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [DetachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html),
+        [DetachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html),
             which can detach multiple traffic sources types. We recommend using
             `DetachTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `DetachLoadBalancers`. You can use both
-            the original `DetachLoadBalancers` API operation and
+            However, we continue to support `DetachLoadBalancers`. You can use
+            both the original `DetachLoadBalancers` API operation and
             `DetachTrafficSources` on the same Auto Scaling group.
 
         Detaches one or more Classic Load Balancers from the specified Auto
@@ -3496,12 +3484,12 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         """
         Note:
             This API operation is superseded by
-            [DetachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html),
+        [DetachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html),
             which can detach multiple traffic sources types. We recommend using
             `DetachTrafficSources` to simplify how you manage traffic sources.
-            However, we continue to support `DetachLoadBalancerTargetGroups`. You
-            can use both the original `DetachLoadBalancerTargetGroups` API operation
-            and `DetachTrafficSources` on the same Auto Scaling group.
+            However, we continue to support `DetachLoadBalancerTargetGroups`.
+            You can use both the original `DetachLoadBalancerTargetGroups` API
+            operation and `DetachTrafficSources` on the same Auto Scaling group.
 
         Detaches one or more target groups from the specified Auto Scaling
         group.
@@ -3513,11 +3501,11 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         API call. The instances remain running.
 
         Note:
-            You can use this operation to detach target groups that were attached by
-            using
-            [AttachLoadBalancerTargetGroups](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html),
+            You can use this operation to detach target groups that were
+            attached by using
+        [AttachLoadBalancerTargetGroups](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html),
             but not for target groups that were attached by using
-            [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html).
+        [AttachTrafficSources](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html).
 
         Args:
             plugins:
@@ -4005,31 +3993,26 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         This step is a part of the procedure for adding a lifecycle hook to an
         Auto Scaling group:
 
-        1.  (Optional) Create a launch template or launch configuration with a
-            user data script that runs while an instance is in a wait state due
-            to a lifecycle hook.
-
-        2.  (Optional) Create a Lambda function and a rule that allows Amazon
-            EventBridge to invoke your Lambda function when an instance is put
-            into a wait state due to a lifecycle hook.
-
-        3.  (Optional) Create a notification target and an IAM role. The target
-            can be either an Amazon SQS queue or an Amazon SNS topic. The role
-            allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
-            the target.
-
-        4.  **Create the lifecycle hook. Specify whether the hook is used when
-            the instances launch or terminate.**
-
-        5.  If you need more time, record the lifecycle action heartbeat to keep
-            the instance in a wait state using the
-            [RecordLifecycleActionHeartbeat](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RecordLifecycleActionHeartbeat.html)
-            API call.
-
-        6.  If you finish before the timeout period ends, send a callback by
-            using the
-            [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
-            API call.
+        1. (Optional) Create a launch template or launch configuration with a
+           user data script that runs while an instance is in a wait state due
+           to a lifecycle hook.
+        2. (Optional) Create a Lambda function and a rule that allows Amazon
+           EventBridge to invoke your Lambda function when an instance is put
+           into a wait state due to a lifecycle hook.
+        3. (Optional) Create a notification target and an IAM role. The target
+           can be either an Amazon SQS queue or an Amazon SNS topic. The role
+           allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
+           the target.
+        4. **Create the lifecycle hook. Specify whether the hook is used when
+           the instances launch or terminate.**
+        5. If you need more time, record the lifecycle action heartbeat to keep
+           the instance in a wait state using the
+        [RecordLifecycleActionHeartbeat](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RecordLifecycleActionHeartbeat.html)
+           API call.
+        6. If you finish before the timeout period ends, send a callback by
+           using the
+        [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
+           API call.
 
         For more information, see [Amazon EC2 Auto Scaling lifecycle
         hooks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html)
@@ -4326,29 +4309,24 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         This step is a part of the procedure for adding a lifecycle hook to an
         Auto Scaling group:
 
-        1.  (Optional) Create a launch template or launch configuration with a
-            user data script that runs while an instance is in a wait state due
-            to a lifecycle hook.
-
-        2.  (Optional) Create a Lambda function and a rule that allows Amazon
-            EventBridge to invoke your Lambda function when an instance is put
-            into a wait state due to a lifecycle hook.
-
-        3.  (Optional) Create a notification target and an IAM role. The target
-            can be either an Amazon SQS queue or an Amazon SNS topic. The role
-            allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
-            the target.
-
-        4.  Create the lifecycle hook. Specify whether the hook is used when the
-            instances launch or terminate.
-
-        5.  **If you need more time, record the lifecycle action heartbeat to
-            keep the instance in a wait state.**
-
-        6.  If you finish before the timeout period ends, send a callback by
-            using the
-            [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
-            API call.
+        1. (Optional) Create a launch template or launch configuration with a
+           user data script that runs while an instance is in a wait state due
+           to a lifecycle hook.
+        2. (Optional) Create a Lambda function and a rule that allows Amazon
+           EventBridge to invoke your Lambda function when an instance is put
+           into a wait state due to a lifecycle hook.
+        3. (Optional) Create a notification target and an IAM role. The target
+           can be either an Amazon SQS queue or an Amazon SNS topic. The role
+           allows Amazon EC2 Auto Scaling to publish lifecycle notifications to
+           the target.
+        4. Create the lifecycle hook. Specify whether the hook is used when the
+           instances launch or terminate.
+        5. **If you need more time, record the lifecycle action heartbeat to
+           keep the instance in a wait state.**
+        6. If you finish before the timeout period ends, send a callback by
+           using the
+        [CompleteLifecycleAction](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html)
+           API call.
 
         For more information, see [Amazon EC2 Auto Scaling lifecycle
         hooks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html)
@@ -4454,11 +4432,9 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
         A rollback is not supported in the following situations:
 
         - There is no desired configuration specified for the instance refresh.
-
         - The Auto Scaling group has a launch template that uses an Amazon Web
           Services Systems Manager parameter instead of an AMI ID for the
           `ImageId` property.
-
         - The Auto Scaling group uses the launch template's `$Latest` or
           `$Default` version.
 
@@ -4882,12 +4858,10 @@ class AutoScalingClient(AwsClient[AutoScalingConfig]):
           value that is lower than the current size of the group, the Auto
           Scaling group uses its termination policy to determine which instances
           to terminate.
-
         - If you specify a new value for `MinSize` without specifying a value
           for `DesiredCapacity`, and the new `MinSize` is larger than the
           current size of the group, this sets the group's `DesiredCapacity` to
           the new `MinSize` value.
-
         - If you specify a new value for `MaxSize` without specifying a value
           for `DesiredCapacity`, and the new `MaxSize` is smaller than the
           current size of the group, this sets the group's `DesiredCapacity` to

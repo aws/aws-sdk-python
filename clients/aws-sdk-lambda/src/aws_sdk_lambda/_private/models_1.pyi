@@ -48,6 +48,7 @@ from ..models import (
     DocumentDBEventSourceConfigDict,
     DurableConfig,
     DurableConfigDict,
+    DurableExecutionJob,
     Environment,
     EnvironmentDict,
     EnvironmentResponse,
@@ -82,10 +83,141 @@ from ..models import (
     ImageConfigResponse,
     KafkaSchemaRegistryConfig,
     KafkaSchemaRegistryConfigDict,
-    Layer,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class KMSInvalidStateException(ServiceError, _SerdeShape):
+    """
+    Lambda couldn't decrypt the environment variables because the state of
+    the KMS key used is not valid for Decrypt. Check the function's KMS key
+    settings.
+    """
+
+    type: str | None = ...
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class KMSNotFoundException(ServiceError, _SerdeShape):
+    """
+    Lambda couldn't decrypt the environment variables because the KMS key
+    was not found. Check the function's KMS key settings.
+    """
+
+    type: str | None = ...
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
+class LambdaManagedInstancesCapacityProviderConfig(_SerdeShape):
+    """
+    Configuration for Lambda-managed instances used by the capacity
+    provider.
+    """
+
+    capacity_provider_arn: str
+    """The Amazon Resource Name (ARN) of the capacity provider."""
+    per_execution_environment_max_concurrency: int | None = ...
+    """
+    The maximum number of concurrent execution environments that can run on
+    each compute instance.
+    """
+    execution_environment_memory_gi_b_per_v_cpu: float | None = ...
+    """
+    The amount of memory in GiB allocated per vCPU for execution
+    environments.
+    """
+
+class LambdaManagedInstancesCapacityProviderConfigDict(TypedDict, total=False):
+    """Dictionary form of `LambdaManagedInstancesCapacityProviderConfig`."""
+
+    capacity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the capacity provider."""
+    per_execution_environment_max_concurrency: int | None
+    """
+    The maximum number of concurrent execution environments that can run on
+    each compute instance.
+    """
+    execution_environment_memory_gi_b_per_v_cpu: float | None
+    """
+    The amount of memory in GiB allocated per vCPU for execution
+    environments.
+    """
+
+class LastUpdateStatus(UnknownEnumMixin, StrEnum):
+    SUCCESSFUL = "Successful"
+    FAILED = "Failed"
+    IN_PROGRESS = "InProgress"
+
+class LastUpdateStatusReasonCode(UnknownEnumMixin, StrEnum):
+    ENI_LIMIT_EXCEEDED = "EniLimitExceeded"
+    INSUFFICIENT_ROLE_PERMISSIONS = "InsufficientRolePermissions"
+    INVALID_CONFIGURATION = "InvalidConfiguration"
+    INTERNAL_ERROR = "InternalError"
+    SUBNET_OUT_OF_IP_ADDRESSES = "SubnetOutOfIPAddresses"
+    INVALID_SUBNET = "InvalidSubnet"
+    INVALID_SECURITY_GROUP = "InvalidSecurityGroup"
+    IMAGE_DELETED = "ImageDeleted"
+    IMAGE_ACCESS_DENIED = "ImageAccessDenied"
+    INVALID_IMAGE = "InvalidImage"
+    KMS_KEY_ACCESS_DENIED = "KMSKeyAccessDenied"
+    KMS_KEY_NOT_FOUND = "KMSKeyNotFound"
+    INVALID_STATE_KMS_KEY = "InvalidStateKMSKey"
+    DISABLED_KMS_KEY = "DisabledKMSKey"
+    EFSIO_ERROR = "EFSIOError"
+    EFS_MOUNT_CONNECTIVITY_ERROR = "EFSMountConnectivityError"
+    EFS_MOUNT_FAILURE = "EFSMountFailure"
+    EFS_MOUNT_TIMEOUT = "EFSMountTimeout"
+    INVALID_RUNTIME = "InvalidRuntime"
+    INVALID_ZIP_FILE_EXCEPTION = "InvalidZipFileException"
+    FUNCTION_ERROR = "FunctionError"
+    SERVICE_QUOTA_EXCEEDED_EXCEPTION = "ServiceQuotaExceededException"
+    VCPU_LIMIT_EXCEEDED = "VcpuLimitExceeded"
+    CAPACITY_PROVIDER_SCALING_LIMIT_EXCEEDED = "CapacityProviderScalingLimitExceeded"
+    INSUFFICIENT_CAPACITY = "InsufficientCapacity"
+    EC2_REQUEST_LIMIT_EXCEEDED = "EC2RequestLimitExceeded"
+    FUNCTION_ERROR_INIT_TIMEOUT = "FunctionError.InitTimeout"
+    FUNCTION_ERROR_RUNTIME_INIT_ERROR = "FunctionError.RuntimeInitError"
+    FUNCTION_ERROR_EXTENSION_INIT_ERROR = "FunctionError.ExtensionInitError"
+    FUNCTION_ERROR_INVALID_ENTRY_POINT = "FunctionError.InvalidEntryPoint"
+    FUNCTION_ERROR_INVALID_WORKING_DIRECTORY = "FunctionError.InvalidWorkingDirectory"
+    FUNCTION_ERROR_PERMISSION_DENIED = "FunctionError.PermissionDenied"
+    FUNCTION_ERROR_TOO_MANY_EXTENSIONS = "FunctionError.TooManyExtensions"
+    FUNCTION_ERROR_INIT_RESOURCE_EXHAUSTED = "FunctionError.InitResourceExhausted"
+    DISALLOWED_BY_VPC_ENCRYPTION_CONTROL = "DisallowedByVpcEncryptionControl"
+    INCOMPATIBLE_ACCELERATOR_INSTANCE_TYPES = "IncompatibleAcceleratorInstanceTypes"
+    DEPENDENCY_ERROR = "DependencyError"
+
+@dataclass(kw_only=True)
+class Layer(_SerdeShape):
+    """
+    An [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    """
+
+    arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the function layer."""
+    code_size: int | None = ...
+    """The size of the layer archive in bytes."""
+    signing_profile_version_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for a signing profile version."""
+    signing_job_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of a signing job."""
+
+class LayerLastUpdateStatusReasonCode(UnknownEnumMixin, StrEnum):
+    INTERNAL_ERROR = "InternalError"
 
 @dataclass(kw_only=True)
 class LayersListItem(_SerdeShape):
@@ -150,9 +282,8 @@ class LayerVersionContentInput(_SerdeShape):
     """
     Specifies how the layer archive is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
-
-    - `REFERENCE` -- Lambda references the layer archive from the specified
+    - `COPY` (default) – Uploads a copy of your layer archive to Lambda.
+    - `REFERENCE` – Lambda references the layer archive from the specified
       Amazon S3 bucket.
     """
     zip_file: bytes | None = ...
@@ -174,9 +305,8 @@ class LayerVersionContentInputDict(TypedDict, total=False):
     """
     Specifies how the layer archive is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
-
-    - `REFERENCE` -- Lambda references the layer archive from the specified
+    - `COPY` (default) – Uploads a copy of your layer archive to Lambda.
+    - `REFERENCE` – Lambda references the layer archive from the specified
       Amazon S3 bucket.
     """
     zip_file: bytes | None
@@ -253,10 +383,8 @@ class ListAliasesInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -285,10 +413,8 @@ class ListAliasesInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -406,6 +532,151 @@ class ListCodeSigningConfigsOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class ListDurableExecutionJobsInput(_SerdeShape):
+    """Dataclass for ListDurableExecutionJobsInput structure."""
+
+    function_name: str | None = ...
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    qualifier: str | None = ...
+    """
+    Return only the jobs that you started for this function version. Specify
+    a version number or `$LATEST`. For a function that uses Lambda Managed
+    Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify
+    an alias. If you also specify a version in `FunctionName`, the two
+    values must match.
+    """
+    job_statuses: list[str] | None = ...
+    """
+    Return only the jobs that have one of these statuses. Each status can
+    appear only once. Specify any of the following values:
+
+    - `IN_PROGRESS` – The job is running. A job is active while its status
+      is `IN_PROGRESS` or `CANCELLING`.
+    - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the
+      job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`,
+      or `TIMED_OUT` if it finishes before Lambda processes the
+      cancellation.
+    - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+    - `COMPLETED` – The job processed every matching execution that it
+      found.
+    - `FAILED` – The job failed. For details, see `FailureReason` in the
+      `GetDurableExecutionJob` response.
+    - `TIMED_OUT` – The job didn't finish within 12 hours.
+    """
+    job_type: str | None = ...
+    """Return only the jobs of this type."""
+    dry_run: bool | None = ...
+    """
+    Specifies whether to return only dry-run jobs (`true`) or only jobs that
+    stop executions (`false`). If you don't specify this parameter, the
+    response includes both.
+    """
+    marker: str | None = ...
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results. Use the same `FunctionName`,
+    `Qualifier`, and filters as the previous request. A pagination token
+    expires after 24 hours.
+    """
+    max_items: int | None = ...
+    """The maximum number of jobs to return (1-1000). The default is 100."""
+
+class ListDurableExecutionJobsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListDurableExecutionJobsInput`."""
+
+    function_name: Required[str]
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    qualifier: str | None
+    """
+    Return only the jobs that you started for this function version. Specify
+    a version number or `$LATEST`. For a function that uses Lambda Managed
+    Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify
+    an alias. If you also specify a version in `FunctionName`, the two
+    values must match.
+    """
+    job_statuses: Sequence[str] | None
+    """
+    Return only the jobs that have one of these statuses. Each status can
+    appear only once. Specify any of the following values:
+
+    - `IN_PROGRESS` – The job is running. A job is active while its status
+      is `IN_PROGRESS` or `CANCELLING`.
+    - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the
+      job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`,
+      or `TIMED_OUT` if it finishes before Lambda processes the
+      cancellation.
+    - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+    - `COMPLETED` – The job processed every matching execution that it
+      found.
+    - `FAILED` – The job failed. For details, see `FailureReason` in the
+      `GetDurableExecutionJob` response.
+    - `TIMED_OUT` – The job didn't finish within 12 hours.
+    """
+    job_type: str | None
+    """Return only the jobs of this type."""
+    dry_run: bool | None
+    """
+    Specifies whether to return only dry-run jobs (`true`) or only jobs that
+    stop executions (`false`). If you don't specify this parameter, the
+    response includes both.
+    """
+    marker: str | None
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results. Use the same `FunctionName`,
+    `Qualifier`, and filters as the previous request. A pagination token
+    expires after 24 hours.
+    """
+    max_items: int | None
+    """The maximum number of jobs to return (1-1000). The default is 100."""
+
+@dataclass(kw_only=True)
+class ListDurableExecutionJobsOutput(_SerdeShape):
+    """Dataclass for ListDurableExecutionJobsOutput structure."""
+
+    jobs: list[DurableExecutionJob]
+    """A list of jobs."""
+    next_marker: str | None = ...
+    """The pagination token that's included if more results are available."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class ListDurableExecutionsByFunctionInput(_SerdeShape):
     """Dataclass for ListDurableExecutionsByFunctionInput structure."""
 
@@ -429,24 +700,17 @@ class ListDurableExecutionsByFunctionInput(_SerdeShape):
     """
     Filters the executions by status. Specify one of the following values:
 
-    - `RUNNING` -- The execution is running or waiting for pending
-      operations to complete.
-
-    - `PAUSING` -- The execution is waiting for an in-progress invocation to
+    - `RUNNING` – The execution is running or waiting for pending operations
+      to complete.
+    - `PAUSING` – The execution is waiting for an in-progress invocation to
       reach its next checkpoint before it pauses.
-
-    - `PAUSED` -- The execution is paused, and Lambda doesn't invoke your
+    - `PAUSED` – The execution is paused, and Lambda doesn't invoke your
       function.
-
-    - `SUCCEEDED` -- The execution completed successfully.
-
-    - `FAILED` -- The execution completed with an error.
-
-    - `TIMED_OUT` -- The execution exceeded its execution timeout.
-
-    - `STOPPED` -- A `StopDurableExecution` request stopped the execution.
-
-    - `DELETING` -- A `DeleteDurableExecution` request is deleting the
+    - `SUCCEEDED` – The execution completed successfully.
+    - `FAILED` – The execution completed with an error.
+    - `TIMED_OUT` – The execution exceeded its execution timeout.
+    - `STOPPED` – A `StopDurableExecution` request stopped the execution.
+    - `DELETING` – A `DeleteDurableExecution` request is deleting the
       execution and its data.
     """
     started_after: datetime | None = ...
@@ -486,24 +750,17 @@ class ListDurableExecutionsByFunctionInputDict(TypedDict, total=False):
     """
     Filters the executions by status. Specify one of the following values:
 
-    - `RUNNING` -- The execution is running or waiting for pending
-      operations to complete.
-
-    - `PAUSING` -- The execution is waiting for an in-progress invocation to
+    - `RUNNING` – The execution is running or waiting for pending operations
+      to complete.
+    - `PAUSING` – The execution is waiting for an in-progress invocation to
       reach its next checkpoint before it pauses.
-
-    - `PAUSED` -- The execution is paused, and Lambda doesn't invoke your
+    - `PAUSED` – The execution is paused, and Lambda doesn't invoke your
       function.
-
-    - `SUCCEEDED` -- The execution completed successfully.
-
-    - `FAILED` -- The execution completed with an error.
-
-    - `TIMED_OUT` -- The execution exceeded its execution timeout.
-
-    - `STOPPED` -- A `StopDurableExecution` request stopped the execution.
-
-    - `DELETING` -- A `DeleteDurableExecution` request is deleting the
+    - `SUCCEEDED` – The execution completed successfully.
+    - `FAILED` – The execution completed with an error.
+    - `TIMED_OUT` – The execution exceeded its execution timeout.
+    - `STOPPED` – A `StopDurableExecution` request stopped the execution.
+    - `DELETING` – A `DeleteDurableExecution` request is deleting the
       execution and its data.
     """
     started_after: datetime | None
@@ -550,20 +807,14 @@ class ListEventSourceMappingsInput(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the event source.
 
-    - **Amazon Kinesis** -- The ARN of the data stream or a stream consumer.
-
-    - **Amazon DynamoDB Streams** -- The ARN of the stream.
-
-    - **Amazon Simple Queue Service** -- The ARN of the queue.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- The ARN of the
-      cluster or the ARN of the VPC connection (for [cross-account event
-      source
-      mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
-
-    - **Amazon MQ** -- The ARN of the broker.
-
-    - **Amazon DocumentDB** -- The ARN of the DocumentDB change stream.
+    - **Amazon Kinesis** – The ARN of the data stream or a stream consumer.
+    - **Amazon DynamoDB Streams** – The ARN of the stream.
+    - **Amazon Simple Queue Service** – The ARN of the queue.
+    - **Amazon Managed Streaming for Apache Kafka** – The ARN of the cluster
+      or the ARN of the VPC connection (for [cross-account event source
+    mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
+    - **Amazon MQ** – The ARN of the broker.
+    - **Amazon DocumentDB** – The ARN of the DocumentDB change stream.
     """
     function_name: str | None = ...
     """
@@ -571,15 +822,12 @@ class ListEventSourceMappingsInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -600,20 +848,14 @@ class ListEventSourceMappingsInputDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the event source.
 
-    - **Amazon Kinesis** -- The ARN of the data stream or a stream consumer.
-
-    - **Amazon DynamoDB Streams** -- The ARN of the stream.
-
-    - **Amazon Simple Queue Service** -- The ARN of the queue.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- The ARN of the
-      cluster or the ARN of the VPC connection (for [cross-account event
-      source
-      mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
-
-    - **Amazon MQ** -- The ARN of the broker.
-
-    - **Amazon DocumentDB** -- The ARN of the DocumentDB change stream.
+    - **Amazon Kinesis** – The ARN of the data stream or a stream consumer.
+    - **Amazon DynamoDB Streams** – The ARN of the stream.
+    - **Amazon Simple Queue Service** – The ARN of the queue.
+    - **Amazon Managed Streaming for Apache Kafka** – The ARN of the cluster
+      or the ARN of the VPC connection (for [cross-account event source
+    mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
+    - **Amazon MQ** – The ARN of the broker.
+    - **Amazon DocumentDB** – The ARN of the DocumentDB change stream.
     """
     function_name: str | None
     """
@@ -621,15 +863,12 @@ class ListEventSourceMappingsInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -649,8 +888,8 @@ class ListEventSourceMappingsOutput(_SerdeShape):
 
     next_marker: str | None = ...
     """
-    A pagination token that's returned when the response doesn't contain
-    all event source mappings.
+    A pagination token that's returned when the response doesn't contain all
+    event source mappings.
     """
     event_source_mappings: list[EventSourceMappingConfiguration] | None = ...
     """A list of event source mappings."""
@@ -673,10 +912,8 @@ class ListFunctionEventInvokeConfigsInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `my-function`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -700,10 +937,8 @@ class ListFunctionEventInvokeConfigsInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `my-function`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -859,12 +1094,10 @@ class ListFunctionUrlConfigsInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -890,12 +1123,10 @@ class ListFunctionUrlConfigsInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -1143,12 +1374,10 @@ class ListProvisionedConcurrencyConfigsInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -1170,12 +1399,10 @@ class ListProvisionedConcurrencyConfigsInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -1212,9 +1439,9 @@ class ListTagsInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support tags on versions or aliases, for example function versions or
-    function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    tags on versions or aliases, for example function versions or function
+    aliases.
     """
 
 class ListTagsInputDict(TypedDict, total=False):
@@ -1222,9 +1449,9 @@ class ListTagsInputDict(TypedDict, total=False):
 
     resource: Required[str]
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support tags on versions or aliases, for example function versions or
-    function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    tags on versions or aliases, for example function versions or function
+    aliases.
     """
 
 @dataclass(kw_only=True)
@@ -1252,10 +1479,8 @@ class ListVersionsByFunctionInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -1283,10 +1508,8 @@ class ListVersionsByFunctionInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -1447,11 +1670,11 @@ class OnFailure(_SerdeShape):
 
     Note:
         Amazon SNS destinations have a message size limit of 256 KB. If the
-        combined size of the function request and response payload exceeds the
-        limit, Lambda will drop the payload when sending `OnFailure` event to
-        the destination. For details on this behavior, refer to [Retaining
-        records of asynchronous
-        invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
+        combined size of the function request and response payload exceeds
+        the limit, Lambda will drop the payload when sending `OnFailure`
+        event to the destination. For details on this behavior, refer to
+        [Retaining records of asynchronous
+    invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
 
     To retain records of failed invocations from
     [Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html),
@@ -1483,11 +1706,11 @@ class OnFailureDict(TypedDict, total=False):
 
     Note:
         Amazon SNS destinations have a message size limit of 256 KB. If the
-        combined size of the function request and response payload exceeds the
-        limit, Lambda will drop the payload when sending `OnFailure` event to
-        the destination. For details on this behavior, refer to [Retaining
-        records of asynchronous
-        invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
+        combined size of the function request and response payload exceeds
+        the limit, Lambda will drop the payload when sending `OnFailure`
+        event to the destination. For details on this behavior, refer to
+        [Retaining records of asynchronous
+    invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
 
     To retain records of failed invocations from
     [Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html),
@@ -1521,11 +1744,11 @@ class OnSuccess(_SerdeShape):
 
     Note:
         Amazon SNS destinations have a message size limit of 256 KB. If the
-        combined size of the function request and response payload exceeds the
-        limit, Lambda will drop the payload when sending `OnFailure` event to
-        the destination. For details on this behavior, refer to [Retaining
-        records of asynchronous
-        invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
+        combined size of the function request and response payload exceeds
+        the limit, Lambda will drop the payload when sending `OnFailure`
+        event to the destination. For details on this behavior, refer to
+        [Retaining records of asynchronous
+    invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
     """
 
 class OnSuccessDict(TypedDict, total=False):
@@ -1537,11 +1760,11 @@ class OnSuccessDict(TypedDict, total=False):
 
     Note:
         Amazon SNS destinations have a message size limit of 256 KB. If the
-        combined size of the function request and response payload exceeds the
-        limit, Lambda will drop the payload when sending `OnFailure` event to
-        the destination. For details on this behavior, refer to [Retaining
-        records of asynchronous
-        invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
+        combined size of the function request and response payload exceeds
+        the limit, Lambda will drop the payload when sending `OnFailure`
+        event to the destination. For details on this behavior, refer to
+        [Retaining records of asynchronous
+    invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html).
     """
 
 @dataclass(kw_only=True)
@@ -1830,7 +2053,6 @@ class PreconditionFailedException(ServiceError, _SerdeShape):
 
     - **For AddPermission and RemovePermission API operations:** Call
       `GetPolicy` to retrieve the latest RevisionId for your resource.
-
     - **For all other API operations:** Call `GetFunction` or `GetAlias` to
       retrieve the latest RevisionId for your resource.
     """
@@ -1967,10 +2189,10 @@ class ProvisionedPollerConfig(_SerdeShape):
     """
     (Amazon MSK and self-managed Apache Kafka) The name of the provisioned
     poller group. Use this option to group multiple ESMs within the event
-    source's VPC to share Event Poller Unit (EPU) capacity. You can use
-    this option to optimize Provisioned mode costs for your ESMs. You can
-    group up to 100 ESMs per poller group and aggregate maximum pollers
-    across all ESMs in a group cannot exceed 2000.
+    source's VPC to share Event Poller Unit (EPU) capacity. You can use this
+    option to optimize Provisioned mode costs for your ESMs. You can group
+    up to 100 ESMs per poller group and aggregate maximum pollers across all
+    ESMs in a group cannot exceed 2000.
     """
 
 class ProvisionedPollerConfigDict(TypedDict, total=False):
@@ -1995,10 +2217,10 @@ class ProvisionedPollerConfigDict(TypedDict, total=False):
     """
     (Amazon MSK and self-managed Apache Kafka) The name of the provisioned
     poller group. Use this option to group multiple ESMs within the event
-    source's VPC to share Event Poller Unit (EPU) capacity. You can use
-    this option to optimize Provisioned mode costs for your ESMs. You can
-    group up to 100 ESMs per poller group and aggregate maximum pollers
-    across all ESMs in a group cannot exceed 2000.
+    source's VPC to share Event Poller Unit (EPU) capacity. You can use this
+    option to optimize Provisioned mode costs for your ESMs. You can group
+    up to 100 ESMs per poller group and aggregate maximum pollers across all
+    ESMs in a group cannot exceed 2000.
     """
 
 @dataclass(kw_only=True)
@@ -2052,10 +2274,8 @@ class PublishLayerVersionInput(_SerdeShape):
 
     - An [SPDX license identifier](https://spdx.org/licenses/). For example,
       `MIT`.
-
     - The URL of a license hosted on the internet. For example,
       `https://opensource.org/licenses/MIT`.
-
     - The full text of the license.
     """
 
@@ -2092,10 +2312,8 @@ class PublishLayerVersionInputDict(TypedDict, total=False):
 
     - An [SPDX license identifier](https://spdx.org/licenses/). For example,
       `MIT`.
-
     - The URL of a license hosted on the internet. For example,
       `https://opensource.org/licenses/MIT`.
-
     - The full text of the license.
     """
 
@@ -2155,10 +2373,8 @@ class PublishVersionInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -2195,10 +2411,8 @@ class PublishVersionInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -2289,22 +2503,19 @@ class PublishVersionOutput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -2402,8 +2613,8 @@ class PublishVersionOutput(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -2412,7 +2623,12 @@ class PublishVersionOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2434,10 +2650,8 @@ class PutFunctionCodeSigningConfigInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -2456,10 +2670,8 @@ class PutFunctionCodeSigningConfigInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -2479,10 +2691,8 @@ class PutFunctionCodeSigningConfigOutput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -2506,12 +2716,10 @@ class PutFunctionConcurrencyInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2528,12 +2736,10 @@ class PutFunctionConcurrencyInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2571,10 +2777,8 @@ class PutFunctionEventInvokeConfigInput(_SerdeShape):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -2598,13 +2802,9 @@ class PutFunctionEventInvokeConfigInput(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -2623,10 +2823,8 @@ class PutFunctionEventInvokeConfigInputDict(TypedDict, total=False):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -2650,13 +2848,9 @@ class PutFunctionEventInvokeConfigInputDict(TypedDict, total=False):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -2687,13 +2881,9 @@ class PutFunctionEventInvokeConfigOutput(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -2718,12 +2908,10 @@ class PutFunctionRecursionConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2744,13 +2932,14 @@ class PutFunctionRecursionConfigInput(_SerdeShape):
     By default, Lambda sets your function's configuration to `Terminate`.
 
     Warning:
-        If your design intentionally uses a Lambda function to write data back
-        to the same Amazon Web Services resource that invokes the function, then
-        use caution and implement suitable guard rails to prevent unexpected
-        charges being billed to your Amazon Web Services account. To learn more
-        about best practices for using recursive invocation patterns, see
-        [Recursive patterns that cause run-away Lambda
-        functions](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway)
+        If your design intentionally uses a Lambda function to write data
+        back to the same Amazon Web Services resource that invokes the
+        function, then use caution and implement suitable guard rails to
+        prevent unexpected charges being billed to your Amazon Web Services
+        account. To learn more about best practices for using recursive
+        invocation patterns, see [Recursive patterns that cause run-away
+        Lambda
+    functions](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway)
         in Serverless Land.
     """
 
@@ -2763,12 +2952,10 @@ class PutFunctionRecursionConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2789,13 +2976,14 @@ class PutFunctionRecursionConfigInputDict(TypedDict, total=False):
     By default, Lambda sets your function's configuration to `Terminate`.
 
     Warning:
-        If your design intentionally uses a Lambda function to write data back
-        to the same Amazon Web Services resource that invokes the function, then
-        use caution and implement suitable guard rails to prevent unexpected
-        charges being billed to your Amazon Web Services account. To learn more
-        about best practices for using recursive invocation patterns, see
-        [Recursive patterns that cause run-away Lambda
-        functions](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway)
+        If your design intentionally uses a Lambda function to write data
+        back to the same Amazon Web Services resource that invokes the
+        function, then use caution and implement suitable guard rails to
+        prevent unexpected charges being billed to your Amazon Web Services
+        account. To learn more about best practices for using recursive
+        invocation patterns, see [Recursive patterns that cause run-away
+        Lambda
+    functions](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway)
         in Serverless Land.
     """
 
@@ -2882,12 +3070,10 @@ class PutProvisionedConcurrencyConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2909,12 +3095,10 @@ class PutProvisionedConcurrencyConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2985,8 +3169,8 @@ class PutResourcePolicyInput(_SerdeShape):
     revision_id: str | None = ...
     """
     The revision ID that the existing policy must match for the replacement
-    to proceed. If the revision ID doesn't match, the operation fails with
-    a `PreconditionFailedException` error. To retrieve the current revision
+    to proceed. If the revision ID doesn't match, the operation fails with a
+    `PreconditionFailedException` error. To retrieve the current revision
     ID, use the GetResourcePolicy operation.
     """
 
@@ -3012,8 +3196,8 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     revision_id: str | None
     """
     The revision ID that the existing policy must match for the replacement
-    to proceed. If the revision ID doesn't match, the operation fails with
-    a `PreconditionFailedException` error. To retrieve the current revision
+    to proceed. If the revision ID doesn't match, the operation fails with a
+    `PreconditionFailedException` error. To retrieve the current revision
     ID, use the GetResourcePolicy operation.
     """
 
@@ -3043,12 +3227,10 @@ class PutRuntimeManagementConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3065,10 +3247,9 @@ class PutRuntimeManagementConfigInput(_SerdeShape):
 
     - **Auto (default)** - Automatically update to the most recent and
       secure runtime version using a [Two-phase runtime version
-      rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase).
+    rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase).
       This is the best choice for most customers to ensure they always
       benefit from runtime updates.
-
     - **Function update** - Lambda updates the runtime of your function to
       the most recent and secure runtime version when you update your
       function. This approach synchronizes runtime updates with function
@@ -3076,14 +3257,13 @@ class PutRuntimeManagementConfigInput(_SerdeShape):
       and allowing you to detect and mitigate rare runtime update
       incompatibilities early. When using this setting, you need to
       regularly update your functions to keep their runtime up-to-date.
-
     - **Manual** - You specify a runtime version in your function
       configuration. The function will use this runtime version
       indefinitely. In the rare case where a new runtime version is
       incompatible with an existing function, this allows you to roll back
       your function to an earlier runtime version. For more information, see
       [Roll back a runtime
-      version](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-rollback).
+    version](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-rollback).
     """
     runtime_version_arn: str | None = ...
     """
@@ -3103,12 +3283,10 @@ class PutRuntimeManagementConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3125,10 +3303,9 @@ class PutRuntimeManagementConfigInputDict(TypedDict, total=False):
 
     - **Auto (default)** - Automatically update to the most recent and
       secure runtime version using a [Two-phase runtime version
-      rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase).
+    rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase).
       This is the best choice for most customers to ensure they always
       benefit from runtime updates.
-
     - **Function update** - Lambda updates the runtime of your function to
       the most recent and secure runtime version when you update your
       function. This approach synchronizes runtime updates with function
@@ -3136,14 +3313,13 @@ class PutRuntimeManagementConfigInputDict(TypedDict, total=False):
       and allowing you to detect and mitigate rare runtime update
       incompatibilities early. When using this setting, you need to
       regularly update your functions to keep their runtime up-to-date.
-
     - **Manual** - You specify a runtime version in your function
       configuration. The function will use this runtime version
       indefinitely. In the rare case where a new runtime version is
       incompatible with an existing function, this allows you to roll back
       your function to an earlier runtime version. For more information, see
       [Roll back a runtime
-      version](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-rollback).
+    version](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-rollback).
     """
     runtime_version_arn: str | None
     """
@@ -3259,13 +3435,11 @@ class RemovePermissionInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -3294,13 +3468,11 @@ class RemovePermissionInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -3438,9 +3610,8 @@ class ResumeDurableExecutionInput(_SerdeShape):
     """
     A unique, case-sensitive identifier that you provide so that the request
     completes no more than one time. If you repeat a request with the same
-    client token and parameters within 15 minutes, Lambda doesn't resume
-    the execution again and returns a successful response instead of an
-    error.
+    client token and parameters within 15 minutes, Lambda doesn't resume the
+    execution again and returns a successful response instead of an error.
 
     This field is autopopulated if not provided.
     """
@@ -3459,9 +3630,8 @@ class ResumeDurableExecutionInputDict(TypedDict, total=False):
     """
     A unique, case-sensitive identifier that you provide so that the request
     completes no more than one time. If you repeat a request with the same
-    client token and parameters within 15 minutes, Lambda doesn't resume
-    the execution again and returns a successful response instead of an
-    error.
+    client token and parameters within 15 minutes, Lambda doesn't resume the
+    execution again and returns a successful response instead of an error.
 
     This field is autopopulated if not provided.
     """
@@ -3614,16 +3784,14 @@ class S3FilesConfig(_SerdeShape):
     direct_s3_read: str | None = ...
     """
     Specifies if a function reads from the file system for the lowest
-    latency, or through Amazon S3 Files feature \"direct Amazon S3 bucket
-    reads\" for the highest throughput. Valid values:
+    latency, or through Amazon S3 Files feature "direct Amazon S3 bucket
+    reads" for the highest throughput. Valid values:
 
-    - `AUTO` (default) -- Direct reads are active for functions you
-      configure with 512 MB or more of memory.
-
-    - `ENABLED` -- Enforces all reads are directly from the Amazon S3
-      bucket, regardless of available memory (less than 512 MB).
-
-    - `DISABLED` -- Routes all reads through the file system, regardless of
+    - `AUTO` (default) – Direct reads are active for functions you configure
+      with 512 MB or more of memory.
+    - `ENABLED` – Enforces all reads are directly from the Amazon S3 bucket,
+      regardless of available memory (less than 512 MB).
+    - `DISABLED` – Routes all reads through the file system, regardless of
       memory configuration.
 
     To use direct reads, you must grant the execution role the
@@ -3638,16 +3806,14 @@ class S3FilesConfigDict(TypedDict, total=False):
     direct_s3_read: str | None
     """
     Specifies if a function reads from the file system for the lowest
-    latency, or through Amazon S3 Files feature \"direct Amazon S3 bucket
-    reads\" for the highest throughput. Valid values:
+    latency, or through Amazon S3 Files feature "direct Amazon S3 bucket
+    reads" for the highest throughput. Valid values:
 
-    - `AUTO` (default) -- Direct reads are active for functions you
-      configure with 512 MB or more of memory.
-
-    - `ENABLED` -- Enforces all reads are directly from the Amazon S3
-      bucket, regardless of available memory (less than 512 MB).
-
-    - `DISABLED` -- Routes all reads through the file system, regardless of
+    - `AUTO` (default) – Direct reads are active for functions you configure
+      with 512 MB or more of memory.
+    - `ENABLED` – Enforces all reads are directly from the Amazon S3 bucket,
+      regardless of available memory (less than 512 MB).
+    - `DISABLED` – Routes all reads through the file system, regardless of
       memory configuration.
 
     To use direct reads, you must grant the execution role the
@@ -3659,8 +3825,8 @@ class S3FilesConfigDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class S3FilesMountConnectivityException(ServiceError, _SerdeShape):
     """
-    The Lambda function couldn't make a network connection to the
-    configured S3 Files access point.
+    The Lambda function couldn't make a network connection to the configured
+    S3 Files access point.
     """
 
     type: str | None = ...
@@ -3709,8 +3875,8 @@ class S3FilesMountTimeoutException(ServiceError, _SerdeShape):
 
 class S3ObjectStorageMode(UnknownEnumMixin, StrEnum):
     """
-    The method Lambda uses to store a function's deployment package ---
-    either by copying the package into Lambda-managed storage (`COPY`) or by
+    The method Lambda uses to store a function's deployment package — either
+    by copying the package into Lambda-managed storage (`COPY`) or by
     referencing it directly from the source Amazon S3 bucket (`REFERENCE`).
     """
 
@@ -3795,10 +3961,9 @@ class SelfManagedKafkaEventSourceConfig(_SerdeShape):
     The mode that Lambda uses to consume records from your self-managed
     Apache Kafka topic. Valid values are the following:
 
-    - `Stream` (default) -- Lambda consumes records using a Kafka consumer
+    - `Stream` (default) – Lambda consumes records using a Kafka consumer
       group and preserves the order of records within each partition.
-
-    - `Queue` -- Lambda consumes records using a Kafka share group. Multiple
+    - `Queue` – Lambda consumes records using a Kafka share group. Multiple
       consumers can process records from the same partition concurrently, so
       Lambda doesn't preserve per-partition order. To use Queue mode, your
       cluster must run Apache Kafka version 4.2 or later with share groups
@@ -3836,10 +4001,9 @@ class SelfManagedKafkaEventSourceConfigDict(TypedDict, total=False):
     The mode that Lambda uses to consume records from your self-managed
     Apache Kafka topic. Valid values are the following:
 
-    - `Stream` (default) -- Lambda consumes records using a Kafka consumer
+    - `Stream` (default) – Lambda consumes records using a Kafka consumer
       group and preserves the order of records within each partition.
-
-    - `Queue` -- Lambda consumes records using a Kafka share group. Multiple
+    - `Queue` – Lambda consumes records using a Kafka share group. Multiple
       consumers can process records from the same partition concurrently, so
       Lambda doesn't preserve per-partition order. To use Queue mode, your
       cluster must run Apache Kafka version 4.2 or later with share groups
@@ -4138,86 +4302,71 @@ class SourceAccessConfiguration(_SerdeShape):
     The type of authentication protocol, VPC components, or virtual host for
     your event source. For example: `"Type":"SASL_SCRAM_512_AUTH"`.
 
-    - `BASIC_AUTH` -- (Amazon MQ) The Secrets Manager secret that stores
-      your broker credentials.
-
-    - `BASIC_AUTH` -- (Self-managed Apache Kafka) The Secrets Manager ARN of
+    - `BASIC_AUTH` – (Amazon MQ) The Secrets Manager secret that stores your
+      broker credentials.
+    - `BASIC_AUTH` – (Self-managed Apache Kafka) The Secrets Manager ARN of
       your secret key used for SASL/PLAIN authentication of your Apache
       Kafka brokers.
-
-    - `VPC_SUBNET` -- (Self-managed Apache Kafka) The subnets associated
-      with your VPC. Lambda connects to these subnets to fetch data from
-      your self-managed Apache Kafka cluster.
-
-    - `VPC_SECURITY_GROUP` -- (Self-managed Apache Kafka) The VPC security
+    - `VPC_SUBNET` – (Self-managed Apache Kafka) The subnets associated with
+      your VPC. Lambda connects to these subnets to fetch data from your
+      self-managed Apache Kafka cluster.
+    - `VPC_SECURITY_GROUP` – (Self-managed Apache Kafka) The VPC security
       group used to manage access to your self-managed Apache Kafka brokers.
-
-    - `SASL_SCRAM_256_AUTH` -- (Self-managed Apache Kafka) The Secrets
+    - `SASL_SCRAM_256_AUTH` – (Self-managed Apache Kafka) The Secrets
       Manager ARN of your secret key used for SASL SCRAM-256 authentication
       of your self-managed Apache Kafka brokers.
-
-    - `SASL_SCRAM_512_AUTH` -- (Amazon MSK, Self-managed Apache Kafka) The
+    - `SASL_SCRAM_512_AUTH` – (Amazon MSK, Self-managed Apache Kafka) The
       Secrets Manager ARN of your secret key used for SASL SCRAM-512
       authentication of your self-managed Apache Kafka brokers.
-
-    - `VIRTUAL_HOST` --- (RabbitMQ) The name of the virtual host in your
+    - `VIRTUAL_HOST` –- (RabbitMQ) The name of the virtual host in your
       RabbitMQ broker. Lambda uses this RabbitMQ host as the event source.
       This property cannot be specified in an UpdateEventSourceMapping API
       call.
-
-    - `CLIENT_CERTIFICATE_TLS_AUTH` -- (Amazon MSK, self-managed Apache
+    - `CLIENT_CERTIFICATE_TLS_AUTH` – (Amazon MSK, self-managed Apache
       Kafka) The Secrets Manager ARN of your secret key containing the
       certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private
       key password (optional) used for mutual TLS authentication of your
       MSK/Apache Kafka brokers.
-
-    - `SERVER_ROOT_CA_CERTIFICATE` -- (Self-managed Apache Kafka) The
-      Secrets Manager ARN of your secret key containing the root CA
-      certificate (X.509 PEM) used for TLS encryption of your Apache Kafka
-      brokers.
-
-    - `OAUTHBEARER_AUTH` -- (Self-managed Apache Kafka) The Secrets Manager
+    - `SERVER_ROOT_CA_CERTIFICATE` – (Self-managed Apache Kafka) The Secrets
+      Manager ARN of your secret key containing the root CA certificate
+      (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+    - `OAUTHBEARER_AUTH` – (Self-managed Apache Kafka) The Secrets Manager
       ARN of your secret key containing the OAuth 2.0 credentials that
       Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka
       brokers. For the contents of the secret, see [Configuring the OAuth
-      secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
-
-    - `OAUTHBEARER_SCOPE` -- (Self-managed Apache Kafka) The OAuth 2.0 scope
+    secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+    - `OAUTHBEARER_SCOPE` – (Self-managed Apache Kafka) The OAuth 2.0 scope
       that Lambda requests when it acquires an access token. The `URI` field
       holds the scope value, not a secret ARN. This type requires
       `OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_AUDIENCE` -- (Self-managed Apache Kafka) The OAuth 2.0
+    - `OAUTHBEARER_AUDIENCE` – (Self-managed Apache Kafka) The OAuth 2.0
       audience that Lambda requests when it acquires an access token. The
       `URI` field holds the audience value, not a secret ARN. This type
       requires either `OAUTHBEARER_AUTH` or `IAM_OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_LOGICAL_CLUSTER` -- (Self-managed Apache Kafka) The
+    - `OAUTHBEARER_LOGICAL_CLUSTER` – (Self-managed Apache Kafka) The
       logical cluster identifier that Lambda sends to a Confluent Cloud
       broker. The `URI` field holds the identifier, not a secret ARN. This
       type requires `OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_IDENTITY_POOL` -- (Self-managed Apache Kafka) The
-      identity pool identifier that Lambda sends to a Confluent Cloud
-      broker. The `URI` field holds the identifier, not a secret ARN. This
-      type requires `OAUTHBEARER_AUTH`.
-
-    - `IAM_AUTH` -- (Self-managed Apache Kafka) Authenticate with Identity
-      and Access Management (IAM). Your function's execution role signs
-      each connection, so there is no secret to provide. Omit the `URI`
-      field for this type.
-
-    - `IAM_OAUTHBEARER_AUTH` -- (Self-managed Apache Kafka) Authenticate
-      with an Amazon Web Services web identity token over SASL/OAUTHBEARER.
-      Lambda requests the token for your function's execution role, so
-      there is no secret to provide. Omit the `URI` field for this type.
-      This type requires `OAUTHBEARER_AUDIENCE` and does not support the
-      other `OAUTHBEARER` types.
+    - `OAUTHBEARER_IDENTITY_POOL` – (Self-managed Apache Kafka) The identity
+      pool identifier that Lambda sends to a Confluent Cloud broker. The
+      `URI` field holds the identifier, not a secret ARN. This type requires
+      `OAUTHBEARER_AUTH`.
+    - `IAM_AUTH` – (Self-managed Apache Kafka) Authenticate with Identity
+      and Access Management (IAM). Your function's execution role signs each
+      connection, so there is no secret to provide. Omit the `URI` field for
+      this type.
+    - `IAM_OAUTHBEARER_AUTH` – (Self-managed Apache Kafka) Authenticate with
+      an Amazon Web Services web identity token over SASL/OAUTHBEARER.
+      Lambda requests the token for your function's execution role, so there
+      is no secret to provide. Omit the `URI` field for this type. This type
+      requires `OAUTHBEARER_AUDIENCE` and does not support the other
+      `OAUTHBEARER` types.
     """
     uri: str | None = ...
     """
     The value for your chosen configuration in `Type`. For example:
-    `"URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"`.
+    `"URI":
+    "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"`.
     """
 
 class SourceAccessConfigurationDict(TypedDict, total=False):
@@ -4228,86 +4377,71 @@ class SourceAccessConfigurationDict(TypedDict, total=False):
     The type of authentication protocol, VPC components, or virtual host for
     your event source. For example: `"Type":"SASL_SCRAM_512_AUTH"`.
 
-    - `BASIC_AUTH` -- (Amazon MQ) The Secrets Manager secret that stores
-      your broker credentials.
-
-    - `BASIC_AUTH` -- (Self-managed Apache Kafka) The Secrets Manager ARN of
+    - `BASIC_AUTH` – (Amazon MQ) The Secrets Manager secret that stores your
+      broker credentials.
+    - `BASIC_AUTH` – (Self-managed Apache Kafka) The Secrets Manager ARN of
       your secret key used for SASL/PLAIN authentication of your Apache
       Kafka brokers.
-
-    - `VPC_SUBNET` -- (Self-managed Apache Kafka) The subnets associated
-      with your VPC. Lambda connects to these subnets to fetch data from
-      your self-managed Apache Kafka cluster.
-
-    - `VPC_SECURITY_GROUP` -- (Self-managed Apache Kafka) The VPC security
+    - `VPC_SUBNET` – (Self-managed Apache Kafka) The subnets associated with
+      your VPC. Lambda connects to these subnets to fetch data from your
+      self-managed Apache Kafka cluster.
+    - `VPC_SECURITY_GROUP` – (Self-managed Apache Kafka) The VPC security
       group used to manage access to your self-managed Apache Kafka brokers.
-
-    - `SASL_SCRAM_256_AUTH` -- (Self-managed Apache Kafka) The Secrets
+    - `SASL_SCRAM_256_AUTH` – (Self-managed Apache Kafka) The Secrets
       Manager ARN of your secret key used for SASL SCRAM-256 authentication
       of your self-managed Apache Kafka brokers.
-
-    - `SASL_SCRAM_512_AUTH` -- (Amazon MSK, Self-managed Apache Kafka) The
+    - `SASL_SCRAM_512_AUTH` – (Amazon MSK, Self-managed Apache Kafka) The
       Secrets Manager ARN of your secret key used for SASL SCRAM-512
       authentication of your self-managed Apache Kafka brokers.
-
-    - `VIRTUAL_HOST` --- (RabbitMQ) The name of the virtual host in your
+    - `VIRTUAL_HOST` –- (RabbitMQ) The name of the virtual host in your
       RabbitMQ broker. Lambda uses this RabbitMQ host as the event source.
       This property cannot be specified in an UpdateEventSourceMapping API
       call.
-
-    - `CLIENT_CERTIFICATE_TLS_AUTH` -- (Amazon MSK, self-managed Apache
+    - `CLIENT_CERTIFICATE_TLS_AUTH` – (Amazon MSK, self-managed Apache
       Kafka) The Secrets Manager ARN of your secret key containing the
       certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private
       key password (optional) used for mutual TLS authentication of your
       MSK/Apache Kafka brokers.
-
-    - `SERVER_ROOT_CA_CERTIFICATE` -- (Self-managed Apache Kafka) The
-      Secrets Manager ARN of your secret key containing the root CA
-      certificate (X.509 PEM) used for TLS encryption of your Apache Kafka
-      brokers.
-
-    - `OAUTHBEARER_AUTH` -- (Self-managed Apache Kafka) The Secrets Manager
+    - `SERVER_ROOT_CA_CERTIFICATE` – (Self-managed Apache Kafka) The Secrets
+      Manager ARN of your secret key containing the root CA certificate
+      (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+    - `OAUTHBEARER_AUTH` – (Self-managed Apache Kafka) The Secrets Manager
       ARN of your secret key containing the OAuth 2.0 credentials that
       Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka
       brokers. For the contents of the secret, see [Configuring the OAuth
-      secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
-
-    - `OAUTHBEARER_SCOPE` -- (Self-managed Apache Kafka) The OAuth 2.0 scope
+    secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+    - `OAUTHBEARER_SCOPE` – (Self-managed Apache Kafka) The OAuth 2.0 scope
       that Lambda requests when it acquires an access token. The `URI` field
       holds the scope value, not a secret ARN. This type requires
       `OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_AUDIENCE` -- (Self-managed Apache Kafka) The OAuth 2.0
+    - `OAUTHBEARER_AUDIENCE` – (Self-managed Apache Kafka) The OAuth 2.0
       audience that Lambda requests when it acquires an access token. The
       `URI` field holds the audience value, not a secret ARN. This type
       requires either `OAUTHBEARER_AUTH` or `IAM_OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_LOGICAL_CLUSTER` -- (Self-managed Apache Kafka) The
+    - `OAUTHBEARER_LOGICAL_CLUSTER` – (Self-managed Apache Kafka) The
       logical cluster identifier that Lambda sends to a Confluent Cloud
       broker. The `URI` field holds the identifier, not a secret ARN. This
       type requires `OAUTHBEARER_AUTH`.
-
-    - `OAUTHBEARER_IDENTITY_POOL` -- (Self-managed Apache Kafka) The
-      identity pool identifier that Lambda sends to a Confluent Cloud
-      broker. The `URI` field holds the identifier, not a secret ARN. This
-      type requires `OAUTHBEARER_AUTH`.
-
-    - `IAM_AUTH` -- (Self-managed Apache Kafka) Authenticate with Identity
-      and Access Management (IAM). Your function's execution role signs
-      each connection, so there is no secret to provide. Omit the `URI`
-      field for this type.
-
-    - `IAM_OAUTHBEARER_AUTH` -- (Self-managed Apache Kafka) Authenticate
-      with an Amazon Web Services web identity token over SASL/OAUTHBEARER.
-      Lambda requests the token for your function's execution role, so
-      there is no secret to provide. Omit the `URI` field for this type.
-      This type requires `OAUTHBEARER_AUDIENCE` and does not support the
-      other `OAUTHBEARER` types.
+    - `OAUTHBEARER_IDENTITY_POOL` – (Self-managed Apache Kafka) The identity
+      pool identifier that Lambda sends to a Confluent Cloud broker. The
+      `URI` field holds the identifier, not a secret ARN. This type requires
+      `OAUTHBEARER_AUTH`.
+    - `IAM_AUTH` – (Self-managed Apache Kafka) Authenticate with Identity
+      and Access Management (IAM). Your function's execution role signs each
+      connection, so there is no secret to provide. Omit the `URI` field for
+      this type.
+    - `IAM_OAUTHBEARER_AUTH` – (Self-managed Apache Kafka) Authenticate with
+      an Amazon Web Services web identity token over SASL/OAUTHBEARER.
+      Lambda requests the token for your function's execution role, so there
+      is no secret to provide. Omit the `URI` field for this type. This type
+      requires `OAUTHBEARER_AUDIENCE` and does not support the other
+      `OAUTHBEARER` types.
     """
     uri: str | None
     """
     The value for your chosen configuration in `Type`. For example:
-    `"URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"`.
+    `"URI":
+    "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"`.
     """
 
 class SourceAccessType(UnknownEnumMixin, StrEnum):
@@ -4470,10 +4604,199 @@ class StopDurableExecutionOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionDetails(_SerdeShape):
+    """
+    The filters and progress of a job that `StopDurableExecutionsByFunction`
+    started. For more information, see [Stop job
+    progress](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress).
+    """
+
+    qualifier: str | None = ...
+    """
+    The function version whose executions the job stops. This field isn't
+    present for a job that covers all versions.
+    """
+    execution_statuses: list[str] | None = ...
+    """The statuses of the executions that the job stops."""
+    started_before: datetime | None = ...
+    """
+    The job stops only executions that started before this time. If you
+    didn't specify `StartedBefore` in the request, this is the time when
+    Lambda received the request.
+    """
+    dry_run: bool | None = ...
+    """
+    Specifies whether the job is a dry run, which counts the matching
+    executions without stopping them.
+    """
+    approximate_executions_to_stop_count: int | None = ...
+    """
+    The approximate number of executions that matched the filters when the
+    job counted them, before it started stopping executions. While the job
+    is counting, this value increases. Because executions can start, finish,
+    or change status while the job runs, the number of executions that the
+    job stops can differ from this count.
+    """
+    stopped_execution_count: int | None = ...
+    """
+    The number of executions that the job has stopped. This count also
+    includes executions that had already finished when the job reached them,
+    so it can be higher than the number of executions that the job changed
+    to `STOPPED`. For a dry run, this value is 0.
+    """
+    stop_reason: str | None = ...
+    """The reason that you specified when you started the job."""
+
+@dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionInput(_SerdeShape):
+    """Dataclass for StopDurableExecutionsByFunctionInput structure."""
+
+    function_name: str | None = ...
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    execution_statuses: list[str] | None = ...
+    """
+    The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`, or
+    both. Each status can appear only once. The job doesn't stop executions
+    in other statuses, including `PAUSING`.
+    """
+    qualifier: str | None = ...
+    """
+    The function version whose executions to stop. Specify a version number
+    or `$LATEST`. For a function that uses Lambda Managed Instances, you can
+    also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you
+    also specify a version in `FunctionName`, the two values must match. If
+    you don't specify a version, the job stops the executions of all
+    versions.
+    """
+    started_before: datetime | None = ...
+    """
+    Stop only executions that started before this time. The default is the
+    time when Lambda receives the request, so the job doesn't stop
+    executions that start after you call this operation. Specify the time in
+    Unix timestamp format. To allow for clock differences, the value can be
+    up to 15 minutes later than the current time.
+    """
+    stop_reason: str | None = ...
+    """
+    A description of why you're stopping the executions.
+    `GetDurableExecutionJob` returns this value. Lambda doesn't add it to
+    the stopped executions. Don't include sensitive information.
+    """
+    dry_run: bool | None = ...
+    """
+    Specifies whether to count the executions that match the filters without
+    stopping them. `GetDurableExecutionJob` returns the count in
+    `ApproximateExecutionsToStopCount`. A dry-run job counts toward the same
+    job limits as a job that stops executions. The default value is `false`.
+    For more information, see [Preview a stop job with a dry
+    run](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run).
+    """
+
+class StopDurableExecutionsByFunctionInputDict(TypedDict, total=False):
+    """Dictionary form of `StopDurableExecutionsByFunctionInput`."""
+
+    function_name: Required[str]
+    """
+    The name or ARN of the Lambda durable function. You can specify the
+    function in one of the following formats:
+
+    - Function name, such as `my-function` or `my-function:1` with a
+      version.
+    - Function ARN, such as
+      `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    - Partial ARN, such as `123456789012:function:my-function`.
+
+    You can append a version number or `$LATEST` to any of the formats. For
+    a function that uses Lambda Managed Instances, you can also append
+    `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint
+    applies only to the full ARN. If you specify only the function name, it
+    is limited to 64 characters in length.
+    """
+    execution_statuses: Required[Sequence[str]]
+    """
+    The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`, or
+    both. Each status can appear only once. The job doesn't stop executions
+    in other statuses, including `PAUSING`.
+    """
+    qualifier: str | None
+    """
+    The function version whose executions to stop. Specify a version number
+    or `$LATEST`. For a function that uses Lambda Managed Instances, you can
+    also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you
+    also specify a version in `FunctionName`, the two values must match. If
+    you don't specify a version, the job stops the executions of all
+    versions.
+    """
+    started_before: datetime | None
+    """
+    Stop only executions that started before this time. The default is the
+    time when Lambda receives the request, so the job doesn't stop
+    executions that start after you call this operation. Specify the time in
+    Unix timestamp format. To allow for clock differences, the value can be
+    up to 15 minutes later than the current time.
+    """
+    stop_reason: str | None
+    """
+    A description of why you're stopping the executions.
+    `GetDurableExecutionJob` returns this value. Lambda doesn't add it to
+    the stopped executions. Don't include sensitive information.
+    """
+    dry_run: bool | None
+    """
+    Specifies whether to count the executions that match the filters without
+    stopping them. `GetDurableExecutionJob` returns the count in
+    `ApproximateExecutionsToStopCount`. A dry-run job counts toward the same
+    job limits as a job that stops executions. The default value is `false`.
+    For more information, see [Preview a stop job with a dry
+    run](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run).
+    """
+
+@dataclass(kw_only=True)
+class StopDurableExecutionsByFunctionOutput(_SerdeShape):
+    """Dataclass for StopDurableExecutionsByFunctionOutput structure."""
+
+    job_id: str
+    """The ID of the job. Use this ID to get or cancel the job."""
+    job_status: str
+    """The status of the job. A new job has the status `IN_PROGRESS`."""
+    job_type: str
+    """The type of job."""
+    start_timestamp: datetime
+    """The date and time when the job started, in Unix timestamp format."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class StopDurableExecutionsByFunctionStatusFilter(UnknownEnumMixin, StrEnum):
+    """An execution status that `StopDurableExecutionsByFunction` can stop."""
+
+    RUNNING = "RUNNING"
+    PAUSED = "PAUSED"
+
+@dataclass(kw_only=True)
 class SubnetIPAddressLimitReachedException(ServiceError, _SerdeShape):
     """
-    Lambda couldn't set up VPC access for the Lambda function because one
-    or more configured subnets has no available IP addresses.
+    Lambda couldn't set up VPC access for the Lambda function because one or
+    more configured subnets has no available IP addresses.
     """
 
     type: str | None = ...
@@ -4496,9 +4819,9 @@ class TagResourceInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support adding tags to versions or aliases, for example function
-    versions or function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    adding tags to versions or aliases, for example function versions or
+    function aliases.
     """
     tags: dict[str, str] | None = ...
     """A list of tags to apply to the resource."""
@@ -4508,9 +4831,9 @@ class TagResourceInputDict(TypedDict, total=False):
 
     resource: Required[str]
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support adding tags to versions or aliases, for example function
-    versions or function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    adding tags to versions or aliases, for example function versions or
+    function aliases.
     """
     tags: Required[Mapping[str, str]]
     """A list of tags to apply to the resource."""
@@ -4547,7 +4870,13 @@ class TargetTrackingScalingPolicy(_SerdeShape):
     """
 
     predefined_metric_type: str
-    """The predefined metric type to track for scaling decisions."""
+    """
+    The predefined metric type to track for scaling decisions. Use
+    `LambdaCapacityProviderAverageCPUUtilization` to scale on the average
+    CPU utilization of compute instances, or
+    `LambdaCapacityProviderAverageGPUUtilization` to scale on the average
+    GPU utilization of GPU instances.
+    """
     target_value: float
     """
     The target value for the metric that the scaling policy attempts to
@@ -4558,7 +4887,13 @@ class TargetTrackingScalingPolicyDict(TypedDict, total=False):
     """Dictionary form of `TargetTrackingScalingPolicy`."""
 
     predefined_metric_type: Required[str]
-    """The predefined metric type to track for scaling decisions."""
+    """
+    The predefined metric type to track for scaling decisions. Use
+    `LambdaCapacityProviderAverageCPUUtilization` to scale on the average
+    CPU utilization of compute instances, or
+    `LambdaCapacityProviderAverageGPUUtilization` to scale on the average
+    GPU utilization of GPU instances.
+    """
     target_value: Required[float]
     """
     The target value for the metric that the scaling policy attempts to
@@ -4603,6 +4938,7 @@ class ThrottleReason(UnknownEnumMixin, StrEnum):
     )
     CALLER_RATE_LIMIT_EXCEEDED = "CallerRateLimitExceeded"
     CONCURRENT_SNAPSHOT_CREATE_LIMIT_EXCEEDED = "ConcurrentSnapshotCreateLimitExceeded"
+    CONCURRENT_JOB_LIMIT_EXCEEDED = "ConcurrentJobLimitExceeded"
 
 @dataclass(kw_only=True)
 class TooManyRequestsException(ServiceError, _SerdeShape):
@@ -4679,9 +5015,9 @@ class UntagResourceInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support removing tags from versions or aliases, for example function
-    versions or function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    removing tags from versions or aliases, for example function versions or
+    function aliases.
     """
     tag_keys: list[str] | None = ...
     """A list of tag keys to remove from the resource."""
@@ -4691,9 +5027,9 @@ class UntagResourceInputDict(TypedDict, total=False):
 
     resource: Required[str]
     """
-    The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support removing tags from versions or aliases, for example function
-    versions or function aliases.
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+    removing tags from versions or aliases, for example function versions or
+    function aliases.
     """
     tag_keys: Required[Sequence[str]]
     """A list of tag keys to remove from the resource."""
@@ -4721,10 +5057,8 @@ class UpdateAliasInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -4759,10 +5093,8 @@ class UpdateAliasInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -4918,15 +5250,12 @@ class UpdateEventSourceMappingInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -4945,21 +5274,16 @@ class UpdateEventSourceMappingInput(_SerdeShape):
     records in the batch to the function in a single call, up to the payload
     limit for synchronous invocation (6 MB).
 
-    - **Amazon Kinesis** -- Default 100. Max 10,000.
-
-    - **Amazon DynamoDB Streams** -- Default 100. Max 10,000.
-
-    - **Amazon Simple Queue Service** -- Default 10. For standard queues the
-      max is 10,000. For FIFO queues the max is 10.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- Default 100. Max
+    - **Amazon Kinesis** – Default 100. Max 10,000.
+    - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
+    - **Amazon Simple Queue Service** – Default 10. For standard queues the
+      max is 10,000. For FIFO queues, the max is 10,000 if the event source
+      mapping uses provisioned mode. Otherwise, the max is 10.
+    - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
-
-    - **Self-managed Apache Kafka** -- Default 100. Max 10,000.
-
-    - **Amazon MQ (ActiveMQ and RabbitMQ)** -- Default 100. Max 10,000.
-
-    - **DocumentDB** -- Default 100. Max 10,000.
+    - **Self-managed Apache Kafka** – Default 100. Max 10,000.
+    - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
+    - **DocumentDB** – Default 100. Max 10,000.
     """
     filter_criteria: FilterCriteria | None = ...
     """
@@ -5013,6 +5337,9 @@ class UpdateEventSourceMappingInput(_SerdeShape):
     Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     when you set `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
 
     Not supported for Kafka event source mappings when `ConsumptionMode` is
     `Queue`.
@@ -5104,15 +5431,12 @@ class UpdateEventSourceMappingInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -5131,21 +5455,16 @@ class UpdateEventSourceMappingInputDict(TypedDict, total=False):
     records in the batch to the function in a single call, up to the payload
     limit for synchronous invocation (6 MB).
 
-    - **Amazon Kinesis** -- Default 100. Max 10,000.
-
-    - **Amazon DynamoDB Streams** -- Default 100. Max 10,000.
-
-    - **Amazon Simple Queue Service** -- Default 10. For standard queues the
-      max is 10,000. For FIFO queues the max is 10.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- Default 100. Max
+    - **Amazon Kinesis** – Default 100. Max 10,000.
+    - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
+    - **Amazon Simple Queue Service** – Default 10. For standard queues the
+      max is 10,000. For FIFO queues, the max is 10,000 if the event source
+      mapping uses provisioned mode. Otherwise, the max is 10.
+    - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
-
-    - **Self-managed Apache Kafka** -- Default 100. Max 10,000.
-
-    - **Amazon MQ (ActiveMQ and RabbitMQ)** -- Default 100. Max 10,000.
-
-    - **DocumentDB** -- Default 100. Max 10,000.
+    - **Self-managed Apache Kafka** – Default 100. Max 10,000.
+    - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
+    - **DocumentDB** – Default 100. Max 10,000.
     """
     filter_criteria: FilterCriteria | FilterCriteriaDict | None
     """
@@ -5203,6 +5522,9 @@ class UpdateEventSourceMappingInputDict(TypedDict, total=False):
     Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     when you set `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
 
     Not supported for Kafka event source mappings when `ConsumptionMode` is
     `Queue`.
@@ -5343,6 +5665,9 @@ class UpdateEventSourceMappingOutput(_SerdeShape):
     Related setting: For streams and Amazon SQS event sources, when you set
     `BatchSize` to a value greater than 10, you must set
     `MaximumBatchingWindowInSeconds` to at least 1.
+
+    For Amazon SQS FIFO queues, you can set a batching window greater than 0
+    seconds only if the event source mapping uses provisioned mode.
     """
     parallelization_factor: int | None = ...
     """
@@ -5442,9 +5767,9 @@ class UpdateEventSourceMappingOutput(_SerdeShape):
     infinite, Lambda never discards old records.
 
     Note:
-        The minimum valid value for maximum record age is 60s. Although values
-        less than 60 and greater than -1 fall within the parameter's absolute
-        range, they are not allowed
+        The minimum valid value for maximum record age is 60s. Although
+        values less than 60 and greater than -1 fall within the parameter's
+        absolute range, they are not allowed
     """
     bisect_batch_on_function_error: bool | None = ...
     """
@@ -5515,12 +5840,10 @@ class UpdateFunctionCodeInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -5552,10 +5875,9 @@ class UpdateFunctionCodeInput(_SerdeShape):
     """
     Specifies how the deployment package is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your deployment package to
+    - `COPY` (default) – Uploads a copy of your deployment package to
       Lambda.
-
-    - `REFERENCE` -- Lambda references the deployment package from the
+    - `REFERENCE` – Lambda references the deployment package from the
       specified Amazon S3 bucket.
     """
     image_uri: str | None = ...
@@ -5604,12 +5926,10 @@ class UpdateFunctionCodeInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -5641,10 +5961,9 @@ class UpdateFunctionCodeInputDict(TypedDict, total=False):
     """
     Specifies how the deployment package is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your deployment package to
+    - `COPY` (default) – Uploads a copy of your deployment package to
       Lambda.
-
-    - `REFERENCE` -- Lambda references the deployment package from the
+    - `REFERENCE` – Lambda references the deployment package from the
       specified Amazon S3 bucket.
     """
     image_uri: str | None
@@ -5748,22 +6067,19 @@ class UpdateFunctionCodeOutput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -5861,8 +6177,8 @@ class UpdateFunctionCodeOutput(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -5871,7 +6187,12 @@ class UpdateFunctionCodeOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -5890,12 +6211,10 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -5974,22 +6293,19 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -6054,8 +6370,8 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
     functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html),
     including execution timeout, retention period for execution history, and
     an optional ARN of the Key Management Service (KMS) customer managed key
-    that is used to encrypt your durable execution's payload data,
-    including input, output, and error payloads.
+    that is used to encrypt your durable execution's payload data, including
+    input, output, and error payloads.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -6064,7 +6380,12 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
 
 class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateFunctionConfigurationInput`."""
@@ -6075,12 +6396,10 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -6159,22 +6478,19 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -6239,8 +6555,8 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html),
     including execution timeout, retention period for execution history, and
     an optional ARN of the Key Management Service (KMS) customer managed key
-    that is used to encrypt your durable execution's payload data,
-    including input, output, and error payloads.
+    that is used to encrypt your durable execution's payload data, including
+    input, output, and error payloads.
     """
     runtime_config: FunctionRuntimeConfig | FunctionRuntimeConfigDict | None
     """
@@ -6249,7 +6565,12 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     uses.
     """
     accelerator_config: AcceleratorConfig | AcceleratorConfigDict | None
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
 
 @dataclass(kw_only=True)
 class UpdateFunctionConfigurationOutput(_SerdeShape):
@@ -6315,22 +6636,19 @@ class UpdateFunctionConfigurationOutput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -6428,8 +6746,8 @@ class UpdateFunctionConfigurationOutput(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -6438,7 +6756,12 @@ class UpdateFunctionConfigurationOutput(_SerdeShape):
     uses.
     """
     accelerator_config: AcceleratorConfig | None = ...
-    """The accelerator resource settings for a Lambda execution environment."""
+    """
+    The accelerator resource settings for a Lambda execution environment,
+    including the amount of accelerator memory to allocate. To use an
+    accelerator, the function must also have a capacity provider
+    configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -6459,10 +6782,8 @@ class UpdateFunctionEventInvokeConfigInput(_SerdeShape):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -6486,13 +6807,9 @@ class UpdateFunctionEventInvokeConfigInput(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -6511,10 +6828,8 @@ class UpdateFunctionEventInvokeConfigInputDict(TypedDict, total=False):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -6538,13 +6853,9 @@ class UpdateFunctionEventInvokeConfigInputDict(TypedDict, total=False):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -6575,13 +6886,9 @@ class UpdateFunctionEventInvokeConfigOutput(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -6606,12 +6913,10 @@ class UpdateFunctionUrlConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -6636,11 +6941,10 @@ class UpdateFunctionUrlConfigInput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -6655,12 +6959,10 @@ class UpdateFunctionUrlConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -6685,11 +6987,10 @@ class UpdateFunctionUrlConfigInputDict(TypedDict, total=False):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -6731,11 +7032,10 @@ class UpdateFunctionUrlConfigOutput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.

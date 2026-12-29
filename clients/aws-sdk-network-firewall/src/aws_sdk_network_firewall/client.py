@@ -117,10 +117,10 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
     in the *Amazon Web Services General Reference*.
 
     To access Network Firewall using the IPv4 REST API endpoint:
-    `https://network-firewall.``<region>`{=html}`.amazonaws.com `
+    `https://network-firewall.<region>.amazonaws.com `
 
     To access Network Firewall using the Dualstack (IPv4 and IPv6) REST API
-    endpoint: `https://network-firewall.``<region>`{=html}`.aws.api `
+    endpoint: `https://network-firewall.<region>.aws.api `
 
     Alternatively, you can use one of the Amazon Web Services SDKs to access
     an API that's tailored to the programming language or platform that
@@ -149,13 +149,10 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
     - Allow domains or IP addresses for known Amazon Web Services service
       endpoints, such as Amazon S3, and block all other forms of traffic.
-
     - Use custom lists of known bad domains to limit the types of domain
       names that your applications can access.
-
     - Perform deep packet inspection on traffic entering or leaving your
       VPC.
-
     - Use stateful protocol detection to filter protocols like HTTPS,
       regardless of the port used.
 
@@ -166,29 +163,28 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
     To start using Network Firewall, do the following:
 
-    1.  (Optional) If you don't already have a VPC that you want to
-        protect, create it in Amazon VPC.
+    1. (Optional) If you don't already have a VPC that you want to protect,
+       create it in Amazon VPC.
 
-    2.  In Amazon VPC, in each Availability Zone where you want to have a
-        firewall endpoint, create a subnet for the sole use of Network
-        Firewall.
+    2. In Amazon VPC, in each Availability Zone where you want to have a
+       firewall endpoint, create a subnet for the sole use of Network
+       Firewall.
 
-    3.  In Network Firewall, define the firewall behavior as follows:
+    3. In Network Firewall, define the firewall behavior as follows:
 
-        1.  Create stateless and stateful rule groups, to define the
-            components of the network traffic filtering behavior that you
-            want your firewall to have.
+       1. Create stateless and stateful rule groups, to define the
+          components of the network traffic filtering behavior that you want
+          your firewall to have.
+       2. Create a firewall policy that uses your rule groups and specifies
+          additional default traffic filtering behavior.
 
-        2.  Create a firewall policy that uses your rule groups and
-            specifies additional default traffic filtering behavior.
+    4. In Network Firewall, create a firewall and specify your new firewall
+       policy and VPC subnets. Network Firewall creates a firewall endpoint
+       in each subnet that you specify, with the behavior that's defined in
+       the firewall policy.
 
-    4.  In Network Firewall, create a firewall and specify your new firewall
-        policy and VPC subnets. Network Firewall creates a firewall endpoint
-        in each subnet that you specify, with the behavior that's defined
-        in the firewall policy.
-
-    5.  In Amazon VPC, use ingress routing enhancements to route traffic
-        through the new firewall endpoints.
+    5. In Amazon VPC, use ingress routing enhancements to route traffic
+       through the new firewall endpoints.
 
     After your firewall is established, you can add firewall endpoints for
     new Availability Zones by following the prior steps for the Amazon VPC
@@ -242,8 +238,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         RejectNetworkFirewallTransitGatewayAttachment.
 
         Note:
-            It can take several minutes for the attachment acceptance to complete
-            and the firewall to become available.
+            It can take several minutes for the attachment acceptance to
+            complete and the firewall to become available.
 
         Args:
             plugins:
@@ -253,7 +249,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
                 invocations.
 
         Returns:
-            An instance of `AcceptNetworkFirewallTransitGatewayAttachmentOutput`.
+            An instance of
+            `AcceptNetworkFirewallTransitGatewayAttachmentOutput`.
         """
 
     def accept_network_firewall_transit_gateway_attachment(
@@ -388,20 +385,19 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
         This request creates an Network Firewall firewall endpoint in each of
         the subnets. To enable the firewall's protections, you must also modify
-        the VPC's route tables for each subnet's Availability Zone, to
-        redirect the traffic that's coming into and going out of the zone
-        through the firewall endpoint.
+        the VPC's route tables for each subnet's Availability Zone, to redirect
+        the traffic that's coming into and going out of the zone through the
+        firewall endpoint.
 
         For a proxy mode firewall, use this operation to add Availability Zones
         to the firewall. For each subnet, specify a NAT gateway in
         `NatGatewayCreateMappings` in the same Availability Zone. You can't add
         an Availability Zone that the firewall already uses. The firewall keeps
         working in its other Availability Zones while Network Firewall sets up
-        the new one. If Network Firewall can't set up the new Availability
-        Zone, it removes the Availability Zone from the firewall. It also
-        deletes the NAT gateway that it created there. The Availability Zone's
-        `Attachment` status shows the reason. You can then add the Availability
-        Zone again.
+        the new one. If Network Firewall can't set up the new Availability Zone,
+        it removes the Availability Zone from the firewall. It also deletes the
+        NAT gateway that it created there. The Availability Zone's `Attachment`
+        status shows the reason. You can then add the Availability Zone again.
 
         Args:
             plugins:
@@ -517,12 +513,12 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         `NatGatewayCreateMappings` instead of `VpcId` and `SubnetMappings`. A
         proxy mode firewall is an explicit forward proxy. Your clients send HTTP
         and HTTPS proxy requests to the firewall's proxy DNS name, which
-        `DescribeFirewall` returns in each Availability Zone's `Attachment`.
-        The firewall evaluates proxy traffic with the stateful rules in its
-        firewall policy, and sends allowed traffic out through the NAT gateway
-        in the same Availability Zone. Your clients don't need route table
-        changes. In each Availability Zone, the firewall has one endpoint and
-        one NAT gateway, which Network Firewall creates for you.
+        `DescribeFirewall` returns in each Availability Zone's `Attachment`. The
+        firewall evaluates proxy traffic with the stateful rules in its firewall
+        policy, and sends allowed traffic out through the NAT gateway in the
+        same Availability Zone. Your clients don't need route table changes. In
+        each Availability Zone, the firewall has one endpoint and one NAT
+        gateway, which Network Firewall creates for you.
 
         Args:
             plugins:
@@ -708,19 +704,19 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         Creates an Network Firewall TLS inspection configuration. Network
         Firewall uses TLS inspection configurations to decrypt your firewall's
         inbound and outbound SSL/TLS traffic. After decryption, Network Firewall
-        inspects the traffic according to your firewall policy's stateful
-        rules, and then re-encrypts it before sending it to its destination. You
-        can enable inspection of your firewall's inbound traffic, outbound
-        traffic, or both. To use TLS inspection with your firewall, you must
-        first import or provision certificates using ACM, create a TLS
-        inspection configuration, add that configuration to a new firewall
-        policy, and then associate that policy with your firewall.
+        inspects the traffic according to your firewall policy's stateful rules,
+        and then re-encrypts it before sending it to its destination. You can
+        enable inspection of your firewall's inbound traffic, outbound traffic,
+        or both. To use TLS inspection with your firewall, you must first import
+        or provision certificates using ACM, create a TLS inspection
+        configuration, add that configuration to a new firewall policy, and then
+        associate that policy with your firewall.
 
         To update the settings for a TLS inspection configuration, use
         UpdateTLSInspectionConfiguration.
 
-        To manage a TLS inspection configuration's tags, use the standard
-        Amazon Web Services resource tagging operations, ListTagsForResource,
+        To manage a TLS inspection configuration's tags, use the standard Amazon
+        Web Services resource tagging operations, ListTagsForResource,
         TagResource, and UntagResource.
 
         To retrieve information about TLS inspection configurations, use
@@ -822,8 +818,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         """
         Deletes a container association. The resource transitions to a
         `DELETING` state. Deletion is asynchronous - Network Firewall returns
-        immediately while cleanup proceeds in the background. You can't delete
-        a container association while a rule group references it.
+        immediately while cleanup proceeds in the background. You can't delete a
+        container association while a rule group references it.
 
         Args:
             plugins:
@@ -865,8 +861,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
     ) -> DeleteFirewallOutput:
         """
         Deletes the specified Firewall and its FirewallStatus. This operation
-        requires the firewall's `DeleteProtection` flag to be `FALSE`. You
-        can't revert this operation.
+        requires the firewall's `DeleteProtection` flag to be `FALSE`. You can't
+        revert this operation.
 
         You can check whether a firewall is in use by reviewing the route tables
         for the Availability Zones where you have firewall subnet mappings.
@@ -1014,8 +1010,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         firewall owner or the transit gateway owner can delete the attachment.
 
         Warning:
-            After you delete a transit gateway attachment, traffic will no longer
-            flow through the firewall endpoints.
+            After you delete a transit gateway attachment, traffic will no
+            longer flow through the firewall endpoints.
 
         After you initiate the delete operation, use DescribeFirewall to monitor
         the deletion status.
@@ -1028,7 +1024,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
                 invocations.
 
         Returns:
-            An instance of `DeleteNetworkFirewallTransitGatewayAttachmentOutput`.
+            An instance of
+            `DeleteNetworkFirewallTransitGatewayAttachmentOutput`.
         """
 
     def delete_network_firewall_transit_gateway_attachment(
@@ -1961,12 +1958,12 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         Removes the specified Availability Zone associations from a transit
         gateway-attached firewall. This removes the firewall endpoints from
         these Availability Zones and stops traffic filtering in those zones.
-        Before removing an Availability Zone, ensure you've updated your
-        transit gateway route tables to redirect traffic appropriately.
+        Before removing an Availability Zone, ensure you've updated your transit
+        gateway route tables to redirect traffic appropriately.
 
         Note:
-            If `AvailabilityZoneChangeProtection` is enabled, you must first disable
-            it using UpdateAvailabilityZoneChangeProtection.
+            If `AvailabilityZoneChangeProtection` is enabled, you must first
+            disable it using UpdateAvailabilityZoneChangeProtection.
 
         To verify the status of your Availability Zone changes, use
         DescribeFirewall.
@@ -2016,11 +2013,11 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         filtering protections that the endpoints were providing.
 
         For a proxy mode firewall, this also removes the firewall's proxy DNS
-        record in the Availability Zone and detaches the Availability Zone's
-        NAT gateway from the firewall. Network Firewall keeps the NAT gateway.
-        You can't remove the firewall's last Availability Zone. To do that,
-        delete the firewall. If a VPC endpoint association exists in the
-        Availability Zone, delete it first.
+        record in the Availability Zone and detaches the Availability Zone's NAT
+        gateway from the firewall. Network Firewall keeps the NAT gateway. You
+        can't remove the firewall's last Availability Zone. To do that, delete
+        the firewall. If a VPC endpoint association exists in the Availability
+        Zone, delete it first.
 
         Args:
             plugins:
@@ -3654,12 +3651,13 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         following Resource Access Manager (RAM) operations to access and accept
         the shared resource.
 
-        - [GetResourceShareInvitations](https://docs.aws.amazon.com/ram/latest/APIReference/API_GetResourceShareInvitations.html) -
-          Returns the Amazon Resource Names (ARNs) of the resource share
+        -
+        [GetResourceShareInvitations](https://docs.aws.amazon.com/ram/latest/APIReference/API_GetResourceShareInvitations.html)
+        - Returns the Amazon Resource Names (ARNs) of the resource share
           invitations.
-
-        - [AcceptResourceShareInvitation](https://docs.aws.amazon.com/ram/latest/APIReference/API_AcceptResourceShareInvitation.html) -
-          Accepts the share invitation for a specified resource share.
+        -
+        [AcceptResourceShareInvitation](https://docs.aws.amazon.com/ram/latest/APIReference/API_AcceptResourceShareInvitation.html)
+        - Accepts the share invitation for a specified resource share.
 
         For additional information about resource sharing using RAM, see
         [Resource Access Manager User
@@ -3722,7 +3720,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
         Note:
             Once rejected, you cannot reverse this action. To establish
-            connectivity, you must create a new transit gateway-attached firewall.
+            connectivity, you must create a new transit gateway-attached
+            firewall.
 
         Args:
             plugins:
@@ -3732,7 +3731,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
                 invocations.
 
         Returns:
-            An instance of `RejectNetworkFirewallTransitGatewayAttachmentOutput`.
+            An instance of
+            `RejectNetworkFirewallTransitGatewayAttachmentOutput`.
         """
 
     def reject_network_firewall_transit_gateway_attachment(
@@ -3824,9 +3824,9 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
         Note:
             To avoid encountering operation limits, you should avoid starting
-            captures with broad filters, like wide IP ranges. Instead, we recommend
-            you define more specific criteria with `FlowFilters`, like narrow IP
-            ranges, ports, or protocols.
+            captures with broad filters, like wide IP ranges. Instead, we
+            recommend you define more specific criteria with `FlowFilters`, like
+            narrow IP ranges, ports, or protocols.
 
         Args:
             plugins:
@@ -3874,9 +3874,9 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
         Warning:
             While the flush completes, impacted flows are processed as midstream
-            traffic. This may result in a temporary increase in midstream traffic
-            metrics. We recommend that you double check your stream exception policy
-            before you perform a flush operation.
+            traffic. This may result in a temporary increase in midstream
+            traffic metrics. We recommend that you double check your stream
+            exception policy before you perform a flush operation.
 
         Args:
             plugins:
@@ -3920,9 +3920,9 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         Adds the specified tags to the specified resource. Tags are key:value
         pairs that you can use to categorize and manage your resources, for
         purposes like billing. For example, you might set the tag key to
-        \"customer\" and the value to the customer name or ID. You can specify
-        one or more tags to add to each Amazon Web Services resource, up to 50
-        tags for a resource.
+        \"customer\" and the value to the customer name or ID. You can specify one
+        or more tags to add to each Amazon Web Services resource, up to 50 tags
+        for a resource.
 
         You can tag the Amazon Web Services resources that you manage through
         Network Firewall: firewalls, firewall policies, and rule groups.
@@ -4070,8 +4070,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
     ) -> UpdateContainerAssociationOutput:
         """
         Updates the monitoring configurations and description of a container
-        association. You can't change the container type after creation.
-        Provide an update token to enable optimistic concurrency control.
+        association. You can't change the container type after creation. Provide
+        an update token to enable optimistic concurrency control.
 
         Args:
             plugins:
@@ -4433,10 +4433,8 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
 
         - Create a new log destination object by adding a single
           `LogDestinationConfig` array element to `LogDestinationConfigs`.
-
         - Delete a log destination object by removing a single
           `LogDestinationConfig` array element from `LogDestinationConfigs`.
-
         - Change the `LogDestination` setting in a single `LogDestinationConfig`
           array element.
 
@@ -4582,6 +4580,7 @@ class NetworkFirewallClient(AwsClient[NetworkFirewallConfig]):
         **kwargs: _Unpack[_models.UpdateSubnetChangeProtectionInputDict],
     ) -> UpdateSubnetChangeProtectionOutput:
         """
+        Invokes the UpdateSubnetChangeProtection operation.
 
         Args:
             plugins:

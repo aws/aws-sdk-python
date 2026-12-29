@@ -50,40 +50,24 @@ class ApplicationAutoScalingClient(AwsClient[ApplicationAutoScalingConfig]):
     the following resources:
 
     - Amazon AppStream 2.0 fleets
-
     - Amazon Aurora Replicas
-
     - Amazon Comprehend document classification and entity recognizer
       endpoints
-
     - Amazon DynamoDB tables and global secondary indexes throughput
       capacity
-
     - Amazon ECS services
-
     - Amazon ElastiCache replication groups (Redis OSS and Valkey) and
       Memcached clusters
-
     - Amazon EMR clusters
-
     - Amazon Keyspaces (for Apache Cassandra) tables
-
     - Lambda function provisioned concurrency
-
     - Amazon Managed Streaming for Apache Kafka broker storage
-
     - Amazon Neptune clusters
-
     - Amazon SageMaker endpoint variants
-
     - Amazon SageMaker inference components
-
     - Amazon SageMaker serverless endpoint provisioned concurrency
-
     - Spot Fleets (Amazon EC2)
-
     - Pool of WorkSpaces
-
     - Custom resources provided by your own applications or services
 
     To learn more about Application Auto Scaling, see the [Application Auto
@@ -99,15 +83,13 @@ class ApplicationAutoScalingClient(AwsClient[ApplicationAutoScalingConfig]):
       custom resources as scalable targets (a resource that Application Auto
       Scaling can scale), set minimum and maximum capacity limits, and
       retrieve information on existing scalable targets.
-
     - Configure and manage automatic scaling - Define scaling policies to
       dynamically scale your resources in response to CloudWatch alarms,
       schedule one-time or recurring scaling actions, and retrieve your
       recent scaling activity history.
-
     - Suspend and resume scaling - Temporarily suspend and later resume
       automatic scaling by calling the
-      [RegisterScalableTarget](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_RegisterScalableTarget.html)
+    [RegisterScalableTarget](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_RegisterScalableTarget.html)
       API action for any Application Auto Scaling scalable target. You can
       suspend and resume (individually or in combination) scale-out
       activities that are triggered by a scaling policy, scale-in activities
@@ -879,9 +861,9 @@ class ApplicationAutoScalingClient(AwsClient[ApplicationAutoScalingConfig]):
         in the *Application Auto Scaling User Guide*.
 
         Note:
-            If a scalable target is deregistered, the scalable target is no longer
-            available to use scaling policies. Any scaling policies that were
-            specified for the scalable target are deleted.
+            If a scalable target is deregistered, the scalable target is no
+            longer available to use scaling policies. Any scaling policies that
+            were specified for the scalable target are deleted.
 
         Args:
             plugins:
@@ -944,9 +926,9 @@ class ApplicationAutoScalingClient(AwsClient[ApplicationAutoScalingConfig]):
         in the *Application Auto Scaling User Guide*.
 
         Note:
-            If a scalable target is deregistered, the scalable target is no longer
-            available to run scheduled actions. Any scheduled actions that were
-            specified for the scalable target are deleted.
+            If a scalable target is deregistered, the scalable target is no
+            longer available to run scheduled actions. Any scheduled actions
+            that were specified for the scalable target are deleted.
 
         Args:
             plugins:
@@ -1024,18 +1006,19 @@ class ApplicationAutoScalingClient(AwsClient[ApplicationAutoScalingConfig]):
             If you call the `RegisterScalableTarget` API operation to create a
             scalable target, there might be a brief delay until the operation
             achieves [eventual
-            consistency](https://en.wikipedia.org/wiki/Eventual_consistency). You
-            might become aware of this brief delay if you get unexpected errors when
-            performing sequential operations. The typical strategy is to retry the
-            request, and some Amazon Web Services SDKs include automatic backoff and
-            retry logic.
+            consistency](https://en.wikipedia.org/wiki/Eventual_consistency).
+            You might become aware of this brief delay if you get unexpected
+            errors when performing sequential operations. The typical strategy
+            is to retry the request, and some Amazon Web Services SDKs include
+            automatic backoff and retry logic.
 
             If you call the `RegisterScalableTarget` API operation to update an
-            existing scalable target, Application Auto Scaling retrieves the current
-            capacity of the resource. If it's below the minimum capacity or above
-            the maximum capacity, Application Auto Scaling adjusts the capacity of
-            the scalable target to place it within these bounds, even if you don't
-            include the `MinCapacity` or `MaxCapacity` request parameters.
+            existing scalable target, Application Auto Scaling retrieves the
+            current capacity of the resource. If it's below the minimum capacity
+            or above the maximum capacity, Application Auto Scaling adjusts the
+            capacity of the scalable target to place it within these bounds,
+            even if you don't include the `MinCapacity` or `MaxCapacity` request
+            parameters.
 
         Args:
             plugins:

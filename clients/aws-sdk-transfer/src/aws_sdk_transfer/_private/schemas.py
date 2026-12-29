@@ -5,7 +5,6 @@ from importlib import import_module
 
 _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
     (
-        "SSH_PUBLIC_KEY_BODY",
         "SERVICE_ERROR_MESSAGE",
         "ACCESS_DENIED_EXCEPTION",
         "ADDRESS_ALLOCATION_ID",
@@ -107,6 +106,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "VPC_LATTICE_RESOURCE_CONFIGURATION_ARN",
         "CONNECTOR_VPC_LATTICE_EGRESS_CONFIG",
         "CONNECTOR_EGRESS_CONFIG",
+        "CONNECTOR_EGRESS_TYPE",
         "FILE_PATH",
         "CONNECTOR_ID",
         "SECRET_ID",
@@ -121,10 +121,8 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "WEB_APP_ACCESS_ENDPOINT",
         "WEB_APP_ID",
         "WORKFLOW_DESCRIPTION",
-        "SSH_PUBLIC_KEY_ID",
     ),
     (
-        "CONNECTOR_EGRESS_TYPE",
         "CONNECTOR_ERROR_MESSAGE",
         "FAILURE_CODE",
         "TRANSFER_TABLE_STATUS",
@@ -229,6 +227,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CREATE_SERVER_INPUT",
         "CREATE_SERVER_OUTPUT",
         "CREATE_SERVER",
+        "SSH_PUBLIC_KEY_BODY",
         "CREATE_USER_INPUT",
         "CREATE_USER_OUTPUT",
         "CREATE_USER",
@@ -266,6 +265,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CUSTOM_HTTP_HEADER",
         "CUSTOM_HTTP_HEADERS",
         "CUSTOM_STEP_STATUS",
+        "DATE_IMPORTED",
         "DELETE_ACCESS_INPUT",
         "DELETE_ACCESS_OUTPUT",
         "DELETE_ACCESS",
@@ -280,6 +280,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DELETE_SERVER_INPUT",
         "DELETE_SERVER_OUTPUT",
         "DELETE_SERVER",
+        "SSH_PUBLIC_KEY_ID",
         "DELETE_SSH_PUBLIC_KEY_INPUT",
         "DELETE_SSH_PUBLIC_KEY_OUTPUT",
         "DELETE_SSH_PUBLIC_KEY",
@@ -323,12 +324,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DESCRIBED_HOST_KEY",
         "IDENTITY_CENTER_APPLICATION_ARN",
         "DESCRIBED_IDENTITY_CENTER_CONFIG",
-        "DESCRIBED_PROFILE",
         "KMS_KEY",
     ),
     (
-        "DATE_IMPORTED",
         "HOST_KEY_FINGERPRINT",
+        "DESCRIBED_PROFILE",
         "FIPS",
         "SECURITY_POLICY_PROTOCOL",
         "SECURITY_POLICY_PROTOCOLS",
@@ -414,11 +414,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LIST_FILE_TRANSFER_RESULTS_INPUT",
         "LIST_FILE_TRANSFER_RESULTS_OUTPUT",
         "LIST_FILE_TRANSFER_RESULTS",
+    ),
+    (
         "LIST_HOST_KEYS_INPUT",
         "LIST_HOST_KEYS_OUTPUT",
         "LIST_HOST_KEYS",
-    ),
-    (
         "LISTING_ID",
         "LIST_PROFILES_INPUT",
         "LIST_PROFILES_OUTPUT",

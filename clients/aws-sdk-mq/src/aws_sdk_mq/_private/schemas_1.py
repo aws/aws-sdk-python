@@ -118,7 +118,6 @@ _us = "users"
 _dRM = "dataReplicationMode"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _sU = "smithy.api#Unit"
 _DCI = "DeleteConfigurationInput"
 _cDCR = "com.amazonaws.mq#DeleteConfigurationRequest"
@@ -278,8 +277,7 @@ _UUO = "UpdateUserOutput"
 _cUURo = "com.amazonaws.mq#UpdateUserResponse"
 _UU = "UpdateUser"
 _mq = "mq"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 DELETE_CONFIGURATION_INPUT: StaticSchema = (
@@ -288,7 +286,7 @@ DELETE_CONFIGURATION_INPUT: StaticSchema = (
     _DCI,
     {_sSI: _cDCR, _smit: None},
     (_CI,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DELETE_CONFIGURATION_OUTPUT: StaticSchema = (
@@ -297,7 +295,7 @@ DELETE_CONFIGURATION_OUTPUT: StaticSchema = (
     _DCO,
     {_sSI: _cDCRo, _smith: None},
     (_CI,),
-    ((lambda: schemas.__STRING, {_sN: _cI}),),
+    ((lambda: schemas.STRING, {_sN: _cI}),),
 )
 
 DELETE_CONFIGURATION: StaticOperationSchema = (
@@ -331,8 +329,8 @@ DELETE_TAGS_INPUT: StaticSchema = (
     {_sSI: _cDTR, _smit: None},
     (_RA, _TK),
     (
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__LIST_OF__STRING, {_sO: None, _sQ: _tK, _sm: None}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.LIST_OF_STRING, {_sO: None, _sQ: _tK, _sm: None}),
     ),
 )
 
@@ -363,7 +361,7 @@ DELETE_USER_INPUT: StaticSchema = (
     _DUI,
     {_sSI: _cDUR, _smit: None},
     (_BIr, _Us),
-    ((lambda: schemas.__STRING, 9), (lambda: schemas.__STRING, 9)),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
 DELETE_USER_OUTPUT: StaticSchema = (18, n0, _DUO, {_sSI: _cDURo, _smith: None})
@@ -397,7 +395,7 @@ DESCRIBE_BROKER_INPUT: StaticSchema = (
     _DBIe,
     {_sSI: _cDBRom, _smit: None},
     (_BIr,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_BROKER_OUTPUT: StaticSchema = (
@@ -443,37 +441,37 @@ DESCRIBE_BROKER_OUTPUT: StaticSchema = (
         _PDRMe,
     ),
     (
-        (lambda: schemas.__LIST_OF_ACTION_REQUIRED, {_sN: _aR}),
+        (lambda: schemas.LIST_OF_ACTION_REQUIRED, {_sN: _aR}),
         (lambda: schemas.AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aMVU}),
-        (lambda: schemas.__STRING, {_sN: _bA}),
-        (lambda: schemas.__STRING, {_sN: _bI}),
-        (lambda: schemas.__LIST_OF_BROKER_INSTANCE, {_sN: _bIr}),
-        (lambda: schemas.__STRING, {_sN: _bN}),
+        (lambda: schemas.BOOLEAN, {_sN: _aMVU}),
+        (lambda: schemas.STRING, {_sN: _bA}),
+        (lambda: schemas.STRING, {_sN: _bI}),
+        (lambda: schemas.LIST_OF_BROKER_INSTANCE, {_sN: _bIr}),
+        (lambda: schemas.STRING, {_sN: _bN}),
         (lambda: schemas.BROKER_STATE, {_sN: _bS}),
         (lambda: schemas.CONFIGURATIONS, {_sN: _conf}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _c}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _c}),
         (lambda: schemas.DEPLOYMENT_MODE, {_sN: _dM}),
         (lambda: schemas.ENCRYPTION_OPTIONS, {_sN: _eO}),
         (lambda: schemas.ENGINE_TYPE, {_sN: _eT}),
-        (lambda: schemas.__STRING, {_sN: _eVn}),
-        (lambda: schemas.__STRING, {_sN: _hIT}),
+        (lambda: schemas.STRING, {_sN: _eVn}),
+        (lambda: schemas.STRING, {_sN: _hIT}),
         (lambda: LDAP_SERVER_METADATA_OUTPUT, {_sN: _lSM}),
         (lambda: LOGS_SUMMARY, {_sN: _l}),
         (lambda: schemas.WEEKLY_START_TIME, {_sN: _mWST}),
         (lambda: schemas.AUTHENTICATION_STRATEGY, {_sN: _pAS}),
-        (lambda: schemas.__STRING, {_sN: _pEV}),
-        (lambda: schemas.__STRING, {_sN: _pHIT}),
+        (lambda: schemas.STRING, {_sN: _pEV}),
+        (lambda: schemas.STRING, {_sN: _pHIT}),
         (lambda: LDAP_SERVER_METADATA_OUTPUT, {_sN: _pLSM}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _pSG}),
-        (lambda: schemas.__INTEGER, {_sN: _pSS}),
-        (lambda: schemas.__BOOLEAN, {_sN: _pA}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sG}),
-        (lambda: schemas.__INTEGER, {_sN: _sS}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _pSG}),
+        (lambda: schemas.INTEGER, {_sN: _pSS}),
+        (lambda: schemas.BOOLEAN, {_sN: _pA}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sG}),
+        (lambda: schemas.INTEGER, {_sN: _sS}),
         (lambda: schemas.BROKER_STORAGE_TYPE, {_sN: _sT}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sI}),
-        (lambda: schemas.__MAP_OF__STRING, {_sN: _t}),
-        (lambda: schemas.__LIST_OF_USER_SUMMARY, {_sN: _us}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sI}),
+        (lambda: schemas.MAP_OF_STRING, {_sN: _t}),
+        (lambda: schemas.LIST_OF_USER_SUMMARY, {_sN: _us}),
         (lambda: schemas.DATA_REPLICATION_METADATA_OUTPUT, {_sN: _dRMa}),
         (lambda: schemas.DATA_REPLICATION_MODE, {_sN: _dRM}),
         (lambda: schemas.DATA_REPLICATION_METADATA_OUTPUT, {_sN: _pDRM}),
@@ -507,16 +505,16 @@ LDAP_SERVER_METADATA_OUTPUT: StaticSchema = (
     0,
     (_Ho, _RB, _RN, _RSM, _RSS, _SAU, _UB, _URN, _USM, _USS),
     (
-        (lambda: schemas.__LIST_OF__STRING, {_sO: None, _sN: _ho, _sm: None}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _rB, _sm: None}),
-        (lambda: schemas.__STRING, {_sN: _rN}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _rSM, _sm: None}),
-        (lambda: schemas.__BOOLEAN, {_sN: _rSS}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _sAU, _sm: None}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _uB, _sm: None}),
-        (lambda: schemas.__STRING, {_sN: _uRN}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _uSM, _sm: None}),
-        (lambda: schemas.__BOOLEAN, {_sN: _uSS}),
+        (lambda: schemas.LIST_OF_STRING, {_sO: None, _sN: _ho, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _rB, _sm: None}),
+        (lambda: schemas.STRING, {_sN: _rN}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _rSM, _sm: None}),
+        (lambda: schemas.BOOLEAN, {_sN: _rSS}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _sAU, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _uB, _sm: None}),
+        (lambda: schemas.STRING, {_sN: _uRN}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _uSM, _sm: None}),
+        (lambda: schemas.BOOLEAN, {_sN: _uSS}),
     ),
 )
 
@@ -526,7 +524,7 @@ PENDING_LOGS: StaticSchema = (
     _PL,
     0,
     (_Au, _Ge),
-    ((lambda: schemas.__BOOLEAN, {_sN: _au}), (lambda: schemas.__BOOLEAN, {_sN: _ge})),
+    ((lambda: schemas.BOOLEAN, {_sN: _au}), (lambda: schemas.BOOLEAN, {_sN: _ge})),
 )
 
 LOGS_SUMMARY: StaticSchema = (
@@ -536,10 +534,10 @@ LOGS_SUMMARY: StaticSchema = (
     0,
     (_Au, _ALG, _Ge, _GLG, _Pe),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _au}),
-        (lambda: schemas.__STRING, {_sN: _aLG}),
-        (lambda: schemas.__BOOLEAN, {_sO: None, _sN: _ge, _sm: None}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _gLG, _sm: None}),
+        (lambda: schemas.BOOLEAN, {_sN: _au}),
+        (lambda: schemas.STRING, {_sN: _aLG}),
+        (lambda: schemas.BOOLEAN, {_sO: None, _sN: _ge, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _gLG, _sm: None}),
         (PENDING_LOGS, {_sN: _pe}),
     ),
 )
@@ -553,9 +551,9 @@ DESCRIBE_BROKER_ENGINE_TYPES_INPUT: StaticSchema = (
     {_sSI: _cDBETR, _smit: None},
     (_ET, _MR, _NT),
     (
-        (lambda: schemas.__STRING, {_sQ: _eT}),
+        (lambda: schemas.STRING, {_sQ: _eT}),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -566,9 +564,9 @@ DESCRIBE_BROKER_ENGINE_TYPES_OUTPUT: StaticSchema = (
     {_sSI: _cDBETRo, _smith: None},
     (_BETr, _MR, _NT),
     (
-        (lambda: schemas.__LIST_OF_BROKER_ENGINE_TYPE, {_sN: _bET}),
-        (lambda: schemas.__INTEGER_MIN5_MAX100, {_sN: _mR}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_BROKER_ENGINE_TYPE, {_sN: _bET}),
+        (lambda: schemas.INTEGER_MIN5_MAX100, {_sN: _mR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -597,11 +595,11 @@ DESCRIBE_BROKER_INSTANCE_OPTIONS_INPUT: StaticSchema = (
     {_sSI: _cDBIOR, _smit: None},
     (_ET, _HIT, _MR, _NT, _ST),
     (
-        (lambda: schemas.__STRING, {_sQ: _eT}),
-        (lambda: schemas.__STRING, {_sQ: _hIT}),
+        (lambda: schemas.STRING, {_sQ: _eT}),
+        (lambda: schemas.STRING, {_sQ: _hIT}),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _sT}),
     ),
 )
 
@@ -612,9 +610,9 @@ DESCRIBE_BROKER_INSTANCE_OPTIONS_OUTPUT: StaticSchema = (
     {_sSI: _cDBIORo, _smith: None},
     (_BIOr, _MR, _NT),
     (
-        (lambda: schemas.__LIST_OF_BROKER_INSTANCE_OPTION, {_sN: _bIO}),
-        (lambda: schemas.__INTEGER_MIN5_MAX100, {_sN: _mR}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_BROKER_INSTANCE_OPTION, {_sN: _bIO}),
+        (lambda: schemas.INTEGER_MIN5_MAX100, {_sN: _mR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -642,7 +640,7 @@ DESCRIBE_CONFIGURATION_INPUT: StaticSchema = (
     _DCIe,
     {_sSI: _cDCRom, _smit: None},
     (_CI,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_CONFIGURATION_OUTPUT: StaticSchema = (
@@ -652,16 +650,16 @@ DESCRIBE_CONFIGURATION_OUTPUT: StaticSchema = (
     {_sSI: _cDCRoma, _smith: None},
     (_A, _AS, _C, _D, _ET, _EV, _I, _LR, _N, _T),
     (
-        (lambda: schemas.__STRING, {_sN: _a}),
+        (lambda: schemas.STRING, {_sN: _a}),
         (lambda: schemas.AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _c}),
-        (lambda: schemas.__STRING, {_sN: _d}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _c}),
+        (lambda: schemas.STRING, {_sN: _d}),
         (lambda: schemas.ENGINE_TYPE, {_sN: _eT}),
-        (lambda: schemas.__STRING, {_sN: _eVn}),
-        (lambda: schemas.__STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _eVn}),
+        (lambda: schemas.STRING, {_sN: _id}),
         (lambda: schemas.CONFIGURATION_REVISION, {_sN: _lR}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__MAP_OF__STRING, {_sN: _t}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.MAP_OF_STRING, {_sN: _t}),
     ),
 )
 
@@ -694,7 +692,7 @@ DESCRIBE_CONFIGURATION_REVISION_INPUT: StaticSchema = (
     _DCRI,
     {_sSI: _cDCRR, _smit: None},
     (_CI, _CR),
-    ((lambda: schemas.__STRING, 9), (lambda: schemas.__STRING, 9)),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
 DESCRIBE_CONFIGURATION_REVISION_OUTPUT: StaticSchema = (
@@ -704,10 +702,10 @@ DESCRIBE_CONFIGURATION_REVISION_OUTPUT: StaticSchema = (
     {_sSI: _cDCRRo, _smith: None},
     (_CI, _C, _Da, _D),
     (
-        (lambda: schemas.__STRING, {_sN: _cI}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _c}),
-        (lambda: schemas.__STRING, {_sN: _da}),
-        (lambda: schemas.__STRING, {_sN: _d}),
+        (lambda: schemas.STRING, {_sN: _cI}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _c}),
+        (lambda: schemas.STRING, {_sN: _da}),
+        (lambda: schemas.STRING, {_sN: _d}),
     ),
 )
 
@@ -741,9 +739,9 @@ DESCRIBE_SHARED_RESOURCES_INPUT: StaticSchema = (
     {_sSI: _cDSRR, _smit: None},
     (_BIr, _MR, _NT),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -754,8 +752,8 @@ DESCRIBE_SHARED_RESOURCES_OUTPUT: StaticSchema = (
     {_sSI: _cDSRRo, _smith: None},
     (_NT, _SRh),
     (
-        (lambda: schemas.__STRING, {_sN: _nT}),
-        (lambda: schemas.__LIST_OF_SHARED_RESOURCE, {_sN: _sR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_SHARED_RESOURCE, {_sN: _sR}),
     ),
 )
 
@@ -788,7 +786,7 @@ DESCRIBE_USER_INPUT: StaticSchema = (
     _DUIe,
     {_sSI: _cDURom, _smit: None},
     (_BIr, _Us),
-    ((lambda: schemas.__STRING, 9), (lambda: schemas.__STRING, 9)),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
 DESCRIBE_USER_OUTPUT: StaticSchema = (
@@ -798,12 +796,12 @@ DESCRIBE_USER_OUTPUT: StaticSchema = (
     {_sSI: _cDURoma, _smith: None},
     (_BIr, _CA, _G, _Pe, _Us, _RU),
     (
-        (lambda: schemas.__STRING, {_sN: _bI}),
-        (lambda: schemas.__BOOLEAN, {_sN: _cA}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _g}),
+        (lambda: schemas.STRING, {_sN: _bI}),
+        (lambda: schemas.BOOLEAN, {_sN: _cA}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _g}),
         (lambda: USER_PENDING_CHANGES, {_sN: _pe}),
-        (lambda: schemas.__STRING, {_sN: _u}),
-        (lambda: schemas.__BOOLEAN, {_sN: _rU}),
+        (lambda: schemas.STRING, {_sN: _u}),
+        (lambda: schemas.BOOLEAN, {_sN: _rU}),
     ),
 )
 
@@ -837,8 +835,8 @@ USER_PENDING_CHANGES: StaticSchema = (
     0,
     (_CA, _G, _PCe),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _cA}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _g}),
+        (lambda: schemas.BOOLEAN, {_sN: _cA}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _g}),
         (lambda: schemas.CHANGE_TYPE, {_sO: None, _sN: _pC, _sm: None}),
     ),
 )
@@ -849,7 +847,7 @@ LIST_BROKERS_INPUT: StaticSchema = (
     _LBI,
     {_sSI: _cLBR, _smit: None},
     (_MR, _NT),
-    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.__STRING, {_sQ: _nT})),
+    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
 )
 
 LIST_BROKERS_OUTPUT: StaticSchema = (
@@ -859,8 +857,8 @@ LIST_BROKERS_OUTPUT: StaticSchema = (
     {_sSI: _cLBRo, _smith: None},
     (_BSro, _NT),
     (
-        (lambda: schemas.__LIST_OF_BROKER_SUMMARY, {_sN: _bSr}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_BROKER_SUMMARY, {_sN: _bSr}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -885,9 +883,9 @@ LIST_CONFIGURATION_REVISIONS_INPUT: StaticSchema = (
     {_sSI: _cLCRR, _smit: None},
     (_CI, _MR, _NT),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -898,10 +896,10 @@ LIST_CONFIGURATION_REVISIONS_OUTPUT: StaticSchema = (
     {_sSI: _cLCRRo, _smith: None},
     (_CI, _MR, _NT, _Rev),
     (
-        (lambda: schemas.__STRING, {_sN: _cI}),
-        (lambda: schemas.__INTEGER, {_sN: _mR}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
-        (lambda: schemas.__LIST_OF_CONFIGURATION_REVISION, {_sN: _rev}),
+        (lambda: schemas.STRING, {_sN: _cI}),
+        (lambda: schemas.INTEGER, {_sN: _mR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CONFIGURATION_REVISION, {_sN: _rev}),
     ),
 )
 
@@ -934,7 +932,7 @@ LIST_CONFIGURATIONS_INPUT: StaticSchema = (
     _LCI,
     {_sSI: _cLCR, _smit: None},
     (_MR, _NT),
-    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.__STRING, {_sQ: _nT})),
+    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
 )
 
 LIST_CONFIGURATIONS_OUTPUT: StaticSchema = (
@@ -944,9 +942,9 @@ LIST_CONFIGURATIONS_OUTPUT: StaticSchema = (
     {_sSI: _cLCRo, _smith: None},
     (_Con, _MR, _NT),
     (
-        (lambda: schemas.__LIST_OF_CONFIGURATION, {_sN: _conf}),
-        (lambda: schemas.__INTEGER, {_sN: _mR}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CONFIGURATION, {_sN: _conf}),
+        (lambda: schemas.INTEGER, {_sN: _mR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -974,7 +972,7 @@ LIST_TAGS_INPUT: StaticSchema = (
     _LTI,
     {_sSI: _cLTR, _smit: None},
     (_RA,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 LIST_TAGS_OUTPUT: StaticSchema = (
@@ -983,7 +981,7 @@ LIST_TAGS_OUTPUT: StaticSchema = (
     _LTO,
     {_sSI: _cLTRo, _smith: None},
     (_T,),
-    ((lambda: schemas.__MAP_OF__STRING, {_sN: _t}),),
+    ((lambda: schemas.MAP_OF_STRING, {_sN: _t}),),
 )
 
 LIST_TAGS: StaticOperationSchema = (
@@ -1012,9 +1010,9 @@ LIST_USERS_INPUT: StaticSchema = (
     {_sSI: _cLUR, _smit: None},
     (_BIr, _MR, _NT),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -1025,10 +1023,10 @@ LIST_USERS_OUTPUT: StaticSchema = (
     {_sSI: _cLURo, _smith: None},
     (_BIr, _MR, _NT, _Use),
     (
-        (lambda: schemas.__STRING, {_sN: _bI}),
-        (lambda: schemas.__INTEGER_MIN5_MAX100, {_sN: _mR}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
-        (lambda: schemas.__LIST_OF_USER_SUMMARY, {_sN: _us}),
+        (lambda: schemas.STRING, {_sN: _bI}),
+        (lambda: schemas.INTEGER_MIN5_MAX100, {_sN: _mR}),
+        (lambda: schemas.STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_USER_SUMMARY, {_sN: _us}),
     ),
 )
 
@@ -1066,7 +1064,7 @@ PROMOTE_INPUT: StaticSchema = (
     _PI,
     {_sSI: _cPR, _smit: None},
     (_BIr, _Mo),
-    ((lambda: schemas.__STRING, 9), (PROMOTE_MODE, {_sO: None, _sN: _mo, _sm: None})),
+    ((lambda: schemas.STRING, 9), (PROMOTE_MODE, {_sO: None, _sN: _mo, _sm: None})),
 )
 
 PROMOTE_OUTPUT: StaticSchema = (
@@ -1075,7 +1073,7 @@ PROMOTE_OUTPUT: StaticSchema = (
     _PO,
     {_sSI: _cPRo, _smith: None},
     (_BIr,),
-    ((lambda: schemas.__STRING, {_sN: _bI}),),
+    ((lambda: schemas.STRING, {_sN: _bI}),),
 )
 
 PROMOTE: StaticOperationSchema = (
@@ -1103,7 +1101,7 @@ REBOOT_BROKER_INPUT: StaticSchema = (
     _RBI,
     {_sSI: _cRBR, _smit: None},
     (_BIr,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 REBOOT_BROKER_OUTPUT: StaticSchema = (18, n0, _RBO, {_sSI: _cRBRo, _smith: None})
@@ -1135,17 +1133,17 @@ UPDATE_BROKER_INPUT: StaticSchema = (
     (_AS, _AMVU, _BIr, _Co, _EV, _HIT, _LSM, _L, _MWST, _RSAe, _SG, _SS, _DRM),
     (
         (lambda: schemas.AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aMVU}),
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.BOOLEAN, {_sN: _aMVU}),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.CONFIGURATION_ID, {_sN: _con}),
-        (lambda: schemas.__STRING, {_sN: _eVn}),
-        (lambda: schemas.__STRING, {_sN: _hIT}),
+        (lambda: schemas.STRING, {_sN: _eVn}),
+        (lambda: schemas.STRING, {_sN: _hIT}),
         (lambda: schemas.LDAP_SERVER_METADATA_INPUT, {_sN: _lSM}),
         (lambda: schemas.LOGS, {_sN: _l}),
         (lambda: schemas.WEEKLY_START_TIME, {_sN: _mWST}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _rSAe}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sG}),
-        (lambda: schemas.__INTEGER, {_sN: _sS}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _rSAe}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sG}),
+        (lambda: schemas.INTEGER, {_sN: _sS}),
         (lambda: schemas.DATA_REPLICATION_MODE, {_sN: _dRM}),
     ),
 )
@@ -1175,21 +1173,21 @@ UPDATE_BROKER_OUTPUT: StaticSchema = (
     ),
     (
         (lambda: schemas.AUTHENTICATION_STRATEGY, {_sN: _aS}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aMVU}),
-        (lambda: schemas.__STRING, {_sN: _bI}),
+        (lambda: schemas.BOOLEAN, {_sN: _aMVU}),
+        (lambda: schemas.STRING, {_sN: _bI}),
         (lambda: schemas.CONFIGURATION_ID, {_sN: _con}),
-        (lambda: schemas.__STRING, {_sN: _eVn}),
-        (lambda: schemas.__STRING, {_sN: _hIT}),
+        (lambda: schemas.STRING, {_sN: _eVn}),
+        (lambda: schemas.STRING, {_sN: _hIT}),
         (LDAP_SERVER_METADATA_OUTPUT, {_sN: _lSM}),
         (lambda: schemas.LOGS, {_sN: _l}),
         (lambda: schemas.WEEKLY_START_TIME, {_sN: _mWST}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _rSAe}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sG}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _rSAe}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sG}),
         (lambda: schemas.DATA_REPLICATION_METADATA_OUTPUT, {_sN: _dRMa}),
         (lambda: schemas.DATA_REPLICATION_MODE, {_sN: _dRM}),
         (lambda: schemas.DATA_REPLICATION_METADATA_OUTPUT, {_sN: _pDRM}),
         (lambda: schemas.DATA_REPLICATION_MODE, {_sN: _pDRMe}),
-        (lambda: schemas.__INTEGER, {_sN: _sS}),
+        (lambda: schemas.INTEGER, {_sN: _sS}),
     ),
 )
 
@@ -1220,9 +1218,9 @@ UPDATE_CONFIGURATION_INPUT: StaticSchema = (
     {_sSI: _cUCR, _smit: None},
     (_CI, _Da, _D),
     (
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _da, _sm: None}),
-        (lambda: schemas.__STRING, {_sN: _d}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.STRING, {_sO: None, _sN: _da, _sm: None}),
+        (lambda: schemas.STRING, {_sN: _d}),
     ),
 )
 
@@ -1233,12 +1231,12 @@ UPDATE_CONFIGURATION_OUTPUT: StaticSchema = (
     {_sSI: _cUCRo, _smith: None},
     (_A, _C, _I, _LR, _N, _W),
     (
-        (lambda: schemas.__STRING, {_sN: _a}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _c}),
-        (lambda: schemas.__STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _a}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _c}),
+        (lambda: schemas.STRING, {_sN: _id}),
         (lambda: schemas.CONFIGURATION_REVISION, {_sN: _lR}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__LIST_OF_SANITIZATION_WARNING, {_sN: _w}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_SANITIZATION_WARNING, {_sN: _w}),
     ),
 )
 
@@ -1273,12 +1271,12 @@ UPDATE_USER_INPUT: StaticSchema = (
     {_sSI: _cUUR, _smit: None},
     (_BIr, _CA, _G, _P, _Us, _RU),
     (
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__BOOLEAN, {_sN: _cA}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _g}),
-        (lambda: schemas.__STRING, {_sN: _p}),
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__BOOLEAN, {_sN: _rU}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.BOOLEAN, {_sN: _cA}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _g}),
+        (lambda: schemas.STRING, {_sN: _p}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.BOOLEAN, {_sN: _rU}),
     ),
 )
 
@@ -1313,8 +1311,7 @@ MQ: StaticSchema = (
     n0,
     _mq,
     {
-        _aw: MappingProxyType({"name": "mq"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "mq",
                 "arnNamespace": "mq",

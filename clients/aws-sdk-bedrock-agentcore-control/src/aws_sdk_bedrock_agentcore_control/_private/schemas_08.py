@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
-_sm = "smithy.api#required"
 _k = "key"
 _v = "value"
 _n = "name"
@@ -16,10 +15,8 @@ _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
@@ -71,7 +68,6 @@ _fM = "failureMode"
 _gA = "gatewayArn"
 _sRta = "statusReasons"
 _it = "items"
-_TD = "TargetDescription"
 _iPn = "inlinePayload"
 _end = "endpoint"
 _STc = "SchemaType"
@@ -291,8 +287,6 @@ _SGTO = "SynchronizeGatewayTargetsOutput"
 _cSGTRo = "com.amazonaws.bedrockagentcorecontrol#SynchronizeGatewayTargetsResponse"
 _tar = "targets"
 _SGT = "SynchronizeGatewayTargets"
-
-TARGET_DESCRIPTION: StaticSchema = (3, n0, _TD, 4)
 
 SCHEMA_TYPE: StaticSchema = (
     14,
@@ -519,7 +513,7 @@ GET_GATEWAY_TARGET_OUTPUT: StaticSchema = (
         (TARGET_STATUS, 1),
         (lambda: schemas.STATUS_REASONS, 0),
         (lambda: schemas.TARGET_NAME, 1),
-        (TARGET_DESCRIPTION, 0),
+        (lambda: schemas.TARGET_DESCRIPTION, 0),
         (lambda: schemas.TARGET_CONFIGURATION, 1),
         (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 0),
@@ -636,7 +630,7 @@ TARGET_SUMMARY: StaticSchema = (
         (TARGET_ID, 1),
         (lambda: schemas.TARGET_NAME, 1),
         (TARGET_STATUS, 1),
-        (TARGET_DESCRIPTION, 0),
+        (lambda: schemas.TARGET_DESCRIPTION, 0),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (TARGET_RESOURCE_PRIORITY, 0),

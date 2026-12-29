@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "e6684d6b2dfdd981450dd176ebab6fa0768953855e9dfc9d86e43249bfb8d36f",
+    "pyproject.toml": "bfe65405d3046d3718f6e6d559ffe397e43663c886a25be3fd64bcd119f1a94e",
+    "src/aws_sdk_iotthingsgraph/__init__.py": "658afc20848516212eb6749faf3915acd81d180cc732278cbc1d78ba69fc8e76",
+    "src/aws_sdk_iotthingsgraph/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_iotthingsgraph/_private/endpoints.py": "fe0f7819560cdcf452b0789c477cb5a9384473eccea241426ad64dff1ee3a200",
+    "src/aws_sdk_iotthingsgraph/_private/schemas.py": "6fca975ed94c14052c719213206bc208b6a5c5159169788aca1c090ec4a8422c",
+    "src/aws_sdk_iotthingsgraph/_private/schemas_0.py": "f14d3c63e4faaa3ec64430666a3598f2a8567ede31379acc30c51bb5e8ca763d",
+    "src/aws_sdk_iotthingsgraph/_private/schemas_1.py": "d889ae46e9277c7a435494702c8bd95cfcf3d8b4ae3f0cfd2dc087da39e3f6cf",
+    "src/aws_sdk_iotthingsgraph/aio/__init__.py": "87d4b6a9c31853e234c5cd2ddea751de1f903b1563b9c2c86b9d2e92cbffb860",
+    "src/aws_sdk_iotthingsgraph/aio/client.py": "4f5d789837aa303111ad7824a08821fff5a8335174b2ea6799091f82825627b4",
+    "src/aws_sdk_iotthingsgraph/aio/config.py": "279056a8c8fbd92c100c1209c1abd45ecf70c07604e8660a45522f4aa24aa09a",
+    "src/aws_sdk_iotthingsgraph/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_iotthingsgraph/client.py": "1a5772ae880744087c88add0c3d901ca5cd3a3b83ca1a4f4c94b12a296b3eb14",
+    "src/aws_sdk_iotthingsgraph/config.py": "3a17cbbd83afd9315d2ab05b2fa37799c9dd356a352574c81720df185f2827bb",
+    "src/aws_sdk_iotthingsgraph/models.py": "50f8060d3c4ed705d3c01408f7629e6d26b5601cb4dace844058c9f77cf35779",
+    "src/aws_sdk_iotthingsgraph/models.pyi": "3dcb81b0e51177833f68ebad150749c8281197f6561913692eaf2050bfe57837",
+    "src/aws_sdk_iotthingsgraph/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "ffbf361cceed515d49a8ab0af047d951ac54c95131652f127435f57127426b1d",
+    "tests/test_awsjson11_protocol.py": "d1ef89384c3be18e136e0c9c759de2b8d6b1174dc852925e8ab4e12be8428f3f",
+    "tests/test_endpoints.py": "69a10df8efecf65a7f112a0c5f67ad5a5ccb0bfb7854e555acf6e233ae87a94b",
+    "tests/test_model_conformance.py": "88157d695cd0c4165924e283179703c4ffd1ea9ef1b0e63e3f61a8543b7f8ad1"
+  },
+  "version": 1
+}

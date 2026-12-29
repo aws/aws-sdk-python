@@ -16,8 +16,6 @@ _me = "member"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
-_smit = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _smith = "smithy.api#output"
 _st = "status"
@@ -184,7 +182,6 @@ _sUE = "serviceUnavailableException"
 _CSOO = "ConverseStreamOperationOutput"
 _cCSRo = "com.amazonaws.bedrockruntime#ConverseStreamResponse"
 _stre = "stream"
-_sP = "smithy.api#httpPayload"
 _CS = "ConverseStream"
 _MTi = "MimeType"
 _B = "Body"
@@ -243,8 +240,7 @@ _CTO = "CountTokensOutput"
 _cCTRo = "com.amazonaws.bedrockruntime#CountTokensResponse"
 _CTo = "CountTokens"
 _ABFS = "AmazonBedrockFrontendService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 _sBA = "smithy.api#httpBearerAuth"
 
@@ -1076,8 +1072,7 @@ AMAZON_BEDROCK_FRONTEND_SERVICE: StaticSchema = (
     n0,
     _ABFS,
     {
-        _aw: MappingProxyType({"name": "bedrock"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock Runtime",
                 "endpointPrefix": "bedrock-runtime",

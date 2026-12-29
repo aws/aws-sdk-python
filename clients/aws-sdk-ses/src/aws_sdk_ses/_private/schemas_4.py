@@ -171,9 +171,8 @@ _VEIO = "VerifyEmailIdentityOutput"
 _cVEIRo = "com.amazonaws.ses#VerifyEmailIdentityResponse"
 _VEI = "VerifyEmailIdentity"
 _SES = "SimpleEmailService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 SEND_CUSTOM_VERIFICATION_EMAIL_INPUT: StaticSchema = (
@@ -936,9 +935,7 @@ SIMPLE_EMAIL_SERVICE: StaticSchema = (
     n0,
     _SES,
     {
-        _a: MappingProxyType({"name": "ses"}),
-        _aQ: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "SES",
                 "arnNamespace": "ses",
@@ -948,6 +945,7 @@ SIMPLE_EMAIL_SERVICE: StaticSchema = (
                 "endpointPrefix": "email",
             }
         ),
+        _aQ: None,
         _sN: MappingProxyType({"uri": "http://ses.amazonaws.com/doc/2010-12-01/"}),
     },
 )

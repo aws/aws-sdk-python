@@ -9,6 +9,29 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "AccountInfo",
+    "GET_ROLE_CREDENTIALS",
+    "GetRoleCredentialsInput",
+    "GetRoleCredentialsOutput",
+    "InvalidRequestException",
+    "LIST_ACCOUNTS",
+    "LIST_ACCOUNT_ROLES",
+    "LOGOUT",
+    "ListAccountRolesInput",
+    "ListAccountRolesOutput",
+    "ListAccountsInput",
+    "ListAccountsOutput",
+    "LogoutInput",
+    "LogoutOutput",
+    "ResourceNotFoundException",
+    "RoleCredentials",
+    "RoleInfo",
+    "ServiceError",
+    "TooManyRequestsException",
+    "UnauthorizedException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...

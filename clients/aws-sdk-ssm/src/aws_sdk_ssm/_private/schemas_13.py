@@ -11,7 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _m = "member"
 _sN = "smithy.api#xmlName"
@@ -32,6 +31,10 @@ _aQE = "aws.protocols#awsQueryError"
 _N = "Name"
 _Sta = "State"
 _AP = "AllowedPattern"
+_OII = "OpsItemId"
+_ATs = "AssociationType"
+_RU = "ResourceUri"
+_AIs = "AssociationId"
 _L = "Limit"
 _LT = "LimitType"
 _II = "InstanceId"
@@ -70,6 +73,7 @@ _PG = "PatchGroup"
 _MR = "MaxResults"
 _NT = "NextToken"
 _Fi = "Filters"
+_CTr = "CreatedTime"
 _INPROGRESS = "INPROGRESS"
 _IPn = "InProgress"
 _FAILED = "FAILED"
@@ -79,6 +83,9 @@ _ESxe = "ExecutionSummary"
 _COMPLETE = "COMPLETE"
 _Compl = "Complete"
 _LS = "LastStatus"
+_CBr = "CreatedBy"
+_LMTa = "LastModifiedTime"
+_LMB = "LastModifiedBy"
 _KIe = "KeyId"
 _LMD = "LastModifiedDate"
 _LMU = "LastModifiedUser"
@@ -91,6 +98,7 @@ _CTom = "ComplianceType"
 _Ite = "Item"
 _CSompl = "CompliantSummary"
 _NCS = "NonCompliantSummary"
+_OIRIS = "OpsItemRelatedItemSummary"
 _OIRISp = "OpsItemRelatedItemSummaries"
 _OMFK = "OpsMetadataFilterKey"
 _OMFV = "OpsMetadataFilterValue"
@@ -229,13 +237,32 @@ _RPBFPGO = "RegisterPatchBaselineForPatchGroupOutput"
 _cRPBFPGRo = "com.amazonaws.ssm#RegisterPatchBaselineForPatchGroupResult"
 _RPBFPG = "RegisterPatchBaselineForPatchGroup"
 
+OPS_ITEM_RELATED_ITEM_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _OIRIS,
+    0,
+    (_OII, _AIs, _RT, _ATs, _RU, _CBr, _CTr, _LMB, _LMTa),
+    (
+        (lambda: schemas.OPS_ITEM_ID, 0),
+        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_ID, 0),
+        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_RESOURCE_TYPE, 0),
+        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_TYPE, 0),
+        (lambda: schemas.OPS_ITEM_RELATED_ITEM_ASSOCIATION_RESOURCE_URI, 0),
+        (lambda: schemas.OPS_ITEM_IDENTITY, 0),
+        (lambda: schemas.DATE_TIME, 0),
+        (lambda: schemas.OPS_ITEM_IDENTITY, 0),
+        (lambda: schemas.DATE_TIME, 0),
+    ),
+)
+
 OPS_ITEM_RELATED_ITEM_SUMMARIES: StaticSchema = (
     16,
     n0,
     _OIRISp,
     0,
     (_m,),
-    ((lambda: schemas.OPS_ITEM_RELATED_ITEM_SUMMARY, 0),),
+    ((OPS_ITEM_RELATED_ITEM_SUMMARY, 0),),
 )
 
 OPS_METADATA_FILTER_KEY: StaticSchema = (3, n0, _OMFK, 0)
@@ -531,10 +558,10 @@ DOCUMENT_PERMISSION_LIMIT: StaticSchema = (
     n0,
     _DPLo,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DocumentPermissionLimit", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -583,10 +610,10 @@ COMPLIANCE_TYPE_COUNT_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CTCLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ComplianceTypeCountLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -597,8 +624,8 @@ INVALID_ITEM_CONTENT_EXCEPTION: StaticSchema = (
     n0,
     _IICE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidItemContent", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_TN, _M),
     ((lambda: schemas.INVENTORY_ITEM_TYPE_NAME, 0), (lambda: schemas.STRING, 0)),
@@ -609,10 +636,10 @@ ITEM_SIZE_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _ISLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ItemSizeLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_TN, _M),
     ((lambda: schemas.INVENTORY_ITEM_TYPE_NAME, 0), (lambda: schemas.STRING, 0)),
@@ -700,10 +727,10 @@ TOTAL_SIZE_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _TSLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "TotalSizeLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -714,10 +741,10 @@ CUSTOM_SCHEMA_COUNT_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CSCLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "CustomSchemaCountLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -728,10 +755,10 @@ INVALID_INVENTORY_ITEM_CONTEXT_EXCEPTION: StaticSchema = (
     n0,
     _IIICE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidInventoryItemContext", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -742,10 +769,10 @@ ITEM_CONTENT_MISMATCH_EXCEPTION: StaticSchema = (
     n0,
     _ICME,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ItemContentMismatch", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_TN, _M),
     ((lambda: schemas.INVENTORY_ITEM_TYPE_NAME, 0), (lambda: schemas.STRING, 0)),
@@ -833,10 +860,10 @@ SUB_TYPE_COUNT_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _STCLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "SubTypeCountLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -847,10 +874,10 @@ UNSUPPORTED_INVENTORY_ITEM_CONTEXT_EXCEPTION: StaticSchema = (
     n0,
     _UIICE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedInventoryItemContext", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_TN, _M),
     ((lambda: schemas.INVENTORY_ITEM_TYPE_NAME, 0), (lambda: schemas.STRING, 0)),
@@ -861,10 +888,10 @@ UNSUPPORTED_INVENTORY_SCHEMA_VERSION_EXCEPTION: StaticSchema = (
     n0,
     _UISVE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedInventorySchemaVersion", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -875,10 +902,10 @@ HIERARCHY_LEVEL_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _HLLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "HierarchyLevelLimitExceededException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -889,10 +916,10 @@ HIERARCHY_TYPE_MISMATCH_EXCEPTION: StaticSchema = (
     n0,
     _HTME,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "HierarchyTypeMismatchException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -903,10 +930,10 @@ INCOMPATIBLE_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _IPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "IncompatiblePolicyException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -917,10 +944,10 @@ INVALID_ALLOWED_PATTERN_EXCEPTION: StaticSchema = (
     n0,
     _IAPE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidAllowedPatternException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -931,10 +958,10 @@ INVALID_POLICY_ATTRIBUTE_EXCEPTION: StaticSchema = (
     n0,
     _IPAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidPolicyAttributeException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -945,10 +972,10 @@ INVALID_POLICY_TYPE_EXCEPTION: StaticSchema = (
     n0,
     _IPTE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidPolicyTypeException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -959,10 +986,10 @@ PARAMETER_ALREADY_EXISTS: StaticSchema = (
     n0,
     _PAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -973,10 +1000,10 @@ PARAMETER_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _PLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterLimitExceeded", "httpResponseCode": 429}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -987,10 +1014,10 @@ PARAMETER_MAX_VERSION_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _PMVLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterMaxVersionLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1001,10 +1028,10 @@ PARAMETER_PATTERN_MISMATCH_EXCEPTION: StaticSchema = (
     n0,
     _PPME,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterPatternMismatchException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1015,10 +1042,10 @@ POLICIES_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _PLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "PoliciesLimitExceededException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1090,10 +1117,10 @@ UNSUPPORTED_PARAMETER_TYPE: StaticSchema = (
     n0,
     _UPTn,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedParameterType", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1145,10 +1172,10 @@ RESOURCE_POLICY_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RPLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyLimitExceededException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_L, _LT, _M),
     (

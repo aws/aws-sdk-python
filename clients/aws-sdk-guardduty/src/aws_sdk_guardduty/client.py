@@ -418,7 +418,6 @@ class GuardDutyClient(AwsClient[GuardDutyConfig]):
         - When you don't specify any `features`, with an exception to
           `RUNTIME_MONITORING`, all the optional features are enabled by
           default.
-
         - When you specify some of the `features`, any feature that is not
           specified in the API call gets enabled by default, with an exception
           to `RUNTIME_MONITORING`.
@@ -695,9 +694,9 @@ class GuardDutyClient(AwsClient[GuardDutyConfig]):
         must enable GuardDuty prior to being added as a member.
 
         When you use CreateMembers as an Organizations delegated administrator,
-        GuardDuty applies your organization's auto-enable settings to the
-        member accounts in this request, irrespective of the accounts being new
-        or existing members. For more information about the existing auto-enable
+        GuardDuty applies your organization's auto-enable settings to the member
+        accounts in this request, irrespective of the accounts being new or
+        existing members. For more information about the existing auto-enable
         settings for your organization, see
         [DescribeOrganizationConfiguration](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_DescribeOrganizationConfiguration.html).
 
@@ -2100,11 +2099,9 @@ class GuardDutyClient(AwsClient[GuardDutyConfig]):
 
         - When the GuardDuty administrator account runs this API, it will return
           success (`HTTP 200`) but no content.
-
         - When a member account runs this API, it will return the details of the
           GuardDuty administrator account that is associated with this calling
           member account.
-
         - When an individual account (not associated with an organization) runs
           this API, it will return success (`HTTP 200`) but no content.
 
@@ -3322,9 +3319,9 @@ class GuardDutyClient(AwsClient[GuardDutyConfig]):
         **kwargs: _Unpack[_models.ListCoverageInputDict],
     ) -> ListCoverageOutput:
         """
-        Lists coverage details for your GuardDuty account. If you're a
-        GuardDuty administrator, you can retrieve all resources associated with
-        the active member accounts in your organization.
+        Lists coverage details for your GuardDuty account. If you're a GuardDuty
+        administrator, you can retrieve all resources associated with the active
+        member accounts in your organization.
 
         Make sure the accounts have Runtime Monitoring enabled and GuardDuty
         agent running on their resources.

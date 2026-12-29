@@ -19,10 +19,10 @@ _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _DBCGUW = "DBClusterGroupUpgradeWave"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _VN = "VolumeName"
 _sO = "smithy.api#clientOptional"
@@ -486,11 +486,11 @@ INVALID_DB_CLUSTER_CAPACITY_FAULT: StaticSchema = (
     n0,
     _IDBCCF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterCapacityFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -923,11 +923,11 @@ STORAGE_TYPE_NOT_AVAILABLE_FAULT: StaticSchema = (
     n0,
     _STNAF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "StorageTypeNotAvailableFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1106,11 +1106,11 @@ SHARED_SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SSQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SharedSnapshotQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1121,11 +1121,11 @@ DB_UPGRADE_DEPENDENCY_FAILURE_FAULT: StaticSchema = (
     n0,
     _DBUDFF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBUpgradeDependencyFailure", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

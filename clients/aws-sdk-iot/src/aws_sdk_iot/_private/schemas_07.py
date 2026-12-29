@@ -13,7 +13,6 @@ _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
@@ -36,6 +35,7 @@ _cTl = "clientToken"
 _sTm = "smithy.api#idempotencyToken"
 _jI = "jobId"
 _nI = "namespaceId"
+_VCE = "VersionConflictException"
 _pVI = "policyVersionId"
 _aNc = "actionName"
 _aNu = "authorizerName"
@@ -213,7 +213,15 @@ _cDTTR = "com.amazonaws.iot#DeleteThingTypeRequest"
 _DTTO = "DeleteThingTypeOutput"
 _cDTTRo = "com.amazonaws.iot#DeleteThingTypeResponse"
 _DTT = "DeleteThingType"
-_Ve = "Version"
+
+VERSION_CONFLICT_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _VCE,
+    {_smith: _c, _sE: 409},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE2, 0),),
+)
 
 DELETE_AUTHORIZER_INPUT: StaticSchema = (
     18,
@@ -294,7 +302,7 @@ DELETE_BILLING_GROUP: StaticOperationSchema = (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -634,7 +642,7 @@ DELETE_DYNAMIC_THING_GROUP: StaticOperationSchema = (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -666,7 +674,7 @@ DELETE_FLEET_METRIC: StaticOperationSchema = (
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -815,7 +823,7 @@ DELETE_MITIGATION_ACTION: StaticOperationSchema = (
     ),
 )
 
-DELETE_STREAM_: StaticSchema = (2, n0, _DSe, {_sm: False})
+DELETE_STREAM: StaticSchema = (2, n0, _DSe, {_sm: False})
 
 FORCE_DELETE_AWS_JOB: StaticSchema = (2, n0, _FDAWSJ, {_sm: False})
 
@@ -827,7 +835,7 @@ DELETE_OTA_UPDATE_INPUT: StaticSchema = (
     (_oUI, _dSe, _fDAWSJ),
     (
         (lambda: schemas.OTA_UPDATE_ID, 9),
-        (DELETE_STREAM_, {_sm: False, _sQ: _dSe}),
+        (DELETE_STREAM, {_sm: False, _sQ: _dSe}),
         (FORCE_DELETE_AWS_JOB, {_sm: False, _sQ: _fDAWSJ}),
     ),
 )
@@ -857,7 +865,7 @@ DELETE_OTA_UPDATE: StaticOperationSchema = (
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -1230,7 +1238,7 @@ DELETE_SECURITY_PROFILE: StaticOperationSchema = (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -1245,7 +1253,7 @@ DELETE_STREAM_INPUT: StaticSchema = (
 
 DELETE_STREAM_OUTPUT: StaticSchema = (18, n0, _DSO, {_sSI: _cDSRo, _smit: None})
 
-DELETE_STREAM: StaticOperationSchema = (
+DELETE_STREAM_2: StaticOperationSchema = (
     23,
     n0,
     _DSel,
@@ -1296,7 +1304,7 @@ DELETE_THING: StaticOperationSchema = (
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -1326,7 +1334,7 @@ DELETE_THING_GROUP: StaticOperationSchema = (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VERSION_CONFLICT_EXCEPTION,
+        VERSION_CONFLICT_EXCEPTION,
     ),
 )
 
@@ -1361,5 +1369,3 @@ DELETE_THING_TYPE: StaticOperationSchema = (
         lambda: schemas.UNAUTHORIZED_EXCEPTION,
     ),
 )
-
-VERSION: StaticSchema = (8, n0, _Ve, {_sm: 0})

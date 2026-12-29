@@ -160,11 +160,11 @@ class OverrideAction(_SerdeShape):
     like `RuleGroupReferenceStatement` and `ManagedRuleGroupStatement`.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
 
     count: CountAction | None = ...
@@ -172,16 +172,16 @@ class OverrideAction(_SerdeShape):
     Override the rule group evaluation result to count only.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
     none: NoneAction | None = ...
     """
-    Don't override the rule group evaluation result. This is the most
-    common setting.
+    Don't override the rule group evaluation result. This is the most common
+    setting.
     """
 
 class OverrideActionDict(TypedDict, total=False):
@@ -192,16 +192,16 @@ class OverrideActionDict(TypedDict, total=False):
     Override the rule group evaluation result to count only.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
     none: NoneAction | NoneActionDict | None
     """
-    Don't override the rule group evaluation result. This is the most
-    common setting.
+    Don't override the rule group evaluation result. This is the most common
+    setting.
     """
 
 class OversizeHandling(UnknownEnumMixin, StrEnum):
@@ -460,7 +460,8 @@ class PhoneNumberField(_SerdeShape):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2": "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
+      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2":
+    "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
       the phone number field identifiers are `/form/primaryphoneline1`,
       `/form/primaryphoneline2`, and `/form/primaryphoneline3`.
 
@@ -488,7 +489,8 @@ class PhoneNumberFieldDict(TypedDict, total=False):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2": "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
+      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2":
+    "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
       the phone number field identifiers are `/form/primaryphoneline1`,
       `/form/primaryphoneline2`, and `/form/primaryphoneline3`.
 
@@ -587,20 +589,17 @@ class PutLoggingConfigurationInput(_SerdeShape):
     """Dataclass for PutLoggingConfigurationInput structure."""
 
     logging_configuration: LoggingConfiguration | None = ...
-    """"""
 
 class PutLoggingConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `PutLoggingConfigurationInput`."""
 
     logging_configuration: Required[LoggingConfiguration | LoggingConfigurationDict]
-    """"""
 
 @dataclass(kw_only=True)
 class PutLoggingConfigurationOutput(_SerdeShape):
     """Dataclass for PutLoggingConfigurationOutput structure."""
 
     logging_configuration: LoggingConfiguration | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -632,7 +631,6 @@ class PutManagedRuleSetVersionsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -685,7 +683,6 @@ class PutManagedRuleSetVersionsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -755,17 +752,13 @@ class PutPermissionPolicyInput(_SerdeShape):
     The policy specifications must conform to the following:
 
     - The policy must be composed using IAM Policy version 2012-10-17.
-
     - The policy must include specifications for `Effect`, `Action`, and
       `Principal`.
-
     - `Effect` must specify `Allow`.
-
     - `Action` must specify `wafv2:CreateWebACL`, `wafv2:UpdateWebACL`, and
       `wafv2:PutFirewallManagerRuleGroups` and may optionally specify
       `wafv2:GetRuleGroup`. WAF rejects any extra actions or wildcard
       actions in the policy.
-
     - The policy must not include a `Resource` parameter.
 
     For more information, see [IAM
@@ -787,17 +780,13 @@ class PutPermissionPolicyInputDict(TypedDict, total=False):
     The policy specifications must conform to the following:
 
     - The policy must be composed using IAM Policy version 2012-10-17.
-
     - The policy must include specifications for `Effect`, `Action`, and
       `Principal`.
-
     - `Effect` must specify `Allow`.
-
     - `Action` must specify `wafv2:CreateWebACL`, `wafv2:UpdateWebACL`, and
       `wafv2:PutFirewallManagerRuleGroups` and may optionally specify
       `wafv2:GetRuleGroup`. WAF rejects any extra actions or wildcard
       actions in the policy.
-
     - The policy must not include a `Resource` parameter.
 
     For more information, see [IAM
@@ -849,9 +838,9 @@ class RateBasedStatement(_SerdeShape):
     instances, and counts and rate limits the requests for each instance.
 
     Note:
-        If you change any of these settings in a rule that's currently in use,
-        the change resets the rule's rate limiting counts. This can pause the
-        rule's rate limiting activities for up to a minute.
+        If you change any of these settings in a rule that's currently in
+        use, the change resets the rule's rate limiting counts. This can
+        pause the rule's rate limiting activities for up to a minute.
 
     You can specify individual aggregation keys, like IP address or HTTP
     method. You can also specify aggregation key combinations, like IP
@@ -865,11 +854,8 @@ class RateBasedStatement(_SerdeShape):
     IP address and HTTP method values:
 
     - IP address 10.1.1.1, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
-
     - IP address 127.0.0.0, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
 
     The rule would create different aggregation instances according to your
@@ -881,7 +867,6 @@ class RateBasedStatement(_SerdeShape):
       our example would be the following:
 
       - IP address 10.1.1.1: count 3
-
       - IP address 127.0.0.0: count 1
 
     - If the aggregation criteria is HTTP method, then each individual HTTP
@@ -889,7 +874,6 @@ class RateBasedStatement(_SerdeShape):
       request counts for our example would be the following:
 
       - HTTP method POST: count 2
-
       - HTTP method GET: count 2
 
     - If the aggregation criteria is IP address and HTTP method, then each
@@ -898,9 +882,7 @@ class RateBasedStatement(_SerdeShape):
       our example would be the following:
 
       - IP address 10.1.1.1, HTTP method POST: count 1
-
       - IP address 10.1.1.1, HTTP method GET: count 2
-
       - IP address 127.0.0.0, HTTP method POST: count 1
 
     For any n-tuple of aggregation keys, each unique combination of values
@@ -952,10 +934,9 @@ class RateBasedStatement(_SerdeShape):
 
     - If you aggregate on just the IP address, this is the limit on requests
       from any single IP address.
-
     - If you aggregate on the HTTP method and the query argument name
-      \"city\", then this is the limit on requests for any single method,
-      city pair.
+      "city", then this is the limit on requests for any single method, city
+      pair.
     """
     evaluation_window_sec: int | None = ...
     """
@@ -1055,10 +1036,9 @@ class RateBasedStatementDict(TypedDict, total=False):
 
     - If you aggregate on just the IP address, this is the limit on requests
       from any single IP address.
-
     - If you aggregate on the HTTP method and the query argument name
-      \"city\", then this is the limit on requests for any single method,
-      city pair.
+      "city", then this is the limit on requests for any single method, city
+      pair.
     """
     evaluation_window_sec: int | None
     """
@@ -1186,10 +1166,10 @@ class RateBasedStatementCustomKey(_SerdeShape):
     """
     query_string: RateLimitQueryString | None = ...
     """
-    Use the request's query string as an aggregate key. Each distinct
-    string contributes to the aggregation instance. If you use just the
-    query string as your custom key, then each string fully defines an
-    aggregation instance.
+    Use the request's query string as an aggregate key. Each distinct string
+    contributes to the aggregation instance. If you use just the query
+    string as your custom key, then each string fully defines an aggregation
+    instance.
     """
     http_method: RateLimitHTTPMethod | None = ...
     """
@@ -1289,10 +1269,10 @@ class RateBasedStatementCustomKeyDict(TypedDict, total=False):
     """
     query_string: RateLimitQueryString | RateLimitQueryStringDict | None
     """
-    Use the request's query string as an aggregate key. Each distinct
-    string contributes to the aggregation instance. If you use just the
-    query string as your custom key, then each string fully defines an
-    aggregation instance.
+    Use the request's query string as an aggregate key. Each distinct string
+    contributes to the aggregation instance. If you use just the query
+    string as your custom key, then each string fully defines an aggregation
+    instance.
     """
     http_method: RateLimitHTTPMethod | RateLimitHTTPMethodDict | None
     """
@@ -1524,10 +1504,10 @@ class RateLimitHeaderDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class RateLimitHTTPMethod(_SerdeShape):
     """
-    Specifies the request's HTTP method as an aggregate key for a
-    rate-based rule. Each distinct HTTP method contributes to the
-    aggregation instance. If you use just the HTTP method as your custom
-    key, then each method fully defines an aggregation instance.
+    Specifies the request's HTTP method as an aggregate key for a rate-based
+    rule. Each distinct HTTP method contributes to the aggregation instance.
+    If you use just the HTTP method as your custom key, then each method
+    fully defines an aggregation instance.
 
     JSON specification: `"RateLimitHTTPMethod": {}`
     """
@@ -1572,7 +1552,6 @@ class RateLimitJA3Fingerprint(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -1588,7 +1567,6 @@ class RateLimitJA3FingerprintDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -1610,7 +1588,6 @@ class RateLimitJA4Fingerprint(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -1626,7 +1603,6 @@ class RateLimitJA4FingerprintDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -2076,12 +2052,13 @@ class RequestBodyAssociatedResourceTypeConfig(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     Example JSON:
-    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32", "APPLICATION_LOAD_BALANCER": "KB_16" }`
+    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32",
+    "APPLICATION_LOAD_BALANCER": "KB_16" }`
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -2329,7 +2306,8 @@ class RequestInspectionACFP(_SerdeShape):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2": "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
+      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2":
+    "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
       the phone number field identifiers are `/form/primaryphoneline1`,
       `/form/primaryphoneline2`, and `/form/primaryphoneline3`.
 
@@ -2357,7 +2335,9 @@ class RequestInspectionACFP(_SerdeShape):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryaddressline1": "THE_ADDRESS1", "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3": "THE_ADDRESS3" } }`,
+      `{ "form": { "primaryaddressline1": "THE_ADDRESS1",
+    "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3":
+    "THE_ADDRESS3" } }`,
       the address field idenfiers are `/form/primaryaddressline1`,
       `/form/primaryaddressline2`, and `/form/primaryaddressline3`.
 
@@ -2458,7 +2438,8 @@ class RequestInspectionACFPDict(TypedDict, total=False):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2": "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
+      `{ "form": { "primaryphoneline1": "THE_PHONE1", "primaryphoneline2":
+    "THE_PHONE2", "primaryphoneline3": "THE_PHONE3" } }`,
       the phone number field identifiers are `/form/primaryphoneline1`,
       `/form/primaryphoneline2`, and `/form/primaryphoneline3`.
 
@@ -2486,7 +2467,9 @@ class RequestInspectionACFPDict(TypedDict, total=False):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryaddressline1": "THE_ADDRESS1", "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3": "THE_ADDRESS3" } }`,
+      `{ "form": { "primaryaddressline1": "THE_ADDRESS1",
+    "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3":
+    "THE_ADDRESS3" } }`,
       the address field idenfiers are `/form/primaryaddressline1`,
       `/form/primaryaddressline2`, and `/form/primaryaddressline3`.
 
@@ -2524,8 +2507,8 @@ class ResponseInspection(_SerdeShape):
     and account creation success and failure rates.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
 
     The rule groups evaluates the responses that your protected resources
     send back to client login and account creation attempts, keeping count
@@ -2539,9 +2522,8 @@ class ResponseInspection(_SerdeShape):
 
     Enable response inspection by configuring exactly one component of the
     response to inspect, for example, `Header` or `StatusCode`. You can't
-    configure more than one component for inspection. If you don't
-    configure any of the response inspection options, response inspection is
-    disabled.
+    configure more than one component for inspection. If you don't configure
+    any of the response inspection options, response inspection is disabled.
     """
 
     status_code: ResponseInspectionStatusCode | None = ...
@@ -2604,8 +2586,8 @@ class ResponseInspectionBodyContains(_SerdeShape):
     `AWSManagedRulesACFPRuleSet`.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
     """
 
     success_strings: list[str]
@@ -2616,7 +2598,8 @@ class ResponseInspectionBodyContains(_SerdeShape):
     string must be unique among the success and failure strings.
 
     JSON examples: `"SuccessStrings": [ "Login successful" ]` and
-    `"SuccessStrings": [ "Account creation successful", "Welcome to our site!" ]`
+    `"SuccessStrings": [ "Account creation successful", "Welcome to our
+    site!" ]`
     """
     failure_strings: list[str]
     """
@@ -2639,7 +2622,8 @@ class ResponseInspectionBodyContainsDict(TypedDict, total=False):
     string must be unique among the success and failure strings.
 
     JSON examples: `"SuccessStrings": [ "Login successful" ]` and
-    `"SuccessStrings": [ "Account creation successful", "Welcome to our site!" ]`
+    `"SuccessStrings": [ "Account creation successful", "Welcome to our
+    site!" ]`
     """
     failure_strings: Required[Sequence[str]]
     """
@@ -2659,8 +2643,8 @@ class ResponseInspectionHeader(_SerdeShape):
     `AWSManagedRulesACFPRuleSet`.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
     """
 
     name: str
@@ -2733,8 +2717,8 @@ class ResponseInspectionJson(_SerdeShape):
     `AWSManagedRulesACFPRuleSet`.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
     """
 
     identifier: str
@@ -2802,8 +2786,8 @@ class ResponseInspectionStatusCode(_SerdeShape):
     `AWSManagedRulesACFPRuleSet`.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
     """
 
     success_codes: list[int]
@@ -2901,15 +2885,15 @@ class Rule(_SerdeShape):
 
     If you change the name of a `Rule` after you create it and you want the
     rule's metric name to reflect the change, update the metric name in the
-    rule's `VisibilityConfig` settings. WAF doesn't automatically update
-    the metric name when you update the rule name.
+    rule's `VisibilityConfig` settings. WAF doesn't automatically update the
+    metric name when you update the rule name.
     """
     priority: int | None = ...
     """
     If you define more than one `Rule` in a `WebACL`, WAF evaluates each
     request against the `Rules` in order based on the value of `Priority`.
-    WAF processes rules with lower priority first. The priorities don't
-    need to be consecutive, but they must all be different.
+    WAF processes rules with lower priority first. The priorities don't need
+    to be consecutive, but they must all be different.
     """
     statement: Statement
     """
@@ -2931,7 +2915,6 @@ class Rule(_SerdeShape):
 
     - If the rule statement does not reference a rule group, use this rule
       action setting and not the rule override action setting.
-
     - If the rule statement references a rule group, use the override action
       setting and not this action setting.
     """
@@ -2946,11 +2929,11 @@ class Rule(_SerdeShape):
     like `RuleGroupReferenceStatement` and `ManagedRuleGroupStatement`.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
     rule_labels: list[Label] | None = ...
     """
@@ -2970,11 +2953,8 @@ class Rule(_SerdeShape):
     namespaces and a label name, according to the following guidelines:
 
     - Separate each component of the label with a colon.
-
     - Each namespace or name can have up to 128 characters.
-
     - You can specify up to 5 namespaces in a label.
-
     - Don't use the following reserved words in your label specification:
       `aws`, `waf`, `managed`, `rulegroup`, `webacl`, `regexpatternset`, or
       `ipset`.
@@ -3012,15 +2992,15 @@ class RuleDict(TypedDict, total=False):
 
     If you change the name of a `Rule` after you create it and you want the
     rule's metric name to reflect the change, update the metric name in the
-    rule's `VisibilityConfig` settings. WAF doesn't automatically update
-    the metric name when you update the rule name.
+    rule's `VisibilityConfig` settings. WAF doesn't automatically update the
+    metric name when you update the rule name.
     """
     priority: int | None
     """
     If you define more than one `Rule` in a `WebACL`, WAF evaluates each
     request against the `Rules` in order based on the value of `Priority`.
-    WAF processes rules with lower priority first. The priorities don't
-    need to be consecutive, but they must all be different.
+    WAF processes rules with lower priority first. The priorities don't need
+    to be consecutive, but they must all be different.
     """
     statement: Required[Statement | StatementDict]
     """
@@ -3042,7 +3022,6 @@ class RuleDict(TypedDict, total=False):
 
     - If the rule statement does not reference a rule group, use this rule
       action setting and not the rule override action setting.
-
     - If the rule statement references a rule group, use the override action
       setting and not this action setting.
     """
@@ -3057,11 +3036,11 @@ class RuleDict(TypedDict, total=False):
     like `RuleGroupReferenceStatement` and `ManagedRuleGroupStatement`.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
     rule_labels: Sequence[Label | LabelDict] | None
     """
@@ -3081,11 +3060,8 @@ class RuleDict(TypedDict, total=False):
     namespaces and a label name, according to the following guidelines:
 
     - Separate each component of the label with a colon.
-
     - Each namespace or name can have up to 128 characters.
-
     - You can specify up to 5 namespaces in a label.
-
     - Don't use the following reserved words in your label specification:
       `aws`, `waf`, `managed`, `rulegroup`, `webacl`, `regexpatternset`, or
       `ipset`.
@@ -3182,8 +3158,8 @@ class RuleActionOverride(_SerdeShape):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
 
     You can use overrides for testing, for example you can override all of
@@ -3201,8 +3177,8 @@ class RuleActionOverride(_SerdeShape):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
     """
     action_to_use: RuleAction
@@ -3222,8 +3198,8 @@ class RuleActionOverrideDict(TypedDict, total=False):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
     """
     action_to_use: Required[RuleAction | RuleActionDict]
@@ -3297,14 +3273,14 @@ class RuleGroup(_SerdeShape):
     - The syntax for the label namespace prefix for your rule groups is the
       following:
 
-      `awswaf:``<account id>`{=html}`:rulegroup:``<rule group name>`{=html}`:`
+      `awswaf:<account ID>:rulegroup:<rule group name>:`
 
     - When a rule with a label matches a web request, WAF adds the fully
       qualified label to the request. A fully qualified label is made up of
       the label namespace from the rule group or web ACL where the rule is
       defined and the label from the rule, separated by a colon:
 
-      `<label namespace>`{=html}`:``<label from rule>`{=html}
+      `<label namespace>:<label from rule>`
     """
     custom_response_bodies: dict[str, CustomResponseBody] | None = ...
     """
@@ -3365,8 +3341,8 @@ class RuleGroupReferenceStatement(_SerdeShape):
     Rules in the referenced rule group whose actions are set to `Count`.
 
     Note:
-        Instead of this option, use `RuleActionOverrides`. It accepts any valid
-        action setting, including `Count`.
+        Instead of this option, use `RuleActionOverrides`. It accepts any
+        valid action setting, including `Count`.
     """
     rule_action_overrides: list[RuleActionOverride] | None = ...
     """
@@ -3378,8 +3354,8 @@ class RuleGroupReferenceStatement(_SerdeShape):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
 
     You can use overrides for testing, for example you can override all of
@@ -3399,8 +3375,8 @@ class RuleGroupReferenceStatementDict(TypedDict, total=False):
     Rules in the referenced rule group whose actions are set to `Count`.
 
     Note:
-        Instead of this option, use `RuleActionOverrides`. It accepts any valid
-        action setting, including `Count`.
+        Instead of this option, use `RuleActionOverrides`. It accepts any
+        valid action setting, including `Count`.
     """
     rule_action_overrides: Sequence[RuleActionOverride | RuleActionOverrideDict] | None
     """
@@ -3412,8 +3388,8 @@ class RuleGroupReferenceStatementDict(TypedDict, total=False):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
 
     You can use overrides for testing, for example you can override all of
@@ -3507,10 +3483,9 @@ class SampledHTTPRequest(_SerdeShape):
     """
     The name of the `Rule` that the request matched. For managed rule
     groups, the format for this name is
-    `<vendor name>`{=html}`#``<managed rule group name>`{=html}`#``<rule name>`{=html}.
-    For your own rule groups, the format for this name is
-    `<rule group name>`{=html}`#``<rule name>`{=html}. If the rule is not in
-    a rule group, this field is absent.
+    `<vendor name>#<managed rule group name>#<rule name>`. For your own rule
+    groups, the format for this name is `<rule group name>#<rule name>`. If
+    the rule is not in a rule group, this field is absent.
     """
     request_headers_inserted: list[HTTPHeader] | None = ...
     """
@@ -3523,8 +3498,8 @@ class SampledHTTPRequest(_SerdeShape):
     """
     Labels applied to the web request by matching rules. WAF applies fully
     qualified labels to matching web requests. A fully qualified label is
-    the concatenation of a label namespace and a rule label. The rule's
-    rule group or web ACL defines the label namespace.
+    the concatenation of a label namespace and a rule label. The rule's rule
+    group or web ACL defines the label namespace.
 
     For example,
     `awswaf:111122223333:myRuleGroup:testRules:testNS1:testNS2:labelNameA`
@@ -3577,26 +3552,21 @@ class SettlementRecord(_SerdeShape):
       the transfer from the payer's wallet to the publisher's wallet is
       confirmed. The `TransactionId` field contains the on-chain transaction
       hash. Content is served to the client.
-
     - `PENDING` - The blockchain transaction has been submitted but not yet
       confirmed on-chain. This is a transient state that automatically
       resolves to either `SETTLED` or `FAILED`. No action is required. While
       pending, content is not served and the API returns a 402 response.
       Clients can retry the request.
-
     - `FAILED` - The payment settlement was attempted but failed. Possible
       causes include insufficient funds, an expired payment authorization,
       or a reverted blockchain transaction. The `failureReason` field
       contains a machine-readable error code. Content is not served.
-
     - `SERVICE_ERROR` - Settlement could not be completed due to an internal
       service issue or an issue with the payment network. Content is not
       served. The client's payment authorization remains valid and the
       request can be retried.
-
     - `SKIPPED_ORIGIN_ERROR` - The origin returned a non-2xx response, so
       settlement was intentionally skipped. The client is not charged.
-
     - `DUPLICATE` - A prior request with the same payment payload has
       already been settled. This status typically appears when a previous
       attempt timed out but the payment was ultimately processed. The client
@@ -3695,9 +3665,9 @@ class SingleQueryArgumentDict(TypedDict, total=False):
 class SizeConstraintStatement(_SerdeShape):
     """
     A rule statement that compares a number of bytes against the size of a
-    request component, using a comparison operator, such as greater than
-    (>) or less than (<). For example, you can use a size constraint
-    statement to look for query strings that are longer than 100 bytes.
+    request component, using a comparison operator, such as greater than (>)
+    or less than (<). For example, you can use a size constraint statement
+    to look for query strings that are longer than 100 bytes.
 
     If you configure WAF to inspect the request body, WAF inspects only the
     number of bytes in the body up to the limit for the web ACL and
@@ -3818,7 +3788,7 @@ class SourceStatistics(_SerdeShape):
     """The organization associated with the AI bot."""
     verified: bool | None = ...
     """
-    Indicates whether the AI bot's identity was verified --- for example,
+    Indicates whether the AI bot's identity was verified — for example,
     through a cryptographically signed request (Web Bot Auth) or another
     published verification method. This value is meaningful only when
     GroupBy is NAME, where each result represents a single, identifiable
@@ -3963,9 +3933,9 @@ class Statement(_SerdeShape):
     size_constraint_statement: SizeConstraintStatement | None = ...
     """
     A rule statement that compares a number of bytes against the size of a
-    request component, using a comparison operator, such as greater than
-    (>) or less than (<). For example, you can use a size constraint
-    statement to look for query strings that are longer than 100 bytes.
+    request component, using a comparison operator, such as greater than (>)
+    or less than (<). For example, you can use a size constraint statement
+    to look for query strings that are longer than 100 bytes.
 
     If you configure WAF to inspect the request body, WAF inspects only the
     number of bytes in the body up to the limit for the web ACL and
@@ -3989,7 +3959,6 @@ class Statement(_SerdeShape):
     - To manage requests only by country, you can use this statement by
       itself and specify the countries that you want to match against in the
       `CountryCodes` array.
-
     - Otherwise, configure your geo match rule with Count action so that it
       only labels requests. Then, add one or more label match rules to run
       after the geo match rule and configure them to match against the
@@ -4002,12 +3971,12 @@ class Statement(_SerdeShape):
     `ForwardedIPConfig`.
 
     If you use the web request origin, the label formats are
-    `awswaf:clientip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:clientip:geo:country:``<iso country code>`{=html}.
+    `awswaf:clientip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:clientip:geo:country:<ISO country code>`.
 
     If you use a forwarded IP address, the label formats are
-    `awswaf:forwardedip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:forwardedip:geo:country:``<iso country code>`{=html}.
+    `awswaf:forwardedip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:forwardedip:geo:country:<ISO country code>`.
 
     For additional details, see [Geographic match rule
     statement](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html)
@@ -4062,9 +4031,9 @@ class Statement(_SerdeShape):
     instances, and counts and rate limits the requests for each instance.
 
     Note:
-        If you change any of these settings in a rule that's currently in use,
-        the change resets the rule's rate limiting counts. This can pause the
-        rule's rate limiting activities for up to a minute.
+        If you change any of these settings in a rule that's currently in
+        use, the change resets the rule's rate limiting counts. This can
+        pause the rule's rate limiting activities for up to a minute.
 
     You can specify individual aggregation keys, like IP address or HTTP
     method. You can also specify aggregation key combinations, like IP
@@ -4078,11 +4047,8 @@ class Statement(_SerdeShape):
     IP address and HTTP method values:
 
     - IP address 10.1.1.1, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
-
     - IP address 127.0.0.0, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
 
     The rule would create different aggregation instances according to your
@@ -4094,7 +4060,6 @@ class Statement(_SerdeShape):
       our example would be the following:
 
       - IP address 10.1.1.1: count 3
-
       - IP address 127.0.0.0: count 1
 
     - If the aggregation criteria is HTTP method, then each individual HTTP
@@ -4102,7 +4067,6 @@ class Statement(_SerdeShape):
       request counts for our example would be the following:
 
       - HTTP method POST: count 2
-
       - HTTP method GET: count 2
 
     - If the aggregation criteria is IP address and HTTP method, then each
@@ -4111,9 +4075,7 @@ class Statement(_SerdeShape):
       our example would be the following:
 
       - IP address 10.1.1.1, HTTP method POST: count 1
-
       - IP address 10.1.1.1, HTTP method GET: count 2
-
       - IP address 127.0.0.0, HTTP method POST: count 1
 
     For any n-tuple of aggregation keys, each unique combination of values
@@ -4182,12 +4144,12 @@ class Statement(_SerdeShape):
     ACL.
 
     Note:
-        You are charged additional fees when you use the WAF Bot Control managed
-        rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud Control
-        account takeover prevention (ATP) managed rule group
-        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account creation
-        fraud prevention (ACFP) managed rule group `AWSManagedRulesACFPRuleSet`.
-        For more information, see [WAF
+        You are charged additional fees when you use the WAF Bot Control
+        managed rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud
+        Control account takeover prevention (ATP) managed rule group
+        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account
+        creation fraud prevention (ACFP) managed rule group
+        `AWSManagedRulesACFPRuleSet`. For more information, see [WAF
         Pricing](http://aws.amazon.com/waf/pricing/).
     """
     label_match_statement: LabelMatchStatement | None = ...
@@ -4250,9 +4212,9 @@ class StatementDict(TypedDict, total=False):
     )
     """
     A rule statement that compares a number of bytes against the size of a
-    request component, using a comparison operator, such as greater than
-    (>) or less than (<). For example, you can use a size constraint
-    statement to look for query strings that are longer than 100 bytes.
+    request component, using a comparison operator, such as greater than (>)
+    or less than (<). For example, you can use a size constraint statement
+    to look for query strings that are longer than 100 bytes.
 
     If you configure WAF to inspect the request body, WAF inspects only the
     number of bytes in the body up to the limit for the web ACL and
@@ -4276,7 +4238,6 @@ class StatementDict(TypedDict, total=False):
     - To manage requests only by country, you can use this statement by
       itself and specify the countries that you want to match against in the
       `CountryCodes` array.
-
     - Otherwise, configure your geo match rule with Count action so that it
       only labels requests. Then, add one or more label match rules to run
       after the geo match rule and configure them to match against the
@@ -4289,12 +4250,12 @@ class StatementDict(TypedDict, total=False):
     `ForwardedIPConfig`.
 
     If you use the web request origin, the label formats are
-    `awswaf:clientip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:clientip:geo:country:``<iso country code>`{=html}.
+    `awswaf:clientip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:clientip:geo:country:<ISO country code>`.
 
     If you use a forwarded IP address, the label formats are
-    `awswaf:forwardedip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:forwardedip:geo:country:``<iso country code>`{=html}.
+    `awswaf:forwardedip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:forwardedip:geo:country:<ISO country code>`.
 
     For additional details, see [Geographic match rule
     statement](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html)
@@ -4353,9 +4314,9 @@ class StatementDict(TypedDict, total=False):
     instances, and counts and rate limits the requests for each instance.
 
     Note:
-        If you change any of these settings in a rule that's currently in use,
-        the change resets the rule's rate limiting counts. This can pause the
-        rule's rate limiting activities for up to a minute.
+        If you change any of these settings in a rule that's currently in
+        use, the change resets the rule's rate limiting counts. This can
+        pause the rule's rate limiting activities for up to a minute.
 
     You can specify individual aggregation keys, like IP address or HTTP
     method. You can also specify aggregation key combinations, like IP
@@ -4369,11 +4330,8 @@ class StatementDict(TypedDict, total=False):
     IP address and HTTP method values:
 
     - IP address 10.1.1.1, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
-
     - IP address 127.0.0.0, HTTP method POST
-
     - IP address 10.1.1.1, HTTP method GET
 
     The rule would create different aggregation instances according to your
@@ -4385,7 +4343,6 @@ class StatementDict(TypedDict, total=False):
       our example would be the following:
 
       - IP address 10.1.1.1: count 3
-
       - IP address 127.0.0.0: count 1
 
     - If the aggregation criteria is HTTP method, then each individual HTTP
@@ -4393,7 +4350,6 @@ class StatementDict(TypedDict, total=False):
       request counts for our example would be the following:
 
       - HTTP method POST: count 2
-
       - HTTP method GET: count 2
 
     - If the aggregation criteria is IP address and HTTP method, then each
@@ -4402,9 +4358,7 @@ class StatementDict(TypedDict, total=False):
       our example would be the following:
 
       - IP address 10.1.1.1, HTTP method POST: count 1
-
       - IP address 10.1.1.1, HTTP method GET: count 2
-
       - IP address 127.0.0.0, HTTP method POST: count 1
 
     For any n-tuple of aggregation keys, each unique combination of values
@@ -4475,12 +4429,12 @@ class StatementDict(TypedDict, total=False):
     ACL.
 
     Note:
-        You are charged additional fees when you use the WAF Bot Control managed
-        rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud Control
-        account takeover prevention (ATP) managed rule group
-        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account creation
-        fraud prevention (ACFP) managed rule group `AWSManagedRulesACFPRuleSet`.
-        For more information, see [WAF
+        You are charged additional fees when you use the WAF Bot Control
+        managed rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud
+        Control account takeover prevention (ATP) managed rule group
+        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account
+        creation fraud prevention (ACFP) managed rule group
+        `AWSManagedRulesACFPRuleSet`. For more information, see [WAF
         Pricing](http://aws.amazon.com/waf/pricing/).
     """
     label_match_statement: LabelMatchStatement | LabelMatchStatementDict | None
@@ -4519,12 +4473,12 @@ class Tag(_SerdeShape):
     A tag associated with an Amazon Web Services resource. Tags are
     key:value pairs that you can use to categorize and manage your
     resources, for purposes like billing or other management. Typically, the
-    tag key represents a category, such as \"environment\", and the tag
-    value represents a specific value within that category, such as
-    \"test,\" \"development,\" or \"production\". Or you might set the tag
-    key to \"customer\" and the value to the customer name or ID. You can
-    specify one or more tags to add to each Amazon Web Services resource, up
-    to 50 tags for a resource.
+    tag key represents a category, such as "environment", and the tag value
+    represents a specific value within that category, such as "test,"
+    "development," or "production". Or you might set the tag key to
+    "customer" and the value to the customer name or ID. You can specify one
+    or more tags to add to each Amazon Web Services resource, up to 50 tags
+    for a resource.
 
     You can tag the Amazon Web Services resources that you manage through
     WAF: web ACLs, rule groups, IP sets, and regex pattern sets. You can't
@@ -4534,14 +4488,14 @@ class Tag(_SerdeShape):
     key: str
     """
     Part of the key:value pair that defines a tag. You can use a tag key to
-    describe a category of information, such as \"customer.\" Tag keys are
+    describe a category of information, such as "customer." Tag keys are
     case-sensitive.
     """
     value: str
     """
     Part of the key:value pair that defines a tag. You can use a tag value
-    to describe a specific value within a category, such as \"companyA\" or
-    \"companyB.\" Tag values are case-sensitive.
+    to describe a specific value within a category, such as "companyA" or
+    "companyB." Tag values are case-sensitive.
     """
 
 class TagDict(TypedDict, total=False):
@@ -4550,14 +4504,14 @@ class TagDict(TypedDict, total=False):
     key: Required[str]
     """
     Part of the key:value pair that defines a tag. You can use a tag key to
-    describe a category of information, such as \"customer.\" Tag keys are
+    describe a category of information, such as "customer." Tag keys are
     case-sensitive.
     """
     value: Required[str]
     """
     Part of the key:value pair that defines a tag. You can use a tag value
-    to describe a specific value within a category, such as \"companyA\" or
-    \"companyB.\" Tag values are case-sensitive.
+    to describe a specific value within a category, such as "companyA" or
+    "companyB." Tag values are case-sensitive.
     """
 
 @dataclass(kw_only=True)
@@ -4566,12 +4520,12 @@ class TagInfoForResource(_SerdeShape):
     The collection of tagging definitions for an Amazon Web Services
     resource. Tags are key:value pairs that you can use to categorize and
     manage your resources, for purposes like billing or other management.
-    Typically, the tag key represents a category, such as \"environment\",
-    and the tag value represents a specific value within that category, such
-    as \"test,\" \"development,\" or \"production\". Or you might set the
-    tag key to \"customer\" and the value to the customer name or ID. You
-    can specify one or more tags to add to each Amazon Web Services
-    resource, up to 50 tags for a resource.
+    Typically, the tag key represents a category, such as "environment", and
+    the tag value represents a specific value within that category, such as
+    "test," "development," or "production". Or you might set the tag key to
+    "customer" and the value to the customer name or ID. You can specify one
+    or more tags to add to each Amazon Web Services resource, up to 50 tags
+    for a resource.
 
     You can tag the Amazon Web Services resources that you manage through
     WAF: web ACLs, rule groups, IP sets, and regex pattern sets. You can't
@@ -4799,7 +4753,6 @@ class UpdateIPSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -4822,14 +4775,11 @@ class UpdateIPSetInput(_SerdeShape):
 
     - For requests that originated from the IP address 192.0.2.44, specify
       `192.0.2.44/32`.
-
     - For requests that originated from IP addresses from 192.0.2.0 to
       192.0.2.255, specify `192.0.2.0/24`.
-
     - For requests that originated from the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - For requests that originated from IP addresses
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -4842,12 +4792,9 @@ class UpdateIPSetInput(_SerdeShape):
     Example JSON `Addresses` specifications:
 
     - Empty array: `"Addresses": []`
-
     - Array with one address: `"Addresses": ["192.0.2.44/32"]`
-
     - Array with three addresses:
       `"Addresses": ["192.0.2.44/32", "192.0.2.0/24", "192.0.0.0/16"]`
-
     - INVALID specification: `"Addresses": [""]` INVALID
     """
     lock_token: str | None = ...
@@ -4881,7 +4828,6 @@ class UpdateIPSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -4904,14 +4850,11 @@ class UpdateIPSetInputDict(TypedDict, total=False):
 
     - For requests that originated from the IP address 192.0.2.44, specify
       `192.0.2.44/32`.
-
     - For requests that originated from IP addresses from 192.0.2.0 to
       192.0.2.255, specify `192.0.2.0/24`.
-
     - For requests that originated from the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - For requests that originated from IP addresses
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -4924,12 +4867,9 @@ class UpdateIPSetInputDict(TypedDict, total=False):
     Example JSON `Addresses` specifications:
 
     - Empty array: `"Addresses": []`
-
     - Array with one address: `"Addresses": ["192.0.2.44/32"]`
-
     - Array with three addresses:
       `"Addresses": ["192.0.2.44/32", "192.0.2.0/24", "192.0.0.0/16"]`
-
     - INVALID specification: `"Addresses": [""]` INVALID
     """
     lock_token: Required[str]
@@ -4985,7 +4925,6 @@ class UpdateManagedRuleSetVersionExpiryDateInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -5015,7 +4954,7 @@ class UpdateManagedRuleSetVersionExpiryDateInput(_SerdeShape):
     The time that you want the version to expire.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
 
 class UpdateManagedRuleSetVersionExpiryDateInputDict(TypedDict, total=False):
@@ -5040,7 +4979,6 @@ class UpdateManagedRuleSetVersionExpiryDateInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -5070,7 +5008,7 @@ class UpdateManagedRuleSetVersionExpiryDateInputDict(TypedDict, total=False):
     The time that you want the version to expire.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
 
 @dataclass(kw_only=True)
@@ -5084,7 +5022,7 @@ class UpdateManagedRuleSetVersionExpiryDateOutput(_SerdeShape):
     The time that the version will expire.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
     next_lock_token: str | None = ...
     """
@@ -5125,7 +5063,6 @@ class UpdateRegexPatternSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -5137,7 +5074,6 @@ class UpdateRegexPatternSetInput(_SerdeShape):
     description: str | None = ...
     """A description of the set that helps with identification."""
     regular_expression_list: list[Regex] | None = ...
-    """"""
     lock_token: str | None = ...
     """
     A token used for optimistic locking. WAF returns a token to your `get`
@@ -5169,7 +5105,6 @@ class UpdateRegexPatternSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -5181,7 +5116,6 @@ class UpdateRegexPatternSetInputDict(TypedDict, total=False):
     description: str | None
     """A description of the set that helps with identification."""
     regular_expression_list: Required[Sequence[Regex | RegexDict]]
-    """"""
     lock_token: Required[str]
     """
     A token used for optimistic locking. WAF returns a token to your `get`
@@ -5232,7 +5166,6 @@ class UpdateRuleGroupInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -5308,7 +5241,6 @@ class UpdateRuleGroupInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -5405,7 +5337,6 @@ class UpdateWebACLInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -5515,9 +5446,9 @@ class UpdateWebACLInput(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -5544,7 +5475,6 @@ class UpdateWebACLInput(_SerdeShape):
 
     - If you omit `ApplicationConfig` from the request, all existing entries
       in the web ACL are retained.
-
     - If you include `ApplicationConfig`, entries must match the existing
       values exactly. Any attempt to modify existing entries will result in
       an error.
@@ -5579,7 +5509,6 @@ class UpdateWebACLInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -5691,9 +5620,9 @@ class UpdateWebACLInputDict(TypedDict, total=False):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -5722,7 +5651,6 @@ class UpdateWebACLInputDict(TypedDict, total=False):
 
     - If you omit `ApplicationConfig` from the request, all existing entries
       in the web ACL are retained.
-
     - If you include `ApplicationConfig`, entries must match the existing
       values exactly. Any attempt to modify existing entries will result in
       an error.
@@ -5767,7 +5695,8 @@ class UriFragment(_SerdeShape):
     FieldToMatch specification.
 
     Example JSON:
-    `"UriFragment": { "MatchPattern": { "All": {} }, "MatchScope": "KEY", "OversizeHandling": "MATCH" }`
+    `"UriFragment": { "MatchPattern": { "All": {} }, "MatchScope": "KEY",
+    "OversizeHandling": "MATCH" }`
     """
 
     fallback_behavior: str | None = ...
@@ -5778,10 +5707,8 @@ class UriFragment(_SerdeShape):
     - `EVALUATE_AS_STRING` - Inspect the body as plain text. WAF applies the
       text transformations and inspection criteria that you defined for the
       JSON inspection to the body text string.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     If you don't provide this setting, WAF parses and evaluates the content
@@ -5791,9 +5718,9 @@ class UriFragment(_SerdeShape):
 
     Note:
         WAF parsing doesn't fully validate the input JSON string, so parsing
-        can succeed even for invalid JSON. When parsing succeeds, WAF doesn't
-        apply the fallback behavior. For more information, see [JSON
-        body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
+        can succeed even for invalid JSON. When parsing succeeds, WAF
+        doesn't apply the fallback behavior. For more information, see [JSON
+    body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
         in the *WAF Developer Guide*.
     """
 
@@ -5808,10 +5735,8 @@ class UriFragmentDict(TypedDict, total=False):
     - `EVALUATE_AS_STRING` - Inspect the body as plain text. WAF applies the
       text transformations and inspection criteria that you defined for the
       JSON inspection to the body text string.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     If you don't provide this setting, WAF parses and evaluates the content
@@ -5821,9 +5746,9 @@ class UriFragmentDict(TypedDict, total=False):
 
     Note:
         WAF parsing doesn't fully validate the input JSON string, so parsing
-        can succeed even for invalid JSON. When parsing succeeds, WAF doesn't
-        apply the fallback behavior. For more information, see [JSON
-        body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
+        can succeed even for invalid JSON. When parsing succeeds, WAF
+        doesn't apply the fallback behavior. For more information, see [JSON
+    body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
         in the *WAF Developer Guide*.
     """
 
@@ -5909,8 +5834,9 @@ class VersionToPublish(_SerdeShape):
     publishes for use by customers.
 
     Note:
-        This is intended for use only by vendors of managed rule sets. Vendors
-        are Amazon Web Services and Amazon Web Services Marketplace sellers.
+        This is intended for use only by vendors of managed rule sets.
+        Vendors are Amazon Web Services and Amazon Web Services Marketplace
+        sellers.
 
         Vendors, you can use the managed rule set APIs to provide controlled
         rollout of your versioned managed rule group offerings for your
@@ -5921,8 +5847,8 @@ class VersionToPublish(_SerdeShape):
 
     associated_rule_group_arn: str | None = ...
     """
-    The Amazon Resource Name (ARN) of the vendor's rule group that's used
-    in the published managed rule group version.
+    The Amazon Resource Name (ARN) of the vendor's rule group that's used in
+    the published managed rule group version.
     """
     forecasted_lifetime: int | None = ...
     """
@@ -5935,8 +5861,8 @@ class VersionToPublishDict(TypedDict, total=False):
 
     associated_rule_group_arn: str | None
     """
-    The Amazon Resource Name (ARN) of the vendor's rule group that's used
-    in the published managed rule group version.
+    The Amazon Resource Name (ARN) of the vendor's rule group that's used in
+    the published managed rule group version.
     """
     forecasted_lifetime: int | None
     """
@@ -5962,10 +5888,10 @@ class VisibilityConfig(_SerdeShape):
 
     Note:
         Request sampling doesn't provide a field redaction option, and any
-        field redaction that you specify in your logging configuration doesn't
-        affect sampling. You can only exclude fields from request sampling by
-        disabling sampling in the web ACL visibility configuration or by
-        configuring data protection for the web ACL.
+        field redaction that you specify in your logging configuration
+        doesn't affect sampling. You can only exclude fields from request
+        sampling by disabling sampling in the web ACL visibility
+        configuration or by configuring data protection for the web ACL.
     """
     cloud_watch_metrics_enabled: bool | None = ...
     """
@@ -5986,9 +5912,9 @@ class VisibilityConfig(_SerdeShape):
     """
     A name of the Amazon CloudWatch metric dimension. The name can contain
     only the characters: A-Z, a-z, 0-9, - (hyphen), and _ (underscore). The
-    name can be from one to 128 characters long. It can't contain
-    whitespace or metric names that are reserved for WAF, for example `All`
-    and `Default_Action`.
+    name can be from one to 128 characters long. It can't contain whitespace
+    or metric names that are reserved for WAF, for example `All` and
+    `Default_Action`.
     """
 
 class VisibilityConfigDict(TypedDict, total=False):
@@ -6005,10 +5931,10 @@ class VisibilityConfigDict(TypedDict, total=False):
 
     Note:
         Request sampling doesn't provide a field redaction option, and any
-        field redaction that you specify in your logging configuration doesn't
-        affect sampling. You can only exclude fields from request sampling by
-        disabling sampling in the web ACL visibility configuration or by
-        configuring data protection for the web ACL.
+        field redaction that you specify in your logging configuration
+        doesn't affect sampling. You can only exclude fields from request
+        sampling by disabling sampling in the web ACL visibility
+        configuration or by configuring data protection for the web ACL.
     """
     cloud_watch_metrics_enabled: bool | None
     """
@@ -6029,16 +5955,16 @@ class VisibilityConfigDict(TypedDict, total=False):
     """
     A name of the Amazon CloudWatch metric dimension. The name can contain
     only the characters: A-Z, a-z, 0-9, - (hyphen), and _ (underscore). The
-    name can be from one to 128 characters long. It can't contain
-    whitespace or metric names that are reserved for WAF, for example `All`
-    and `Default_Action`.
+    name can be from one to 128 characters long. It can't contain whitespace
+    or metric names that are reserved for WAF, for example `All` and
+    `Default_Action`.
     """
 
 @dataclass(kw_only=True)
 class WAFAssociatedItemException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform the operation because your resource is being used
-    by another resource or it's associated with another resource.
+    WAF couldn’t perform the operation because your resource is being used
+    by another resource or it’s associated with another resource.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6078,7 +6004,7 @@ class WAFConfigurationWarningException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFDuplicateItemException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform the operation because the resource that you tried
+    WAF couldn’t perform the operation because the resource that you tried
     to save is a duplicate of an existing one.
     """
 
@@ -6126,7 +6052,7 @@ class WAFFeatureNotIncludedInPricingPlanException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFInternalErrorException(ServiceError, _SerdeShape):
     """
-    Your request is valid, but WAF couldn't perform the operation because of
+    Your request is valid, but WAF couldn’t perform the operation because of
     a system problem. Retry your request.
     """
 
@@ -6157,13 +6083,10 @@ class WAFInvalidParameterException(ServiceError, _SerdeShape):
     request. For example:
 
     - You specified a parameter name or value that isn't valid.
-
     - Your nested statement isn't valid. You might have tried to nest a
-      statement that can't be nested.
-
-    - You tried to update a `WebACL` with a `DefaultAction` that isn't
-      among the types available at DefaultAction.
-
+      statement that can’t be nested.
+    - You tried to update a `WebACL` with a `DefaultAction` that isn't among
+      the types available at DefaultAction.
     - Your request references an ARN that is malformed, or corresponds to a
       resource with which a web ACL can't be associated.
     """
@@ -6191,17 +6114,13 @@ class WAFInvalidPermissionPolicyException(ServiceError, _SerdeShape):
     The policy specifications must conform to the following:
 
     - The policy must be composed using IAM Policy version 2012-10-17.
-
     - The policy must include specifications for `Effect`, `Action`, and
       `Principal`.
-
     - `Effect` must specify `Allow`.
-
     - `Action` must specify `wafv2:CreateWebACL`, `wafv2:UpdateWebACL`, and
       `wafv2:PutFirewallManagerRuleGroups` and may optionally specify
       `wafv2:GetRuleGroup`. WAF rejects any extra actions or wildcard
       actions in the policy.
-
     - The policy must not include a `Resource` parameter.
 
     For more information, see [IAM
@@ -6219,8 +6138,8 @@ class WAFInvalidPermissionPolicyException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFInvalidResourceException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform the operation because the resource that you
-    requested isn't valid. Check the resource, and try again.
+    WAF couldn’t perform the operation because the resource that you
+    requested isn’t valid. Check the resource, and try again.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6234,7 +6153,7 @@ class WAFInvalidResourceException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFLimitsExceededException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform the operation because you exceeded your resource
+    WAF couldn’t perform the operation because you exceeded your resource
     limit. For example, the maximum number of `WebACL` objects that you can
     create for an Amazon Web Services account. For more information, see
     [WAF
@@ -6273,7 +6192,7 @@ class WAFLogDestinationPermissionIssueException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFNonexistentItemException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform the operation because your resource doesn't exist.
+    WAF couldn’t perform the operation because your resource doesn't exist.
     If you've just created a resource that you're using in this operation,
     you might just need to wait a few minutes. It can take from a few
     seconds to a number of minutes for changes to propagate.
@@ -6290,7 +6209,7 @@ class WAFNonexistentItemException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFOptimisticLockException(ServiceError, _SerdeShape):
     """
-    WAF couldn't save your changes because you tried to update or delete a
+    WAF couldn’t save your changes because you tried to update or delete a
     resource that has changed since you last retrieved it. Get the resource
     again, make any changes you need to make to the new copy, and retry your
     operation.
@@ -6356,7 +6275,7 @@ class WAFTagOperationException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFTagOperationInternalErrorException(ServiceError, _SerdeShape):
     """
-    WAF couldn't perform your tagging operation because of an internal
+    WAF couldn’t perform your tagging operation because of an internal
     error. Retry your request.
     """
 
@@ -6371,7 +6290,7 @@ class WAFTagOperationInternalErrorException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFUnavailableEntityException(ServiceError, _SerdeShape):
     """
-    WAF couldn't retrieve a resource that you specified for this operation.
+    WAF couldn’t retrieve a resource that you specified for this operation.
     If you've just created a resource that you're using in this operation,
     you might just need to wait a few minutes. It can take from a few
     seconds to a number of minutes for changes to propagate. Verify the
@@ -6390,8 +6309,8 @@ class WAFUnavailableEntityException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class WAFUnsupportedAggregateKeyTypeException(ServiceError, _SerdeShape):
     """
-    The rule that you've named doesn't aggregate solely on the IP address
-    or solely on the forwarded IP address. This call is only available for
+    The rule that you've named doesn't aggregate solely on the IP address or
+    solely on the forwarded IP address. This call is only available for
     rate-based rules with an `AggregateKeyType` setting of `IP` or
     `FORWARDED_IP`.
     """
@@ -6528,14 +6447,14 @@ class WebACL(_SerdeShape):
     - The syntax for the label namespace prefix for a web ACL is the
       following:
 
-      `awswaf:``<account id>`{=html}`:webacl:``<web acl name>`{=html}`:`
+      `awswaf:<account ID>:webacl:<web ACL name>:`
 
     - When a rule with a label matches a web request, WAF adds the fully
       qualified label to the request. A fully qualified label is made up of
       the label namespace from the rule group or web ACL where the rule is
       defined and the label from the rule, separated by a colon:
 
-      `<label namespace>`{=html}`:``<label from rule>`{=html}
+      `<label namespace>:<label from rule>`
     """
     custom_response_bodies: dict[str, CustomResponseBody] | None = ...
     """
@@ -6591,9 +6510,9 @@ class WebACL(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 

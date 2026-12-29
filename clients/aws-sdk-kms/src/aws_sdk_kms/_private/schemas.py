@@ -100,7 +100,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "POLICY_TYPE",
         "INVALID_MARKER_EXCEPTION",
         "POLICY_NAME_TYPE",
-        "INVALID_GRANT_ID_EXCEPTION",
     ),
     (
         "KEY_SPEC",
@@ -259,6 +258,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "INCLUDE_KEY_MATERIAL",
     ),
     (
+        "INVALID_GRANT_ID_EXCEPTION",
         "KEY_LIST_ENTRY",
         "KEY_LIST",
         "KEY_MATERIAL_STATE",

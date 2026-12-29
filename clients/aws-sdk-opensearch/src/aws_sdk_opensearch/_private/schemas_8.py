@@ -13,7 +13,6 @@ _CI = "ConnectionId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sV = "smithy.api#enumValue"
 _M = "Message"
 _DN = "DomainName"
@@ -288,10 +287,9 @@ _cUDRo = "com.amazonaws.opensearch#UpgradeDomainResponse"
 _UIpg = "UpgradeId"
 _UDp = "UpgradeDomain"
 _AOSS = "AmazonOpenSearchService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
-_sNm = "smithy.api#xmlNamespace"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+_sNm = "smithy.api#xmlNamespace"
 
 REGISTER_CAPABILITY_INPUT: StaticSchema = (
     18,
@@ -1558,8 +1556,7 @@ AMAZON_OPEN_SEARCH_SERVICE: StaticSchema = (
     n0,
     _AOSS,
     {
-        _aw: MappingProxyType({"name": "es"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "OpenSearch",
                 "arnNamespace": "es",
@@ -1568,7 +1565,7 @@ AMAZON_OPEN_SEARCH_SERVICE: StaticSchema = (
                 "endpointPrefix": "es",
             }
         ),
-        _sNm: MappingProxyType({"uri": "http://es.amazonaws.com/doc/2021-01-01/"}),
         _aJ: None,
+        _sNm: MappingProxyType({"uri": "http://es.amazonaws.com/doc/2021-01-01/"}),
     },
 )

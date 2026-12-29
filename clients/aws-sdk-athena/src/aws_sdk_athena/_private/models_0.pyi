@@ -663,7 +663,6 @@ class CreateDataCatalogInput(_SerdeShape):
       These characters are replaced with a hyphen (-) when creating the CFN
       Stack Name and with an underscore (_) when creating the Lambda
       Function and Glue Connection Name.
-
     - The catalog name has a theoretical limit of 128 characters. However,
       since we use it to create other resources that allow less characters
       and we prepend a prefix to it, the actual catalog name limit for
@@ -690,7 +689,7 @@ class CreateDataCatalogInput(_SerdeShape):
       `metadata-function` parameter is required. `The sdk-version` parameter
       is optional and defaults to the currently supported version.
 
-      `metadata-function=`*`lambda_arn`*`, sdk-version=`*`version_number`*` `
+      `metadata-function=lambda_arn, sdk-version=version_number `
 
     - For the `LAMBDA` data catalog type, use one of the following sets of
       required parameters, but not both.
@@ -699,18 +698,18 @@ class CreateDataCatalogInput(_SerdeShape):
         for reading the actual data, use the following syntax. Both
         parameters are required.
 
-        `metadata-function=`*`lambda_arn`*`, record-function=`*`lambda_arn`*` `
+        `metadata-function=lambda_arn, record-function=lambda_arn `
 
       - If you have a composite Lambda function that processes both metadata
         and data, use the following syntax to specify your Lambda function.
 
-        `function=`*`lambda_arn`*` `
+        `function=lambda_arn `
 
     - The `GLUE` type takes a catalog ID parameter and is required. The
-      ` `*`catalog_id`*` ` is the account ID of the Amazon Web Services
-      account to which the Glue Data Catalog belongs.
+      ` catalog_id ` is the account ID of the Amazon Web Services account to
+      which the Glue Data Catalog belongs.
 
-      `catalog-id=`*`catalog_id`*` `
+      `catalog-id=catalog_id `
 
       - The `GLUE` data catalog type also applies to the default
         `AwsDataCatalog` that already exists in your account, of which you
@@ -721,17 +720,18 @@ class CreateDataCatalogInput(_SerdeShape):
       connection. Use `connection-type` and `connection-properties` to
       specify the configuration setting for a new connection.
 
-      - `connection-arn:`*`<glue_connection_arn_to_reuse>`{=html}*` `
+      - `connection-arn:<glue_connection_arn_to_reuse> `
 
       - `lambda-role-arn` (optional): The execution role to use for the
         Lambda function. If not provided, one is created.
 
-      - `connection-type:MYSQL|REDSHIFT|...., connection-properties:"`*`<json_string>`{=html}*`"`
+      - `connection-type:MYSQL|REDSHIFT|....,
+    connection-properties:"<json_string>"`
 
-        For *`<json_string>`{=html}* , use escaped JSON text, as in the
-        following example.
+        For *`<json_string>`* , use escaped JSON text, as in the following
+        example.
 
-        `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
+    `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
     """
     tags: list[Tag] | None = ...
     """
@@ -760,7 +760,6 @@ class CreateDataCatalogInputDict(TypedDict, total=False):
       These characters are replaced with a hyphen (-) when creating the CFN
       Stack Name and with an underscore (_) when creating the Lambda
       Function and Glue Connection Name.
-
     - The catalog name has a theoretical limit of 128 characters. However,
       since we use it to create other resources that allow less characters
       and we prepend a prefix to it, the actual catalog name limit for
@@ -787,7 +786,7 @@ class CreateDataCatalogInputDict(TypedDict, total=False):
       `metadata-function` parameter is required. `The sdk-version` parameter
       is optional and defaults to the currently supported version.
 
-      `metadata-function=`*`lambda_arn`*`, sdk-version=`*`version_number`*` `
+      `metadata-function=lambda_arn, sdk-version=version_number `
 
     - For the `LAMBDA` data catalog type, use one of the following sets of
       required parameters, but not both.
@@ -796,18 +795,18 @@ class CreateDataCatalogInputDict(TypedDict, total=False):
         for reading the actual data, use the following syntax. Both
         parameters are required.
 
-        `metadata-function=`*`lambda_arn`*`, record-function=`*`lambda_arn`*` `
+        `metadata-function=lambda_arn, record-function=lambda_arn `
 
       - If you have a composite Lambda function that processes both metadata
         and data, use the following syntax to specify your Lambda function.
 
-        `function=`*`lambda_arn`*` `
+        `function=lambda_arn `
 
     - The `GLUE` type takes a catalog ID parameter and is required. The
-      ` `*`catalog_id`*` ` is the account ID of the Amazon Web Services
-      account to which the Glue Data Catalog belongs.
+      ` catalog_id ` is the account ID of the Amazon Web Services account to
+      which the Glue Data Catalog belongs.
 
-      `catalog-id=`*`catalog_id`*` `
+      `catalog-id=catalog_id `
 
       - The `GLUE` data catalog type also applies to the default
         `AwsDataCatalog` that already exists in your account, of which you
@@ -818,17 +817,18 @@ class CreateDataCatalogInputDict(TypedDict, total=False):
       connection. Use `connection-type` and `connection-properties` to
       specify the configuration setting for a new connection.
 
-      - `connection-arn:`*`<glue_connection_arn_to_reuse>`{=html}*` `
+      - `connection-arn:<glue_connection_arn_to_reuse> `
 
       - `lambda-role-arn` (optional): The execution role to use for the
         Lambda function. If not provided, one is created.
 
-      - `connection-type:MYSQL|REDSHIFT|...., connection-properties:"`*`<json_string>`{=html}*`"`
+      - `connection-type:MYSQL|REDSHIFT|....,
+    connection-properties:"<json_string>"`
 
-        For *`<json_string>`{=html}* , use escaped JSON text, as in the
-        following example.
+        For *`<json_string>`* , use escaped JSON text, as in the following
+        example.
 
-        `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
+    `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -850,7 +850,7 @@ class CreateDataCatalogOutput(_SerdeShape):
     account.
 
     Note:
-        In the Athena console, data catalogs are listed as \"data sources\" on
+        In the Athena console, data catalogs are listed as "data sources" on
         the **Data sources** page under the **Data source name** column.
     """
     response_metadata: ResponseMetadata = ...
@@ -882,11 +882,11 @@ class CreateNamedQueryInput(_SerdeShape):
     an error is returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
 
     This field is autopopulated if not provided.
     """
@@ -913,11 +913,11 @@ class CreateNamedQueryInputDict(TypedDict, total=False):
     an error is returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
 
     This field is autopopulated if not provided.
     """
@@ -958,11 +958,11 @@ class CreateNotebookInput(_SerdeShape):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 class CreateNotebookInputDict(TypedDict, total=False):
@@ -984,11 +984,11 @@ class CreateNotebookInputDict(TypedDict, total=False):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 @dataclass(kw_only=True)
@@ -1217,8 +1217,8 @@ class CreateWorkGroupOutput(_SerdeShape):
 class CustomerContentEncryptionConfiguration(_SerdeShape):
     """
     Specifies the customer managed KMS key that is used to encrypt the
-    user's data stores in Athena. When an Amazon Web Services managed key
-    is used, this value is null. This setting does not apply to Athena SQL
+    user's data stores in Athena. When an Amazon Web Services managed key is
+    used, this value is null. This setting does not apply to Athena SQL
     workgroups.
     """
 
@@ -1263,7 +1263,7 @@ class DataCatalog(_SerdeShape):
     account.
 
     Note:
-        In the Athena console, data catalogs are listed as \"data sources\" on
+        In the Athena console, data catalogs are listed as "data sources" on
         the **Data sources** page under the **Data source name** column.
     """
 
@@ -1293,7 +1293,7 @@ class DataCatalog(_SerdeShape):
       `metadata-function` parameter is required. `The sdk-version` parameter
       is optional and defaults to the currently supported version.
 
-      `metadata-function=`*`lambda_arn`*`, sdk-version=`*`version_number`*` `
+      `metadata-function=lambda_arn, sdk-version=version_number `
 
     - For the `LAMBDA` data catalog type, use one of the following sets of
       required parameters, but not both.
@@ -1302,18 +1302,18 @@ class DataCatalog(_SerdeShape):
         for reading the actual data, use the following syntax. Both
         parameters are required.
 
-        `metadata-function=`*`lambda_arn`*`, record-function=`*`lambda_arn`*` `
+        `metadata-function=lambda_arn, record-function=lambda_arn `
 
       - If you have a composite Lambda function that processes both metadata
         and data, use the following syntax to specify your Lambda function.
 
-        `function=`*`lambda_arn`*` `
+        `function=lambda_arn `
 
     - The `GLUE` type takes a catalog ID parameter and is required. The
-      ` `*`catalog_id`*` ` is the account ID of the Amazon Web Services
-      account to which the Glue catalog belongs.
+      ` catalog_id ` is the account ID of the Amazon Web Services account to
+      which the Glue catalog belongs.
 
-      `catalog-id=`*`catalog_id`*` `
+      `catalog-id=catalog_id `
 
       - The `GLUE` data catalog type also applies to the default
         `AwsDataCatalog` that already exists in your account, of which you
@@ -1324,14 +1324,15 @@ class DataCatalog(_SerdeShape):
       connection. Use `connection-type` and `connection-properties` to
       specify the configuration setting for a new connection.
 
-      - `connection-arn:`*`<glue_connection_arn_to_reuse>`{=html}*` `
+      - `connection-arn:<glue_connection_arn_to_reuse> `
 
-      - `connection-type:MYSQL|REDSHIFT|...., connection-properties:"`*`<json_string>`{=html}*`"`
+      - `connection-type:MYSQL|REDSHIFT|....,
+    connection-properties:"<json_string>"`
 
-        For *`<json_string>`{=html}* , use escaped JSON text, as in the
-        following example.
+        For *`<json_string>`* , use escaped JSON text, as in the following
+        example.
 
-        `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
+    `"{\\"spill_bucket\\":\\"my_spill\\",\\"spill_prefix\\":\\"athena-spill\\",\\"host\\":\\"abc12345.snowflakecomputing.com\\",\\"port\\":\\"1234\\",\\"warehouse\\":\\"DEV_WH\\",\\"database\\":\\"TEST\\",\\"schema\\":\\"PUBLIC\\",\\"SecretArn\\":\\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\\"}"`
     """
     status: str | None = ...
     """
@@ -1340,32 +1341,24 @@ class DataCatalog(_SerdeShape):
     - The `LAMBDA`, `GLUE`, and `HIVE` data catalog types are created
       synchronously. Their status is either `CREATE_COMPLETE` or
       `CREATE_FAILED`.
-
     - The `FEDERATED` data catalog type is created asynchronously.
 
     Data catalog creation status:
 
     - `CREATE_IN_PROGRESS`: Federated data catalog creation in progress.
-
     - `CREATE_COMPLETE`: Data catalog creation complete.
-
     - `CREATE_FAILED`: Data catalog could not be created.
-
     - `CREATE_FAILED_CLEANUP_IN_PROGRESS`: Federated data catalog creation
       failed and is being removed.
-
     - `CREATE_FAILED_CLEANUP_COMPLETE`: Federated data catalog creation
       failed and was removed.
-
     - `CREATE_FAILED_CLEANUP_FAILED`: Federated data catalog creation failed
       but could not be removed.
 
     Data catalog deletion status:
 
     - `DELETE_IN_PROGRESS`: Federated data catalog deletion in progress.
-
     - `DELETE_COMPLETE`: Federated data catalog deleted.
-
     - `DELETE_FAILED`: Federated data catalog could not be deleted.
     """
     connection_type: str | None = ...
@@ -1415,32 +1408,24 @@ class DataCatalogSummary(_SerdeShape):
     - The `LAMBDA`, `GLUE`, and `HIVE` data catalog types are created
       synchronously. Their status is either `CREATE_COMPLETE` or
       `CREATE_FAILED`.
-
     - The `FEDERATED` data catalog type is created asynchronously.
 
     Data catalog creation status:
 
     - `CREATE_IN_PROGRESS`: Federated data catalog creation in progress.
-
     - `CREATE_COMPLETE`: Data catalog creation complete.
-
     - `CREATE_FAILED`: Data catalog could not be created.
-
     - `CREATE_FAILED_CLEANUP_IN_PROGRESS`: Federated data catalog creation
       failed and is being removed.
-
     - `CREATE_FAILED_CLEANUP_COMPLETE`: Federated data catalog creation
       failed and was removed.
-
     - `CREATE_FAILED_CLEANUP_FAILED`: Federated data catalog creation failed
       but could not be removed.
 
     Data catalog deletion status:
 
     - `DELETE_IN_PROGRESS`: Federated data catalog deletion in progress.
-
     - `DELETE_COMPLETE`: Federated data catalog deleted.
-
     - `DELETE_FAILED`: Federated data catalog could not be deleted.
     """
     connection_type: str | None = ...
@@ -1531,7 +1516,7 @@ class DeleteDataCatalogOutput(_SerdeShape):
     account.
 
     Note:
-        In the Athena console, data catalogs are listed as \"data sources\" on
+        In the Athena console, data catalogs are listed as "data sources" on
         the **Data sources** page under the **Data source name** column.
     """
     response_metadata: ResponseMetadata = ...
@@ -1772,12 +1757,12 @@ class EngineConfiguration(_SerdeShape):
     """
     additional_configs: dict[str, str] | None = ...
     """
-    Contains additional notebook engine `MAP``<string, string>`{=html}
-    parameter mappings in the form of key-value pairs. To specify an Athena
-    notebook that the Jupyter server will download and serve, specify a
-    value for the StartSessionRequest$NotebookVersion field, and then add a
-    key named `NotebookId` to `AdditionalConfigs` that has the value of the
-    Athena notebook ID.
+    Contains additional notebook engine `MAP<string, string>` parameter
+    mappings in the form of key-value pairs. To specify an Athena notebook
+    that the Jupyter server will download and serve, specify a value for the
+    StartSessionRequest$NotebookVersion field, and then add a key named
+    `NotebookId` to `AdditionalConfigs` that has the value of the Athena
+    notebook ID.
     """
     spark_properties: dict[str, str] | None = ...
     """
@@ -1806,12 +1791,12 @@ class EngineConfigurationDict(TypedDict, total=False):
     """
     additional_configs: Mapping[str, str] | None
     """
-    Contains additional notebook engine `MAP``<string, string>`{=html}
-    parameter mappings in the form of key-value pairs. To specify an Athena
-    notebook that the Jupyter server will download and serve, specify a
-    value for the StartSessionRequest$NotebookVersion field, and then add a
-    key named `NotebookId` to `AdditionalConfigs` that has the value of the
-    Athena notebook ID.
+    Contains additional notebook engine `MAP<string, string>` parameter
+    mappings in the form of key-value pairs. To specify an Athena notebook
+    that the Jupyter server will download and serve, specify a value for the
+    StartSessionRequest$NotebookVersion field, and then add a key named
+    `NotebookId` to `AdditionalConfigs` that has the value of the Athena
+    notebook ID.
     """
     spark_properties: Mapping[str, str] | None
     """
@@ -2763,11 +2748,11 @@ class ImportNotebookInput(_SerdeShape):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 class ImportNotebookInputDict(TypedDict, total=False):
@@ -2795,11 +2780,11 @@ class ImportNotebookInputDict(TypedDict, total=False):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 @dataclass(kw_only=True)
@@ -4315,7 +4300,7 @@ class QueryExecution(_SerdeShape):
     """
     The location in Amazon S3 where query and calculation results are stored
     and the encryption option, if any, used for query results. These are
-    known as \"client-side settings\". If workgroup settings override
+    known as "client-side settings". If workgroup settings override
     client-side settings, then the query uses the location for the query
     results and the encryption configuration that are specified for the
     workgroup.
@@ -4700,7 +4685,7 @@ class ResultConfiguration(_SerdeShape):
     """
     The location in Amazon S3 where query and calculation results are stored
     and the encryption option, if any, used for query and calculation
-    results. These are known as \"client-side settings\". If workgroup
+    results. These are known as "client-side settings". If workgroup
     settings override client-side settings, then the query uses the
     workgroup settings.
     """
@@ -4732,8 +4717,8 @@ class ResultConfiguration(_SerdeShape):
     expected_bucket_owner: str | None = ...
     """
     The Amazon Web Services account ID that you expect to be the owner of
-    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation.
-    If set, Athena uses the value for `ExpectedBucketOwner` when it makes
+    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation. If
+    set, Athena uses the value for `ExpectedBucketOwner` when it makes
     Amazon S3 calls to your specified output location. If the
     `ExpectedBucketOwner` Amazon Web Services account ID does not match the
     actual owner of the Amazon S3 bucket, the call fails with a permissions
@@ -4793,8 +4778,8 @@ class ResultConfigurationDict(TypedDict, total=False):
     expected_bucket_owner: str | None
     """
     The Amazon Web Services account ID that you expect to be the owner of
-    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation.
-    If set, Athena uses the value for `ExpectedBucketOwner` when it makes
+    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation. If
+    set, Athena uses the value for `ExpectedBucketOwner` when it makes
     Amazon S3 calls to your specified output location. If the
     `ExpectedBucketOwner` Amazon Web Services account ID does not match the
     actual owner of the Amazon S3 bucket, the call fails with a permissions
@@ -4835,17 +4820,17 @@ class ResultConfigurationUpdates(_SerdeShape):
     stored, such as `s3://path/to/query/bucket/`. If workgroup settings
     override client-side settings, then the query uses the location for the
     query results and the encryption configuration that are specified for
-    the workgroup. The \"workgroup settings override\" is specified in
+    the workgroup. The "workgroup settings override" is specified in
     `EnforceWorkGroupConfiguration` (true/false) in the
     `WorkGroupConfiguration`. See
     WorkGroupConfiguration$EnforceWorkGroupConfiguration.
     """
     remove_output_location: bool | None = ...
     """
-    If set to \"true\", indicates that the previously-specified query
-    results location (also known as a client-side setting) for queries in
-    this workgroup should be ignored and set to null. If set to \"false\" or
-    not set, and a value is present in the `OutputLocation` in
+    If set to "true", indicates that the previously-specified query results
+    location (also known as a client-side setting) for queries in this
+    workgroup should be ignored and set to null. If set to "false" or not
+    set, and a value is present in the `OutputLocation` in
     `ResultConfigurationUpdates` (the client-side setting), the
     `OutputLocation` in the workgroup's `ResultConfiguration` will be
     updated with the new value. For more information, see [Workgroup
@@ -4856,9 +4841,9 @@ class ResultConfigurationUpdates(_SerdeShape):
     """The encryption configuration for query and calculation results."""
     remove_encryption_configuration: bool | None = ...
     """
-    If set to \"true\", indicates that the previously-specified encryption
+    If set to "true", indicates that the previously-specified encryption
     configuration (also known as the client-side setting) for queries in
-    this workgroup should be ignored and set to null. If set to \"false\" or
+    this workgroup should be ignored and set to null. If set to "false" or
     not set, and a value is present in the `EncryptionConfiguration` in
     `ResultConfigurationUpdates` (the client-side setting), the
     `EncryptionConfiguration` in the workgroup's `ResultConfiguration` will
@@ -4869,8 +4854,8 @@ class ResultConfigurationUpdates(_SerdeShape):
     expected_bucket_owner: str | None = ...
     """
     The Amazon Web Services account ID that you expect to be the owner of
-    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation.
-    If set, Athena uses the value for `ExpectedBucketOwner` when it makes
+    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation. If
+    set, Athena uses the value for `ExpectedBucketOwner` when it makes
     Amazon S3 calls to your specified output location. If the
     `ExpectedBucketOwner` Amazon Web Services account ID does not match the
     actual owner of the Amazon S3 bucket, the call fails with a permissions
@@ -4885,13 +4870,13 @@ class ResultConfigurationUpdates(_SerdeShape):
     """
     remove_expected_bucket_owner: bool | None = ...
     """
-    If set to \"true\", removes the Amazon Web Services account ID
-    previously specified for ResultConfiguration$ExpectedBucketOwner. If
-    set to \"false\" or not set, and a value is present in the
-    `ExpectedBucketOwner` in `ResultConfigurationUpdates` (the client-side
-    setting), the `ExpectedBucketOwner` in the workgroup's
-    `ResultConfiguration` is updated with the new value. For more
-    information, see [Workgroup Settings Override Client-Side
+    If set to "true", removes the Amazon Web Services account ID previously
+    specified for ResultConfiguration$ExpectedBucketOwner. If set to "false"
+    or not set, and a value is present in the `ExpectedBucketOwner` in
+    `ResultConfigurationUpdates` (the client-side setting), the
+    `ExpectedBucketOwner` in the workgroup's `ResultConfiguration` is
+    updated with the new value. For more information, see [Workgroup
+    Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
     """
     acl_configuration: AclConfiguration | None = ...
@@ -4917,17 +4902,17 @@ class ResultConfigurationUpdatesDict(TypedDict, total=False):
     stored, such as `s3://path/to/query/bucket/`. If workgroup settings
     override client-side settings, then the query uses the location for the
     query results and the encryption configuration that are specified for
-    the workgroup. The \"workgroup settings override\" is specified in
+    the workgroup. The "workgroup settings override" is specified in
     `EnforceWorkGroupConfiguration` (true/false) in the
     `WorkGroupConfiguration`. See
     WorkGroupConfiguration$EnforceWorkGroupConfiguration.
     """
     remove_output_location: bool | None
     """
-    If set to \"true\", indicates that the previously-specified query
-    results location (also known as a client-side setting) for queries in
-    this workgroup should be ignored and set to null. If set to \"false\" or
-    not set, and a value is present in the `OutputLocation` in
+    If set to "true", indicates that the previously-specified query results
+    location (also known as a client-side setting) for queries in this
+    workgroup should be ignored and set to null. If set to "false" or not
+    set, and a value is present in the `OutputLocation` in
     `ResultConfigurationUpdates` (the client-side setting), the
     `OutputLocation` in the workgroup's `ResultConfiguration` will be
     updated with the new value. For more information, see [Workgroup
@@ -4940,9 +4925,9 @@ class ResultConfigurationUpdatesDict(TypedDict, total=False):
     """The encryption configuration for query and calculation results."""
     remove_encryption_configuration: bool | None
     """
-    If set to \"true\", indicates that the previously-specified encryption
+    If set to "true", indicates that the previously-specified encryption
     configuration (also known as the client-side setting) for queries in
-    this workgroup should be ignored and set to null. If set to \"false\" or
+    this workgroup should be ignored and set to null. If set to "false" or
     not set, and a value is present in the `EncryptionConfiguration` in
     `ResultConfigurationUpdates` (the client-side setting), the
     `EncryptionConfiguration` in the workgroup's `ResultConfiguration` will
@@ -4953,8 +4938,8 @@ class ResultConfigurationUpdatesDict(TypedDict, total=False):
     expected_bucket_owner: str | None
     """
     The Amazon Web Services account ID that you expect to be the owner of
-    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation.
-    If set, Athena uses the value for `ExpectedBucketOwner` when it makes
+    the Amazon S3 bucket specified by ResultConfiguration$OutputLocation. If
+    set, Athena uses the value for `ExpectedBucketOwner` when it makes
     Amazon S3 calls to your specified output location. If the
     `ExpectedBucketOwner` Amazon Web Services account ID does not match the
     actual owner of the Amazon S3 bucket, the call fails with a permissions
@@ -4969,13 +4954,13 @@ class ResultConfigurationUpdatesDict(TypedDict, total=False):
     """
     remove_expected_bucket_owner: bool | None
     """
-    If set to \"true\", removes the Amazon Web Services account ID
-    previously specified for ResultConfiguration$ExpectedBucketOwner. If
-    set to \"false\" or not set, and a value is present in the
-    `ExpectedBucketOwner` in `ResultConfigurationUpdates` (the client-side
-    setting), the `ExpectedBucketOwner` in the workgroup's
-    `ResultConfiguration` is updated with the new value. For more
-    information, see [Workgroup Settings Override Client-Side
+    If set to "true", removes the Amazon Web Services account ID previously
+    specified for ResultConfiguration$ExpectedBucketOwner. If set to "false"
+    or not set, and a value is present in the `ExpectedBucketOwner` in
+    `ResultConfigurationUpdates` (the client-side setting), the
+    `ExpectedBucketOwner` in the workgroup's `ResultConfiguration` is
+    updated with the new value. For more information, see [Workgroup
+    Settings Override Client-Side
     Settings](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html).
     """
     acl_configuration: AclConfiguration | AclConfigurationDict | None
@@ -5260,11 +5245,11 @@ class StartCalculationExecutionInput(_SerdeShape):
     changed, an error is returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
     """
 
 class StartCalculationExecutionInputDict(TypedDict, total=False):
@@ -5292,11 +5277,11 @@ class StartCalculationExecutionInputDict(TypedDict, total=False):
     changed, an error is returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
     """
 
 @dataclass(kw_only=True)
@@ -5347,15 +5332,15 @@ class StartQueryExecutionInput(_SerdeShape):
     and another query is not created. An error is returned if a parameter,
     such as `QueryString`, has changed. A call to `StartQueryExecution` that
     uses a previous client request token returns the same `QueryExecutionId`
-    even if the requester doesn't have permission on the tables specified
-    in `QueryString`.
+    even if the requester doesn't have permission on the tables specified in
+    `QueryString`.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
 
     This field is autopopulated if not provided.
     """
@@ -5422,15 +5407,15 @@ class StartQueryExecutionInputDict(TypedDict, total=False):
     and another query is not created. An error is returned if a parameter,
     such as `QueryString`, has changed. A call to `StartQueryExecution` that
     uses a previous client request token returns the same `QueryExecutionId`
-    even if the requester doesn't have permission on the tables specified
-    in `QueryString`.
+    even if the requester doesn't have permission on the tables specified in
+    `QueryString`.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
 
     This field is autopopulated if not provided.
     """
@@ -5544,11 +5529,11 @@ class StartSessionInput(_SerdeShape):
     returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
     """
     tags: list[Tag] | None = ...
     """A list of comma separated tags to add to the session that is created."""
@@ -5600,11 +5585,11 @@ class StartSessionInputDict(TypedDict, total=False):
     returned.
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for users. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for users. If you are not using the Amazon
+        Web Services SDK or the Amazon Web Services CLI, you must provide
+        this token or the action will fail.
     """
     tags: Sequence[Tag | TagDict] | None
     """A list of comma separated tags to add to the session that is created."""
@@ -5981,10 +5966,8 @@ class UnprocessedPreparedStatementName(_SerdeShape):
 
     - `INVALID_INPUT` - The name of the prepared statement that was provided
       is not valid (for example, the name is too long).
-
     - `STATEMENT_NOT_FOUND` - A prepared statement with the name provided
       could not be found.
-
     - `UNAUTHORIZED` - The requester does not have permission to access the
       workgroup that contains the prepared statement.
     """
@@ -6098,7 +6081,7 @@ class UpdateDataCatalogInput(_SerdeShape):
       `metadata-function` parameter is required. `The sdk-version` parameter
       is optional and defaults to the currently supported version.
 
-      `metadata-function=`*`lambda_arn`*`, sdk-version=`*`version_number`*` `
+      `metadata-function=lambda_arn, sdk-version=version_number `
 
     - For the `LAMBDA` data catalog type, use one of the following sets of
       required parameters, but not both.
@@ -6107,12 +6090,12 @@ class UpdateDataCatalogInput(_SerdeShape):
         for reading the actual data, use the following syntax. Both
         parameters are required.
 
-        `metadata-function=`*`lambda_arn`*`, record-function=`*`lambda_arn`*` `
+        `metadata-function=lambda_arn, record-function=lambda_arn `
 
       - If you have a composite Lambda function that processes both metadata
         and data, use the following syntax to specify your Lambda function.
 
-        `function=`*`lambda_arn`*` `
+        `function=lambda_arn `
     """
 
 class UpdateDataCatalogInputDict(TypedDict, total=False):
@@ -6142,7 +6125,7 @@ class UpdateDataCatalogInputDict(TypedDict, total=False):
       `metadata-function` parameter is required. `The sdk-version` parameter
       is optional and defaults to the currently supported version.
 
-      `metadata-function=`*`lambda_arn`*`, sdk-version=`*`version_number`*` `
+      `metadata-function=lambda_arn, sdk-version=version_number `
 
     - For the `LAMBDA` data catalog type, use one of the following sets of
       required parameters, but not both.
@@ -6151,12 +6134,12 @@ class UpdateDataCatalogInputDict(TypedDict, total=False):
         for reading the actual data, use the following syntax. Both
         parameters are required.
 
-        `metadata-function=`*`lambda_arn`*`, record-function=`*`lambda_arn`*` `
+        `metadata-function=lambda_arn, record-function=lambda_arn `
 
       - If you have a composite Lambda function that processes both metadata
         and data, use the following syntax to specify your Lambda function.
 
-        `function=`*`lambda_arn`*` `
+        `function=lambda_arn `
     """
 
 @dataclass(kw_only=True)
@@ -6229,11 +6212,11 @@ class UpdateNotebookInput(_SerdeShape):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 class UpdateNotebookInputDict(TypedDict, total=False):
@@ -6256,11 +6239,11 @@ class UpdateNotebookInputDict(TypedDict, total=False):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
 
 @dataclass(kw_only=True)
@@ -6275,11 +6258,11 @@ class UpdateNotebookMetadataInput(_SerdeShape):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
     name: str | None = ...
     """The name to update the notebook to."""
@@ -6295,11 +6278,11 @@ class UpdateNotebookMetadataInputDict(TypedDict, total=False):
     notebook is idempotent (executes only once).
 
     Warning:
-        This token is listed as not required because Amazon Web Services SDKs
-        (for example the Amazon Web Services SDK for Java) auto-generate the
-        token for you. If you are not using the Amazon Web Services SDK or the
-        Amazon Web Services CLI, you must provide this token or the action will
-        fail.
+        This token is listed as not required because Amazon Web Services
+        SDKs (for example the Amazon Web Services SDK for Java)
+        auto-generate the token for you. If you are not using the Amazon Web
+        Services SDK or the Amazon Web Services CLI, you must provide this
+        token or the action will fail.
     """
     name: Required[str]
     """The name to update the notebook to."""

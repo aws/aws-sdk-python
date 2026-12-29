@@ -18,9 +18,9 @@ _RP = "RequestPayer"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _B = "Bucket"
-_sP = "smithy.rules#contextParam"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
+_sP = "smithy.rules#contextParam"
 _K = "Key"
 _sQ = "smithy.api#httpQuery"
 _sH = "smithy.api#httpHeader"
@@ -278,7 +278,6 @@ _Expe = "Expedited"
 _GJP = "GlacierJobParameters"
 _KMSC = "KMSContext"
 _KMSKI = "KMSKeyId"
-_LPo = "LocationPrefix"
 
 CONFIRM_REMOVE_SELF_BUCKET_ACCESS: StaticSchema = (2, n0, _CRSBA, 0)
 
@@ -291,7 +290,7 @@ PUT_BUCKET_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
@@ -314,10 +313,10 @@ PUT_BUCKET_POLICY: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
+        _smith: MappingProxyType({"method": "PUT", "uri": "/?policy", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/?policy", "code": 200}),
     },
     PUT_BUCKET_POLICY_INPUT,
     PUT_BUCKET_POLICY_OUTPUT,
@@ -335,11 +334,11 @@ PUT_BUCKET_REPLICATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (lambda: schemas.REPLICATION_CONFIGURATION, {_sN: _RCe, _sm: None, _sPm: None}),
+        (lambda: schemas.REPLICATION_CONFIGURATION, {_sN: _RCe, _sPm: None, _sm: None}),
         (OBJECT_LOCK_TOKEN, {_sH: _xabolt}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -358,11 +357,11 @@ PUT_BUCKET_REPLICATION: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?replication", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     PUT_BUCKET_REPLICATION_INPUT,
@@ -388,11 +387,11 @@ PUT_BUCKET_REQUEST_PAYMENT_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (REQUEST_PAYMENT_CONFIGURATION, {_sN: _RPC, _sm: None, _sPm: None}),
+        (REQUEST_PAYMENT_CONFIGURATION, {_sN: _RPC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -415,11 +414,11 @@ PUT_BUCKET_REQUEST_PAYMENT: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?requestPayment", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     PUT_BUCKET_REQUEST_PAYMENT_INPUT,
@@ -438,11 +437,11 @@ PUT_BUCKET_TAGGING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (TAGGING, {_sN: _Ta, _sm: None, _sPm: None}),
+        (TAGGING, {_sN: _Ta, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -460,10 +459,10 @@ PUT_BUCKET_TAGGING: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
+        _smith: MappingProxyType({"method": "PUT", "uri": "/?tagging", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/?tagging", "code": 200}),
     },
     PUT_BUCKET_TAGGING_INPUT,
     PUT_BUCKET_TAGGING_OUTPUT,
@@ -497,12 +496,12 @@ PUT_BUCKET_VERSIONING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
         (lambda: schemas.MFA, {_sH: _xam_}),
-        (VERSIONING_CONFIGURATION, {_sN: _VCe, _sm: None, _sPm: None}),
+        (VERSIONING_CONFIGURATION, {_sN: _VCe, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -520,10 +519,10 @@ PUT_BUCKET_VERSIONING: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
+        _smith: MappingProxyType({"method": "PUT", "uri": "/?versioning", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/?versioning", "code": 200}),
     },
     PUT_BUCKET_VERSIONING_INPUT,
     PUT_BUCKET_VERSIONING_OUTPUT,
@@ -553,11 +552,11 @@ PUT_BUCKET_WEBSITE_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (WEBSITE_CONFIGURATION, {_sN: _WC, _sm: None, _sPm: None}),
+        (WEBSITE_CONFIGURATION, {_sN: _WC, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
 )
@@ -575,10 +574,10 @@ PUT_BUCKET_WEBSITE: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
+        _smith: MappingProxyType({"method": "PUT", "uri": "/?website", "code": 200}),
         _sCP: MappingProxyType(
             {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/?website", "code": 200}),
     },
     PUT_BUCKET_WEBSITE_INPUT,
     PUT_BUCKET_WEBSITE_OUTPUT,
@@ -652,7 +651,7 @@ PUT_OBJECT_INPUT: StaticSchema = (
         (lambda: schemas.STREAMING_BLOB, {_smithyap: _v_, _sPm: None}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CACHE_CONTROL, {_sH: _CC_}),
         (lambda: schemas.CONTENT_DISPOSITION, {_sH: _CD_}),
@@ -681,7 +680,7 @@ PUT_OBJECT_INPUT: StaticSchema = (
         (lambda: schemas.GRANT_WRITE_ACP, {_sH: _xagwa}),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (WRITE_OFFSET_BYTES, {_sH: _xawob}),
         (lambda: schemas.METADATA, {_sPH: _xam}),
@@ -794,7 +793,7 @@ PUT_OBJECT_ACL_INPUT: StaticSchema = (
         (lambda: schemas.ACCESS_CONTROL_POLICY, {_sN: _ACP, _sPm: None}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
@@ -805,7 +804,7 @@ PUT_OBJECT_ACL_INPUT: StaticSchema = (
         (lambda: schemas.GRANT_WRITE_ACP, {_sH: _xagwa}),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
         (lambda: schemas.OBJECT_VERSION_ID, {_sQ: _vI}),
@@ -876,11 +875,11 @@ PUT_OBJECT_ANNOTATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_VERSION_ID, {_sQ: _vI}),
         (lambda: schemas.ANNOTATION_NAME, {_sQ: _aN, _sm: None}),
@@ -982,7 +981,7 @@ PUT_OBJECT_LEGAL_HOLD_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.OBJECT_LOCK_LEGAL_HOLD, {_sN: _LH, _sPm: None}),
@@ -1032,7 +1031,7 @@ PUT_OBJECT_LOCK_CONFIGURATION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_LOCK_CONFIGURATION, {_sN: _OLC, _sPm: None}),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
@@ -1081,7 +1080,7 @@ PUT_OBJECT_RETENTION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.OBJECT_LOCK_RETENTION, {_sN: _Ret, _sPm: None}),
@@ -1132,13 +1131,13 @@ PUT_OBJECT_TAGGING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.OBJECT_KEY, 9),
         (lambda: schemas.OBJECT_VERSION_ID, {_sQ: _vI}),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (TAGGING, {_sN: _Ta, _sm: None, _sPm: None}),
+        (TAGGING, {_sN: _Ta, _sPm: None, _sm: None}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
     ),
@@ -1182,13 +1181,13 @@ PUT_PUBLIC_ACCESS_BLOCK_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
         (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
         (
             lambda: schemas.PUBLIC_ACCESS_BLOCK_CONFIGURATION,
-            {_sN: _PABC, _sm: None, _sPm: None},
+            {_sN: _PABC, _sPm: None, _sm: None},
         ),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
     ),
@@ -1207,11 +1206,11 @@ PUT_PUBLIC_ACCESS_BLOCK: StaticOperationSchema = (
                 "requestChecksumRequired": True,
             }
         ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"method": "PUT", "uri": "/?publicAccessBlock", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
         ),
     },
     PUT_PUBLIC_ACCESS_BLOCK_INPUT,
@@ -1242,11 +1241,11 @@ RENAME_OBJECT_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sL: None, _sm: None},
         ),
         (
             lambda: schemas.OBJECT_KEY,
-            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+            {_sP: MappingProxyType({"name": "Key"}), _sL: None, _sm: None},
         ),
         (RENAME_SOURCE, {_sH: _xars_, _sm: None}),
         (lambda: schemas.IF_MATCH, {_sH: _IM_}),
@@ -1311,5 +1310,3 @@ ENCRYPTION: StaticSchema = (
         (KMS_CONTEXT, 0),
     ),
 )
-
-LOCATION_PREFIX: StaticSchema = (3, n0, _LPo, 0)

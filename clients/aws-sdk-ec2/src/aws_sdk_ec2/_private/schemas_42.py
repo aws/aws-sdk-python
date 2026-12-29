@@ -66,7 +66,6 @@ _AIs = "AssociationId"
 _aIs = "associationId"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
@@ -78,6 +77,9 @@ _UR = "UnsuccessfulResults"
 _URS = "UnsuccessfulResultSet"
 _uRS = "unsuccessfulResultSet"
 _sU = "smithy.api#Unit"
+_IRDAI = "IpamResourceDiscoveryAssociationId"
+_IRDA = "IpamResourceDiscoveryAssociation"
+_iRDA = "ipamResourceDiscoveryAssociation"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
@@ -163,10 +165,13 @@ _Succ = "Success"
 _OTI = "OrganizationTargetId"
 _RSPou = "RouteServerPropagation"
 _rSPo = "routeServerPropagation"
-_SCAE = "SerialConsoleAccessEnabled"
-_sCAE = "serialConsoleAccessEnabled"
 _bns = "block_new_sharing"
 _bns_ = "block-new-sharing"
+_DIRDIi = "DisassociateIpamResourceDiscoveryInput"
+_cDIRDRomam = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryRequest"
+_DIRDOi = "DisassociateIpamResourceDiscoveryOutput"
+_cDIRDRomama = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryResult"
+_DIRDi = "DisassociateIpamResourceDiscovery"
 _DKKII = "DisassociateKmsKeyIdInput"
 _cDKKIR = "com.amazonaws.ec2#DisassociateKmsKeyIdRequest"
 _DKKIO = "DisassociateKmsKeyIdOutput"
@@ -361,11 +366,6 @@ _cERSPR = "com.amazonaws.ec2#EnableRouteServerPropagationRequest"
 _ERSPO = "EnableRouteServerPropagationOutput"
 _cERSPRo = "com.amazonaws.ec2#EnableRouteServerPropagationResult"
 _ERSP = "EnableRouteServerPropagation"
-_ESCAI = "EnableSerialConsoleAccessInput"
-_cESCAR = "com.amazonaws.ec2#EnableSerialConsoleAccessRequest"
-_ESCAO = "EnableSerialConsoleAccessOutput"
-_cESCARo = "com.amazonaws.ec2#EnableSerialConsoleAccessResult"
-_ESCA = "EnableSerialConsoleAccess"
 
 AWS_ORGANIZATIONS_FEATURE: StaticSchema = (
     14,
@@ -374,6 +374,40 @@ AWS_ORGANIZATIONS_FEATURE: StaticSchema = (
     0,
     (_IOPS,),
     ((-1, {_sV: _iops}),),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDIi,
+    {_sSI: _cDIRDRomam, _sm: None},
+    (_DR, _IRDAI),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+    ),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDOi,
+    {_sSI: _cDIRDRomama, _smit: None},
+    (_IRDA,),
+    ((lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION, {_aQN: _IRDA, _sN: _iRDA}),),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY: StaticOperationSchema = (
+    23,
+    n0,
+    _DIRDi,
+    0,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT,
+    (),
 )
 
 DISASSOCIATE_KMS_KEY_ID_INPUT: StaticSchema = (
@@ -427,7 +461,7 @@ DISASSOCIATE_NAT_GATEWAY_ADDRESS_INPUT: StaticSchema = (
     (_NGI, _AIsso, _MDDS, _DR),
     (
         (lambda: schemas.NAT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (EIP_ASSOCIATION_ID_LIST, {_sN: _AIs, _sO: None, _smi: None}),
+        (EIP_ASSOCIATION_ID_LIST, {_sO: None, _sN: _AIs, _smi: None}),
         (DRAIN_SECONDS, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -549,7 +583,7 @@ DISASSOCIATE_ROUTE_TABLE_INPUT: StaticSchema = (
     (_DR, _AIs),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (ROUTE_TABLE_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None}),
+        (ROUTE_TABLE_ASSOCIATION_ID, {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None}),
     ),
 )
 
@@ -613,7 +647,7 @@ DISASSOCIATE_SUBNET_CIDR_BLOCK_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.SUBNET_CIDR_ASSOCIATION_ID,
-            {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None},
+            {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None},
         ),
     ),
 )
@@ -790,7 +824,7 @@ DISASSOCIATE_VPC_CIDR_BLOCK_INPUT: StaticSchema = (
     _DVCBI,
     {_sSI: _cDVCBR, _sm: None},
     (_AIs,),
-    ((VPC_CIDR_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None}),),
+    ((VPC_CIDR_ASSOCIATION_ID, {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None}),),
 )
 
 DISASSOCIATE_VPC_CIDR_BLOCK_OUTPUT: StaticSchema = (
@@ -1173,7 +1207,7 @@ ENABLE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
     (
         (lambda: schemas.AVAILABILITY_ZONE_STRING_LIST, {_sN: _AZ}),
         (lambda: schemas.AVAILABILITY_ZONE_ID_STRING_LIST, {_sN: _AZI}),
-        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sN: _SSI, _sO: None, _smi: None}),
+        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sO: None, _sN: _SSI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1429,7 +1463,7 @@ ENABLE_INSTANCE_SQL_HA_STANDBY_DETECTIONS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.INSTANCE_ID_UPDATE_STRING_LIST,
-            {_sN: _II, _sO: None, _smi: None},
+            {_sO: None, _sN: _II, _smi: None},
         ),
         (SECRET_ARN, 0),
         (lambda: schemas.BOOLEAN, 0),
@@ -1612,33 +1646,5 @@ ENABLE_ROUTE_SERVER_PROPAGATION: StaticOperationSchema = (
     0,
     ENABLE_ROUTE_SERVER_PROPAGATION_INPUT,
     ENABLE_ROUTE_SERVER_PROPAGATION_OUTPUT,
-    (),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ESCAI,
-    {_sSI: _cESCAR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ESCAO,
-    {_sSI: _cESCARo, _smit: None},
-    (_SCAE,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _SCAE, _sN: _sCAE}),),
-)
-
-ENABLE_SERIAL_CONSOLE_ACCESS: StaticOperationSchema = (
-    23,
-    n0,
-    _ESCA,
-    0,
-    ENABLE_SERIAL_CONSOLE_ACCESS_INPUT,
-    ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT,
     (),
 )

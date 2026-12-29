@@ -21,10 +21,7 @@ _n = "name"
 _a = "arn"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _DELETING = "DELETING"
 _i = "id"
 _st = "status"
@@ -39,7 +36,6 @@ _aN = "addonName"
 _smith = "smithy.api#http"
 _CREATING = "CREATING"
 _ACTIVE = "ACTIVE"
-_UPDATING = "UPDATING"
 _smithy = "smithy.api#default"
 _cVl = "clusterVersion"
 _dV = "defaultVersion"
@@ -57,6 +53,8 @@ _oi = "oidc"
 _uI = "updateId"
 _cNa = "capabilityName"
 _ve = "version"
+_mP = "minPort"
+_mPa = "maxPort"
 _eT = "eventTtl"
 _sNPR = "serviceNodePortRange"
 _hPASP = "horizontalPodAutoscalerSyncPeriod"
@@ -82,10 +80,14 @@ _nT = "nextToken"
 _add = "addons"
 _cTl = "clusterType"
 _vS = "versionStatus"
+_DCu = "DurationConstraints"
 _mi = "min"
 _max = "max"
+_DPC = "DurationParameterConfig"
 _dVe = "defaultValue"
 _cons = "constraints"
+_IRC = "IntegerRangeConstraint"
+_PRC = "PortRangeConstraints"
 _PRPC = "PortRangeParameterConfig"
 _KASVC = "KubeApiServerVersionConfig"
 _HPACVC = "HorizontalPodAutoscalerControllerVersionConfig"
@@ -263,11 +265,42 @@ _LCOi = "ListClustersOutput"
 _cLCRoma = "com.amazonaws.eks#ListClustersResponse"
 _clu = "clusters"
 _LCi = "ListClusters"
-_EASS = "EksAnywhereSubscriptionStatus"
-_EXPIRING = "EXPIRING"
-_EXPIRED = "EXPIRED"
-_EASSV = "EksAnywhereSubscriptionStatusValues"
-_LEASRMR = "ListEksAnywhereSubscriptionsRequestMaxResults"
+
+DURATION_CONSTRAINTS: StaticSchema = (
+    18,
+    n0,
+    _DCu,
+    0,
+    (_mi, _max),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
+)
+
+DURATION_PARAMETER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _DPC,
+    0,
+    (_dVe, _cons),
+    ((lambda: schemas.STRING, 0), (DURATION_CONSTRAINTS, 0)),
+)
+
+INTEGER_RANGE_CONSTRAINT: StaticSchema = (
+    18,
+    n0,
+    _IRC,
+    0,
+    (_mi, _max),
+    ((lambda: schemas.BOXED_INTEGER, 0), (lambda: schemas.BOXED_INTEGER, 0)),
+)
+
+PORT_RANGE_CONSTRAINTS: StaticSchema = (
+    18,
+    n0,
+    _PRC,
+    0,
+    (_mP, _mPa),
+    ((INTEGER_RANGE_CONSTRAINT, 0), (INTEGER_RANGE_CONSTRAINT, 0)),
+)
 
 PORT_RANGE_PARAMETER_CONFIG: StaticSchema = (
     18,
@@ -275,10 +308,7 @@ PORT_RANGE_PARAMETER_CONFIG: StaticSchema = (
     _PRPC,
     0,
     (_dVe, _cons),
-    (
-        (lambda: schemas.SERVICE_NODE_PORT_RANGE, 0),
-        (lambda: schemas.PORT_RANGE_CONSTRAINTS, 0),
-    ),
+    ((lambda: schemas.SERVICE_NODE_PORT_RANGE, 0), (PORT_RANGE_CONSTRAINTS, 0)),
 )
 
 KUBE_API_SERVER_VERSION_CONFIG: StaticSchema = (
@@ -287,7 +317,7 @@ KUBE_API_SERVER_VERSION_CONFIG: StaticSchema = (
     _KASVC,
     0,
     (_eT, _sNPR),
-    ((lambda: schemas.DURATION_PARAMETER_CONFIG, 0), (PORT_RANGE_PARAMETER_CONFIG, 0)),
+    ((DURATION_PARAMETER_CONFIG, 0), (PORT_RANGE_PARAMETER_CONFIG, 0)),
 )
 
 HORIZONTAL_POD_AUTOSCALER_CONTROLLER_VERSION_CONFIG: StaticSchema = (
@@ -296,7 +326,7 @@ HORIZONTAL_POD_AUTOSCALER_CONTROLLER_VERSION_CONFIG: StaticSchema = (
     _HPACVC,
     0,
     (_hPASP,),
-    ((lambda: schemas.DURATION_PARAMETER_CONFIG, 0),),
+    ((DURATION_PARAMETER_CONFIG, 0),),
 )
 
 INTEGER_CONSTRAINTS: StaticSchema = (
@@ -344,10 +374,7 @@ RESOURCE_CONSTRAINTS: StaticSchema = (
     _RCes,
     0,
     (_n, _w),
-    (
-        (lambda: schemas.ALLOWED_VALUES_CONSTRAINT, 0),
-        (lambda: schemas.INTEGER_RANGE_CONSTRAINT, 0),
-    ),
+    ((lambda: schemas.ALLOWED_VALUES_CONSTRAINT, 0), (INTEGER_RANGE_CONSTRAINT, 0)),
 )
 
 SCORING_STRATEGY_CONSTRAINTS: StaticSchema = (
@@ -514,6 +541,13 @@ DESCRIBE_FARGATE_PROFILE: StaticOperationSchema = (
     n0,
     _DFPe,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/clusters/{clusterName}/fargate-profiles/{fargateProfileName}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "FargateProfileActive": MappingProxyType(
@@ -586,13 +620,6 @@ DESCRIBE_FARGATE_PROFILE: StaticOperationSchema = (
                         "minDelay": 30,
                     }
                 ),
-            }
-        ),
-        _smith: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/clusters/{clusterName}/fargate-profiles/{fargateProfileName}",
-                "code": 200,
             }
         ),
     },
@@ -923,6 +950,13 @@ DESCRIBE_NODEGROUP: StaticOperationSchema = (
     n0,
     _DNe,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/clusters/{clusterName}/node-groups/{nodegroupName}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "NodegroupActive": MappingProxyType(
@@ -995,13 +1029,6 @@ DESCRIBE_NODEGROUP: StaticOperationSchema = (
                         "minDelay": 30,
                     }
                 ),
-            }
-        ),
-        _smith: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/clusters/{clusterName}/node-groups/{nodegroupName}",
-                "code": 200,
             }
         ),
     },
@@ -1086,6 +1113,9 @@ DESCRIBE_UPDATE: StaticOperationSchema = (
     n0,
     _DU,
     {
+        _smith: MappingProxyType(
+            {"method": "GET", "uri": "/clusters/{name}/updates/{updateId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "CertificateAuthorityUpdateComplete": MappingProxyType(
@@ -1144,9 +1174,6 @@ DESCRIBE_UPDATE: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smith: MappingProxyType(
-            {"method": "GET", "uri": "/clusters/{name}/updates/{updateId}", "code": 200}
         ),
     },
     DESCRIBE_UPDATE_INPUT,
@@ -1601,30 +1628,3 @@ LIST_CLUSTERS: StaticOperationSchema = (
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
     ),
 )
-
-EKS_ANYWHERE_SUBSCRIPTION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _EASS,
-    0,
-    (_CREATING, _ACTIVE, _UPDATING, _EXPIRING, _EXPIRED, _DELETING),
-    (
-        (-1, {_sV: _CREATING}),
-        (-1, {_sV: _ACTIVE}),
-        (-1, {_sV: _UPDATING}),
-        (-1, {_sV: _EXPIRING}),
-        (-1, {_sV: _EXPIRED}),
-        (-1, {_sV: _DELETING}),
-    ),
-)
-
-EKS_ANYWHERE_SUBSCRIPTION_STATUS_VALUES: StaticSchema = (
-    16,
-    n0,
-    _EASSV,
-    0,
-    (_me,),
-    ((EKS_ANYWHERE_SUBSCRIPTION_STATUS, 0),),
-)
-
-LIST_EKS_ANYWHERE_SUBSCRIPTIONS_REQUEST_MAX_RESULTS: StaticSchema = (7, n0, _LEASRMR, 0)

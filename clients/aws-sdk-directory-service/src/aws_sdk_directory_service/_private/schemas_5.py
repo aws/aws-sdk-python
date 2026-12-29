@@ -15,7 +15,6 @@ _SDI = "SharedDirectoryId"
 _sm = "smithy.api#required"
 _SM = "ShareMethod"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#sensitive"
 _SN = "ShareNotes"
 _smit = "smithy.api#output"
 _RI = "RequestId"
@@ -59,6 +58,7 @@ _Li = "Limit"
 _RSa = "RadiusSettings"
 _UT = "UpdateType"
 _OSUS = "OSUpdateSettings"
+_SEIch = "SchemaExtensionsInfo"
 _LTFRI = "ListTagsForResourceInput"
 _cLTFRR = "com.amazonaws.directoryservice#ListTagsForResourceRequest"
 _LTFRO = "ListTagsForResourceOutput"
@@ -192,11 +192,19 @@ _VTO = "VerifyTrustOutput"
 _cVTRo = "com.amazonaws.directoryservice#VerifyTrustResult"
 _VT = "VerifyTrust"
 _D_ = "DirectoryService_20150416"
-_a = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
+_sC = "smithy.protocols#rpcv2Cbor"
+
+SCHEMA_EXTENSIONS_INFO: StaticSchema = (
+    16,
+    n0,
+    _SEIch,
+    0,
+    (_m,),
+    ((lambda: schemas.SCHEMA_EXTENSION_INFO, 0),),
+)
 
 LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
     18,
@@ -1108,10 +1116,7 @@ DIRECTORY_SERVICE_20150416: StaticSchema = (
     n0,
     _D_,
     {
-        _a: MappingProxyType({"name": "ds"}),
-        _sC: None,
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Directory Service",
                 "arnNamespace": "ds",
@@ -1121,8 +1126,10 @@ DIRECTORY_SERVICE_20150416: StaticSchema = (
                 "endpointPrefix": "ds",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://directoryservice.amazonaws.com/doc/2015-04-16/"}
         ),
+        _sC: None,
     },
 )

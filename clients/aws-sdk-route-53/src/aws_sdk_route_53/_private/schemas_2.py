@@ -9,12 +9,16 @@ from . import schemas
 
 n0 = "com.amazonaws.route53"
 _ARS = "AcceleratedRecoveryStatus"
+_ENABLING = "ENABLING"
+_sV = "smithy.api#enumValue"
+_ENABLED = "ENABLED"
+_DISABLING = "DISABLING"
+_DISABLED = "DISABLED"
 _T = "Type"
 _s = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _CI = "ChangeInfo"
 _I = "Id"
@@ -42,6 +46,9 @@ _LS = "LinkedService"
 _HCSS = "HealthCheckSourceStatus"
 _CGh = "ChangeGuardrails"
 _DSe = "DelegationSet"
+_HZFR = "HostedZoneFailureReasons"
+_AR = "AcceleratedRecovery"
+_FS = "FeatureStatus"
 _HZF = "HostedZoneFeatures"
 _PDNSFS = "PublicDNSFallbackStatus"
 _CH = "ChangeHistory"
@@ -188,11 +195,29 @@ _DHZO = "DeleteHostedZoneOutput"
 _cDHZRo = "com.amazonaws.route53#DeleteHostedZoneResponse"
 _HZNE = "HostedZoneNotEmpty"
 _DHZ = "DeleteHostedZone"
-_DKSKIe = "DeleteKeySigningKeyInput"
-_cDKSKRom = "com.amazonaws.route53#DeleteKeySigningKeyRequest"
-_DKSKOe = "DeleteKeySigningKeyOutput"
-_cDKSKRoma = "com.amazonaws.route53#DeleteKeySigningKeyResponse"
-_DKSKe = "DeleteKeySigningKey"
+
+HOSTED_ZONE_FAILURE_REASONS: StaticSchema = (
+    18,
+    n0,
+    _HZFR,
+    0,
+    (_AR,),
+    ((lambda: schemas.FAILURE_REASON, 0),),
+)
+
+FEATURE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _FS,
+    0,
+    (_ENABLED, _DISABLED, _ENABLING, _DISABLING),
+    (
+        (-1, {_sV: _ENABLED}),
+        (-1, {_sV: _DISABLED}),
+        (-1, {_sV: _ENABLING}),
+        (-1, {_sV: _DISABLING}),
+    ),
+)
 
 HOSTED_ZONE_FEATURES: StaticSchema = (
     18,
@@ -202,9 +227,9 @@ HOSTED_ZONE_FEATURES: StaticSchema = (
     (_ARS, _PDNSFS, _CH, _FRa, _CGh),
     (
         (lambda: schemas.ACCELERATED_RECOVERY_STATUS, 0),
-        (lambda: schemas.FEATURE_STATUS, 0),
+        (FEATURE_STATUS, 0),
         (lambda: schemas.CHANGE_HISTORY_FEATURE, 0),
-        (lambda: schemas.HOSTED_ZONE_FAILURE_REASONS, 0),
+        (HOSTED_ZONE_FAILURE_REASONS, 0),
         (lambda: schemas.CHANGE_GUARDRAILS, 0),
     ),
 )
@@ -577,11 +602,11 @@ INVALID_RESOURCE_RECORD_SET_PROTECTION_BATCH: StaticSchema = (
     n0,
     _IRRSPB,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidResourceRecordSetProtectionBatch", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M, _E),
     ((lambda: schemas.ERROR_MESSAGE, 0), (PROTECTION_ERRORS, 1)),
@@ -592,11 +617,11 @@ PROTECTION_ALREADY_EXISTS: StaticSchema = (
     n0,
     _PAE,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "ProtectionAlreadyExists", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_M, _E),
     ((lambda: schemas.ERROR_MESSAGE, 0), (PROTECTION_ERRORS, 1)),
@@ -1191,47 +1216,4 @@ HOSTED_ZONE_NOT_EMPTY: StaticSchema = (
     {_smit: _c, _sE: 400},
     (_m,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-DELETE_KEY_SIGNING_KEY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DKSKIe,
-    {_sSI: _cDKSKRom, _sm: None},
-    (_HZI, _N),
-    ((lambda: schemas.RESOURCE_ID, 9), (lambda: schemas.SIGNING_KEY_NAME, 9)),
-)
-
-DELETE_KEY_SIGNING_KEY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DKSKOe,
-    {_sSI: _cDKSKRoma, _smi: None},
-    (_CI,),
-    ((lambda: schemas.CHANGE_INFO, 1),),
-)
-
-DELETE_KEY_SIGNING_KEY: StaticOperationSchema = (
-    23,
-    n0,
-    _DKSKe,
-    {
-        _smith: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/2013-04-01/keysigningkey/{HostedZoneId}/{Name}",
-                "code": 200,
-            }
-        )
-    },
-    DELETE_KEY_SIGNING_KEY_INPUT,
-    DELETE_KEY_SIGNING_KEY_OUTPUT,
-    (
-        lambda: schemas.CONCURRENT_MODIFICATION,
-        lambda: schemas.INVALID_INPUT,
-        lambda: schemas.INVALID_KEY_SIGNING_KEY_STATUS,
-        lambda: schemas.INVALID_KMS_ARN,
-        lambda: schemas.INVALID_SIGNING_STATUS,
-        lambda: schemas.NO_SUCH_KEY_SIGNING_KEY,
-    ),
 )

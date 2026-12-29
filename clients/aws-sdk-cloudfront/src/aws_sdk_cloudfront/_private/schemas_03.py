@@ -28,7 +28,6 @@ _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _sH = "smithy.api#httpHeader"
@@ -47,6 +46,8 @@ _FCu = "FunctionConfig"
 _Stag = "Stage"
 _CTr = "CreatedTime"
 _DI = "DistributionId"
+_WAC = "WebAclCustomization"
+_Ac = "Action"
 _Cu = "Customizations"
 _WA = "WebAcl"
 _GRe = "GeoRestrictions"
@@ -77,7 +78,23 @@ _Act = "Active"
 _act = "active"
 _In = "Inactive"
 _in = "inactive"
+_SRC = "StatusReasonCode"
+_DCNE = "DomainControlNotEstablished"
+_dcne = "domain-control-not-established"
+_HONCC = "HttpOnlyNoCoveringCertificate"
+_honcc = "http-only-no-covering-certificate"
+_HOETC = "HttpOnlyExpiredTenantCertificate"
+_hoetc = "http-only-expired-tenant-certificate"
+_HOEDC = "HttpOnlyExpiredDistributionCertificate"
+_hoedc = "http-only-expired-distribution-certificate"
+_HDC = "HttpsDistributionCertificate"
+_hdc = "https-distribution-certificate"
+_HTC = "HttpsTenantCertificate"
+_htc = "https-tenant-certificate"
+_NE = "NotEvaluated"
+_ne = "not-evaluated"
 _DR = "DomainResult"
+_SR = "StatusReason"
 _DRL = "DomainResultList"
 _DT = "DistributionTenant"
 _CDTO = "CreateDistributionTenantOutput"
@@ -180,12 +197,15 @@ _S_ = "S3"
 _ISm = "ImportSource"
 _ST = "SourceType"
 _SARN = "SourceARN"
-_CKVSI = "CreateKeyValueStoreInput"
-_cCKVSR = "com.amazonaws.cloudfront#CreateKeyValueStoreRequest"
-_KVS = "KeyValueStore"
-_CKVSO = "CreateKeyValueStoreOutput"
-_cCKVSRo = "com.amazonaws.cloudfront#CreateKeyValueStoreResult"
-_CKVS = "CreateKeyValueStore"
+
+WEB_ACL_CUSTOMIZATION: StaticSchema = (
+    18,
+    n0,
+    _WAC,
+    0,
+    (_Ac, _Ar),
+    ((lambda: schemas.CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
+)
 
 CUSTOMIZATIONS: StaticSchema = (
     18,
@@ -194,7 +214,7 @@ CUSTOMIZATIONS: StaticSchema = (
     0,
     (_WA, _Ce, _GRe),
     (
-        (lambda: schemas.WEB_ACL_CUSTOMIZATION, 0),
+        (WEB_ACL_CUSTOMIZATION, 0),
         (lambda: schemas.CERTIFICATE, 0),
         (lambda: schemas.GEO_RESTRICTION_CUSTOMIZATION, 0),
     ),
@@ -314,13 +334,36 @@ DOMAIN_STATUS: StaticSchema = (
     ((-1, {_sV: _act}), (-1, {_sV: _in})),
 )
 
+STATUS_REASON_CODE: StaticSchema = (
+    14,
+    n0,
+    _SRC,
+    0,
+    (_DCNE, _HONCC, _HOETC, _HOEDC, _HDC, _HTC, _NE),
+    (
+        (-1, {_sV: _dcne}),
+        (-1, {_sV: _honcc}),
+        (-1, {_sV: _hoetc}),
+        (-1, {_sV: _hoedc}),
+        (-1, {_sV: _hdc}),
+        (-1, {_sV: _htc}),
+        (-1, {_sV: _ne}),
+    ),
+)
+
 DOMAIN_RESULT: StaticSchema = (
     18,
     n0,
     _DR,
     0,
-    (_Do, _St, _SO),
-    ((lambda: schemas.STRING, 1), (DOMAIN_STATUS, 0), (SERVE_ON, 0)),
+    (_Do, _St, _SRC, _SR, _SO),
+    (
+        (lambda: schemas.STRING, 1),
+        (DOMAIN_STATUS, 0),
+        (STATUS_REASON_CODE, 0),
+        (lambda: schemas.STRING, 0),
+        (SERVE_ON, 0),
+    ),
 )
 
 DOMAIN_RESULT_LIST: StaticSchema = (16, n0, _DRL, 0, (_m,), ((DOMAIN_RESULT, 0),))
@@ -363,7 +406,7 @@ CREATE_DISTRIBUTION_WITH_TAGS_INPUT: StaticSchema = (
     _CDWTI,
     {_sSI: _cCDWTR, _smit: None},
     (_DCWT,),
-    ((DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _DCWT, _smi: None, _sP: None}),),
+    ((DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _DCWT, _sP: None, _smi: None}),),
 )
 
 CREATE_DISTRIBUTION_WITH_TAGS_OUTPUT: StaticSchema = (
@@ -559,7 +602,7 @@ CREATE_FIELD_LEVEL_ENCRYPTION_CONFIG_INPUT: StaticSchema = (
     _CFLECI,
     {_sSI: _cCFLECR, _smit: None},
     (_FLEC,),
-    ((FIELD_LEVEL_ENCRYPTION_CONFIG, {_sN: _FLEC, _smi: None, _sP: None}),),
+    ((FIELD_LEVEL_ENCRYPTION_CONFIG, {_sN: _FLEC, _sP: None, _smi: None}),),
 )
 
 CREATE_FIELD_LEVEL_ENCRYPTION_CONFIG_OUTPUT: StaticSchema = (
@@ -721,7 +764,7 @@ CREATE_FIELD_LEVEL_ENCRYPTION_PROFILE_INPUT: StaticSchema = (
     _CFLEPI,
     {_sSI: _cCFLEPR, _smit: None},
     (_FLEPC,),
-    ((FIELD_LEVEL_ENCRYPTION_PROFILE_CONFIG, {_sN: _FLEPC, _smi: None, _sP: None}),),
+    ((FIELD_LEVEL_ENCRYPTION_PROFILE_CONFIG, {_sN: _FLEPC, _sP: None, _smi: None}),),
 )
 
 CREATE_FIELD_LEVEL_ENCRYPTION_PROFILE_OUTPUT: StaticSchema = (
@@ -959,7 +1002,7 @@ CREATE_INVALIDATION_INPUT: StaticSchema = (
     (_DI, _IBn),
     (
         (lambda: schemas.STRING, 9),
-        (INVALIDATION_BATCH, {_sN: _IBn, _smi: None, _sP: None}),
+        (INVALIDATION_BATCH, {_sN: _IBn, _sP: None, _smi: None}),
     ),
 )
 
@@ -1029,7 +1072,7 @@ CREATE_INVALIDATION_FOR_DISTRIBUTION_TENANT_INPUT: StaticSchema = (
     (_Id, _IBn),
     (
         (lambda: schemas.STRING, 9),
-        (INVALIDATION_BATCH, {_sN: _IBn, _smi: None, _sP: None}),
+        (INVALIDATION_BATCH, {_sN: _IBn, _sP: None, _smi: None}),
     ),
 )
 
@@ -1092,7 +1135,7 @@ CREATE_KEY_GROUP_INPUT: StaticSchema = (
     _CKGI,
     {_sSI: _cCKGR, _smit: None},
     (_KGC,),
-    ((KEY_GROUP_CONFIG, {_sN: _KGC, _smi: None, _sP: None}),),
+    ((KEY_GROUP_CONFIG, {_sN: _KGC, _sP: None, _smi: None}),),
 )
 
 CREATE_KEY_GROUP_OUTPUT: StaticSchema = (
@@ -1176,52 +1219,4 @@ IMPORT_SOURCE: StaticSchema = (
     0,
     (_ST, _SARN),
     ((IMPORT_SOURCE_TYPE, 1), (lambda: schemas.STRING, 1)),
-)
-
-CREATE_KEY_VALUE_STORE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CKVSI,
-    {_sSI: _cCKVSR, _smit: None},
-    (_N, _Comm, _ISm, _Tag),
-    (
-        (lambda: schemas.KEY_VALUE_STORE_NAME, 1),
-        (lambda: schemas.KEY_VALUE_STORE_COMMENT, 0),
-        (IMPORT_SOURCE, 0),
-        (lambda: schemas.TAGS, 0),
-    ),
-)
-
-CREATE_KEY_VALUE_STORE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CKVSO,
-    {_sSI: _cCKVSRo, _smith: None},
-    (_KVS, _ET, _L),
-    (
-        (lambda: schemas.KEY_VALUE_STORE, 16),
-        (lambda: schemas.STRING, {_sH: _ET}),
-        (lambda: schemas.STRING, {_sH: _L}),
-    ),
-)
-
-CREATE_KEY_VALUE_STORE: StaticOperationSchema = (
-    23,
-    n0,
-    _CKVS,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/2020-05-31/key-value-store", "code": 201}
-        )
-    },
-    CREATE_KEY_VALUE_STORE_INPUT,
-    CREATE_KEY_VALUE_STORE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.ENTITY_ALREADY_EXISTS,
-        lambda: schemas.ENTITY_LIMIT_EXCEEDED,
-        lambda: schemas.ENTITY_SIZE_LIMIT_EXCEEDED,
-        lambda: schemas.INVALID_ARGUMENT,
-        lambda: schemas.UNSUPPORTED_OPERATION,
-    ),
 )

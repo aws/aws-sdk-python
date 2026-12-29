@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -211,8 +209,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CREATE_INDEX",
     "CREATE_VECTOR_BUCKET",
@@ -239,28 +238,117 @@ _operation_names = (
     "UPDATE_INDEX_MODE",
     "UPDATE_METADATA_CONFIGURATION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "AnalyzerStatus",
+    "Bm25Score",
+    "ConflictException",
+    "CreateIndexInput",
+    "CreateIndexOutput",
+    "CreateVectorBucketInput",
+    "CreateVectorBucketOutput",
+    "DataType",
+    "DeleteIndexInput",
+    "DeleteIndexOutput",
+    "DeleteVectorBucketInput",
+    "DeleteVectorBucketOutput",
+    "DeleteVectorBucketPolicyInput",
+    "DeleteVectorBucketPolicyOutput",
+    "DeleteVectorsInput",
+    "DeleteVectorsOutput",
+    "DistanceMetric",
+    "EncryptionConfiguration",
+    "GetIndexInput",
+    "GetIndexOutput",
+    "GetOutputVector",
+    "GetVectorBucketInput",
+    "GetVectorBucketLoggingInput",
+    "GetVectorBucketLoggingOutput",
+    "GetVectorBucketOutput",
+    "GetVectorBucketPolicyInput",
+    "GetVectorBucketPolicyOutput",
+    "GetVectorsInput",
+    "GetVectorsOutput",
+    "Index",
+    "IndexMode",
+    "IndexSummary",
+    "InternalServerException",
+    "KmsDisabledException",
+    "KmsInvalidKeyUsageException",
+    "KmsInvalidStateException",
+    "KmsNotFoundException",
+    "LanguageCode",
+    "ListIndexesInput",
+    "ListIndexesOutput",
+    "ListOutputVector",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListVectorBucketsInput",
+    "ListVectorBucketsOutput",
+    "ListVectorsInput",
+    "ListVectorsOutput",
+    "LoggingEnabled",
+    "MetadataConfiguration",
+    "MetadataConfigurationAdd",
+    "MetadataConfigurationDelete",
+    "NotFoundException",
+    "PartitionDateSource",
+    "PartitionedPrefix",
+    "PutInputVector",
+    "PutVectorBucketDefaultIndexModeInput",
+    "PutVectorBucketDefaultIndexModeOutput",
+    "PutVectorBucketLoggingInput",
+    "PutVectorBucketLoggingOutput",
+    "PutVectorBucketPolicyInput",
+    "PutVectorBucketPolicyOutput",
+    "PutVectorsInput",
+    "PutVectorsOutput",
+    "QueryOutputVector",
+    "QueryScores",
+    "QueryText",
+    "QueryVectorsInput",
+    "QueryVectorsOutput",
+    "RequestTimeoutException",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "SseType",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetObjectKeyFormat",
+    "TextSearchConfiguration",
+    "TextSearchConfigurationKey",
+    "TooManyRequestsException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateIndexModeInput",
+    "UpdateIndexModeOutput",
+    "UpdateMetadataConfigurationInput",
+    "UpdateMetadataConfigurationOutput",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VectorBucket",
+    "VectorBucketLoggingStatus",
+    "VectorBucketSummary",
+    "VectorData",
+    "VectorDataFloat32",
+    "VectorDataUnknown",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["CREATE_INDEX"] = (
@@ -443,86 +531,6 @@ _operation_data["LIST_INDEXES"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["UPDATE_INDEX_MODE"] = (
-    "UPDATE_INDEX_MODE",
-    (
-        "com.amazonaws.s3vectors#NotFoundException",
-        "com.amazonaws.s3vectors#ServiceUnavailableException",
-        "com.amazonaws.s3vectors#AccessDeniedException",
-        "com.amazonaws.s3vectors#InternalServerException",
-        "com.amazonaws.s3vectors#RequestTimeoutException",
-        "com.amazonaws.s3vectors#TooManyRequestsException",
-        "com.amazonaws.s3vectors#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_METADATA_CONFIGURATION"] = (
-    "UPDATE_METADATA_CONFIGURATION",
-    (
-        "com.amazonaws.s3vectors#ConflictException",
-        "com.amazonaws.s3vectors#NotFoundException",
-        "com.amazonaws.s3vectors#ServiceUnavailableException",
-        "com.amazonaws.s3vectors#AccessDeniedException",
-        "com.amazonaws.s3vectors#InternalServerException",
-        "com.amazonaws.s3vectors#RequestTimeoutException",
-        "com.amazonaws.s3vectors#TooManyRequestsException",
-        "com.amazonaws.s3vectors#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_VECTORS"] = (
-    "LIST_VECTORS",
-    (
-        "com.amazonaws.s3vectors#AccessDeniedException",
-        "com.amazonaws.s3vectors#NotFoundException",
-        "com.amazonaws.s3vectors#ServiceUnavailableException",
-        "com.amazonaws.s3vectors#InternalServerException",
-        "com.amazonaws.s3vectors#RequestTimeoutException",
-        "com.amazonaws.s3vectors#TooManyRequestsException",
-        "com.amazonaws.s3vectors#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["PUT_VECTORS"] = (
-    "PUT_VECTORS",
-    (
-        "com.amazonaws.s3vectors#AccessDeniedException",
-        "com.amazonaws.s3vectors#KmsDisabledException",
-        "com.amazonaws.s3vectors#KmsInvalidKeyUsageException",
-        "com.amazonaws.s3vectors#KmsInvalidStateException",
-        "com.amazonaws.s3vectors#KmsNotFoundException",
-        "com.amazonaws.s3vectors#NotFoundException",
-        "com.amazonaws.s3vectors#ServiceQuotaExceededException",
-        "com.amazonaws.s3vectors#ServiceUnavailableException",
-        "com.amazonaws.s3vectors#InternalServerException",
-        "com.amazonaws.s3vectors#RequestTimeoutException",
-        "com.amazonaws.s3vectors#TooManyRequestsException",
-        "com.amazonaws.s3vectors#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["QUERY_VECTORS"] = (
-    "QUERY_VECTORS",
-    (
-        "com.amazonaws.s3vectors#KmsDisabledException",
-        "com.amazonaws.s3vectors#KmsInvalidKeyUsageException",
-        "com.amazonaws.s3vectors#KmsInvalidStateException",
-        "com.amazonaws.s3vectors#KmsNotFoundException",
-        "com.amazonaws.s3vectors#NotFoundException",
-        "com.amazonaws.s3vectors#ServiceUnavailableException",
-        "com.amazonaws.s3vectors#AccessDeniedException",
-        "com.amazonaws.s3vectors#InternalServerException",
-        "com.amazonaws.s3vectors#RequestTimeoutException",
-        "com.amazonaws.s3vectors#TooManyRequestsException",
-        "com.amazonaws.s3vectors#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["LIST_TAGS_FOR_RESOURCE"] = (
     "LIST_TAGS_FOR_RESOURCE",
     (
@@ -542,6 +550,20 @@ _operation_data["LIST_VECTOR_BUCKETS"] = (
     (
         "com.amazonaws.s3vectors#ServiceUnavailableException",
         "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#InternalServerException",
+        "com.amazonaws.s3vectors#RequestTimeoutException",
+        "com.amazonaws.s3vectors#TooManyRequestsException",
+        "com.amazonaws.s3vectors#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_VECTORS"] = (
+    "LIST_VECTORS",
+    (
+        "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#NotFoundException",
+        "com.amazonaws.s3vectors#ServiceUnavailableException",
         "com.amazonaws.s3vectors#InternalServerException",
         "com.amazonaws.s3vectors#RequestTimeoutException",
         "com.amazonaws.s3vectors#TooManyRequestsException",
@@ -593,6 +615,43 @@ _operation_data["PUT_VECTOR_BUCKET_POLICY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["PUT_VECTORS"] = (
+    "PUT_VECTORS",
+    (
+        "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#KmsDisabledException",
+        "com.amazonaws.s3vectors#KmsInvalidKeyUsageException",
+        "com.amazonaws.s3vectors#KmsInvalidStateException",
+        "com.amazonaws.s3vectors#KmsNotFoundException",
+        "com.amazonaws.s3vectors#NotFoundException",
+        "com.amazonaws.s3vectors#ServiceQuotaExceededException",
+        "com.amazonaws.s3vectors#ServiceUnavailableException",
+        "com.amazonaws.s3vectors#InternalServerException",
+        "com.amazonaws.s3vectors#RequestTimeoutException",
+        "com.amazonaws.s3vectors#TooManyRequestsException",
+        "com.amazonaws.s3vectors#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["QUERY_VECTORS"] = (
+    "QUERY_VECTORS",
+    (
+        "com.amazonaws.s3vectors#KmsDisabledException",
+        "com.amazonaws.s3vectors#KmsInvalidKeyUsageException",
+        "com.amazonaws.s3vectors#KmsInvalidStateException",
+        "com.amazonaws.s3vectors#KmsNotFoundException",
+        "com.amazonaws.s3vectors#NotFoundException",
+        "com.amazonaws.s3vectors#ServiceUnavailableException",
+        "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#InternalServerException",
+        "com.amazonaws.s3vectors#RequestTimeoutException",
+        "com.amazonaws.s3vectors#TooManyRequestsException",
+        "com.amazonaws.s3vectors#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["TAG_RESOURCE"] = (
     "TAG_RESOURCE",
     (
@@ -610,6 +669,35 @@ _operation_data["TAG_RESOURCE"] = (
 
 _operation_data["UNTAG_RESOURCE"] = (
     "UNTAG_RESOURCE",
+    (
+        "com.amazonaws.s3vectors#ConflictException",
+        "com.amazonaws.s3vectors#NotFoundException",
+        "com.amazonaws.s3vectors#ServiceUnavailableException",
+        "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#InternalServerException",
+        "com.amazonaws.s3vectors#RequestTimeoutException",
+        "com.amazonaws.s3vectors#TooManyRequestsException",
+        "com.amazonaws.s3vectors#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_INDEX_MODE"] = (
+    "UPDATE_INDEX_MODE",
+    (
+        "com.amazonaws.s3vectors#NotFoundException",
+        "com.amazonaws.s3vectors#ServiceUnavailableException",
+        "com.amazonaws.s3vectors#AccessDeniedException",
+        "com.amazonaws.s3vectors#InternalServerException",
+        "com.amazonaws.s3vectors#RequestTimeoutException",
+        "com.amazonaws.s3vectors#TooManyRequestsException",
+        "com.amazonaws.s3vectors#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_METADATA_CONFIGURATION"] = (
+    "UPDATE_METADATA_CONFIGURATION",
     (
         "com.amazonaws.s3vectors#ConflictException",
         "com.amazonaws.s3vectors#NotFoundException",

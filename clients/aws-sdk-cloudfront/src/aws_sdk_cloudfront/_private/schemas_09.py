@@ -18,7 +18,6 @@ _Me = "Message"
 _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
-_KG = "KeyGroup"
 _E = "Enabled"
 _A = "Aliases"
 _IAT = "IpAddressType"
@@ -36,7 +35,6 @@ _MI = "MaxItems"
 _IT = "IsTruncated"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -52,7 +50,6 @@ _CPa = "CachePolicy"
 _ma = "managed"
 _cu = "custom"
 _T = "Type"
-_smithya = "smithy.api#sensitive"
 _DN = "DomainName"
 _PC = "PriceClass"
 _ARN = "ARN"
@@ -229,22 +226,13 @@ NO_SUCH_RESOURCE: StaticSchema = (
     ((lambda: schemas.STRING, 0),),
 )
 
-KEY_GROUP_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _KGS,
-    0,
-    (_KG,),
-    ((lambda: schemas.KEY_GROUP, 1),),
-)
-
 KEY_GROUP_SUMMARY_LIST: StaticSchema = (
     16,
     n0,
     _KGSL,
     0,
     (_m,),
-    ((KEY_GROUP_SUMMARY, {_sN: _KGS}),),
+    ((lambda: schemas.KEY_GROUP_SUMMARY, {_sN: _KGS}),),
 )
 
 KEY_GROUP_LIST: StaticSchema = (
@@ -1088,7 +1076,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     (_Res, _Tag),
     (
         (RESOURCE_ARN, {_sQ: _Res, _smi: None}),
-        (lambda: schemas.TAGS, {_sN: _Tag, _smi: None, _sP: None}),
+        (lambda: schemas.TAGS, {_sN: _Tag, _sP: None, _smi: None}),
     ),
 )
 
@@ -1273,7 +1261,7 @@ UNTAG_RESOURCE_INPUT: StaticSchema = (
     (_Res, _TKa),
     (
         (RESOURCE_ARN, {_sQ: _Res, _smi: None}),
-        (TAG_KEYS, {_sN: _TKa, _smi: None, _sP: None}),
+        (TAG_KEYS, {_sN: _TKa, _sP: None, _smi: None}),
     ),
 )
 
@@ -1353,7 +1341,7 @@ UPDATE_CACHE_POLICY_INPUT: StaticSchema = (
     {_sSI: _cUCPR, _smit: None},
     (_CPC, _Id, _IM),
     (
-        (lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _smi: None, _sP: None}),
+        (lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _sP: None, _smi: None}),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
     ),

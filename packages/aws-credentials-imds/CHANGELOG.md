@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6.3
+
+### Enhancements
+* IMDS credentials now include the account ID when IMDS returns it. This can change the endpoint host for services that support account ID based endpoints, such as DynamoDB and Kinesis. To opt out, set `account_id_endpoint_mode` to `disabled`.
+
+### Dependencies
+* Bump `smithy-core` from `~=0.15.0` to `~=0.16.0`.
+* Bump `smithy-aws-core` from `~=0.18.0` to `~=0.19.0`.
+* Bump `smithy-http` from `~=0.12.0` to `~=0.13.0`.
+
 ## v0.6.2
 
 ### Enhancements

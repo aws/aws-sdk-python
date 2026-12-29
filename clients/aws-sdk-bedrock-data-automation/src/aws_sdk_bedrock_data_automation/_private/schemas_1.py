@@ -10,8 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockdataautomation"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sO = "s3Object"
 _sV = "smithy.api#enumValue"
 _smit = "smithy.api#output"
@@ -24,14 +22,12 @@ _kKI = "kmsKeyId"
 _kEC = "kmsEncryptionContext"
 _eC = "encryptionConfiguration"
 _t = "tags"
-_smithy = "smithy.api#sensitive"
 _DOCUMENT = "DOCUMENT"
 _IMAGE = "IMAGE"
 _AUDIO = "AUDIO"
 _VIDEO = "VIDEO"
 _bS = "blueprintStage"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _cTr = "creationTime"
 _bV = "blueprintVersion"
 _ALL = "ALL"
@@ -46,7 +42,6 @@ _oTp = "operationType"
 _jS = "jobStatus"
 _cTo = "completionTime"
 _EN = "EN"
-_UEIp = "UpsertEntitiesInfo"
 _IPnl = "InlinePayload"
 _uEI = "upsertEntitiesInfo"
 _dEI = "deleteEntitiesInfo"
@@ -237,15 +232,7 @@ _ASGFT = "AudioStandardGenerativeFieldType"
 _AS = "AUDIO_SUMMARY"
 _IAB = "IAB"
 _TS = "TOPIC_SUMMARY"
-
-UPSERT_ENTITIES_INFO: StaticSchema = (
-    16,
-    n0,
-    _UEIp,
-    0,
-    (_me,),
-    ((lambda: schemas.UPSERT_ENTITY_INFO, 0),),
-)
+_ASGFTu = "AudioStandardGenerativeFieldTypes"
 
 INLINE_PAYLOAD: StaticSchema = (
     19,
@@ -253,7 +240,10 @@ INLINE_PAYLOAD: StaticSchema = (
     _IPnl,
     0,
     (_uEI, _dEI),
-    ((UPSERT_ENTITIES_INFO, 0), (lambda: schemas.DELETE_ENTITIES_INFO, 0)),
+    (
+        (lambda: schemas.UPSERT_ENTITIES_INFO, 0),
+        (lambda: schemas.DELETE_ENTITIES_INFO, 0),
+    ),
 )
 
 INPUT_CONFIGURATION: StaticSchema = (
@@ -1137,4 +1127,13 @@ AUDIO_STANDARD_GENERATIVE_FIELD_TYPE: StaticSchema = (
     0,
     (_AS, _IAB, _TS),
     ((-1, {_sV: _AS}), (-1, {_sV: _IAB}), (-1, {_sV: _TS})),
+)
+
+AUDIO_STANDARD_GENERATIVE_FIELD_TYPES: StaticSchema = (
+    16,
+    n0,
+    _ASGFTu,
+    0,
+    (_me,),
+    ((AUDIO_STANDARD_GENERATIVE_FIELD_TYPE, 0),),
 )

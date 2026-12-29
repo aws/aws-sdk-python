@@ -35,18 +35,16 @@ class Tag(_SerdeShape):
     key: str
     """
     Required name of the tag. The string value can be Unicode characters and
-    cannot be prefixed with \"aws:\". The string can contain only the set of
-    Unicode letters, digits, white-space, '_', '.', '/', '=',
-    '+', '-', ':', '@'(Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    cannot be prefixed with "aws:". The string can contain only the set of
+    Unicode letters, digits, white-space, '_', '.', '/', '=', '+', '-', ':',
+    '@'(Java regex: "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
     value: str
     """
     The optional value of the tag. The string value can be Unicode
     characters. The string can contain only the set of Unicode letters,
-    digits, white-space, '_', '.', '/', '=', '+', '-', ':',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    digits, white-space, '_', '.', '/', '=', '+', '-', ':', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
 
 class TagDict(TypedDict, total=False):
@@ -55,18 +53,16 @@ class TagDict(TypedDict, total=False):
     key: Required[str]
     """
     Required name of the tag. The string value can be Unicode characters and
-    cannot be prefixed with \"aws:\". The string can contain only the set of
-    Unicode letters, digits, white-space, '_', '.', '/', '=',
-    '+', '-', ':', '@'(Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    cannot be prefixed with "aws:". The string can contain only the set of
+    Unicode letters, digits, white-space, '_', '.', '/', '=', '+', '-', ':',
+    '@'(Java regex: "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
     value: Required[str]
     """
     The optional value of the tag. The string value can be Unicode
     characters. The string can contain only the set of Unicode letters,
-    digits, white-space, '_', '.', '/', '=', '+', '-', ':',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    digits, white-space, '_', '.', '/', '=', '+', '-', ':', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
 
 @dataclass(kw_only=True)
@@ -382,7 +378,7 @@ class UpdateHybridADInput(_SerdeShape):
     Manager. We use these credentials once during recovery and don't store
     them.
 
-    If your hybrid directory administrator account exists, then you don't
+    If your hybrid directory administrator account exists, then you don’t
     need to use `HybridAdministratorAccountUpdate`, even if you have updated
     your self-managed AD administrator user.
     """
@@ -412,7 +408,7 @@ class UpdateHybridADInputDict(TypedDict, total=False):
     Manager. We use these credentials once during recovery and don't store
     them.
 
-    If your hybrid directory administrator account exists, then you don't
+    If your hybrid directory administrator account exists, then you don’t
     need to use `HybridAdministratorAccountUpdate`, even if you have updated
     your self-managed AD administrator user.
     """

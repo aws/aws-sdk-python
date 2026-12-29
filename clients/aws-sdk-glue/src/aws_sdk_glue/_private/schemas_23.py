@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _NP = "NotificationProperty"
@@ -18,7 +17,6 @@ _JN = "JobName"
 _SC = "SecurityConfiguration"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#required"
 _Ag = "Aggregate"
 _N = "Name"
 _I = "Inputs"
@@ -290,9 +288,8 @@ _Jo = "Job"
 _JU = "JobUpdate"
 _JL = "JobList"
 _AWSG = "AWSGlue"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 
 UPDATE_PARTITION_INPUT: StaticSchema = (
     18,
@@ -1214,9 +1211,7 @@ AWS_GLUE: StaticSchema = (
     n0,
     _AWSG,
     {
-        _aw: MappingProxyType({"name": "glue"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Glue",
                 "arnNamespace": "glue",
@@ -1225,5 +1220,6 @@ AWS_GLUE: StaticSchema = (
                 "endpointPrefix": "glue",
             }
         ),
+        _a_: None,
     },
 )

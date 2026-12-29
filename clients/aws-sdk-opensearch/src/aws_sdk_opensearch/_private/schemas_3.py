@@ -12,8 +12,6 @@ _m = "member"
 _CI = "ConnectionId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _CM = "ConnectionMode"
 _sV = "smithy.api#enumValue"
 _PA = "PENDING_ACCEPTANCE"
@@ -93,6 +91,9 @@ _VF = "VALIDATION_FAILED"
 _CPD = "ChangeProgressDetails"
 _DIo = "DomainId"
 _UPDATING = "UPDATING"
+_PVT = "PropertyValueType"
+_PT_ = "PLAIN_TEXT"
+_SJ = "STRINGIFIED_JSON"
 _MP = "ModifyingProperties"
 _PVe = "PendingValue"
 _VTa = "ValueType"
@@ -269,6 +270,15 @@ _CMo = "CommitMessage"
 
 KMS_KEY_ID: StaticSchema = (3, n0, _KKI, 0)
 
+PROPERTY_VALUE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PVT,
+    0,
+    (_PT_, _SJ),
+    ((-1, {_sV: _PT_}), (-1, {_sV: _SJ})),
+)
+
 MODIFYING_PROPERTIES: StaticSchema = (
     18,
     n0,
@@ -279,7 +289,7 @@ MODIFYING_PROPERTIES: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.PROPERTY_VALUE_TYPE, 0),
+        (PROPERTY_VALUE_TYPE, 0),
     ),
 )
 

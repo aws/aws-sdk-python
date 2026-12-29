@@ -1410,16 +1410,13 @@ class LoopFlowNodeConfiguration(_SerdeShape):
 
     - `Loop` - The container node that holds the loop's flow definition.
       This node encompasses the entire loop structure.
-
     - `LoopInput` - The entry point node for the loop. This node receives
       inputs from nodes outside the loop and from previous loop iterations.
-
     - Body nodes - The processing nodes that execute within each loop
       iteration. These can be nodes for handling data in your flow, such as
       a prompt or Lambda function nodes. Some node types aren't supported
       inside a DoWhile loop body. For more information, see
-      [LoopIncompatibleNodeTypeFlowValidationDetails](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_LoopIncompatibleNodeTypeFlowValidationDetails.html).
-
+    [LoopIncompatibleNodeTypeFlowValidationDetails](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_LoopIncompatibleNodeTypeFlowValidationDetails.html).
     - `LoopController` - The node that evaluates whether the loop should
       continue or exit based on a condition.
 
@@ -1762,9 +1759,8 @@ class MetadataConfiguration(_SerdeShape):
     """
     Specifies whether the custom metadata field is searchable. Valid values:
 
-    - `ENABLED` -- The field is searchable.
-
-    - `DISABLED` -- The field is not searchable.
+    - `ENABLED` – The field is searchable.
+    - `DISABLED` – The field is not searchable.
     """
 
 class MetadataConfigurationDict(TypedDict, total=False):
@@ -1781,9 +1777,8 @@ class MetadataConfigurationDict(TypedDict, total=False):
     """
     Specifies whether the custom metadata field is searchable. Valid values:
 
-    - `ENABLED` -- The field is searchable.
-
-    - `DISABLED` -- The field is not searchable.
+    - `ENABLED` – The field is searchable.
+    - `DISABLED` – The field is not searchable.
     """
 
 @dataclass(kw_only=True)
@@ -2345,10 +2340,7 @@ class OrchestrationExecutorLambdaDict(TypedDict):
     """
 
 OrchestrationExecutorDict = Union[OrchestrationExecutorLambdaDict]
-"""
-Dictionary form of `OrchestrationExecutor`, setting exactly one
-variant.
-"""
+"""Dictionary form of `OrchestrationExecutor`, setting exactly one variant."""
 
 class OrchestrationType(UnknownEnumMixin, StrEnum):
     DEFAULT = "DEFAULT"
@@ -2373,19 +2365,15 @@ class ParameterDetail(_SerdeShape):
     This data type is used in the following API operations:
 
     - [CreateAgentActionGroup
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
     - [CreateAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
     - [UpdateAgentActionGroup
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
     - [UpdateAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
     - [GetAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
     """
 
     description: str | None = ...
@@ -2429,9 +2417,9 @@ class ParsingConfiguration(_SerdeShape):
     source](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html).
 
     Note:
-        If you specify `BEDROCK_DATA_AUTOMATION` or `BEDROCK_FOUNDATION_MODEL`
-        and it fails to parse a file, the Amazon Bedrock default parser will be
-        used instead.
+        If you specify `BEDROCK_DATA_AUTOMATION` or
+        `BEDROCK_FOUNDATION_MODEL` and it fails to parse a file, the Amazon
+        Bedrock default parser will be used instead.
     """
 
     parsing_strategy: str
@@ -2445,7 +2433,6 @@ class ParsingConfiguration(_SerdeShape):
       specify `MULTI_MODAL_EMBEDDINGS`. With this strategy, files are sent
       directly to the embedding model instead of being parsed into text.
       This is the only strategy that is supported for these knowledge bases.
-
     - Otherwise, specify `SMART_PARSING`.
 
     For more information, see [Customize ingestion for managed knowledge
@@ -2482,7 +2469,6 @@ class ParsingConfigurationDict(TypedDict, total=False):
       specify `MULTI_MODAL_EMBEDDINGS`. With this strategy, files are sent
       directly to the embedding model instead of being parsed into text.
       This is the only strategy that is supported for these knowledge bases.
-
     - Otherwise, specify `SMART_PARSING`.
 
     For more information, see [Customize ingestion for managed knowledge
@@ -2545,14 +2531,14 @@ class PatternObjectFilter(_SerdeShape):
     A list of one or more inclusion regular expression patterns to include
     certain object types that adhere to the pattern. If you specify an
     inclusion and exclusion filter/pattern and both match a document, the
-    exclusion filter takes precedence and the document isn't crawled.
+    exclusion filter takes precedence and the document isn’t crawled.
     """
     exclusion_filters: list[str] | None = ...
     """
     A list of one or more exclusion regular expression patterns to exclude
     certain object types that adhere to the pattern. If you specify an
     inclusion and exclusion filter/pattern and both match a document, the
-    exclusion filter takes precedence and the document isn't crawled.
+    exclusion filter takes precedence and the document isn’t crawled.
     """
 
 class PatternObjectFilterDict(TypedDict, total=False):
@@ -2565,14 +2551,14 @@ class PatternObjectFilterDict(TypedDict, total=False):
     A list of one or more inclusion regular expression patterns to include
     certain object types that adhere to the pattern. If you specify an
     inclusion and exclusion filter/pattern and both match a document, the
-    exclusion filter takes precedence and the document isn't crawled.
+    exclusion filter takes precedence and the document isn’t crawled.
     """
     exclusion_filters: Sequence[str] | None
     """
     A list of one or more exclusion regular expression patterns to exclude
     certain object types that adhere to the pattern. If you specify an
     inclusion and exclusion filter/pattern and both match a document, the
-    exclusion filter takes precedence and the document isn't crawled.
+    exclusion filter takes precedence and the document isn’t crawled.
     """
 
 @dataclass(kw_only=True)
@@ -2812,13 +2798,10 @@ class PromptConfiguration(_SerdeShape):
     the `promptType`. If you set this value to `DISABLED`, the agent skips
     that step. The default state for each `promptType` is as follows.
 
-    - `PRE_PROCESSING` -- `DISABLED`
-
-    - `ORCHESTRATION` -- `ENABLED`
-
-    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` -- `ENABLED`
-
-    - `POST_PROCESSING` -- `DISABLED`
+    - `PRE_PROCESSING` – `DISABLED`
+    - `ORCHESTRATION` – `ENABLED`
+    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` – `ENABLED`
+    - `POST_PROCESSING` – `DISABLED`
     """
     base_prompt_template: str | None = ...
     """
@@ -2880,13 +2863,10 @@ class PromptConfigurationDict(TypedDict, total=False):
     the `promptType`. If you set this value to `DISABLED`, the agent skips
     that step. The default state for each `promptType` is as follows.
 
-    - `PRE_PROCESSING` -- `DISABLED`
-
-    - `ORCHESTRATION` -- `ENABLED`
-
-    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` -- `ENABLED`
-
-    - `POST_PROCESSING` -- `DISABLED`
+    - `PRE_PROCESSING` – `DISABLED`
+    - `ORCHESTRATION` – `ENABLED`
+    - `KNOWLEDGE_BASE_RESPONSE_GENERATION` – `ENABLED`
+    - `POST_PROCESSING` – `DISABLED`
     """
     base_prompt_template: str | None
     """
@@ -3087,8 +3067,8 @@ PromptFlowNodeSourceConfigurationDict = Union[
     | PromptFlowNodeSourceConfigurationInlineDict
 ]
 """
-Dictionary form of `PromptFlowNodeSourceConfiguration`, setting
-exactly one variant.
+Dictionary form of `PromptFlowNodeSourceConfiguration`, setting exactly
+one variant.
 """
 
 @dataclass
@@ -3299,7 +3279,7 @@ class PromptSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListPrompts
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListPrompts.html#API_agent_ListPrompts_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListPrompts.html#API_agent_ListPrompts_ResponseSyntax)
     """
 
     name: str
@@ -3948,7 +3928,10 @@ class RedshiftQueryEngineAwsDataCatalogStorageConfiguration(_SerdeShape):
     """A list of names of the tables to use."""
 
 class RedshiftQueryEngineAwsDataCatalogStorageConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RedshiftQueryEngineAwsDataCatalogStorageConfiguration`."""
+    """
+    Dictionary form of
+    `RedshiftQueryEngineAwsDataCatalogStorageConfiguration`.
+    """
 
     table_names: Required[Sequence[str]]
     """A list of names of the tables to use."""
@@ -4332,15 +4315,13 @@ class RetrievalInstructionFailureReason(_SerdeShape):
     Stable, machine-readable classification by fault attribution. Valid
     values:
 
-    - CONTENT_REJECTED -- The review rejected the named field's content;
+    - CONTENT_REJECTED – The review rejected the named field's content;
       revise the text and resubmit.
-
-    - CLIENT_ERROR -- The review could not run for a customer-side reason,
+    - CLIENT_ERROR – The review could not run for a customer-side reason,
       for example the customer managed AWS KMS key could not be used; fix
       the configuration and resubmit.
-
-    - INTERNAL_ERROR -- The review could not complete due to a service
-      fault; retry the create or update.
+    - INTERNAL_ERROR – The review could not complete due to a service fault;
+      retry the create or update.
 
     New values may be added over time; your client should tolerate values it
     does not recognize and treat them as a failure.
@@ -4365,13 +4346,10 @@ class RetrievalInstructionFieldName(UnknownEnumMixin, StrEnum):
     """
     Identifies one field of RetrievalInstructionContent:
 
-    - RETRIEVAL_GUIDANCE -- retrievalGuidance
-
-    - PERSONA -- persona
-
-    - ANSWER_FORMAT -- answerFormat
-
-    - ANSWER_POLICY -- answerPolicy
+    - RETRIEVAL_GUIDANCE – retrievalGuidance
+    - PERSONA – persona
+    - ANSWER_FORMAT – answerFormat
+    - ANSWER_POLICY – answerPolicy
     """
 
     RETRIEVAL_GUIDANCE = "RETRIEVAL_GUIDANCE"
@@ -5846,10 +5824,7 @@ TrustedIdentitySourceDict = Union[
     TrustedIdentitySourceIdentityStoreArnDict
     | TrustedIdentitySourceIdentityProviderArnDict
 ]
-"""
-Dictionary form of `TrustedIdentitySource`, setting exactly one
-variant.
-"""
+"""Dictionary form of `TrustedIdentitySource`, setting exactly one variant."""
 
 class Type(UnknownEnumMixin, StrEnum):
     STRING = "string"
@@ -6019,21 +5994,20 @@ class UpdateAgentActionGroupInput(_SerdeShape):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
 
@@ -6050,10 +6024,10 @@ class UpdateAgentActionGroupInput(_SerdeShape):
 
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
-        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more
-        information, see [Configure an Amazon Bedrock Agent to complete tasks
-        with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For
+        more information, see [Configure an Amazon Bedrock Agent to complete
+        tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
     """
     action_group_executor: ActionGroupExecutor | None = ...
     """
@@ -6112,21 +6086,20 @@ class UpdateAgentActionGroupInputDict(TypedDict, total=False):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
 
@@ -6143,10 +6116,10 @@ class UpdateAgentActionGroupInputDict(TypedDict, total=False):
 
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
-        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more
-        information, see [Configure an Amazon Bedrock Agent to complete tasks
-        with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For
+        more information, see [Configure an Amazon Bedrock Agent to complete
+        tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
     """
     action_group_executor: ActionGroupExecutor | ActionGroupExecutorDict | None
     """
@@ -6327,32 +6300,28 @@ class UpdateAgentInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     description: str | None = ...
@@ -6422,32 +6391,28 @@ class UpdateAgentInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     description: str | None

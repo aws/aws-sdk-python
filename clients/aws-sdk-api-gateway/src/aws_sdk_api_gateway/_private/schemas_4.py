@@ -10,8 +10,8 @@ from . import schemas
 n0 = "com.amazonaws.apigateway"
 _sV = "smithy.api#enumValue"
 _f = "format"
-_m = "member"
 _s = "smithy.api#default"
+_m = "member"
 _k = "key"
 _v = "value"
 _i = "id"
@@ -111,9 +111,7 @@ _it = "items"
 _sNm = "smithy.api#jsonName"
 _ite = "item"
 _pa = "parameters"
-_sQP = "smithy.api#httpQueryParams"
 _b = "body"
-_sPm = "smithy.api#httpPayload"
 _cGR = "com.amazonaws.apigateway#GatewayResponse"
 _dR = "defaultResponse"
 _cIom = "com.amazonaws.apigateway#Integration"
@@ -988,7 +986,7 @@ PUT_INTEGRATION_INPUT: StaticSchema = (
     (
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, 9),
-        (lambda: schemas.STRING, {_sNm: _rHM, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sNm: _rHM, _sL: None, _sm: None}),
         (lambda: schemas.INTEGRATION_TYPE, 1),
         (lambda: schemas.STRING, {_sNm: _hM}),
         (lambda: schemas.STRING, 0),

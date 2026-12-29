@@ -48,7 +48,9 @@ class IMDSCredentialsResolver(
             return self._credentials
         self._profile_name, self._credentials = run_program(
             resolve_credentials(
-                get=lambda path: self._imds_client.get(path=path),
+                get=lambda path, headers: self._imds_client.get(
+                    path=path, headers=headers
+                ),
                 instance_profile_name=self._config.ec2_instance_profile_name,
                 discovered_profile_name=self._profile_name,
             )

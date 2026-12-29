@@ -10,12 +10,10 @@ from . import schemas
 n0 = "com.amazonaws.iot"
 _sV = "smithy.api#enumValue"
 _FAILED = "FAILED"
-_s = "smithy.api#required"
 _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _smith = "smithy.api#error"
@@ -28,13 +26,10 @@ _rA = "roleArn"
 _tN = "tableName"
 _k = "key"
 _v = "value"
-_u = "url"
 _dN = "databaseName"
 _sVtr = "stringValue"
 _ti = "timestamp"
 _un = "unit"
-_SAa = "SalesforceAction"
-_tok = "token"
 _MF = "MessageFormat"
 _RAW = "RAW"
 _JSON = "JSON"
@@ -302,19 +297,11 @@ _ATWJO = "AssociateTargetsWithJobOutput"
 _cATWJRo = "com.amazonaws.iot#AssociateTargetsWithJobResponse"
 _jA = "jobArn"
 _de = "description"
+_LEE = "LimitExceededException"
 _ATWJ = "AssociateTargetsWithJob"
+_PT = "PolicyTarget"
 _Pr = "Principal"
 _SPTA = "SecurityProfileTargetArn"
-_VCE = "VersionConflictException"
-
-SALESFORCE_ACTION: StaticSchema = (
-    18,
-    n0,
-    _SAa,
-    0,
-    (_tok, _u),
-    ((lambda: schemas.SALESFORCE_TOKEN, 1), (lambda: schemas.SALESFORCE_ENDPOINT, 1)),
-)
 
 MESSAGE_FORMAT: StaticSchema = (
     14,
@@ -459,7 +446,7 @@ ACTION: StaticSchema = (
         (lambda: schemas.CLOUDWATCH_ALARM_ACTION, 0),
         (lambda: schemas.CLOUDWATCH_LOGS_ACTION, 0),
         (lambda: schemas.ELASTICSEARCH_ACTION, 0),
-        (SALESFORCE_ACTION, 0),
+        (lambda: schemas.SALESFORCE_ACTION, 0),
         (lambda: schemas.IOT_ANALYTICS_ACTION, 0),
         (lambda: schemas.IOT_EVENTS_ACTION, 0),
         (lambda: schemas.IOT_SITE_WISE_ACTION, 0),
@@ -1083,7 +1070,7 @@ ASSOCIATE_TARGETS_WITH_JOB: StaticOperationSchema = (
     ASSOCIATE_TARGETS_WITH_JOB_OUTPUT,
     (
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
@@ -1094,15 +1081,17 @@ JOB_DESCRIPTION: StaticSchema = (3, n0, _JD, 0)
 
 JOB_ARN: StaticSchema = (3, n0, _JA, 0)
 
-PRINCIPAL: StaticSchema = (3, n0, _Pr, 0)
-
-SECURITY_PROFILE_TARGET_ARN: StaticSchema = (3, n0, _SPTA, 0)
-
-VERSION_CONFLICT_EXCEPTION: StaticSchema = (
+LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _VCE,
-    {_smith: _c, _sE: 409},
+    _LEE,
+    {_smith: _c, _sE: 410},
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE2, 0),),
 )
+
+POLICY_TARGET: StaticSchema = (3, n0, _PT, 0)
+
+PRINCIPAL: StaticSchema = (3, n0, _Pr, 0)
+
+SECURITY_PROFILE_TARGET_ARN: StaticSchema = (3, n0, _SPTA, 0)

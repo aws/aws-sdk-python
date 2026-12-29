@@ -25,10 +25,10 @@ _ID = "IsDefault"
 _LA = "ListenerArn"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _K = "Key"
 _Va = "Value"
@@ -253,11 +253,11 @@ DUPLICATE_LOAD_BALANCER_NAME_EXCEPTION: StaticSchema = (
     n0,
     _DLBNE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DuplicateLoadBalancerName", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -268,9 +268,9 @@ INVALID_SCHEME_EXCEPTION: StaticSchema = (
     n0,
     _ISE,
     {
+        _aQE: MappingProxyType({"code": "InvalidScheme", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidScheme", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -281,11 +281,11 @@ TOO_MANY_LOAD_BALANCERS_EXCEPTION: StaticSchema = (
     n0,
     _TMLBE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyLoadBalancers", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -532,9 +532,9 @@ PRIORITY_IN_USE_EXCEPTION: StaticSchema = (
     n0,
     _PIUE,
     {
+        _aQE: MappingProxyType({"code": "PriorityInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "PriorityInUse", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -545,9 +545,9 @@ TOO_MANY_RULES_EXCEPTION: StaticSchema = (
     n0,
     _TMRE,
     {
+        _aQE: MappingProxyType({"code": "TooManyRules", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyRules", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -558,11 +558,11 @@ TOO_MANY_TARGET_GROUPS_EXCEPTION: StaticSchema = (
     n0,
     _TMTGE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TooManyTargetGroups", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -783,11 +783,11 @@ DUPLICATE_TARGET_GROUP_NAME_EXCEPTION: StaticSchema = (
     n0,
     _DTGNE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DuplicateTargetGroupName", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -871,11 +871,11 @@ DUPLICATE_TRUST_STORE_NAME_EXCEPTION: StaticSchema = (
     n0,
     _DTSNE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DuplicateTrustStoreName", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -886,11 +886,11 @@ INVALID_CA_CERTIFICATES_BUNDLE_EXCEPTION: StaticSchema = (
     n0,
     _ICCBE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCaCertificatesBundle", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -901,9 +901,9 @@ TOO_MANY_TRUST_STORES_EXCEPTION: StaticSchema = (
     n0,
     _TMTSE,
     {
+        _aQE: MappingProxyType({"code": "TooManyTrustStores", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TooManyTrustStores", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),
@@ -914,11 +914,11 @@ DELETE_ASSOCIATION_SAME_ACCOUNT_EXCEPTION: StaticSchema = (
     n0,
     _DASAE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DeleteAssociationSameAccount", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_DESCRIPTION, 0),),

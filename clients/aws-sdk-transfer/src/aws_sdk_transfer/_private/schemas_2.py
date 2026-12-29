@@ -8,12 +8,10 @@ from . import schemas
 
 
 n0 = "com.amazonaws.transfer"
-_SPKB = "SshPublicKeyBody"
 _M = "Message"
 _m = "member"
 _R = "Role"
 _HD = "HomeDirectory"
-_sm = "smithy.api#required"
 _D = "Description"
 _sV = "smithy.api#enumValue"
 _PI = "ProfileId"
@@ -27,10 +25,7 @@ _S = "Status"
 _smit = "smithy.api#output"
 _sU = "smithy.api#Unit"
 _A = "Arn"
-_smith = "smithy.api#sensitive"
-_AIs = "As2Id"
 _Ce = "Certificate"
-_CIe = "CertificateIds"
 _Ty = "Type"
 _SM = "SERVICE_MANAGED"
 _IP = "IN_PROGRESS"
@@ -55,7 +50,6 @@ _HDM = "HomeDirectoryMappings"
 _HDT = "HomeDirectoryType"
 _Po = "Policy"
 _PP = "PosixProfile"
-_PT = "ProfileType"
 _Do = "Domain"
 _SGIe = "SecurityGroupIds"
 _SIub = "SubnetIds"
@@ -81,6 +75,7 @@ _cCSR = "com.amazonaws.transfer#CreateServerRequest"
 _CSO = "CreateServerOutput"
 _cCSRo = "com.amazonaws.transfer#CreateServerResponse"
 _CSr = "CreateServer"
+_SPKB = "SshPublicKeyBody"
 _UN = "UserName"
 _CUI = "CreateUserInput"
 _cCUR = "com.amazonaws.transfer#CreateUserRequest"
@@ -234,7 +229,6 @@ _STto = "StorageType"
 _ICAA = "IdentityCenterApplicationArn"
 _DICC = "DescribedIdentityCenterConfig"
 _AA = "ApplicationArn"
-_DPe = "DescribedProfile"
 _KK = "KmsKey"
 
 HOST_KEY_STORAGE_TYPE: StaticSchema = (
@@ -322,6 +316,8 @@ CREATE_SERVER: StaticOperationSchema = (
     ),
 )
 
+SSH_PUBLIC_KEY_BODY: StaticSchema = (3, n0, _SPKB, 0)
+
 CREATE_USER_INPUT: StaticSchema = (
     18,
     n0,
@@ -336,7 +332,7 @@ CREATE_USER_INPUT: StaticSchema = (
         (lambda: schemas.POSIX_PROFILE, 0),
         (lambda: schemas.ROLE, 1),
         (lambda: schemas.SERVER_ID, 1),
-        (lambda: schemas.SSH_PUBLIC_KEY_BODY, 0),
+        (SSH_PUBLIC_KEY_BODY, 0),
         (lambda: schemas.TAGS, 0),
         (lambda: schemas.USER_NAME, 1),
     ),
@@ -646,6 +642,8 @@ CUSTOM_STEP_STATUS: StaticSchema = (
     ((-1, {_sV: _SUCCESS}), (-1, {_sV: _FAILURE})),
 )
 
+DATE_IMPORTED: StaticSchema = (4, n0, _DIa, 0)
+
 DELETE_ACCESS_INPUT: StaticSchema = (
     18,
     n0,
@@ -756,6 +754,8 @@ DELETE_SERVER: StaticOperationSchema = (
     ),
 )
 
+SSH_PUBLIC_KEY_ID: StaticSchema = (3, n0, _SPKI, 0)
+
 DELETE_SSH_PUBLIC_KEY_INPUT: StaticSchema = (
     18,
     n0,
@@ -764,7 +764,7 @@ DELETE_SSH_PUBLIC_KEY_INPUT: StaticSchema = (
     (_SI, _SPKI, _UN),
     (
         (lambda: schemas.SERVER_ID, 1),
-        (lambda: schemas.SSH_PUBLIC_KEY_ID, 1),
+        (SSH_PUBLIC_KEY_ID, 1),
         (lambda: schemas.USER_NAME, 1),
     ),
 )
@@ -1113,7 +1113,7 @@ DESCRIBED_HOST_KEY: StaticSchema = (
         (lambda: schemas.HOST_KEY_FINGERPRINT, 0),
         (HOST_KEY_DESCRIPTION, 0),
         (HOST_KEY_TYPE, 0),
-        (lambda: schemas.DATE_IMPORTED, 0),
+        (DATE_IMPORTED, 0),
         (lambda: schemas.TAGS, 0),
         (HOST_KEY_STORAGE_TYPE, 0),
         (lambda: schemas.SECRET_ID, 0),
@@ -1132,22 +1132,6 @@ DESCRIBED_IDENTITY_CENTER_CONFIG: StaticSchema = (
         (IDENTITY_CENTER_APPLICATION_ARN, 0),
         (IDENTITY_CENTER_INSTANCE_ARN, 0),
         (lambda: schemas.ROLE, 0),
-    ),
-)
-
-DESCRIBED_PROFILE: StaticSchema = (
-    18,
-    n0,
-    _DPe,
-    0,
-    (_A, _PI, _PT, _AIs, _CIe, _Ta),
-    (
-        (lambda: schemas.ARN, 1),
-        (lambda: schemas.PROFILE_ID, 0),
-        (lambda: schemas.PROFILE_TYPE, 0),
-        (lambda: schemas.AS2_ID, 0),
-        (lambda: schemas.CERTIFICATE_IDS, 0),
-        (lambda: schemas.TAGS, 0),
     ),
 )
 

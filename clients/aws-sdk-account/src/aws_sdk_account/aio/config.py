@@ -57,6 +57,8 @@ if TYPE_CHECKING:
         AcceptPrimaryEmailUpdateOutput,
         DeleteAlternateContactInput,
         DeleteAlternateContactOutput,
+        DeleteMpaConfigurationInput,
+        DeleteMpaConfigurationOutput,
         DisableRegionInput,
         DisableRegionOutput,
         EnableRegionInput,
@@ -69,6 +71,8 @@ if TYPE_CHECKING:
         GetContactInformationOutput,
         GetGovCloudAccountInformationInput,
         GetGovCloudAccountInformationOutput,
+        GetMpaConfigurationInput,
+        GetMpaConfigurationOutput,
         GetPrimaryEmailInput,
         GetPrimaryEmailOutput,
         GetPrimaryEmailUpdateStatusInput,
@@ -83,6 +87,8 @@ if TYPE_CHECKING:
         PutAlternateContactOutput,
         PutContactInformationInput,
         PutContactInformationOutput,
+        PutMpaConfigurationInput,
+        PutMpaConfigurationOutput,
         SendPhoneNumberVerificationInput,
         SendPhoneNumberVerificationOutput,
         StartPrimaryEmailUpdateInput,
@@ -98,6 +104,9 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteAlternateContactInput, DeleteAlternateContactOutput, Any, Any
         ],
+        Interceptor[
+            DeleteMpaConfigurationInput, DeleteMpaConfigurationOutput, Any, Any
+        ],
         Interceptor[DisableRegionInput, DisableRegionOutput, Any, Any],
         Interceptor[EnableRegionInput, EnableRegionOutput, Any, Any],
         Interceptor[GetAccountInformationInput, GetAccountInformationOutput, Any, Any],
@@ -109,6 +118,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[GetMpaConfigurationInput, GetMpaConfigurationOutput, Any, Any],
         Interceptor[GetPrimaryEmailInput, GetPrimaryEmailOutput, Any, Any],
         Interceptor[
             GetPrimaryEmailUpdateStatusInput,
@@ -121,6 +131,7 @@ if TYPE_CHECKING:
         Interceptor[PutAccountNameInput, PutAccountNameOutput, Any, Any],
         Interceptor[PutAlternateContactInput, PutAlternateContactOutput, Any, Any],
         Interceptor[PutContactInformationInput, PutContactInformationOutput, Any, Any],
+        Interceptor[PutMpaConfigurationInput, PutMpaConfigurationOutput, Any, Any],
         Interceptor[
             SendPhoneNumberVerificationInput,
             SendPhoneNumberVerificationOutput,
@@ -258,8 +269,9 @@ class AsyncAccountConfig(AsyncAwsConfig):
 
     def set_auth_scheme(self, scheme: AsyncAuthScheme[Any, Any, Any, Any]) -> None:
         """
-        Set an auth scheme implementation using its scheme ID. :param scheme:
-        The auth scheme to add or replace.
+        Set an auth scheme implementation using its scheme ID.
+
+        :param scheme: The auth scheme to add or replace.
         """
         auth_schemes = dict(self.auth_schemes or {})
         auth_schemes[scheme.scheme_id] = scheme

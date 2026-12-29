@@ -11,10 +11,8 @@ n0 = "com.amazonaws.sfn"
 _s = "smithy.api#error"
 _c = "client"
 _m = "message"
-_sm = "smithy.api#sensitive"
 _e = "error"
 _ca = "cause"
-_smi = "smithy.api#required"
 _n = "name"
 _me = "member"
 _smit = "smithy.api#default"
@@ -200,9 +198,8 @@ _VSMDO = "ValidateStateMachineDefinitionOutput"
 _di = "diagnostics"
 _VSMD = "ValidateStateMachineDefinition"
 _AWSSF = "AWSStepFunctions"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_0"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 TASK_DOES_NOT_EXIST: StaticSchema = (
@@ -978,9 +975,7 @@ AWS_STEP_FUNCTIONS: StaticSchema = (
     n0,
     _AWSSF,
     {
-        _aw: MappingProxyType({"name": "states"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "SFN",
                 "arnNamespace": "states",
@@ -990,6 +985,7 @@ AWS_STEP_FUNCTIONS: StaticSchema = (
                 "endpointPrefix": "states",
             }
         ),
+        _a_: None,
         _sNm: MappingProxyType({"uri": "http://swf.amazonaws.com/doc/2015-07-20/"}),
     },
 )

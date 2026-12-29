@@ -13,6 +13,233 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import JsonString, UnknownEnumMixin
 
+__all__ = [
+    "ANALYZE_DOCUMENT",
+    "ANALYZE_EXPENSE",
+    "ANALYZE_ID",
+    "AccessDeniedException",
+    "Adapter",
+    "AdapterOverview",
+    "AdapterVersionDatasetConfig",
+    "AdapterVersionEvaluationMetric",
+    "AdapterVersionOverview",
+    "AdapterVersionStatus",
+    "AdaptersConfig",
+    "AnalyzeDocumentInput",
+    "AnalyzeDocumentOutput",
+    "AnalyzeExpenseInput",
+    "AnalyzeExpenseOutput",
+    "AnalyzeIDDetections",
+    "AnalyzeIDInput",
+    "AnalyzeIDOutput",
+    "AutoUpdate",
+    "BadDocumentException",
+    "Block",
+    "BlockType",
+    "BlueprintFilter",
+    "BlueprintItem",
+    "BlueprintSummary",
+    "BoundingBox",
+    "BoundingBoxConfiguration",
+    "CREATE_ADAPTER",
+    "CREATE_ADAPTER_VERSION",
+    "CREATE_BLUEPRINT",
+    "CREATE_BLUEPRINT_VERSION",
+    "CREATE_PROJECT",
+    "ConflictException",
+    "ContentClassifier",
+    "CreateAdapterInput",
+    "CreateAdapterOutput",
+    "CreateAdapterVersionInput",
+    "CreateAdapterVersionOutput",
+    "CreateBlueprintInput",
+    "CreateBlueprintOutput",
+    "CreateBlueprintVersionInput",
+    "CreateBlueprintVersionOutput",
+    "CreateProjectInput",
+    "CreateProjectOutput",
+    "CustomConfiguration",
+    "DELETE_ADAPTER",
+    "DELETE_ADAPTER_VERSION",
+    "DELETE_BLUEPRINT",
+    "DELETE_PROJECT",
+    "DETECT_DOCUMENT_TEXT",
+    "DeleteAdapterInput",
+    "DeleteAdapterOutput",
+    "DeleteAdapterVersionInput",
+    "DeleteAdapterVersionOutput",
+    "DeleteBlueprintInput",
+    "DeleteBlueprintOutput",
+    "DeleteProjectInput",
+    "DeleteProjectOutput",
+    "DetectDocumentTextInput",
+    "DetectDocumentTextOutput",
+    "DetectedSignature",
+    "Document",
+    "DocumentGroup",
+    "DocumentLocation",
+    "DocumentMetadata",
+    "DocumentTooLargeException",
+    "EncryptionConfiguration",
+    "EntityType",
+    "EvaluationMetric",
+    "EventBridgeConfiguration",
+    "ExpenseCurrency",
+    "ExpenseDetection",
+    "ExpenseDocument",
+    "ExpenseField",
+    "ExpenseGroupProperty",
+    "ExpenseType",
+    "Extraction",
+    "ExtractionConfiguration",
+    "ExtractionGranularity",
+    "ExtractionGranularityType",
+    "FeatureType",
+    "FigureCaptionConfiguration",
+    "GET_ADAPTER",
+    "GET_ADAPTER_VERSION",
+    "GET_BLUEPRINT",
+    "GET_DOCUMENT_ANALYSIS",
+    "GET_DOCUMENT_INSIGHTS",
+    "GET_DOCUMENT_TEXT_DETECTION",
+    "GET_EXPENSE_ANALYSIS",
+    "GET_LENDING_ANALYSIS",
+    "GET_LENDING_ANALYSIS_SUMMARY",
+    "GET_PROJECT",
+    "GenerativeConfiguration",
+    "Geometry",
+    "GetAdapterInput",
+    "GetAdapterOutput",
+    "GetAdapterVersionInput",
+    "GetAdapterVersionOutput",
+    "GetBlueprintInput",
+    "GetBlueprintOutput",
+    "GetDocumentAnalysisInput",
+    "GetDocumentAnalysisOutput",
+    "GetDocumentInsightsInput",
+    "GetDocumentInsightsOutput",
+    "GetDocumentTextDetectionInput",
+    "GetDocumentTextDetectionOutput",
+    "GetExpenseAnalysisInput",
+    "GetExpenseAnalysisOutput",
+    "GetLendingAnalysisInput",
+    "GetLendingAnalysisOutput",
+    "GetLendingAnalysisSummaryInput",
+    "GetLendingAnalysisSummaryOutput",
+    "GetProjectInput",
+    "GetProjectOutput",
+    "HumanLoopActivationOutput",
+    "HumanLoopConfig",
+    "HumanLoopDataAttributes",
+    "HumanLoopQuotaExceededException",
+    "IdempotentParameterMismatchException",
+    "IdentityDocument",
+    "IdentityDocumentField",
+    "InputConfiguration",
+    "InternalServerError",
+    "InvalidJobIdException",
+    "InvalidKMSKeyException",
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "JobStatus",
+    "LIST_ADAPTERS",
+    "LIST_ADAPTER_VERSIONS",
+    "LIST_BLUEPRINTS",
+    "LIST_PROJECTS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LendingDetection",
+    "LendingDocument",
+    "LendingField",
+    "LendingResult",
+    "LendingSummary",
+    "LimitExceededException",
+    "LineItemFields",
+    "LineItemGroup",
+    "ListAdapterVersionsInput",
+    "ListAdapterVersionsOutput",
+    "ListAdaptersInput",
+    "ListAdaptersOutput",
+    "ListBlueprintsInput",
+    "ListBlueprintsOutput",
+    "ListProjectsInput",
+    "ListProjectsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "NormalizedValue",
+    "NotificationChannel",
+    "NotificationConfiguration",
+    "OutputAdditionalFileFormat",
+    "OutputConfig",
+    "OutputConfiguration",
+    "OutputFormat",
+    "OutputTextFormat",
+    "OutputTextFormatType",
+    "PIIEntitiesConfiguration",
+    "PIIEntityType",
+    "PIIRedactionMaskMode",
+    "PageClassification",
+    "Point",
+    "Prediction",
+    "ProjectFilter",
+    "ProjectStatus",
+    "ProjectSummary",
+    "ProvisionedThroughputExceededException",
+    "QueriesConfig",
+    "Query",
+    "Relationship",
+    "RelationshipType",
+    "ResourceNotFoundException",
+    "ResourceOwner",
+    "S3Object",
+    "START_DOCUMENT_ANALYSIS",
+    "START_DOCUMENT_INSIGHTS",
+    "START_DOCUMENT_TEXT_DETECTION",
+    "START_EXPENSE_ANALYSIS",
+    "START_LENDING_ANALYSIS",
+    "SelectionStatus",
+    "SensitiveDataConfiguration",
+    "SensitiveDataDetectionMode",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "SignatureDetection",
+    "SplitDocument",
+    "SplitterConfiguration",
+    "StartDocumentAnalysisInput",
+    "StartDocumentAnalysisOutput",
+    "StartDocumentInsightsInput",
+    "StartDocumentInsightsOutput",
+    "StartDocumentTextDetectionInput",
+    "StartDocumentTextDetectionOutput",
+    "StartExpenseAnalysisInput",
+    "StartExpenseAnalysisOutput",
+    "StartLendingAnalysisInput",
+    "StartLendingAnalysisOutput",
+    "State",
+    "SummarizationConfiguration",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TextType",
+    "ThrottlingException",
+    "UNTAG_RESOURCE",
+    "UPDATE_ADAPTER",
+    "UPDATE_BLUEPRINT",
+    "UPDATE_PROJECT",
+    "UndetectedSignature",
+    "UnsupportedDocumentException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAdapterInput",
+    "UpdateAdapterOutput",
+    "UpdateBlueprintInput",
+    "UpdateBlueprintOutput",
+    "UpdateProjectInput",
+    "UpdateProjectOutput",
+    "ValidationException",
+    "ValueType",
+    "Warning",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -60,16 +287,12 @@ class Adapter(_SerdeShape):
     parameter.
 
     - If a page is not specified, it is set to `["1"]` by default.
-
     - The following characters are allowed in the parameter's string:
       `0 1 2 3 4 5 6 7 8 9 - *`. No whitespace is allowed.
-
-    - When using * to indicate all pages, it must be the only element in
-      the list.
-
+    - When using * to indicate all pages, it must be the only element in the
+      list.
     - You can use page intervals, such as `["1-3", "1-1", "4-*"]`. Where `*`
       indicates last page of document.
-
     - Specified pages must be greater than 0 and less than or equal to the
       number of pages in the document.
     """
@@ -88,16 +311,12 @@ class AdapterDict(TypedDict, total=False):
     parameter.
 
     - If a page is not specified, it is set to `["1"]` by default.
-
     - The following characters are allowed in the parameter's string:
       `0 1 2 3 4 5 6 7 8 9 - *`. No whitespace is allowed.
-
-    - When using * to indicate all pages, it must be the only element in
-      the list.
-
+    - When using * to indicate all pages, it must be the only element in the
+      list.
     - You can use page intervals, such as `["1-3", "1-1", "4-*"]`. Where `*`
       indicates last page of document.
-
     - Specified pages must be greater than 0 and less than or equal to the
       number of pages in the document.
     """
@@ -243,14 +462,15 @@ class AnalyzeDocumentInput(_SerdeShape):
     documents.
 
     Note:
-        Amazon Textract uses Amazon Augmented AI (A2I) to run the human review
-        workflows that you specify in `HumanLoopConfig`. A2I entered maintenance
-        mode in July 2026 and no longer accepts new customers. If your account
-        is not an existing A2I customer, requests fail with an
-        `InvalidParameterException`. For more information, see [AWS service
-        availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
-        If you're an existing A2I customer but receive this error, contact AWS
-        Support and request assistance from the A2I team.
+        Amazon Textract uses Amazon Augmented AI (A2I) to run the human
+        review workflows that you specify in `HumanLoopConfig`. A2I entered
+        maintenance mode in July 2026 and no longer accepts new customers.
+        If your account is not an existing A2I customer, requests fail with
+        an `InvalidParameterException`. For more information, see [AWS
+        service
+    availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
+        If you're an existing A2I customer but receive this error, contact
+        AWS Support and request assistance from the A2I team.
     """
     queries_config: QueriesConfig | None = ...
     """
@@ -289,14 +509,15 @@ class AnalyzeDocumentInputDict(TypedDict, total=False):
     documents.
 
     Note:
-        Amazon Textract uses Amazon Augmented AI (A2I) to run the human review
-        workflows that you specify in `HumanLoopConfig`. A2I entered maintenance
-        mode in July 2026 and no longer accepts new customers. If your account
-        is not an existing A2I customer, requests fail with an
-        `InvalidParameterException`. For more information, see [AWS service
-        availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
-        If you're an existing A2I customer but receive this error, contact AWS
-        Support and request assistance from the A2I team.
+        Amazon Textract uses Amazon Augmented AI (A2I) to run the human
+        review workflows that you specify in `HumanLoopConfig`. A2I entered
+        maintenance mode in July 2026 and no longer accepts new customers.
+        If your account is not an existing A2I customer, requests fail with
+        an `InvalidParameterException`. For more information, see [AWS
+        service
+    availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
+        If you're an existing A2I customer but receive this error, contact
+        AWS Support and request assistance from the A2I team.
     """
     queries_config: QueriesConfig | QueriesConfigDict | None
     """
@@ -458,8 +679,8 @@ class AutoUpdate(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class BadDocumentException(ServiceError, _SerdeShape):
     """
-    Amazon Textract isn't able to read the document. For more information
-    on the document limits in Amazon Textract, see [Hard
+    Amazon Textract isn't able to read the document. For more information on
+    the document limits in Amazon Textract, see [Hard
     limits](https://docs.aws.amazon.com/textract/latest/dg/limits.html).
     """
 
@@ -500,10 +721,8 @@ class Block(_SerdeShape):
 
     - *PAGE* - Contains a list of the LINE `Block` objects that are detected
       on a document page.
-
     - *WORD* - A word detected on a document page. A word is one or more ISO
       basic Latin script characters that aren't separated by spaces.
-
     - *LINE* - A string of space-delimited, contiguous words that are
       detected on a document page.
 
@@ -511,49 +730,37 @@ class Block(_SerdeShape):
 
     - *PAGE* - Contains a list of child `Block` objects that are detected on
       a document page.
-
     - *KEY_VALUE_SET* - Stores the KEY and VALUE `Block` objects for linked
-      text that's detected on a document page. Use the `EntityType` field
-      to determine if a KEY_VALUE_SET object is a KEY `Block` object or a
-      VALUE `Block` object.
-
+      text that's detected on a document page. Use the `EntityType` field to
+      determine if a KEY_VALUE_SET object is a KEY `Block` object or a VALUE
+      `Block` object.
     - *WORD* - A word that's detected on a document page. A word is one or
       more ISO basic Latin script characters that aren't separated by
       spaces.
-
     - *LINE* - A string of tab-delimited, contiguous words that are detected
       on a document page.
-
     - *TABLE* - A table that's detected on a document page. A table is
       grid-based information with two or more rows or columns, with a cell
       span of one row and one column each.
-
     - *TABLE_TITLE* - The title of a table. A title is typically a line of
       text above or below a table, or embedded as the first row of a table.
-
     - *TABLE_FOOTER* - The footer associated with a table. A footer is
       typically a line or lines of text below a table or embedded as the
       last row of a table.
-
     - *CELL* - A cell within a detected table. The cell is the parent of the
       block that contains the text in the cell.
-
     - *MERGED_CELL* - A cell in a table whose content spans more than one
       row or column. The `Relationships` array for this cell contain data
       from individual cells.
-
     - *SELECTION_ELEMENT* - A selection element such as an option button
       (radio button) or a check box that's detected on a document page. Use
       the value of `SelectionStatus` to determine the status of the
       selection element.
-
     - *SIGNATURE* - The location and confidence score of a signature
       detected on a document page. Can be returned as part of a Key-Value
       pair or a detected cell.
-
     - *QUERY* - A question asked during the call of AnalyzeDocument.
       Contains an alias and an ID that attaches it to its answer.
-
     - *QUERY_RESULT* - A response to a question asked during the call of
       analyze document. Comes with an alias and ID for ease of locating in a
       response. Also contains location and confidence score.
@@ -561,24 +768,15 @@ class Block(_SerdeShape):
     The following BlockTypes are only returned for Amazon Textract Layout.
 
     - `LAYOUT_TITLE` - The main title of the document.
-
     - `LAYOUT_HEADER` - Text located in the top margin of the document.
-
     - `LAYOUT_FOOTER` - Text located in the bottom margin of the document.
-
     - `LAYOUT_SECTION_HEADER` - The titles of sections within a document.
-
     - `LAYOUT_PAGE_NUMBER` - The page number of the documents.
-
     - `LAYOUT_LIST` - Any information grouped together in list form.
-
     - `LAYOUT_FIGURE` - Indicates the location of an image in a document.
-
     - `LAYOUT_TABLE` - Indicates the location of a table in the document.
-
     - `LAYOUT_KEY_VALUE` - Indicates the location of form key-values in a
       document.
-
     - `LAYOUT_TEXT` - Text that is present typically as a part of paragraphs
       in documents.
     """
@@ -603,8 +801,8 @@ class Block(_SerdeShape):
     """
     column_index: int | None = ...
     """
-    The column in which a table cell appears. The first column position
-    is 1. `ColumnIndex` isn't returned by `DetectDocumentText` and
+    The column in which a table cell appears. The first column position is
+    1. `ColumnIndex` isn't returned by `DetectDocumentText` and
     `GetDocumentTextDetection`.
     """
     row_span: int | None = ...
@@ -643,28 +841,21 @@ class Block(_SerdeShape):
     The following entity types can be returned by FORMS analysis:
 
     - *KEY* - An identifier for a field on the document.
-
     - *VALUE* - The field text.
 
     The following entity types can be returned by TABLES analysis:
 
     - *COLUMN_HEADER* - Identifies a cell that is a header of a column.
-
     - *TABLE_TITLE* - Identifies a cell that is a title within the table.
-
     - *TABLE_SECTION_TITLE* - Identifies a cell that is a title of a section
       within a table. A section title is a cell that typically spans an
       entire row above a section.
-
     - *TABLE_FOOTER* - Identifies a cell that is a footer of a table.
-
     - *TABLE_SUMMARY* - Identifies a summary cell of a table. A summary cell
       can be a row of a table or an additional, smaller table that contains
       summary information for another table.
-
     - *STRUCTURED_TABLE* - Identifies a table with column headers where the
       content of each row corresponds to the headers.
-
     - *SEMI_STRUCTURED_TABLE* - Identifies a non-structured table.
 
     `EntityTypes` isn't returned by `DetectDocumentText` and
@@ -686,7 +877,6 @@ class Block(_SerdeShape):
     always 1.
     """
     query: Query | None = ...
-    """"""
 
 class BlockType(UnknownEnumMixin, StrEnum):
     KEY_VALUE_SET = "KEY_VALUE_SET"
@@ -1236,8 +1426,8 @@ class CreateProjectInput(_SerdeShape):
     encryption_configuration: EncryptionConfiguration | None = ...
     """
     The AWS KMS encryption configuration used to encrypt the project at
-    rest. If you don't specify a value, Amazon Textract encrypts the
-    project using an AWS owned key.
+    rest. If you don't specify a value, Amazon Textract encrypts the project
+    using an AWS owned key.
     """
     tags: dict[str, str] | None = ...
     """A set of tags (key-value pairs) to assign to the project."""
@@ -1295,8 +1485,8 @@ class CreateProjectInputDict(TypedDict, total=False):
     )
     """
     The AWS KMS encryption configuration used to encrypt the project at
-    rest. If you don't specify a value, Amazon Textract encrypts the
-    project using an AWS owned key.
+    rest. If you don't specify a value, Amazon Textract encrypts the project
+    using an AWS owned key.
     """
     tags: Mapping[str, str] | None
     """A set of tags (key-value pairs) to assign to the project."""
@@ -1505,11 +1695,10 @@ class DetectDocumentTextOutput(_SerdeShape):
     """
     blocks: list[Block] | None = ...
     """
-    An array of `Block` objects that contain the text that's detected in
-    the document.
+    An array of `Block` objects that contain the text that's detected in the
+    document.
     """
     detect_document_text_model_version: str | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1749,27 +1938,16 @@ class ExpenseCurrency(_SerdeShape):
     Currency code for detected currency. the current supported codes are:
 
     - USD
-
     - EUR
-
     - GBP
-
     - CAD
-
     - INR
-
     - JPY
-
     - CHF
-
     - AUD
-
     - CNY
-
     - BZR
-
     - SEK
-
     - HKD
     """
     confidence: float | None = ...
@@ -1844,8 +2022,7 @@ class ExpenseField(_SerdeShape):
     group_properties: list[ExpenseGroupProperty] | None = ...
     """
     Shows which group a response object belongs to, such as whether an
-    address line belongs to the vendor's address or the recipent's
-    address.
+    address line belongs to the vendor's address or the recipent's address.
     """
 
 @dataclass(kw_only=True)
@@ -2314,7 +2491,6 @@ class GetDocumentAnalysisOutput(_SerdeShape):
     explanation for what error occured.
     """
     analyze_document_model_version: str | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2446,7 +2622,6 @@ class GetDocumentTextDetectionOutput(_SerdeShape):
     explanation for what error occured.
     """
     detect_document_text_model_version: str | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2765,14 +2940,15 @@ class HumanLoopConfig(_SerdeShape):
     before review.
 
     Note:
-        Amazon Textract uses Amazon Augmented AI (A2I) to run the human review
-        workflows that you specify in `HumanLoopConfig`. A2I entered maintenance
-        mode in July 2026 and no longer accepts new customers. If your account
-        is not an existing A2I customer, requests fail with an
-        `InvalidParameterException`. For more information, see [AWS service
-        availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
-        If you're an existing A2I customer but receive this error, contact AWS
-        Support and request assistance from the A2I team.
+        Amazon Textract uses Amazon Augmented AI (A2I) to run the human
+        review workflows that you specify in `HumanLoopConfig`. A2I entered
+        maintenance mode in July 2026 and no longer accepts new customers.
+        If your account is not an existing A2I customer, requests fail with
+        an `InvalidParameterException`. For more information, see [AWS
+        service
+    availability](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/).
+        If you're an existing A2I customer but receive this error, contact
+        AWS Support and request assistance from the A2I team.
     """
 
     human_loop_name: str
@@ -3546,7 +3722,7 @@ class OutputConfig(_SerdeShape):
     s3_prefix: str | None = ...
     """
     The prefix of the object key that the output will be saved to. When not
-    enabled, the prefix will be "textract_output\".
+    enabled, the prefix will be “textract_output".
     """
 
 class OutputConfigDict(TypedDict, total=False):
@@ -3557,7 +3733,7 @@ class OutputConfigDict(TypedDict, total=False):
     s3_prefix: str | None
     """
     The prefix of the object key that the output will be saved to. When not
-    enabled, the prefix will be "textract_output\".
+    enabled, the prefix will be “textract_output".
     """
 
 @dataclass(kw_only=True)
@@ -3644,8 +3820,8 @@ class PageClassification(_SerdeShape):
     """
     page_number: list[Prediction]
     """
-    The page number the value was detected on, relative to Amazon
-    Textract's starting position.
+    The page number the value was detected on, relative to Amazon Textract's
+    starting position.
     """
 
 @dataclass(kw_only=True)
@@ -3787,16 +3963,14 @@ class ProvisionedThroughputExceededException(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class QueriesConfig(_SerdeShape):
-    """"""
+    """Dataclass for QueriesConfig structure."""
 
     queries: list[Query]
-    """"""
 
 class QueriesConfigDict(TypedDict, total=False):
     """Dictionary form of `QueriesConfig`."""
 
     queries: Required[Sequence[Query | QueryDict]]
-    """"""
 
 @dataclass(kw_only=True)
 class Query(_SerdeShape):
@@ -3808,7 +3982,7 @@ class Query(_SerdeShape):
     text: str
     """
     Question that Amazon Textract will apply to the document. An example
-    would be \"What is the customer's SSN?\"
+    would be "What is the customer's SSN?"
     """
     alias: str | None = ...
     """Alias attached to the query, for ease of location."""
@@ -3819,16 +3993,12 @@ class Query(_SerdeShape):
     parameter.
 
     - If a page is not specified, it is set to `["1"]` by default.
-
     - The following characters are allowed in the parameter's string:
       `0 1 2 3 4 5 6 7 8 9 - *`. No whitespace is allowed.
-
-    - When using * to indicate all pages, it must be the only element in
-      the list.
-
+    - When using * to indicate all pages, it must be the only element in the
+      list.
     - You can use page intervals, such as `[“1-3”, “1-1”, “4-*”]`. Where `*`
       indicates last page of document.
-
     - Specified pages must be greater than 0 and less than or equal to the
       number of pages in the document.
     """
@@ -3839,7 +4009,7 @@ class QueryDict(TypedDict, total=False):
     text: Required[str]
     """
     Question that Amazon Textract will apply to the document. An example
-    would be \"What is the customer's SSN?\"
+    would be "What is the customer's SSN?"
     """
     alias: str | None
     """Alias attached to the query, for ease of location."""
@@ -3850,16 +4020,12 @@ class QueryDict(TypedDict, total=False):
     parameter.
 
     - If a page is not specified, it is set to `["1"]` by default.
-
     - The following characters are allowed in the parameter's string:
       `0 1 2 3 4 5 6 7 8 9 - *`. No whitespace is allowed.
-
-    - When using * to indicate all pages, it must be the only element in
-      the list.
-
+    - When using * to indicate all pages, it must be the only element in the
+      list.
     - You can use page intervals, such as `[“1-3”, “1-1”, “4-*”]`. Where `*`
       indicates last page of document.
-
     - Specified pages must be greater than 0 and less than or equal to the
       number of pages in the document.
     """
@@ -3883,22 +4049,16 @@ class Relationship(_SerdeShape):
 
     - *VALUE* - A list that contains the ID of the VALUE block that's
       associated with the KEY of a key-value pair.
-
     - *CHILD* - A list of IDs that identify blocks found within the current
       block object. For example, WORD blocks have a CHILD relationship to
       the LINE block type.
-
     - *MERGED_CELL* - A list of IDs that identify each of the MERGED_CELL
       block types in a table.
-
     - *ANSWER* - A list that contains the ID of the QUERY_RESULT block
-      that's associated with the corresponding QUERY block.
-
+      that’s associated with the corresponding QUERY block.
     - *TABLE* - A list of IDs that identify associated TABLE block types.
-
     - *TABLE_TITLE* - A list that contains the ID for the TABLE_TITLE block
       type in a table.
-
     - *TABLE_FOOTER* - A list of IDs that identify the TABLE_FOOTER block
       types in a table.
     """
@@ -3950,8 +4110,8 @@ class S3Object(_SerdeShape):
 
     bucket: str | None = ...
     """
-    The name of the S3 bucket. Note that the # character is not valid in
-    the file name.
+    The name of the S3 bucket. Note that the # character is not valid in the
+    file name.
     """
     name: str | None = ...
     """
@@ -3969,8 +4129,8 @@ class S3ObjectDict(TypedDict, total=False):
 
     bucket: str | None
     """
-    The name of the S3 bucket. Note that the # character is not valid in
-    the file name.
+    The name of the S3 bucket. Note that the # character is not valid in the
+    file name.
     """
     name: str | None
     """
@@ -3999,10 +4159,8 @@ class SensitiveDataConfiguration(_SerdeShape):
     The detection mode. Valid values:
 
     - `DETECTION` - Only detects sensitive data.
-
     - `DETECTION_AND_REDACTION` - Detects and redacts sensitive data in the
       output.
-
     - `DISABLED` - Does not detect sensitive data.
     """
     pii_entities_configuration: PIIEntitiesConfiguration | None = ...
@@ -4020,10 +4178,8 @@ class SensitiveDataConfigurationDict(TypedDict, total=False):
     The detection mode. Valid values:
 
     - `DETECTION` - Only detects sensitive data.
-
     - `DETECTION_AND_REDACTION` - Detects and redacts sensitive data in the
       output.
-
     - `DISABLED` - Does not detect sensitive data.
     """
     pii_entities_configuration: (
@@ -4160,7 +4316,6 @@ class StartDocumentAnalysisInput(_SerdeShape):
     server side,using SSE-S3.
     """
     queries_config: QueriesConfig | None = ...
-    """"""
     adapters_config: AdaptersConfig | None = ...
     """Specifies the adapter to be used when analyzing a document."""
 
@@ -4214,7 +4369,6 @@ class StartDocumentAnalysisInputDict(TypedDict, total=False):
     server side,using SSE-S3.
     """
     queries_config: QueriesConfig | QueriesConfigDict | None
-    """"""
     adapters_config: AdaptersConfig | AdaptersConfigDict | None
     """Specifies the adapter to be used when analyzing a document."""
 
@@ -4432,10 +4586,10 @@ class StartExpenseAnalysisInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's included in the completion
-    notification published to the Amazon SNS topic. For example, you can use
-    `JobTag` to identify the type of document that the completion
-    notification corresponds to (such as a tax form or a receipt).
+    An identifier you specify that's included in the completion notification
+    published to the Amazon SNS topic. For example, you can use `JobTag` to
+    identify the type of document that the completion notification
+    corresponds to (such as a tax form or a receipt).
     """
     notification_channel: NotificationChannel | None = ...
     """
@@ -4473,10 +4627,10 @@ class StartExpenseAnalysisInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's included in the completion
-    notification published to the Amazon SNS topic. For example, you can use
-    `JobTag` to identify the type of document that the completion
-    notification corresponds to (such as a tax form or a receipt).
+    An identifier you specify that's included in the completion notification
+    published to the Amazon SNS topic. For example, you can use `JobTag` to
+    identify the type of document that the completion notification
+    corresponds to (such as a tax form or a receipt).
     """
     notification_channel: NotificationChannel | NotificationChannelDict | None
     """

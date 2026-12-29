@@ -466,10 +466,8 @@ class CapacityBlockExtension(_SerdeShape):
     - `payment-pending` - The Capacity Block extension payment is
       processing. If your payment can't be processed within 12 hours, the
       Capacity Block extension is failed.
-
     - `payment-failed` - Payment for the Capacity Block extension request
       was not successful.
-
     - `payment-succeeded` - Payment for the Capacity Block extension request
       was successful. You receive an invoice that reflects the one-time
       upfront payment. In the invoice, you can associate the paid amount
@@ -536,7 +534,6 @@ class CapacityBlockExtensionOffering(_SerdeShape):
 
     - `default` - The Capacity Block is created on hardware that is shared
       with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Block is created on single-tenant hardware
       that is dedicated to a single Amazon Web Services account.
     """
@@ -684,9 +681,7 @@ class CapacityBlockStatus(_SerdeShape):
     states include:
 
     - `ok` the accelerator interconnect is healthy.
-
     - `impaired` - accelerator interconnect communication is impaired.
-
     - `insufficient-data` - insufficient data to determine accelerator
       interconnect status.
     """
@@ -836,8 +831,8 @@ class CapacityManagerDimension(_SerdeShape):
     tenancy: str | None = ...
     """
     The tenancy of the EC2 instances associated with this capacity
-    dimension. Valid values are 'default' for shared tenancy,
-    'dedicated' for dedicated instances, or 'host' for dedicated hosts.
+    dimension. Valid values are 'default' for shared tenancy, 'dedicated'
+    for dedicated instances, or 'host' for dedicated hosts.
     """
     reservation_state: str | None = ...
     """The current state of the capacity reservation."""
@@ -963,7 +958,6 @@ class CapacityReservation(_SerdeShape):
 
     - `default` - The Capacity Reservation is created on hardware that is
       shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservation is created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
@@ -993,45 +987,34 @@ class CapacityReservation(_SerdeShape):
     can be in one of the following states:
 
     - `active` - The capacity is available for use.
-
     - `expired` - The Capacity Reservation expired automatically at the date
       and time specified in your reservation request. The reserved capacity
       is no longer available for your use.
-
     - `cancelled` - The Capacity Reservation was canceled. The reserved
       capacity is no longer available for your use.
-
     - `pending` - The Capacity Reservation request was successful but the
       capacity provisioning is still pending.
-
     - `failed` - The Capacity Reservation request has failed. A request can
       fail due to request parameters that are not valid, capacity
       constraints, or instance limit constraints. You can view a failed
       request for 60 minutes.
-
     - `scheduled` - (*Future-dated Capacity Reservations*) The future-dated
       Capacity Reservation request was approved and the Capacity Reservation
       is scheduled for delivery on the requested start date.
-
     - `payment-pending` - (*Capacity Blocks*) The upfront payment has not
       been processed yet.
-
     - `payment-failed` - (*Capacity Blocks*) The upfront payment was not
       processed in the 12-hour time frame. Your Capacity Block was released.
-
     - `assessing` - (*Future-dated Capacity Reservations*) Amazon EC2 is
       assessing your request for a future-dated Capacity Reservation.
-
     - `delayed` - (*Future-dated Capacity Reservations*) Amazon EC2
       encountered a delay in provisioning the requested future-dated
       Capacity Reservation. Amazon EC2 is unable to deliver the requested
       capacity by the requested start date and time.
-
     - `unsupported` - (*Future-dated Capacity Reservations*) Amazon EC2
       can't support the future-dated Capacity Reservation request due to
       capacity constraints. You can view unsupported requests for 30 days.
       The Capacity Reservation will not be delivered.
-
     - `cancelling` - (*Future-dated Capacity Reservations*) The Capacity
       Reservation is being cancelled. Capacity has been released but charges
       continue for the commitment wind-down period. The reservation
@@ -1053,7 +1036,6 @@ class CapacityReservation(_SerdeShape):
 
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it.
-
     - `limited` - The Capacity Reservation expires automatically at a
       specified date and time.
     """
@@ -1067,7 +1049,6 @@ class CapacityReservation(_SerdeShape):
       Instances that have matching attributes launch into the Capacity
       Reservation automatically without specifying any additional
       parameters.
-
     - `targeted` - The Capacity Reservation only accepts instances that have
       matching attributes (instance type, platform, and Availability Zone),
       and explicitly target the Capacity Reservation. This ensures that only
@@ -1142,9 +1123,7 @@ class CapacityReservation(_SerdeShape):
     statuses:
 
     - `requested` - The modification was requested and is being processed.
-
     - `applied` - The modification was applied to the Capacity Reservation.
-
     - `rejected` - The modification was not applied and the Capacity
       Reservation keeps its existing configuration.
 
@@ -1181,7 +1160,6 @@ class CapacityReservation(_SerdeShape):
     statuses:
 
     - `launchable` - You can launch instances into the Capacity Reservation.
-
     - `unlaunchable` - You can't launch instances into the Capacity
       Reservation. For example, the Capacity Reservation is not active.
     """
@@ -1215,7 +1193,6 @@ class CapacityReservationAdjustmentDetails(_SerdeShape):
 
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it.
-
     - `limited` - The Capacity Reservation expires automatically at the date
       and time given by `endDate`.
     """
@@ -1361,35 +1338,27 @@ class CapacityReservationFleet(_SerdeShape):
     - `submitted` - The Capacity Reservation Fleet request has been
       submitted and Amazon Elastic Compute Cloud is preparing to create the
       Capacity Reservations.
-
     - `modifying` - The Capacity Reservation Fleet is being modified. The
       Fleet remains in this state until the modification is complete.
-
     - `active` - The Capacity Reservation Fleet has fulfilled its total
       target capacity and it is attempting to maintain this capacity. The
       Fleet remains in this state until it is modified or deleted.
-
     - `partially_fulfilled` - The Capacity Reservation Fleet has partially
       fulfilled its total target capacity. There is insufficient Amazon EC2
       to fulfill the total target capacity. The Fleet is attempting to
       asynchronously fulfill its total target capacity.
-
     - `expiring` - The Capacity Reservation Fleet has reach its end date and
       it is in the process of expiring. One or more of its Capacity
       reservations might still be active.
-
     - `expired` - The Capacity Reservation Fleet has reach its end date. The
       Fleet and its Capacity Reservations are expired. The Fleet can't
       create new Capacity Reservations.
-
     - `cancelling` - The Capacity Reservation Fleet is in the process of
       being cancelled. One or more of its Capacity reservations might still
       be active.
-
     - `cancelled` - The Capacity Reservation Fleet has been manually
       cancelled. The Fleet and its Capacity Reservations are cancelled and
       the Fleet can't create new Capacity Reservations.
-
     - `failed` - The Capacity Reservation Fleet failed to reserve capacity
       for the specified instance types.
     """
@@ -1408,7 +1377,6 @@ class CapacityReservationFleet(_SerdeShape):
 
     - `default` - The Capacity Reservation Fleet is created on hardware that
       is shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservation Fleet is created on
       single-tenant hardware that is dedicated to a single Amazon Web
       Services account.
@@ -1546,7 +1514,6 @@ class CapacityReservationModificationQuote(_SerdeShape):
     The state of the modification quote itself. Possible values are:
 
     - `active` - The quote can still be used.
-
     - `expired` - The quote can no longer be used. A quote becomes `expired`
       at its `expirationTime`.
     """
@@ -1575,7 +1542,8 @@ class CapacityReservationOptions(_SerdeShape):
     fulfilling On-Demand capacity.
 
     Note:
-        This strategy can only be used if the EC2 Fleet is of type `instant`.
+        This strategy can only be used if the EC2 Fleet is of type
+        `instant`.
 
     For more information about Capacity Reservations, see [On-Demand
     Capacity
@@ -1611,7 +1579,8 @@ class CapacityReservationOptionsRequest(_SerdeShape):
     fulfilling On-Demand capacity.
 
     Note:
-        This strategy can only be used if the EC2 Fleet is of type `instant`.
+        This strategy can only be used if the EC2 Fleet is of type
+        `instant`.
 
     For more information about Capacity Reservations, see [On-Demand
     Capacity
@@ -1691,12 +1660,10 @@ class CapacityReservationSpecification(_SerdeShape):
     - `capacity-reservations-only` - The instance will only run in a
       Capacity Reservation or Capacity Reservation group. If capacity isn't
       available, the instance will fail to launch.
-
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone,
       and tenancy). If capacity isn't available, the instance runs as an
       On-Demand Instance.
-
     - `none` - The instance doesn't run in a Capacity Reservation even if
       one is available. The instance runs as an On-Demand Instance.
     """
@@ -1717,12 +1684,10 @@ class CapacityReservationSpecificationDict(TypedDict, total=False):
     - `capacity-reservations-only` - The instance will only run in a
       Capacity Reservation or Capacity Reservation group. If capacity isn't
       available, the instance will fail to launch.
-
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone,
       and tenancy). If capacity isn't available, the instance runs as an
       On-Demand Instance.
-
     - `none` - The instance doesn't run in a Capacity Reservation even if
       one is available. The instance runs as an On-Demand Instance.
     """
@@ -1737,9 +1702,9 @@ class CapacityReservationSpecificationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class CapacityReservationSpecificationResponse(_SerdeShape):
     """
-    Describes the instance's Capacity Reservation targeting preferences.
-    The action returns the `capacityReservationPreference` response element
-    if the instance is configured to run in On-Demand capacity, or if it is
+    Describes the instance's Capacity Reservation targeting preferences. The
+    action returns the `capacityReservationPreference` response element if
+    the instance is configured to run in On-Demand capacity, or if it is
     configured in run in any `open` Capacity Reservation that has matching
     attributes (instance type, platform, Availability Zone). The action
     returns the `capacityReservationTarget` response element if the instance
@@ -1754,7 +1719,6 @@ class CapacityReservationSpecificationResponse(_SerdeShape):
 
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs in On-Demand capacity.
     """
@@ -1868,7 +1832,6 @@ class CapacityReservationTopology(_SerdeShape):
     The value is `null` or empty if:
 
     - The instance type is not supported.
-
     - The Capacity Reservation is in a state other than `active` or
       `pending`.
     """
@@ -2344,7 +2307,6 @@ class ClientVpnAuthorizationPolicyShadowMode(UnknownEnumMixin, StrEnum):
 
     - `enabled` - The authorization policy is evaluated and the results are
       logged, but access is not enforced.
-
     - `disabled` - The authorization policy is enforced.
     """
 
@@ -2357,15 +2319,11 @@ class ClientVpnAuthorizationPolicyStatus(UnknownEnumMixin, StrEnum):
     endpoint. Possible states include:
 
     - `creating` - The authorization policy is being created.
-
     - `updating` - The authorization policy is being updated.
-
     - `active` - The authorization policy has been applied to the Client VPN
       endpoint.
-
     - `failed` - The authorization policy could not be applied to the Client
       VPN endpoint.
-
     - `deleting` - The authorization policy is being deleted.
     """
 
@@ -2617,17 +2575,13 @@ class ClientVpnEndpointStatus(_SerdeShape):
     - `pending-associate` - The Client VPN endpoint has been created but no
       target networks have been associated. The Client VPN endpoint cannot
       accept connections.
-
     - `available` - The Client VPN endpoint has been created and a target
       network has been associated. The Client VPN endpoint can accept
       connections.
-
     - `deleting` - The Client VPN endpoint is being deleted. The Client VPN
       endpoint cannot accept connections.
-
     - `deleted` - The Client VPN endpoint has been deleted. The Client VPN
       endpoint cannot accept connections.
-
     - `pending` - The Client VPN endpoint has been created with a Transit
       Gateway configuration and is waiting for the Transit Gateway
       attachment to be accepted. The Client VPN endpoint cannot accept
@@ -2703,9 +2657,7 @@ class ClientVpnTrustProvider(_SerdeShape):
     The type of the device trust provider. Possible values include:
 
     - `crowdstrike` - CrowdStrike device trust provider.
-
     - `jamf` - Jamf device trust provider.
-
     - `jumpcloud` - JumpCloud device trust provider.
     """
     tenant_id: str | None = ...
@@ -2728,9 +2680,7 @@ class ClientVpnTrustProviderRequest(_SerdeShape):
     The type of the device trust provider. Possible values include:
 
     - `crowdstrike` - CrowdStrike device trust provider.
-
     - `jamf` - Jamf device trust provider.
-
     - `jumpcloud` - JumpCloud device trust provider.
     """
     tenant_id: str | None = ...
@@ -2749,9 +2699,7 @@ class ClientVpnTrustProviderRequestDict(TypedDict, total=False):
     The type of the device trust provider. Possible values include:
 
     - `crowdstrike` - CrowdStrike device trust provider.
-
     - `jamf` - Jamf device trust provider.
-
     - `jumpcloud` - JumpCloud device trust provider.
     """
     tenant_id: str | None
@@ -3378,12 +3326,9 @@ class CopyImageInput(_SerdeShape):
     You can specify a KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -3426,12 +3371,11 @@ class CopyImageInput(_SerdeShape):
     The following tags are not be copied:
 
     - System tags (prefixed with `aws:`)
-
     - For public and shared AMIs, user-defined tags that are attached by
       other Amazon Web Services accounts, except tags with the
       `ec2:SharedTag/` prefix. For more information about tag sharing, see
       [Sharing
-      tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#sharing-tags)
+    tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#sharing-tags)
       in the *Amazon EC2 User Guide*.
 
     Default: Your user-defined AMI tags are not copied.
@@ -3442,7 +3386,6 @@ class CopyImageInput(_SerdeShape):
     the snapshots, or both.
 
     - To tag the new AMI, the value for `ResourceType` must be `image`.
-
     - To tag the new snapshots, the value for `ResourceType` must be
       `snapshot`. The same tag is applied to all the new snapshots.
 
@@ -3464,8 +3407,8 @@ class CopyImageInput(_SerdeShape):
     best-effort basis.
 
     Note:
-        This parameter is not supported when copying an AMI to or from a Local
-        Zone, or to an Outpost.
+        This parameter is not supported when copying an AMI to or from a
+        Local Zone, or to an Outpost.
 
     For more information, see [Time-based copies for Amazon EBS snapshots
     and EBS-backed
@@ -3532,12 +3475,9 @@ class CopyImageInputDict(TypedDict, total=False):
     You can specify a KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -3580,12 +3520,11 @@ class CopyImageInputDict(TypedDict, total=False):
     The following tags are not be copied:
 
     - System tags (prefixed with `aws:`)
-
     - For public and shared AMIs, user-defined tags that are attached by
       other Amazon Web Services accounts, except tags with the
       `ec2:SharedTag/` prefix. For more information about tag sharing, see
       [Sharing
-      tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#sharing-tags)
+    tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#sharing-tags)
       in the *Amazon EC2 User Guide*.
 
     Default: Your user-defined AMI tags are not copied.
@@ -3596,7 +3535,6 @@ class CopyImageInputDict(TypedDict, total=False):
     the snapshots, or both.
 
     - To tag the new AMI, the value for `ResourceType` must be `image`.
-
     - To tag the new snapshots, the value for `ResourceType` must be
       `snapshot`. The same tag is applied to all the new snapshots.
 
@@ -3618,8 +3556,8 @@ class CopyImageInputDict(TypedDict, total=False):
     best-effort basis.
 
     Note:
-        This parameter is not supported when copying an AMI to or from a Local
-        Zone, or to an Outpost.
+        This parameter is not supported when copying an AMI to or from a
+        Local Zone, or to an Outpost.
 
     For more information, see [Time-based copies for Amazon EBS snapshots
     and EBS-backed
@@ -3703,12 +3641,9 @@ class CopySnapshotInput(_SerdeShape):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -3727,7 +3662,8 @@ class CopySnapshotInput(_SerdeShape):
     completion_duration_minutes: int | None = ...
     """
     Note:
-        Not supported when copying snapshots to or from Local Zones or Outposts.
+        Not supported when copying snapshots to or from Local Zones or
+        Outposts.
 
     Specify a completion duration, in 15 minute increments, to initiate a
     time-based snapshot copy. Time-based snapshot copy operations complete
@@ -3792,12 +3728,9 @@ class CopySnapshotInputDict(TypedDict, total=False):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -3816,7 +3749,8 @@ class CopySnapshotInputDict(TypedDict, total=False):
     completion_duration_minutes: int | None
     """
     Note:
-        Not supported when copying snapshots to or from Local Zones or Outposts.
+        Not supported when copying snapshots to or from Local Zones or
+        Outposts.
 
     Specify a completion duration, in 15 minute increments, to initiate a
     time-based snapshot copy. Time-based snapshot copy operations complete
@@ -3878,20 +3812,16 @@ class CopyVolumesInput(_SerdeShape):
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
-
     - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
-
     - io1: `100 - 64,000` IOPS
-
     - io2: `100 - 256,000` IOPS
-
     - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
     """
     size: int | None = ...
     """
@@ -3902,19 +3832,12 @@ class CopyVolumesInput(_SerdeShape):
     Maximum supported sizes:
 
     - gp2: `16,384` GiB
-
     - gp3: `65,536` GiB
-
     - gp3a: `65,536` GiB
-
     - io1: `16,384` GiB
-
     - io2: `65,536` GiB
-
     - io2a: `65,536` GiB
-
     - st1 and sc1: `16,384` GiB
-
     - standard: `1024` GiB
     """
     volume_type: str | None = ...
@@ -3992,20 +3915,16 @@ class CopyVolumesInputDict(TypedDict, total=False):
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
-
     - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
-
     - io1: `100 - 64,000` IOPS
-
     - io2: `100 - 256,000` IOPS
-
     - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
     """
     size: int | None
     """
@@ -4016,19 +3935,12 @@ class CopyVolumesInputDict(TypedDict, total=False):
     Maximum supported sizes:
 
     - gp2: `16,384` GiB
-
     - gp3: `65,536` GiB
-
     - gp3a: `65,536` GiB
-
     - io1: `16,384` GiB
-
     - io2: `65,536` GiB
-
     - io2a: `65,536` GiB
-
     - st1 and sc1: `16,384` GiB
-
     - standard: `1024` GiB
     """
     volume_type: str | None
@@ -4827,7 +4739,6 @@ class CreateCapacityReservationFleetInput(_SerdeShape):
 
     - `default` - The Capacity Reservation Fleet is created on hardware that
       is shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservations are created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
@@ -4924,7 +4835,6 @@ class CreateCapacityReservationFleetInputDict(TypedDict, total=False):
 
     - `default` - The Capacity Reservation Fleet is created on hardware that
       is shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservations are created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
@@ -5030,8 +4940,8 @@ class CreateCapacityReservationInput(_SerdeShape):
     The instance type for which to reserve capacity.
 
     Note:
-        You can request future-dated Capacity Reservations for instance types in
-        the C, M, R, I, T, and G instance families only.
+        You can request future-dated Capacity Reservations for instance
+        types in the C, M, R, I, T, and G instance families only.
 
     For more information, see [Instance
     types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
@@ -5053,7 +4963,6 @@ class CreateCapacityReservationInput(_SerdeShape):
 
     - `default` - The Capacity Reservation is created on hardware that is
       shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservation is created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
@@ -5062,10 +4971,10 @@ class CreateCapacityReservationInput(_SerdeShape):
     The number of instances for which to reserve capacity.
 
     Note:
-        You can request future-dated Capacity Reservations for an instance count
-        with a minimum of 32 vCPUs. For example, if you request a future-dated
-        Capacity Reservation for `m5.xlarge` instances, you must request at
-        least 8 instances (*8 * m5.xlarge = 32 vCPUs*).
+        You can request future-dated Capacity Reservations for an instance
+        count with a minimum of 32 vCPUs. For example, if you request a
+        future-dated Capacity Reservation for `m5.xlarge` instances, you
+        must request at least 8 instances (*8 * m5.xlarge = 32 vCPUs*).
 
     Valid range: 1 - 1000
     """
@@ -5083,8 +4992,8 @@ class CreateCapacityReservationInput(_SerdeShape):
     """
     The date and time at which the Capacity Reservation expires. When a
     Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
+    can no longer launch instances into it. The Capacity Reservation's state
+    changes to `expired` when it reaches its end date and time.
 
     You must provide an `EndDate` value if `EndDateType` is `limited`. Omit
     `EndDate` if `EndDateType` is `unlimited`.
@@ -5105,7 +5014,6 @@ class CreateCapacityReservationInput(_SerdeShape):
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it. Do not provide an `EndDate` if the `EndDateType`
       is `unlimited`.
-
     - `limited` - The Capacity Reservation expires automatically at a
       specified date and time. You must provide an `EndDate` value if the
       `EndDateType` value is `limited`.
@@ -5120,7 +5028,6 @@ class CreateCapacityReservationInput(_SerdeShape):
       Availability Zone). Instances that have matching attributes run in the
       Capacity Reservation automatically without specifying any additional
       parameters.
-
     - `targeted` - The Capacity Reservation only accepts instances that have
       matching attributes (instance type, platform, and Availability Zone),
       and explicitly target the Capacity Reservation. This ensures that only
@@ -5216,8 +5123,8 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     The instance type for which to reserve capacity.
 
     Note:
-        You can request future-dated Capacity Reservations for instance types in
-        the C, M, R, I, T, and G instance families only.
+        You can request future-dated Capacity Reservations for instance
+        types in the C, M, R, I, T, and G instance families only.
 
     For more information, see [Instance
     types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
@@ -5239,7 +5146,6 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
 
     - `default` - The Capacity Reservation is created on hardware that is
       shared with other Amazon Web Services accounts.
-
     - `dedicated` - The Capacity Reservation is created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
@@ -5248,10 +5154,10 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     The number of instances for which to reserve capacity.
 
     Note:
-        You can request future-dated Capacity Reservations for an instance count
-        with a minimum of 32 vCPUs. For example, if you request a future-dated
-        Capacity Reservation for `m5.xlarge` instances, you must request at
-        least 8 instances (*8 * m5.xlarge = 32 vCPUs*).
+        You can request future-dated Capacity Reservations for an instance
+        count with a minimum of 32 vCPUs. For example, if you request a
+        future-dated Capacity Reservation for `m5.xlarge` instances, you
+        must request at least 8 instances (*8 * m5.xlarge = 32 vCPUs*).
 
     Valid range: 1 - 1000
     """
@@ -5269,8 +5175,8 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     """
     The date and time at which the Capacity Reservation expires. When a
     Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
+    can no longer launch instances into it. The Capacity Reservation's state
+    changes to `expired` when it reaches its end date and time.
 
     You must provide an `EndDate` value if `EndDateType` is `limited`. Omit
     `EndDate` if `EndDateType` is `unlimited`.
@@ -5291,7 +5197,6 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it. Do not provide an `EndDate` if the `EndDateType`
       is `unlimited`.
-
     - `limited` - The Capacity Reservation expires automatically at a
       specified date and time. You must provide an `EndDate` value if the
       `EndDateType` value is `limited`.
@@ -5306,7 +5211,6 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
       Availability Zone). Instances that have matching attributes run in the
       Capacity Reservation automatically without specifying any additional
       parameters.
-
     - `targeted` - The Capacity Reservation only accepts instances that have
       matching attributes (instance type, platform, and Availability Zone),
       and explicitly target the Capacity Reservation. This ensures that only
@@ -5496,11 +5400,8 @@ class CreateClientVpnEndpointInput(_SerdeShape):
     logged:
 
     - Client connection requests
-
     - Client connection results (successful and unsuccessful)
-
     - Reasons for unsuccessful client connection requests
-
     - Client connection termination time
     """
     dns_servers: list[str] | None = ...
@@ -5681,11 +5582,8 @@ class CreateClientVpnEndpointInputDict(TypedDict, total=False):
     logged:
 
     - Client connection requests
-
     - Client connection results (successful and unsuccessful)
-
     - Reasons for unsuccessful client connection requests
-
     - Client connection termination time
     """
     dns_servers: Sequence[str] | None
@@ -5867,13 +5765,10 @@ class CreateClientVpnRouteInput(_SerdeShape):
     example:
 
     - To add a route for Internet access, enter `0.0.0.0/0`
-
     - To add a route for a peered VPC, enter the peered VPC's IPv4 CIDR
       range
-
     - To add a route for an on-premises network, enter the Amazon Web
       Services Site-to-Site VPN connection's IPv4 CIDR range
-
     - To add a route for the local network, enter the client CIDR range
     """
     target_vpc_subnet_id: str | None = ...
@@ -5917,13 +5812,10 @@ class CreateClientVpnRouteInputDict(TypedDict, total=False):
     example:
 
     - To add a route for Internet access, enter `0.0.0.0/0`
-
     - To add a route for a peered VPC, enter the peered VPC's IPv4 CIDR
       range
-
     - To add a route for an on-premises network, enter the Amazon Web
       Services Site-to-Site VPN connection's IPv4 CIDR range
-
     - To add a route for the local network, enter the client CIDR range
     """
     target_vpc_subnet_id: str | None
@@ -6066,10 +5958,10 @@ class CreateCustomerGatewayInput(_SerdeShape):
 
     bgp_asn: int | None = ...
     """
-    For customer gateway devices that support BGP, specify the device's
-    ASN. You must specify either `BgpAsn` or `BgpAsnExtended` when creating
-    the customer gateway. If the ASN is larger than `2,147,483,647`, you
-    must use `BgpAsnExtended`.
+    For customer gateway devices that support BGP, specify the device's ASN.
+    You must specify either `BgpAsn` or `BgpAsnExtended` when creating the
+    customer gateway. If the ASN is larger than `2,147,483,647`, you must
+    use `BgpAsnExtended`.
 
     Default: 65000
 
@@ -6105,10 +5997,10 @@ class CreateCustomerGatewayInput(_SerdeShape):
     """
     bgp_asn_extended: int | None = ...
     """
-    For customer gateway devices that support BGP, specify the device's
-    ASN. You must specify either `BgpAsn` or `BgpAsnExtended` when creating
-    the customer gateway. If the ASN is larger than `2,147,483,647`, you
-    must use `BgpAsnExtended`.
+    For customer gateway devices that support BGP, specify the device's ASN.
+    You must specify either `BgpAsn` or `BgpAsnExtended` when creating the
+    customer gateway. If the ASN is larger than `2,147,483,647`, you must
+    use `BgpAsnExtended`.
 
     Valid values: `2,147,483,648` to `4,294,967,295`
     """
@@ -6125,10 +6017,10 @@ class CreateCustomerGatewayInputDict(TypedDict, total=False):
 
     bgp_asn: int | None
     """
-    For customer gateway devices that support BGP, specify the device's
-    ASN. You must specify either `BgpAsn` or `BgpAsnExtended` when creating
-    the customer gateway. If the ASN is larger than `2,147,483,647`, you
-    must use `BgpAsnExtended`.
+    For customer gateway devices that support BGP, specify the device's ASN.
+    You must specify either `BgpAsn` or `BgpAsnExtended` when creating the
+    customer gateway. If the ASN is larger than `2,147,483,647`, you must
+    use `BgpAsnExtended`.
 
     Default: 65000
 
@@ -6164,10 +6056,10 @@ class CreateCustomerGatewayInputDict(TypedDict, total=False):
     """
     bgp_asn_extended: int | None
     """
-    For customer gateway devices that support BGP, specify the device's
-    ASN. You must specify either `BgpAsn` or `BgpAsnExtended` when creating
-    the customer gateway. If the ASN is larger than `2,147,483,647`, you
-    must use `BgpAsnExtended`.
+    For customer gateway devices that support BGP, specify the device's ASN.
+    You must specify either `BgpAsn` or `BgpAsnExtended` when creating the
+    customer gateway. If the ASN is larger than `2,147,483,647`, you must
+    use `BgpAsnExtended`.
 
     Valid values: `2,147,483,648` to `4,294,967,295`
     """
@@ -6337,7 +6229,6 @@ class CreateDelegateMacVolumeOwnershipTaskInput(_SerdeShape):
       - **Username** - Only the default administrative user
         (`aws-managed-user`) is supported and it is used by default. You
         can't specify a different administrative user.
-
       - **Password** - If you did not change the default password for
         `aws-managed-user`, specify the default password, which is *blank*.
         Otherwise, specify your password.
@@ -6347,12 +6238,13 @@ class CreateDelegateMacVolumeOwnershipTaskInput(_SerdeShape):
       - **Username** - If you did not change the default administrative
         user, specify `ec2-user`. Otherwise, specify the username for your
         administrative user.
-
       - **Password** - Specify the password for the administrative user.
 
     The credentials must be specified in the following JSON format:
 
-    `{ "internalDiskPassword":"`*`internal-disk-admin_password`*`", "rootVolumeUsername":"`*`root-volume-admin_username`*`", "rootVolumepassword":"`*`root-volume-admin_password`*`" }`
+    `{ "internalDiskPassword":"internal-disk-admin_password",
+    "rootVolumeUsername":"root-volume-admin_username",
+    "rootVolumepassword":"root-volume-admin_password" }`
     """
     tag_specifications: list[TagSpecification] | None = ...
     """The tags to assign to the volume ownership delegation task."""
@@ -6386,7 +6278,6 @@ class CreateDelegateMacVolumeOwnershipTaskInputDict(TypedDict, total=False):
       - **Username** - Only the default administrative user
         (`aws-managed-user`) is supported and it is used by default. You
         can't specify a different administrative user.
-
       - **Password** - If you did not change the default password for
         `aws-managed-user`, specify the default password, which is *blank*.
         Otherwise, specify your password.
@@ -6396,12 +6287,13 @@ class CreateDelegateMacVolumeOwnershipTaskInputDict(TypedDict, total=False):
       - **Username** - If you did not change the default administrative
         user, specify `ec2-user`. Otherwise, specify the username for your
         administrative user.
-
       - **Password** - Specify the password for the administrative user.
 
     The credentials must be specified in the following JSON format:
 
-    `{ "internalDiskPassword":"`*`internal-disk-admin_password`*`", "rootVolumeUsername":"`*`root-volume-admin_username`*`", "rootVolumepassword":"`*`root-volume-admin_password`*`" }`
+    `{ "internalDiskPassword":"internal-disk-admin_password",
+    "rootVolumeUsername":"root-volume-admin_username",
+    "rootVolumepassword":"root-volume-admin_password" }`
     """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the volume ownership delegation task."""
@@ -6617,12 +6509,10 @@ class CreateFleetInput(_SerdeShape):
     - `maintain` - The EC2 Fleet places an asynchronous request for your
       desired capacity, and continues to maintain your desired Spot capacity
       by replenishing interrupted Spot Instances.
-
     - `request` - The EC2 Fleet places an asynchronous one-time request for
       your desired capacity, but does submit Spot requests in alternative
       capacity pools if Spot capacity is unavailable, and does not maintain
       Spot capacity if Spot Instances are interrupted.
-
     - `instant` - The EC2 Fleet places a synchronous one-time request for
       your desired capacity, and returns errors for any instances that could
       not be launched.
@@ -6739,12 +6629,10 @@ class CreateFleetInputDict(TypedDict, total=False):
     - `maintain` - The EC2 Fleet places an asynchronous request for your
       desired capacity, and continues to maintain your desired Spot capacity
       by replenishing interrupted Spot Instances.
-
     - `request` - The EC2 Fleet places an asynchronous one-time request for
       your desired capacity, but does submit Spot requests in alternative
       capacity pools if Spot capacity is unavailable, and does not maintain
       Spot capacity if Spot Instances are interrupted.
-
     - `instant` - The EC2 Fleet places a synchronous one-time request for
       your desired capacity, and returns errors for any instances that could
       not be launched.
@@ -7230,7 +7118,6 @@ class CreateImageInput(_SerdeShape):
     AMI, the snapshots, or both.
 
     - To tag the AMI, the value for `ResourceType` must be `image`.
-
     - To tag the snapshots that are created of the root volume and of other
       Amazon EBS volumes that are attached to the instance, the value for
       `ResourceType` must be `snapshot`. The same tag is applied to all of
@@ -7245,14 +7132,13 @@ class CreateImageInput(_SerdeShape):
     """
     Note:
         Only supported for instances in Local Zones and for instances on
-        Outposts that support local snapshots. If the source instance is not in
-        one of these locations, omit this parameter.
+        Outposts that support local snapshots. If the source instance is not
+        in one of these locations, omit this parameter.
 
     The Amazon S3 location where the snapshots will be stored.
 
     - To create local snapshots in the same Local Zone or on the same
       Outpost as the source instance, specify `local`.
-
     - To create regional snapshots in the parent Region of the Local Zone or
       Outpost, specify `regional`.
 
@@ -7278,8 +7164,8 @@ class CreateImageInput(_SerdeShape):
     [DescribeInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html).
 
     Note:
-        The operating system contained in the AMI must be configured to support
-        the specified boot mode.
+        The operating system contained in the AMI must be configured to
+        support the specified boot mode.
 
     For more information, see [Instance launch behavior with Amazon EC2 boot
     modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
@@ -7299,8 +7185,8 @@ class CreateImageInput(_SerdeShape):
     A name for the new image.
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     description: str | None = ...
     """A description for the new image."""
@@ -7314,7 +7200,6 @@ class CreateImageInput(_SerdeShape):
       been written to the volumes at the time the snapshots are created.
       Buffered data and data in memory that has not yet been written to the
       volumes is not included in the snapshots.
-
     - `false` - The instance is rebooted before creating the image. This
       ensures that all buffered data and data in memory is written to the
       volumes before the snapshots are created.
@@ -7330,13 +7215,11 @@ class CreateImageInput(_SerdeShape):
     - You can't change the volume size using the VolumeSize parameter. If
       you want a different volume size, you must first change the volume
       size of the source instance.
-
     - You can't modify the encryption status of existing volumes or
       snapshots. To create an AMI with volumes or snapshots that have a
       different encryption status (for example, where the source volume and
       snapshots are unencrypted, and you want to create an AMI with
       encrypted volumes or snapshots), copy the image instead.
-
     - The only option that can be changed for existing mappings or snapshots
       is `DeleteOnTermination`.
     """
@@ -7350,7 +7233,6 @@ class CreateImageInputDict(TypedDict, total=False):
     AMI, the snapshots, or both.
 
     - To tag the AMI, the value for `ResourceType` must be `image`.
-
     - To tag the snapshots that are created of the root volume and of other
       Amazon EBS volumes that are attached to the instance, the value for
       `ResourceType` must be `snapshot`. The same tag is applied to all of
@@ -7365,14 +7247,13 @@ class CreateImageInputDict(TypedDict, total=False):
     """
     Note:
         Only supported for instances in Local Zones and for instances on
-        Outposts that support local snapshots. If the source instance is not in
-        one of these locations, omit this parameter.
+        Outposts that support local snapshots. If the source instance is not
+        in one of these locations, omit this parameter.
 
     The Amazon S3 location where the snapshots will be stored.
 
     - To create local snapshots in the same Local Zone or on the same
       Outpost as the source instance, specify `local`.
-
     - To create regional snapshots in the parent Region of the Local Zone or
       Outpost, specify `regional`.
 
@@ -7398,8 +7279,8 @@ class CreateImageInputDict(TypedDict, total=False):
     [DescribeInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html).
 
     Note:
-        The operating system contained in the AMI must be configured to support
-        the specified boot mode.
+        The operating system contained in the AMI must be configured to
+        support the specified boot mode.
 
     For more information, see [Instance launch behavior with Amazon EC2 boot
     modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
@@ -7419,8 +7300,8 @@ class CreateImageInputDict(TypedDict, total=False):
     A name for the new image.
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     description: str | None
     """A description for the new image."""
@@ -7434,7 +7315,6 @@ class CreateImageInputDict(TypedDict, total=False):
       been written to the volumes at the time the snapshots are created.
       Buffered data and data in memory that has not yet been written to the
       volumes is not included in the snapshots.
-
     - `false` - The instance is rebooted before creating the image. This
       ensures that all buffered data and data in memory is written to the
       volumes before the snapshots are created.
@@ -7450,13 +7330,11 @@ class CreateImageInputDict(TypedDict, total=False):
     - You can't change the volume size using the VolumeSize parameter. If
       you want a different volume size, you must first change the volume
       size of the source instance.
-
     - You can't modify the encryption status of existing volumes or
       snapshots. To create an AMI with volumes or snapshots that have a
       different encryption status (for example, where the source volume and
       snapshots are unencrypted, and you want to create an AMI with
       encrypted volumes or snapshots), copy the image instead.
-
     - The only option that can be changed for existing mappings or snapshots
       is `DeleteOnTermination`.
     """
@@ -7583,9 +7461,9 @@ class CreateInstanceConnectEndpointInput(_SerdeShape):
     """
     security_group_ids: list[str] | None = ...
     """
-    One or more security groups to associate with the endpoint. If you
-    don't specify a security group, the default security group for your VPC
-    will be associated with the endpoint.
+    One or more security groups to associate with the endpoint. If you don't
+    specify a security group, the default security group for your VPC will
+    be associated with the endpoint.
     """
     preserve_client_ip: bool | None = ...
     """
@@ -7593,13 +7471,12 @@ class CreateInstanceConnectEndpointInput(_SerdeShape):
     following are the possible values.
 
     - `true` - Use the client IP address as the source.
-
     - `false` - Use the network interface IP address as the source.
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
 
     Default: `false`
     """
@@ -7620,15 +7497,13 @@ class CreateInstanceConnectEndpointInput(_SerdeShape):
     address type of the subnet:
 
     - `dualstack` - If the subnet has both IPv4 and IPv6 CIDRs
-
     - `ipv4` - If the subnet has only IPv4 CIDRs
-
     - `ipv6` - If the subnet has only IPv6 CIDRs
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
     """
 
 class CreateInstanceConnectEndpointInputDict(TypedDict, total=False):
@@ -7648,9 +7523,9 @@ class CreateInstanceConnectEndpointInputDict(TypedDict, total=False):
     """
     security_group_ids: Sequence[str] | None
     """
-    One or more security groups to associate with the endpoint. If you
-    don't specify a security group, the default security group for your VPC
-    will be associated with the endpoint.
+    One or more security groups to associate with the endpoint. If you don't
+    specify a security group, the default security group for your VPC will
+    be associated with the endpoint.
     """
     preserve_client_ip: bool | None
     """
@@ -7658,13 +7533,12 @@ class CreateInstanceConnectEndpointInputDict(TypedDict, total=False):
     following are the possible values.
 
     - `true` - Use the client IP address as the source.
-
     - `false` - Use the network interface IP address as the source.
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
 
     Default: `false`
     """
@@ -7685,15 +7559,13 @@ class CreateInstanceConnectEndpointInputDict(TypedDict, total=False):
     address type of the subnet:
 
     - `dualstack` - If the subnet has both IPv4 and IPv6 CIDRs
-
     - `ipv4` - If the subnet has only IPv4 CIDRs
-
     - `ipv6` - If the subnet has only IPv6 CIDRs
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
     """
 
 @dataclass(kw_only=True)
@@ -7742,19 +7614,14 @@ class CreateInstanceEventWindowInput(_SerdeShape):
     Constraints:
 
     - Only hour and day of the week values are supported.
-
     - For day of the week values, you can specify either integers `0`
       through `6`, or alternative single values `SUN` through `SAT`.
-
     - The minute, month, and year must be specified by `*`.
-
     - The hour value must be one or a multiple range, for example, `0-4` or
       `0-4,20-23`.
-
     - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
+    - The event window must be >= 4 hours. The combined total time ranges in
+      the event window must be >= 4 hours.
 
     For more information about cron expressions, see
     [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
@@ -7794,19 +7661,14 @@ class CreateInstanceEventWindowInputDict(TypedDict, total=False):
     Constraints:
 
     - Only hour and day of the week values are supported.
-
     - For day of the week values, you can specify either integers `0`
       through `6`, or alternative single values `SUN` through `SAT`.
-
     - The minute, month, and year must be specified by `*`.
-
     - The hour value must be one or a multiple range, for example, `0-4` or
       `0-4,20-23`.
-
     - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
+    - The event window must be >= 4 hours. The combined total time ranges in
+      the event window must be >= 4 hours.
 
     For more information about cron expressions, see
     [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
@@ -7967,7 +7829,10 @@ class CreateInterruptibleCapacityReservationAllocationInput(_SerdeShape):
     """
 
 class CreateInterruptibleCapacityReservationAllocationInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateInterruptibleCapacityReservationAllocationInput`."""
+    """
+    Dictionary form of
+    `CreateInterruptibleCapacityReservationAllocationInput`.
+    """
 
     capacity_reservation_id: str | None
     """
@@ -8170,7 +8035,6 @@ class CreateIpamInput(_SerdeShape):
 
     - `ipam-owner` (default): The Amazon Web Services account which owns the
       IPAM is charged for all active IP addresses managed in IPAM.
-
     - `resource-owner`: The Amazon Web Services account that owns the IP
       address is charged for the active IP address.
     """
@@ -8240,7 +8104,6 @@ class CreateIpamInputDict(TypedDict, total=False):
 
     - `ipam-owner` (default): The Amazon Web Services account which owns the
       IPAM is charged for all active IP addresses managed in IPAM.
-
     - `resource-owner`: The Amazon Web Services account that owns the IP
       address is charged for the active IP address.
     """
@@ -8263,13 +8126,9 @@ class CreateIpamInternetRegistryAssociationInput(_SerdeShape):
     The internet registry to associate with. Possible values:
 
     - `ripe` - RIPE NCC (Europe, the Middle East, and Central Asia).
-
     - `apnic` - APNIC (Asia Pacific).
-
     - `arin` - ARIN (North America).
-
     - `lacnic` - LACNIC (Latin America and the Caribbean).
-
     - `nicbr` - NIC.br (Brazil).
     """
     organization_handle: str | None = ...
@@ -8308,13 +8167,9 @@ class CreateIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
     The internet registry to associate with. Possible values:
 
     - `ripe` - RIPE NCC (Europe, the Middle East, and Central Asia).
-
     - `apnic` - APNIC (Asia Pacific).
-
     - `arin` - ARIN (North America).
-
     - `lacnic` - LACNIC (Latin America and the Caribbean).
-
     - `nicbr` - NIC.br (Brazil).
     """
     organization_handle: str | None
@@ -8453,11 +8308,10 @@ class CreateIpamPoolInput(_SerdeShape):
 
     - An Amazon Web Services Region where you want this IPAM pool to be
       available for allocations.
-
     - The network border group for an Amazon Web Services Local Zone where
       you want this IPAM pool to be available for allocations ([supported
       Local
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
       This option is only available for IPAM IPv4 pools in the public scope.
 
     Possible values: Any Amazon Web Services Region or supported Amazon Web
@@ -8544,7 +8398,7 @@ class CreateIpamPoolInput(_SerdeShape):
     aws_service: str | None = ...
     """
     Limits which service in Amazon Web Services that the pool can be used
-    in. \"ec2\", for example, allows users to use space for Elastic IP
+    in. "ec2", for example, allows users to use space for Elastic IP
     addresses and VPCs.
     """
     public_ip_source: str | None = ...
@@ -8581,11 +8435,10 @@ class CreateIpamPoolInputDict(TypedDict, total=False):
 
     - An Amazon Web Services Region where you want this IPAM pool to be
       available for allocations.
-
     - The network border group for an Amazon Web Services Local Zone where
       you want this IPAM pool to be available for allocations ([supported
       Local
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
       This option is only available for IPAM IPv4 pools in the public scope.
 
     Possible values: Any Amazon Web Services Region or supported Amazon Web
@@ -8674,7 +8527,7 @@ class CreateIpamPoolInputDict(TypedDict, total=False):
     aws_service: str | None
     """
     Limits which service in Amazon Web Services that the pool can be used
-    in. \"ec2\", for example, allows users to use space for Elastic IP
+    in. "ec2", for example, allows users to use space for Elastic IP
     addresses and VPCs.
     """
     public_ip_source: str | None
@@ -9339,7 +9192,6 @@ class CreateKeyPairOutput(_SerdeShape):
     """
     - For RSA key pairs, the key fingerprint is the SHA-1 digest of the DER
       encoded private key.
-
     - For ED25519 key pairs, the key fingerprint is the base64-encoded
       SHA-256 digest, which is the default for OpenSSH, starting with
       OpenSSH 6.8.
@@ -9769,7 +9621,10 @@ class CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput(_SerdeSh
 class CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`."""
+    """
+    Dictionary form of
+    `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`.
+    """
 
     local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
@@ -10074,7 +9929,6 @@ class CreateMacSystemIntegrityProtectionModificationTaskInput(_SerdeShape):
       - **Username** - Only the default administrative user
         (`aws-managed-user`) is supported and it is used by default. You
         can't specify a different administrative user.
-
       - **Password** - If you did not change the default password for
         `aws-managed-user`, specify the default password, which is *blank*.
         Otherwise, specify your password.
@@ -10084,12 +9938,13 @@ class CreateMacSystemIntegrityProtectionModificationTaskInput(_SerdeShape):
       - **Username** - If you did not change the default administrative
         user, specify `ec2-user`. Otherwise, specify the username for your
         administrative user.
-
       - **Password** - Specify the password for the administrative user.
 
     The credentials must be specified in the following JSON format:
 
-    `{ "internalDiskPassword":"`*`internal-disk-admin_password`*`", "rootVolumeUsername":"`*`root-volume-admin_username`*`", "rootVolumepassword":"`*`root-volume-admin_password`*`" }`
+    `{ "internalDiskPassword":"internal-disk-admin_password",
+    "rootVolumeUsername":"root-volume-admin_username",
+    "rootVolumepassword":"root-volume-admin_password" }`
     """
     mac_system_integrity_protection_configuration: (
         MacSystemIntegrityProtectionConfigurationRequest | None
@@ -10111,7 +9966,10 @@ class CreateMacSystemIntegrityProtectionModificationTaskInput(_SerdeShape):
 class CreateMacSystemIntegrityProtectionModificationTaskInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `CreateMacSystemIntegrityProtectionModificationTaskInput`."""
+    """
+    Dictionary form of
+    `CreateMacSystemIntegrityProtectionModificationTaskInput`.
+    """
 
     client_token: str | None
     """
@@ -10140,7 +9998,6 @@ class CreateMacSystemIntegrityProtectionModificationTaskInputDict(
       - **Username** - Only the default administrative user
         (`aws-managed-user`) is supported and it is used by default. You
         can't specify a different administrative user.
-
       - **Password** - If you did not change the default password for
         `aws-managed-user`, specify the default password, which is *blank*.
         Otherwise, specify your password.
@@ -10150,12 +10007,13 @@ class CreateMacSystemIntegrityProtectionModificationTaskInputDict(
       - **Username** - If you did not change the default administrative
         user, specify `ec2-user`. Otherwise, specify the username for your
         administrative user.
-
       - **Password** - Specify the password for the administrative user.
 
     The credentials must be specified in the following JSON format:
 
-    `{ "internalDiskPassword":"`*`internal-disk-admin_password`*`", "rootVolumeUsername":"`*`root-volume-admin_username`*`", "rootVolumepassword":"`*`root-volume-admin_password`*`" }`
+    `{ "internalDiskPassword":"internal-disk-admin_password",
+    "rootVolumeUsername":"root-volume-admin_username",
+    "rootVolumepassword":"root-volume-admin_password" }`
     """
     mac_system_integrity_protection_configuration: (
         MacSystemIntegrityProtectionConfigurationRequest
@@ -10388,10 +10246,10 @@ class CreateNatGatewayInput(_SerdeShape):
     """
     allocation_id: str | None = ...
     """
-    [Public NAT gateways only] The allocation ID of an Elastic IP address
-    to associate with the NAT gateway. You cannot specify an Elastic IP
-    address with a private NAT gateway. If the Elastic IP address is
-    associated with another resource, you must first disassociate it.
+    [Public NAT gateways only] The allocation ID of an Elastic IP address to
+    associate with the NAT gateway. You cannot specify an Elastic IP address
+    with a private NAT gateway. If the Elastic IP address is associated with
+    another resource, you must first disassociate it.
     """
     client_token: str | None = ...
     """
@@ -10488,10 +10346,10 @@ class CreateNatGatewayInputDict(TypedDict, total=False):
     """
     allocation_id: str | None
     """
-    [Public NAT gateways only] The allocation ID of an Elastic IP address
-    to associate with the NAT gateway. You cannot specify an Elastic IP
-    address with a private NAT gateway. If the Elastic IP address is
-    associated with another resource, you must first disassociate it.
+    [Public NAT gateways only] The allocation ID of an Elastic IP address to
+    associate with the NAT gateway. You cannot specify an Elastic IP address
+    with a private NAT gateway. If the Elastic IP address is associated with
+    another resource, you must first disassociate it.
     """
     client_token: str | None
     """
@@ -10612,14 +10470,14 @@ class CreateNetworkAclEntryInput(_SerdeShape):
     """
     protocol: str | None = ...
     """
-    The protocol number. A value of \"-1\" means all protocols. If you
-    specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
-    (UDP), or \"1\" (ICMP), traffic on all ports is allowed, regardless of
-    any ports or ICMP types or codes that you specify. If you specify
-    protocol \"58\" (ICMPv6) and specify an IPv4 CIDR block, traffic for all
-    ICMP types and codes allowed, regardless of any that you specify. If you
-    specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
-    must specify an ICMP type and code.
+    The protocol number. A value of "-1" means all protocols. If you specify
+    "-1" or a protocol number other than "6" (TCP), "17" (UDP), or "1"
+    (ICMP), traffic on all ports is allowed, regardless of any ports or ICMP
+    types or codes that you specify. If you specify protocol "58" (ICMPv6)
+    and specify an IPv4 CIDR block, traffic for all ICMP types and codes
+    allowed, regardless of any that you specify. If you specify protocol
+    "58" (ICMPv6) and specify an IPv6 CIDR block, you must specify an ICMP
+    type and code.
     """
     rule_action: str | None = ...
     """Indicates whether to allow or deny the traffic that matches the rule."""
@@ -10673,14 +10531,14 @@ class CreateNetworkAclEntryInputDict(TypedDict, total=False):
     """
     protocol: str | None
     """
-    The protocol number. A value of \"-1\" means all protocols. If you
-    specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
-    (UDP), or \"1\" (ICMP), traffic on all ports is allowed, regardless of
-    any ports or ICMP types or codes that you specify. If you specify
-    protocol \"58\" (ICMPv6) and specify an IPv4 CIDR block, traffic for all
-    ICMP types and codes allowed, regardless of any that you specify. If you
-    specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
-    must specify an ICMP type and code.
+    The protocol number. A value of "-1" means all protocols. If you specify
+    "-1" or a protocol number other than "6" (TCP), "17" (UDP), or "1"
+    (ICMP), traffic on all ports is allowed, regardless of any ports or ICMP
+    types or codes that you specify. If you specify protocol "58" (ICMPv6)
+    and specify an IPv4 CIDR block, traffic for all ICMP types and codes
+    allowed, regardless of any that you specify. If you specify protocol
+    "58" (ICMPv6) and specify an IPv6 CIDR block, you must specify an ICMP
+    type and code.
     """
     rule_action: str | None
     """Indicates whether to allow or deny the traffic that matches the rule."""

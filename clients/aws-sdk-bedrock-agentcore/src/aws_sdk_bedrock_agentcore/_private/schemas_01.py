@@ -27,14 +27,11 @@ _sm = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _mes = "message"
-_smi = "smithy.api#sensitive"
 _tI = "traceId"
 _sIe = "sessionId"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _sH = "smithy.api#httpHeader"
-_sT = "smithy.api#idempotencyToken"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _se = "server"
@@ -301,6 +298,7 @@ _PENDING = "PENDING"
 _IP = "IN_PROGRESS"
 _CWE = "COMPLETED_WITH_ERRORS"
 _STOPPING = "STOPPING"
+_CPN = "CredentialProviderName"
 
 UNAUTHORIZED_EXCEPTION: StaticSchema = (
     18,
@@ -1163,3 +1161,5 @@ BATCH_EVALUATION_STATUS: StaticSchema = (
         (-1, {_sVm: _DELETING}),
     ),
 )
+
+CREDENTIAL_PROVIDER_NAME: StaticSchema = (3, n0, _CPN, 0)

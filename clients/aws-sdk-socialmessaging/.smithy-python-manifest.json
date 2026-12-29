@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "716f6188e8dea7da5bfb6f5f47f9087e0ad3ccfc9311696d440daaad46dd01cd",
+    "pyproject.toml": "844ffaf5b50210b69b86b5c9f92199ba3a1312146b101cf57acae7efce874fd4",
+    "src/aws_sdk_socialmessaging/__init__.py": "dfd66e5bb89b24dcf7ad9bcb11f5cff1b3f4bc9215ae06811908e14e52de5f54",
+    "src/aws_sdk_socialmessaging/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_socialmessaging/_private/endpoints.py": "aab99d11f71c52db52c563cb3d7ab5d9e5fecc207b4d081cdd5323631a39f054",
+    "src/aws_sdk_socialmessaging/_private/schemas.py": "f318096f4d803fca0b8a73abe3abdf2cdfdd62a76e96ea73c10cc122c24893a8",
+    "src/aws_sdk_socialmessaging/_private/schemas_0.py": "f75106fe5016014ef339bed39a53c4d77395202d5f4409bb1f2d8edc85319537",
+    "src/aws_sdk_socialmessaging/_private/schemas_1.py": "781fe316578379c69a14cd733b8ff80ecdeac54f1f3dda064fc84e61e1858234",
+    "src/aws_sdk_socialmessaging/_private/schemas_2.py": "3bd5ecbcaca9ac38642a11e031b940142b7e2230e7fd4dffefcbf6f5de37968c",
+    "src/aws_sdk_socialmessaging/aio/__init__.py": "8e6439adadc965b4e6ad53d1821947f7f1bc4a13eb73df86a54da3f2a72f0d2e",
+    "src/aws_sdk_socialmessaging/aio/client.py": "811a2aef557d8ea9d252109018573afff115f1acd143f2d9bf8384aff999df97",
+    "src/aws_sdk_socialmessaging/aio/config.py": "b52482d385bd081af40bbe6fdf33541c0a1fdcfa312ffe89b0e59b53b4282107",
+    "src/aws_sdk_socialmessaging/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_socialmessaging/client.py": "cc6d99332379e4f751a77da13ebe490848d1e9904b0d6199f418db7e251dacc4",
+    "src/aws_sdk_socialmessaging/config.py": "9b1ba1a12f6f41fdf582416e22feff72b76568421a4266d441d2769113b95852",
+    "src/aws_sdk_socialmessaging/models.py": "5be037d6abb0c95db99509c12ed10fd58c749338fefb0453f3e1833a901d7e26",
+    "src/aws_sdk_socialmessaging/models.pyi": "66e0393a344e6cb3fa4fcb6c2e1777a2ec81619f57f7de832560c4c97feaac2e",
+    "src/aws_sdk_socialmessaging/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "47ea34ee3fa5858fcc741402c492ae76eb5adafa303c18fe5bc901f348db3d3f",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "9d217437b8327b92eaf679049446b0ea64ec704c6906bc372949911f4f66dd6f",
+    "tests/smoke/test_smoke.py": "bc0e89546b6a6fdee509f796c2d613e1be1cb5eb14eb4b98f13750dfdc35dc99",
+    "tests/test_endpoints.py": "5291a4d7d72564867126d4c9e4e85b3d2cf031019dc1619d1150b094c7706fd7",
+    "tests/test_model_conformance.py": "506a74af60b722bb871a8c2e00ca7812d2f3cdb253a680ea3b670c6923718588",
+    "tests/test_restjson_protocol.py": "25d3f52b1f007bd3ed823f5aa822ad9d2e2fed42dcb384c0344022d33188b45d"
+  },
+  "version": 1
+}

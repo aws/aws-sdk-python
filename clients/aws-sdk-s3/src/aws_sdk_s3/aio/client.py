@@ -152,10 +152,10 @@ logger = logging.getLogger(__name__)
 class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     """
     Note:
-        For information about using the Amazon S3 API---including
+        For information about using the Amazon S3 API—including
         authentication, signing requests, code examples, and error
-        handling---see the [Amazon S3 Developer
-        Guide](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html).
+        handling—see the [Amazon S3 Developer
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html).
 
     Welcome to the *Amazon S3 API Reference*. This guide explains the Amazon
     Simple Storage Service (Amazon S3) application programming interface
@@ -176,9 +176,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     Amazon S3 supports the REST API.
 
     Note:
-        As announced on May 5, 2025, SOAP API support is discontinued. Requests
-        that use the SOAP API return an HTTP `400 Bad Request` error. Use this
-        REST API or the Amazon Web Services SDKs instead.
+        As announced on May 5, 2025, SOAP API support is discontinued.
+        Requests that use the SOAP API return an HTTP `400 Bad Request`
+        error. Use this REST API or the Amazon Web Services SDKs instead.
     """
 
     _client_plugins = (flexible_checksums_plugin,)
@@ -224,38 +224,38 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         API operation and ensure that the parts list is empty.
 
         Note:
-            - **Directory buckets** - If multipart uploads in a directory bucket are
-            in progress, you can't delete the bucket until all the in-progress
-            multipart uploads are aborted or completed. To delete these
-            in-progress multipart uploads, use the `ListMultipartUploads`
-            operation to list the in-progress multipart uploads in the bucket and
-            use the `AbortMultipartUpload` operation to abort all the in-progress
-            multipart uploads.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+            - **Directory buckets** - If multipart uploads in a directory bucket
+              are in progress, you can't delete the bucket until all the
+              in-progress multipart uploads are aborted or completed. To delete
+              these in-progress multipart uploads, use the
+              `ListMultipartUploads` operation to list the in-progress multipart
+              uploads in the bucket and use the `AbortMultipartUpload` operation
+              to abort all the in-progress multipart uploads.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Permissions
 
         :   - **General purpose bucket permissions** - For information about
               permissions required to use the multipart upload, see [Multipart
               Upload and
-              Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -267,30 +267,31 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `AbortMultipartUpload`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -371,8 +372,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Practices](https://docs.aws.amazon.com/AmazonS3/latest/dev/ErrorBestPractices.html).
 
         Warning:
-            You can't use `Content-Type: application/x-www-form-urlencoded` for the
-            CompleteMultipartUpload requests. Also, if you don't provide a
+            You can't use `Content-Type: application/x-www-form-urlencoded` for
+            the CompleteMultipartUpload requests. Also, if you don't provide a
             `Content-Type` header, `CompleteMultipartUpload` can still return a
             `200 OK` response.
 
@@ -382,17 +383,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -400,11 +402,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   - **General purpose bucket permissions** - For information about
               permissions required to use the multipart upload API, see
               [Multipart Upload and
-              Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
               in the *Amazon S3 User Guide*.
 
               If you provide an [additional checksum
-              value](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Checksum.html)
+        value](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Checksum.html)
               in your `MultipartUpload` requests and the object is encrypted
               with Key Management Service, you must have permission to use the
               `kms:Decrypt` action for the `CompleteMultipartUpload` request to
@@ -412,7 +414,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -424,8 +426,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If the object is encrypted with SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -438,7 +439,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - Description: Your proposed upload is smaller than the minimum
                 allowed object size. Each part must be at least 5 MB in size,
                 except the last part.
-
               - HTTP Status Code: 400 Bad Request
 
             - Error Code: `InvalidPart`
@@ -446,14 +446,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - Description: One or more of the specified parts could not be
                 found. The part might not have been uploaded, or the specified
                 ETag might not have matched the uploaded part's ETag.
-
               - HTTP Status Code: 400 Bad Request
 
             - Error Code: `InvalidPartOrder`
 
               - Description: The list of parts was not in ascending order. The
                 parts list must be specified in order by part number.
-
               - HTTP Status Code: 400 Bad Request
 
             - Error Code: `NoSuchUpload`
@@ -461,30 +459,31 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - Description: The specified multipart upload does not exist. The
                 upload ID might be invalid, or the multipart upload might have
                 been aborted or completed.
-
               - HTTP Status Code: 404 Not Found
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `CompleteMultipartUpload`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -528,47 +527,52 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Creates a copy of an object that is already stored in Amazon S3.
 
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
+
         Note:
-            You can store individual objects of up to 50 TB in Amazon S3. You create
-            a copy of your object up to 5 GB in size in a single atomic action using
-            this API. However, to copy an object greater than 5 GB, you must use the
-            multipart upload Upload Part - Copy (UploadPartCopy) API. For more
-            information, see [Copy Object Using the REST Multipart Upload
-            API](https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjctsUsingRESTMPUapi.html).
+            You can store individual objects of up to 50 TB in Amazon S3. You
+            create a copy of your object up to 5 GB in size in a single atomic
+            action using this API. However, to copy an object greater than 5 GB,
+            you must use the multipart upload Upload Part - Copy
+            (UploadPartCopy) API. For more information, see [Copy Object Using
+            the REST Multipart Upload
+        API](https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjctsUsingRESTMPUapi.html).
 
         You can copy individual objects between general purpose buckets, between
         directory buckets, and between general purpose buckets and directory
         buckets.
 
         Note:
-            - Amazon S3 supports copy operations using Multi-Region Access Points
-            only as a destination when using the Multi-Region Access Point ARN.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
-
-            - VPC endpoints don't support cross-Region requests (including copies).
-            If you're using VPC endpoints, your source and destination buckets
-            should be in the same Amazon Web Services Region as your VPC endpoint.
+            - Amazon S3 supports copy operations using Multi-Region Access
+              Points only as a destination when using the Multi-Region Access
+              Point ARN.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
+            - VPC endpoints don't support cross-Region requests (including
+              copies). If you're using VPC endpoints, your source and
+              destination buckets should be in the same Amazon Web Services
+              Region as your VPC endpoint.
 
         Both the Region that you want to copy the object from and the Region
         that you want to copy the object to must be enabled for your account.
@@ -578,10 +582,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon Web Services Account Management Guide*.
 
         Warning:
-            Amazon S3 transfer acceleration does not support cross-Region copies. If
-            you request a cross-Region copy using a transfer acceleration endpoint,
-            you get a `400 Bad Request` error. For more information, see [Transfer
-            Acceleration](https://docs.aws.amazon.com/AmazonS3/latest/dev/transfer-acceleration.html).
+            Amazon S3 transfer acceleration does not support cross-Region
+            copies. If you request a cross-Region copy using a transfer
+            acceleration endpoint, you get a `400 Bad Request` error. For more
+            information, see [Transfer
+        Acceleration](https://docs.aws.amazon.com/AmazonS3/latest/dev/transfer-acceleration.html).
 
         Authentication and authorization
 
@@ -589,7 +594,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             IAM credentials (access key ID and secret access key for the IAM
             identities). All headers with the `x-amz-` prefix, including
             `x-amz-copy-source`, must be signed. For more information, see [REST
-            Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
+        Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
             **Directory buckets** - You must use the IAM credentials to
             authenticate and authorize your access to the `CopyObject` API
@@ -611,7 +616,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - If the source object is in a general purpose bucket, you must
                 have **`s3:GetObject`** permission to read the source object
                 that is being copied.
-
               - If the destination bucket is a general purpose bucket, you must
                 have **`s3:PutObject`** permission to write the object copy to
                 the destination bucket.
@@ -629,12 +633,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 permitted. If you want to explicitly restrict the access to be
                 read-only, you can set the `s3express:SessionMode` condition key
                 to `ReadOnly` on the copy source bucket.
-
               - If the copy destination is a directory bucket, you must have the
                 **`s3express:CreateSession`** permission in the `Action` element
                 of a policy to write the object to the destination. The
-                `s3express:SessionMode` condition key can't be set to
-                `ReadOnly` on the copy destination bucket.
+                `s3express:SessionMode` condition key can't be set to `ReadOnly`
+                on the copy destination bucket.
 
               If the object is encrypted with SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -642,10 +645,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For example policies, see [Example bucket policies for S3 Express
               One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
               and [Amazon Web Services Identity and Access Management (IAM)
               identity-based policies for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
               in the *Amazon S3 User Guide*.
 
         Response and special errors
@@ -670,7 +673,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 cross-region copy, you may encounter throttling and receive a
                 `200 OK` response. For more information, see [Resolve the Error
                 200 response when copying objects to Amazon
-                S3](https://repost.aws/knowledge-center/s3-resolve-200-internalerror).
+        S3](https://repost.aws/knowledge-center/s3-resolve-200-internalerror).
                 The `200 OK` status code means the copy was accepted, but it
                 doesn't mean the copy is complete. Another example is when you
                 disconnect from Amazon S3 before the copy is complete, Amazon S3
@@ -700,25 +703,27 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         HTTP Host header syntax
 
         :   - **Directory buckets** - The HTTP Host header syntax is
-              ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-
+              ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
             - **Amazon S3 on Outposts** - When you use this action with S3 on
               Outposts through the REST API, you must direct requests to the S3
               on Outposts hostname. The S3 on Outposts hostname takes the form
-              ` `*`AccessPointName`*`-`*`AccountId`*`.`*`outpostID`*`.s3-outposts.`*`Region`*`.amazonaws.com`.
+              `
+        AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com`.
               The hostname isn't required when you use the Amazon Web Services
               CLI or SDKs.
 
         The following operations are related to `CopyObject`:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -762,8 +767,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Note:
             This action creates an Amazon S3 bucket. To create an Amazon S3 on
             Outposts bucket, see
-            [`CreateBucket`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html)
-            .
+        [`CreateBucket`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html).
 
         Creates a new S3 bucket. To create a bucket, you must set up Amazon S3
         and have a valid Amazon Web Services Access Key ID to authenticate
@@ -791,29 +795,31 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html).
 
         Note:
-            - **General purpose buckets** - If you send your `CreateBucket` request
-            to the `s3.amazonaws.com` global endpoint, the request goes to the
-            `us-east-1` Region. So the signature calculations in Signature Version
-            4 must use `us-east-1` as the Region, even if the location constraint
-            in the request specifies another Region where the bucket is to be
-            created. If you create a bucket in a Region other than US East (N.
-            Virginia), your application must be able to handle 307 redirect. For
-            more information, see [Virtual hosting of
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html)
-            in the *Amazon S3 User Guide*.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints
-            support path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
-            Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal
-            endpoints for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+            - **General purpose buckets** - If you send your `CreateBucket`
+              request to the `s3.amazonaws.com` global endpoint, the request
+              goes to the `us-east-1` Region. So the signature calculations in
+              Signature Version 4 must use `us-east-1` as the Region, even if
+              the location constraint in the request specifies another Region
+              where the bucket is to be created. If you create a bucket in a
+              Region other than US East (N. Virginia), your application must be
+              able to handle 307 redirect. For more information, see [Virtual
+              hosting of
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html)
+              in the *Amazon S3 User Guide*.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Regional endpoint. These
+              endpoints support path-style requests in the format
+              `https://s3express-control.region-code.amazonaws.com/bucket-name
+        `.
+              Virtual-hosted-style requests aren't supported. For more
+              information about endpoints in Availability Zones, see [Regional
+              and Zonal endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Permissions
 
@@ -841,36 +847,37 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 `s3:PutBucketOwnershipControls` permission is required.
 
                 Warning:
-            To set an ACL on a bucket as part of a `CreateBucket` request,
-            you must explicitly set S3 Object Ownership for the bucket to a
-            different value than the default, `BucketOwnerEnforced`.
-            Additionally, if your desired bucket ACL grants public access,
-            you must first create the bucket (without the bucket ACL) and
-            then explicitly disable Block Public Access on the bucket before
-            using `PutBucketAcl` to set the ACL. If you try to create a
-            bucket with a public ACL, the request will fail.
+                    To set an ACL on a bucket as part of a `CreateBucket`
+                    request, you must explicitly set S3 Object Ownership for the
+                    bucket to a different value than the default,
+                    `BucketOwnerEnforced`. Additionally, if your desired bucket
+                    ACL grants public access, you must first create the bucket
+                    (without the bucket ACL) and then explicitly disable Block
+                    Public Access on the bucket before using `PutBucketAcl` to
+                    set the ACL. If you try to create a bucket with a public
+                    ACL, the request will fail.
 
-            For the majority of modern use cases in S3, we recommend that
-            you keep all Block Public Access settings enabled and keep ACLs
-            disabled. If you would like to share data with users outside of
-            your account, you can use bucket policies as needed. For more
-            information, see [Controlling ownership of objects and disabling
-            ACLs for your
-            bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
-            and [Blocking public access to your Amazon S3
-            storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
-            in the *Amazon S3 User Guide*.
+                    For the majority of modern use cases in S3, we recommend
+                    that you keep all Block Public Access settings enabled and
+                    keep ACLs disabled. If you would like to share data with
+                    users outside of your account, you can use bucket policies
+                    as needed. For more information, see [Controlling ownership
+                    of objects and disabling ACLs for your
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+                    and [Blocking public access to your Amazon S3
+        storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+                    in the *Amazon S3 User Guide*.
 
               - **S3 Block Public Access** - If your specific use case requires
                 granting public access to your S3 resources, you can disable
                 Block Public Access. Specifically, you can create a new bucket
                 with Block Public Access enabled, then separately call the
-                [`DeletePublicAccessBlock`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
+        [`DeletePublicAccessBlock`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
                 API. To use this operation, you must have the
                 `s3:PutBucketPublicAccessBlock` permission. For more information
                 about S3 Block Public Access, see [Blocking public access to
                 your Amazon S3
-                storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+        storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
                 in the *Amazon S3 User Guide*.
 
             - **Directory bucket permissions** - You must have the
@@ -881,40 +888,43 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               resource. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
               Warning:
-            The permissions for ACLs, Object Lock, S3 Object Ownership, and S3
-            Block Public Access are not supported for directory buckets. For
-            directory buckets, all Block Public Access settings are enabled at
-            the bucket level and S3 Object Ownership is set to Bucket owner
-            enforced (ACLs disabled). These settings can't be modified.
+                  The permissions for ACLs, Object Lock, S3 Object Ownership,
+                  and S3 Block Public Access are not supported for directory
+                  buckets. For directory buckets, all Block Public Access
+                  settings are enabled at the bucket level and S3 Object
+                  Ownership is set to Bucket owner enforced (ACLs disabled).
+                  These settings can't be modified.
 
-            For more information about permissions for creating and working
-            with directory buckets, see [Directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html)
-            in the *Amazon S3 User Guide*. For more information about
-            supported S3 features for directory buckets, see [Features of S3
-            Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html#s3-express-features)
-            in the *Amazon S3 User Guide*.
+                  For more information about permissions for creating and
+                  working with directory buckets, see [Directory
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html)
+                  in the *Amazon S3 User Guide*. For more information about
+                  supported S3 features for directory buckets, see [Features of
+                  S3 Express One
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html#s3-express-features)
+                  in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `CreateBucket`:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -966,33 +976,33 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   To use this operation, you must have the following permissions. For
             more information, see [Setting up permissions for configuring
             metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             If you want to encrypt your metadata tables with server-side
             encryption with Key Management Service (KMS) keys (SSE-KMS), you
             need additional permissions in your KMS key policy. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             If you also want to integrate your table bucket with Amazon Web
             Services analytics services so that you can query your metadata
             table, you need additional permissions. For more information, see
             [Integrating Amazon S3 Tables with Amazon Web Services analytics
-            services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html)
+        services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html)
             in the *Amazon S3 User Guide*.
 
             To query your metadata tables, you need additional permissions. For
             more information, see [Permissions for querying metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-bucket-query-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-bucket-query-permissions.html)
             in the *Amazon S3 User Guide*.
 
             - `s3:CreateBucketMetadataTableConfiguration`
 
               Note:
-            The IAM policy action name is the same for the V1 and V2 API
-            operations.
+                  The IAM policy action name is the same for the V1 and V2 API
+                  operations.
 
             - `s3tables:CreateTableBucket`
 
@@ -1016,15 +1026,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `CreateBucketMetadataConfiguration`:
 
-        - [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
-
-        - [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
-
-        - [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
-
-        - [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
-
-        - [UpdateBucketMetadataAnnotationTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataAnnotationTableConfiguration.html)
+        -
+        [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
+        -
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+        -
+        [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
+        -
+        [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
+        -
+        [UpdateBucketMetadataAnnotationTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataAnnotationTableConfiguration.html)
 
         If you include an `AnnotationTableConfiguration` with an IAM role, the
         role must have a trust policy that allows the Amazon S3 metadata service
@@ -1034,9 +1045,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         account.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1081,17 +1093,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> CreateBucketMetadataTableConfigurationOutput:
         """
         Warning:
-            We recommend that you create your S3 Metadata configurations by using
-            the V2
-            [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+            We recommend that you create your S3 Metadata configurations by
+            using the V2
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
             API operation. We no longer recommend using the V1
             `CreateBucketMetadataTableConfiguration` API operation.
 
-            If you created your S3 Metadata configuration before July 15, 2025, we
-            recommend that you delete and re-create your configuration by using
-            [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-            so that you can expire journal table records and create a live inventory
-            table.
+            If you created your S3 Metadata configuration before July 15, 2025,
+            we recommend that you delete and re-create your configuration by
+            using
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+            so that you can expire journal table records and create a live
+            inventory table.
 
         Creates a V1 S3 Metadata configuration for a general purpose bucket. For
         more information, see [Accelerating data discovery with S3
@@ -1103,44 +1116,42 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   To use this operation, you must have the following permissions. For
             more information, see [Setting up permissions for configuring
             metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             If you want to encrypt your metadata tables with server-side
             encryption with Key Management Service (KMS) keys (SSE-KMS), you
             need additional permissions. For more information, see [Setting up
             permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             If you also want to integrate your table bucket with Amazon Web
             Services analytics services so that you can query your metadata
             table, you need additional permissions. For more information, see
             [Integrating Amazon S3 Tables with Amazon Web Services analytics
-            services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html)
+        services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html)
             in the *Amazon S3 User Guide*.
 
             - `s3:CreateBucketMetadataTableConfiguration`
-
             - `s3tables:CreateNamespace`
-
             - `s3tables:GetTable`
-
             - `s3tables:CreateTable`
-
             - `s3tables:PutTablePolicy`
 
         The following operations are related to
         `CreateBucketMetadataTableConfiguration`:
 
-        - [DeleteBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html)
-
-        - [GetBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html)
+        -
+        [DeleteBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html)
+        -
+        [GetBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1185,15 +1196,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> CreateMultipartUploadOutput:
         """
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
 
         This action initiates a multipart upload and returns an upload ID. This
         upload ID is used to associate all of the parts in the specific
@@ -1207,21 +1219,21 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            - After you initiate a multipart upload and upload one or more parts, to
-            stop being charged for storing the uploaded parts, you must either
-            complete or abort the multipart upload. Amazon S3 frees up the space
-            used to store the parts and stops charging you for storing them only
-            after you either complete or abort a multipart upload.
-
+            - After you initiate a multipart upload and upload one or more
+              parts, to stop being charged for storing the uploaded parts, you
+              must either complete or abort the multipart upload. Amazon S3
+              frees up the space used to store the parts and stops charging you
+              for storing them only after you either complete or abort a
+              multipart upload.
             - When you initiate a multipart upload, Amazon S3 records the bucket
-            configuration in place at that time and uses it for the rest of the
-            upload. Changes that you make to the bucket configuration after you
-            initiate the upload don't apply to that upload. To apply new bucket
-            configuration to uploads in progress, use
-            [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
-            to find them and
-            [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-            to stop them. Then start the uploads again.
+              configuration in place at that time and uses it for the rest of
+              the upload. Changes that you make to the bucket configuration
+              after you initiate the upload don't apply to that upload. To apply
+              new bucket configuration to uploads in progress, use
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+              to find them and
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+              to stop them. Then start the uploads again.
 
         If you have configured a lifecycle rule to abort incomplete multipart
         uploads, the created multipart upload must be completed within the
@@ -1233,20 +1245,21 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             - **Directory buckets** - S3 Lifecycle is not supported by directory
-            buckets.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+              buckets.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Request signing
 
@@ -1257,7 +1270,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             signing multipart upload requests. For more information about
             signing, see [Authenticating Requests (Amazon Web Services Signature
             Version
-            4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html)
+        4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -1273,15 +1286,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Amazon S3 must decrypt and read data from the encrypted file parts
               before it completes the multipart upload. For more information,
               see [Multipart upload API and
-              permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
               and [Protecting data using server-side encryption with Amazon Web
               Services
-              KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+        KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -1293,8 +1305,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         Encryption
 
@@ -1322,80 +1333,75 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               the destination bucket, the encryption setting in your request
               takes precedence. If you choose to provide your own encryption
               key, the request headers you provide in
-              [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
               and
-              [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)
               requests must match the headers you used in the
               `CreateMultipartUpload` request.
 
               - Use KMS keys (SSE-KMS) that include the Amazon Web Services
                 managed key (`aws/s3`) and KMS customer managed keys stored in
-                Key Management Service (KMS) -- If you want Amazon Web Services
+                Key Management Service (KMS) – If you want Amazon Web Services
                 to manage the keys used to encrypt data, specify the following
                 headers in the request.
 
                 - `x-amz-server-side-encryption`
-
                 - `x-amz-server-side-encryption-aws-kms-key-id`
-
                 - `x-amz-server-side-encryption-context`
 
                 Note:
-            - If you specify `x-amz-server-side-encryption:aws:kms`, but
-            don't provide `x-amz-server-side-encryption-aws-kms-key-id`,
-            Amazon S3 uses the Amazon Web Services managed key (`aws/s3`
-            key) in KMS to protect the data.
-
-            - To perform a multipart upload with encryption by using an
-            Amazon Web Services KMS key, the requester must have
-            permission to the `kms:Decrypt` and `kms:GenerateDataKey*`
-            actions on the key. These permissions are required because
-            Amazon S3 must decrypt and read data from the encrypted file
-            parts before it completes the multipart upload. For more
-            information, see [Multipart upload API and
-            permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
-            and [Protecting data using server-side encryption with Amazon
-            Web Services
-            KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
-            in the *Amazon S3 User Guide*.
-
-            - If your Identity and Access Management (IAM) user or role is
-            in the same Amazon Web Services account as the KMS key, then
-            you must have these permissions on the key policy. If your IAM
-            user or role is in a different account from the key, then you
-            must have the permissions on both the key policy and your IAM
-            user or role.
-
-            - All `GET` and `PUT` requests for an object protected by KMS
-            fail if you don't make them by using Secure Sockets Layer
-            (SSL), Transport Layer Security (TLS), or Signature Version 4.
-            For information about configuring any of the officially
-            supported Amazon Web Services SDKs and Amazon Web Services
-            CLI, see [Specifying the Signature Version in Request
-            Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingAWSSDK.html#specify-signature-version)
-            in the *Amazon S3 User Guide*.
+                    - If you specify `x-amz-server-side-encryption:aws:kms`, but
+                      don't provide
+                      `x-amz-server-side-encryption-aws-kms-key-id`, Amazon S3
+                      uses the Amazon Web Services managed key (`aws/s3` key) in
+                      KMS to protect the data.
+                    - To perform a multipart upload with encryption by using an
+                      Amazon Web Services KMS key, the requester must have
+                      permission to the `kms:Decrypt` and `kms:GenerateDataKey*`
+                      actions on the key. These permissions are required because
+                      Amazon S3 must decrypt and read data from the encrypted
+                      file parts before it completes the multipart upload. For
+                      more information, see [Multipart upload API and
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
+                      and [Protecting data using server-side encryption with
+                      Amazon Web Services
+        KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+                      in the *Amazon S3 User Guide*.
+                    - If your Identity and Access Management (IAM) user or role
+                      is in the same Amazon Web Services account as the KMS key,
+                      then you must have these permissions on the key policy. If
+                      your IAM user or role is in a different account from the
+                      key, then you must have the permissions on both the key
+                      policy and your IAM user or role.
+                    - All `GET` and `PUT` requests for an object protected by
+                      KMS fail if you don't make them by using Secure Sockets
+                      Layer (SSL), Transport Layer Security (TLS), or Signature
+                      Version 4. For information about configuring any of the
+                      officially supported Amazon Web Services SDKs and Amazon
+                      Web Services CLI, see [Specifying the Signature Version in
+                      Request
+        Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingAWSSDK.html#specify-signature-version)
+                      in the *Amazon S3 User Guide*.
 
                 For more information about server-side encryption with KMS keys
                 (SSE-KMS), see [Protecting Data Using Server-Side Encryption
                 with KMS
-                keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+        keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
                 in the *Amazon S3 User Guide*.
 
-              - Use customer-provided encryption keys (SSE-C) -- If you want to
+              - Use customer-provided encryption keys (SSE-C) – If you want to
                 manage your own encryption keys, provide all the following
                 headers in the request.
 
                 - `x-amz-server-side-encryption-customer-algorithm`
-
                 - `x-amz-server-side-encryption-customer-key`
-
                 - `x-amz-server-side-encryption-customer-key-MD5`
 
                 For more information about server-side encryption with
                 customer-provided encryption keys (SSE-C), see [Protecting data
                 using server-side encryption with customer-provided encryption
                 keys
-                (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html)
+        (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html)
                 in the *Amazon S3 User Guide*.
 
             - **Directory buckets** - For directory buckets, there are only two
@@ -1403,21 +1409,21 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               encryption with Amazon S3 managed keys (SSE-S3) (`AES256`) and
               server-side encryption with KMS keys (SSE-KMS) (`aws:kms`). We
               recommend that the bucket's default encryption uses the desired
-              encryption configuration and you don't override the bucket
-              default encryption in your `CreateSession` requests or `PUT`
-              object requests. Then, new objects are automatically encrypted
-              with the desired encryption settings. For more information, see
-              [Protecting data with server-side
-              encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+              encryption configuration and you don't override the bucket default
+              encryption in your `CreateSession` requests or `PUT` object
+              requests. Then, new objects are automatically encrypted with the
+              desired encryption settings. For more information, see [Protecting
+              data with server-side
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
               in the *Amazon S3 User Guide*. For more information about the
               encryption overriding behaviors in directory buckets, see
               [Specifying server-side encryption with KMS for new object
-              uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+        uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
               In the Zonal endpoint API calls (except
-              [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
               and
-              [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
               using the REST API, the encryption request headers must match the
               encryption settings that are specified in the `CreateSession`
               request. You can't override the values of the encryption settings
@@ -1432,45 +1438,50 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               the directory bucket.
 
               Note:
-            When you use the CLI or the Amazon Web Services SDKs, for
-            `CreateSession`, the session token refreshes automatically to
-            avoid service interruptions when a session expires. The CLI or the
-            Amazon Web Services SDKs use the bucket's default encryption
-            configuration for the `CreateSession` request. It's not supported
-            to override the encryption settings values in the `CreateSession`
-            request. So in the Zonal endpoint API calls (except
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-            and
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
-            the encryption request headers must match the default encryption
-            configuration of the directory bucket.
+                  When you use the CLI or the Amazon Web Services SDKs, for
+                  `CreateSession`, the session token refreshes automatically to
+                  avoid service interruptions when a session expires. The CLI or
+                  the Amazon Web Services SDKs use the bucket's default
+                  encryption configuration for the `CreateSession` request. It's
+                  not supported to override the encryption settings values in
+                  the `CreateSession` request. So in the Zonal endpoint API
+                  calls (except
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+                  and
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
+                  the encryption request headers must match the default
+                  encryption configuration of the directory bucket.
+
               Note:
-            For directory buckets, when you perform a `CreateMultipartUpload`
-            operation and an `UploadPartCopy` operation, the request headers
-            you provide in the `CreateMultipartUpload` request must match the
-            default encryption configuration of the destination bucket.
+                  For directory buckets, when you perform a
+                  `CreateMultipartUpload` operation and an `UploadPartCopy`
+                  operation, the request headers you provide in the
+                  `CreateMultipartUpload` request must match the default
+                  encryption configuration of the destination bucket.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `CreateMultipartUpload`:
 
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1527,7 +1538,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         security credentials that include the access key ID, secret access key,
         session token, and expiration. These credentials have associated
         permissions to access the Zonal endpoint API operations. After the
-        session is created, you don't need to use other policies to grant
+        session is created, you don’t need to use other policies to grant
         permissions to each Zonal endpoint API individually. Instead, in your
         Zonal endpoint API requests, you sign your requests by applying the
         temporary security credentials of the session to the request headers and
@@ -1549,33 +1560,33 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            - You must make requests for this API operation to the Zonal endpoint.
-            These endpoints support virtual-hosted-style requests in the format
-            `https://`*`bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
-
+            - You must make requests for this API operation to the Zonal
+              endpoint. These endpoints support virtual-hosted-style requests in
+              the format
+              `https://bucket-name.s3express-zone-id.region-code.amazonaws.com`.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
             - **`CopyObject` API operation** - Unlike other Zonal endpoint API
-            operations, the `CopyObject` API operation doesn't use the temporary
-            security credentials returned from the `CreateSession` API operation
-            for authentication and authorization. For information about
-            authentication and authorization of the `CopyObject` API operation on
-            directory buckets, see
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html).
-
+              operations, the `CopyObject` API operation doesn't use the
+              temporary security credentials returned from the `CreateSession`
+              API operation for authentication and authorization. For
+              information about authentication and authorization of the
+              `CopyObject` API operation on directory buckets, see
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html).
             - **`HeadBucket` API operation** - Unlike other Zonal endpoint API
-            operations, the `HeadBucket` API operation doesn't use the temporary
-            security credentials returned from the `CreateSession` API operation
-            for authentication and authorization. For information about
-            authentication and authorization of the `HeadBucket` API operation on
-            directory buckets, see
-            [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html).
+              operations, the `HeadBucket` API operation doesn't use the
+              temporary security credentials returned from the `CreateSession`
+              API operation for authentication and authorization. For
+              information about authentication and authorization of the
+              `HeadBucket` API operation on directory buckets, see
+        [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html).
 
         Permissions
 
@@ -1585,13 +1596,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             can have the `s3express:SessionMode` condition key to control who
             can create a `ReadWrite` or `ReadOnly` session. For more information
             about `ReadWrite` or `ReadOnly` sessions, see
-            [`x-amz-create-session-mode`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html#API_CreateSession_RequestParameters)
-            . For example policies, see [Example bucket policies for S3 Express
+        [`x-amz-create-session-mode`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html#API_CreateSession_RequestParameters).
+            For example policies, see [Example bucket policies for S3 Express
             One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
             and [Amazon Web Services Identity and Access Management (IAM)
             identity-based policies for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
             in the *Amazon S3 User Guide*.
 
             To grant cross-account access to Zonal endpoint API operations, the
@@ -1613,43 +1624,44 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             requests or `PUT` object requests. Then, new objects are
             automatically encrypted with the desired encryption settings. For
             more information, see [Protecting data with server-side
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
             in the *Amazon S3 User Guide*. For more information about the
             encryption overriding behaviors in directory buckets, see
             [Specifying server-side encryption with KMS for new object
-            uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+        uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
             For [Zonal endpoint (object-level) API
-            operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.html#s3-express-differences-api-operations)
+        operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.html#s3-express-differences-api-operations)
             except
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
             and
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
             you authenticate and authorize requests through
-            [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
             for low latency. To encrypt new objects in a directory bucket with
             SSE-KMS, you must specify SSE-KMS as the directory bucket's default
             encryption configuration with a KMS key (specifically, a [customer
             managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)).
             Then, when a session is created for Zonal endpoint API operations,
             new objects are automatically encrypted and decrypted with SSE-KMS
             and S3 Bucket Keys during the session.
 
             Note:
-            Only 1 [customer managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-            is supported per directory bucket for the lifetime of the bucket.
-            The [Amazon Web Services managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-            (`aws/s3`) isn't supported. After you specify SSE-KMS as your
-            bucket's default encryption configuration with a customer managed
-            key, you can't change the customer managed key for the bucket's
-            SSE-KMS configuration.
+                Only 1 [customer managed
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+                is supported per directory bucket for the lifetime of the
+                bucket. The [Amazon Web Services managed
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
+                (`aws/s3`) isn't supported. After you specify SSE-KMS as your
+                bucket's default encryption configuration with a customer
+                managed key, you can't change the customer managed key for the
+                bucket's SSE-KMS configuration.
+
             In the Zonal endpoint API calls (except
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
             and
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html))
             using the REST API, you can't override the values of the encryption
             settings (`x-amz-server-side-encryption`,
             `x-amz-server-side-encryption-aws-kms-key-id`,
@@ -1661,28 +1673,30 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             request to protect new objects in the directory bucket.
 
             Note:
-            When you use the CLI or the Amazon Web Services SDKs, for
-            `CreateSession`, the session token refreshes automatically to avoid
-            service interruptions when a session expires. The CLI or the Amazon
-            Web Services SDKs use the bucket's default encryption configuration
-            for the `CreateSession` request. It's not supported to override the
-            encryption settings values in the `CreateSession` request. Also, in
-            the Zonal endpoint API calls (except
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-            and
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
-            it's not supported to override the values of the encryption
-            settings from the `CreateSession` request.
+                When you use the CLI or the Amazon Web Services SDKs, for
+                `CreateSession`, the session token refreshes automatically to
+                avoid service interruptions when a session expires. The CLI or
+                the Amazon Web Services SDKs use the bucket's default encryption
+                configuration for the `CreateSession` request. It's not
+                supported to override the encryption settings values in the
+                `CreateSession` request. Also, in the Zonal endpoint API calls
+                (except
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+                and
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)),
+                it's not supported to override the values of the encryption
+                settings from the `CreateSession` request.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1728,28 +1742,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         can be deleted.
 
         Note:
-            - **Directory buckets** - If multipart uploads in a directory bucket are
-            in progress, you can't delete the bucket until all the in-progress
-            multipart uploads are aborted or completed.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints
-            support path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
-            Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal
-            endpoints for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+            - **Directory buckets** - If multipart uploads in a directory bucket
+              are in progress, you can't delete the bucket until all the
+              in-progress multipart uploads are aborted or completed.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Regional endpoint. These
+              endpoints support path-style requests in the format
+              `https://s3express-control.region-code.amazonaws.com/bucket-name
+        `.
+              Virtual-hosted-style requests aren't supported. For more
+              information about endpoints in Availability Zones, see [Regional
+              and Zonal endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Permissions
 
         :   - **General purpose bucket permissions** - You must have the
               `s3:DeleteBucket` permission on the specified bucket in a policy.
-
             - **Directory bucket permissions** - You must have the
               `s3express:DeleteBucket` permission in an IAM identity-based
               policy instead of a bucket policy. Cross-account access to this
@@ -1758,24 +1772,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               resource. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `DeleteBucket`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1833,22 +1849,24 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
         For information about the Amazon S3 analytics feature, see [Amazon S3
-        Analytics -- Storage Class
+        Analytics – Storage Class
         Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/analytics-storage-class.html).
 
         The following operations are related to
         `DeleteBucketAnalyticsConfiguration`:
 
-        - [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
-
-        - [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
-
-        - [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
+        -
+        [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
+        -
+        [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
+        -
+        [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1906,14 +1924,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         **Related Resources**
 
-        - [PutBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html)
-
-        - [RESTOPTIONSobject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html)
+        -
+        [PutBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html)
+        -
+        [RESTOPTIONSobject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -1960,17 +1980,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         (SSE-S3).
 
         Note:
-            - **General purpose buckets** - For information about the bucket default
-            encryption feature, see [Amazon S3 Bucket Default
-            Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
-            in the *Amazon S3 User Guide*.
-
+            - **General purpose buckets** - For information about the bucket
+              default encryption feature, see [Amazon S3 Bucket Default
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
+              in the *Amazon S3 User Guide*.
             - **Directory buckets** - For directory buckets, there are only two
-            supported options for server-side encryption: SSE-S3 and SSE-KMS. For
-            information about the default encryption configuration in directory
-            buckets, see [Setting default server-side encryption behavior for
-            directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html).
+              supported options for server-side encryption: SSE-S3 and SSE-KMS.
+              For information about the default encryption configuration in
+              directory buckets, see [Setting default server-side encryption
+              behavior for directory
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html).
 
         Permissions
 
@@ -1979,10 +1998,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               policy. The bucket owner has this permission by default. The
               bucket owner can grant this permission to others. For more
               information about permissions, see [Permissions Related to Bucket
-              Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
               and [Managing Access Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
-
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the
               `s3express:PutEncryptionConfiguration` permission in an IAM
@@ -1992,24 +2010,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               resource. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `DeleteBucketEncryption`:
 
-        - [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html)
-
-        - [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html)
+        -
+        [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html)
+        -
+        [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2080,16 +2100,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Operations related to `DeleteBucketIntelligentTieringConfiguration`
         include:
 
-        - [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
-
-        - [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
-
-        - [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
+        -
+        [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
+        -
+        [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
+        -
+        [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2137,17 +2159,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         from the bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -2157,51 +2179,52 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:PutInventoryConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:PutInventoryConfiguration`
               permission in an IAM identity-based policy instead of a bucket
               policy. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about the Amazon S3 inventory feature, see [Amazon S3
         Inventory](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-inventory.html).
 
         Note:
             After deleting a configuration, Amazon S3 might still deliver one
-            additional inventory report during a brief transition period while the
-            system processes the deletion.
+            additional inventory report during a brief transition period while
+            the system processes the deletion.
 
         Operations related to `DeleteBucketInventoryConfiguration` include:
 
-        - [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
-
-        - [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
-
-        - [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
+        -
+        [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
+        -
+        [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
+        -
+        [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2264,7 +2287,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about permissions, see [Managing Access
               Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **Directory bucket permissions** - You must have the
               `s3express:PutLifecycleConfiguration` permission in an IAM
@@ -2276,30 +2299,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about directory bucket policies and
               permissions, see [Authorizing Regional endpoint APIs with
-              IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
               Note:
-            **Directory buckets** - For directory buckets, you must make
-            requests for this API operation to the Regional endpoint. These
-            endpoints support path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
-            Virtual-hosted-style requests aren't supported. For more
-            information about endpoints in Availability Zones, see [Regional
-            and Zonal endpoints for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about
-            endpoints in Local Zones, see [Concepts for directory buckets in
-            Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
-
-        <!-- -->
+                  **Directory buckets** - For directory buckets, you must make
+                  requests for this API operation to the Regional endpoint.
+                  These endpoints support path-style requests in the format
+        `https://s3express-control.region-code.amazonaws.com/bucket-name `.
+                  Virtual-hosted-style requests aren't supported. For more
+                  information about endpoints in Availability Zones, see
+                  [Regional and Zonal endpoints for directory buckets in
+                  Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+                  in the *Amazon S3 User Guide*. For more information about
+                  endpoints in Local Zones, see [Concepts for directory buckets
+                  in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+                  in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         For more information about the object expiration, see [Elements to
         Describe Lifecycle
@@ -2307,14 +2329,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Related actions include:
 
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
-
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2363,37 +2387,40 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             You can use the V2 `DeleteBucketMetadataConfiguration` API operation
-            with V1 or V2 metadata configurations. However, if you try to use the V1
-            `DeleteBucketMetadataTableConfiguration` API operation with V2
-            configurations, you will receive an HTTP `405 Method Not Allowed` error.
+            with V1 or V2 metadata configurations. However, if you try to use
+            the V1 `DeleteBucketMetadataTableConfiguration` API operation with
+            V2 configurations, you will receive an HTTP `405 Method Not Allowed`
+            error.
 
         Permissions
 
         :   To use this operation, you must have the
             `s3:DeleteBucketMetadataTableConfiguration` permission. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             Note:
-            The IAM policy action name is the same for the V1 and V2 API
-            operations.
+                The IAM policy action name is the same for the V1 and V2 API
+                operations.
 
         The following operations are related to
         `DeleteBucketMetadataConfiguration`:
 
-        - [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-
-        - [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
-
-        - [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
-
-        - [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
+        -
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        -
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+        -
+        [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
+        -
+        [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2438,17 +2465,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> DeleteBucketMetadataTableConfigurationOutput:
         """
         Warning:
-            We recommend that you delete your S3 Metadata configurations by using
-            the V2
-            [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
+            We recommend that you delete your S3 Metadata configurations by
+            using the V2
+        [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
             API operation. We no longer recommend using the V1
             `DeleteBucketMetadataTableConfiguration` API operation.
 
-            If you created your S3 Metadata configuration before July 15, 2025, we
-            recommend that you delete and re-create your configuration by using
-            [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-            so that you can expire journal table records and create a live inventory
-            table.
+            If you created your S3 Metadata configuration before July 15, 2025,
+            we recommend that you delete and re-create your configuration by
+            using
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+            so that you can expire journal table records and create a live
+            inventory table.
 
         Deletes a V1 S3 Metadata configuration from a general purpose bucket.
         For more information, see [Accelerating data discovery with S3
@@ -2457,34 +2485,38 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             You can use the V2 `DeleteBucketMetadataConfiguration` API operation
-            with V1 or V2 metadata table configurations. However, if you try to use
-            the V1 `DeleteBucketMetadataTableConfiguration` API operation with V2
-            configurations, you will receive an HTTP `405 Method Not Allowed` error.
+            with V1 or V2 metadata table configurations. However, if you try to
+            use the V1 `DeleteBucketMetadataTableConfiguration` API operation
+            with V2 configurations, you will receive an HTTP
+            `405 Method Not Allowed` error.
 
             Make sure that you update your processes to use the new V2 API
             operations (`CreateBucketMetadataConfiguration`,
             `GetBucketMetadataConfiguration`, and
-            `DeleteBucketMetadataConfiguration`) instead of the V1 API operations.
+            `DeleteBucketMetadataConfiguration`) instead of the V1 API
+            operations.
 
         Permissions
 
         :   To use this operation, you must have the
             `s3:DeleteBucketMetadataTableConfiguration` permission. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
         The following operations are related to
         `DeleteBucketMetadataTableConfiguration`:
 
-        - [CreateBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html)
-
-        - [GetBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html)
+        -
+        [CreateBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html)
+        -
+        [GetBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2533,17 +2565,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Note that this doesn't include the daily storage metrics.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -2553,17 +2585,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:PutMetricsConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:PutMetricsConfiguration`
               permission in an IAM identity-based policy instead of a bucket
@@ -2572,13 +2603,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about CloudWatch request metrics for Amazon S3, see
         [Monitoring Metrics with Amazon
@@ -2587,19 +2618,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `DeleteBucketMetricsConfiguration`:
 
-        - [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
-
-        - [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
-
-        - [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
-
+        -
+        [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
+        -
+        [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
+        -
+        [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
         - [Monitoring Metrics with Amazon
-          CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html)
+        CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2658,13 +2690,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `DeleteBucketOwnershipControls`:
 
         - GetBucketOwnershipControls
-
         - PutBucketOwnershipControls
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2708,17 +2740,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Deletes the policy of a specified bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -2726,31 +2758,31 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   If you are using an identity other than the root user of the Amazon
             Web Services account that owns the bucket, the calling identity must
             both have the `DeleteBucketPolicy` permissions on the specified
-            bucket and belong to the bucket owner's account in order to use
-            this operation.
+            bucket and belong to the bucket owner's account in order to use this
+            operation.
 
             If you don't have `DeleteBucketPolicy` permissions, Amazon S3
             returns a `403 Access Denied` error. If you have the correct
             permissions, but you're not using an identity that belongs to the
-            bucket owner's account, Amazon S3 returns a
-            `405 Method Not Allowed` error.
+            bucket owner's account, Amazon S3 returns a `405 Method Not Allowed`
+            error.
 
             Warning:
-            To ensure that bucket owners don't inadvertently lock themselves
-            out of their own buckets, the root principal in a bucket owner's
-            Amazon Web Services account can perform the `GetBucketPolicy`,
-            `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
-            their bucket policy explicitly denies the root principal's access.
-            Bucket owner root principals can only be blocked from performing
-            these API actions by VPC endpoint policies and Amazon Web Services
-            Organizations policies.
+                To ensure that bucket owners don't inadvertently lock themselves
+                out of their own buckets, the root principal in a bucket owner's
+                Amazon Web Services account can perform the `GetBucketPolicy`,
+                `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
+                their bucket policy explicitly denies the root principal's
+                access. Bucket owner root principals can only be blocked from
+                performing these API actions by VPC endpoint policies and Amazon
+                Web Services Organizations policies.
+
             - **General purpose bucket permissions** - The
               `s3:DeleteBucketPolicy` permission is required in a policy. For
               more information about general purpose buckets bucket policies,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:DeleteBucketPolicy`
               permission in an IAM identity-based policy instead of a bucket
@@ -2759,24 +2791,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `DeleteBucketPolicy`
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2832,8 +2866,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
         Note:
-            It can take a while for the deletion of a replication configuration to
-            fully propagate.
+            It can take a while for the deletion of a replication configuration
+            to fully propagate.
 
         For information about replication configuration, see
         [Replication](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication.html)
@@ -2841,14 +2875,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `DeleteBucketReplication`:
 
-        - [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
-
-        - [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
+        -
+        [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
+        -
+        [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2907,14 +2943,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `DeleteBucketTagging`:
 
-        - [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
-
-        - [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
+        -
+        [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
+        -
+        [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -2978,14 +3016,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `DeleteBucketWebsite`:
 
-        - [GetBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketWebsite.html)
-
-        - [PutBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html)
+        -
+        [GetBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketWebsite.html)
+        -
+        [PutBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3031,44 +3071,44 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         - If bucket versioning is not enabled, the operation permanently deletes
           the object.
-
         - If bucket versioning is enabled, the operation inserts a delete
           marker, which becomes the current version of the object. To
           permanently delete an object in a versioned bucket, you must include
-          the object's `versionId` in the request. For more information about
+          the object’s `versionId` in the request. For more information about
           versioning-enabled buckets, see [Deleting object versions from a
           versioning-enabled
-          bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html).
-
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html).
         - If bucket versioning is suspended, the operation removes the object
           that has a null `versionId`, if there is one, and inserts a delete
           marker that becomes the current version of the object. If there isn't
           an object with a null `versionId`, and all versions of the object have
           a `versionId`, Amazon S3 does not remove the object and only inserts a
           delete marker. To permanently delete an object that has a `versionId`,
-          you must include the object's `versionId` in the request. For more
+          you must include the object’s `versionId` in the request. For more
           information about versioning-suspended buckets, see [Deleting objects
           from versioning-suspended
-          buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectsfromVersioningSuspendedBuckets.html).
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectsfromVersioningSuspendedBuckets.html).
 
         Note:
-            - **Directory buckets** - S3 Versioning isn't enabled and supported for
-            directory buckets. For this API operation, only the `null` value of
-            the version ID is supported by directory buckets. You can only specify
-            `null` to the `versionId` query parameter in the request.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+            - **Directory buckets** - S3 Versioning isn't enabled and supported
+              for directory buckets. For this API operation, only the `null`
+              value of the version ID is supported by directory buckets. You can
+              only specify `null` to the `versionId` query parameter in the
+              request.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         To remove a specific version, you must use the `versionId` query
         parameter. Using this query parameter permanently deletes the version.
@@ -3114,13 +3154,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 `s3:DeleteObjectVersion` permission.
 
                 Note:
-            If the `s3:DeleteObject` or `s3:DeleteObjectVersion` permissions
-            are explicitly denied in your bucket policy, attempts to delete
-            any unversioned objects result in a `403 Access Denied` error.
+                    If the `s3:DeleteObject` or `s3:DeleteObjectVersion`
+                    permissions are explicitly denied in your bucket policy,
+                    attempts to delete any unversioned objects result in a
+                    `403 Access Denied` error.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -3132,26 +3173,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following action is related to `DeleteObject`:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
+
         Note:
             The `If-Match` header is supported for both general purpose and
-            directory buckets. `IfMatchLastModifiedTime` and `IfMatchSize` is only
-            supported for directory buckets.
+            directory buckets. `IfMatchLastModifiedTime` and `IfMatchSize` is
+            only supported for directory buckets.
 
         Args:
             plugins:
@@ -3208,17 +3251,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         header.
 
         Note:
-            Annotations are not supported by the following features: S3 Inventory
-            Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon
-            FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+            Annotations are not supported by the following features: S3
+            Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+            Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone
+            (directory buckets).
 
         The following operations are related to `DeleteObjectAnnotation`:
 
-        - [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
-
-        - [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
-
-        - [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
+        -
+        [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
+        -
+        [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
+        -
+        [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
 
         Args:
             plugins:
@@ -3269,25 +3314,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         version IDs if you want to delete a specific version of the object from
         a versioning-enabled bucket. For each key, Amazon S3 performs a delete
         operation and returns the result of that delete, success or failure, in
-        the response. If the object specified in the request isn't found,
-        Amazon S3 confirms the deletion by returning the result as deleted.
+        the response. If the object specified in the request isn't found, Amazon
+        S3 confirms the deletion by returning the result as deleted.
 
         Note:
-            - **Directory buckets** - S3 Versioning isn't enabled and supported for
-            directory buckets.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+            - **Directory buckets** - S3 Versioning isn't enabled and supported
+              for directory buckets.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         The operation supports two modes for the response: verbose and quiet. By
         default, the operation uses verbose mode in which the response includes
@@ -3324,13 +3370,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 `s3:DeleteObjectVersion` permission.
 
                 Note:
-            If the `s3:DeleteObject` or `s3:DeleteObjectVersion` permissions
-            are explicitly denied in your bucket policy, attempts to delete
-            any unversioned objects result in a `403 Access Denied` error.
+                    If the `s3:DeleteObject` or `s3:DeleteObjectVersion`
+                    permissions are explicitly denied in your bucket policy,
+                    attempts to delete any unversioned objects result in a
+                    `403 Access Denied` error.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -3342,8 +3389,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         Content-MD5 request header
 
@@ -3351,7 +3397,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               required for all Multi-Object Delete requests. Amazon S3 uses the
               header value to ensure that your request body has not been altered
               in transit.
-
             - **Directory bucket** - The Content-MD5 request header or a
               additional checksum request header (including
               `x-amz-checksum-crc32`, `x-amz-checksum-crc32c`,
@@ -3361,24 +3406,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `DeleteObjects`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3436,14 +3483,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `DeleteObjectTagging`:
 
-        - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
-
-        - [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
+        -
+        [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
+        -
+        [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3502,18 +3551,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `DeletePublicAccessBlock`:
 
         - [Using Amazon S3 Block Public
-          Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
-
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
-
-        - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
-
-        - [GetBucketPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html)
+        Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
+        -
+        [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
+        -
+        [GetBucketPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3635,12 +3685,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `GetBucketAccelerateConfiguration`:
 
-        - [PutBucketAccelerateConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAccelerateConfiguration.html)
+        -
+        [PutBucketAccelerateConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAccelerateConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3706,19 +3758,22 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Note:
             If your bucket uses the bucket owner enforced setting for S3 Object
             Ownership, requests to read ACLs are still supported and return the
-            `bucket-owner-full-control` ACL with the owner being the account that
-            created the bucket. For more information, see [Controlling object
-            ownership and disabling
-            ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+            `bucket-owner-full-control` ACL with the owner being the account
+            that created the bucket. For more information, see [Controlling
+            object ownership and disabling
+        ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
             in the *Amazon S3 User Guide*.
+
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         The following operations are related to `GetBucketAcl`:
 
-        - [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
+        -
+        [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
 
         Args:
             plugins:
@@ -3777,23 +3832,25 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         For information about Amazon S3 analytics feature, see [Amazon S3
-        Analytics -- Storage Class
+        Analytics – Storage Class
         Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/analytics-storage-class.html)
         in the *Amazon S3 User Guide*.
 
         The following operations are related to
         `GetBucketAnalyticsConfiguration`:
 
-        - [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
-
-        - [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
-
-        - [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
+        -
+        [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
+        -
+        [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
+        -
+        [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3862,14 +3919,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketCors`:
 
-        - [PutBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html)
-
-        - [DeleteBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html)
+        -
+        [PutBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html)
+        -
+        [DeleteBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -3928,13 +3987,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketDefaultStorageClass`:
 
-        - [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
 
         Args:
             plugins:
@@ -3986,17 +4046,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         statuses.
 
         Note:
-            - **General purpose buckets** - For information about the bucket default
-            encryption feature, see [Amazon S3 Bucket Default
-            Encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html)
-            in the *Amazon S3 User Guide*.
-
+            - **General purpose buckets** - For information about the bucket
+              default encryption feature, see [Amazon S3 Bucket Default
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html)
+              in the *Amazon S3 User Guide*.
             - **Directory buckets** - For directory buckets, there are only two
-            supported options for server-side encryption: SSE-S3 and SSE-KMS. For
-            information about the default encryption configuration in directory
-            buckets, see [Setting default server-side encryption behavior for
-            directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html).
+              supported options for server-side encryption: SSE-S3 and SSE-KMS.
+              For information about the default encryption configuration in
+              directory buckets, see [Setting default server-side encryption
+              behavior for directory
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html).
 
         Permissions
 
@@ -4005,10 +4064,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               policy. The bucket owner has this permission by default. The
               bucket owner can grant this permission to others. For more
               information about permissions, see [Permissions Related to Bucket
-              Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
               and [Managing Access Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
-
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the
               `s3express:GetEncryptionConfiguration` permission in an IAM
@@ -4018,24 +4076,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               resource. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `GetBucketEncryption`:
 
-        - [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html)
-
-        - [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
+        -
+        [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html)
+        -
+        [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4105,16 +4165,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Operations related to `GetBucketIntelligentTieringConfiguration`
         include:
 
-        - [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
-
-        - [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
-
-        - [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
+        -
+        [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
+        -
+        [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
+        -
+        [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4162,17 +4224,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         configuration ID) from the bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -4182,30 +4244,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:GetInventoryConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:GetInventoryConfiguration`
               permission in an IAM identity-based policy instead of a bucket
               policy. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about the Amazon S3 inventory feature, see [Amazon S3
         Inventory](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-inventory.html).
@@ -4213,16 +4274,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `GetBucketInventoryConfiguration`:
 
-        - [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
-
-        - [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
-
-        - [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
+        -
+        [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
+        -
+        [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
+        -
+        [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4281,8 +4344,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             Lifecyle configurations for directory buckets only support expiring
-            objects and cancelling multipart uploads. Expiring of versioned objects,
-            transitions and tag filters are not supported.
+            objects and cancelling multipart uploads. Expiring of versioned
+            objects, transitions and tag filters are not supported.
 
         Permissions
 
@@ -4297,7 +4360,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about permissions, see [Managing Access
               Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **Directory bucket permissions** - You must have the
               `s3express:GetLifecycleConfiguration` permission in an IAM
@@ -4309,50 +4372,52 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about directory bucket policies and
               permissions, see [Authorizing Regional endpoint APIs with
-              IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
               Note:
-            **Directory buckets** - For directory buckets, you must make
-            requests for this API operation to the Regional endpoint. These
-            endpoints support path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
-            Virtual-hosted-style requests aren't supported. For more
-            information about endpoints in Availability Zones, see [Regional
-            and Zonal endpoints for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about
-            endpoints in Local Zones, see [Concepts for directory buckets in
-            Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+                  **Directory buckets** - For directory buckets, you must make
+                  requests for this API operation to the Regional endpoint.
+                  These endpoints support path-style requests in the format
+        `https://s3express-control.region-code.amazonaws.com/bucket-name `.
+                  Virtual-hosted-style requests aren't supported. For more
+                  information about endpoints in Availability Zones, see
+                  [Regional and Zonal endpoints for directory buckets in
+                  Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+                  in the *Amazon S3 User Guide*. For more information about
+                  endpoints in Local Zones, see [Concepts for directory buckets
+                  in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+                  in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         `GetBucketLifecycleConfiguration` has the following special error:
 
         - Error code: `NoSuchLifecycleConfiguration`
 
           - Description: The lifecycle configuration does not exist.
-
           - HTTP Status Code: 404 Not Found
 
         The following operations are related to
         `GetBucketLifecycleConfiguration`:
 
-        - [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html)
-
-        - [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html)
-
-        - [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
+        -
+        [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html)
+        -
+        [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html)
+        -
+        [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4396,12 +4461,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> GetBucketLocationOutput:
         """
         Warning:
-            Using the `GetBucketLocation` operation is no longer a best practice. To
-            return the Region that a bucket resides in, we recommend that you use
-            the
-            [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html)
-            operation instead. For backward compatibility, Amazon S3 continues to
-            support the `GetBucketLocation` operation.
+            Using the `GetBucketLocation` operation is no longer a best
+            practice. To return the Region that a bucket resides in, we
+            recommend that you use the
+        [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html)
+            operation instead. For backward compatibility, Amazon S3 continues
+            to support the `GetBucketLocation` operation.
 
         Returns the Region the bucket resides in. You set the bucket's Region
         using the `LocationConstraint` request parameter in a `CreateBucket`
@@ -4409,14 +4474,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html).
 
         Note:
-            In a bucket's home Region, calls to the `GetBucketLocation` operation
-            are governed by the bucket's policy. In other Regions, the bucket
-            policy doesn't apply, which means that cross-account access won't be
-            authorized. However, calls to the `HeadBucket` operation always return
-            the bucket's location through an HTTP response header, whether access to
-            the bucket is authorized or not. Therefore, we recommend using the
-            `HeadBucket` operation for bucket Region discovery and to avoid using
-            the `GetBucketLocation` operation.
+            In a bucket's home Region, calls to the `GetBucketLocation`
+            operation are governed by the bucket's policy. In other Regions, the
+            bucket policy doesn't apply, which means that cross-account access
+            won't be authorized. However, calls to the `HeadBucket` operation
+            always return the bucket’s location through an HTTP response header,
+            whether access to the bucket is authorized or not. Therefore, we
+            recommend using the `HeadBucket` operation for bucket Region
+            discovery and to avoid using the `GetBucketLocation` operation.
 
         When you use this API operation with an access point, provide the alias
         of the access point in place of the bucket name.
@@ -4434,14 +4499,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketLocation`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4490,14 +4557,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketLogging`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [PutBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [PutBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4545,38 +4614,41 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            You can use the V2 `GetBucketMetadataConfiguration` API operation with
-            V1 or V2 metadata configurations. However, if you try to use the V1
-            `GetBucketMetadataTableConfiguration` API operation with V2
-            configurations, you will receive an HTTP `405 Method Not Allowed` error.
+            You can use the V2 `GetBucketMetadataConfiguration` API operation
+            with V1 or V2 metadata configurations. However, if you try to use
+            the V1 `GetBucketMetadataTableConfiguration` API operation with V2
+            configurations, you will receive an HTTP `405 Method Not Allowed`
+            error.
 
         Permissions
 
         :   To use this operation, you must have the
             `s3:GetBucketMetadataTableConfiguration` permission. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             Note:
-            The IAM policy action name is the same for the V1 and V2 API
-            operations.
+                The IAM policy action name is the same for the V1 and V2 API
+                operations.
 
         The following operations are related to
         `GetBucketMetadataConfiguration`:
 
-        - [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-
-        - [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
-
-        - [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
-
-        - [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
+        -
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        -
+        [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
+        -
+        [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
+        -
+        [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4619,17 +4691,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> GetBucketMetadataTableConfigurationOutput:
         """
         Warning:
-            We recommend that you retrieve your S3 Metadata configurations by using
-            the V2
-            [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+            We recommend that you retrieve your S3 Metadata configurations by
+            using the V2
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
             API operation. We no longer recommend using the V1
             `GetBucketMetadataTableConfiguration` API operation.
 
-            If you created your S3 Metadata configuration before July 15, 2025, we
-            recommend that you delete and re-create your configuration by using
-            [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-            so that you can expire journal table records and create a live inventory
-            table.
+            If you created your S3 Metadata configuration before July 15, 2025,
+            we recommend that you delete and re-create your configuration by
+            using
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+            so that you can expire journal table records and create a live
+            inventory table.
 
         Retrieves the V1 S3 Metadata configuration for a general purpose bucket.
         For more information, see [Accelerating data discovery with S3
@@ -4637,35 +4710,39 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            You can use the V2 `GetBucketMetadataConfiguration` API operation with
-            V1 or V2 metadata table configurations. However, if you try to use the
-            V1 `GetBucketMetadataTableConfiguration` API operation with V2
-            configurations, you will receive an HTTP `405 Method Not Allowed` error.
+            You can use the V2 `GetBucketMetadataConfiguration` API operation
+            with V1 or V2 metadata table configurations. However, if you try to
+            use the V1 `GetBucketMetadataTableConfiguration` API operation with
+            V2 configurations, you will receive an HTTP `405 Method Not Allowed`
+            error.
 
             Make sure that you update your processes to use the new V2 API
             operations (`CreateBucketMetadataConfiguration`,
             `GetBucketMetadataConfiguration`, and
-            `DeleteBucketMetadataConfiguration`) instead of the V1 API operations.
+            `DeleteBucketMetadataConfiguration`) instead of the V1 API
+            operations.
 
         Permissions
 
         :   To use this operation, you must have the
             `s3:GetBucketMetadataTableConfiguration` permission. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
         The following operations are related to
         `GetBucketMetadataTableConfiguration`:
 
-        - [CreateBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html)
-
-        - [DeleteBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html)
+        -
+        [CreateBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html)
+        -
+        [DeleteBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4714,17 +4791,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         metrics.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -4734,17 +4811,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:GetMetricsConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:GetMetricsConfiguration`
               permission in an IAM identity-based policy instead of a bucket
@@ -4753,13 +4829,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about CloudWatch request metrics for Amazon S3, see
         [Monitoring Metrics with Amazon
@@ -4767,19 +4843,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketMetricsConfiguration`:
 
-        - [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
-
-        - [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
-
-        - [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
-
+        -
+        [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
+        -
+        [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
+        -
+        [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
         - [Monitoring Metrics with Amazon
-          CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html)
+        CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4853,12 +4930,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `GetBucketNotification`:
 
-        - [PutBucketNotification](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotification.html)
+        -
+        [PutBucketNotification](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotification.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4916,10 +4995,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             cases:
 
             - The bucket was created before the `BucketOwnerEnforced` ownership
-            setting was introduced and you've never explicitly applied this value
-
-            - You've manually deleted the bucket ownership control value using the
-            `DeleteBucketOwnershipControls` API operation.
+              setting was introduced and you've never explicitly applied this
+              value
+            - You've manually deleted the bucket ownership control value using
+              the `DeleteBucketOwnershipControls` API operation.
 
             By default, Amazon S3 sets `OwnershipControls` for all newly created
             buckets.
@@ -4930,13 +5009,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `GetBucketOwnershipControls`:
 
         - PutBucketOwnershipControls
-
         - DeleteBucketOwnershipControls
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -4980,17 +5059,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Returns the policy of a specified bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -5001,28 +5080,27 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             and belong to the bucket owner's account in order to use this
             operation.
 
-            If you don't have `GetBucketPolicy` permissions, Amazon S3 returns
-            a `403 Access Denied` error. If you have the correct permissions,
-            but you're not using an identity that belongs to the bucket
-            owner's account, Amazon S3 returns a `405 Method Not Allowed`
-            error.
+            If you don't have `GetBucketPolicy` permissions, Amazon S3 returns a
+            `403 Access Denied` error. If you have the correct permissions, but
+            you're not using an identity that belongs to the bucket owner's
+            account, Amazon S3 returns a `405 Method Not Allowed` error.
 
             Warning:
-            To ensure that bucket owners don't inadvertently lock themselves
-            out of their own buckets, the root principal in a bucket owner's
-            Amazon Web Services account can perform the `GetBucketPolicy`,
-            `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
-            their bucket policy explicitly denies the root principal's access.
-            Bucket owner root principals can only be blocked from performing
-            these API actions by VPC endpoint policies and Amazon Web Services
-            Organizations policies.
+                To ensure that bucket owners don't inadvertently lock themselves
+                out of their own buckets, the root principal in a bucket owner's
+                Amazon Web Services account can perform the `GetBucketPolicy`,
+                `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
+                their bucket policy explicitly denies the root principal's
+                access. Bucket owner root principals can only be blocked from
+                performing these API actions by VPC endpoint policies and Amazon
+                Web Services Organizations policies.
+
             - **General purpose bucket permissions** - The `s3:GetBucketPolicy`
               permission is required in a policy. For more information about
               general purpose buckets bucket policies, see [Using Bucket
               Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:GetBucketPolicy`
               permission in an IAM identity-based policy instead of a bucket
@@ -5031,34 +5109,36 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         Example bucket policies
 
         :   **General purpose buckets example bucket policies** - See [Bucket
             policy
-            examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+        examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
             in the *Amazon S3 User Guide*.
 
             **Directory bucket example bucket policies** - See [Example bucket
             policies for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following action is related to `GetBucketPolicy`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5116,18 +5196,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `GetBucketPolicyStatus`:
 
         - [Using Amazon S3 Block Public
-          Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
-
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
-
-        - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
-
-        - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
+        Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
+        -
+        [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
+        -
+        [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5176,8 +5257,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             It can take a while to propagate the put or delete a replication
-            configuration to all Amazon S3 systems. Therefore, a get request soon
-            after put or delete can return a wrong result.
+            configuration to all Amazon S3 systems. Therefore, a get request
+            soon after put or delete can return a wrong result.
 
         For information about replication configuration, see
         [Replication](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication.html)
@@ -5198,14 +5279,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketReplication`:
 
-        - [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
-
-        - [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
+        -
+        [PutBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html)
+        -
+        [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5257,12 +5340,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketRequestPayment`:
 
-        - [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
+        -
+        [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5320,14 +5405,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketTagging`:
 
-        - [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
-
-        - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
+        -
+        [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
+        -
+        [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5383,16 +5470,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketVersioning`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5450,14 +5539,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `GetBucketWebsite`:
 
-        - [DeleteBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketWebsite.html)
-
-        - [PutBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html)
+        -
+        [DeleteBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketWebsite.html)
+        -
+        [PutBucketWebsite](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5521,7 +5612,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         `/photos/2006/February/sample.jpg`. Also, when you make requests to this
         API operation, your requests are sent to the Zonal endpoint. These
         endpoints support virtual-hosted-style requests in the format
-        `https://`*`bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+        `https://bucket-name.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
         Path-style requests are not supported. For more information about
         endpoints in Availability Zones, see [Regional and Zonal endpoints for
         directory buckets in Availability
@@ -5539,7 +5631,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               `READ` access to the anonymous user, the `GetObject` operation
               returns the object without using an authorization header. For more
               information, see [Specifying permissions in a
-              policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+        policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
               in the *Amazon S3 User Guide*.
 
               If you include a `versionId` in your request header, you must have
@@ -5552,19 +5644,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               permission is required. The `s3:GetObjectVersion` permission is
               not required in this scenario.
 
-              If the object that you request doesn't exist, the error that
+              If the object that you request doesn’t exist, the error that
               Amazon S3 returns depends on whether you also have the
               `s3:ListBucket` permission.
 
               - If you have the `s3:ListBucket` permission on the bucket, Amazon
                 S3 returns an HTTP status code `404 Not Found` error.
-
-              - If you don't have the `s3:ListBucket` permission, Amazon S3
+              - If you don’t have the `s3:ListBucket` permission, Amazon S3
                 returns an HTTP status code `403 Access Denied` error.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -5576,8 +5667,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If the object is encrypted using SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -5590,11 +5680,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             storage class, the S3 Intelligent-Tiering Archive Access tier, or
             the S3 Intelligent-Tiering Deep Archive Access tier, before you can
             retrieve the object you must first restore a copy using
-            [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html).
+        [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html).
             Otherwise, this operation returns an `InvalidObjectState` error. For
             information about restoring archived objects, see [Restoring
             Archived
-            Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html)
+        Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html)
             in the *Amazon S3 User Guide*.
 
             **Directory buckets** - Directory buckets only support
@@ -5613,13 +5703,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
             Services KMS keys (DSSE-KMS). If you include the header in your
             `GetObject` requests for the object that uses these types of keys,
-            you'll get an HTTP `400 Bad Request` error.
+            you’ll get an HTTP `400 Bad Request` error.
 
             **Directory buckets** - For directory buckets, there are only two
             supported options for server-side encryption: SSE-S3 and SSE-KMS.
             SSE-C isn't supported. For more information, see [Protecting data
             with server-side
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
             in the *Amazon S3 User Guide*.
 
         Overriding response header values through the request
@@ -5645,37 +5735,34 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             response, you can use the following query parameters in the request.
 
             - `response-cache-control`
-
             - `response-content-disposition`
-
             - `response-content-encoding`
-
             - `response-content-language`
-
             - `response-content-type`
-
             - `response-expires`
 
             Note:
-            When you use these parameters, you must sign the request by using
-            either an Authorization header or a presigned URL. These parameters
-            cannot be used with an unsigned (anonymous) request.
+                When you use these parameters, you must sign the request by
+                using either an Authorization header or a presigned URL. These
+                parameters cannot be used with an unsigned (anonymous) request.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `GetObject`:
 
-        - [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
-
-        - [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
+        -
+        [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
+        -
+        [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5735,26 +5822,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Note:
             If your bucket uses the bucket owner enforced setting for S3 Object
             Ownership, requests to read ACLs are still supported and return the
-            `bucket-owner-full-control` ACL with the owner being the account that
-            created the bucket. For more information, see [Controlling object
-            ownership and disabling
-            ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+            `bucket-owner-full-control` ACL with the owner being the account
+            that created the bucket. For more information, see [Controlling
+            object ownership and disabling
+        ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
             in the *Amazon S3 User Guide*.
 
         The following operations are related to `GetObjectAcl`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -5804,17 +5893,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         validation.
 
         Note:
-            Annotations are not supported by the following features: S3 Inventory
-            Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon
-            FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+            Annotations are not supported by the following features: S3
+            Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+            Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone
+            (directory buckets).
 
         The following operations are related to `GetObjectAnnotation`:
 
-        - [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
-
-        - [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
-
-        - [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
+        -
+        [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
+        -
+        [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
+        -
+        [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
 
         Args:
             plugins:
@@ -5865,17 +5956,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         calls can be returned with a single call to `GetObjectAttributes`.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -5890,12 +5982,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - If you pass a version ID in your request, you need both the
                 `s3:GetObjectVersion` and `s3:GetObjectVersionAttributes`
                 permissions.
-
               - If you do not pass a version ID in your request, you need the
                 `s3:GetObject` and `s3:GetObjectAttributes` permissions.
 
               For more information, see [Specifying Permissions in a
-              Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+        Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
               in the *Amazon S3 User Guide*.
 
               If the object that you request does not exist, the error Amazon S3
@@ -5905,14 +5996,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - If you have the `s3:ListBucket` permission on the bucket, Amazon
                 S3 returns an HTTP status code `404 Not Found` (\"no such key\")
                 error.
-
               - If you don't have the `s3:ListBucket` permission, Amazon S3
                 returns an HTTP status code `403 Forbidden` (\"access denied\")
                 error.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -5924,8 +6014,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If the object is encrypted with SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -5934,18 +6023,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Encryption
 
         :   Note:
-            Encryption request headers, like `x-amz-server-side-encryption`,
-            should not be sent for `HEAD` requests if your object uses
-            server-side encryption with Key Management Service (KMS) keys
-            (SSE-KMS), dual-layer server-side encryption with Amazon Web
-            Services KMS keys (DSSE-KMS), or server-side encryption with Amazon
-            S3 managed encryption keys (SSE-S3). The
-            `x-amz-server-side-encryption` header is used when you `PUT` an
-            object to S3 and want to specify the encryption method. If you
-            include this header in a `GET` request for an object that uses these
-            types of keys, you'll get an HTTP `400 Bad Request` error. It's
-            because the encryption method can't be changed when you retrieve
-            the object.
+                Encryption request headers, like `x-amz-server-side-encryption`,
+                should not be sent for `HEAD` requests if your object uses
+                server-side encryption with Key Management Service (KMS) keys
+                (SSE-KMS), dual-layer server-side encryption with Amazon Web
+                Services KMS keys (DSSE-KMS), or server-side encryption with
+                Amazon S3 managed encryption keys (SSE-S3). The
+                `x-amz-server-side-encryption` header is used when you `PUT` an
+                object to S3 and want to specify the encryption method. If you
+                include this header in a `GET` request for an object that uses
+                these types of keys, you’ll get an HTTP `400 Bad Request` error.
+                It's because the encryption method can't be changed when you
+                retrieve the object.
+
             If you encrypted an object when you stored the object in Amazon S3
             by using server-side encryption with customer-provided encryption
             keys (SSE-C), then when you retrieve the metadata from the object,
@@ -5954,32 +6044,30 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             The headers are:
 
             - `x-amz-server-side-encryption-customer-algorithm`
-
             - `x-amz-server-side-encryption-customer-key`
-
             - `x-amz-server-side-encryption-customer-key-MD5`
 
             For more information about SSE-C, see [Server-Side Encryption (Using
             Customer-Provided Encryption
-            Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
+        Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
             in the *Amazon S3 User Guide*.
 
             Note:
-            **Directory bucket permissions** - For directory buckets, there are
-            only two supported options for server-side encryption: server-side
-            encryption with Amazon S3 managed keys (SSE-S3) (`AES256`) and
-            server-side encryption with KMS keys (SSE-KMS) (`aws:kms`). We
-            recommend that the bucket's default encryption uses the desired
-            encryption configuration and you don't override the bucket default
-            encryption in your `CreateSession` requests or `PUT` object
-            requests. Then, new objects are automatically encrypted with the
-            desired encryption settings. For more information, see [Protecting
-            data with server-side
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
-            in the *Amazon S3 User Guide*. For more information about the
-            encryption overriding behaviors in directory buckets, see
-            [Specifying server-side encryption with KMS for new object
-            uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+                **Directory bucket permissions** - For directory buckets, there
+                are only two supported options for server-side encryption:
+                server-side encryption with Amazon S3 managed keys (SSE-S3)
+                (`AES256`) and server-side encryption with KMS keys (SSE-KMS)
+                (`aws:kms`). We recommend that the bucket's default encryption
+                uses the desired encryption configuration and you don't override
+                the bucket default encryption in your `CreateSession` requests
+                or `PUT` object requests. Then, new objects are automatically
+                encrypted with the desired encryption settings. For more
+                information, see [Protecting data with server-side
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+                in the *Amazon S3 User Guide*. For more information about the
+                encryption overriding behaviors in directory buckets, see
+                [Specifying server-side encryption with KMS for new object
+        uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
 
         Versioning
 
@@ -5997,7 +6085,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               status code `200 OK` and the data requested:
 
               - `If-Match` condition evaluates to `true`.
-
               - `If-Unmodified-Since` condition evaluates to `false`.
 
               For more information about conditional requests, see [RFC
@@ -6008,7 +6095,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               status code `304 Not Modified`:
 
               - `If-None-Match` condition evaluates to `false`.
-
               - `If-Modified-Since` condition evaluates to `true`.
 
               For more information about conditional requests, see [RFC
@@ -6017,30 +6103,32 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following actions are related to `GetObjectAttributes`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
-
-        - [GetObjectLegalHold](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html)
-
-        - [GetObjectLockConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLockConfiguration.html)
-
-        - [GetObjectRetention](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html)
-
-        - [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
-
-        - [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
+        -
+        [GetObjectLegalHold](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html)
+        -
+        [GetObjectLockConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLockConfiguration.html)
+        -
+        [GetObjectRetention](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html)
+        -
+        [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
+        -
+        [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6092,12 +6180,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `GetObjectLegalHold`:
 
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6150,12 +6240,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `GetObjectLockConfiguration`:
 
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6207,12 +6299,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `GetObjectRetention`:
 
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6274,16 +6368,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following actions are related to `GetObjectTagging`:
 
-        - [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
-
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
-
-        - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
+        -
+        [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6331,8 +6427,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         when you're distributing large files.
 
         Note:
-            You can get torrent only for objects that are less than 5 GB in size,
-            and that are not encrypted using server-side encryption with a
+            You can get torrent only for objects that are less than 5 GB in
+            size, and that are not encrypted using server-side encryption with a
             customer-provided encryption key.
 
         To use GET, you must have READ access to the object.
@@ -6341,12 +6437,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `GetObjectTorrent`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6422,7 +6520,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission is required instead. For all requests to in-progress
             multipart uploads, the `s3:GetIncompleteUpload` permission is also
             required. For more information, see [Specifying permissions in a
-            policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+        policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
             in the *Amazon S3 User Guide*.
 
         Storage classes
@@ -6435,7 +6533,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             requests will return an `InvalidObjectState` error. Restoring is not
             supported for `GetPart`. For more information about storage classes,
             see [Using Amazon S3 storage
-            classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+        classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
             in the *Amazon S3 User Guide*.
 
         Encryption
@@ -6447,44 +6545,47 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
             Services KMS keys (DSSE-KMS). If you include the header in your
             `GetPart` requests for the object that uses these types of keys,
-            you'll get an HTTP `400 Bad Request` error.
+            you’ll get an HTTP `400 Bad Request` error.
 
             Server-side encryption with customer-provided keys (SSE-C) is not
             supported for `GetPart`.
 
         Note:
-            `GetPart` is only supported for Amazon S3 general purpose buckets. It is
-            not supported for [Amazon S3 on
-            Outposts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html),
+            `GetPart` is only supported for Amazon S3 general purpose buckets.
+            It is not supported for [Amazon S3 on
+        Outposts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html),
             [S3 directory
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
             and [S3 Access
-            Points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html).
+        Points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html).
 
-            `GetPart` is only supported for multipart uploads that were initiated
-            after November 29, 2026, 00:00 UTC. `GetPart` is also not supported for
-            multipart uploads completed with non-consecutive part numbers. Use
-            [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+            `GetPart` is only supported for multipart uploads that were
+            initiated after November 29, 2026, 00:00 UTC. `GetPart` is also not
+            supported for multipart uploads completed with non-consecutive part
+            numbers. Use
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
             instead.
 
         The following operations are related to `GetPart`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6540,13 +6641,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             When Amazon S3 evaluates the `PublicAccessBlock` configuration for a
-            bucket or an object, it checks the `PublicAccessBlock` configuration for
-            both the bucket (or the bucket that contains the object) and the bucket
-            owner's account. Account-level settings automatically inherit from
-            organization-level policies when present. If the `PublicAccessBlock`
-            settings are different between the bucket and the account, Amazon S3
-            uses the most restrictive combination of the bucket-level and
-            account-level settings.
+            bucket or an object, it checks the `PublicAccessBlock` configuration
+            for both the bucket (or the bucket that contains the object) and the
+            bucket owner's account. Account-level settings automatically inherit
+            from organization-level policies when present. If the
+            `PublicAccessBlock` settings are different between the bucket and
+            the account, Amazon S3 uses the most restrictive combination of the
+            bucket-level and account-level settings.
 
         For more information about when Amazon S3 considers a bucket or an
         object public, see [The Meaning of
@@ -6555,18 +6656,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `GetPublicAccessBlock`:
 
         - [Using Amazon S3 Block Public
-          Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
-
-        - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
-
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
-
-        - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
+        Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
+        -
+        [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html)
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
+        -
+        [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6617,10 +6719,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         endpoint.
 
         Note:
-            If the bucket doesn't exist or you don't have permission to access it,
-            the `HEAD` request returns a generic `400 Bad Request`, `403 Forbidden`,
-            or `404 Not Found` HTTP status code. A message body isn't included, so
-            you can't determine the exception beyond these HTTP response codes.
+            If the bucket doesn't exist or you don't have permission to access
+            it, the `HEAD` request returns a generic `400 Bad Request`,
+            `403 Forbidden`, or `404 Not Found` HTTP status code. A message body
+            isn't included, so you can't determine the exception beyond these
+            HTTP response codes.
 
         Authentication and authorization
 
@@ -6630,7 +6733,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             using IAM credentials (access key ID and secret access key for the
             IAM identities). All headers with the `x-amz-` prefix, including
             `x-amz-copy-source`, must be signed. For more information, see [REST
-            Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
+        Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
             **Directory buckets** - You must use IAM credentials to authenticate
             and authorize your access to the `HeadBucket` API operation, instead
@@ -6647,10 +6750,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               The bucket owner has this permission by default and can grant this
               permission to others. For more information about permissions, see
               [Managing access permissions to your Amazon S3
-              resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
               in the *Amazon S3 User Guide*.
 
             - **Directory bucket permissions** - You must have the
+
               **`s3express:CreateSession`** permission in the `Action` element
               of a policy. If no session mode is specified, the session will be
               created with the maximum allowable privilege, attempting
@@ -6661,34 +6765,37 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about example bucket policies, see [Example
               bucket policies for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
               and [Amazon Web Services Identity and Access Management (IAM)
               identity-based policies for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
             Note:
-            You must make requests for this API operation to the Zonal endpoint.
-            These endpoints support virtual-hosted-style requests in the format
-            `https://`*`bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints
-            in Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+                You must make requests for this API operation to the Zonal
+                endpoint. These endpoints support virtual-hosted-style requests
+                in the format
+        `https://bucket-name.s3express-zone-id.region-code.amazonaws.com`.
+                Path-style requests are not supported. For more information
+                about endpoints in Availability Zones, see [Regional and Zonal
+                endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+                in the *Amazon S3 User Guide*. For more information about
+                endpoints in Local Zones, see [Concepts for directory buckets in
+                Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+                in the *Amazon S3 User Guide*.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -6874,17 +6981,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> HeadObjectOutput:
         """
         The `HEAD` operation retrieves metadata from an object without returning
-        the object itself. This operation is useful if you're interested only
-        in an object's metadata.
+        the object itself. This operation is useful if you're interested only in
+        an object's metadata.
 
         Note:
-            A `HEAD` request has the same options as a `GET` operation on an object.
-            The response is identical to the `GET` response except that there is no
-            response body. Because of this, if the `HEAD` request generates an
-            error, it returns a generic code, such as `400 Bad Request`,
-            `403 Forbidden`, `404 Not Found`, `405 Method Not Allowed`,
-            `412 Precondition Failed`, or `304 Not Modified`. It's not possible to
-            retrieve the exact exception of these error codes.
+            A `HEAD` request has the same options as a `GET` operation on an
+            object. The response is identical to the `GET` response except that
+            there is no response body. Because of this, if the `HEAD` request
+            generates an error, it returns a generic code, such as
+            `400 Bad Request`, `403 Forbidden`, `404 Not Found`,
+            `405 Method Not Allowed`, `412 Precondition Failed`, or
+            `304 Not Modified`. It's not possible to retrieve the exact
+            exception of these error codes.
 
         Request headers are limited to 8 KB in size. For more information, see
         [Common Request
@@ -6897,11 +7005,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               object (or version) permission for this operation. For more
               information, see [Actions, resources, and condition keys for
               Amazon
-              S3](https://docs.aws.amazon.com/AmazonS3/latest/dev/list_amazons3.html)
+        S3](https://docs.aws.amazon.com/AmazonS3/latest/dev/list_amazons3.html)
               in the *Amazon S3 User Guide*. For more information about the
               permissions to S3 API operations by S3 resource types, see
               [Required permissions for Amazon S3 API
-              operations](/AmazonS3/latest/userguide/using-with-s3-policy-actions.html)
+        operations](/AmazonS3/latest/userguide/using-with-s3-policy-actions.html)
               in the *Amazon S3 User Guide*.
 
               If the object you request doesn't exist, the error that Amazon S3
@@ -6910,13 +7018,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               - If you have the `s3:ListBucket` permission on the bucket, Amazon
                 S3 returns an HTTP status code `404 Not Found` error.
-
-              - If you don't have the `s3:ListBucket` permission, Amazon S3
+              - If you don’t have the `s3:ListBucket` permission, Amazon S3
                 returns an HTTP status code `403 Forbidden` error.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -6928,8 +7035,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If you enable `x-amz-checksum-mode` in the request and the object
               is encrypted with Amazon Web Services Key Management Service
@@ -6941,93 +7047,94 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Encryption
 
         :   Note:
-            Encryption request headers, like `x-amz-server-side-encryption`,
-            should not be sent for `HEAD` requests if your object uses
-            server-side encryption with Key Management Service (KMS) keys
-            (SSE-KMS), dual-layer server-side encryption with Amazon Web
-            Services KMS keys (DSSE-KMS), or server-side encryption with Amazon
-            S3 managed encryption keys (SSE-S3). The
-            `x-amz-server-side-encryption` header is used when you `PUT` an
-            object to S3 and want to specify the encryption method. If you
-            include this header in a `HEAD` request for an object that uses
-            these types of keys, you'll get an HTTP `400 Bad Request` error.
-            It's because the encryption method can't be changed when you
-            retrieve the object.
+                Encryption request headers, like `x-amz-server-side-encryption`,
+                should not be sent for `HEAD` requests if your object uses
+                server-side encryption with Key Management Service (KMS) keys
+                (SSE-KMS), dual-layer server-side encryption with Amazon Web
+                Services KMS keys (DSSE-KMS), or server-side encryption with
+                Amazon S3 managed encryption keys (SSE-S3). The
+                `x-amz-server-side-encryption` header is used when you `PUT` an
+                object to S3 and want to specify the encryption method. If you
+                include this header in a `HEAD` request for an object that uses
+                these types of keys, you’ll get an HTTP `400 Bad Request` error.
+                It's because the encryption method can't be changed when you
+                retrieve the object.
+
             If you encrypt an object by using server-side encryption with
             customer-provided encryption keys (SSE-C) when you store the object
             in Amazon S3, then when you retrieve the metadata from the object,
             you must use the following headers to provide the encryption key for
-            the server to be able to retrieve the object's metadata. The
-            headers are:
+            the server to be able to retrieve the object's metadata. The headers
+            are:
 
             - `x-amz-server-side-encryption-customer-algorithm`
-
             - `x-amz-server-side-encryption-customer-key`
-
             - `x-amz-server-side-encryption-customer-key-MD5`
 
             For more information about SSE-C, see [Server-Side Encryption (Using
             Customer-Provided Encryption
-            Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
+        Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
             in the *Amazon S3 User Guide*.
 
             Note:
-            **Directory bucket** - For directory buckets, there are only two
-            supported options for server-side encryption: SSE-S3 and SSE-KMS.
-            SSE-C isn't supported. For more information, see [Protecting data
-            with server-side
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
-            in the *Amazon S3 User Guide*.
+                **Directory bucket** - For directory buckets, there are only two
+                supported options for server-side encryption: SSE-S3 and
+                SSE-KMS. SSE-C isn't supported. For more information, see
+                [Protecting data with server-side
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+                in the *Amazon S3 User Guide*.
 
         Versioning
 
         :   - If the current version of the object is a delete marker, Amazon S3
               behaves as if the object was deleted and includes
               `x-amz-delete-marker: true` in the response.
-
             - If the specified version is a delete marker, the response returns
               a `405 Method Not Allowed` error and the
               `Last-Modified: timestamp` response header.
 
             Note:
-            - **Directory buckets** - Delete marker is not supported for
-            directory buckets.
-
-            - **Directory buckets** - S3 Versioning isn't enabled and supported
-            for directory buckets. For this API operation, only the `null`
-            value of the version ID is supported by directory buckets. You can
-            only specify `null` to the `versionId` query parameter in the
-            request.
+                - **Directory buckets** - Delete marker is not supported for
+                  directory buckets.
+                - **Directory buckets** - S3 Versioning isn't enabled and
+                  supported for directory buckets. For this API operation, only
+                  the `null` value of the version ID is supported by directory
+                  buckets. You can only specify `null` to the `versionId` query
+                  parameter in the request.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
             Note:
-            For directory buckets, you must make requests for this API operation
-            to the Zonal endpoint. These endpoints support virtual-hosted-style
-            requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints
-            in Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+                For directory buckets, you must make requests for this API
+                operation to the Zonal endpoint. These endpoints support
+                virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+                Path-style requests are not supported. For more information
+                about endpoints in Availability Zones, see [Regional and Zonal
+                endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+                in the *Amazon S3 User Guide*. For more information about
+                endpoints in Local Zones, see [Concepts for directory buckets in
+                Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+                in the *Amazon S3 User Guide*.
 
         The following actions are related to `HeadObject`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7238,22 +7345,24 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
         For information about Amazon S3 analytics feature, see [Amazon S3
-        Analytics -- Storage Class
+        Analytics – Storage Class
         Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/analytics-storage-class.html).
 
         The following operations are related to
         `ListBucketAnalyticsConfigurations`:
 
-        - [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
-
-        - [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
-
-        - [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
+        -
+        [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
+        -
+        [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
+        -
+        [PutBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7326,16 +7435,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Operations related to `ListBucketIntelligentTieringConfigurations`
         include:
 
-        - [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
-
-        - [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
-
-        - [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
+        -
+        [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
+        -
+        [PutBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html)
+        -
+        [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7392,17 +7503,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         next page.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -7412,30 +7523,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:GetInventoryConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:GetInventoryConfiguration`
               permission in an IAM identity-based policy instead of a bucket
               policy. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about the Amazon S3 inventory feature, see [Amazon S3
         Inventory](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-inventory.html)
@@ -7443,16 +7553,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `ListBucketInventoryConfigurations`:
 
-        - [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
-
-        - [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
-
-        - [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
+        -
+        [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
+        -
+        [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
+        -
+        [PutBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7502,17 +7614,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         configurations per bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         This action supports list pagination and does not return more than 100
@@ -7531,17 +7643,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:GetMetricsConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:GetMetricsConfiguration`
               permission in an IAM identity-based policy instead of a bucket
@@ -7550,13 +7661,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For more information about metrics configurations and CloudWatch request
         metrics, see [Monitoring Metrics with Amazon
@@ -7565,16 +7676,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `ListBucketMetricsConfigurations`:
 
-        - [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
-
-        - [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
-
-        - [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
+        -
+        [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html)
+        -
+        [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
+        -
+        [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7634,13 +7747,15 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             Services accounts set to the default general purpose bucket quota of
             10,000. If you have an approved general purpose bucket quota above
             10,000, you must send paginated `ListBuckets` requests to list your
-            account's buckets. All unpaginated `ListBuckets` requests will be
-            rejected for Amazon Web Services accounts with a general purpose bucket
-            quota greater than 10,000.
+            account’s buckets. All unpaginated `ListBuckets` requests will be
+            rejected for Amazon Web Services accounts with a general purpose
+            bucket quota greater than 10,000.
+
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7750,17 +7865,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -7772,21 +7887,23 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             that owns the resource. For more information about directory bucket
             policies and permissions, see [Amazon Web Services Identity and
             Access Management (IAM) for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
         Note:
             The `BucketRegion` response element is not part of the
             `ListDirectoryBuckets` Response Syntax.
+
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -7896,13 +8013,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         completed or aborted.
 
         Note:
-            **Directory buckets** - If multipart uploads in a directory bucket are
-            in progress, you can't delete the bucket until all the in-progress
-            multipart uploads are aborted or completed. To delete these in-progress
-            multipart uploads, use the `ListMultipartUploads` operation to list the
-            in-progress multipart uploads in the bucket and use the
-            `AbortMultipartUpload` operation to abort all the in-progress multipart
-            uploads.
+            **Directory buckets** - If multipart uploads in a directory bucket
+            are in progress, you can't delete the bucket until all the
+            in-progress multipart uploads are aborted or completed. To delete
+            these in-progress multipart uploads, use the `ListMultipartUploads`
+            operation to list the in-progress multipart uploads in the bucket
+            and use the `AbortMultipartUpload` operation to abort all the
+            in-progress multipart uploads.
 
         The `ListMultipartUploads` operation returns a maximum of 1,000
         multipart uploads in the response. The limit of 1,000 multipart uploads
@@ -7921,9 +8038,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             **Directory buckets** - The `upload-id-marker` element and the
-            `NextUploadIdMarker` element aren't supported by directory buckets. To
-            list the additional multipart uploads, you only need to set the value of
-            `key-marker` to the `NextKeyMarker` value from the previous response.
+            `NextUploadIdMarker` element aren't supported by directory buckets.
+            To list the additional multipart uploads, you only need to set the
+            value of `key-marker` to the `NextKeyMarker` value from the previous
+            response.
 
         For more information about multipart uploads, see [Uploading Objects
         Using Multipart
@@ -7931,17 +8049,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -7949,12 +8068,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   - **General purpose bucket permissions** - For information about
               permissions required to use the multipart upload API, see
               [Multipart Upload and
-              Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -7966,8 +8084,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         Sorting of multipart uploads in response
 
@@ -7976,7 +8093,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               - Key-based sorting - Multipart uploads are initially sorted in
                 ascending order based on their object keys.
-
               - Time-based sorting - For uploads that share the same object key,
                 they are further sorted in ascending order based on the upload
                 initiation time. Among uploads with the same key, the one that
@@ -7990,24 +8106,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `ListMultipartUploads`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8057,17 +8175,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         permission.
 
         Note:
-            Annotations are not supported by the following features: S3 Inventory
-            Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon
-            FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+            Annotations are not supported by the following features: S3
+            Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+            Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone
+            (directory buckets).
 
         The following operations are related to `ListObjectAnnotations`:
 
-        - [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
-
-        - [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
-
-        - [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
+        -
+        [PutObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAnnotation.html)
+        -
+        [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
+        -
+        [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
 
         Args:
             plugins:
@@ -8188,26 +8308,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Warning:
             This action has been revised. We recommend that you use the newer
             version,
-            [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html),
+        [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html),
             when developing applications. For backward compatibility, Amazon S3
             continues to support `ListObjects`.
 
         The following operations are related to `ListObjects`:
 
-        - [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
-
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
+        -
+        [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8260,25 +8382,25 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             - **General purpose bucket** - For general purpose buckets,
-            `ListObjectsV2` doesn't return prefixes that are related only to
-            in-progress multipart uploads.
-
+              `ListObjectsV2` doesn't return prefixes that are related only to
+              in-progress multipart uploads.
             - **Directory buckets** - For directory buckets, `ListObjectsV2`
-            response includes the prefixes that are related only to in-progress
-            multipart uploads.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+              response includes the prefixes that are related only to
+              in-progress multipart uploads.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Permissions
 
@@ -8288,14 +8410,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               permission by default and can grant this permission to others. For
               more information about permissions, see [Permissions Related to
               Bucket Subresource
-              Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
               and [Managing Access Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -8307,42 +8428,42 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         Sorting order of returned objects
 
         :   - **General purpose bucket** - For general purpose buckets,
               `ListObjectsV2` returns objects in lexicographical order based on
               their key names.
-
             - **Directory bucket** - For directory buckets, `ListObjectsV2` does
               not return objects in lexicographical order.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         Warning:
-            This section describes the latest revision of this action. We recommend
-            that you use this revised API operation for application development. For
-            backward compatibility, Amazon S3 continues to support the prior version
-            of this API operation,
-            [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html).
+            This section describes the latest revision of this action. We
+            recommend that you use this revised API operation for application
+            development. For backward compatibility, Amazon S3 continues to
+            support the prior version of this API operation,
+        [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html).
 
         The following operations are related to `ListObjectsV2`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8453,27 +8574,30 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Warning:
             To use this operation, you must have permission to perform the
             `s3:ListBucketVersions` action. Be aware of the name difference.
+
         Note:
             A `200 OK` response can contain valid or invalid XML. Make sure to
-            design your application to parse the contents of the response and handle
-            it appropriately.
+            design your application to parse the contents of the response and
+            handle it appropriately.
 
         To use this operation, you must have READ access to the bucket.
 
         The following operations are related to `ListObjectVersions`:
 
-        - [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
-
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8537,17 +8661,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -8555,7 +8680,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   - **General purpose bucket permissions** - For information about
               permissions required to use the multipart upload API, see
               [Multipart Upload and
-              Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        Permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
               in the *Amazon S3 User Guide*.
 
               If the upload was created using server-side encryption with Key
@@ -8566,7 +8691,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -8578,32 +8703,33 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `ListParts`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8778,9 +8904,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The Transfer Acceleration state of a bucket can be set to one of the
         following two values:
 
-        - Enabled -- Enables accelerated data transfers to the bucket.
-
-        - Suspended -- Disables accelerated data transfers to the bucket.
+        - Enabled – Enables accelerated data transfers to the bucket.
+        - Suspended – Disables accelerated data transfers to the bucket.
 
         The
         [GetBucketAccelerateConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAccelerateConfiguration.html)
@@ -8799,14 +8924,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `PutBucketAccelerateConfiguration`:
 
-        - [GetBucketAccelerateConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAccelerateConfiguration.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [GetBucketAccelerateConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAccelerateConfiguration.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -8850,15 +8977,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> PutBucketAclOutput:
         """
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
+
         Note:
             This operation is not supported for directory buckets.
 
@@ -8867,16 +8996,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         ACLs](https://docs.aws.amazon.com/AmazonS3/latest/dev/S3_ACLs_UsingACLs.html).
         To set the ACL of a bucket, you must have the `WRITE_ACP` permission.
 
-        You can use one of the following two ways to set a bucket's
-        permissions:
+        You can use one of the following two ways to set a bucket's permissions:
 
         - Specify the ACL in the request body
-
         - Specify permissions using request headers
 
         Note:
-            You cannot specify access permission using both the body and the request
-            headers.
+            You cannot specify access permission using both the body and the
+            request headers.
 
         Depending on your application needs, you may choose to set the ACL on a
         bucket using either the request body or the headers. For example, if you
@@ -8885,12 +9012,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             If your bucket uses the bucket owner enforced setting for S3 Object
-            Ownership, ACLs are disabled and no longer affect permissions. You must
-            use policies to grant access to your bucket and the objects in it.
-            Requests to set ACLs or update ACLs fail and return the
-            `AccessControlListNotSupported` error code. Requests to read ACLs are
-            still supported. For more information, see [Controlling object
-            ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+            Ownership, ACLs are disabled and no longer affect permissions. You
+            must use policies to grant access to your bucket and the objects in
+            it. Requests to set ACLs or update ACLs fail and return the
+            `AccessControlListNotSupported` error code. Requests to read ACLs
+            are still supported. For more information, see [Controlling object
+        ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -8904,7 +9031,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Specify the canned ACL name as the value of `x-amz-acl`. If you
               use this header, you cannot use other access control-specific
               headers in your request. For more information, see [Canned
-              ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
+        ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
 
             - Specify access permissions explicitly with the `x-amz-grant-read`,
               `x-amz-grant-read-acp`, `x-amz-grant-write-acp`, and
@@ -8915,118 +9042,111 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               the `x-amz-acl` header to set a canned ACL. These parameters map
               to the set of permissions that Amazon S3 supports in an ACL. For
               more information, see [Access Control List (ACL)
-              Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
+        Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
 
               You specify each grantee as a type=value pair, where the type is
               one of the following:
 
-              - `id` -- if the value specified is the canonical user ID of an
+              - `id` – if the value specified is the canonical user ID of an
                 Amazon Web Services account
 
-              - `uri` -- if you are granting permissions to a predefined group
+              - `uri` – if you are granting permissions to a predefined group
 
-              - `emailAddress` -- if the value specified is the email address of
+              - `emailAddress` – if the value specified is the email address of
                 an Amazon Web Services account
 
                 Note:
-            Using email addresses to specify a grantee is only supported in
-            the following Amazon Web Services Regions:
+                    Using email addresses to specify a grantee is only supported
+                    in the following Amazon Web Services Regions:
 
-            - US East (N. Virginia)
+                    - US East (N. Virginia)
+                    - US West (N. California)
+                    - US West (Oregon)
+                    - Asia Pacific (Singapore)
+                    - Asia Pacific (Sydney)
+                    - Asia Pacific (Tokyo)
+                    - Europe (Ireland)
+                    - South America (São Paulo)
 
-            - US West (N. California)
-
-            - US West (Oregon)
-
-            - Asia Pacific (Singapore)
-
-            - Asia Pacific (Sydney)
-
-            - Asia Pacific (Tokyo)
-
-            - Europe (Ireland)
-
-            - South America (São Paulo)
-
-            For a list of all the Amazon S3 supported Regions and endpoints,
-            see [Regions and
-            Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
-            in the Amazon Web Services General Reference.
+                    For a list of all the Amazon S3 supported Regions and
+                    endpoints, see [Regions and
+        Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
+                    in the Amazon Web Services General Reference.
 
               For example, the following `x-amz-grant-write` header grants
               create, overwrite, and delete objects permission to LogDelivery
               group predefined by Amazon S3 and two Amazon Web Services accounts
               identified by their email addresses.
 
-              `x-amz-grant-write: uri="http://acs.amazonaws.com/groups/s3/LogDelivery", id="111122223333", id="555566667777" `
+              `x-amz-grant-write:
+        uri=\"http://acs.amazonaws.com/groups/s3/LogDelivery\", id=\"111122223333\",
+        id=\"555566667777\" `
 
             You can use either a canned ACL or specify access permissions
             explicitly. You cannot do both.
 
         Grantee Values
 
-        :   You can specify the person (grantee) to whom you're assigning
-            access rights (using request elements) in the following ways. For
-            examples of how to specify these grantee values in JSON format, see
-            the Amazon Web Services CLI example in [Enabling Amazon S3 server
-            access
-            logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
+        :   You can specify the person (grantee) to whom you're assigning access
+            rights (using request elements) in the following ways. For examples
+            of how to specify these grantee values in JSON format, see the
+            Amazon Web Services CLI example in [Enabling Amazon S3 server access
+        logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
             in the *Amazon S3 User Guide*.
 
             - By the person's ID:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">`{=html}`<id>`{=html}`<>ID<>``</id>`{=html}`<displayname>`{=html}`<>GranteesEmail<>``</displayname>`{=html}` ``</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"CanonicalUser\"><ID><>ID<></id><DisplayName><>GranteesEmail<></displayname>
+        </grantee>`
 
               DisplayName is optional and ignored in the request
 
             - By URI:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">`{=html}`<uri>`{=html}`<>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>``</uri>`{=html}`</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"Group\"><URI><>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<></uri></grantee>`
 
             - By Email address:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="AmazonCustomerByEmail">`{=html}`<emailaddress>`{=html}`<>Grantees@email.com<>``</emailaddress>`{=html}`&``</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"AmazonCustomerByEmail\"><EmailAddress><>Grantees@email.com<></emailaddress>&</grantee>`
 
               The grantee is resolved to the CanonicalUser and, in a response to
               a GET Object acl request, appears as the CanonicalUser.
 
               Note:
-            Using email addresses to specify a grantee is only supported in
-            the following Amazon Web Services Regions:
+                  Using email addresses to specify a grantee is only supported
+                  in the following Amazon Web Services Regions:
 
-            - US East (N. Virginia)
+                  - US East (N. Virginia)
+                  - US West (N. California)
+                  - US West (Oregon)
+                  - Asia Pacific (Singapore)
+                  - Asia Pacific (Sydney)
+                  - Asia Pacific (Tokyo)
+                  - Europe (Ireland)
+                  - South America (São Paulo)
 
-            - US West (N. California)
-
-            - US West (Oregon)
-
-            - Asia Pacific (Singapore)
-
-            - Asia Pacific (Sydney)
-
-            - Asia Pacific (Tokyo)
-
-            - Europe (Ireland)
-
-            - South America (São Paulo)
-
-            For a list of all the Amazon S3 supported Regions and endpoints,
-            see [Regions and
-            Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
-            in the Amazon Web Services General Reference.
+                  For a list of all the Amazon S3 supported Regions and
+                  endpoints, see [Regions and
+        Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
+                  in the Amazon Web Services General Reference.
 
         The following operations are related to `PutBucketAcl`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
-
-        - [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        -
+        [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9083,15 +9203,15 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         written. You can export the data to a destination bucket in a different
         account. However, the destination bucket must be in the same Region as
         the bucket that you are making the PUT analytics configuration to. For
-        more information, see [Amazon S3 Analytics -- Storage Class
+        more information, see [Amazon S3 Analytics – Storage Class
         Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/analytics-storage-class.html).
 
         Warning:
             You must create a bucket policy on the destination bucket where the
             exported file is written to grant permissions to Amazon S3 to write
-            objects to the bucket. For an example policy, see [Granting Permissions
-            for Amazon S3 Inventory and Storage Class
-            Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html#example-bucket-policies-use-case-9).
+            objects to the bucket. For an example policy, see [Granting
+            Permissions for Amazon S3 Inventory and Storage Class
+        Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html#example-bucket-policies-use-case-9).
 
         To use this operation, you must have permissions to perform the
         `s3:PutAnalyticsConfiguration` action. The bucket owner has this
@@ -9105,22 +9225,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         `PutBucketAnalyticsConfiguration` has the following special errors:
 
         - - *HTTP Error: HTTP 400 Bad Request*
-
           - *Code: InvalidArgument*
-
           - *Cause: Invalid argument.*
-
         - - *HTTP Error: HTTP 400 Bad Request*
-
           - *Code: TooManyConfigurations*
-
           - *Cause: You are attempting to create a new configuration but have
             already reached the 1,000-configuration limit.*
-
         - - *HTTP Error: HTTP 403 Forbidden*
-
           - *Code: AccessDenied*
-
           - *Cause: You are not the owner of the specified bucket, or you do not
             have the s3:PutAnalyticsConfiguration bucket permission to set the
             configuration on the bucket.*
@@ -9128,16 +9240,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `PutBucketAnalyticsConfiguration`:
 
-        - [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
-
-        - [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
-
-        - [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
+        -
+        [GetBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html)
+        -
+        [DeleteBucketAnalyticsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html)
+        -
+        [ListBucketAnalyticsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9209,11 +9323,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         the following conditions must be met:
 
         - The request's `Origin` header must match `AllowedOrigin` elements.
-
         - The request method (for example, GET, PUT, HEAD, and so on) or the
           `Access-Control-Request-Method` header in case of a pre-flight
           `OPTIONS` request must be one of the `AllowedMethod` elements.
-
         - Every header specified in the `Access-Control-Request-Headers` request
           header of a pre-flight request must match an `AllowedHeader` element.
 
@@ -9223,16 +9335,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutBucketCors`:
 
-        - [GetBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketCors.html)
-
-        - [DeleteBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html)
-
-        - [RESTOPTIONSobject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html)
+        -
+        [GetBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketCors.html)
+        -
+        [DeleteBucketCors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html)
+        -
+        [RESTOPTIONSobject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9287,23 +9401,24 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Changing the default storage class applies only to objects that you
-        write after you change it. Amazon S3 doesn't change the storage class
-        of objects that are already in the bucket. There is no operation to
-        delete the default storage class. To revert the bucket to its original
-        default, set the storage class to `STANDARD`.
+        write after you change it. Amazon S3 doesn't change the storage class of
+        objects that are already in the bucket. There is no operation to delete
+        the default storage class. To revert the bucket to its original default,
+        set the storage class to `STANDARD`.
 
         To use this operation, you must have the
         `s3:PutBucketDefaultStorageClass` permission.
 
         The following operations are related to `PutBucketDefaultStorageClass`:
 
-        - [GetBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html)
-
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [GetBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
 
         Args:
             plugins:
@@ -9351,17 +9466,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         using this operation.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         By default, all buckets have a default encryption configuration that
@@ -9370,77 +9485,77 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Note:
             - **General purpose buckets**
 
-            - You can optionally configure default encryption for a bucket by
-            using server-side encryption with Key Management Service (KMS) keys
-            (SSE-KMS) or dual-layer server-side encryption with Amazon Web
-            Services KMS keys (DSSE-KMS). If you specify default encryption by
-            using SSE-KMS, you can also configure [Amazon S3 Bucket
-            Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html).
-            For information about the bucket default encryption feature, see
-            [Amazon S3 Bucket Default
-            Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
-            in the *Amazon S3 User Guide*.
-
-            - If you use PutBucketEncryption to set your [default bucket
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
-            to SSE-KMS, you should verify that your KMS key ID is correct.
-            Amazon S3 doesn't validate the KMS key ID provided in
-            PutBucketEncryption requests.
+              - You can optionally configure default encryption for a bucket by
+                using server-side encryption with Key Management Service (KMS)
+                keys (SSE-KMS) or dual-layer server-side encryption with Amazon
+                Web Services KMS keys (DSSE-KMS). If you specify default
+                encryption by using SSE-KMS, you can also configure [Amazon S3
+                Bucket
+        Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html).
+                For information about the bucket default encryption feature, see
+                [Amazon S3 Bucket Default
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
+                in the *Amazon S3 User Guide*.
+              - If you use PutBucketEncryption to set your [default bucket
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
+                to SSE-KMS, you should verify that your KMS key ID is correct.
+                Amazon S3 doesn't validate the KMS key ID provided in
+                PutBucketEncryption requests.
 
             - **Directory buckets** - You can optionally configure default
-            encryption for a bucket by using server-side encryption with Key
-            Management Service (KMS) keys (SSE-KMS).
+              encryption for a bucket by using server-side encryption with Key
+              Management Service (KMS) keys (SSE-KMS).
 
-            - We recommend that the bucket's default encryption uses the desired
-            encryption configuration and you don't override the bucket default
-            encryption in your `CreateSession` requests or `PUT` object
-            requests. Then, new objects are automatically encrypted with the
-            desired encryption settings. For more information about the
-            encryption overriding behaviors in directory buckets, see
-            [Specifying server-side encryption with KMS for new object
-            uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+              - We recommend that the bucket's default encryption uses the
+                desired encryption configuration and you don't override the
+                bucket default encryption in your `CreateSession` requests or
+                `PUT` object requests. Then, new objects are automatically
+                encrypted with the desired encryption settings. For more
+                information about the encryption overriding behaviors in
+                directory buckets, see [Specifying server-side encryption with
+                KMS for new object
+        uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html).
+              - Your SSE-KMS configuration can only support 1 [customer managed
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+                per directory bucket's lifetime. The [Amazon Web Services
+                managed
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
+                (`aws/s3`) isn't supported.
+              - S3 Bucket Keys are always enabled for `GET` and `PUT` operations
+                in a directory bucket and can’t be disabled. S3 Bucket Keys
+                aren't supported, when you copy SSE-KMS encrypted objects from
+                general purpose buckets to directory buckets, from directory
+                buckets to general purpose buckets, or between directory
+                buckets, through
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
+                [the Copy operation in Batch
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
+                or [the import
+        jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
+                In this case, Amazon S3 makes a call to KMS every time a copy
+                request is made for a KMS-encrypted object.
+              - When you specify an [KMS customer managed
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
+                for encryption in your directory bucket, only use the key ID or
+                key ARN. The key alias format of the KMS key isn't supported.
+              - For directory buckets, if you use PutBucketEncryption to set
+                your [default bucket
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
+                to SSE-KMS, Amazon S3 validates the KMS key ID provided in
+                PutBucketEncryption requests.
 
-            - Your SSE-KMS configuration can only support 1 [customer managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-            per directory bucket's lifetime. The [Amazon Web Services managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk)
-            (`aws/s3`) isn't supported.
-
-            - S3 Bucket Keys are always enabled for `GET` and `PUT` operations in
-            a directory bucket and can't be disabled. S3 Bucket Keys aren't
-            supported, when you copy SSE-KMS encrypted objects from general
-            purpose buckets to directory buckets, from directory buckets to
-            general purpose buckets, or between directory buckets, through
-            [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html),
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html),
-            [the Copy operation in Batch
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops),
-            or [the import
-            jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job).
-            In this case, Amazon S3 makes a call to KMS every time a copy
-            request is made for a KMS-encrypted object.
-
-            - When you specify an [KMS customer managed
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk)
-            for encryption in your directory bucket, only use the key ID or key
-            ARN. The key alias format of the KMS key isn't supported.
-
-            - For directory buckets, if you use PutBucketEncryption to set your
-            [default bucket
-            encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
-            to SSE-KMS, Amazon S3 validates the KMS key ID provided in
-            PutBucketEncryption requests.
         Warning:
-            If you're specifying a customer managed KMS key, we recommend using a
-            fully qualified KMS key ARN. If you use a KMS key alias instead, then
-            KMS resolves the key within the requester's account. This behavior can
-            result in data that's encrypted with a KMS key that belongs to the
-            requester, and not the bucket owner.
+            If you're specifying a customer managed KMS key, we recommend using
+            a fully qualified KMS key ARN. If you use a KMS key alias instead,
+            then KMS resolves the key within the requester’s account. This
+            behavior can result in data that's encrypted with a KMS key that
+            belongs to the requester, and not the bucket owner.
 
-            Also, this action requires Amazon Web Services Signature Version 4. For
-            more information, see [Authenticating Requests (Amazon Web Services
-            Signature Version
-            4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html).
+            Also, this action requires Amazon Web Services Signature Version 4.
+            For more information, see [Authenticating Requests (Amazon Web
+            Services Signature Version
+        4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html).
 
         Permissions
 
@@ -9449,9 +9564,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               policy. The bucket owner has this permission by default. The
               bucket owner can grant this permission to others. For more
               information about permissions, see [Permissions Related to Bucket
-              Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
               and [Managing Access Permissions to Your Amazon S3
-              Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
               in the *Amazon S3 User Guide*.
 
             - **Directory bucket permissions** - To grant access to this API
@@ -9463,7 +9578,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               resource. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
               To set a directory bucket default encryption with SSE-KMS, you
@@ -9474,18 +9589,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `PutBucketEncryption`:
 
-        - [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html)
-
-        - [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
+        -
+        [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html)
+        -
+        [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9556,16 +9673,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Operations related to `PutBucketIntelligentTieringConfiguration`
         include:
 
-        - [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
-
-        - [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
-
-        - [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
+        -
+        [DeleteBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html)
+        -
+        [GetBucketIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)
+        -
+        [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html)
 
         Note:
-            You only need S3 Intelligent-Tiering enabled on a bucket if you want to
-            automatically move objects stored in the S3 Intelligent-Tiering storage
-            class to the Archive Access or Deep Archive Access tier.
+            You only need S3 Intelligent-Tiering enabled on a bucket if you want
+            to automatically move objects stored in the S3 Intelligent-Tiering
+            storage class to the Archive Access or Deep Archive Access tier.
 
         `PutBucketIntelligentTieringConfiguration` has the following special
         errors:
@@ -9590,9 +9708,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission to set the configuration on the bucket.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9658,22 +9777,23 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             You must create a bucket policy on the *destination* bucket to grant
-            permissions to Amazon S3 to write objects to the bucket in the defined
-            location. For an example policy, see [Granting Permissions for Amazon S3
-            Inventory and Storage Class
-            Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html#example-bucket-policies-use-case-9).
+            permissions to Amazon S3 to write objects to the bucket in the
+            defined location. For an example policy, see [Granting Permissions
+            for Amazon S3 Inventory and Storage Class
+        Analysis](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html#example-bucket-policies-use-case-9).
+
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -9684,7 +9804,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
             The `s3:PutInventoryConfiguration` permission allows a user to
             create an [S3
-            Inventory](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html)
+        Inventory](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html)
             report that includes all object metadata fields available and to
             specify the destination bucket to store the inventory. A user with
             read access to objects in the destination bucket can also access all
@@ -9694,35 +9814,34 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               `s3:PutInventoryConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:PutInventoryConfiguration`
               permission in an IAM identity-based policy instead of a bucket
               policy. For more information about directory bucket policies and
               permissions, see [Amazon Web Services Identity and Access
               Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
             To restrict access to an inventory report, see [Restricting access
             to an Amazon S3 Inventory
-            report](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-s3-inventory)
+        report](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-s3-inventory)
             in the *Amazon S3 User Guide*. For more information about the
             metadata fields available in S3 Inventory, see [Amazon S3 Inventory
-            lists](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html#storage-inventory-contents)
+        lists](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html#storage-inventory-contents)
             in the *Amazon S3 User Guide*. For more information about
             permissions, see [Permissions related to bucket subresource
-            operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Identity and access management in Amazon
-            S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+        S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         `PutBucketInventoryConfiguration` has the following special errors:
 
@@ -9748,16 +9867,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `PutBucketInventoryConfiguration`:
 
-        - [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
-
-        - [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
-
-        - [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
+        -
+        [GetBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html)
+        -
+        [DeleteBucketInventoryConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html)
+        -
+        [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9810,13 +9931,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).
 
         Note:
-            Bucket lifecycle configuration now supports specifying a lifecycle rule
-            using an object key name prefix, one or more object tags, object size,
-            or any combination of these. Accordingly, this section describes the
-            latest API. The previous version of the API supported filtering based
-            only on an object key name prefix, which is supported for backward
-            compatibility. For the related API description, see
-            [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
+            Bucket lifecycle configuration now supports specifying a lifecycle
+            rule using an object key name prefix, one or more object tags,
+            object size, or any combination of these. Accordingly, this section
+            describes the latest API. The previous version of the API supported
+            filtering based only on an object key name prefix, which is
+            supported for backward compatibility. For the related API
+            description, see
+        [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
 
         Rules
 
@@ -9832,20 +9954,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             filtering based only on an object key name prefix, which is
             supported for backward compatibility for general purpose buckets.
             For the related API description, see
-            [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
+        [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
 
             Note:
-            Lifecyle configurations for directory buckets only support expiring
-            objects and cancelling multipart uploads. Expiring of versioned
-            objects,transitions and tag filters are not supported.
+                Lifecyle configurations for directory buckets only support
+                expiring objects and cancelling multipart uploads. Expiring of
+                versioned objects,transitions and tag filters are not supported.
+
             A lifecycle rule consists of the following:
 
             - A filter identifying a subset of objects to which the rule
               applies. The filter can be based on a key name prefix, object
               tags, object size, or any combination of these.
-
             - A status indicating whether the rule is in effect.
-
             - One or more lifecycle transition and expiration actions that you
               want Amazon S3 to perform on the objects identified by the filter.
               If the state of your bucket is versioning-enabled or
@@ -9855,9 +9976,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               current and noncurrent object versions.
 
             For more information, see [Object Lifecycle
-            Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html)
+        Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html)
             and [Lifecycle Configuration
-            Elements](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html).
+        Elements](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html).
 
         Permissions
 
@@ -9883,7 +10004,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
                 For more information about permissions, see [Managing Access
                 Permissions to Your Amazon S3
-                Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **Directory bucket permissions** - You must have the
               `s3express:PutLifecycleConfiguration` permission in an IAM
@@ -9895,40 +10016,43 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For more information about directory bucket policies and
               permissions, see [Authorizing Regional endpoint APIs with
-              IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
               Note:
-            **Directory buckets** - For directory buckets, you must make
-            requests for this API operation to the Regional endpoint. These
-            endpoints support path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
-            Virtual-hosted-style requests aren't supported. For more
-            information about endpoints in Availability Zones, see [Regional
-            and Zonal endpoints for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about
-            endpoints in Local Zones, see [Concepts for directory buckets in
-            Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+                  **Directory buckets** - For directory buckets, you must make
+                  requests for this API operation to the Regional endpoint.
+                  These endpoints support path-style requests in the format
+        `https://s3express-control.region-code.amazonaws.com/bucket-name `.
+                  Virtual-hosted-style requests aren't supported. For more
+                  information about endpoints in Availability Zones, see
+                  [Regional and Zonal endpoints for directory buckets in
+                  Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+                  in the *Amazon S3 User Guide*. For more information about
+                  endpoints in Local Zones, see [Concepts for directory buckets
+                  in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+                  in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region`*`.amazonaws.com`.
+            `s3express-control.region.amazonaws.com`.
 
             The following operations are related to
             `PutBucketLifecycleConfiguration`:
 
-            - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
-
-            - [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
+            -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
+            -
+        [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -9972,15 +10096,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> PutBucketLoggingOutput:
         """
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
+
         Note:
             This operation is not supported for directory buckets.
 
@@ -9997,43 +10123,48 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Warning:
             If the target bucket for log delivery uses the bucket owner enforced
             setting for S3 Object Ownership, you can't use the `Grantee` request
-            element to grant access to others. Permissions can only be granted using
-            policies. For more information, see [Permissions for server access log
-            delivery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html#grant-log-delivery-permissions-general)
+            element to grant access to others. Permissions can only be granted
+            using policies. For more information, see [Permissions for server
+            access log
+        delivery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html#grant-log-delivery-permissions-general)
             in the *Amazon S3 User Guide*.
 
         Grantee Values
 
-        :   You can specify the person (grantee) to whom you're assigning
-            access rights (by using request elements) in the following ways. For
+        :   You can specify the person (grantee) to whom you're assigning access
+            rights (by using request elements) in the following ways. For
             examples of how to specify these grantee values in JSON format, see
             the Amazon Web Services CLI example in [Enabling Amazon S3 server
             access
-            logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
+        logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
             in the *Amazon S3 User Guide*.
 
             - By the person's ID:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">`{=html}`<id>`{=html}`<>ID<>``</id>`{=html}`<displayname>`{=html}`<>GranteesEmail<>``</displayname>`{=html}` ``</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"CanonicalUser\"><ID><>ID<></id><DisplayName><>GranteesEmail<></displayname>
+        </grantee>`
 
               `DisplayName` is optional and ignored in the request.
 
             - By Email address:
 
-              ` ``<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="AmazonCustomerByEmail">`{=html}`<emailaddress>`{=html}`<>Grantees@email.com<>``</emailaddress>`{=html}`</grantee>`{=html}
+              ` <Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"AmazonCustomerByEmail\"><EmailAddress><>Grantees@email.com<></emailaddress></grantee>`
 
               The grantee is resolved to the `CanonicalUser` and, in a response
               to a `GETObjectAcl` request, appears as the CanonicalUser.
 
             - By URI:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">`{=html}`<uri>`{=html}`<>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>``</uri>`{=html}`</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"Group\"><URI><>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<></uri></grantee>`
 
         To enable logging, you use `LoggingEnabled` and its children request
         elements. To disable logging, you use an empty `BucketLoggingStatus`
         request element:
 
-        `<bucketloggingstatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">`{=html}`</bucketloggingstatus>`{=html}
+        `<BucketLoggingStatus xmlns=\"http://doc.s3.amazonaws.com/2006-03-01\" />`
 
         For more information about server access logging, see [Server Access
         Logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html)
@@ -10046,18 +10177,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutBucketLogging`:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
-
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [GetBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLogging.html)
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [GetBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLogging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10106,17 +10239,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         don't include the elements you want to keep, they are erased.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -10126,17 +10259,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             permission by default. The bucket owner can grant this permission to
             others. For more information about permissions, see [Permissions
             Related to Bucket Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             - **General purpose bucket permissions** - The
               `s3:PutMetricsConfiguration` permission is required in a policy.
               For more information about general purpose buckets permissions,
               see [Using Bucket Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:PutMetricsConfiguration`
               permission in an IAM identity-based policy instead of a bucket
@@ -10145,13 +10277,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         For information about CloudWatch request metrics for Amazon S3, see
         [Monitoring Metrics with Amazon
@@ -10159,11 +10291,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutBucketMetricsConfiguration`:
 
-        - [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
-
-        - [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
-
-        - [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
+        -
+        [DeleteBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html)
+        -
+        [GetBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html)
+        -
+        [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
 
         `PutBucketMetricsConfiguration` has the following special error:
 
@@ -10171,13 +10304,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
           - Description: You are attempting to create a new configuration but
             have already reached the 1,000-configuration limit.
-
           - HTTP Status Code: HTTP 400 Bad Request
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10236,9 +10369,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         the notification configuration will be an empty
         `NotificationConfiguration`.
 
-        `<notificationconfiguration>`{=html}
+        `<NotificationConfiguration>`
 
-        `</notificationconfiguration>`{=html}
+        `</notificationconfiguration>`
 
         This action replaces the existing notification configuration with the
         configuration you include in the request body.
@@ -10267,12 +10400,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         `s3:PutBucketNotification` permission.
 
         Note:
-            The PUT notification is an atomic operation. For example, suppose your
-            notification configuration includes SNS topic, SQS queue, and Lambda
-            function configurations. When you send a PUT request with this
-            configuration, Amazon S3 sends test messages to your SNS topic. If the
-            message fails, the entire PUT action will fail, and Amazon S3 will not
-            add the configuration to your bucket.
+            The PUT notification is an atomic operation. For example, suppose
+            your notification configuration includes SNS topic, SQS queue, and
+            Lambda function configurations. When you send a PUT request with
+            this configuration, Amazon S3 sends test messages to your SNS topic.
+            If the message fails, the entire PUT action will fail, and Amazon S3
+            will not add the configuration to your bucket.
 
         If the configuration in the request body includes only one
         `TopicConfiguration` specifying only the
@@ -10282,12 +10415,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following action is related to `PutBucketNotificationConfiguration`:
 
-        - [GetBucketNotificationConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html)
+        -
+        [GetBucketNotificationConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10346,13 +10481,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to `PutBucketOwnershipControls`:
 
         - GetBucketOwnershipControls
-
         - DeleteBucketOwnershipControls
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10396,17 +10531,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Applies an Amazon S3 bucket policy to an Amazon S3 bucket.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Regional endpoint. These endpoints support
-            path-style requests in the format
-            `https://s3express-control.`*`region-code`*`.amazonaws.com/`*`bucket-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Regional endpoint. These
+            endpoints support path-style requests in the format
+            `https://s3express-control.region-code.amazonaws.com/bucket-name `.
             Virtual-hosted-style requests aren't supported. For more information
-            about endpoints in Availability Zones, see [Regional and Zonal endpoints
-            for directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            about endpoints in Availability Zones, see [Regional and Zonal
+            endpoints for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -10417,28 +10552,27 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             and belong to the bucket owner's account in order to use this
             operation.
 
-            If you don't have `PutBucketPolicy` permissions, Amazon S3 returns
-            a `403 Access Denied` error. If you have the correct permissions,
-            but you're not using an identity that belongs to the bucket
-            owner's account, Amazon S3 returns a `405 Method Not Allowed`
-            error.
+            If you don't have `PutBucketPolicy` permissions, Amazon S3 returns a
+            `403 Access Denied` error. If you have the correct permissions, but
+            you're not using an identity that belongs to the bucket owner's
+            account, Amazon S3 returns a `405 Method Not Allowed` error.
 
             Warning:
-            To ensure that bucket owners don't inadvertently lock themselves
-            out of their own buckets, the root principal in a bucket owner's
-            Amazon Web Services account can perform the `GetBucketPolicy`,
-            `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
-            their bucket policy explicitly denies the root principal's access.
-            Bucket owner root principals can only be blocked from performing
-            these API actions by VPC endpoint policies and Amazon Web Services
-            Organizations policies.
+                To ensure that bucket owners don't inadvertently lock themselves
+                out of their own buckets, the root principal in a bucket owner's
+                Amazon Web Services account can perform the `GetBucketPolicy`,
+                `PutBucketPolicy`, and `DeleteBucketPolicy` API actions, even if
+                their bucket policy explicitly denies the root principal's
+                access. Bucket owner root principals can only be blocked from
+                performing these API actions by VPC endpoint policies and Amazon
+                Web Services Organizations policies.
+
             - **General purpose bucket permissions** - The `s3:PutBucketPolicy`
               permission is required in a policy. For more information about
               general purpose buckets bucket policies, see [Using Bucket
               Policies and User
-              Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
+        Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html)
               in the *Amazon S3 User Guide*.
-
             - **Directory bucket permissions** - To grant access to this API
               operation, you must have the `s3express:PutBucketPolicy`
               permission in an IAM identity-based policy instead of a bucket
@@ -10447,36 +10581,38 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Services account that owns the resource. For more information
               about directory bucket policies and permissions, see [Amazon Web
               Services Identity and Access Management (IAM) for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html)
               in the *Amazon S3 User Guide*.
 
         Example bucket policies
 
         :   **General purpose buckets example bucket policies** - See [Bucket
             policy
-            examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+        examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
             in the *Amazon S3 User Guide*.
 
             **Directory bucket example bucket policies** - See [Example bucket
             policies for S3 Express One
-            Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            `s3express-control.`*`region-code`*`.amazonaws.com`.
+            `s3express-control.region-code.amazonaws.com`.
 
         The following operations are related to `PutBucketPolicy`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10548,10 +10684,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         `DeleteMarkerReplication`, `Status`, and `Priority`.
 
         Note:
-            If you are using an earlier version of the replication configuration,
-            Amazon S3 handles replication of delete markers differently. For more
-            information, see [Backward
-            Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
+            If you are using an earlier version of the replication
+            configuration, Amazon S3 handles replication of delete markers
+            differently. For more information, see [Backward
+        Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).
 
         For information about enabling versioning on a bucket, see [Using
         Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html).
@@ -10565,11 +10701,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             `EncryptionConfiguration`, and `ReplicaKmsKeyID`. For information
             about replication configuration, see [Replicating Objects Created
             with SSE Using KMS
-            keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-config-for-kms-objects.html).
+        keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-config-for-kms-objects.html).
 
             For information on `PutBucketReplication` errors, see [List of
             replication-related error
-            codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ReplicationErrorCodeList)
+        codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ReplicationErrorCodeList)
 
         Permissions
 
@@ -10581,26 +10717,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             resource owner can also grant others permissions to perform the
             operation. For more information about permissions, see [Specifying
             Permissions in a
-            Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+        Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
 
             Note:
-            To perform this operation, the user or role performing the action
-            must have the
-            [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
-            permission.
+                To perform this operation, the user or role performing the
+                action must have the
+        [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
+                permission.
 
         The following operations are related to `PutBucketReplication`:
 
-        - [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
-
-        - [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
+        -
+        [GetBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html)
+        -
+        [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10654,14 +10792,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutBucketRequestPayment`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [GetBucketRequestPayment](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketRequestPayment.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [GetBucketRequestPayment](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketRequestPayment.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10728,9 +10868,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html).
 
         Note:
-            When this operation sets the tags for a bucket, it will overwrite any
-            current tags the bucket already has. You cannot use this operation to
-            add tags to an existing list of tags.
+            When this operation sets the tags for a bucket, it will overwrite
+            any current tags the bucket already has. You cannot use this
+            operation to add tags to an existing list of tags.
 
         To use this operation, you must have permissions to perform the
         `s3:PutBucketTagging` action. The bucket owner has this permission by
@@ -10747,26 +10887,25 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         - `InvalidTag` - The tag provided was not a valid tag. This error can
           occur if the tag did not pass input validation. For more information,
           see [Using Cost Allocation in Amazon S3 Bucket
-          Tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html).
-
+        Tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html).
         - `MalformedXML` - The XML provided does not match the schema.
-
         - `OperationAborted` - A conflicting conditional action is currently in
           progress against this resource. Please try again.
-
         - `InternalError` - The service was unable to apply the provided tag to
           the bucket.
 
         The following operations are related to `PutBucketTagging`:
 
-        - [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
-
-        - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
+        -
+        [GetBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html)
+        -
+        [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10810,23 +10949,24 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         """
         Note:
             This operation is not supported for directory buckets.
+
         Note:
-            When you enable versioning on a bucket for the first time, it might take
-            a short amount of time for the change to be fully propagated. While this
-            change is propagating, you might encounter intermittent
-            `HTTP 404 NoSuchKey` errors for requests to objects created or updated
-            after enabling versioning. We recommend that you wait for 15 minutes
-            after enabling versioning before issuing write operations (`PUT` or
-            `DELETE`) on objects in the bucket.
+            When you enable versioning on a bucket for the first time, it might
+            take a short amount of time for the change to be fully propagated.
+            While this change is propagating, you might encounter intermittent
+            `HTTP 404 NoSuchKey` errors for requests to objects created or
+            updated after enabling versioning. We recommend that you wait for 15
+            minutes after enabling versioning before issuing write operations
+            (`PUT` or `DELETE`) on objects in the bucket.
 
         Sets the versioning state of an existing bucket.
 
         You can set the versioning state with one of the following values:
 
-        **Enabled**---Enables versioning for the objects in the bucket. All
+        **Enabled**—Enables versioning for the objects in the bucket. All
         objects added to the bucket receive a unique version ID.
 
-        **Suspended**---Disables versioning for the objects in the bucket. All
+        **Suspended**—Disables versioning for the objects in the bucket. All
         objects added to the bucket receive the version ID null.
 
         If the versioning state has never been set on a bucket, it has no
@@ -10842,27 +10982,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             If you have an object expiration lifecycle configuration in your
-            non-versioned bucket and you want to maintain the same permanent delete
-            behavior when you enable versioning, you must add a noncurrent
-            expiration policy. The noncurrent expiration lifecycle configuration
-            will manage the deletes of the noncurrent object versions in the
-            version-enabled bucket. (A version-enabled bucket maintains one current
-            and zero or more noncurrent object versions.) For more information, see
-            [Lifecycle and
-            Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html#lifecycle-and-other-bucket-config).
+            non-versioned bucket and you want to maintain the same permanent
+            delete behavior when you enable versioning, you must add a
+            noncurrent expiration policy. The noncurrent expiration lifecycle
+            configuration will manage the deletes of the noncurrent object
+            versions in the version-enabled bucket. (A version-enabled bucket
+            maintains one current and zero or more noncurrent object versions.)
+            For more information, see [Lifecycle and
+        Versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html#lifecycle-and-other-bucket-config).
 
         The following operations are related to `PutBucketVersioning`:
 
-        - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
-
-        - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
-
-        - [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html)
+        -
+        [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+        -
+        [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
+        -
+        [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -10925,11 +11067,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         document name for the bucket.
 
         - `WebsiteConfiguration`
-
         - `RedirectAllRequestsTo`
-
         - `HostName`
-
         - `Protocol`
 
         If you want granular control over redirects, you can use the following
@@ -10939,35 +11078,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         because some requests might not be redirected.
 
         - `WebsiteConfiguration`
-
         - `IndexDocument`
-
         - `Suffix`
-
         - `ErrorDocument`
-
         - `Key`
-
         - `RoutingRules`
-
         - `RoutingRule`
-
         - `Condition`
-
         - `HttpErrorCodeReturnedEquals`
-
         - `KeyPrefixEquals`
-
         - `Redirect`
-
         - `Protocol`
-
         - `HostName`
-
         - `ReplaceKeyPrefixWith`
-
         - `ReplaceKeyWith`
-
         - `HttpRedirectCode`
 
         Amazon S3 has a limitation of 50 routing rules per website
@@ -10979,9 +11103,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The maximum request length is limited to 128 KB.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11025,42 +11150,43 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> PutObjectOutput:
         """
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
 
         Adds an object to a bucket.
 
         Note:
             - Amazon S3 never adds partial objects; if you receive a success
-            response, Amazon S3 added the entire object to the bucket. You cannot
-            use `PutObject` to only update a single piece of metadata for an
-            existing object. You must put the entire object with updated metadata
-            if you want to update some values.
-
+              response, Amazon S3 added the entire object to the bucket. You
+              cannot use `PutObject` to only update a single piece of metadata
+              for an existing object. You must put the entire object with
+              updated metadata if you want to update some values.
             - If your bucket uses the bucket owner enforced setting for Object
-            Ownership, ACLs are disabled and no longer affect permissions. All
-            objects written to the bucket by any account will be owned by the
-            bucket owner.
-
-            - **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
-            Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
-            in the *Amazon S3 User Guide*.
+              Ownership, ACLs are disabled and no longer affect permissions. All
+              objects written to the bucket by any account will be owned by the
+              bucket owner.
+            - **Directory buckets** - For directory buckets, you must make
+              requests for this API operation to the Zonal endpoint. These
+              endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
+              Path-style requests are not supported. For more information about
+              endpoints in Availability Zones, see [Regional and Zonal endpoints
+              for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+              in the *Amazon S3 User Guide*. For more information about
+              endpoints in Local Zones, see [Concepts for directory buckets in
+              Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+              in the *Amazon S3 User Guide*.
 
         Amazon S3 is a distributed system. If it receives multiple write
         requests for the same object simultaneously, it overwrites all but the
@@ -11069,11 +11195,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         - **S3 Object Lock** - To prevent objects from being deleted or
           overwritten, you can use [Amazon S3 Object
-          Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)
+        Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)
           in the *Amazon S3 User Guide*.
 
           Note:
-            This functionality is not supported for directory buckets.
+              This functionality is not supported for directory buckets.
 
         - **If-None-Match** - Uploads the object only if the object key name
           does not already exist in the specified bucket. Otherwise, Amazon S3
@@ -11086,12 +11212,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
           For more information, see [Add preconditions to S3 operations with
           conditional
-          requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html)
+        requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html)
           in the *Amazon S3 User Guide* or [RFC
           7232](https://datatracker.ietf.org/doc/rfc7232/).
 
           Note:
-            This functionality is not supported for S3 on Outposts.
+              This functionality is not supported for S3 on Outposts.
 
         - **S3 Versioning** - When you enable versioning for a bucket, if Amazon
           S3 receives multiple write requests for the same object
@@ -11101,13 +11227,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
           S3. You can retrieve, replace, or delete any version of the object.
           For more information about versioning, see [Adding Objects to
           Versioning-Enabled
-          Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/AddingObjectstoVersioningEnabledBuckets.html)
+        Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/AddingObjectstoVersioningEnabledBuckets.html)
           in the *Amazon S3 User Guide*. For information about returning the
           versioning state of a bucket, see
-          [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html).
+        [GetBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html).
 
           Note:
-            This functionality is not supported for directory buckets.
+              This functionality is not supported for directory buckets.
 
         Permissions
 
@@ -11118,18 +11244,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - **`s3:PutObject`** - To successfully complete the `PutObject`
                 request, you must always have the `s3:PutObject` permission on a
                 bucket to add an object to it.
-
               - **`s3:PutObjectAcl`** - To successfully change the objects ACL
                 of your `PutObject` request, you must have the
                 `s3:PutObjectAcl`.
-
               - **`s3:PutObjectTagging`** - To successfully set the tag-set with
                 your `PutObject` request, you must have the
                 `s3:PutObjectTagging`.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -11141,8 +11265,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If the object is encrypted with SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -11157,16 +11280,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Alternatively, when the object's ETag is its MD5 digest, you can
               calculate the MD5 while putting the object to Amazon S3 and
               compare the returned ETag to the calculated MD5 value.
-
             - **Directory bucket** - This functionality is not supported for
               directory buckets.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
-
-        <!-- -->
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         Errors
 
@@ -11176,22 +11296,22 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               - Cannot specify both a write offset value and user-defined object
                 metadata for existing objects.
-
               - Checksum Type mismatch occurred, expected checksum Type: sha1,
                 actual checksum Type: crc32c.
-
               - Request body cannot be empty when 'write offset' is specified.
 
         For more information about related Amazon S3 APIs, see the following:
 
-        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-
-        - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
+        -
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        -
+        [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11233,15 +11353,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> PutObjectAclOutput:
         """
         Warning:
-            End of support notice: As of October 1, 2025, Amazon S3 has discontinued
-            support for Email Grantee Access Control Lists (ACLs). If you attempt to
-            use an Email Grantee ACL in a request after October 1, 2025, the request
-            will receive an `HTTP 405` (Method Not Allowed) error.
+            End of support notice: As of October 1, 2025, Amazon S3 has
+            discontinued support for Email Grantee Access Control Lists (ACLs).
+            If you attempt to use an Email Grantee ACL in a request after
+            October 1, 2025, the request will receive an `HTTP 405` (Method Not
+            Allowed) error.
 
-            This change affects the following Amazon Web Services Regions: US East
-            (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific
-            (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe
-            (Ireland), and South America (São Paulo).
+            This change affects the following Amazon Web Services Regions: US
+            East (N. Virginia), US West (N. California), US West (Oregon), Asia
+            Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo),
+            Europe (Ireland), and South America (São Paulo).
+
         Note:
             This operation is not supported for directory buckets.
 
@@ -11264,12 +11386,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             If your bucket uses the bucket owner enforced setting for S3 Object
-            Ownership, ACLs are disabled and no longer affect permissions. You must
-            use policies to grant access to your bucket and the objects in it.
-            Requests to set ACLs or update ACLs fail and return the
-            `AccessControlListNotSupported` error code. Requests to read ACLs are
-            still supported. For more information, see [Controlling object
-            ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+            Ownership, ACLs are disabled and no longer affect permissions. You
+            must use policies to grant access to your bucket and the objects in
+            it. Requests to set ACLs or update ACLs fail and return the
+            `AccessControlListNotSupported` error code. Requests to read ACLs
+            are still supported. For more information, see [Controlling object
+        ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -11282,7 +11404,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               Specify the canned ACL name as the value of `x-amz-ac`l. If you
               use this header, you cannot use other access control-specific
               headers in your request. For more information, see [Canned
-              ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
+        ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
 
             - Specify access permissions explicitly with the `x-amz-grant-read`,
               `x-amz-grant-read-acp`, `x-amz-grant-write-acp`, and
@@ -11293,104 +11415,94 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               `x-amz-acl` header to set a canned ACL. These parameters map to
               the set of permissions that Amazon S3 supports in an ACL. For more
               information, see [Access Control List (ACL)
-              Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
+        Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
 
               You specify each grantee as a type=value pair, where the type is
               one of the following:
 
-              - `id` -- if the value specified is the canonical user ID of an
+              - `id` – if the value specified is the canonical user ID of an
                 Amazon Web Services account
 
-              - `uri` -- if you are granting permissions to a predefined group
+              - `uri` – if you are granting permissions to a predefined group
 
-              - `emailAddress` -- if the value specified is the email address of
+              - `emailAddress` – if the value specified is the email address of
                 an Amazon Web Services account
 
                 Note:
-            Using email addresses to specify a grantee is only supported in
-            the following Amazon Web Services Regions:
+                    Using email addresses to specify a grantee is only supported
+                    in the following Amazon Web Services Regions:
 
-            - US East (N. Virginia)
+                    - US East (N. Virginia)
+                    - US West (N. California)
+                    - US West (Oregon)
+                    - Asia Pacific (Singapore)
+                    - Asia Pacific (Sydney)
+                    - Asia Pacific (Tokyo)
+                    - Europe (Ireland)
+                    - South America (São Paulo)
 
-            - US West (N. California)
-
-            - US West (Oregon)
-
-            - Asia Pacific (Singapore)
-
-            - Asia Pacific (Sydney)
-
-            - Asia Pacific (Tokyo)
-
-            - Europe (Ireland)
-
-            - South America (São Paulo)
-
-            For a list of all the Amazon S3 supported Regions and endpoints,
-            see [Regions and
-            Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
-            in the Amazon Web Services General Reference.
+                    For a list of all the Amazon S3 supported Regions and
+                    endpoints, see [Regions and
+        Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
+                    in the Amazon Web Services General Reference.
 
               For example, the following `x-amz-grant-read` header grants list
               objects permission to the two Amazon Web Services accounts
               identified by their email addresses.
 
-              `x-amz-grant-read: emailAddress="xyz@amazon.com", emailAddress="abc@amazon.com" `
+              `x-amz-grant-read: emailAddress=\"xyz@amazon.com\",
+        emailAddress=\"abc@amazon.com\" `
 
             You can use either a canned ACL or specify access permissions
             explicitly. You cannot do both.
 
         Grantee Values
 
-        :   You can specify the person (grantee) to whom you're assigning
-            access rights (using request elements) in the following ways. For
-            examples of how to specify these grantee values in JSON format, see
-            the Amazon Web Services CLI example in [Enabling Amazon S3 server
-            access
-            logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
+        :   You can specify the person (grantee) to whom you're assigning access
+            rights (using request elements) in the following ways. For examples
+            of how to specify these grantee values in JSON format, see the
+            Amazon Web Services CLI example in [Enabling Amazon S3 server access
+        logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
             in the *Amazon S3 User Guide*.
 
             - By the person's ID:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">`{=html}`<id>`{=html}`<>ID<>``</id>`{=html}`<displayname>`{=html}`<>GranteesEmail<>``</displayname>`{=html}` ``</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"CanonicalUser\"><ID><>ID<></id><DisplayName><>GranteesEmail<></displayname>
+        </grantee>`
 
               DisplayName is optional and ignored in the request.
 
             - By URI:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">`{=html}`<uri>`{=html}`<>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>``</uri>`{=html}`</grantee>`{=html}
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"Group\"><URI><>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<></uri></grantee>`
 
             - By Email address:
 
-              `<grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="AmazonCustomerByEmail">`{=html}`<emailaddress>`{=html}`<>Grantees@email.com<>``</emailaddress>`{=html}`lt;/Grantee>`
+              `<Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"
+        xsi:type=\"AmazonCustomerByEmail\"><EmailAddress><>Grantees@email.com<></emailaddress>lt;/Grantee>`
 
               The grantee is resolved to the CanonicalUser and, in a response to
               a GET Object acl request, appears as the CanonicalUser.
 
               Note:
-            Using email addresses to specify a grantee is only supported in
-            the following Amazon Web Services Regions:
+                  Using email addresses to specify a grantee is only supported
+                  in the following Amazon Web Services Regions:
 
-            - US East (N. Virginia)
+                  - US East (N. Virginia)
+                  - US West (N. California)
+                  - US West (Oregon)
+                  - Asia Pacific (Singapore)
+                  - Asia Pacific (Sydney)
+                  - Asia Pacific (Tokyo)
+                  - Europe (Ireland)
+                  - South America (São Paulo)
 
-            - US West (N. California)
-
-            - US West (Oregon)
-
-            - Asia Pacific (Singapore)
-
-            - Asia Pacific (Sydney)
-
-            - Asia Pacific (Tokyo)
-
-            - Europe (Ireland)
-
-            - South America (São Paulo)
-
-            For a list of all the Amazon S3 supported Regions and endpoints,
-            see [Regions and
-            Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
-            in the Amazon Web Services General Reference.
+                  For a list of all the Amazon S3 supported Regions and
+                  endpoints, see [Regions and
+        Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
+                  in the Amazon Web Services General Reference.
 
         Versioning
 
@@ -11400,14 +11512,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutObjectAcl`:
 
-        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
-
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11468,17 +11582,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         the `x-amz-request-payer` header.
 
         Note:
-            Annotations are not supported by the following features: S3 Inventory
-            Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon
-            FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+            Annotations are not supported by the following features: S3
+            Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+            Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone
+            (directory buckets).
 
         The following operations are related to `PutObjectAnnotation`:
 
-        - [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
-
-        - [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
-
-        - [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
+        -
+        [GetObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAnnotation.html)
+        -
+        [ListObjectAnnotations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectAnnotations.html)
+        -
+        [DeleteObjectAnnotation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectAnnotation.html)
 
         Args:
             plugins:
@@ -11529,9 +11645,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         This functionality is not supported for Amazon S3 on Outposts.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11584,18 +11701,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Note:
             - The `DefaultRetention` settings require both a mode and a period.
-
-            - The `DefaultRetention` period can be either `Days` or `Years` but you
-            must select one. You cannot specify `Days` and `Years` at the same
-            time.
-
+            - The `DefaultRetention` period can be either `Days` or `Years` but
+              you must select one. You cannot specify `Days` and `Years` at the
+              same time.
             - You can enable Object Lock for new or existing buckets. For more
-            information, see [Configuring Object
-            Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html).
+              information, see [Configuring Object
+        Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html).
+
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11650,9 +11767,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         This functionality is not supported for Amazon S3 on Outposts.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11725,26 +11843,25 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         - `InvalidTag` - The tag provided was not a valid tag. This error can
           occur if the tag did not pass input validation. For more information,
           see [Object
-          Tagging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
-
+        Tagging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
         - `MalformedXML` - The XML provided does not match the schema.
-
         - `OperationAborted` - A conflicting conditional action is currently in
           progress against this resource. Please try again.
-
         - `InternalError` - The service was unable to apply the provided tag to
           the object.
 
         The following operations are related to `PutObjectTagging`:
 
-        - [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
-
-        - [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
+        -
+        [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
+        -
+        [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11797,13 +11914,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Warning:
             When Amazon S3 evaluates the `PublicAccessBlock` configuration for a
-            bucket or an object, it checks the `PublicAccessBlock` configuration for
-            both the bucket (or the bucket that contains the object) and the bucket
-            owner's account. Account-level settings automatically inherit from
-            organization-level policies when present. If the `PublicAccessBlock`
-            configurations are different between the bucket and the account, Amazon
-            S3 uses the most restrictive combination of the bucket-level and
-            account-level settings.
+            bucket or an object, it checks the `PublicAccessBlock` configuration
+            for both the bucket (or the bucket that contains the object) and the
+            bucket owner's account. Account-level settings automatically inherit
+            from organization-level policies when present. If the
+            `PublicAccessBlock` configurations are different between the bucket
+            and the account, Amazon S3 uses the most restrictive combination of
+            the bucket-level and account-level settings.
 
         For more information about when Amazon S3 considers a bucket or an
         object public, see [The Meaning of
@@ -11811,19 +11928,20 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         The following operations are related to `PutPublicAccessBlock`:
 
-        - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
-
-        - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
-
-        - [GetBucketPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html)
-
+        -
+        [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html)
+        -
+        [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html)
+        -
+        [GetBucketPolicyStatus](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html)
         - [Using Amazon S3 Block Public
-          Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
+        Access](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11866,12 +11984,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         """
         Renames an existing object in a directory bucket that uses the S3
         Express One Zone storage class. You can use `RenameObject` by specifying
-        an existing object's name as the source and the new name of the object
+        an existing object’s name as the source and the new name of the object
         as the destination within the same directory bucket.
 
         Note:
-            `RenameObject` is only supported for objects stored in the S3 Express
-            One Zone storage class.
+            `RenameObject` is only supported for objects stored in the S3
+            Express One Zone storage class.
 
         To prevent overwriting an object, you can use the `If-None-Match`
         conditional header.
@@ -11904,21 +12022,22 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             session. A `ReadWrite` session is required for executing all the
             Zonal endpoint API operations, including `RenameObject`. For more
             information about authorization, see
-            [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-            . To learn more about Zonal endpoint API operations, see
-            [Authorizing Zonal endpoint API operations with
-            CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-create-session.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
+            To learn more about Zonal endpoint API operations, see [Authorizing
+            Zonal endpoint API operations with
+        CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-create-session.html)
             in the *Amazon S3 User Guide*.
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -11973,14 +12092,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         For more information about the `S3` structure in the request body, see
         the following:
 
-        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
-
+        -
+        [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
         - [Managing Access with
-          ACLs](https://docs.aws.amazon.com/AmazonS3/latest/dev/S3_ACLs_UsingACLs.html)
+        ACLs](https://docs.aws.amazon.com/AmazonS3/latest/dev/S3_ACLs_UsingACLs.html)
           in the *Amazon S3 User Guide*
-
         - [Protecting Data Using Server-Side
-          Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)
           in the *Amazon S3 User Guide*
 
         Permissions
@@ -11990,9 +12108,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             default and can grant this permission to others. For more
             information about permissions, see [Permissions Related to Bucket
             Subresource
-            Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+        Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
             and [Managing Access Permissions to Your Amazon S3
-            Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+        Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
             in the *Amazon S3 User Guide*.
 
         Restoring objects
@@ -12024,27 +12142,25 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               class or S3 Intelligent-Tiering Archive tier when occasional
               urgent requests for restoring archives are required. For all but
               the largest archived objects (250 MB+), data accessed using
-              Expedited retrievals is typically made available within 1--5
+              Expedited retrievals is typically made available within 1–5
               minutes. Provisioned capacity ensures that retrieval capacity for
               Expedited retrievals is available when you need it. Expedited
               retrievals and provisioned capacity are not available for objects
               stored in the S3 Glacier Deep Archive storage class or S3
               Intelligent-Tiering Deep Archive tier.
-
             - `Standard` - Standard retrievals allow you to access any of your
               archived objects within several hours. This is the default option
               for retrieval requests that do not specify the retrieval option.
-              Standard retrievals typically finish within 3--5 hours for objects
+              Standard retrievals typically finish within 3–5 hours for objects
               stored in the S3 Glacier Flexible Retrieval storage class or S3
               Intelligent-Tiering Archive tier. They typically finish within 12
               hours for objects stored in the S3 Glacier Deep Archive storage
               class or S3 Intelligent-Tiering Deep Archive tier. Standard
               retrievals are free for objects stored in S3 Intelligent-Tiering.
-
             - `Bulk` - Bulk retrievals free for objects stored in the S3 Glacier
               Flexible Retrieval and S3 Intelligent-Tiering storage classes,
               enabling you to retrieve large amounts, even petabytes, of data at
-              no cost. Bulk retrievals typically finish within 5--12 hours for
+              no cost. Bulk retrievals typically finish within 5–12 hours for
               objects stored in the S3 Glacier Flexible Retrieval storage class
               or S3 Intelligent-Tiering Archive tier. Bulk retrievals are also
               the lowest-cost retrieval option when restoring objects from S3
@@ -12054,13 +12170,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
             For more information about archive retrieval options and provisioned
             capacity for `Expedited` data access, see [Restoring Archived
-            Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html)
+        Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html)
             in the *Amazon S3 User Guide*.
 
             You can use Amazon S3 restore speed upgrade to change the restore
             speed to a faster speed while it is in progress. For more
             information, see [Upgrading the speed of an in-progress
-            restore](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html#restoring-objects-upgrade-tier.title.html)
+        restore](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html#restoring-objects-upgrade-tier.title.html)
             in the *Amazon S3 User Guide*.
 
             To get the status of object restoration, you can send a `HEAD`
@@ -12069,7 +12185,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             You can use Amazon S3 event notifications to notify you when a
             restore is initiated or completed. For more information, see
             [Configuring Amazon S3 Event
-            Notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html)
+        Notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html)
             in the *Amazon S3 User Guide*.
 
             After restoring an archived object, you can update the restoration
@@ -12085,9 +12201,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             restore an object copy for 10 days, but the object is scheduled to
             expire in 3 days, Amazon S3 deletes the object in 3 days. For more
             information about lifecycle configuration, see
-            [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
             and [Object Lifecycle
-            Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html)
+        Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html)
             in *Amazon S3 User Guide*.
 
         Responses
@@ -12097,38 +12213,35 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
             - If the object is not previously restored, then Amazon S3 returns
               `202 Accepted` in the response.
-
             - If the object is previously restored, Amazon S3 returns `200 OK`
               in the response.
 
             - Special errors:
 
               - *Code: RestoreAlreadyInProgress*
-
               - *Cause: Object restore is already in progress.*
-
               - *HTTP Status Code: 409 Conflict*
 
             - - *Code: GlacierExpeditedRetrievalNotAvailable*
-
               - *Cause: expedited retrievals are currently not available. Try
                 again later. (Returned if there is insufficient capacity to
                 process the Expedited request. This error applies only to
                 Expedited retrievals and not to S3 Standard or Bulk
                 retrievals.)*
-
               - *HTTP Status Code: 503*
 
         The following operations are related to `RestoreObject`:
 
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
-
-        - [GetBucketNotificationConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+        -
+        [GetBucketNotificationConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -12195,10 +12308,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
         Permissions
 
-        :   You must have the `s3:GetObject` permission for this
-            operation. Amazon S3 Select does not support anonymous access. For
-            more information about permissions, see [Specifying Permissions in a
-            Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+        :   You must have the `s3:GetObject` permission for this operation.
+            Amazon S3 Select does not support anonymous access. For more
+            information about permissions, see [Specifying Permissions in a
+        Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
             in the *Amazon S3 User Guide*.
 
         Object Data Formats
@@ -12225,10 +12338,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               For objects that are encrypted with customer-provided encryption
               keys (SSE-C), you must use HTTPS, and you must use the headers
               that are documented in the
-              [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
               For more information about SSE-C, see [Server-Side Encryption
               (Using Customer-Provided Encryption
-              Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
+        Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
               in the *Amazon S3 User Guide*.
 
               For objects that are encrypted with Amazon S3 managed keys
@@ -12237,7 +12350,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               anything. For more information about server-side encryption,
               including SSE-S3 and SSE-KMS, see [Protecting Data Using
               Server-Side
-              Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)
               in the *Amazon S3 User Guide*.
 
         Working with the Response Body
@@ -12246,20 +12359,19 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             response as a series of messages and includes a `Transfer-Encoding`
             header with `chunked` as its value in the response. For more
             information, see [Appendix: SelectObjectContent
-            Response](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTSelectObjectAppendix.html).
+        Response](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTSelectObjectAppendix.html).
 
         GetObject Support
 
         :   The `SelectObjectContent` action does not support the following
             `GetObject` functionality. For more information, see
-            [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
 
             - `Range`: Although you can specify a scan range for an Amazon S3
               Select request (see [SelectObjectContentRequest -
-              ScanRange](https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html#AmazonS3-SelectObjectContent-request-ScanRange)
+        ScanRange](https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html#AmazonS3-SelectObjectContent-request-ScanRange)
               in the request parameters), you cannot specify the range of bytes
               of an object to return.
-
             - The `GLACIER`, `DEEP_ARCHIVE`, and `REDUCED_REDUNDANCY` storage
               classes, or the `ARCHIVE_ACCESS` and `DEEP_ARCHIVE_ACCESS` access
               tiers of the `INTELLIGENT_TIERING` storage class: You cannot query
@@ -12268,27 +12380,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               `DEEP_ARCHIVE_ACCESS` access tiers of the `INTELLIGENT_TIERING`
               storage class. For more information about storage classes, see
               [Using Amazon S3 storage
-              classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+        classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
               in the *Amazon S3 User Guide*.
 
         Special Errors
 
         :   For a list of special errors for this operation, see [List of SELECT
             Object Content Error
-            Codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#SelectObjectContentErrorCodeList)
+        Codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#SelectObjectContentErrorCodeList)
 
         The following operations are related to `SelectObjectContent`:
 
-        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-
-        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
-
-        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+        -
+        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        -
+        [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
+        -
+        [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -12362,9 +12476,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         The following operations are related to
         `UpdateBucketMetadataAnnotationTableConfiguration`:
 
-        - [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-
-        - [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+        -
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        -
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
 
         Args:
             plugins:
@@ -12374,7 +12489,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 invocations.
 
         Returns:
-            An instance of `UpdateBucketMetadataAnnotationTableConfigurationOutput`.
+            An instance of
+            `UpdateBucketMetadataAnnotationTableConfigurationOutput`.
         """
 
     async def update_bucket_metadata_annotation_table_configuration(
@@ -12423,47 +12539,42 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   To use this operation, you must have the following permissions. For
             more information, see [Setting up permissions for configuring
             metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             If you want to encrypt your inventory table with server-side
             encryption with Key Management Service (KMS) keys (SSE-KMS), you
             need additional permissions in your KMS key policy. For more
             information, see [Setting up permissions for configuring metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
             - `s3:UpdateBucketMetadataInventoryTableConfiguration`
-
             - `s3tables:CreateTableBucket`
-
             - `s3tables:CreateNamespace`
-
             - `s3tables:GetTable`
-
             - `s3tables:CreateTable`
-
             - `s3tables:PutTablePolicy`
-
             - `s3tables:PutTableEncryption`
-
             - `kms:DescribeKey`
 
         The following operations are related to
         `UpdateBucketMetadataInventoryTableConfiguration`:
 
-        - [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-
-        - [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
-
-        - [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
-
-        - [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
+        -
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        -
+        [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
+        -
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+        -
+        [UpdateBucketMetadataJournalTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -12473,7 +12584,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 invocations.
 
         Returns:
-            An instance of `UpdateBucketMetadataInventoryTableConfigurationOutput`.
+            An instance of
+            `UpdateBucketMetadataInventoryTableConfigurationOutput`.
         """
 
     async def update_bucket_metadata_inventory_table_configuration(
@@ -12523,24 +12635,26 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             `s3:UpdateBucketMetadataJournalTableConfiguration` permission. For
             more information, see [Setting up permissions for configuring
             metadata
-            tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
+        tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html)
             in the *Amazon S3 User Guide*.
 
         The following operations are related to
         `UpdateBucketMetadataJournalTableConfiguration`:
 
-        - [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
-
-        - [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
-
-        - [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
-
-        - [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
+        -
+        [CreateBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html)
+        -
+        [DeleteBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html)
+        -
+        [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html)
+        -
+        [UpdateBucketMetadataInventoryTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -12550,7 +12664,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 invocations.
 
         Returns:
-            An instance of `UpdateBucketMetadataJournalTableConfigurationOutput`.
+            An instance of
+            `UpdateBucketMetadataJournalTableConfigurationOutput`.
         """
 
     async def update_bucket_metadata_journal_table_configuration(
@@ -12585,8 +12700,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     ) -> UpdateObjectEncryptionOutput:
         """
         Note:
-            This operation is not supported for directory buckets or Amazon S3 on
-            Outposts buckets.
+            This operation is not supported for directory buckets or Amazon S3
+            on Outposts buckets.
 
         Updates the server-side encryption type of an existing encrypted object
         in a general purpose bucket. You can use the `UpdateObjectEncryption`
@@ -12622,11 +12737,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Services Support.
 
         Note:
-            Source objects that are unencrypted, or encrypted with either dual-layer
-            server-side encryption with KMS keys (DSSE-KMS) or server-side
-            encryption with customer-provided keys (SSE-C) aren't supported by this
-            operation. Additionally, you cannot specify SSE-S3 encryption as the
-            requested new encryption type `UpdateObjectEncryption` request.
+            Source objects that are unencrypted, or encrypted with either
+            dual-layer server-side encryption with KMS keys (DSSE-KMS) or
+            server-side encryption with customer-provided keys (SSE-C) aren't
+            supported by this operation. Additionally, you cannot specify SSE-S3
+            encryption as the requested new encryption type
+            `UpdateObjectEncryption` request.
 
         Permissions
 
@@ -12634,21 +12750,15 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               following permissions:
 
               - `s3:UpdateObjectEncryption`
-
               - `kms:Encrypt`
-
               - `kms:Decrypt`
-
               - `kms:GenerateDataKey`
-
               - `kms:ReEncrypt*`
 
             - If you're using Organizations, to use this operation with
               customer-managed KMS keys from other Amazon Web Services accounts
               within your organization, you must have the
               `organizations:DescribeAccount` permission.
-
-        <!-- -->
 
         Errors
 
@@ -12659,35 +12769,28 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - The `UpdateObjectEncryption` operation doesn't supported
                 unencrypted source objects. Only source objects encrypted with
                 SSE-S3 or SSE-KMS are supported.
-
               - The `UpdateObjectEncryption` operation doesn't support source
                 objects with the encryption type DSSE-KMS or SSE-C. Only source
                 objects encrypted with SSE-S3 or SSE-KMS are supported.
-
               - The `UpdateObjectEncryption` operation doesn't support updating
                 the encryption type to DSSE-KMS or SSE-C. Modify the request to
                 specify SSE-KMS for the updated encryption type, and then try
                 again.
-
               - Requests that modify an object encryption configuration require
                 Amazon Web Services Signature Version 4. Modify the request to
                 use Amazon Web Services Signature Version 4, and then try again.
-
               - Requests that modify an object encryption configuration require
                 a valid new encryption type. Valid values are `SSEKMS`. Modify
                 the request to specify SSE-KMS for the updated encryption type,
                 and then try again.
-
               - Requests that modify an object's encryption type to SSE-KMS
                 require an Amazon Web Services KMS key Amazon Resource Name
                 (ARN). Modify the request to specify a KMS key ARN, and then try
                 again.
-
               - Requests that modify an object's encryption type to SSE-KMS
                 require a valid Amazon Web Services KMS key Amazon Resource Name
                 (ARN). Confirm that you have a correctly formatted KMS key ARN
                 in your request, and then try again.
-
               - The `BucketKeyEnabled` value isn't valid. Valid values are
                 `true` or `false`. Modify the request to specify a valid value,
                 and then try again.
@@ -12699,20 +12802,17 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - The Amazon Web Services KMS key in the request must be owned by
                 the same account as the bucket. Modify the request to specify a
                 KMS key from the same account, and then try again.
-
               - The bucket owner's account was approved to make
                 `UpdateObjectEncryption` requests that use any Amazon Web
                 Services KMS key in their organization, but the bucket owner's
                 account isn't part of an organization in Organizations. Make
                 sure that the bucket owner's account and the specified KMS key
                 belong to the same organization, and then try again.
-
               - The specified Amazon Web Services KMS key must be from the same
                 organization in Organizations as the bucket. Specify a KMS key
                 that belongs to the same organization as the bucket, and then
                 try again.
-
-              - The encryption type for the specified object can't be updated
+              - The encryption type for the specified object can’t be updated
                 because that object is protected by S3 Object Lock. If the
                 object has a governance-mode retention period or a legal hold,
                 you must first remove the Object Lock status on the object
@@ -12765,11 +12865,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         Uploads a part in a multipart upload.
 
         Note:
-            In this operation, you provide new data as a part of an object in your
-            request. However, you have an option to specify your existing Amazon S3
-            object as a data source for the part you are uploading. To upload a part
-            from an existing object, you use the
-            [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)
+            In this operation, you provide new data as a part of an object in
+            your request. However, you have an option to specify your existing
+            Amazon S3 object as a data source for the part you are uploading. To
+            upload a part from an existing object, you use the
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)
             operation.
 
         You must initiate a multipart upload (see
@@ -12790,28 +12890,29 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            After you initiate multipart upload and upload one or more parts, you
-            must either complete or abort multipart upload in order to stop getting
-            charged for storage of the uploaded parts. Only after you either
-            complete or abort multipart upload, Amazon S3 frees up the parts storage
-            and stops charging you for the parts storage.
+            After you initiate multipart upload and upload one or more parts,
+            you must either complete or abort multipart upload in order to stop
+            getting charged for storage of the uploaded parts. Only after you
+            either complete or abort multipart upload, Amazon S3 frees up the
+            parts storage and stops charging you for the parts storage.
 
         For more information on multipart uploads, go to [Multipart Upload
         Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
         in the *Amazon S3 User Guide* .
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Permissions
@@ -12829,18 +12930,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               read data from the encrypted file parts before it completes the
               multipart upload. For more information about KMS permissions, see
               [Protecting data using server-side encryption with
-              KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+        KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
               in the *Amazon S3 User Guide*. For information about the
               permissions required to use the multipart upload API, see
               [Multipart upload and
-              permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
               and [Multipart upload API and
-              permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
               in the *Amazon S3 User Guide*.
 
             - **Directory bucket permissions** - To grant access to this API
               operation on a directory bucket, we recommend that you use the
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
               API operation for session-based authorization. Specifically, you
               grant the `s3express:CreateSession` permission to the directory
               bucket in a bucket policy or an IAM identity-based policy. Then,
@@ -12852,8 +12953,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               session and refresh the session token automatically to avoid
               service interruptions when a session expires. For more information
               about authorization, see
-              [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html)
-              .
+        [`CreateSession`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
               If the object is encrypted with SSE-KMS, you must also have the
               `kms:GenerateDataKey` and `kms:Decrypt` permissions in IAM
@@ -12870,11 +12970,12 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             as a checksum instead of `Content-MD5`. For more information see
             [Authenticating Requests: Using the Authorization Header (Amazon Web
             Services Signature Version
-            4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html).
+        4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html).
 
             Note:
-            **Directory buckets** - MD5 is not supported by directory buckets.
-            You can use checksum algorithms to check object integrity.
+                **Directory buckets** - MD5 is not supported by directory
+                buckets. You can use checksum algorithms to check object
+                integrity.
 
         Encryption
 
@@ -12898,16 +12999,16 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               in each UploadPart request. Instead, you only need to specify the
               server-side encryption parameters in the initial Initiate
               Multipart request. For more information, see
-              [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html).
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html).
 
               Note:
-            If you have server-side encryption with customer-provided keys
-            (SSE-C) blocked for your general purpose bucket, you will get an
-            HTTP 403 Access Denied error when you specify the SSE-C request
-            headers while writing new data to your bucket. For more
-            information, see [Blocking or unblocking SSE-C for a general
-            purpose
-            bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).
+                  If you have server-side encryption with customer-provided keys
+                  (SSE-C) blocked for your general purpose bucket, you will get
+                  an HTTP 403 Access Denied error when you specify the SSE-C
+                  request headers while writing new data to your bucket. For
+                  more information, see [Blocking or unblocking SSE-C for a
+                  general purpose
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).
 
               If you request server-side encryption using a customer-provided
               encryption key (SSE-C) in your initiate multipart upload request,
@@ -12915,13 +13016,11 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               upload using the following request headers.
 
               - x-amz-server-side-encryption-customer-algorithm
-
               - x-amz-server-side-encryption-customer-key
-
               - x-amz-server-side-encryption-customer-key-MD5
 
               For more information, see [Using Server-Side
-              Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
+        Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html)
               in the *Amazon S3 User Guide*.
 
             - **Directory buckets** - For directory buckets, there are only two
@@ -12936,30 +13035,31 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - Description: The specified multipart upload does not exist. The
                 upload ID might be invalid, or the multipart upload might have
                 been aborted or completed.
-
               - HTTP Status Code: 404 Not Found
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `UploadPart`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -13011,9 +13111,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            Instead of copying data from an existing object as part data, you might
-            use the
-            [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+            Instead of copying data from an existing object as part data, you
+            might use the
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
             action to upload new data as a part of an object in your request.
 
         You must initiate a multipart upload before you can upload any part. In
@@ -13029,17 +13129,18 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            **Directory buckets** - For directory buckets, you must make requests
-            for this API operation to the Zonal endpoint. These endpoints support
-            virtual-hosted-style requests in the format
-            `https://`*`amzn-s3-demo-bucket`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com/`*`key-name`*` `.
+            **Directory buckets** - For directory buckets, you must make
+            requests for this API operation to the Zonal endpoint. These
+            endpoints support virtual-hosted-style requests in the format
+        `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
+        `.
             Path-style requests are not supported. For more information about
-            endpoints in Availability Zones, see [Regional and Zonal endpoints for
-            directory buckets in Availability
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
-            in the *Amazon S3 User Guide*. For more information about endpoints in
-            Local Zones, see [Concepts for directory buckets in Local
-            Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
+            endpoints in Availability Zones, see [Regional and Zonal endpoints
+            for directory buckets in Availability
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html)
+            in the *Amazon S3 User Guide*. For more information about endpoints
+            in Local Zones, see [Concepts for directory buckets in Local
+        Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html)
             in the *Amazon S3 User Guide*.
 
         Authentication and authorization
@@ -13048,7 +13149,7 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             using IAM credentials (access key ID and secret access key for the
             IAM identities). All headers with the `x-amz-` prefix, including
             `x-amz-copy-source`, must be signed. For more information, see [REST
-            Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
+        Authentication](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).
 
             **Directory buckets** - You must use IAM credentials to authenticate
             and authorize your access to the `UploadPartCopy` API operation,
@@ -13070,11 +13171,9 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - If the source object is in a general purpose bucket, you must
                 have the **`s3:GetObject`** permission to read the source object
                 that is being copied.
-
               - If the destination bucket is a general purpose bucket, you must
                 have the **`s3:PutObject`** permission to write the object copy
                 to the destination bucket.
-
               - To perform a multipart upload with encryption using an Key
                 Management Service key, the requester must have permission to
                 the `kms:Decrypt` and `kms:GenerateDataKey` actions on the key.
@@ -13086,13 +13185,13 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 data from the encrypted file parts before it completes the
                 multipart upload. For more information about KMS permissions,
                 see [Protecting data using server-side encryption with
-                KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+        KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
                 in the *Amazon S3 User Guide*. For information about the
                 permissions required to use the multipart upload API, see
                 [Multipart upload and
-                permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuAndPermissions.html)
                 and [Multipart upload API and
-                permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
+        permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions)
                 in the *Amazon S3 User Guide*.
 
             - **Directory bucket permissions** - You must have permissions in a
@@ -13108,7 +13207,6 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
                 permitted. If you want to explicitly restrict the access to be
                 read-only, you can set the `s3express:SessionMode` condition key
                 to `ReadOnly` on the copy source bucket.
-
               - If the copy destination is a directory bucket, you must have the
                 **`s3express:CreateSession`** permission in the `Action` element
                 of a policy to write the object to the destination. The
@@ -13121,10 +13219,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
 
               For example policies, see [Example bucket policies for S3 Express
               One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html)
               and [Amazon Web Services Identity and Access Management (IAM)
               identity-based policies for S3 Express One
-              Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
+        Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html)
               in the *Amazon S3 User Guide*.
 
         Encryption
@@ -13132,38 +13230,39 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         :   - **General purpose buckets** - For information about using
               server-side encryption with customer-provided encryption keys with
               the `UploadPartCopy` operation, see
-              [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+        [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
               and
-              [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html).
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html).
 
               Note:
-            If you have server-side encryption with customer-provided keys
-            (SSE-C) blocked for your general purpose bucket, you will get an
-            HTTP 403 Access Denied error when you specify the SSE-C request
-            headers while writing new data to your bucket. For more
-            information, see [Blocking or unblocking SSE-C for a general
-            purpose
-            bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).
+                  If you have server-side encryption with customer-provided keys
+                  (SSE-C) blocked for your general purpose bucket, you will get
+                  an HTTP 403 Access Denied error when you specify the SSE-C
+                  request headers while writing new data to your bucket. For
+                  more information, see [Blocking or unblocking SSE-C for a
+                  general purpose
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).
 
             - **Directory buckets** - For directory buckets, there are only two
               supported options for server-side encryption: server-side
               encryption with Amazon S3 managed keys (SSE-S3) (`AES256`) and
               server-side encryption with KMS keys (SSE-KMS) (`aws:kms`). For
               more information, see [Protecting data with server-side
-              encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
+        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html)
               in the *Amazon S3 User Guide*.
 
               Note:
-            For directory buckets, when you perform a `CreateMultipartUpload`
-            operation and an `UploadPartCopy` operation, the request headers
-            you provide in the `CreateMultipartUpload` request must match the
-            default encryption configuration of the destination bucket.
+                  For directory buckets, when you perform a
+                  `CreateMultipartUpload` operation and an `UploadPartCopy`
+                  operation, the request headers you provide in the
+                  `CreateMultipartUpload` request must match the default
+                  encryption configuration of the destination bucket.
 
               S3 Bucket Keys aren't supported, when you copy SSE-KMS encrypted
               objects from general purpose buckets to directory buckets, from
               directory buckets to general purpose buckets, or between directory
               buckets, through
-              [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html).
+        [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html).
               In this case, Amazon S3 makes a call to KMS every time a copy
               request is made for a KMS-encrypted object.
 
@@ -13174,39 +13273,39 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
               - Description: The specified multipart upload does not exist. The
                 upload ID might be invalid, or the multipart upload might have
                 been aborted or completed.
-
               - HTTP Status Code: 404 Not Found
 
             - Error Code: `InvalidRequest`
 
               - Description: The specified copy source is not supported as a
                 byte-range copy source.
-
               - HTTP Status Code: 400 Bad Request
 
         HTTP Host header syntax
 
         :   **Directory buckets** - The HTTP Host header syntax is
-            ` `*`Bucket-name`*`.s3express-`*`zone-id`*`.`*`region-code`*`.amazonaws.com`.
+            ` Bucket-name.s3express-zone-id.region-code.amazonaws.com`.
 
         The following operations are related to `UploadPartCopy`:
 
-        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
-
-        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
-
-        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
-
-        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-
-        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
-
-        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+        -
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+        -
+        [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+        -
+        [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+        -
+        [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+        -
+        [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+        -
+        [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:
@@ -13305,9 +13404,10 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
         in the *Amazon S3 User Guide*.
 
         Warning:
-            You must URL encode any signed header values that contain spaces. For
-            example, if your header value is `my file.txt`, containing two spaces
-            after `my`, you must URL encode this value to `my%20%20file.txt`.
+            You must URL encode any signed header values that contain spaces.
+            For example, if your header value is `my file.txt`, containing two
+            spaces after `my`, you must URL encode this value to
+            `my%20%20file.txt`.
 
         Args:
             plugins:

@@ -188,13 +188,12 @@ _URMCI = "UpdateResourceMetricsConfigurationInput"
 _URMCO = "UpdateResourceMetricsConfigurationOutput"
 _URMC = "UpdateResourceMetricsConfiguration"
 _GSV = "GraniteServiceVersion20100801"
-_a = "aws.auth#sigv4"
-_sCm = "smithy.protocols#rpcv2Cbor"
-_aQ = "aws.protocols#awsQuery"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_0"
-_aw = "aws.api#service"
+_aQ = "aws.protocols#awsQuery"
 _aQC = "aws.protocols#awsQueryCompatible"
 _sN = "smithy.api#xmlNamespace"
+_sCm = "smithy.protocols#rpcv2Cbor"
 
 LIST_METRIC_STREAMS_INPUT: StaticSchema = (
     18,
@@ -295,9 +294,9 @@ LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _LEF,
     {
+        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -784,9 +783,9 @@ INVALID_FORMAT_FAULT: StaticSchema = (
     n0,
     _IFF,
     {
+        _aQE: MappingProxyType({"code": "InvalidFormat", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidFormat", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -897,9 +896,9 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VE,
     {
+        _aQE: MappingProxyType({"code": "ValidationError", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ValidationError", "httpResponseCode": 400}),
     },
     (_me,),
     ((VALIDATION_EXCEPTION_MESSAGE, 0),),
@@ -1080,11 +1079,7 @@ GRANITE_SERVICE_VERSION20100801: StaticSchema = (
     n0,
     _GSV,
     {
-        _a: MappingProxyType({"name": "monitoring"}),
-        _sCm: None,
-        _aQ: None,
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "CloudWatch",
                 "arnNamespace": "monitoring",
@@ -1094,9 +1089,12 @@ GRANITE_SERVICE_VERSION20100801: StaticSchema = (
                 "endpointPrefix": "monitoring",
             }
         ),
+        _a_: None,
+        _aQ: None,
         _aQC: None,
         _sN: MappingProxyType(
             {"uri": "http://monitoring.amazonaws.com/doc/2010-08-01/"}
         ),
+        _sCm: None,
     },
 )

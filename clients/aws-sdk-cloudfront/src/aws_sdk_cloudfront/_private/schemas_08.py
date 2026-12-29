@@ -15,6 +15,7 @@ _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
 _KGI = "KeyGroupId"
+_KG = "KeyGroup"
 _E = "Enabled"
 _St = "Status"
 _Id = "Id"
@@ -28,7 +29,6 @@ _MI = "MaxItems"
 _IT = "IsTruncated"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
@@ -45,7 +45,6 @@ _OAIw = "OwnerAccountId"
 _WACLI = "WebACLId"
 _AILI = "AnycastIpListId"
 _Dis = "Distribution"
-_sP = "smithy.api#httpPayload"
 _Stag = "Stage"
 _CTr = "CreatedTime"
 _DI = "DistributionId"
@@ -202,6 +201,7 @@ _cLIFDTRo = "com.amazonaws.cloudfront#ListInvalidationsForDistributionTenantResu
 _LIFDT = "ListInvalidationsForDistributionTenant"
 _LKGI = "ListKeyGroupsInput"
 _cLKGR = "com.amazonaws.cloudfront#ListKeyGroupsRequest"
+_KGS = "KeyGroupSummary"
 _KGL = "KeyGroupList"
 _LKGO = "ListKeyGroupsOutput"
 _cLKGRo = "com.amazonaws.cloudfront#ListKeyGroupsResult"
@@ -1348,4 +1348,13 @@ LIST_KEY_GROUPS: StaticOperationSchema = (
     LIST_KEY_GROUPS_INPUT,
     LIST_KEY_GROUPS_OUTPUT,
     (lambda: schemas.INVALID_ARGUMENT,),
+)
+
+KEY_GROUP_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _KGS,
+    0,
+    (_KG,),
+    ((lambda: schemas.KEY_GROUP, 1),),
 )

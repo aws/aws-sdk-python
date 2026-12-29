@@ -59,10 +59,10 @@ _EV = "EnforcedValue"
 _ASc = "AccountSettings"
 _XSML = "XmlStringMaxLen255"
 _AIRNFF = "ActiveInstanceRefreshNotFoundFault"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _XS = "XmlString"
 _RN = "ResourceName"
@@ -350,11 +350,11 @@ ACTIVE_INSTANCE_REFRESH_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _AIRNFF,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ActiveInstanceRefreshNotFound", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -481,9 +481,9 @@ ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _AEF,
     {
+        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 400}),
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -523,9 +523,9 @@ RESOURCE_CONTENTION_FAULT: StaticSchema = (
     n0,
     _RCF,
     {
+        _aQE: MappingProxyType({"code": "ResourceContention", "httpResponseCode": 500}),
         _s: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "ResourceContention", "httpResponseCode": 500}),
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -536,11 +536,11 @@ SERVICE_LINKED_ROLE_FAILURE: StaticSchema = (
     n0,
     _SLRF,
     {
-        _s: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "ServiceLinkedRoleFailure", "httpResponseCode": 500}
         ),
+        _s: _se,
+        _sE: 500,
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -593,11 +593,11 @@ INSTANCE_REFRESH_IN_PROGRESS_FAULT: StaticSchema = (
     n0,
     _IRIPF,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InstanceRefreshInProgress", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -836,9 +836,9 @@ LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _LEF,
     {
+        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -1061,9 +1061,9 @@ RESOURCE_IN_USE_FAULT: StaticSchema = (
     n0,
     _RIUF,
     {
+        _aQE: MappingProxyType({"code": "ResourceInUse", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ResourceInUse", "httpResponseCode": 400}),
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),
@@ -1074,11 +1074,11 @@ SCALING_ACTIVITY_IN_PROGRESS_FAULT: StaticSchema = (
     n0,
     _SAIPF,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ScalingActivityInProgress", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((XML_STRING_MAX_LEN255, 0),),

@@ -13,7 +13,6 @@ _C = "Code"
 _AI = "AdapterId"
 _m = "member"
 _AV = "AdapterVersion"
-_sm = "smithy.api#required"
 _P = "Pages"
 _AN = "AdapterName"
 _sV = "smithy.api#enumValue"
@@ -46,7 +45,6 @@ _BN = "BlueprintName"
 _LMT = "LastModifiedTime"
 _Sta = "State"
 _CRT = "ClientRequestToken"
-_sTm = "smithy.api#idempotencyToken"
 _De = "Description"
 _Ta = "Tags"
 _KMSKI = "KMSKeyId"
@@ -183,7 +181,6 @@ _GEA = "GetExpenseAnalysis"
 _GLAI = "GetLendingAnalysisInput"
 _cGLAR = "com.amazonaws.textract#GetLendingAnalysisRequest"
 _Pre = "Prediction"
-_PLr = "PredictionList"
 _GLAO = "GetLendingAnalysisOutput"
 _cGLARo = "com.amazonaws.textract#GetLendingAnalysisResponse"
 _Res = "Results"
@@ -985,5 +982,3 @@ PREDICTION: StaticSchema = (
     (_Va, _Co),
     ((lambda: schemas.NON_EMPTY_STRING, 0), (lambda: schemas.PERCENT, 0)),
 )
-
-PREDICTION_LIST: StaticSchema = (16, n0, _PLr, 0, (_m,), ((PREDICTION, 0),))

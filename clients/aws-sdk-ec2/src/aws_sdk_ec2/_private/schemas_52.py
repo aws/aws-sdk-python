@@ -71,12 +71,10 @@ _bC = "byoipCidr"
 _def = "default"
 _CTl = "ClientToken"
 _NL = "NetmaskLength"
-_sT = "smithy.api#idempotencyToken"
 _IIn = "InstanceIds"
 _sU = "smithy.api#Unit"
 _IIp = "IpamId"
 _Sc = "Scope"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _VGI = "VpnGatewayId"
 _iC = "instanceCount"
@@ -485,7 +483,7 @@ MODIFY_VPC_ATTRIBUTE_INPUT: StaticSchema = (
     (
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
     ),
 )
@@ -1165,7 +1163,7 @@ MONITOR_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cMIRom, _sm: None},
     (_IIn, _MCIe, _DR),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
@@ -1219,7 +1217,7 @@ MOVE_ADDRESS_TO_VPC_INPUT: StaticSchema = (
     (_DR, _PI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _PI, _sN: _pI, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PI, _sO: None, _sN: _pI, _smi: None}),
     ),
 )
 

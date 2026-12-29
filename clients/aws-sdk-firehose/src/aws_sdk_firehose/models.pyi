@@ -13,6 +13,190 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AmazonOpenSearchServerlessBufferingHints",
+    "AmazonOpenSearchServerlessDestinationConfiguration",
+    "AmazonOpenSearchServerlessDestinationDescription",
+    "AmazonOpenSearchServerlessDestinationUpdate",
+    "AmazonOpenSearchServerlessRetryOptions",
+    "AmazonOpenSearchServerlessS3BackupMode",
+    "AmazonopensearchserviceBufferingHints",
+    "AmazonopensearchserviceDestinationConfiguration",
+    "AmazonopensearchserviceDestinationDescription",
+    "AmazonopensearchserviceDestinationUpdate",
+    "AmazonopensearchserviceIndexRotationPeriod",
+    "AmazonopensearchserviceRetryOptions",
+    "AmazonopensearchserviceS3BackupMode",
+    "AuthenticationConfiguration",
+    "BufferingHints",
+    "CREATE_DELIVERY_STREAM",
+    "CatalogConfiguration",
+    "CloudWatchLoggingOptions",
+    "CompressionFormat",
+    "ConcurrentModificationException",
+    "Connectivity",
+    "ContentEncoding",
+    "CopyCommand",
+    "CreateDeliveryStreamInput",
+    "CreateDeliveryStreamOutput",
+    "DELETE_DELIVERY_STREAM",
+    "DESCRIBE_DELIVERY_STREAM",
+    "DataFormatConversionConfiguration",
+    "DatabaseColumnList",
+    "DatabaseList",
+    "DatabaseSnapshotInfo",
+    "DatabaseSourceAuthenticationConfiguration",
+    "DatabaseSourceConfiguration",
+    "DatabaseSourceDescription",
+    "DatabaseSourceVPCConfiguration",
+    "DatabaseTableList",
+    "DatabaseType",
+    "DefaultDocumentIdFormat",
+    "DeleteDeliveryStreamInput",
+    "DeleteDeliveryStreamOutput",
+    "DeliveryStreamDescription",
+    "DeliveryStreamEncryptionConfiguration",
+    "DeliveryStreamEncryptionConfigurationInput",
+    "DeliveryStreamEncryptionStatus",
+    "DeliveryStreamFailureType",
+    "DeliveryStreamStatus",
+    "DeliveryStreamType",
+    "DescribeDeliveryStreamInput",
+    "DescribeDeliveryStreamOutput",
+    "Deserializer",
+    "DestinationDescription",
+    "DestinationTableConfiguration",
+    "DirectPutSourceConfiguration",
+    "DirectPutSourceDescription",
+    "DocumentIdOptions",
+    "DynamicPartitioningConfiguration",
+    "ElasticsearchBufferingHints",
+    "ElasticsearchDestinationConfiguration",
+    "ElasticsearchDestinationDescription",
+    "ElasticsearchDestinationUpdate",
+    "ElasticsearchIndexRotationPeriod",
+    "ElasticsearchRetryOptions",
+    "ElasticsearchS3BackupMode",
+    "EncryptionConfiguration",
+    "ExtendedS3DestinationConfiguration",
+    "ExtendedS3DestinationDescription",
+    "ExtendedS3DestinationUpdate",
+    "FailureDescription",
+    "HECEndpointType",
+    "HiveJsonSerDe",
+    "HttpEndpointBufferingHints",
+    "HttpEndpointCommonAttribute",
+    "HttpEndpointConfiguration",
+    "HttpEndpointDescription",
+    "HttpEndpointDestinationConfiguration",
+    "HttpEndpointDestinationDescription",
+    "HttpEndpointDestinationUpdate",
+    "HttpEndpointRequestConfiguration",
+    "HttpEndpointRetryOptions",
+    "HttpEndpointS3BackupMode",
+    "IcebergDestinationConfiguration",
+    "IcebergDestinationDescription",
+    "IcebergDestinationUpdate",
+    "IcebergS3BackupMode",
+    "InputFormatConfiguration",
+    "InvalidArgumentException",
+    "InvalidKMSResourceException",
+    "InvalidSourceException",
+    "KMSEncryptionConfig",
+    "KeyType",
+    "KinesisStreamSourceConfiguration",
+    "KinesisStreamSourceDescription",
+    "LIST_DELIVERY_STREAMS",
+    "LIST_TAGS_FOR_DELIVERY_STREAM",
+    "LimitExceededException",
+    "ListDeliveryStreamsInput",
+    "ListDeliveryStreamsOutput",
+    "ListTagsForDeliveryStreamInput",
+    "ListTagsForDeliveryStreamOutput",
+    "MSKSourceConfiguration",
+    "MSKSourceDescription",
+    "NoEncryptionConfig",
+    "OpenXJsonSerDe",
+    "OrcCompression",
+    "OrcFormatVersion",
+    "OrcSerDe",
+    "OutputFormatConfiguration",
+    "PUT_RECORD",
+    "PUT_RECORD_BATCH",
+    "ParquetCompression",
+    "ParquetSerDe",
+    "ParquetWriterVersion",
+    "PartitionField",
+    "PartitionSpec",
+    "ProcessingConfiguration",
+    "Processor",
+    "ProcessorParameter",
+    "ProcessorParameterName",
+    "ProcessorType",
+    "PutRecordBatchInput",
+    "PutRecordBatchOutput",
+    "PutRecordBatchResponseEntry",
+    "PutRecordInput",
+    "PutRecordOutput",
+    "Record",
+    "RedshiftDestinationConfiguration",
+    "RedshiftDestinationDescription",
+    "RedshiftDestinationUpdate",
+    "RedshiftRetryOptions",
+    "RedshiftS3BackupMode",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "RetryOptions",
+    "S3BackupMode",
+    "S3DestinationConfiguration",
+    "S3DestinationDescription",
+    "S3DestinationUpdate",
+    "SSLMode",
+    "START_DELIVERY_STREAM_ENCRYPTION",
+    "STOP_DELIVERY_STREAM_ENCRYPTION",
+    "SchemaConfiguration",
+    "SchemaEvolutionConfiguration",
+    "SecretsManagerConfiguration",
+    "Serializer",
+    "ServiceError",
+    "ServiceUnavailableException",
+    "SnapshotRequestedBy",
+    "SnapshotStatus",
+    "SnowflakeBufferingHints",
+    "SnowflakeDataLoadingOption",
+    "SnowflakeDestinationConfiguration",
+    "SnowflakeDestinationDescription",
+    "SnowflakeDestinationUpdate",
+    "SnowflakeRetryOptions",
+    "SnowflakeRoleConfiguration",
+    "SnowflakeS3BackupMode",
+    "SnowflakeVpcConfiguration",
+    "SourceDescription",
+    "SplunkBufferingHints",
+    "SplunkDestinationConfiguration",
+    "SplunkDestinationDescription",
+    "SplunkDestinationUpdate",
+    "SplunkRetryOptions",
+    "SplunkS3BackupMode",
+    "StartDeliveryStreamEncryptionInput",
+    "StartDeliveryStreamEncryptionOutput",
+    "StopDeliveryStreamEncryptionInput",
+    "StopDeliveryStreamEncryptionOutput",
+    "TAG_DELIVERY_STREAM",
+    "TableCreationConfiguration",
+    "Tag",
+    "TagDeliveryStreamInput",
+    "TagDeliveryStreamOutput",
+    "UNTAG_DELIVERY_STREAM",
+    "UPDATE_DESTINATION",
+    "UntagDeliveryStreamInput",
+    "UntagDeliveryStreamOutput",
+    "UpdateDestinationInput",
+    "UpdateDestinationOutput",
+    "VpcConfiguration",
+    "VpcConfigurationDescription",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -645,7 +829,7 @@ class AmazonopensearchserviceDestinationUpdate(_SerdeShape):
     existing index that already has another type, Firehose returns an error
     during runtime.
 
-    If you upgrade Elasticsearch from 6.x to 7.x and don't update your
+    If you upgrade Elasticsearch from 6.x to 7.x and don’t update your
     Firehose stream, Firehose still delivers data to Elasticsearch with the
     old index name and type name. If you want to update your Firehose stream
     with a new index name, provide an empty string for TypeName.
@@ -711,7 +895,7 @@ class AmazonopensearchserviceDestinationUpdateDict(TypedDict, total=False):
     existing index that already has another type, Firehose returns an error
     during runtime.
 
-    If you upgrade Elasticsearch from 6.x to 7.x and don't update your
+    If you upgrade Elasticsearch from 6.x to 7.x and don’t update your
     Firehose stream, Firehose still delivers data to Elasticsearch with the
     old index name and type name. If you want to update your Firehose stream
     with a new index name, provide an empty string for TypeName.
@@ -988,20 +1172,21 @@ class CopyCommand(_SerdeShape):
     copy_options: str | None = ...
     """
     Optional parameters to use with the Amazon Redshift `COPY` command. For
-    more information, see the \"Optional Parameters\" section of [Amazon
+    more information, see the "Optional Parameters" section of [Amazon
     Redshift COPY
     command](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html).
     Some possible examples that would apply to Firehose are as follows:
 
-    `delimiter '\\t' lzop;` - fields are delimited with \"\\t\" (TAB
-    character) and compressed using lzop.
+    `delimiter '\\t' lzop;` - fields are delimited with "\\t" (TAB character)
+    and compressed using lzop.
 
-    `delimiter '|'` - fields are delimited with \"|\" (this is the default
+    `delimiter '|'` - fields are delimited with "|" (this is the default
     delimiter).
 
     `delimiter '|' escape` - the delimiter should be escaped.
 
-    `fixedwidth 'venueid:3,venuename:25,venuecity:12,venuestate:2,venueseats:6'` -
+    `fixedwidth
+    'venueid:3,venuename:25,venuecity:12,venuestate:2,venueseats:6'` -
     fields are fixed width in the source, with each width specified after
     every column in the table.
 
@@ -1025,20 +1210,21 @@ class CopyCommandDict(TypedDict, total=False):
     copy_options: str | None
     """
     Optional parameters to use with the Amazon Redshift `COPY` command. For
-    more information, see the \"Optional Parameters\" section of [Amazon
+    more information, see the "Optional Parameters" section of [Amazon
     Redshift COPY
     command](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html).
     Some possible examples that would apply to Firehose are as follows:
 
-    `delimiter '\\t' lzop;` - fields are delimited with \"\\t\" (TAB
-    character) and compressed using lzop.
+    `delimiter '\\t' lzop;` - fields are delimited with "\\t" (TAB character)
+    and compressed using lzop.
 
-    `delimiter '|'` - fields are delimited with \"|\" (this is the default
+    `delimiter '|'` - fields are delimited with "|" (this is the default
     delimiter).
 
     `delimiter '|' escape` - the delimiter should be escaped.
 
-    `fixedwidth 'venueid:3,venuename:25,venuecity:12,venuestate:2,venueseats:6'` -
+    `fixedwidth
+    'venueid:3,venuename:25,venuecity:12,venuestate:2,venueseats:6'` -
     fields are fixed width in the source, with each width specified after
     every column in the table.
 
@@ -1067,7 +1253,6 @@ class CreateDeliveryStreamInput(_SerdeShape):
 
     - `DirectPut`: Provider applications access the Firehose stream
       directly.
-
     - `KinesisStreamAsSource`: The Firehose stream uses a Kinesis data
       stream as a source.
     """
@@ -1197,7 +1382,6 @@ class CreateDeliveryStreamInputDict(TypedDict, total=False):
 
     - `DirectPut`: Provider applications access the Firehose stream
       directly.
-
     - `KinesisStreamAsSource`: The Firehose stream uses a Kinesis data
       stream as a source.
     """
@@ -1518,7 +1702,6 @@ class DatabaseSourceConfiguration(_SerdeShape):
     The type of database engine. This can be one of the following values.
 
     - MySQL
-
     - PostgreSQL
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1534,7 +1717,6 @@ class DatabaseSourceConfiguration(_SerdeShape):
     The port of the database. This can be one of the following values.
 
     - 3306 for MySQL database type
-
     - 5432 for PostgreSQL database type
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1570,7 +1752,7 @@ class DatabaseSourceConfiguration(_SerdeShape):
     surrogate_keys: list[str] | None = ...
     """
     The optional list of table and column names used as unique key columns
-    when taking snapshot if the tables don't have primary keys configured.
+    when taking snapshot if the tables don’t have primary keys configured.
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -1606,7 +1788,6 @@ class DatabaseSourceConfigurationDict(TypedDict, total=False):
     The type of database engine. This can be one of the following values.
 
     - MySQL
-
     - PostgreSQL
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1622,7 +1803,6 @@ class DatabaseSourceConfigurationDict(TypedDict, total=False):
     The port of the database. This can be one of the following values.
 
     - 3306 for MySQL database type
-
     - 5432 for PostgreSQL database type
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1658,7 +1838,7 @@ class DatabaseSourceConfigurationDict(TypedDict, total=False):
     surrogate_keys: Sequence[str] | None
     """
     The optional list of table and column names used as unique key columns
-    when taking snapshot if the tables don't have primary keys configured.
+    when taking snapshot if the tables don’t have primary keys configured.
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -1702,7 +1882,6 @@ class DatabaseSourceDescription(_SerdeShape):
     The type of database engine. This can be one of the following values.
 
     - MySQL
-
     - PostgreSQL
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1718,7 +1897,6 @@ class DatabaseSourceDescription(_SerdeShape):
     The port of the database. This can be one of the following values.
 
     - 3306 for MySQL database type
-
     - 5432 for PostgreSQL database type
 
     Amazon Data Firehose is in preview release and is subject to change.
@@ -1754,7 +1932,7 @@ class DatabaseSourceDescription(_SerdeShape):
     surrogate_keys: list[str] | None = ...
     """
     The optional list of table and column names used as unique key columns
-    when taking snapshot if the tables don't have primary keys configured.
+    when taking snapshot if the tables don’t have primary keys configured.
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -1804,8 +1982,7 @@ class DatabaseSourceVPCConfiguration(_SerdeShape):
     PrivateLink to the database. The endpoint service must have the Firehose
     service principle `firehose.amazonaws.com` as an allowed principal on
     the VPC endpoint service. The VPC endpoint service name is a string that
-    looks like
-    `com.amazonaws.vpce.``<region>`{=html}`.``<vpc-endpoint-service-id>`{=html}.
+    looks like `com.amazonaws.vpce.<region>.<vpc-endpoint-service-id>`.
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -1819,8 +1996,7 @@ class DatabaseSourceVPCConfigurationDict(TypedDict, total=False):
     PrivateLink to the database. The endpoint service must have the Firehose
     service principle `firehose.amazonaws.com` as an allowed principal on
     the VPC endpoint service. The VPC endpoint service name is a string that
-    looks like
-    `com.amazonaws.vpce.``<region>`{=html}`.``<vpc-endpoint-service-id>`{=html}.
+    looks like `com.amazonaws.vpce.<region>.<vpc-endpoint-service-id>`.
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -2034,7 +2210,6 @@ class DeliveryStreamDescription(_SerdeShape):
 
     - `DirectPut`: Provider applications access the Firehose stream
       directly.
-
     - `KinesisStreamAsSource`: The Firehose stream uses a Kinesis data
       stream as a source.
     """
@@ -2135,10 +2310,10 @@ class DeliveryStreamEncryptionConfigurationInput(_SerdeShape):
     throws a `LimitExceededException`.
 
     Warning:
-        To encrypt your Firehose stream, use symmetric CMKs. Firehose doesn't
-        support asymmetric CMKs. For information about symmetric and asymmetric
-        CMKs, see [About Symmetric and Asymmetric
-        CMKs](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-concepts.html)
+        To encrypt your Firehose stream, use symmetric CMKs. Firehose
+        doesn't support asymmetric CMKs. For information about symmetric and
+        asymmetric CMKs, see [About Symmetric and Asymmetric
+    CMKs](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-concepts.html)
         in the Amazon Web Services Key Management Service developer guide.
     """
 
@@ -2175,10 +2350,10 @@ class DeliveryStreamEncryptionConfigurationInputDict(TypedDict, total=False):
     throws a `LimitExceededException`.
 
     Warning:
-        To encrypt your Firehose stream, use symmetric CMKs. Firehose doesn't
-        support asymmetric CMKs. For information about symmetric and asymmetric
-        CMKs, see [About Symmetric and Asymmetric
-        CMKs](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-concepts.html)
+        To encrypt your Firehose stream, use symmetric CMKs. Firehose
+        doesn't support asymmetric CMKs. For information about symmetric and
+        asymmetric CMKs, see [About Symmetric and Asymmetric
+    CMKs](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-concepts.html)
         in the Amazon Web Services Key Management Service developer guide.
     """
 
@@ -2601,8 +2776,8 @@ class ElasticsearchDestinationConfiguration(_SerdeShape):
     domain_arn: str | None = ...
     """
     The ARN of the Amazon OpenSearch Service domain. The IAM role must have
-    permissions for `DescribeDomain`, `DescribeDomains`, and
-    `DescribeDomainConfig` after assuming the role specified in **RoleARN**.
+    permissions for `DescribeDomain`, `DescribeDomains`, and
+    `DescribeDomainConfig` after assuming the role specified in **RoleARN**.
     For more information, see [Amazon Resource Names (ARNs) and Amazon Web
     Services Service
     Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
@@ -2632,7 +2807,7 @@ class ElasticsearchDestinationConfiguration(_SerdeShape):
     For more information, see [Index Rotation for the Amazon OpenSearch
     Service
     Destination](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#es-index-rotation).
-    The default value is `OneDay`.
+    The default value is `OneDay`.
     """
     buffering_hints: ElasticsearchBufferingHints | None = ...
     """
@@ -2690,8 +2865,8 @@ class ElasticsearchDestinationConfigurationDict(TypedDict, total=False):
     domain_arn: str | None
     """
     The ARN of the Amazon OpenSearch Service domain. The IAM role must have
-    permissions for `DescribeDomain`, `DescribeDomains`, and
-    `DescribeDomainConfig` after assuming the role specified in **RoleARN**.
+    permissions for `DescribeDomain`, `DescribeDomains`, and
+    `DescribeDomainConfig` after assuming the role specified in **RoleARN**.
     For more information, see [Amazon Resource Names (ARNs) and Amazon Web
     Services Service
     Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
@@ -2721,7 +2896,7 @@ class ElasticsearchDestinationConfigurationDict(TypedDict, total=False):
     For more information, see [Index Rotation for the Amazon OpenSearch
     Service
     Destination](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#es-index-rotation).
-    The default value is `OneDay`.
+    The default value is `OneDay`.
     """
     buffering_hints: (
         ElasticsearchBufferingHints | ElasticsearchBufferingHintsDict | None
@@ -2848,8 +3023,8 @@ class ElasticsearchDestinationUpdate(_SerdeShape):
     domain_arn: str | None = ...
     """
     The ARN of the Amazon OpenSearch Service domain. The IAM role must have
-    permissions for `DescribeDomain`, `DescribeDomains`, and
-    `DescribeDomainConfig` after assuming the IAM role specified in
+    permissions for `DescribeDomain`, `DescribeDomains`, and
+    `DescribeDomainConfig` after assuming the IAM role specified in
     `RoleARN`. For more information, see [Amazon Resource Names (ARNs) and
     Amazon Web Services Service
     Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
@@ -2870,7 +3045,7 @@ class ElasticsearchDestinationUpdate(_SerdeShape):
     index that already has another type, Firehose returns an error during
     runtime.
 
-    If you upgrade Elasticsearch from 6.x to 7.x and don't update your
+    If you upgrade Elasticsearch from 6.x to 7.x and don’t update your
     Firehose stream, Firehose still delivers data to Elasticsearch with the
     old index name and type name. If you want to update your Firehose stream
     with a new index name, provide an empty string for `TypeName`.
@@ -2881,7 +3056,7 @@ class ElasticsearchDestinationUpdate(_SerdeShape):
     timestamp to `IndexName` to facilitate the expiration of old data. For
     more information, see [Index Rotation for the Amazon OpenSearch Service
     Destination](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#es-index-rotation).
-    Default value is `OneDay`.
+    Default value is `OneDay`.
     """
     buffering_hints: ElasticsearchBufferingHints | None = ...
     """
@@ -2922,8 +3097,8 @@ class ElasticsearchDestinationUpdateDict(TypedDict, total=False):
     domain_arn: str | None
     """
     The ARN of the Amazon OpenSearch Service domain. The IAM role must have
-    permissions for `DescribeDomain`, `DescribeDomains`, and
-    `DescribeDomainConfig` after assuming the IAM role specified in
+    permissions for `DescribeDomain`, `DescribeDomains`, and
+    `DescribeDomainConfig` after assuming the IAM role specified in
     `RoleARN`. For more information, see [Amazon Resource Names (ARNs) and
     Amazon Web Services Service
     Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
@@ -2944,7 +3119,7 @@ class ElasticsearchDestinationUpdateDict(TypedDict, total=False):
     index that already has another type, Firehose returns an error during
     runtime.
 
-    If you upgrade Elasticsearch from 6.x to 7.x and don't update your
+    If you upgrade Elasticsearch from 6.x to 7.x and don’t update your
     Firehose stream, Firehose still delivers data to Elasticsearch with the
     old index name and type name. If you want to update your Firehose stream
     with a new index name, provide an empty string for `TypeName`.
@@ -2955,7 +3130,7 @@ class ElasticsearchDestinationUpdateDict(TypedDict, total=False):
     timestamp to `IndexName` to facilitate the expiration of old data. For
     more information, see [Index Rotation for the Amazon OpenSearch Service
     Destination](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#es-index-rotation).
-    Default value is `OneDay`.
+    Default value is `OneDay`.
     """
     buffering_hints: (
         ElasticsearchBufferingHints | ElasticsearchBufferingHintsDict | None
@@ -3067,7 +3242,7 @@ class ExtendedS3DestinationConfiguration(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -3139,7 +3314,7 @@ class ExtendedS3DestinationConfigurationDict(TypedDict, total=False):
     """
     prefix: str | None
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -3224,7 +3399,7 @@ class ExtendedS3DestinationDescription(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -3293,7 +3468,7 @@ class ExtendedS3DestinationUpdate(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -3365,7 +3540,7 @@ class ExtendedS3DestinationUpdateDict(TypedDict, total=False):
     """
     prefix: str | None
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -3563,10 +3738,10 @@ class HttpEndpointConfiguration(_SerdeShape):
     The URL of the HTTP endpoint selected as the destination.
 
     Warning:
-        If you choose an HTTP endpoint as your destination, review and follow
-        the instructions in the [Appendix - HTTP Endpoint Delivery Request and
-        Response
-        Specifications](https://docs.aws.amazon.com/firehose/latest/dev/httpdeliveryrequestresponse.html).
+        If you choose an HTTP endpoint as your destination, review and
+        follow the instructions in the [Appendix - HTTP Endpoint Delivery
+        Request and Response
+    Specifications](https://docs.aws.amazon.com/firehose/latest/dev/httpdeliveryrequestresponse.html).
     """
     name: str | None = ...
     """The name of the HTTP endpoint selected as the destination."""
@@ -3584,10 +3759,10 @@ class HttpEndpointConfigurationDict(TypedDict, total=False):
     The URL of the HTTP endpoint selected as the destination.
 
     Warning:
-        If you choose an HTTP endpoint as your destination, review and follow
-        the instructions in the [Appendix - HTTP Endpoint Delivery Request and
-        Response
-        Specifications](https://docs.aws.amazon.com/firehose/latest/dev/httpdeliveryrequestresponse.html).
+        If you choose an HTTP endpoint as your destination, review and
+        follow the instructions in the [Appendix - HTTP Endpoint Delivery
+        Request and Response
+    Specifications](https://docs.aws.amazon.com/firehose/latest/dev/httpdeliveryrequestresponse.html).
     """
     name: str | None
     """The name of the HTTP endpoint selected as the destination."""
@@ -4537,7 +4712,6 @@ class ListDeliveryStreamsInput(_SerdeShape):
 
     - `DirectPut`: Provider applications access the Firehose stream
       directly.
-
     - `KinesisStreamAsSource`: The Firehose stream uses a Kinesis data
       stream as a source.
 
@@ -4563,7 +4737,6 @@ class ListDeliveryStreamsInputDict(TypedDict, total=False):
 
     - `DirectPut`: Provider applications access the Firehose stream
       directly.
-
     - `KinesisStreamAsSource`: The Firehose stream uses a Kinesis data
       stream as a source.
 
@@ -4749,8 +4922,8 @@ class OpenXJsonSerDe(_SerdeShape):
     When set to `true`, specifies that the names of the keys include dots
     and that you want Firehose to replace them with underscores. This is
     useful because Apache Hive does not allow dots in column names. For
-    example, if the JSON contains a key whose name is \"a.b\", you can
-    define the column name to be \"a_b\" when using this option.
+    example, if the JSON contains a key whose name is "a.b", you can define
+    the column name to be "a_b" when using this option.
 
     The default is `false`.
     """
@@ -4776,8 +4949,8 @@ class OpenXJsonSerDeDict(TypedDict, total=False):
     When set to `true`, specifies that the names of the keys include dots
     and that you want Firehose to replace them with underscores. This is
     useful because Apache Hive does not allow dots in column names. For
-    example, if the JSON contains a key whose name is \"a.b\", you can
-    define the column name to be \"a_b\" when using this option.
+    example, if the JSON contains a key whose name is "a.b", you can define
+    the column name to be "a_b" when using this option.
 
     The default is `false`.
     """
@@ -5090,7 +5263,8 @@ class PartitionSpec(_SerdeShape):
 
     Here is an example of the schema in JSON.
 
-    `"partitionSpec": { "identity": [ {"sourceName": "column1"}, {"sourceName": "column2"}, {"sourceName": "column3"} ] }`
+    `"partitionSpec": { "identity": [ {"sourceName": "column1"},
+    {"sourceName": "column2"}, {"sourceName": "column3"} ] }`
 
     Amazon Data Firehose is in preview release and is subject to change.
     """
@@ -5141,10 +5315,10 @@ class Processor(_SerdeShape):
     Describes a data processor.
 
     Note:
-        If you want to add a new line delimiter between records in objects that
-        are delivered to Amazon S3, choose `AppendDelimiterToRecord` as a
-        processor type. You don't have to put a processor parameter when you
-        select `AppendDelimiterToRecord`.
+        If you want to add a new line delimiter between records in objects
+        that are delivered to Amazon S3, choose `AppendDelimiterToRecord` as
+        a processor type. You don’t have to put a processor parameter when
+        you select `AppendDelimiterToRecord`.
     """
 
     type: str
@@ -5688,7 +5862,7 @@ class S3DestinationConfiguration(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -5741,7 +5915,7 @@ class S3DestinationConfigurationDict(TypedDict, total=False):
     """
     prefix: str | None
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -5799,7 +5973,7 @@ class S3DestinationDescription(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -5849,7 +6023,7 @@ class S3DestinationUpdate(_SerdeShape):
     """
     prefix: str | None = ...
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -5902,7 +6076,7 @@ class S3DestinationUpdateDict(TypedDict, total=False):
     """
     prefix: str | None
     """
-    The \"YYYY/MM/DD/HH\" time format prefix is automatically used for
+    The "YYYY/MM/DD/HH" time format prefix is automatically used for
     delivered Amazon S3 files. You can also specify a custom prefix, as
     described in [Custom Prefixes for Amazon S3
     Objects](https://docs.aws.amazon.com/firehose/latest/dev/s3-prefixes.html).
@@ -5957,13 +6131,13 @@ class SchemaConfiguration(_SerdeShape):
 
     Warning:
         If the `SchemaConfiguration` request parameter is used as part of
-        invoking the `CreateDeliveryStream` API, then the `RoleARN` property is
-        required and its value must be specified.
+        invoking the `CreateDeliveryStream` API, then the `RoleARN` property
+        is required and its value must be specified.
     """
     catalog_id: str | None = ...
     """
-    The ID of the Amazon Web Services Glue Data Catalog. If you don't
-    supply this, the Amazon Web Services account ID is used by default.
+    The ID of the Amazon Web Services Glue Data Catalog. If you don't supply
+    this, the Amazon Web Services account ID is used by default.
     """
     database_name: str | None = ...
     """
@@ -5982,8 +6156,8 @@ class SchemaConfiguration(_SerdeShape):
 
     Warning:
         If the `SchemaConfiguration` request parameter is used as part of
-        invoking the `CreateDeliveryStream` API, then the `TableName` property
-        is required and its value must be specified.
+        invoking the `CreateDeliveryStream` API, then the `TableName`
+        property is required and its value must be specified.
     """
     region: str | None = ...
     """
@@ -6009,13 +6183,13 @@ class SchemaConfigurationDict(TypedDict, total=False):
 
     Warning:
         If the `SchemaConfiguration` request parameter is used as part of
-        invoking the `CreateDeliveryStream` API, then the `RoleARN` property is
-        required and its value must be specified.
+        invoking the `CreateDeliveryStream` API, then the `RoleARN` property
+        is required and its value must be specified.
     """
     catalog_id: str | None
     """
-    The ID of the Amazon Web Services Glue Data Catalog. If you don't
-    supply this, the Amazon Web Services account ID is used by default.
+    The ID of the Amazon Web Services Glue Data Catalog. If you don't supply
+    this, the Amazon Web Services account ID is used by default.
     """
     database_name: str | None
     """
@@ -6034,8 +6208,8 @@ class SchemaConfigurationDict(TypedDict, total=False):
 
     Warning:
         If the `SchemaConfiguration` request parameter is used as part of
-        invoking the `CreateDeliveryStream` API, then the `TableName` property
-        is required and its value must be specified.
+        invoking the `CreateDeliveryStream` API, then the `TableName`
+        property is required and its value must be specified.
     """
     region: str | None
     """
@@ -6288,11 +6462,14 @@ class SnowflakeDestinationConfiguration(_SerdeShape):
 
     For Direct PUT as source
 
-    `{ "firehoseDeliveryStreamName" : "streamname", "IngestionTime" : "timestamp" }`
+    `{ "firehoseDeliveryStreamName" : "streamname", "IngestionTime" :
+    "timestamp" }`
 
     For Kinesis Data Stream as source
 
-    ` "kinesisStreamName" : "streamname", "kinesisShardId" : "Id", "kinesisPartitionKey" : "key", "kinesisSequenceNumber" : "1234", "subsequenceNumber" : "2334", "IngestionTime" : "timestamp" }`
+    ` "kinesisStreamName" : "streamname", "kinesisShardId" : "Id",
+    "kinesisPartitionKey" : "key", "kinesisSequenceNumber" : "1234",
+    "subsequenceNumber" : "2334", "IngestionTime" : "timestamp" }`
     """
     content_column_name: str | None = ...
     """The name of the record content column."""
@@ -6387,11 +6564,14 @@ class SnowflakeDestinationConfigurationDict(TypedDict, total=False):
 
     For Direct PUT as source
 
-    `{ "firehoseDeliveryStreamName" : "streamname", "IngestionTime" : "timestamp" }`
+    `{ "firehoseDeliveryStreamName" : "streamname", "IngestionTime" :
+    "timestamp" }`
 
     For Kinesis Data Stream as source
 
-    ` "kinesisStreamName" : "streamname", "kinesisShardId" : "Id", "kinesisPartitionKey" : "key", "kinesisSequenceNumber" : "1234", "subsequenceNumber" : "2334", "IngestionTime" : "timestamp" }`
+    ` "kinesisStreamName" : "streamname", "kinesisShardId" : "Id",
+    "kinesisPartitionKey" : "key", "kinesisSequenceNumber" : "1234",
+    "subsequenceNumber" : "2334", "IngestionTime" : "timestamp" }`
     """
     content_column_name: str | None
     """The name of the record content column."""
@@ -6577,22 +6757,27 @@ class SnowflakeDestinationUpdate(_SerdeShape):
     retry_options: SnowflakeRetryOptions | None = ...
     """
     Specify how long Firehose retries sending data to the New Relic HTTP
-    endpoint. After sending data, Firehose first waits for an acknowledgment
-    from the HTTP endpoint. If an error occurs or the acknowledgment doesn't
-    arrive within the acknowledgment timeout period, Firehose starts the
-    retry duration counter. It keeps retrying until the retry duration
-    expires. After that, Firehose considers it a data delivery failure and
-    backs up the data to your Amazon S3 bucket. Every time that Firehose
-    sends data to the HTTP endpoint (either the initial attempt or a retry),
-    it restarts the acknowledgement timeout counter and waits for an
-    acknowledgement from the HTTP endpoint. Even if the retry duration
-    expires, Firehose still waits for the acknowledgment until it receives
-    it or the acknowledgement timeout period is reached. If the
-    acknowledgment times out, Firehose determines whether there's time left
-    in the retry counter. If there is time left, it retries again and
-    repeats the logic until it receives an acknowledgment or determines that
-    the retry time has expired. If you don't want Firehose to retry sending
-    data, set this value to 0.
+    endpoint.
+
+    After sending data, Firehose first waits for an acknowledgment from the
+    HTTP endpoint. If an error occurs or the acknowledgment doesn’t arrive
+    within the acknowledgment timeout period, Firehose starts the retry
+    duration counter. It keeps retrying until the retry duration expires.
+    After that, Firehose considers it a data delivery failure and backs up
+    the data to your Amazon S3 bucket.
+
+    Every time that Firehose sends data to the HTTP endpoint (either the
+    initial attempt or a retry), it restarts the acknowledgement timeout
+    counter and waits for an acknowledgement from the HTTP endpoint.
+
+    Even if the retry duration expires, Firehose still waits for the
+    acknowledgment until it receives it or the acknowledgement timeout
+    period is reached. If the acknowledgment times out, Firehose determines
+    whether there's time left in the retry counter. If there is time left,
+    it retries again and repeats the logic until it receives an
+    acknowledgment or determines that the retry time has expired.
+
+    If you don't want Firehose to retry sending data, set this value to 0.
     """
     s3_backup_mode: str | None = ...
     """
@@ -6678,22 +6863,27 @@ class SnowflakeDestinationUpdateDict(TypedDict, total=False):
     retry_options: SnowflakeRetryOptions | SnowflakeRetryOptionsDict | None
     """
     Specify how long Firehose retries sending data to the New Relic HTTP
-    endpoint. After sending data, Firehose first waits for an acknowledgment
-    from the HTTP endpoint. If an error occurs or the acknowledgment doesn't
-    arrive within the acknowledgment timeout period, Firehose starts the
-    retry duration counter. It keeps retrying until the retry duration
-    expires. After that, Firehose considers it a data delivery failure and
-    backs up the data to your Amazon S3 bucket. Every time that Firehose
-    sends data to the HTTP endpoint (either the initial attempt or a retry),
-    it restarts the acknowledgement timeout counter and waits for an
-    acknowledgement from the HTTP endpoint. Even if the retry duration
-    expires, Firehose still waits for the acknowledgment until it receives
-    it or the acknowledgement timeout period is reached. If the
-    acknowledgment times out, Firehose determines whether there's time left
-    in the retry counter. If there is time left, it retries again and
-    repeats the logic until it receives an acknowledgment or determines that
-    the retry time has expired. If you don't want Firehose to retry sending
-    data, set this value to 0.
+    endpoint.
+
+    After sending data, Firehose first waits for an acknowledgment from the
+    HTTP endpoint. If an error occurs or the acknowledgment doesn’t arrive
+    within the acknowledgment timeout period, Firehose starts the retry
+    duration counter. It keeps retrying until the retry duration expires.
+    After that, Firehose considers it a data delivery failure and backs up
+    the data to your Amazon S3 bucket.
+
+    Every time that Firehose sends data to the HTTP endpoint (either the
+    initial attempt or a retry), it restarts the acknowledgement timeout
+    counter and waits for an acknowledgement from the HTTP endpoint.
+
+    Even if the retry duration expires, Firehose still waits for the
+    acknowledgment until it receives it or the acknowledgement timeout
+    period is reached. If the acknowledgment times out, Firehose determines
+    whether there's time left in the retry counter. If there is time left,
+    it retries again and repeats the logic until it receives an
+    acknowledgment or determines that the retry time has expired.
+
+    If you don't want Firehose to retry sending data, set this value to 0.
     """
     s3_backup_mode: str | None
     """
@@ -6716,22 +6906,27 @@ class SnowflakeDestinationUpdateDict(TypedDict, total=False):
 class SnowflakeRetryOptions(_SerdeShape):
     """
     Specify how long Firehose retries sending data to the New Relic HTTP
-    endpoint. After sending data, Firehose first waits for an acknowledgment
-    from the HTTP endpoint. If an error occurs or the acknowledgment doesn't
-    arrive within the acknowledgment timeout period, Firehose starts the
-    retry duration counter. It keeps retrying until the retry duration
-    expires. After that, Firehose considers it a data delivery failure and
-    backs up the data to your Amazon S3 bucket. Every time that Firehose
-    sends data to the HTTP endpoint (either the initial attempt or a retry),
-    it restarts the acknowledgement timeout counter and waits for an
-    acknowledgement from the HTTP endpoint. Even if the retry duration
-    expires, Firehose still waits for the acknowledgment until it receives
-    it or the acknowledgement timeout period is reached. If the
-    acknowledgment times out, Firehose determines whether there's time left
-    in the retry counter. If there is time left, it retries again and
-    repeats the logic until it receives an acknowledgment or determines that
-    the retry time has expired. If you don't want Firehose to retry sending
-    data, set this value to 0.
+    endpoint.
+
+    After sending data, Firehose first waits for an acknowledgment from the
+    HTTP endpoint. If an error occurs or the acknowledgment doesn’t arrive
+    within the acknowledgment timeout period, Firehose starts the retry
+    duration counter. It keeps retrying until the retry duration expires.
+    After that, Firehose considers it a data delivery failure and backs up
+    the data to your Amazon S3 bucket.
+
+    Every time that Firehose sends data to the HTTP endpoint (either the
+    initial attempt or a retry), it restarts the acknowledgement timeout
+    counter and waits for an acknowledgement from the HTTP endpoint.
+
+    Even if the retry duration expires, Firehose still waits for the
+    acknowledgment until it receives it or the acknowledgement timeout
+    period is reached. If the acknowledgment times out, Firehose determines
+    whether there's time left in the retry counter. If there is time left,
+    it retries again and repeats the logic until it receives an
+    acknowledgment or determines that the retry time has expired.
+
+    If you don't want Firehose to retry sending data, set this value to 0.
     """
 
     duration_in_seconds: int | None = ...
@@ -6866,7 +7061,7 @@ class SplunkDestinationConfiguration(_SerdeShape):
     data.
     """
     hec_endpoint_type: str
-    """This type can be either \"Raw\" or \"Event.\""""
+    """This type can be either "Raw" or "Event.\""""
     hec_token: str | None = ...
     """
     This is a GUID that you obtain from your Splunk cluster when you create
@@ -6918,7 +7113,7 @@ class SplunkDestinationConfigurationDict(TypedDict, total=False):
     data.
     """
     hec_endpoint_type: Required[str]
-    """This type can be either \"Raw\" or \"Event.\""""
+    """This type can be either "Raw" or "Event.\""""
     hec_token: str | None
     """
     This is a GUID that you obtain from your Splunk cluster when you create
@@ -6979,7 +7174,7 @@ class SplunkDestinationDescription(_SerdeShape):
     data.
     """
     hec_endpoint_type: str | None = ...
-    """This type can be either \"Raw\" or \"Event.\""""
+    """This type can be either "Raw" or "Event.\""""
     hec_token: str | None = ...
     """
     A GUID you obtain from your Splunk cluster when you create a new HEC
@@ -7030,7 +7225,7 @@ class SplunkDestinationUpdate(_SerdeShape):
     data.
     """
     hec_endpoint_type: str | None = ...
-    """This type can be either \"Raw\" or \"Event.\""""
+    """This type can be either "Raw" or "Event.\""""
     hec_token: str | None = ...
     """
     A GUID that you obtain from your Splunk cluster when you create a new
@@ -7083,7 +7278,7 @@ class SplunkDestinationUpdateDict(TypedDict, total=False):
     data.
     """
     hec_endpoint_type: str | None
-    """This type can be either \"Raw\" or \"Event.\""""
+    """This type can be either "Raw" or "Event.\""""
     hec_token: str | None
     """
     A GUID that you obtain from your Splunk cluster when you create a new
@@ -7526,27 +7721,21 @@ class VpcConfiguration(_SerdeShape):
     it grants the following permissions:
 
     - `ec2:DescribeVpcs`
-
     - `ec2:DescribeVpcAttribute`
-
     - `ec2:DescribeSubnets`
-
     - `ec2:DescribeSecurityGroups`
-
     - `ec2:DescribeNetworkInterfaces`
-
     - `ec2:CreateNetworkInterface`
-
     - `ec2:CreateNetworkInterfacePermission`
-
     - `ec2:DeleteNetworkInterface`
 
     Warning:
         When you specify subnets for delivering data to the destination in a
-        private VPC, make sure you have enough number of free IP addresses in
-        chosen subnets. If there is no available free IP address in a specified
-        subnet, Firehose cannot create or add ENIs for the data delivery in the
-        private VPC, and the delivery will be degraded or fail.
+        private VPC, make sure you have enough number of free IP addresses
+        in chosen subnets. If there is no available free IP address in a
+        specified subnet, Firehose cannot create or add ENIs for the data
+        delivery in the private VPC, and the delivery will be degraded or
+        fail.
     """
     security_group_ids: list[str]
     """
@@ -7556,10 +7745,10 @@ class VpcConfiguration(_SerdeShape):
     domain uses or different ones. If you specify different security groups
     here, ensure that they allow outbound HTTPS traffic to the Amazon
     OpenSearch Service domain's security group. Also ensure that the Amazon
-    OpenSearch Service domain's security group allows HTTPS traffic from
-    the security groups specified here. If you use the same security group
-    for both your delivery stream and the Amazon OpenSearch Service domain,
-    make sure the security group inbound rule allows HTTPS traffic. For more
+    OpenSearch Service domain's security group allows HTTPS traffic from the
+    security groups specified here. If you use the same security group for
+    both your delivery stream and the Amazon OpenSearch Service domain, make
+    sure the security group inbound rule allows HTTPS traffic. For more
     information about security group rules, see [Security group
     rules](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html#SecurityGroupRules)
     in the Amazon VPC documentation.
@@ -7597,27 +7786,21 @@ class VpcConfigurationDict(TypedDict, total=False):
     it grants the following permissions:
 
     - `ec2:DescribeVpcs`
-
     - `ec2:DescribeVpcAttribute`
-
     - `ec2:DescribeSubnets`
-
     - `ec2:DescribeSecurityGroups`
-
     - `ec2:DescribeNetworkInterfaces`
-
     - `ec2:CreateNetworkInterface`
-
     - `ec2:CreateNetworkInterfacePermission`
-
     - `ec2:DeleteNetworkInterface`
 
     Warning:
         When you specify subnets for delivering data to the destination in a
-        private VPC, make sure you have enough number of free IP addresses in
-        chosen subnets. If there is no available free IP address in a specified
-        subnet, Firehose cannot create or add ENIs for the data delivery in the
-        private VPC, and the delivery will be degraded or fail.
+        private VPC, make sure you have enough number of free IP addresses
+        in chosen subnets. If there is no available free IP address in a
+        specified subnet, Firehose cannot create or add ENIs for the data
+        delivery in the private VPC, and the delivery will be degraded or
+        fail.
     """
     security_group_ids: Required[Sequence[str]]
     """
@@ -7627,10 +7810,10 @@ class VpcConfigurationDict(TypedDict, total=False):
     domain uses or different ones. If you specify different security groups
     here, ensure that they allow outbound HTTPS traffic to the Amazon
     OpenSearch Service domain's security group. Also ensure that the Amazon
-    OpenSearch Service domain's security group allows HTTPS traffic from
-    the security groups specified here. If you use the same security group
-    for both your delivery stream and the Amazon OpenSearch Service domain,
-    make sure the security group inbound rule allows HTTPS traffic. For more
+    OpenSearch Service domain's security group allows HTTPS traffic from the
+    security groups specified here. If you use the same security group for
+    both your delivery stream and the Amazon OpenSearch Service domain, make
+    sure the security group inbound rule allows HTTPS traffic. For more
     information about security group rules, see [Security group
     rules](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html#SecurityGroupRules)
     in the Amazon VPC documentation.
@@ -7669,24 +7852,17 @@ class VpcConfigurationDescription(_SerdeShape):
     the following permissions:
 
     - `ec2:DescribeVpcs`
-
     - `ec2:DescribeVpcAttribute`
-
     - `ec2:DescribeSubnets`
-
     - `ec2:DescribeSecurityGroups`
-
     - `ec2:DescribeNetworkInterfaces`
-
     - `ec2:CreateNetworkInterface`
-
     - `ec2:CreateNetworkInterfacePermission`
-
     - `ec2:DeleteNetworkInterface`
 
     If you revoke these permissions after you create the Firehose stream,
-    Firehose can't scale out by creating more ENIs when necessary. You
-    might therefore see a degradation in performance.
+    Firehose can't scale out by creating more ENIs when necessary. You might
+    therefore see a degradation in performance.
     """
     security_group_ids: list[str]
     """
