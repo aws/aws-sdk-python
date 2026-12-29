@@ -7,12 +7,22 @@ Create new changelog entries for a specific package.
 
 import argparse
 import json
+import re
 import uuid
 from pathlib import Path
 
 from utils import get_package_changes_dir
 
 PROJECT_ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+CHANGE_TYPES = (
+    "feature",
+    "enhancement",
+    "bugfix",
+    "breaking",
+    "dependency",
+    "api-change",
+    "alignment",
+)
 
 
 def setup_changes_directories(package_name: str) -> Path:
@@ -30,11 +40,11 @@ def create_change_entry(
     change_type: str,
     description: str,
     package_name: str,
+    entry_id: str | None = None,
 ) -> str:
     next_release_dir = setup_changes_directories(package_name)
 
-    # Generate unique filename
-    unique_id = uuid.uuid4().hex
+    unique_id = entry_id or uuid.uuid4().hex
     filename = f"{package_name}-{change_type}-{unique_id}.json"
 
     entry_data = {
@@ -43,6 +53,12 @@ def create_change_entry(
     }
 
     entry_file = next_release_dir / filename
+    if entry_id:
+        # A rerun can change the type, which would otherwise leave both files behind.
+        for other in CHANGE_TYPES:
+            stale = next_release_dir / f"{package_name}-{other}-{entry_id}.json"
+            if stale != entry_file:
+                stale.unlink(missing_ok=True)
     with open(entry_file, "w") as f:
         json.dump(entry_data, f, indent=2)
 
@@ -74,27 +90,31 @@ def create_summary_entry(
     return str(summary_file)
 
 
+def _entry_id(value: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", value):
+        raise argparse.ArgumentTypeError(
+            "must contain only letters, digits, '.', '_' and '-'"
+        )
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description="Create a new changelog entry")
     parser.add_argument(
         "-t",
         "--type",
         # TODO: Prompt the user for confirmation before allowing the 'breaking' or `feature` options.
-        choices=(
-            "feature",
-            "enhancement",
-            "bugfix",
-            "breaking",
-            "dependency",
-            "api-change",
-            "alignment",
-            "summary",
-        ),
+        choices=(*CHANGE_TYPES, "summary"),
         required=True,
         help="Type of change (use 'summary' for release overview)",
     )
     parser.add_argument(
         "-d", "--description", required=True, help="Description of the change"
+    )
+    parser.add_argument(
+        "--id",
+        type=_entry_id,
+        help="File name suffix in place of a random UUID, so a rerun overwrites the entry",
     )
     parser.add_argument(
         "-p",
@@ -114,6 +134,7 @@ def main():
             change_type=args.type,
             description=args.description,
             package_name=args.package,
+            entry_id=args.id,
         )
 
 
