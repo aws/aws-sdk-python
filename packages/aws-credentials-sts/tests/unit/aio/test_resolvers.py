@@ -22,6 +22,7 @@ from smithy_aws_core.aio.identity.chain.provider import (
     AsyncChainSetup,
     AsyncNamedResolver,
 )
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -1080,6 +1081,152 @@ async def test_get_identity_creates_and_reuses_delegate(
     # The delegate is built once and reused across calls.
     assert resolver._delegate is delegate
     assert delegate.get_identity.await_count == 2
+
+
+class _FeatureProvider(_FakeProvider):
+    """A fake chain provider whose resolver records the given features."""
+
+    def __init__(
+        self,
+        resolver: AsyncStaticCredentialsResolver,
+        feature_ids: tuple[AwsFeatureId, ...],
+    ) -> None:
+        super().__init__(resolver)
+        self.feature_ids = feature_ids
+
+
+def _static_resolver() -> AsyncStaticCredentialsResolver:
+    return AsyncStaticCredentialsResolver(
+        AWSCredentialsIdentity(access_key_id="akid", secret_access_key="secret")
+    )
+
+
+async def test_static_source_profile_feature_ids(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "base"},
+            "base": {
+                "aws_access_key_id": "akid",
+                "aws_secret_access_key": "secret",
+            },
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+
+    assert await resolver._role_chain_feature_ids() == (
+        AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+        AwsFeatureId.CREDENTIALS_PROFILE,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
+    )
+
+
+async def test_credential_source_feature_ids_include_source_providers(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {"role": {"role_arn": ROLE_ARN, "credential_source": "Environment"}}
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    resolver._find_provider = lambda slot: _FeatureProvider(  # type: ignore[assignment]
+        _static_resolver(), (AwsFeatureId.CREDENTIALS_ENV_VARS,)
+    )
+
+    assert await resolver._role_chain_feature_ids() == (
+        AwsFeatureId.CREDENTIALS_PROFILE_NAMED_PROVIDER,
+        AwsFeatureId.CREDENTIALS_ENV_VARS,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
+    )
+
+
+async def test_sso_source_profile_feature_ids_include_source_providers(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "sso"},
+            "sso": {
+                "sso_session": "dev",
+                "sso_account_id": "123456789012",
+                "sso_role_name": "Role",
+            },
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    resolver._find_provider = lambda slot: _FeatureProvider(  # type: ignore[assignment]
+        _static_resolver(),
+        (AwsFeatureId.CREDENTIALS_PROFILE_SSO, AwsFeatureId.CREDENTIALS_SSO),
+    )
+
+    assert await resolver._role_chain_feature_ids() == (
+        AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+        AwsFeatureId.CREDENTIALS_PROFILE_SSO,
+        AwsFeatureId.CREDENTIALS_SSO,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
+    )
+
+
+async def test_role_chain_feature_ids_include_every_role(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "intermediate"},
+            "intermediate": {
+                "role_arn": SOURCE_ROLE_ARN,
+                "credential_source": "Ec2InstanceMetadata",
+            },
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    resolver._find_provider = lambda slot: _FeatureProvider(  # type: ignore[assignment]
+        _static_resolver(), (AwsFeatureId.CREDENTIALS_IMDS,)
+    )
+
+    assert await resolver._role_chain_feature_ids() == (
+        AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+        AwsFeatureId.CREDENTIALS_PROFILE_NAMED_PROVIDER,
+        AwsFeatureId.CREDENTIALS_IMDS,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
+    )
+
+
+async def test_role_chain_built_once_for_feature_ids_and_identity(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {"role": {"role_arn": ROLE_ARN, "credential_source": "Environment"}}
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    slots: list[StandardProvider] = []
+
+    def find_provider(slot: StandardProvider) -> _FeatureProvider:
+        slots.append(slot)
+        return _FeatureProvider(
+            _static_resolver(), (AwsFeatureId.CREDENTIALS_ENV_VARS,)
+        )
+
+    resolver._find_provider = find_provider  # type: ignore[assignment]
+
+    await resolver._role_chain_feature_ids()
+    delegate = resolver._delegate
+    assert delegate is not None
+    _mock_sts_client(delegate, _valid_output())
+    await resolver.get_identity(properties={})
+
+    assert slots == [StandardProvider.ENVIRONMENT]
+    assert resolver._delegate is delegate
 
 
 async def test_default_sts_client_closed_after_call() -> None:

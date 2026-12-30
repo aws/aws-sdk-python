@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config import AwsConfigOverrides
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import (
@@ -27,6 +28,7 @@ from smithy_core.retries import StandardRetryStrategy
 from smithy_http.interfaces import HTTPClient
 
 from ._assume_role import (
+    STATIC_SOURCE_FEATURE_IDS,
     AssumeRoleConfigurationError,
     AssumeRolePlan,
     CredentialSource,
@@ -41,6 +43,7 @@ from ._assume_role import (
     profile_mfa,
     require_provider,
     resolve_sts_region,
+    role_feature_ids,
     validate_mfa,
     validate_profile,
 )
@@ -175,6 +178,7 @@ class ProfileAssumeRoleCredentialsResolver(
         )
         self._http_client = http_client
         self._delegate: AssumeRoleCredentialsResolver | None = None
+        self._feature_ids: tuple[AwsFeatureId, ...] = ()
         self._setup_lock = threading.Lock()
 
     def get_identity(
@@ -183,26 +187,44 @@ class ProfileAssumeRoleCredentialsResolver(
         properties: AWSIdentityProperties,
     ) -> AWSCredentialsIdentity:
         """Create delegate resolver if needed, then fetch assume role credentials."""
+        return self._get_delegate().get_identity(properties=properties)
+
+    def _role_chain_feature_ids(self) -> tuple[AwsFeatureId, ...]:
+        """Build the role chain if needed, and return the features recorded for it.
+
+        The features cover every resolver in the chain, including the source
+        providers'. The credential chain provider calls this when it adds the
+        resolver, since the chain records its resolvers' features on the caller's
+        request.
+        """
+        self._get_delegate()
+        return self._feature_ids
+
+    def _get_delegate(self) -> AssumeRoleCredentialsResolver:
         if self._delegate is None:
             with self._setup_lock:
                 if self._delegate is None:
                     self._delegate = self._create_delegate()
-        return self._delegate.get_identity(properties=properties)
+        return self._delegate
 
     def _create_delegate(self) -> AssumeRoleCredentialsResolver:
-        return self._build_assume_role(
+        delegate, self._feature_ids = self._build_assume_role(
             plan_profile(self._config_file, self._profile_name)
         )
+        return delegate
 
     def _find_provider(self, slot: StandardProvider) -> ChainIdentityProvider | None:
         return find_provider(_CHAIN_PROVIDER_ENTRY_POINT_GROUP, slot)
 
-    def _build_assume_role(self, plan: AssumeRolePlan) -> AssumeRoleCredentialsResolver:
+    def _build_assume_role(
+        self, plan: AssumeRolePlan
+    ) -> tuple[AssumeRoleCredentialsResolver, tuple[AwsFeatureId, ...]]:
         serial_number, token_code_provider = profile_mfa(
             plan, self._token_code_provider
         )
-        return AssumeRoleCredentialsResolver(
-            source_resolver=self._build_source(plan.source),
+        source_resolver, source_feature_ids = self._build_source(plan.source)
+        resolver = AssumeRoleCredentialsResolver(
+            source_resolver=source_resolver,
             role_arn=plan.role_arn,
             role_session_name=plan.role_session_name,
             external_id=plan.external_id,
@@ -212,13 +234,14 @@ class ProfileAssumeRoleCredentialsResolver(
             region=self._region,
             http_client=self._http_client,
         )
+        return resolver, role_feature_ids(plan.source, source_feature_ids)
 
     def _build_source(
         self, source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
-    ) -> AWSCredentialsResolver:
+    ) -> tuple[AWSCredentialsResolver, tuple[AwsFeatureId, ...]]:
         match source:
             case StaticSource(identity=identity):
-                return StaticCredentialsResolver(identity)
+                return StaticCredentialsResolver(identity), STATIC_SOURCE_FEATURE_IDS
             case CredentialSource():
                 provider = require_provider(self._find_provider(source.slot), source)
                 setup = ChainSetup(
@@ -226,7 +249,8 @@ class ProfileAssumeRoleCredentialsResolver(
                 )
                 setup.set_current_provider(provider)
                 provider.setup(AWSCredentialsIdentity, setup)
-                return first_resolver(setup.resolvers, source)
+                named = first_resolver(setup.resolvers, source)
+                return named, named.feature_ids
             case ProfileSource():
                 provider = require_provider(self._find_provider(source.slot), source)
                 # The provider reads the source profile the way it reads an active
@@ -239,7 +263,8 @@ class ProfileAssumeRoleCredentialsResolver(
                 )
                 setup.set_current_provider(provider)
                 provider.setup(AWSCredentialsIdentity, setup)
-                return first_resolver(setup.resolvers, source)
+                named = first_resolver(setup.resolvers, source)
+                return named, named.feature_ids
             case AssumeRolePlan():
                 return self._build_assume_role(source)
 

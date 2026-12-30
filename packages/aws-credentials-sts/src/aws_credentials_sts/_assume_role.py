@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from importlib import metadata
 from typing import TYPE_CHECKING, Any, cast
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import StandardProvider
@@ -41,6 +42,11 @@ _CREDENTIAL_SOURCE_SLOTS = {
     "EcsContainer": StandardProvider.ECS_CONTAINER,
     "Ec2InstanceMetadata": StandardProvider.EC2_INSTANCE_METADATA,
 }
+
+STATIC_SOURCE_FEATURE_IDS: tuple[AwsFeatureId, ...] = (
+    AwsFeatureId.CREDENTIALS_PROFILE,
+)
+"""The features recorded for static credentials read from a source profile."""
 
 
 class AssumeRoleConfigurationError(SmithyError):
@@ -196,6 +202,27 @@ def profile_mfa[T](
             "support it."
         )
     return plan.mfa_serial, token_code_provider
+
+
+def role_feature_ids(
+    source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan,
+    source_feature_ids: tuple[AwsFeatureId, ...],
+) -> tuple[AwsFeatureId, ...]:
+    """Return the features recorded for credentials from one role in a profile's chain.
+
+    They are how the profile names its source, the source's own features, and the
+    AssumeRole call.
+    """
+    named_by = (
+        AwsFeatureId.CREDENTIALS_PROFILE_NAMED_PROVIDER
+        if isinstance(source, CredentialSource)
+        else AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE
+    )
+    return tuple(
+        dict.fromkeys(
+            (named_by, *source_feature_ids, AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE)
+        )
+    )
 
 
 def assume_role_input(

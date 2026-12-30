@@ -23,6 +23,16 @@ from .resolvers import (
 class ProfileAssumeRoleProvider:
     """Adds an STS AssumeRole resolver to the credential chain."""
 
+    feature_ids: tuple[AwsFeatureId, ...] = ()
+    """The features the chain records for this provider's resolver.
+
+    The chain reads this when a resolver is added, so ``setup`` sets it from the
+    resolver's role chain, which includes the source providers' features. The value
+    is only meaningful between that assignment and the ``add_terminal_resolver``
+    call that follows it; the chain creates a provider per ``IdentityChain.create``,
+    so no other chain sees it.
+    """
+
     @property
     def name(self) -> str:
         """Return the canonical provider name."""
@@ -42,14 +52,14 @@ class ProfileAssumeRoleProvider:
         if profile_name is None or config_file is None:
             return
         if is_assume_role_profile(config_file, profile_name):
-            setup.add_terminal_resolver(
-                ProfileAssumeRoleCredentialsResolver(
-                    profile_name=profile_name,
-                    config_file=config_file,
-                    region_override=setup.region_override,
-                    http_client=setup.http_client,
-                )
+            resolver = ProfileAssumeRoleCredentialsResolver(
+                profile_name=profile_name,
+                config_file=config_file,
+                region_override=setup.region_override,
+                http_client=setup.http_client,
             )
+            self.feature_ids = resolver._role_chain_feature_ids()  # pyright: ignore[reportPrivateUsage]
+            setup.add_terminal_resolver(resolver)
 
 
 class WebIdentityTokenEnvProvider:

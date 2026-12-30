@@ -202,6 +202,7 @@
     "read_token": "rex-function",
     "require_provider": "rex-function",
     "resolve_sts_region": "rex-function",
+    "role_feature_ids": "rex-function",
     "validate_mfa": "rex-function",
     "validate_profile": "rex-function"
   },
@@ -232,6 +233,7 @@
     "read_token": "rex-function",
     "require_provider": "rex-function",
     "resolve_sts_region": "rex-function",
+    "role_feature_ids": "rex-function",
     "validate_mfa": "rex-function",
     "validate_profile": "rex-function"
   }
