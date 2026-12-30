@@ -222,6 +222,7 @@ gamelift = ["aws_sdk_gamelift~=0.16.0"]
 geo_maps = ["aws_sdk_geo_maps~=0.16.0"]
 geo_places = ["aws_sdk_geo_places~=0.16.0"]
 geo_routes = ["aws_sdk_geo_routes~=0.16.0"]
+glacier = ["aws_sdk_glacier~=0.16.0"]
 global_accelerator = ["aws_sdk_global_accelerator~=0.16.0"]
 glue = ["aws_sdk_glue~=0.16.0"]
 grafana = ["aws_sdk_grafana~=0.16.0"]
@@ -286,6 +287,7 @@ license_manager_user_subscriptions = ["aws_sdk_license_manager_user_subscription
 lightsail = ["aws_sdk_lightsail~=0.16.0"]
 location = ["aws_sdk_location~=0.16.0"]
 m2 = ["aws_sdk_m2~=0.16.0"]
+machine_learning = ["aws_sdk_machine_learning~=0.16.0"]
 macie2 = ["aws_sdk_macie2~=0.16.0"]
 mailmanager = ["aws_sdk_mailmanager~=0.16.0"]
 managedblockchain = ["aws_sdk_managedblockchain~=0.16.0"]
@@ -662,6 +664,7 @@ all = [
     "aws_sdk_python[geo_maps]",
     "aws_sdk_python[geo_places]",
     "aws_sdk_python[geo_routes]",
+    "aws_sdk_python[glacier]",
     "aws_sdk_python[global_accelerator]",
     "aws_sdk_python[glue]",
     "aws_sdk_python[grafana]",
@@ -726,6 +729,7 @@ all = [
     "aws_sdk_python[lightsail]",
     "aws_sdk_python[location]",
     "aws_sdk_python[m2]",
+    "aws_sdk_python[machine_learning]",
     "aws_sdk_python[macie2]",
     "aws_sdk_python[mailmanager]",
     "aws_sdk_python[managedblockchain]",
@@ -1103,6 +1107,7 @@ aws-sdk-gamelift = { path = "../aws-sdk-gamelift", editable = true }
 aws-sdk-geo-maps = { path = "../aws-sdk-geo-maps", editable = true }
 aws-sdk-geo-places = { path = "../aws-sdk-geo-places", editable = true }
 aws-sdk-geo-routes = { path = "../aws-sdk-geo-routes", editable = true }
+aws-sdk-glacier = { path = "../aws-sdk-glacier", editable = true }
 aws-sdk-global-accelerator = { path = "../aws-sdk-global-accelerator", editable = true }
 aws-sdk-glue = { path = "../aws-sdk-glue", editable = true }
 aws-sdk-grafana = { path = "../aws-sdk-grafana", editable = true }
@@ -1167,6 +1172,7 @@ aws-sdk-license-manager-user-subscriptions = { path = "../aws-sdk-license-manage
 aws-sdk-lightsail = { path = "../aws-sdk-lightsail", editable = true }
 aws-sdk-location = { path = "../aws-sdk-location", editable = true }
 aws-sdk-m2 = { path = "../aws-sdk-m2", editable = true }
+aws-sdk-machine-learning = { path = "../aws-sdk-machine-learning", editable = true }
 aws-sdk-macie2 = { path = "../aws-sdk-macie2", editable = true }
 aws-sdk-mailmanager = { path = "../aws-sdk-mailmanager", editable = true }
 aws-sdk-managedblockchain = { path = "../aws-sdk-managedblockchain", editable = true }

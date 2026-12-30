@@ -6,6 +6,9 @@ requires-python = ">=3.12"
 dependencies = ["smithy-python"]
 
 [project.entry-points."smithy_python.integrations"]
+glacier-checksums = "aws_sdk_python_codegen:GlacierChecksumsIntegration"
+glacier-defaults = "aws_sdk_python_codegen:GlacierDefaultsIntegration"
+machine-learning-predict-endpoint = "aws_sdk_python_codegen:MachineLearningPredictEndpointIntegration"
 package-files = "aws_sdk_python_codegen:PackageFilesIntegration"
 route53-ids = "aws_sdk_python_codegen:Route53IdPrefixIntegration"
 s3-bucket-label = "aws_sdk_python_codegen:S3BucketLabelIntegration"

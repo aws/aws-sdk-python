@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "98971de8a5aeb5cb754b1bbe5bd1a1de34019b0ad94136b7ed7c759abe6b7fbf",
+    "pyproject.toml": "67ffdd6f7eea38fd08e8f1e7a0df0fa020d8d0f8938baa4fee9287d95eb8e894",
+    "src/aws_sdk_machine_learning/__init__.py": "f4a6d9491febc2b825e6e9a129fab47b4843060511162a3dd5cfeca0e31e5670",
+    "src/aws_sdk_machine_learning/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_machine_learning/_private/endpoints.py": "70f9871f3275e02043ee4393d8b3e0c5fb9e5790f3ce993f295c884acdb2285c",
+    "src/aws_sdk_machine_learning/_private/predict_endpoint.py": "adb7597101f840c2fc0fadfdcf8bc2140bc3bce19f64d33c0c5f17bdf099806e",
+    "src/aws_sdk_machine_learning/_private/schemas.py": "2e569693be79a03407a095947168ad4d556d7afe376e879f33788f13e3fd608a",
+    "src/aws_sdk_machine_learning/_private/schemas_0.py": "b2928cf84f5867c6008ca5a3828bfa21daecdc29ee0f37946e9ecda2197e8843",
+    "src/aws_sdk_machine_learning/_private/schemas_1.py": "e771b5bb5758eb394188d76f0634335dd4e45ed6d31af51d28ce6f8a4d386546",
+    "src/aws_sdk_machine_learning/aio/__init__.py": "210b4666088d520645ffb595abbf2d2fbe00dac16f2fb77c0bc997d50795be4a",
+    "src/aws_sdk_machine_learning/aio/client.py": "de41bc498cfa7be339ecad8cd4f8563ed83bbae248d435c98bc7aa6b33200edb",
+    "src/aws_sdk_machine_learning/aio/config.py": "61a5a7dda76a685aea83b99cc039b16858fa1f4db239604141368ae37e15bd69",
+    "src/aws_sdk_machine_learning/aio/predict_endpoint.py": "33ee5d6ecdbd59dbdcc05a01b257edd9b51f08bd4efe927e58623ba77a37c386",
+    "src/aws_sdk_machine_learning/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_machine_learning/client.py": "51e8ef25a3c2f9f40249a3af60c6f27eb570386643a8e8256b066f05c4b5e804",
+    "src/aws_sdk_machine_learning/config.py": "4ba8489748343e379368941028f68d1b1a6ce10ad7c1a5c2670baa42550d604f",
+    "src/aws_sdk_machine_learning/models.py": "d803daa0d0c46cabbb98448a3ad6e6f33117851702c2ab2ead4478e222f4257f",
+    "src/aws_sdk_machine_learning/models.pyi": "546f185764ea47c1b8e68148877d3631b4a7f91668f180c9e614787f7da8179c",
+    "src/aws_sdk_machine_learning/predict_endpoint.py": "e156ff2bef7cf3a08da8869d461cecf0faa394148352ff78d789c9614608f114",
+    "src/aws_sdk_machine_learning/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "b5a399a1ccdc49b53a27c7adceb80984830528f517228834f6cf0140f12ba230",
+    "tests/test_awsjson11_protocol.py": "c40f51071b795705d0f2440e7d19a19fc6e9442628bc6218813ae1122d342a48",
+    "tests/test_endpoints.py": "f2e2dd6f075c66706e89437fa3a51066128434970e22993ba111d8c19ced8052",
+    "tests/test_model_conformance.py": "b25a1b9d164aa82cc47e13625216d3973cd04d046fe4b753180ba3d1b87454da"
+  },
+  "version": 1
+}
